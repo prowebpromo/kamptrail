@@ -1,16 +1,16 @@
 {
   "source": {
     "url": "https://www.txdot.gov/discover/rest-areas-travel-information-centers/safety-rest-area-list.html",
-    "sha256": "f6fdc9e46e7a7a3728983273ab8269ee57d0ea46c8d319f7f55f4c03c3fa34ab",
-    "retrieved_at": "2026-11-16T03:19:04Z",
+    "sha256": "a882d7e5d7d1fb26a668e76751b7e8b9ef04f569f02af3525095288e047702bb",
+    "retrieved_at": "2026-11-29T14:32:04Z",
     "source_updated_at": null
   },
   "duration_context": {
     "maximum_hours": 24,
     "source": {
       "url": "https://www.txdot.gov/discover/rest-areas-travel-information-centers/safety-rest-area-map.html",
-      "sha256": "ec7466b2d097a2b85bd03995bc25750777f60c974f451a4276d9d3f8de8d9a30",
-      "retrieved_at": "2026-11-16T03:19:07Z",
+      "sha256": "7a45d8520338e96a650547f249d8f5c6def765250c5975a74fc426249eda8627",
+      "retrieved_at": "2026-11-29T14:32:07Z",
       "source_updated_at": null
     }
   },
