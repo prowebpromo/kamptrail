@@ -6,14 +6,14 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -92.792,
-          32.962
+          -92.611,
+          31.233
         ]
       },
       "properties": {
-        "id": "ridb:240903",
+        "id": "ridb:240850",
         "schema_version": 3,
-        "name": "Sugar Creek Hunter Camp",
+        "name": "Evangeline Unit",
         "type": "other",
         "cost": null,
         "fee_status": "unknown",
@@ -31,10 +31,10 @@
         "road_difficulty": null,
         "state": "LA",
         "source": "recreation.gov",
-        "facility_id": "240903",
-        "description": "Sugar Creek Hunter Camp",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/240903",
-        "source_retrieved_at": "2026-11-22T10:59:56Z",
+        "facility_id": "240850",
+        "description": "<p>The Evangeline Unit of the Calcasieu Ranger District offers outdoor enthusiasts a great variety of recreation opportunities just 20 minutes west of Alexandria, Louisiana in central Louisiana. Whether you prefer hiking, OHV riding, horseback riding, fishing, boating, swimming, picnicking, bird watching, nature studies -- or even the challenge of riding mountain bikes, these 97 thousand acres of forests and lakes in the Kisatchie National Forest have something for you to see and do -- year around.</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/240850",
+        "source_retrieved_at": "2026-11-29T13:18:37Z",
         "FacilityTypeDescription": "Facility",
         "LastUpdatedDate": "2026-02-25"
       }
@@ -72,7 +72,7 @@
         "facility_id": "240871",
         "description": "<p>The Enduro camp has vaulted restrooms. There are no trash receptacles so please bring out what you bring in. There is no water available at this site so be sure to bring plenty of your own.\u00a0</p>",
         "source_url": "https://www.recreation.gov/camping/campgrounds/240871",
-        "source_retrieved_at": "2026-11-22T10:59:56Z",
+        "source_retrieved_at": "2026-11-29T13:18:37Z",
         "FacilityTypeDescription": "Facility",
         "LastUpdatedDate": "2026-02-25"
       }
@@ -82,14 +82,14 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -92.14205,
-          33.057927
+          -92.792,
+          32.962
         ]
       },
       "properties": {
-        "id": "ridb:248068",
+        "id": "ridb:240903",
         "schema_version": 3,
-        "name": "Grand Marais Recreation Area",
+        "name": "Sugar Creek Hunter Camp",
         "type": "other",
         "cost": null,
         "fee_status": "unknown",
@@ -107,10 +107,10 @@
         "road_difficulty": null,
         "state": "LA",
         "source": "recreation.gov",
-        "facility_id": "248068",
-        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=157&agencyCode=130\" rel=\"nofollow\">Ouachita-Black River - Felsenthal Pool</a>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/248068",
-        "source_retrieved_at": "2026-11-22T10:59:56Z",
+        "facility_id": "240903",
+        "description": "Sugar Creek Hunter Camp",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/240903",
+        "source_retrieved_at": "2026-11-29T13:18:37Z",
         "FacilityTypeDescription": "Facility",
         "LastUpdatedDate": "2026-02-25"
       }
@@ -148,7 +148,45 @@
         "facility_id": "248067",
         "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=143&agencyCode=130\" rel=\"nofollow\">Bayou Bodcau Reservoir</a>",
         "source_url": "https://www.recreation.gov/camping/campgrounds/248067",
-        "source_retrieved_at": "2026-11-22T10:59:56Z",
+        "source_retrieved_at": "2026-11-29T13:18:37Z",
+        "FacilityTypeDescription": "Facility",
+        "LastUpdatedDate": "2026-02-25"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.14205,
+          33.057927
+        ]
+      },
+      "properties": {
+        "id": "ridb:248068",
+        "schema_version": 3,
+        "name": "Grand Marais Recreation Area",
+        "type": "other",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "LA",
+        "source": "recreation.gov",
+        "facility_id": "248068",
+        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=157&agencyCode=130\" rel=\"nofollow\">Ouachita-Black River - Felsenthal Pool</a>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/248068",
+        "source_retrieved_at": "2026-11-29T13:18:37Z",
         "FacilityTypeDescription": "Facility",
         "LastUpdatedDate": "2026-02-25"
       }
@@ -186,45 +224,7 @@
         "facility_id": "248069",
         "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=157&agencyCode=130\" rel=\"nofollow\">Ouachita-Black River - Felsenthal Pool</a>",
         "source_url": "https://www.recreation.gov/camping/campgrounds/248069",
-        "source_retrieved_at": "2026-11-22T10:59:56Z",
-        "FacilityTypeDescription": "Facility",
-        "LastUpdatedDate": "2026-02-25"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -92.611,
-          31.233
-        ]
-      },
-      "properties": {
-        "id": "ridb:240850",
-        "schema_version": 3,
-        "name": "Evangeline Unit",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "LA",
-        "source": "recreation.gov",
-        "facility_id": "240850",
-        "description": "<p>The Evangeline Unit of the Calcasieu Ranger District offers outdoor enthusiasts a great variety of recreation opportunities just 20 minutes west of Alexandria, Louisiana in central Louisiana. Whether you prefer hiking, OHV riding, horseback riding, fishing, boating, swimming, picnicking, bird watching, nature studies -- or even the challenge of riding mountain bikes, these 97 thousand acres of forests and lakes in the Kisatchie National Forest have something for you to see and do -- year around.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/240850",
-        "source_retrieved_at": "2026-11-22T10:59:56Z",
+        "source_retrieved_at": "2026-11-29T13:18:37Z",
         "FacilityTypeDescription": "Facility",
         "LastUpdatedDate": "2026-02-25"
       }
