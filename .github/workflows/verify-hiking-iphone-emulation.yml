@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   iphone-webkit:
-    runs-on: macos-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v7.0.1
@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
-      - run: npx playwright install webkit
+      - run: npx playwright install --with-deps webkit
       - run: npm run build:search
       - name: Run hiking browser assertions using iPhone emulation
         run: |
