@@ -59,6 +59,26 @@
   new ResizeObserver(resize).observe(document.getElementById('map'));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) resize(); });
 
+  const app = document.getElementById('app');
+  const expandMap = document.getElementById('kt-map-expand');
+  const wheelNote = document.getElementById('kt-map-wheel-note');
+  const mouseOrTrackpad = window.matchMedia('(any-pointer: fine)');
+  function updateWheelZoom() {
+    const enabled = app.classList.contains('kt-map-expanded') && mouseOrTrackpad.matches;
+    if (enabled) map.scrollWheelZoom.enable();
+    else map.scrollWheelZoom.disable();
+    wheelNote.hidden = !enabled;
+  }
+  expandMap.hidden = false;
+  expandMap.addEventListener('click', () => {
+    const expanded = app.classList.toggle('kt-map-expanded');
+    expandMap.setAttribute('aria-expanded', String(expanded));
+    expandMap.dataset.i18n = expanded ? 'Restore map size' : 'Expand map';
+    expandMap.textContent = t(expandMap.dataset.i18n);
+    updateWheelZoom();
+  });
+  mouseOrTrackpad.addEventListener('change', updateWheelZoom);
+
   // A single, replaceable location marker. Permission failure never blocks the app.
   let locationLayer;
   const near = document.getElementById('near');
