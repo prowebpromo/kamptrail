@@ -1,0 +1,31 @@
+name: Verify direct hiking browser access
+on:
+  push:
+    branches: [feature/hiking-trails-near-campgrounds-2026-12-07]
+    paths:
+      - .github/workflows/verify-hiking-browser.yml
+      - scripts/acceptance/hiking-live-browser.js
+permissions:
+  contents: read
+jobs:
+  direct-usgs-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CHROMIUM_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:search
+      - name: Verify native cross-origin USGS fetch in the full app
+        run: node scripts/acceptance/hiking-live-browser.js
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: direct-usgs-browser-evidence
+          path: docs/hiking/evidence/direct-browser-2026-12-08
+          if-no-files-found: error
