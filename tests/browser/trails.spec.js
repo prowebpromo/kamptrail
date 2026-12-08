@@ -46,8 +46,9 @@ async function selectCamp(page,c){
   // Existing map CSS hides upper-right controls while a campground popup is open.
   await page.locator('.leaflet-popup').filter({has:page.locator('.kt-site-popup[data-kt-place-id="'+c.meta.campground.id+'"]')}).getByRole('button',{name:'Close popup',exact:true}).click();
   await expect(page.locator('.kt-site-popup[data-kt-place-id="'+c.meta.campground.id+'"]')).toHaveCount(0);
-  // Move away from the popup close button, which can reveal the layer-picker hover target beneath it.
-  await page.locator('#map').click({position:{x:2,y:40}});
+  // Move the pointer off the layer picker without clicking a newly loaded trail.
+  await page.locator('#map').hover({position:{x:2,y:40}});
+  await expect(page.locator('.kt-trail-popup')).toHaveCount(0);
   await expect(page.locator('.leaflet-control-layers')).not.toHaveClass(/leaflet-control-layers-expanded/);
 }
 async function expand(page){const details=page.locator('.kt-trails-control details');if(!await details.evaluate(e=>e.open))await details.locator('summary').click();}
@@ -111,5 +112,11 @@ test('changing campground or disabling the layer cancels work and prevents stale
   await selectCamp(page,cases[2]);await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(50);release();
   await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().selectedId)).toBe(cases[2].meta.campground.id);expect(await page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(50);
   await expand(page);
-  await page.getByRole('button',{name:'Hide trails',exact:true}).click();expect(await page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(0);expect(s.errors).toEqual([]);
+  const hide=page.getByRole('button',{name:'Hide trails',exact:true});
+  if(test.info().project.use.hasTouch)await hide.tap();
+  else await hide.click();
+  await expect(page.locator('.kt-trails-control,.kt-trail-popup')).toHaveCount(0);
+  await expect(page.locator('.leaflet-control-attribution')).not.toContainText('Data compiled by the U.S. Geological Survey');
+  expect(await page.evaluate(()=>KampTrailTrails.getStatus())).toMatchObject({enabled:false,loading:false,count:0});
+  expect(s.errors).toEqual([]);
 });

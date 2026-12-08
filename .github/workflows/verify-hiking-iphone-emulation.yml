@@ -5,6 +5,11 @@ on:
     paths:
       - .github/workflows/verify-hiking-iphone-emulation.yml
       - tests/browser/trails.spec.js
+      - trails.js
+      - trails-data.js
+      - app.js
+      - app.css
+      - index.html
 permissions:
   contents: read
 jobs:
