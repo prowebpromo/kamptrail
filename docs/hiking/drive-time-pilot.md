@@ -68,8 +68,16 @@ All specifically named hikes have a disposition below. The review is dated Decem
 | Red Canyon Campground near Bryce Canyon, Utah | The Forest Service listed the campground and visitor center closed. Birdseye's visitor-center route modeled at approximately 1 minute and Losee Canyon parking at 11 minutes from the highway side of the campground gate. Both remain seasonal planning notes. The named Golden Wall option can start on foot at Buckhorn from camp when the campground opens. [Red Canyon evidence](evidence/drive-time-red-canyon.json) |
 | West Dolores Campground, San Juan National Forest, Colorado | The Forest Service listed both the campground and West Dolores Road FR 535 closed. Geyser Spring's modeled drive is approximately 45 minutes and stays held. Lower Stoner Mesa uses access off FR 535. Priest Gulch and Calico South share a separate approach from CO 145. Calico North is a separate trailhead. All four stay in access notes while the origin is listed closed. [Colorado access evidence](evidence/drive-time-west-dolores.json) · [Campground status](https://www.fs.usda.gov/r02/sanjuan/recreation/west-dolores-campground) · [Road status](https://www.fs.usda.gov/r02/sanjuan/conditions) |
 
-“Trails in Bryce Canyon” and the three dispersed-camping area names are still research areas. An exact campsite, named hike and verified public vehicle entry are required before calculating a route. Designated dispersed locations need individual checks against current agency rules.
+As an optional example for Bryce Canyon National Park, a route from the highway side of Red Canyon Campground’s closed gate to the Sunset Point public parking aisle modeled at about 25 minutes. Sunset Point serves the Navajo Trail. The origin remains held, and NPS winter guidance separates the Two Bridges out-and-back from the seasonally closed Wall Street side. [Bryce example route evidence](evidence/drive-time-bryce-example.json) · [NPS trail details](https://www.nps.gov/thingstodo/navajo-loop-trail.htm)
+
+The three dispersed-camping area names remain research areas. Exact camping pins and public vehicle entry are needed before estimating a drive. Designated dispersed locations need individual checks against current agency rules.
 
 Keep the campground and the associated hike parking stops identifiable in the trip planner. The local GPX handoff represents locations, rather than reservations, driving instructions or a synchronized Wanderlog itinerary. Campground location and fit need their own evidence even when a hike route is reviewed.
 
 [BLM Horsethief Campground](https://www.blm.gov/visit/horsethief-campground) · [Dixie National Forest designated-site example](https://www.fs.usda.gov/sites/nfs/files/r04/dixie/publication/DesignatedCamping-DavesHollow-Powell_0.pdf) · [San Juan National Forest alerts](https://www.fs.usda.gov/r02/sanjuan/alerts)
+
+## Remaining acceptance
+
+- Before using a held route, confirm the campground, approach road and destination access for the planned travel date. The pilot evidence is a dated snapshot.
+- For any proposed dispersed stay, record the exact designated or permitted site and the actual vehicle entry. Confirm whether Calico North or Calico South is intended.
+- Complete physical iPhone performance and physical Mac trackpad checks. Automated desktop Chrome, iPhone-profile WebKit and Lighthouse verified the code in commit `eb9abbf`. [Browser checks](https://github.com/prowebpromo/kamptrail/actions/runs/48173428971) · [Lighthouse](https://github.com/prowebpromo/kamptrail/actions/runs/48173428969)
