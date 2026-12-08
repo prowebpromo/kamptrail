@@ -5,6 +5,10 @@ on:
     paths:
       - .github/workflows/verify-hiking-browser.yml
       - scripts/acceptance/hiking-live-browser.js
+      - scripts/acceptance/hiking-phone-smoke.js
+      - scripts/acceptance/hiking-phone-server.js
+      - scripts/acceptance/hiking-phone.html
+      - scripts/acceptance/hiking-phone.js
 permissions:
   contents: read
 jobs:
@@ -23,6 +27,9 @@ jobs:
       - run: npm run build:search
       - name: Verify native cross-origin USGS fetch in the full app
         run: node scripts/acceptance/hiking-live-browser.js
+      - run: npm run build
+      - name: Check local phone harness on desktop without claiming a phone pass
+        run: node scripts/acceptance/hiking-phone-smoke.js
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:

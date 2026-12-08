@@ -116,7 +116,10 @@ async function main() {
         for (const radius of [5, 2]) {
           const startIndex = responses.length, requestIndex = requests.length, start = performance.now();
           if (radius === 5) {
-            await page.getByRole('checkbox', {name: 'Hiking trails near campground', exact: true}).check();
+            // Use the existing suite's native keyboard interaction for Leaflet's
+            // hover-sensitive layer menu, then confirm the enabled state.
+            await page.getByRole('checkbox', {name: 'Hiking trails near campground', exact: true}).press('Space');
+            await page.waitForFunction(() => KampTrailTrails.getStatus().enabled);
             await page.locator('#map').click({position: {x: 2, y: 40}});
           } else {
             const details = page.locator('.kt-trails-control details');
