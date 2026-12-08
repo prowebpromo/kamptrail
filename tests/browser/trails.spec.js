@@ -1,0 +1,104 @@
+const {test,expect}=require('@playwright/test');
+const fs=require('node:fs'),path=require('node:path');
+const {bindCampsiteFixture}=require('./helpers/campsite-fixture');
+test.use({serviceWorkers:'block'});
+const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=','base64');
+const FIX=path.join(__dirname,'../fixtures/trails');
+const cases=['upper-pines','wildwood','sand-flats-group'].map(key=>({key,meta:JSON.parse(fs.readFileSync(path.join(FIX,key+'-meta.json'))),data:JSON.parse(fs.readFileSync(path.join(FIX,key+'.geojson')))}));
+// Campground fixture geometry and properties are the repository's actual source records.
+const stateFiles=new Map();
+function campground(c){
+  const state=c.meta.campground.states[0];if(!stateFiles.has(state))stateFiles.set(state,JSON.parse(fs.readFileSync(path.join(__dirname,'../../data/campsites',state+'_merged.geojson'))));
+  const feature=stateFiles.get(state).features.find(f=>f.properties.id===c.meta.campground.id);if(!feature)throw Error('Actual campground source record missing: '+c.key);return feature;
+}
+const camps=cases.map(campground);
+async function setup(page,context,{key='wildwood',mode='normal',saved=true}={}){
+  const selected=cases.find(c=>c.key===key),calls=[],errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+  await page.route('https://partnerships.nationalmap.gov/**',async route=>{
+    const url=new URL(route.request().url());calls.push(url.toString());
+    if(mode==='error')return route.fulfill({status:503,body:'Unavailable'});
+    const lng=Number(url.searchParams.get('geometry').split(',')[0]);const c=cases.reduce((a,b)=>Math.abs(lng-a.meta.campground.lng)<Math.abs(lng-b.meta.campground.lng)?a:b);
+    if(url.searchParams.get('returnCountOnly')==='true')return route.fulfill({contentType:'application/json',body:JSON.stringify({count:mode==='empty'?0:mode==='dense'?1001:c.data.features.length})});
+    return route.fulfill({contentType:'application/geo+json',body:JSON.stringify(mode==='empty'?{type:'FeatureCollection',features:[]}:c.data)});
+  });
+  await bindCampsiteFixture(page,{states:['CA','NH','UT'],features:camps});
+  await page.route('**/data/campsites/*_merged.geojson',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({type:'FeatureCollection',features:camps})}));
+  await page.route('**/data/campsites/ridb-sites.json',r=>r.fulfill({contentType:'application/json',body:'{"version":1,"facilities":{}}'}));
+  await page.addInitScript(({camp,saved})=>{localStorage.setItem('kt_last_position',JSON.stringify({lat:camp.lat,lng:camp.lng,zoom:12}));if(saved)localStorage.setItem('kt_layers_v1',JSON.stringify({overlays:{'Hiking trails near campground':true}}));},{camp:selected.meta.campground,saved});
+  await page.goto('/');await page.evaluate(()=>window.KampTrailMapLoader.start());
+  await page.waitForFunction(id=>window.KampTrailTrails&&window.KampTrailData?.getCampsiteById(id),selected.meta.campground.id);
+  return {calls,errors,selected};
+}
+async function enable(page){
+  await page.getByRole('button',{name:'Map layers',exact:true}).press('Enter');
+  const box=page.getByRole('checkbox',{name:'Hiking trails near campground',exact:true});await expect(box).toBeVisible();await box.press('Space');await expect(page.getByRole('checkbox',{name:'Hiking trails near campground',exact:true,includeHidden:true})).toBeChecked();
+  await page.locator('#map').click({position:{x:2,y:40}});
+  await expect(page.locator('.leaflet-control-layers')).not.toHaveClass(/leaflet-control-layers-expanded/);
+}
+async function selectCamp(page,c){
+  // Open the actual catalogue popup without the unrelated marker-cluster focus fallback timer.
+  await page.evaluate(id=>{const site=KampTrailData.getCampsiteById(id),[lng,lat]=site.geometry.coordinates;map.closePopup();map.setView([lat,lng],14,{animate:false});L.popup({maxWidth:300,maxHeight:400}).setLatLng([lat,lng]).setContent(KampTrailData.popupHTML(site)).openOn(map);},c.meta.campground.id);
+  await expect(page.locator('.kt-site-popup[data-kt-place-id="'+c.meta.campground.id+'"]')).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().selectedId)).toBe(c.meta.campground.id);
+  // Existing map CSS hides upper-right controls while a campground popup is open.
+  await page.locator('.leaflet-popup').filter({has:page.locator('.kt-site-popup[data-kt-place-id="'+c.meta.campground.id+'"]')}).getByRole('button',{name:'Close popup',exact:true}).click();
+  await expect(page.locator('.kt-site-popup[data-kt-place-id="'+c.meta.campground.id+'"]')).toHaveCount(0);
+  // Move away from the popup close button, which can reveal the layer-picker hover target beneath it.
+  await page.locator('#map').click({position:{x:2,y:40}});
+  await expect(page.locator('.leaflet-control-layers')).not.toHaveClass(/leaflet-control-layers-expanded/);
+}
+async function expand(page){const details=page.locator('.kt-trails-control details');if(!await details.evaluate(e=>e.open))await details.locator('summary').click();}
+for(const viewport of [{name:'desktop',width:1440,height:1000},{name:'phone',width:390,height:844}]){
+  test(viewport.name+': defaults off despite saved true, all three actual agency areas render with native data and unrated difficulty',async({page,context})=>{
+    await page.setViewportSize(viewport);const s=await setup(page,context);
+    expect(s.calls).toHaveLength(0);expect(await page.evaluate(()=>KampTrailTrails.getStatus().enabled)).toBe(false);
+    await expect(page.locator('.kt-trails-control')).toHaveCount(0);
+    await enable(page);await expand(page);await expect(page.locator('.kt-trails-status')).toContainText('Select a campground');expect(s.calls).toHaveLength(0);
+    for(const c of cases){
+      await selectCamp(page,c);await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(c.meta.features);
+      await expand(page);const panel=page.locator('.kt-trails-control');await expect(panel).toContainText(c.meta.campground.name);
+      const rating=panel.locator('.kt-trail-rating');expect(await rating.allTextContents()).toEqual(Array(Math.min(30,c.meta.features)).fill('Not rated'));
+      await expect(page.locator('.leaflet-control-attribution')).toContainText('Data compiled by the U.S. Geological Survey');
+      await expect(panel).toContainText('Straight-line radius');await expect(panel).toContainText('Missing trails and hiking-use flags are unknown');
+      const before=s.calls.length;await expect(panel.locator('.kt-trail-list button').first()).toBeVisible();await panel.locator('.kt-trail-list button').first().press('Enter');const popup=page.locator('.kt-trail-popup');await expect(popup).toBeVisible();await expect(popup).toContainText('Difficulty: Not rated');await expect(popup).toContainText('Source provider:');await expect(popup).toContainText('Source published date:');await expect(popup.getByRole('link',{name:'USGS source record'})).toHaveAttribute('href',/^https:\/\/partnerships\.nationalmap\.gov\/arcgis\/rest\/services\/USGSTrails\/MapServer\/0\/query\?f=pjson&objectIds=/);
+      expect(s.calls.length).toBe(before);expect(await page.evaluate(()=>KampTrailTrails.getStatus().selectedId)).toBe(c.meta.campground.id);
+      await page.locator('.leaflet-popup').filter({has:popup}).getByRole('button',{name:'Close popup',exact:true}).click();await expect(popup).toHaveCount(0);
+      expect(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      expect(await panel.evaluate(e=>{const box=e.getBoundingClientRect(),details=e.querySelector('details').getBoundingClientRect(),style=getComputedStyle(e),map=document.getElementById('map').getBoundingClientRect();return box.bottom<=map.bottom+1&&(details.bottom<=box.bottom+1||['auto','scroll'].includes(style.overflowY));})).toBe(true);
+    }
+    await page.locator('.kt-trails-control').getByRole('button',{name:'Hide trails',exact:true}).click();
+    await expect(page.locator('.kt-trails-control')).toHaveCount(0);await expect(page.locator('.leaflet-control-attribution')).not.toContainText('Data compiled by the U.S. Geological Survey');
+    expect(await page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(0);const before=s.calls.length;await selectCamp(page,cases[1]);expect(s.calls.length).toBe(before);
+    await page.reload();await page.evaluate(()=>window.KampTrailMapLoader.start());await page.waitForFunction(()=>window.KampTrailTrails);expect(await page.evaluate(()=>KampTrailTrails.getStatus().enabled)).toBe(false);expect(s.calls.length).toBe(before);expect(s.errors).toEqual([]);
+  });
+}
+test('changing to two miles filters real segments without inventing ratings or hiding unrated nearby records',async({page,context})=>{
+  await setup(page,context);await selectCamp(page,cases[1]);await enable(page);await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(5);
+  await page.getByLabel('Trail search radius',{exact:true}).selectOption('2');await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().loading)).toBe(false);
+  // Every captured Wildwood segment is beyond 4.8 miles, so none is inside two miles.
+  expect(await page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(0);await expect(page.locator('.kt-trails-status')).toContainText('Coverage and hiking-use flags are incomplete');
+  await page.getByLabel('Trail search radius',{exact:true}).selectOption('5');await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(5);await expect(page.locator('.kt-trail-rating')).toHaveText(Array(5).fill('Not rated'));
+});
+for(const mode of ['error','empty','dense'])test(mode+': honest unknown status, no stale paths, retry remains available',async({page,context})=>{
+  const s=await setup(page,context,{mode});await selectCamp(page,cases[1]);await enable(page);await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().loading)).toBe(false);
+  await expect(page.locator('.kt-trails-status')).toContainText(mode==='empty'?'Coverage and hiking-use flags are incomplete':'could not load');
+  expect(await page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(0);await expect(page.getByRole('button',{name:'Retry trails',exact:true})).toBeEnabled();
+  if(mode==='dense'){await expect(page.locator('.kt-trails-status')).toContainText('Too many trail segments; choose 2 miles.');expect(s.calls.every(u=>new URL(u).searchParams.get('returnCountOnly')==='true')).toBe(true);}
+});
+test('changing campground or disabling the layer cancels work and prevents stale results and popups',async({page,context})=>{
+  const s=await setup(page,context);await selectCamp(page,cases[1]);await enable(page);await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(5);
+  await page.locator('.kt-trail-list button').first().press('Enter');await expect(page.locator('.kt-trail-popup')).toBeVisible();
+  // Delay only the first subsequent geometry response. The service fixtures themselves remain unmodified.
+  let release;const gate=new Promise(resolve=>{release=resolve;});let held=false;
+  await page.route('https://partnerships.nationalmap.gov/**',async route=>{
+    const u=new URL(route.request().url());if(u.searchParams.get('returnCountOnly')==='true')return route.fallback();
+    if(!held){held=true;await gate;try{return await route.fulfill({contentType:'application/geo+json',body:JSON.stringify(cases[0].data)});}catch{return;}}
+    return route.fallback();
+  });
+  await selectCamp(page,cases[0]);await expect.poll(()=>held).toBe(true);await expect(page.locator('.kt-trail-popup')).toHaveCount(0);expect(await page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(0);
+  await selectCamp(page,cases[2]);await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(50);release();
+  await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().selectedId)).toBe(cases[2].meta.campground.id);expect(await page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(50);
+  await page.getByRole('button',{name:'Hide trails',exact:true}).click();expect(await page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(0);expect(s.errors).toEqual([]);
+});
