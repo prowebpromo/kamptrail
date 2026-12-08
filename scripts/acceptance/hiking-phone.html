@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>KampTrail physical-phone acceptance</title>
+<style>body{font:16px/1.45 system-ui,sans-serif;margin:0;background:#f3f5f1;color:#163127}main{max-width:1000px;margin:auto;padding:16px}button,input,select,textarea{font:inherit;box-sizing:border-box;padding:10px;max-width:100%}button{cursor:pointer;min-height:44px;margin:4px}label{display:block;margin:12px 0}input[type=text],textarea{width:100%}fieldset{margin:16px 0;padding:12px}iframe{display:block;width:100%;height:88vh;min-height:520px;border:1px solid #5c7767;background:white}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:12px}small{display:block}#report{height:200px}.note{padding:12px;background:#fff2ce}dt{font-weight:bold}dd{margin:0 0 10px}select{display:block}</style>
+<main><h1>Physical-phone acceptance</h1>
+<p class="note">This is a local test of the unmerged built package. A desktop viewport is not a physical-phone result. Results stay in this page until you download or copy them.</p>
+<p id="revision">Reading package identity…</p>
+<fieldset><legend>Actual device</legend>
+<label><input id="physical" type="checkbox"> I am performing this test on a physical phone, not desktop emulation.</label>
+<label>Phone model and OS version, from the phone settings<input id="model" type="text" autocomplete="off"></label>
+<label>Network and power mode notes<input id="network-note" type="text" autocomplete="off" aria-describedby="network-help"></label><small id="network-help">For example, home Wi-Fi and Low Power Mode off. Do not enter a Wi-Fi password.</small>
+<label>Visit label<select id="visit"><option>Unknown cache state</option><option>First visit to this local test origin</option><option>Repeat visit</option></select></label>
+</fieldset>
+<button id="open" type="button" disabled>Load the built app</button><p id="status" role="status">Waiting for package identity.</p>
+<fieldset><legend>Place the map for a test</legend>
+<label>Actual catalogue record<select id="place"><option value="upper-pines">Upper Pines Campground, Yosemite</option><option value="wildwood">Wildwood Campground, White Mountain National Forest</option><option value="sand-flats">Sand Flats Recreation Area Group Campsites</option></select></label>
+<button id="prepare" type="button" disabled>Prepare selected campground</button>
+<small>This helper loads the real catalogue and opens its real campground popup. Helper actions do not count as touch-interaction passes. Then use the app’s own controls with your finger.</small>
+</fieldset>
+<iframe id="app" title="Unmodified built KampTrail application" src="about:blank"></iframe>
+<p>In the app, open Map layers and enable “Hiking trails near campground.” Observe the five-mile view, then change to two miles. Repeat for each campground. Do three visits per case when practical and label first/repeat visits accurately.</p>
+<fieldset id="checks"><legend>Manual checks, leave unrun until performed</legend></fieldset>
+<label>Observed delays, freezes, errors or other notes<textarea id="notes" rows="4"></textarea></label>
+<button id="snapshot" type="button">Record current state</button><button id="download" type="button">Download local JSON</button><button id="copy" type="button">Show JSON to copy</button>
+<pre id="summary">No observations yet.</pre><textarea id="report" aria-label="JSON result for manual copying" readonly hidden></textarea>
+<p>Timing includes instrumentation and this enclosing page. Frame gaps are sampled only with both documents foregrounded and at least half the app frame visible. A two-frame observation is an opportunity to paint, not a measured physical display time. Cross-origin resource sizes can be unavailable without Timing-Allow-Origin. Source-body bytes come from the app loader after its normal stream read, with no duplicate response read. This HTTP LAN check does not verify installed-PWA, HTTPS-only features or offline trail support.</p>
+</main><script src="/__qa__/hiking-phone.js"></script></html>
