@@ -4,8 +4,33 @@
   const cutoffSeconds = 1800;
   const reviewed = '2026-12-08';
   const conditions = 'https://www.nps.gov/yose/planyourvisit/conditions.htm';
+  const yosemiteFallsParking = {
+    accessId: 'yosemite-falls-day-use-parking',
+    parking: 'Yosemite Falls day-use parking',
+    seconds: 543.7,
+    roadMeters: 4616.9,
+    roadAccess: 'public',
+    note: 'Use the day-use lot and cross Northside Drive to the Camp 4 trailhead. The walk from parking is extra. Check parking hours and trail conditions.',
+    source: 'https://www.nps.gov/yose/planyourvisit/yosemitefallstrail.htm'
+  };
   const sites = {
     'osm:way:227298735': [
+      {
+        ...yosemiteFallsParking,
+        id: 'columbia-rock',
+        name: 'Columbia Rock',
+        hikeMiles: 2,
+        elevationGainFeet: 1000,
+        difficulty: 'Moderate'
+      },
+      {
+        ...yosemiteFallsParking,
+        id: 'top-of-yosemite-falls',
+        name: 'Top of Yosemite Falls',
+        hikeMiles: 7.2,
+        elevationGainFeet: 2700,
+        difficulty: 'Strenuous'
+      },
       {
         id: 'bridalveil-fall-main-parking',
         name: 'Bridalveil Fall Trail',
@@ -14,6 +39,8 @@
         roadMeters: 13124.3,
         roadAccess: 'public',
         hikeMiles: 0.5,
+        elevationGainFeet: 80,
+        approximateElevation: true,
         difficulty: 'Easy',
         note: 'A paved trail starts at the lot. Gate hours and parking availability need confirmation.',
         source: 'https://www.nps.gov/yose/planyourvisit/bridalveilfalltrail.htm'
@@ -26,6 +53,7 @@
         roadMeters: 50137.3,
         roadAccess: 'public',
         hikeMiles: 8.2,
+        elevationGainFeet: 2400,
         difficulty: 'Very challenging',
         note: 'Parking is near the trailhead. Check for road delays and available parking.',
         source: 'https://www.nps.gov/yose/planyourvisit/wawonahikes.htm'
@@ -63,7 +91,7 @@
     limitLabel.append(limit, ' ', t('Within 30 minutes by road'));
     const difficultyLabel = element('label', t('Hike difficulty'));
     const difficulty = element('select');
-    for (const value of ['', 'Easy', 'Very challenging']) {
+    for (const value of ['', ...new Set(Object.values(sites).flat().map(record => record.difficulty))]) {
       const option = element('option', t(value || 'All difficulty levels'));
       option.value = value;
       difficulty.append(option);
@@ -92,13 +120,22 @@
       note.hidden = date.hidden = conditionsLink.hidden = records === null;
       for (const record of records ?? []) {
         const item = element('li');
-        const link = element('a', record.name);
+        const details = element('details');
+        details.append(element('summary', record.name));
+        const link = element('a', t('National Park Service hike details'));
         link.href = record.source;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
         const minutes = Math.round(record.seconds / 60);
         const duration = minutes === 30 && !withinThirtyMinutes(record) ? '>30' : '≈' + minutes;
         const timing = element('p', duration + ' ' + t('min by road to') + ' ' + record.parking);
         const hike = element('p', t(record.difficulty) + ' · ' + number(record.hikeMiles) + ' ' + t('mi round trip') + ' · ' + t('National Park Service'));
-        item.append(link, timing, hike, element('p', t(record.note)));
+        if (Number.isFinite(record.elevationGainFeet)) {
+          const gain = (record.approximateElevation ? '≈' : '') + number(record.elevationGainFeet);
+          details.append(element('p', gain + ' ' + t('ft elevation gain')));
+        }
+        details.append(element('p', t(record.note)), link);
+        item.append(timing, hike, details);
         results.append(item);
       }
     }

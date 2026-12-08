@@ -27,7 +27,7 @@
     for(const feature of result.features.slice(0,30)){
       const item=el('li'),button=el('button',name(feature));button.type='button';button.setAttribute('aria-label',t('Open trail segment {name}',{name:name(feature)}));button.onclick=()=>{const layer=byFeature.get(feature);if(layer){layer.openPopup();const bounds=layer.getBounds();if(bounds.isValid()&&!st.map.getBounds().contains(bounds.getCenter()))st.map.panTo(bounds.getCenter());}};item.append(button,el('span',t('Not rated'),'kt-trail-rating'));st.list.append(item);
     }
-    st.listNote.textContent=result.features.length>30?t('First 30 of {count} source segments listed. All returned segments are drawn.',{count:result.features.length}):'';
+    st.listNote.textContent=result.features.length>30?t('First 30 of {count} source segments. All returned segments are drawn.',{count:result.features.length}):'';
     status(result.features.length?t('{count} source-reported hiking segments within {radius} miles. Difficulty: Not rated.',{count:result.features.length,radius:st.radius}):t('No source-reported hiking segments returned. Coverage and hiking-use flags are incomplete; nearby trails may be missing.'));
     if(st.retrieved)st.retrieved.textContent=t('Retrieved: {date}',{date:result.retrievedAt});
   }
@@ -65,7 +65,14 @@
       body.append(el('p',t('Only source-reported hiking uses are shown. Missing trails and hiking-use flags are unknown. All difficulty ratings are Not rated.'),'kt-fine'));
       const actions=el('div',undefined,'kt-trails-actions');st.retry=el('button',t('Retry trails'));st.retry.type='button';st.retry.onclick=refresh;const hide=el('button',t('Hide trails'));hide.type='button';hide.onclick=()=>st.map.removeLayer(st.group);actions.append(st.retry,hide);body.append(actions);
       st.drivePilot=global.KampTrailTrailDriveTimes?.createPanel();if(st.drivePilot)body.append(st.drivePilot.element);
-      st.list=el('ol',undefined,'kt-trail-list');st.list.setAttribute('aria-label',t('Nearby hiking trail segments'));st.listNote=el('p',undefined,'kt-fine');st.retrieved=el('p',undefined,'kt-trails-retrieved kt-fine');body.append(st.list,st.listNote,st.retrieved);
+      st.list=el('ol',undefined,'kt-trail-list');st.list.setAttribute('aria-label',t('Nearby hiking trail segments'));st.listNote=el('p',undefined,'kt-fine');st.retrieved=el('p',undefined,'kt-trails-retrieved kt-fine');
+      if(st.drivePilot){
+        const label=el('label'),include=el('input');
+        include.type='checkbox';include.checked=true;
+        include.onchange=()=>{st.list.hidden=st.listNote.hidden=!include.checked;};
+        label.append(include,' ',t('List nearby unrated trail segments'));body.append(label);
+      }
+      body.append(st.list,st.listNote,st.retrieved);
       const credit=el('p',undefined,'kt-trails-credit kt-fine'),a=el('a',t('Data compiled by the U.S. Geological Survey'));a.href=SOURCE;a.target='_blank';a.rel='noopener noreferrer';credit.append(a);body.append(credit);details.append(body);box.append(details);L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);st.box=box;selectedText();return box;
     };return control;
   }

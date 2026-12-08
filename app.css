@@ -544,3 +544,6 @@ body{height:auto;min-height:100%;padding:18px 16px 0;background:#eaf0e7}
 .kt-trail-drive-pilot input[type=checkbox]{vertical-align:middle}
 .kt-trail-drive-pilot ul{padding-inline-start:18px}
 .kt-trail-drive-pilot p{margin:4px 0}
+
+.kt-trail-drive-pilot li details{margin-block:4px 10px}
+.kt-trails-control [hidden]{display:none}

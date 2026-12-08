@@ -1,6 +1,6 @@
 # 30-minute hiking drive-time pilot
 
-On December 8, 2026, two car-route probes from Upper Pines reached independently reviewed parking driveways on opposite sides of the 30-minute cutoff. These are static model estimates for an unhitched pickup with access open. The timed probes did not measure traffic, live accessibility, parking wait or walking time. [Route evidence](evidence/drive-time-pilot.json)
+On December 8, 2026, three car-route probes from Upper Pines reached independently reviewed parking driveways on opposite sides of the 30-minute cutoff. These are static model estimates for an unhitched pickup with access open. The timed probes did not measure traffic, live accessibility, parking wait or walking time. [Route evidence](evidence/drive-time-pilot.json)
 
 ## Test the trip campers described
 
@@ -11,11 +11,12 @@ Leave the fifth wheel at a campground that fits the rig, then drive the unhitche
 | Parking access from Upper Pines | Raw duration | Road distance | Cutoff result when access is open |
 | --- | ---: | ---: | --- |
 | Bridalveil Fall main parking | 1,210.7 seconds | 13,124.3 m | Within 30 minutes |
+| Yosemite Falls day-use parking | 543.7 seconds | 4,616.9 m | Within 30 minutes |
 | Chilnualna Falls parking, Wawona | 3,749.2 seconds | 50,137.3 m | Outside 30 minutes |
 
 The NPS Pines map and NPS Public Roads show the campground driveway at Happy Isles Loop Road. The NPS and OpenStreetMap junctions are about 3 meters apart. The route starts about 14 meters inside the campground-side connection so it snaps to the campground driveway. The FOSSGIS OSRM response reported zero offset for both inputs in each route. The stored geometry and steps show the shared departure via Happy Isles Loop Road, the one-way valley approach and the turn into each distinct parking driveway. For Chilnualna Falls, the agency's general estimate of an hour between Yosemite Valley and the Wawona area is consistent with the observed model result. [NPS Pines map](https://www.nps.gov/yose/planyourvisit/images/pinescombined.jpg) · [NPS Public Roads](https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_Roads_Geographic/FeatureServer/0) · [NPS Wawona area](https://www.nps.gov/yose/planyourvisit/wawonahikes.htm)
 
-The NPS road status page, updated December 4, listed Yosemite Valley roads and Wawona Road open, Upper Pines open by reservation, and the trail to the top of Chilnualna Falls reopened. It also lists weekday work delays at El Capitan Bridge. NPS says Bridalveil Fall can be reached year-round, but the mapped parking driveway has a gate with no operator hours established in this review. Live access and lot capacity were unverified for both lots. Keep these estimates conditional on access being open, and defer to operator information for date-specific access. [NPS Current Conditions](https://www.nps.gov/yose/planyourvisit/conditions.htm) · [NPS Bridalveil Fall Trailhead](https://www.nps.gov/places/000/bridalveil-fall-trailhead.htm)
+The NPS road status page, updated December 4, listed Yosemite Valley roads and Wawona Road open, Upper Pines open by reservation, and the trail to the top of Chilnualna Falls reopened. It also lists weekday work delays at El Capitan Bridge. NPS says Bridalveil Fall can be reached year-round, but the mapped parking driveway has a gate with no operator hours established in this review. Live access and lot capacity were unverified for all lots. Keep these estimates conditional on access being open, and defer to operator information for date-specific access. [NPS Current Conditions](https://www.nps.gov/yose/planyourvisit/conditions.htm) · [NPS Bridalveil Fall Trailhead](https://www.nps.gov/places/000/bridalveil-fall-trailhead.htm)
 
 ## Source-reviewed access points
 
@@ -53,4 +54,6 @@ The route probes cover both sides of the cutoff. A second review of the coordina
 
 On the separate pilot branch, start the local app and open `/?source=pwa&trail-drive-time=pilot`. Select Upper Pines Campground, close the campground popup, enable the hiking layer, and open the hiking panel. The pilot defaults to destinations within 30 minutes by road. Clear that filter to see the over-cutoff example. The difficulty filter uses National Park Service descriptions of complete hikes. Individual USGS segments keep their existing unrated status.
 
-The controls read a local snapshot. Filter changes make no route requests. The pilot is limited to the two reviewed Upper Pines destinations, and the app shows the source and conditions links for the hike and drive. This branch is for review before any rollout.
+The controls read a local snapshot. Filter changes make no route requests. The pilot covers three reviewed parking destinations from Upper Pines and four hikes. Columbia Rock and Top of Yosemite Falls share a verified Yosemite Falls day-use approach. The hike distances exclude the walk from that lot. See the [NPS hike descriptions](https://www.nps.gov/yose/planyourvisit/yosemitefallstrail.htm) and [parking listing](https://www.nps.gov/places/000/yosemite-falls-parking.htm). This branch is for review before any rollout.
+
+Choose **My rig** to set the campsite fit length and apply the profile before selecting a campground. Result cards distinguish reported fit from undocumented fit. Exact site fit still depends on the site record. Open a reviewed hike for its source, elevation gain and parking notes. **List nearby unrated trail segments** controls the separate USGS segment list. Difficulty and drive-time filters apply to the reviewed hikes, while the purple overlay remains a geographic view.

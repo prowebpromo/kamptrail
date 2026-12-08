@@ -51,7 +51,7 @@ async function selectCamp(page,c){
   await expect(page.locator('.kt-trail-popup')).toHaveCount(0);
   await expect(page.locator('.leaflet-control-layers')).not.toHaveClass(/leaflet-control-layers-expanded/);
 }
-async function expand(page){const details=page.locator('.kt-trails-control details');if(!await details.evaluate(e=>e.open))await details.locator('summary').click();}
+async function expand(page){const details=page.locator('.kt-trails-control > details');if(!await details.evaluate(e=>e.open))await details.locator(':scope > summary').click();}
 for(const viewport of [{name:'desktop',width:1440,height:1000},{name:'phone',width:390,height:844}]){
   test(viewport.name+': defaults off despite saved true, all three actual agency areas render with native data and unrated difficulty',async({page,context})=>{
     await page.setViewportSize(viewport);const s=await setup(page,context);
@@ -125,15 +125,50 @@ test('Yosemite pilot combines drive and source difficulty filters without routin
   const externalRoutes=[];
   await page.route('**/api/route.php*',async route=>{externalRoutes.push(route.request().url());await route.abort();});
   await setup(page,context,{key:'upper-pines',launchPath:'/?trail-drive-time=pilot'});
-  await selectCamp(page,cases[0]);
+  await page.getByRole('button',{name:'My rig',exact:true}).click();
+  await page.locator('#kt-rig-name').fill('Fifth-wheel test rig');
+  await page.locator('#kt-rig-campsiteFitLengthMm').fill('30');
+  await page.getByRole('button',{name:'Save profile',exact:true}).click();
+  await page.locator('#kt-rig-use').check();
+  await page.getByRole('button',{name:'Close rig profile',exact:true}).click();
+  const campCard=page.locator('.site-card').filter({has:page.getByRole('heading',{name:'Upper Pines Campground',exact:true})});
+  await expect(campCard).toHaveCount(0);
+  const results=page.locator('#results');
+  if(!await results.isVisible())await page.locator('#results-toggle').click();
+  await page.getByRole('button',{name:'Include them, labeled',exact:true}).click();
+  await expect(campCard).toContainText('RV fit not documented');
+  await campCard.getByRole('button',{name:'View on map'}).click();
+  const popup=page.locator('.leaflet-popup').filter({has:page.locator('.kt-site-popup[data-kt-place-id="'+cases[0].meta.campground.id+'"]')});
+  await expect(popup).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().selectedId)).toBe(cases[0].meta.campground.id);
+  await popup.getByRole('button',{name:'Close popup',exact:true}).click();
+  await page.locator('#map').hover({position:{x:2,y:40}});
   await enable(page);
   const pilot=page.locator('.kt-trail-drive-pilot');
-  await expect(pilot.getByRole('link',{name:'Bridalveil Fall Trail'})).toBeVisible();
-  await expect(pilot.getByRole('link',{name:'Chilnualna Falls'})).toHaveCount(0);
+  const bridalveil=pilot.locator('details').filter({has:pilot.getByText('Bridalveil Fall Trail',{exact:true})});
+  await bridalveil.locator('summary').click();
+  await expect(bridalveil).toContainText('80 ft elevation gain');
+  await expect(bridalveil.getByRole('link',{name:'National Park Service hike details'})).toBeVisible();
+  await expect(pilot.getByText('Chilnualna Falls',{exact:true})).toHaveCount(0);
+  const unrated=page.getByLabel('List nearby unrated trail segments');
+  const segments=page.getByRole('list',{name:'Nearby hiking trail segments'});
+  await expect(unrated).toBeChecked();
+  await expect(segments).toBeVisible();
+  const drawn=await page.evaluate(()=>KampTrailTrails.getStatus().count);
+  await unrated.uncheck();
+  await expect(segments).toBeHidden();
+  expect(await page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(drawn);
+  await unrated.check();
+  await expect(segments).toBeVisible();
+  await pilot.getByLabel('Hike difficulty').selectOption('Moderate');
+  await expect(pilot.getByText('Columbia Rock',{exact:true})).toBeVisible();
+  await expect(pilot.getByText('Top of Yosemite Falls',{exact:true})).toHaveCount(0);
   await pilot.getByLabel('Within 30 minutes by road').uncheck();
   await pilot.getByLabel('Hike difficulty').selectOption('Very challenging');
-  await expect(pilot.getByRole('link',{name:'Chilnualna Falls'})).toBeVisible();
-  await expect(pilot.getByRole('link',{name:'Bridalveil Fall Trail'})).toHaveCount(0);
+  const chilnualna=pilot.locator('details').filter({has:pilot.getByText('Chilnualna Falls',{exact:true})});
+  await chilnualna.locator('summary').click();
+  await expect(chilnualna).toContainText('2,400 ft elevation gain');
+  await expect(pilot.getByText('Bridalveil Fall Trail',{exact:true})).toHaveCount(0);
   await selectCamp(page,cases[1]);
   await expect(pilot).toContainText('Drive-time estimates are available for Upper Pines Campground');
   await expect(pilot.getByLabel('Hike difficulty')).toBeHidden();
