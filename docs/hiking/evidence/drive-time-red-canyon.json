@@ -1,0 +1,314 @@
+{
+  "reviewedOn": "2026-12-08",
+  "scope": "Internal static car-routing evidence for Red Canyon in Dixie National Forest near Bryce Canyon. Coordinates are WGS84 longitude then latitude.",
+  "cutoffSeconds": 1800,
+  "probePolicy": "Two direct route requests per the light-use FOSSGIS policy. No bulk precomputation or production routing traffic.",
+  "policyUrl": "https://routing.openstreetmap.de/about.html",
+  "routerAttribution": "FOSSGIS OSRM car routing and OpenStreetMap contributors",
+  "fixMapUrl": "https://www.openstreetmap.org/fixthemap",
+  "sources": {
+    "campgroundOperatorPage": "https://www.fs.usda.gov/r04/dixie/recreation/red-canyon-campground",
+    "campgroundMap": "https://www.fs.usda.gov/media/107001",
+    "recreationGovFacility": "https://www.recreation.gov/camping/campgrounds/10404030",
+    "visitorCenterOperatorPage": "https://www.fs.usda.gov/r04/dixie/recreation/red-canyon-visitor-center",
+    "trailPublication": {
+      "title": "Red Canyon Trails, Powell Ranger District, Dixie National Forest",
+      "publisher": "USDA Forest Service",
+      "publishedEdition": "2004 PDF metadata",
+      "url": "https://www.roadtrippin.fr/utah/red-canyon/carte-randonnees-red-canyon.pdf",
+      "limits": "Third-party copy of Forest Service publication. Used for historic trail layout, length and difficulty. Verify current access using the operator pages."
+    },
+    "forestAlerts": "https://www.fs.usda.gov/r04/dixie/alerts",
+    "stateRoadStatus": "https://www.udottraffic.utah.gov/"
+  },
+  "operatorConditions": {
+    "originStatus": "closed",
+    "visitorCenterStatus": "closed",
+    "originSeason": "Late April to early October, per the operator campground page.",
+    "observed": "The Forest Service marks the campground and visitor center Site Closed. Availability of the visitor center lot independent of the center was not confirmed. No lot-specific live status was verified for Losee Canyon.",
+    "limits": "Both static driving estimates are held as seasonal evidence. Surface condition, snow, gate state, parking, temporary access restrictions, live travel time and case-specific rig fit remain unknown."
+  },
+  "origin": {
+    "name": "Red Canyon Campground",
+    "operator": "USDA Forest Service, Dixie National Forest",
+    "catalogId": "osm:way:174308605",
+    "catalogPoint": [
+      -112.310859,
+      37.7431926
+    ],
+    "operatorPoint": [
+      -112.310662,
+      37.744036
+    ],
+    "requestedLocation": [
+      -112.3106376,
+      37.7439685
+    ],
+    "operatorInfo": "https://www.fs.usda.gov/r04/dixie/recreation/red-canyon-campground",
+    "osmDrivewayPoint": "https://www.openstreetmap.org/node/83117458",
+    "osmEntranceJunction": "https://www.openstreetmap.org/node/83117456",
+    "osmDriveway": "https://www.openstreetmap.org/way/10102013",
+    "osmGate": "https://www.openstreetmap.org/node/14062509984",
+    "identityReview": "The campground boundary, official map and official coordinates agree with the public entrance on the south side of UT-12. The route begins on the campground driveway on the highway side of the mapped seasonal gate, about 8 m from the operator pin and 18 m from UT-12. This route point is about 5 m outside the gate, so the model does not test traversing the campground gate.",
+    "unresolvedCatalogMatch": {
+      "id": "usfs:24944",
+      "point": [
+        -112.300189,
+        37.73348
+      ],
+      "reason": "Same-name record about 1.5 km southeast of the official entrance, outside the mapped campground. Its relationship to the operationally verified campground requires an identity correction. The Ashley National Forest Red Canyon listings and Red Canyon RV Park are separate properties."
+    }
+  },
+  "destinations": [
+    {
+      "id": "red-canyon-visitor-center-parking",
+      "name": "Red Canyon Visitor Center parking",
+      "requestedLocation": [
+        -112.3192148,
+        37.7458408
+      ],
+      "operatorInfo": "https://www.fs.usda.gov/r04/dixie/recreation/red-canyon-visitor-center",
+      "operatorTrailPublication": "https://www.roadtrippin.fr/utah/red-canyon/carte-randonnees-red-canyon.pdf",
+      "osmLot": "https://www.openstreetmap.org/way/456149024",
+      "osmDriveway": "https://www.openstreetmap.org/way/129848560",
+      "osmLotPoint": "https://www.openstreetmap.org/node/1431931291",
+      "accessReview": "The Forest Service lists parking at the visitor center. Its trail brochure directs Birdseye hikers from the center. The model turns from UT-12 into the connected mapped parking aisle. The visitor center is currently listed closed. Independent lot access was not established, so the static route applies only when parking and the campground are open.",
+      "walkNotes": "Use the signed footpath from the visitor center to Birdseye Trail. Access walking and parking time are excluded.",
+      "hike": {
+        "name": "Birdseye Trail",
+        "difficulty": "moderate",
+        "distanceMiles": 0.7,
+        "distanceBasis": "trail length in the Forest Service brochure, not a full parking-to-parking hike distance",
+        "elevationGainFeet": null
+      },
+      "route": {
+        "eligibilityWhenOpen": "within-cutoff",
+        "currentEligibility": "held-seasonal-origin-closed",
+        "retrievedAt": "2026-12-08T22:06:23.704742+00:00",
+        "requestUrl": "https://routing.openstreetmap.de/routed-car/route/v1/driving/-112.3106376,37.7439685;-112.3192148,37.7458408?overview=full&geometries=geojson&steps=true&alternatives=false&radiuses=15%3B15",
+        "responseSha256": "fb76fc2afa6e1c1d70d5729332fadb51becb18fd6430f8742a474ffb2252be46",
+        "roadGraphDate": null,
+        "durationSeconds": 73.2,
+        "distanceMeters": 900.6,
+        "waypoints": [
+          {
+            "name": "",
+            "location": [
+              -112.310638,
+              37.743969
+            ],
+            "distance": 0
+          },
+          {
+            "name": "",
+            "location": [
+              -112.319215,
+              37.745841
+            ],
+            "distance": 0
+          }
+        ],
+        "steps": [
+          {
+            "name": "",
+            "ref": null,
+            "type": "depart",
+            "location": [
+              -112.310638,
+              37.743969
+            ],
+            "distanceMeters": 17.6
+          },
+          {
+            "name": "A Journey Through Time Scenic Byway",
+            "ref": "SR 12",
+            "type": "turn",
+            "location": [
+              -112.310585,
+              37.744122
+            ],
+            "distanceMeters": 837.7
+          },
+          {
+            "name": "",
+            "ref": null,
+            "type": "turn",
+            "location": [
+              -112.319521,
+              37.745513
+            ],
+            "distanceMeters": 45.3
+          },
+          {
+            "name": "",
+            "ref": null,
+            "type": "arrive",
+            "location": [
+              -112.319215,
+              37.745841
+            ],
+            "distanceMeters": 0
+          }
+        ],
+        "geometry": {
+          "coordinates": [
+            [-112.310638,37.743969],[-112.310585,37.744122],[-112.311108,37.744326],[-112.311897,37.744652],[-112.31239,37.744737],[-112.312832,37.744756],[-112.313307,37.744671],[-112.314174,37.744479],
+            [-112.314636,37.744397],[-112.314975,37.744359],[-112.315325,37.744345],[-112.315979,37.744346],[-112.316604,37.744412],[-112.317337,37.744592],[-112.318228,37.7449],[-112.318863,37.745192],
+            [-112.319104,37.745302],[-112.319521,37.745513],[-112.319374,37.74567],[-112.319215,37.745841]
+          ],
+          "type": "LineString"
+        }
+      }
+    },
+    {
+      "id": "losee-canyon-trailhead-parking",
+      "name": "Losee Canyon Trailhead parking",
+      "requestedLocation": [
+        -112.3337044,
+        37.7697098
+      ],
+      "operatorTrailPublication": "https://www.roadtrippin.fr/utah/red-canyon/carte-randonnees-red-canyon.pdf",
+      "osmApproachRoad": "https://www.openstreetmap.org/way/125205966",
+      "osmParkingAisle": "https://www.openstreetmap.org/way/442599583",
+      "osmLotPoint": "https://www.openstreetmap.org/node/12056649292",
+      "osmTrail": "https://www.openstreetmap.org/way/121547829",
+      "accessReview": "The Forest Service brochure shows a designated trailhead at the end of the east spur from Losee Canyon Road. The driving route turns off UT-12, follows about 3.3 km of unpaved road labeled BLM 1700 in OpenStreetMap, then reaches the signed trailhead on its mapped parking aisle, separately from the foot-trail geometry. Route availability in wet weather or winter and live parking access are unverified. The currently closed campground cannot be used as an origin.",
+      "walkNotes": "Start at Losee Canyon Trailhead and follow the trail upstream to the Cassidy Trail junction. Turn back there for the out-and-back described below.",
+      "hike": {
+        "name": "Losee Canyon Trail",
+        "difficulty": "moderate",
+        "distanceMiles": 5.8,
+        "distanceBasis": "calculated out and back, twice the 2.9-mile trail length published by the Forest Service",
+        "elevationGainFeet": null
+      },
+      "route": {
+        "eligibilityWhenOpen": "within-cutoff",
+        "currentEligibility": "held-seasonal-origin-closed",
+        "retrievedAt": "2026-12-08T22:06:28.846645+00:00",
+        "requestUrl": "https://routing.openstreetmap.de/routed-car/route/v1/driving/-112.3106376,37.7439685;-112.3337044,37.7697098?overview=full&geometries=geojson&steps=true&alternatives=false&radiuses=15%3B15",
+        "responseSha256": "446b24528e42af5bb8b5e0eba582d91f909889877b8f52f6daf75f049c2b609c",
+        "roadGraphDate": null,
+        "durationSeconds": 680,
+        "distanceMeters": 6418.6,
+        "waypoints": [
+          {
+            "name": "",
+            "location": [
+              -112.310638,
+              37.743969
+            ],
+            "distance": 0
+          },
+          {
+            "name": "",
+            "location": [
+              -112.333704,
+              37.76971
+            ],
+            "distance": 0
+          }
+        ],
+        "steps": [
+          {
+            "name": "",
+            "ref": null,
+            "type": "depart",
+            "location": [
+              -112.310638,
+              37.743969
+            ],
+            "distanceMeters": 17.6
+          },
+          {
+            "name": "A Journey Through Time Scenic Byway",
+            "ref": "SR 12",
+            "type": "turn",
+            "location": [
+              -112.310585,
+              37.744122
+            ],
+            "distanceMeters": 3045.3
+          },
+          {
+            "name": "",
+            "ref": "BLM 1700",
+            "type": "turn",
+            "location": [
+              -112.341723,
+              37.745024
+            ],
+            "distanceMeters": 3274.5
+          },
+          {
+            "name": "",
+            "ref": null,
+            "type": "continue",
+            "location": [
+              -112.334617,
+              37.769784
+            ],
+            "distanceMeters": 81.2
+          },
+          {
+            "name": "",
+            "ref": null,
+            "type": "arrive",
+            "location": [
+              -112.333704,
+              37.76971
+            ],
+            "distanceMeters": 0
+          }
+        ],
+        "geometry": {
+          "coordinates": [
+            [-112.310638,37.743969],[-112.310585,37.744122],[-112.311108,37.744326],[-112.311897,37.744652],[-112.31239,37.744737],[-112.312832,37.744756],[-112.313307,37.744671],[-112.314174,37.744479],
+            [-112.314636,37.744397],[-112.314975,37.744359],[-112.315325,37.744345],[-112.315979,37.744346],[-112.316604,37.744412],[-112.317337,37.744592],[-112.318228,37.7449],[-112.318863,37.745192],
+            [-112.319104,37.745302],[-112.319521,37.745513],[-112.319984,37.745808],[-112.320244,37.745973],[-112.320358,37.746045],[-112.320886,37.746432],[-112.320913,37.746451],[-112.321188,37.746648],
+            [-112.321214,37.746665],[-112.321403,37.746794],[-112.321581,37.746896],[-112.321604,37.746909],[-112.321807,37.747027],[-112.32185,37.747046],[-112.321923,37.747079],[-112.322331,37.74722],
+            [-112.322732,37.747306],[-112.323161,37.747349],[-112.323578,37.747345],[-112.323976,37.747277],[-112.324381,37.747178],[-112.324845,37.746993],[-112.325279,37.746768],[-112.325791,37.746432],
+            [-112.326042,37.746238],[-112.326277,37.746034],[-112.326438,37.745854],[-112.326718,37.745524],[-112.326829,37.745379],[-112.327062,37.745075],[-112.327263,37.744844],[-112.327344,37.744761],
+            [-112.32744,37.744674],[-112.327587,37.74457],[-112.32774,37.744486],[-112.327883,37.744416],[-112.328071,37.744344],[-112.328373,37.744257],[-112.328727,37.744178],[-112.329149,37.744097],
+            [-112.329484,37.744035],[-112.330392,37.743854],[-112.331,37.743746],[-112.331747,37.743599],[-112.332719,37.743409],[-112.333116,37.743342],[-112.333515,37.74329],[-112.333923,37.743264],
+            [-112.334175,37.743268],[-112.334463,37.743281],[-112.334795,37.743306],[-112.335129,37.743353],[-112.335492,37.743431],[-112.336187,37.743616],[-112.336818,37.74379],[-112.339248,37.744455],
+            [-112.340048,37.74469],[-112.341723,37.745024],[-112.341677,37.745173],[-112.341597,37.745435],[-112.341912,37.745949],[-112.341981,37.746252],[-112.341919,37.747659],[-112.34189,37.748835],
+            [-112.341891,37.749092],[-112.341817,37.750208],[-112.341707,37.752317],[-112.341791,37.752493],[-112.341945,37.752617],[-112.342533,37.753019],[-112.342734,37.753198],[-112.342957,37.753715],
+            [-112.343001,37.754064],[-112.34288,37.754431],[-112.342599,37.754732],[-112.341524,37.755538],[-112.341166,37.755636],[-112.340138,37.755727],[-112.339741,37.755873],[-112.339252,37.75611],
+            [-112.338894,37.756159],[-112.337881,37.756084],[-112.337162,37.756049],[-112.336782,37.756116],[-112.336559,37.756306],[-112.336398,37.75661],[-112.335616,37.758444],[-112.335536,37.758802],
+            [-112.335262,37.760415],[-112.335061,37.761229],[-112.335035,37.761815],[-112.335031,37.761896],[-112.335006,37.762615],[-112.335276,37.764597],[-112.335258,37.765582],[-112.335419,37.766174],
+            [-112.335718,37.767069],[-112.335733,37.767589],[-112.335664,37.768049],[-112.335448,37.768791],[-112.335234,37.769007],[-112.335163,37.76908],[-112.334922,37.769314],[-112.334741,37.769564],
+            [-112.334617,37.769784],[-112.334461,37.769773],[-112.334323,37.769759],[-112.334147,37.769757],[-112.333829,37.769738],[-112.333753,37.769726],[-112.333704,37.76971]
+          ],
+          "type": "LineString"
+        }
+      }
+    }
+  ],
+  "walkFromCamp": [
+    {
+      "id": "golden-wall-buckhorn-from-camp",
+      "name": "Golden Wall via Buckhorn",
+      "operatorInfo": "https://www.fs.usda.gov/r04/dixie/recreation/red-canyon-campground",
+      "start": "Buckhorn Trailhead inside Red Canyon Campground, near site 23. Forecast or temporary restrictions can affect access.",
+      "accessMode": "walk-from-camp",
+      "accessStatus": "seasonal-origin-closed",
+      "distanceMiles": 5,
+      "distanceBasis": "round trip on the campground route described by the Forest Service",
+      "elevationGainFeet": null,
+      "difficultyNote": "The older Forest Service brochure rates the separate Golden Wall segment moderate to strenuous and lists 2.8 miles. The current campground page gives 5 miles for the Buckhorn–Golden Wall hike. Do not combine those distances or attach a standalone-segment difficulty to the entire hike.",
+      "otherAccessNote": "The brochure places the standalone Golden Wall Trail start west of the visitor center along UT-12. The visitor center is listed closed, and a live signed connection or public fallback parking for this option was not verified during the drive review."
+    }
+  ],
+  "unresolvedExamples": [
+    {
+      "description": "Unnamed or dispersed camping near Bryce",
+      "status": "insufficient-location-and-access-evidence",
+      "requirements": [
+        "Exact site name or coordinates",
+        "Responsible agency and legal camping/access evidence",
+        "Verified vehicle approach and trail parking"
+      ],
+      "handling": "No location, estimate or permission inferred from proximity or a mapped pullout."
+    }
+  ]
+}
