@@ -12,7 +12,7 @@ function campground(c){
   const feature=stateFiles.get(state).features.find(f=>f.properties.id===c.meta.campground.id);if(!feature)throw Error('Actual campground source record missing: '+c.key);return feature;
 }
 const camps=cases.map(campground);
-async function setup(page,context,{key='wildwood',mode='normal',saved=true,launchPath='/'}={}){
+async function setup(page,context,{key='wildwood',mode='normal',saved=true,launchPath='/',additional=[]}={}){
   const selected=cases.find(c=>c.key===key),calls=[],errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
@@ -23,8 +23,9 @@ async function setup(page,context,{key='wildwood',mode='normal',saved=true,launc
     if(url.searchParams.get('returnCountOnly')==='true')return route.fulfill({contentType:'application/json',body:JSON.stringify({count:mode==='empty'?0:mode==='dense'?1001:c.data.features.length})});
     return route.fulfill({contentType:'application/geo+json',body:JSON.stringify(mode==='empty'?{type:'FeatureCollection',features:[]}:c.data)});
   });
-  await bindCampsiteFixture(page,{states:['CA','NH','UT'],features:camps});
-  await page.route('**/data/campsites/*_merged.geojson',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({type:'FeatureCollection',features:camps})}));
+  const fixtures = camps.concat(additional.map(campground));
+  await bindCampsiteFixture(page,{states:['CA','NH','UT'],features:fixtures});
+  await page.route('**/data/campsites/*_merged.geojson',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({type:'FeatureCollection',features:fixtures})}));
   await page.route('**/data/campsites/ridb-sites.json',r=>r.fulfill({contentType:'application/json',body:'{"version":1,"facilities":{}}'}));
   await page.addInitScript(({camp,saved})=>{localStorage.setItem('kt_last_position',JSON.stringify({lat:camp.lat,lng:camp.lng,zoom:12}));if(saved)localStorage.setItem('kt_layers_v1',JSON.stringify({overlays:{'Hiking trails near campground':true}}));},{camp:selected.meta.campground,saved});
   await page.goto(launchPath);await page.evaluate(()=>window.KampTrailMapLoader.start());
@@ -184,4 +185,32 @@ test('Yosemite pilot combines drive and source difficulty filters without routin
   await expect(pilot).toContainText('No reviewed drive-time estimates for this campground.');
   await expect(pilot.getByLabel('Hike difficulty')).toBeHidden();
   expect(externalRoutes).toHaveLength(0);
+});
+
+
+test('Horsethief pilot combines flexible budgets and unrated hikes without qualifying closed access', async ({page,context}) => {
+  const utahCamp = id => ({meta:{campground:{id,states:['UT']}}});
+  const horsethief = utahCamp('osm:relation:17579544');
+  const redCanyon = utahCamp('osm:way:174308605');
+  await setup(page,context,{key:'sand-flats-group',launchPath:'/?trail-drive-time=pilot',additional:[horsethief,redCanyon]});
+  await selectCamp(page,horsethief);
+  await enable(page);
+  const pilot=page.locator('.kt-trail-drive-pilot');
+  await expect(pilot).toContainText('BLM reports RV-capable loops');
+  await expect(pilot).toContainText('No reviewed trailheads match these filters.');
+  await pilot.getByLabel('Maximum drive time').selectOption('60');
+  for(const name of ['Grandstaff Canyon','Syncline Loop','Mill Creek North Fork','Corona Arch']) {
+    await expect(pilot.getByText(name,{exact:true})).toBeVisible();
+  }
+  await pilot.getByLabel('Hike difficulty').selectOption('Strenuous');
+  await expect(pilot.getByText('Mill Creek North Fork',{exact:true})).toBeVisible();
+  await pilot.getByLabel('Include unrated hikes').uncheck();
+  await expect(pilot.getByText('Mill Creek North Fork',{exact:true})).toHaveCount(0);
+  await expect(pilot.getByText('Syncline Loop',{exact:true})).toBeVisible();
+  await selectCamp(page,redCanyon);
+  await expect(pilot).toContainText('No reviewed drives are eligible while access is held.');
+  await expect(pilot.getByLabel('Maximum drive time')).toBeHidden();
+  await pilot.getByText('Routes held for access checks',{exact:true}).click();
+  await expect(pilot.getByText('Golden Wall via Buckhorn',{exact:true})).toBeVisible();
+  await expect(pilot.getByRole('button',{name:'Save parking to trip'})).toHaveCount(0);
 });

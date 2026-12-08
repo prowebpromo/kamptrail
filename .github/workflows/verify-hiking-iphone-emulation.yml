@@ -48,7 +48,7 @@ jobs:
         if: github.ref_name == 'feature/hiking-drive-time-pilot-2026-12-08'
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
-        run: npx playwright test tests/browser/trails.spec.js -g 'Yosemite pilot combines'
+        run: npx playwright test tests/browser/trails.spec.js -g 'pilot combines'
       - uses: actions/upload-artifact@v7.0.2
         if: failure()
         with:
