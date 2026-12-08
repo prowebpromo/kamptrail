@@ -110,5 +110,6 @@ test('changing campground or disabling the layer cancels work and prevents stale
   await selectCamp(page,cases[0]);await expect.poll(()=>held).toBe(true);await expect(page.locator('.kt-trail-popup')).toHaveCount(0);expect(await page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(0);
   await selectCamp(page,cases[2]);await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(50);release();
   await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().selectedId)).toBe(cases[2].meta.campground.id);expect(await page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(50);
+  await expand(page);
   await page.getByRole('button',{name:'Hide trails',exact:true}).click();expect(await page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(0);expect(s.errors).toEqual([]);
 });
