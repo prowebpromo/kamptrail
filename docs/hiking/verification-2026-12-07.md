@@ -48,3 +48,15 @@
 [Verified] Read-only production release checks before and after the task both report source_commit 596f674da011baa6e2ed0dd54ac025f3855765ed. The repository main ref remains 9236bffa8902737deff6dc170128be84e998a387. No merge or deployment was invoked.
 [Verified] Final PR images are four native JPEG captures from the same viewport/camera, using source responses retrieved at approximately 9:44 p.m. Eastern on December 7. These recaptures replay verified source bytes and are not evidence of a new live data refresh.
 [Verified] All 294 unique existing browser cases are covered: 293 passed, one skipped for unavailable PHP/SQLite, zero failed. An interrupted run completed 197 cases; the resumed run passed 98 cases, including one deliberate repeat. Exact inventory reconciliation confirms zero uncovered or unmatched cases. See evidence/browser-coverage.json. Together with seven new browser cases, the prototype has 300 browser passes and one environment skip.
+
+## Recovery and remote CI, December 8, 2026
+
+[Verified] Recovery found the completed prototype, reports and four screenshots in draft PR #210 at head 00f2eaf299f357d0dc511e66ae8a6800df90c292. The preceding test totals describe the original local runs, not a passing GitHub regression run.
+
+[Verified] The initial GitHub Test KampTrail run 47978640142 passed Node, MySQL API/backup checks and Python. Its browser step passed 300 cases, including all seven trail cases, but failed the existing overnight-parking popup test while waiting for Hale County Northbound. Lighthouse run 47978640113 passed. The failure trace retained Texas overview tiles at zoom 8 after the test requested the Hale location at zoom 12.
+
+[Verified] The overnight test waited for visible controls, which appear before the entry's Leaflet state zoom finishes. Leaflet can ignore a new setView while that zoom is active, including animate:false. The test now waits for the Texas entry view to finish, then verifies the intended zoom, center and target bounds before checking pins. All existing disclaimer, guide-link and filtering assertions remain. No application runtime or listing data changed in this correction. Independent source/diff review agreed with the diagnosis and fix.
+
+[Verified] JavaScript syntax and git diff whitespace checks passed. Browser execution in the recovery workspace was unavailable because the installed browser launcher lacked its binary, and the separately retrieved official browser could not create its required socket. These launch failures are environment limitations, not completed test runs. The current-head GitHub checks on PR #210 provide the remote rerun result.
+
+[Verified] Read-only recovery checks still found main at 9236bffa8902737deff6dc170128be84e998a387 and the live release source_commit at 596f674da011baa6e2ed0dd54ac025f3855765ed. PR #210 remains a prototype to leave unmerged and undeployed.
