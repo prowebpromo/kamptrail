@@ -131,3 +131,30 @@ test('data information uses the real catalogue and supports keyboard dismissal o
   await page.getByRole('button',{name:'Close data information'}).click();
   await expect(page.getByRole('dialog')).not.toBeVisible();
 });
+
+test('expanded desktop map grows and zooms with trackpad wheel input', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await ready(page);
+  const toggle = page.getByRole('button', {name:'Expand map',exact:true});
+  const mapRegion = page.locator('#map');
+  const original = await mapRegion.boundingBox();
+  expect(await page.evaluate(() => map.scrollWheelZoom.enabled())).toBe(false);
+
+  await toggle.click();
+  const restore = page.getByRole('button', {name:'Restore map size',exact:true});
+  await expect(restore).toHaveAttribute('aria-expanded','true');
+  await expect.poll(async () => (await mapRegion.boundingBox()).width).toBeGreaterThan(original.width);
+  expect((await mapRegion.boundingBox()).height).toBeGreaterThan(original.height);
+  await expect(page.locator('#kt-map-wheel-note')).toBeVisible();
+
+  const zoom = await page.evaluate(() => map.getZoom());
+  await mapRegion.hover();
+  await page.mouse.wheel(0,-120);
+  await expect.poll(() => page.evaluate(() => map.getZoom())).toBeGreaterThan(zoom);
+
+  await restore.click();
+  await expect(toggle).toHaveAttribute('aria-expanded','false');
+  await expect(page.locator('#kt-map-wheel-note')).toBeHidden();
+  await expect.poll(async () => (await mapRegion.boundingBox()).width).toBe(original.width);
+  expect(await page.evaluate(() => map.scrollWheelZoom.enabled())).toBe(false);
+});
