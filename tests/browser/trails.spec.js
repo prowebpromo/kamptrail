@@ -36,6 +36,7 @@ async function enable(page){
   const box=page.getByRole('checkbox',{name:'Hiking trails near campground',exact:true});await expect(box).toBeVisible();await box.press('Space');await expect(page.getByRole('checkbox',{name:'Hiking trails near campground',exact:true,includeHidden:true})).toBeChecked();
   await page.locator('#map').click({position:{x:2,y:40}});
   await expect(page.locator('.leaflet-control-layers')).not.toHaveClass(/leaflet-control-layers-expanded/);
+  await expand(page);
 }
 async function selectCamp(page,c){
   // Open the actual catalogue popup without the unrelated marker-cluster focus fallback timer.
@@ -61,6 +62,13 @@ for(const viewport of [{name:'desktop',width:1440,height:1000},{name:'phone',wid
       await expand(page);const panel=page.locator('.kt-trails-control');await expect(panel).toContainText(c.meta.campground.name);
       const offline=page.getByRole('button',{name:'Offline',exact:true});await expect(offline).toBeVisible();
       expect(await offline.evaluate(button=>{const box=button.getBoundingClientRect(),host=button.closest('.kt-off').getBoundingClientRect(),map=document.getElementById('map').getBoundingClientRect();return Math.min(box.bottom,host.bottom,map.bottom)-Math.max(box.top,host.top,map.top)>=30;})).toBe(true);
+      if(test.info().project.use.hasTouch){
+        await offline.tap();
+        await expect(offline).toHaveAttribute('aria-expanded','true');
+        await expect(page.getByRole('region',{name:'Offline maps',exact:true})).toBeVisible();
+        await offline.tap();
+        await expect(offline).toHaveAttribute('aria-expanded','false');
+      }
       const rating=panel.locator('.kt-trail-rating');expect(await rating.allTextContents()).toEqual(Array(Math.min(30,c.meta.features)).fill('Not rated'));
       await expect(page.locator('.leaflet-control-attribution')).toContainText('Data compiled by the U.S. Geological Survey');
       await expect(panel).toContainText('Straight-line radius');await expect(panel).toContainText('Missing trails and hiking-use flags are unknown');
