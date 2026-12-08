@@ -22,6 +22,7 @@ async function main() {
     appOrigin: ORIGIN, sourceHost: HOST,
     device: 'GitHub runner desktop browser. This is not a physical-phone test.',
     transport: 'Native browser fetch, normal CORS/web security, no routes, mocks, replay, relay or custom fetcher.',
+    activationScope: 'Connectivity setup activates the existing public Leaflet layer API. This does not measure pointer, keyboard or physical-phone layer-selector behavior.',
     latencyDefinition: 'UI-state-ready latency plus two animation-frame opportunities. Includes automation/polling overhead; not a pure render benchmark or phone measurement.',
     trials: [], failures: []
   };
@@ -54,6 +55,7 @@ async function main() {
       const context = await browser.newContext({viewport: {width: 1440, height: 1000}, serviceWorkers: 'block'});
       const page = await context.newPage();
       const requests = [], responses = [], errors = [], jobs = [];
+      let phase = 'catalogue preparation';
       page.on('pageerror', error => errors.push(error.message));
       page.on('request', request => {
         if (new URL(request.url()).hostname === HOST) requests.push({url: request.url(), method: request.method(), resourceType: request.resourceType(), at: Date.now()});
@@ -103,6 +105,7 @@ async function main() {
         check(actual.id === camp.id && actual.point[0] === camp.lng && actual.point[1] === camp.lat, 'Actual catalogue identity/coordinates differ from the selected record.');
         check(requests.length === 0, 'USGS requested while trails were off.');
         check(!(await page.evaluate(() => KampTrailTrails.getStatus().enabled)), 'Trails did not default off.');
+        phase = 'campground popup selection';
         await page.waitForFunction(() => !map._animatingZoom && !map._panAnim?._inProgress);
         await page.evaluate(id => {
           const site = KampTrailData.getCampsiteById(id), [lng, lat] = site.geometry.coordinates;
@@ -111,21 +114,21 @@ async function main() {
         }, camp.id);
         await page.waitForFunction(id => KampTrailTrails.getStatus().selectedId === id, camp.id);
         await page.locator('.leaflet-popup').getByRole('button', {name: 'Close popup', exact: true}).click();
-        await page.getByRole('button', {name: 'Map layers', exact: true}).press('Enter');
-        await page.getByRole('checkbox', {name: 'Hiking trails near campground', exact: true}).waitFor({state: 'visible'});
         for (const radius of [5, 2]) {
           const startIndex = responses.length, requestIndex = requests.length, start = performance.now();
+          phase = radius === 5 ? 'layer activation for source transport' : 'radius change';
           if (radius === 5) {
-            // Use the existing suite's native keyboard interaction for Leaflet's
-            // hover-sensitive layer menu, then confirm the enabled state.
-            await page.getByRole('checkbox', {name: 'Hiking trails near campground', exact: true}).press('Space');
+            // Source transport is the gate here. Selector interaction has separate
+            // fixture coverage and remains part of physical-phone acceptance.
+            await page.evaluate(() => KampTrailTrails.init(map).addTo(map));
             await page.waitForFunction(() => KampTrailTrails.getStatus().enabled);
-            await page.locator('#map').click({position: {x: 2, y: 40}});
+            check(await page.getByRole('checkbox', {name: 'Hiking trails near campground', exact: true, includeHidden: true}).isChecked(), 'Layer selector did not reflect the active trail layer.');
           } else {
             const details = page.locator('.kt-trails-control details');
             if (!await details.evaluate(element => element.open)) await details.locator('summary').click();
             await page.getByLabel('Trail search radius', {exact: true}).selectOption(String(radius));
           }
+          phase = 'native source load at ' + radius + ' miles';
           await page.waitForFunction(() => !KampTrailTrails.getStatus().loading, undefined, {timeout: 20000});
           await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
           const state = await page.evaluate(() => {
@@ -164,8 +167,9 @@ async function main() {
         check(!hidden.enabled && hidden.count === 0 && requests.length === beforeHide, 'Hide did not remove the layer without new source requests.');
         check(errors.length === 0, 'JavaScript page errors: ' + errors.join('; '));
       } catch (error) {
-        report.failures.push({key, message: error.message, requests, responses, pageErrors: errors});
-        console.error(key + ': ' + error.message);
+        const observed = await page.evaluate(() => window.KampTrailTrails?.getStatus() ?? null).catch(() => null);
+        report.failures.push({key, phase, message: error.message, stack: error.stack, observed, requests, responses, pageErrors: errors});
+        console.error(key + ' (' + phase + '): ' + error.message);
         await page.screenshot({path: path.join(OUT, key + '-failure.jpg'), type: 'jpeg', quality: 90}).catch(() => {});
       } finally { await Promise.allSettled(jobs); await context.close(); }
     }
