@@ -1,8 +1,8 @@
 {
   "reviewedOn": "2026-12-08",
-  "scope": "Internal, static car-routing evidence for two Yosemite trips. Coordinates are WGS84 longitude then latitude.",
+  "scope": "Internal, static car-routing evidence for three Yosemite trips. Coordinates are WGS84 longitude then latitude.",
   "cutoffSeconds": 1800,
-  "probePolicy": "Two direct route requests for a single review per the light-use FOSSGIS policy. No production traffic, bulk precomputation or code integration.",
+  "probePolicy": "Three direct route requests for a single review per the light-use FOSSGIS policy. No production traffic, bulk precomputation or code integration.",
   "policyUrl": "https://routing.openstreetmap.de/about.html",
   "routerAttribution": "FOSSGIS OSRM car routing and OpenStreetMap contributors",
   "fixMapUrl": "https://www.openstreetmap.org/fixthemap",
@@ -639,6 +639,198 @@
             [-119.639186,37.548768],[-119.638947,37.548733],[-119.638711,37.548592],[-119.63802,37.548363],[-119.637496,37.54824],[-119.637242,37.54818],[-119.637109,37.548154],[-119.636948,37.548133],
             [-119.63674,37.54818],[-119.636564,37.548202],[-119.63649,37.548203],[-119.636399,37.548194],[-119.63626,37.548181],[-119.635994,37.548147],[-119.63587,37.548111],[-119.635797,37.548099],
             [-119.635582,37.548108],[-119.635347,37.548124],[-119.635134,37.548142],[-119.63483,37.548203],[-119.634747,37.548134]
+          ],
+          "type": "LineString"
+        }
+      }
+    },
+    {
+      "id": "yosemite-falls-day-use-parking",
+      "name": "Yosemite Falls day-use parking",
+      "requestedLocation": [
+        -119.601767,
+        37.740662
+      ],
+      "operatorInfo": "https://www.nps.gov/yose/planyourvisit/yosemitefallstrail.htm",
+      "operatorPlace": "https://www.nps.gov/places/000/yosemite-falls-parking.htm",
+      "operatorParkingRules": "https://www.nps.gov/yose/learn/management/upload/yose-compendium.pdf#page=10",
+      "npsPoints": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=20484%2C20513%2C20742&outFields=%2A&outSR=4326&f=json",
+      "npsRoads": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_Roads_Geographic/FeatureServer/0/query?objectIds=14765%2C13696&outFields=%2A&outSR=4326&f=json",
+      "osmLot": "https://www.openstreetmap.org/way/440825713",
+      "osmPublicApproach": [
+        "https://www.openstreetmap.org/way/291542505",
+        "https://www.openstreetmap.org/way/410569670",
+        "https://www.openstreetmap.org/way/538550651",
+        "https://www.openstreetmap.org/way/538550652"
+      ],
+      "osmParkingAislePoint": "https://www.openstreetmap.org/node/9934293395",
+      "accessReview": "NPS designates the parking lot along Northside Drive across from Camp 4. The model routed on Northside Drive, turned into Meadow Lane, and continued on connected parking aisles. The snap is inside the independently identified NPS lot, about 12 m from its NPS point and separate from the campers-only Camp 4 parking area. Public parking is restricted midnight to 6 a.m. without a permit. Lot capacity and live access were unverified.",
+      "walkNotes": "Cross Northside Drive toward Camp 4 and follow signs to the Yosemite Falls Trailhead on the Valley Loop Trail. The drive estimate excludes parking waits and the walk from the lot.",
+      "hike": {
+        "name": "Top of Yosemite Falls",
+        "difficulty": "strenuous",
+        "distanceMiles": 7.2,
+        "distanceBasis": "round trip from the Camp 4 trailhead",
+        "elevationGainFeet": 2700,
+        "typicalHikeDurationHours": [
+          6,
+          8
+        ],
+        "seasonality": "NPS lists the trail as hikeable year-round with seasonal conditions. The upper trail may be icy or snow-covered in winter. The NPS current conditions page did not list a Yosemite Falls Trail closure at this review. Live trail conditions remain unknown."
+      },
+      "route": {
+        "eligibilityWhenOpen": "within-cutoff",
+        "retrievedAt": "2026-12-08T18:28:35.714243+00:00",
+        "requestUrl": "https://routing.openstreetmap.de/routed-car/route/v1/driving/-119.5654380,37.7391106;-119.6017670,37.7406620?overview=full&geometries=geojson&steps=true&alternatives=false&radiuses=15%3B15",
+        "responseSha256": "287a598c4d8121d1c627b6b6fba5c2588f8e11ecbadd9b1abcd513617fe6716b",
+        "roadGraphDate": null,
+        "durationSeconds": 543.7,
+        "distanceMeters": 4616.9,
+        "waypoints": [
+          {
+            "name": "Upper Pines Campground",
+            "location": [
+              -119.565438,
+              37.739111
+            ],
+            "distance": 0
+          },
+          {
+            "name": "",
+            "location": [
+              -119.601767,
+              37.740662
+            ],
+            "distance": 0
+          }
+        ],
+        "steps": [
+          {
+            "name": "Upper Pines Campground",
+            "type": "depart",
+            "location": [
+              -119.565438,
+              37.739111
+            ],
+            "distanceMeters": 14.2
+          },
+          {
+            "name": "Happy Isles Loop Road",
+            "type": "turn",
+            "location": [
+              -119.565546,
+              37.739206
+            ],
+            "distanceMeters": 168
+          },
+          {
+            "name": "Southside Drive",
+            "type": "end of road",
+            "location": [
+              -119.567133,
+              37.738377
+            ],
+            "distanceMeters": 349.5
+          },
+          {
+            "name": "Curry Village Drive",
+            "type": "new name",
+            "location": [
+              -119.570431,
+              37.73975
+            ],
+            "distanceMeters": 471.2
+          },
+          {
+            "name": "Northside Drive",
+            "type": "new name",
+            "location": [
+              -119.573083,
+              37.739622
+            ],
+            "distanceMeters": 1154.5
+          },
+          {
+            "name": "Northside Drive",
+            "type": "continue",
+            "location": [
+              -119.582972,
+              37.745132
+            ],
+            "distanceMeters": 2265.5
+          },
+          {
+            "name": "Meadow Lane",
+            "type": "turn",
+            "location": [
+              -119.601182,
+              37.741915
+            ],
+            "distanceMeters": 36.1
+          },
+          {
+            "name": "Meadow Lane",
+            "type": "continue",
+            "location": [
+              -119.600923,
+              37.741664
+            ],
+            "distanceMeters": 34
+          },
+          {
+            "name": "",
+            "type": "turn",
+            "location": [
+              -119.601048,
+              37.741378
+            ],
+            "distanceMeters": 62.8
+          },
+          {
+            "name": "",
+            "type": "turn",
+            "location": [
+              -119.601674,
+              37.741159
+            ],
+            "distanceMeters": 61.2
+          },
+          {
+            "name": "",
+            "type": "arrive",
+            "location": [
+              -119.601767,
+              37.740662
+            ],
+            "distanceMeters": 0
+          }
+        ],
+        "geometry": {
+          "coordinates": [
+            [-119.565438,37.739111],[-119.565546,37.739206],[-119.565697,37.739108],[-119.565913,37.738968],[-119.566253,37.738783],[-119.566403,37.738701],[-119.566835,37.738492],[-119.567133,37.738377],
+            [-119.567185,37.738472],[-119.56738,37.738723],[-119.567607,37.738948],[-119.567692,37.739031],[-119.567815,37.739138],[-119.567925,37.739219],[-119.568162,37.739363],[-119.568365,37.739445],
+            [-119.568496,37.739489],[-119.568808,37.739552],[-119.569086,37.739597],[-119.570431,37.73975],[-119.570453,37.739653],[-119.570453,37.739632],[-119.570462,37.739085],[-119.570464,37.738402],
+            [-119.570468,37.738308],[-119.570493,37.738254],[-119.570549,37.738194],[-119.570615,37.73815],[-119.570694,37.738118],[-119.57083,37.738111],[-119.570969,37.738127],[-119.571108,37.738152],
+            [-119.57122,37.738179],[-119.571416,37.738234],[-119.571597,37.738298],[-119.571669,37.738333],[-119.571742,37.738377],[-119.571841,37.738443],[-119.572217,37.738771],[-119.5724,37.738926],
+            [-119.572579,37.739089],[-119.572808,37.739337],[-119.572973,37.739523],[-119.572988,37.73954],[-119.573083,37.739622],[-119.573222,37.739742],[-119.573616,37.740153],[-119.57368,37.740217],
+            [-119.574027,37.740641],[-119.574066,37.740687],[-119.57603,37.743041],[-119.576605,37.7437],[-119.576743,37.74387],[-119.576873,37.743973],[-119.5772,37.744148],[-119.577531,37.744288],
+            [-119.580108,37.745096],[-119.580286,37.745143],[-119.58048,37.745176],[-119.580711,37.745203],[-119.580942,37.745213],[-119.581586,37.745222],[-119.581895,37.745223],[-119.582142,37.745212],
+            [-119.582685,37.745161],[-119.582972,37.745132],[-119.583044,37.745119],[-119.583114,37.745099],[-119.583181,37.745073],[-119.583245,37.745042],[-119.5833,37.745008],[-119.583351,37.744969],
+            [-119.58338,37.744942],[-119.583396,37.744926],[-119.583436,37.74488],[-119.583465,37.744839],[-119.583475,37.744795],[-119.583488,37.74468],[-119.583507,37.744577],[-119.583543,37.744464],
+            [-119.583598,37.744338],[-119.583646,37.7443],[-119.583702,37.744207],[-119.583772,37.744116],[-119.583873,37.744015],[-119.584023,37.743886],[-119.584177,37.743788],[-119.584331,37.743718],
+            [-119.58456,37.74364],[-119.584742,37.743605],[-119.584962,37.743582],[-119.58518,37.743586],[-119.585362,37.743606],[-119.585559,37.743651],[-119.585722,37.74371],[-119.585866,37.743781],
+            [-119.58606,37.743919],[-119.586163,37.744025],[-119.586237,37.744132],[-119.586309,37.744251],[-119.586362,37.744387],[-119.586384,37.744506],[-119.586398,37.744627],[-119.586398,37.744683],
+            [-119.586393,37.744756],[-119.586352,37.744889],[-119.586287,37.745045],[-119.586256,37.745082],[-119.585988,37.745471],[-119.58594,37.745614],[-119.585934,37.745698],[-119.585934,37.745773],
+            [-119.58594,37.745839],[-119.585955,37.745902],[-119.585988,37.745977],[-119.586049,37.746068],[-119.586195,37.746206],[-119.586395,37.746344],[-119.586605,37.746458],[-119.586863,37.746569],
+            [-119.587122,37.746657],[-119.58743,37.746735],[-119.587667,37.746775],[-119.587932,37.746801],[-119.58821,37.746812],[-119.588423,37.746807],[-119.588697,37.746782],[-119.589858,37.746632],
+            [-119.590434,37.746561],[-119.59077,37.74652],[-119.591085,37.746457],[-119.591455,37.74637],[-119.591816,37.746261],[-119.592164,37.74614],[-119.592567,37.745979],[-119.593506,37.745555],
+            [-119.593718,37.745464],[-119.593956,37.745373],[-119.594175,37.745286],[-119.594382,37.745218],[-119.59459,37.745192],[-119.59484,37.7452],[-119.595021,37.745232],[-119.595184,37.745287],
+            [-119.595661,37.745472],[-119.595889,37.74555],[-119.596247,37.745644],[-119.596625,37.745704],[-119.596869,37.745717],[-119.597045,37.745718],[-119.597218,37.745709],[-119.597387,37.745692],
+            [-119.597632,37.745654],[-119.597875,37.745594],[-119.598159,37.745513],[-119.598432,37.745401],[-119.598706,37.745257],[-119.598861,37.745158],[-119.599134,37.744948],[-119.599313,37.744768],
+            [-119.599471,37.744587],[-119.599644,37.744315],[-119.599772,37.744031],[-119.599926,37.743569],[-119.600166,37.743107],[-119.600398,37.742708],[-119.600538,37.742538],[-119.600679,37.742367],
+            [-119.600842,37.742206],[-119.600984,37.742077],[-119.601182,37.741915],[-119.601123,37.741854],[-119.601004,37.74173],[-119.600968,37.741697],[-119.600923,37.741664],[-119.601034,37.741474],
+            [-119.601048,37.741378],[-119.601154,37.74138],[-119.601287,37.741367],[-119.601412,37.74133],[-119.601674,37.741159],[-119.601607,37.741034],[-119.601591,37.740924],[-119.601652,37.740761],
+            [-119.601767,37.740662]
           ],
           "type": "LineString"
         }
