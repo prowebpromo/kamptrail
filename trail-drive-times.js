@@ -1,0 +1,115 @@
+/* Bounded, static route and whole-hike evidence for the Yosemite review pilot. */
+(function (global) {
+  'use strict';
+  const cutoffSeconds = 1800;
+  const reviewed = '2026-12-08';
+  const conditions = 'https://www.nps.gov/yose/planyourvisit/conditions.htm';
+  const sites = {
+    'osm:way:227298735': [
+      {
+        id: 'bridalveil-fall-main-parking',
+        name: 'Bridalveil Fall Trail',
+        parking: 'Bridalveil Fall main parking lot',
+        seconds: 1210.7,
+        roadMeters: 13124.3,
+        roadAccess: 'public',
+        hikeMiles: 0.5,
+        difficulty: 'Easy',
+        note: 'A paved trail starts at the lot. Gate hours and parking availability need confirmation.',
+        source: 'https://www.nps.gov/yose/planyourvisit/bridalveilfalltrail.htm'
+      },
+      {
+        id: 'chilnualna-falls-parking',
+        name: 'Chilnualna Falls',
+        parking: 'Chilnualna Falls trailhead parking',
+        seconds: 3749.2,
+        roadMeters: 50137.3,
+        roadAccess: 'public',
+        hikeMiles: 8.2,
+        difficulty: 'Very challenging',
+        note: 'Parking is near the trailhead. Check for road delays and available parking.',
+        source: 'https://www.nps.gov/yose/planyourvisit/wawonahikes.htm'
+      }
+    ]
+  };
+
+  function withinThirtyMinutes(record) {
+    return record.roadAccess === 'public' && Number.isFinite(record.seconds)
+      && record.seconds > 0 && record.seconds <= cutoffSeconds;
+  }
+
+  function select(campgroundId, {withinThirty = true, difficulty = ''} = {}) {
+    if (!Object.hasOwn(sites, campgroundId)) return null;
+    const records = sites[campgroundId];
+    return records.filter(record =>
+      (!withinThirty || withinThirtyMinutes(record)) && (!difficulty || record.difficulty === difficulty)
+    ).map(record => ({...record}));
+  }
+
+  function createPanel() {
+    const t = key => global.KampTrailI18n?.t(key) ?? key;
+    const element = (tag, text) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      return node;
+    };
+    const section = element('section');
+    section.className = 'kt-trail-drive-pilot';
+    const heading = element('h3', t('Trailhead drive times (Yosemite pilot)'));
+    const limit = element('input');
+    limit.type = 'checkbox';
+    limit.checked = true;
+    const limitLabel = element('label');
+    limitLabel.append(limit, ' ', t('Within 30 minutes by road'));
+    const difficultyLabel = element('label', t('Hike difficulty'));
+    const difficulty = element('select');
+    for (const value of ['', 'Easy', 'Very challenging']) {
+      const option = element('option', t(value || 'All difficulty levels'));
+      option.value = value;
+      difficulty.append(option);
+    }
+    difficultyLabel.append(difficulty);
+    const controls = element('div');
+    controls.append(limitLabel, difficultyLabel);
+    const status = element('p');
+    status.setAttribute('role', 'status');
+    const results = element('ul');
+    const conditionsLink = element('a', t('Check Yosemite road and trail conditions'));
+    conditionsLink.href = conditions;
+    const note = element('p', t('Estimated one-way pickup drive to parking when access is open. Estimates exclude traffic, parking delays and the hike. Campground fit is checked separately.'));
+    const date = element('p', t('Route estimate date') + ' ' + reviewed);
+    section.append(heading, controls, status, results, note, date, conditionsLink);
+    const number = value => global.KampTrailI18n?.number(value, {maximumFractionDigits: 1}) ?? value.toLocaleString();
+    let campgroundId;
+    function update(id = campgroundId) {
+      campgroundId = id;
+      const records = select(id, {withinThirty: limit.checked, difficulty: difficulty.value});
+      controls.hidden = records === null;
+      results.replaceChildren();
+      status.textContent = records === null
+        ? t('Drive-time estimates are available for Upper Pines Campground during this pilot.')
+        : records.length ? '' : t('No reviewed trailheads match these filters.');
+      note.hidden = date.hidden = conditionsLink.hidden = records === null;
+      for (const record of records ?? []) {
+        const item = element('li');
+        const link = element('a', record.name);
+        link.href = record.source;
+        const minutes = Math.round(record.seconds / 60);
+        const duration = minutes === 30 && !withinThirtyMinutes(record) ? '>30' : '≈' + minutes;
+        const timing = element('p', duration + ' ' + t('min by road to') + ' ' + record.parking);
+        const hike = element('p', t(record.difficulty) + ' · ' + number(record.hikeMiles) + ' ' + t('mi round trip') + ' · ' + t('National Park Service'));
+        item.append(link, timing, hike, element('p', t(record.note)));
+        results.append(item);
+      }
+    }
+    limit.addEventListener('change', () => update());
+    difficulty.addEventListener('change', () => update());
+    return {element: section, update};
+  }
+
+  const api = {select, withinThirtyMinutes, createPanel};
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else if (new URLSearchParams(global.location.search).get('trail-drive-time') === 'pilot') {
+    global.KampTrailTrailDriveTimes = api;
+  }
+})(globalThis);

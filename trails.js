@@ -12,7 +12,7 @@
   const name=feature=>typeof feature.properties?.name==='string'&&feature.properties.name.trim()?feature.properties.name.trim():t('Unnamed trail segment');
   function date(value){if(value===null||value===undefined||value==='')return t('Unknown');const d=new Date(value);return Number.isFinite(d.getTime())?d.toISOString().slice(0,10):t('Unknown');}
   function invalidate(){++st.sequence;st.abort?.abort();st.abort=null;st.loading=false;st.features=[];st.result=null;st.group?.clearLayers();if(st.list)st.list.replaceChildren();if(st.listNote)st.listNote.textContent='';}
-  function selectedText(){if(st.summary)st.summary.textContent=st.selected?t('Hiking trails near {name}',{name:st.selected.name}):t('Hiking trails near campground');if(st.selectedName)st.selectedName.textContent=st.selected?t('Campground: {name}',{name:st.selected.name}):t('Select a campground on the map or campsite list.');}
+  function selectedText(){st.drivePilot?.update(st.selected?.id);if(st.summary)st.summary.textContent=st.selected?t('Hiking trails near {name}',{name:st.selected.name}):t('Hiking trails near campground');if(st.selectedName)st.selectedName.textContent=st.selected?t('Campground: {name}',{name:st.selected.name}):t('Select a campground on the map or campsite list.');}
   function status(message){if(st.status)st.status.textContent=message;if(st.retry)st.retry.disabled=st.loading||!st.selected;}
   function popup(feature,result){
     const p=feature.properties,box=el('div',undefined,'kt-trail-popup');box.append(el('h2',name(feature)),el('p',t('Difficulty: Not rated')),el('p',t('Source lists hiking.')));
@@ -64,6 +64,7 @@
       body.append(el('p',t('Straight-line radius from the campground pin to trail lines. Lines can extend beyond it. This does not locate trailheads or establish walking access, current closures or permission.'),'kt-fine'));
       body.append(el('p',t('Only source-reported hiking uses are shown. Missing trails and hiking-use flags are unknown. All difficulty ratings are Not rated.'),'kt-fine'));
       const actions=el('div',undefined,'kt-trails-actions');st.retry=el('button',t('Retry trails'));st.retry.type='button';st.retry.onclick=refresh;const hide=el('button',t('Hide trails'));hide.type='button';hide.onclick=()=>st.map.removeLayer(st.group);actions.append(st.retry,hide);body.append(actions);
+      st.drivePilot=global.KampTrailTrailDriveTimes?.createPanel();if(st.drivePilot)body.append(st.drivePilot.element);
       st.list=el('ol',undefined,'kt-trail-list');st.list.setAttribute('aria-label',t('Nearby hiking trail segments'));st.listNote=el('p',undefined,'kt-fine');st.retrieved=el('p',undefined,'kt-trails-retrieved kt-fine');body.append(st.list,st.listNote,st.retrieved);
       const credit=el('p',undefined,'kt-trails-credit kt-fine'),a=el('a',t('Data compiled by the U.S. Geological Survey'));a.href=SOURCE;a.target='_blank';a.rel='noopener noreferrer';credit.append(a);body.append(credit);details.append(body);box.append(details);L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);st.box=box;selectedText();return box;
     };return control;
@@ -72,7 +73,7 @@
     if(st.group)return st.group;st.map=map;st.group=L.layerGroup();
     map.on('popupopen',selectPopup);
     st.group.on('add',()=>{st.enabled=true;st.control=makeControl().addTo(map);map.attributionControl?.addAttribution(CREDIT);selectPopup({popup:map._popup});if(!st.loading)refresh();});
-    st.group.on('remove',()=>{st.enabled=false;invalidate();st.control?.remove();st.control=null;st.box=null;map.attributionControl?.removeAttribution(CREDIT);});
+    st.group.on('remove',()=>{st.enabled=false;invalidate();st.control?.remove();st.control=null;st.box=null;st.drivePilot=null;map.attributionControl?.removeAttribution(CREDIT);});
     return st.group;
   }
   global.KampTrailTrails={version:VERSION,init,refresh,getStatus:()=>({enabled:st.enabled,selectedId:st.selected?.id??null,radius:st.radius,count:st.features.length,loading:st.loading,retrievedAt:st.result?.retrievedAt??null})};
