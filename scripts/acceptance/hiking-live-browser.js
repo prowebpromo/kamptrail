@@ -169,11 +169,47 @@ async function main() {
         await page.screenshot({path: path.join(OUT, key + '-failure.jpg'), type: 'jpeg', quality: 90}).catch(() => {});
       } finally { await Promise.allSettled(jobs); await context.close(); }
     }
+    // Public GETs from the existing HTTPS origin. No PR assets are injected or
+    // published, and no live application setting or stored record is changed.
+    const production = await browser.newContext({serviceWorkers: 'block'});
+    try {
+      const page = await production.newPage();
+      const navigation = await page.goto('https://kamptrail.com/', {waitUntil: 'domcontentloaded', timeout: 30000});
+      check(navigation?.ok(), 'Existing HTTPS page could not be read.');
+      const {query} = require(path.join(ROOT, 'trails-data.js'));
+      const point = [-119.5630245, 37.7357507];
+      const evidence = await page.evaluate(async ({countURL, geometryURL}) => {
+        if (location.origin !== 'https://kamptrail.com') throw Error('Unexpected live page origin.');
+        const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
+        const read = async url => {
+          const start = performance.now();
+          const response = await fetch(url, {signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer'});
+          if (!response.ok || response.type !== 'cors') throw Error('Expected a successful native CORS response.');
+          const bytes = await response.arrayBuffer();
+          const data = JSON.parse(new TextDecoder().decode(bytes));
+          if (data.error || data.exceededTransferLimit) throw Error('Source returned incomplete data.');
+          const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(value => value.toString(16).padStart(2, '0')).join('');
+          return {url: response.url, status: response.status, type: response.type, bytes: bytes.byteLength,
+            sha256: hash, elapsedMs: Math.round(performance.now() - start), count: data.count ?? null, features: data.features?.length ?? null};
+        };
+        try {
+          const count = await read(countURL);
+          if (!Number.isSafeInteger(count.count) || count.count <= 0 || count.count > 1000) throw Error('Unexpected source count for HTTPS-origin check.');
+          const geometry = await read(geometryURL);
+          if (geometry.features !== count.count || geometry.bytes > 1048576) throw Error('HTTPS-origin geometry was incomplete or oversized.');
+          return {origin: location.origin, userAgent: navigator.userAgent, count, geometry};
+        } finally { clearTimeout(timer); }
+      }, {countURL: query(point, 5, {count: true}), geometryURL: query(point, 5)});
+      report.existingHttpsOrigin = {passed: true, scope: 'Native public count and geometry GETs from the existing page; prototype remains undeployed.',
+        documentURL: page.url(), documentHeaders: await navigation.allHeaders(), ...evidence};
+      console.log(JSON.stringify({existingHttpsOrigin: evidence.origin, count: evidence.count.count, geometry: evidence.geometry.features, responseType: evidence.geometry.type}));
+    } catch (error) { report.failures.push({phase: 'existing-https-origin', message: error.message}); }
+    finally { await production.close(); }
   } catch (error) { report.failures.push({message: error.message, serverLog}); }
   finally {
     await browser?.close(); server.kill();
     report.finishedAt = new Date().toISOString();
-    report.passed = report.failures.length === 0 && report.trials.length === 6;
+    report.passed = report.failures.length === 0 && report.trials.length === 6 && report.existingHttpsOrigin?.passed === true;
     await fs.writeFile(path.join(OUT, 'results.json'), JSON.stringify(report, null, 2) + '\n');
   }
   check(report.passed, 'Direct-browser verification failed. See results.json.');
