@@ -1,5 +1,15 @@
 # MVP source credits
 
+## Hiking trails prototype
+
+The optional hiking layer queries the [USGS National Digital Trails public-domain aggregate](https://partnerships.nationalmap.gov/arcgis/rest/services/USGSTrails/MapServer/0) only after the visitor enables it and selects a campground. Credit: **Data compiled by the U.S. Geological Survey**. The map displays linked credit while the layer is enabled. Native source providers, maintainers and available source dates remain in trail details.
+
+[USGS copyright terms](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) and [credit guidance](https://www.usgs.gov/information-policies-and-instructions/acknowledging-or-crediting-usgs) were read December 7, 2026. The [trail project](https://www.usgs.gov/national-digital-trails/how-access-or-view-usgs-trails-dataset) specifically describes a public-domain aggregate. No claim to original U.S. Government works. KampTrail is independent of USGS, NPS, USDA Forest Service, BLM and other source providers, with no implied endorsement.
+
+KampTrail requests WGS84 GeoJSON, simplifies geometry at 0.00003 degrees and rounds coordinates to five decimal places. It selects `Terra Trail` records whose own `hikerpedestrian` value is `Y` or `Yes`, then filters by approximate straight-line pin-to-segment distance. This is a display modification, not a survey, trailhead inventory, route, current access check or complete trail inventory. Every displayed difficulty is **Not rated** because this source has no difficulty field. No trail difficulty or outing length is estimated.
+
+The [feasibility note](docs/hiking/feasibility-2026-12-07.md) records source terms, coverage, update limits, measurements and rejected alternatives. Research fixtures in `tests/fixtures/trails/` are public-domain source snapshots for tests and are excluded from the website package. Hiking data are separate from existing OSM-derived campsite and basemap data and do not replace their attribution or licenses.
+
 - **OpenStreetMap:** © OpenStreetMap contributors. Camping records and map tiles use OSM data. Database content is available under the Open Database License (ODbL): https://www.openstreetmap.org/copyright and https://opendatacommons.org/licenses/odbl/1-0/.
 - **Recreation.gov RIDB:** federal recreation facility data from https://ridb.recreation.gov/. Source camping evidence is screened before display. A record does not establish current operating status, fees, or legal camping access. Original source/operator links are shown where recoverable.
 - **GeoNames:** US city search is derived from cities5000 under CC BY 4.0. See `data/places-us.LICENSE.txt` for exact source, extraction details, and checksum. Population is used only to rank city matches.

@@ -17,6 +17,8 @@
   "mvum.js",
   "environment.js",
   "carrier-coverage.js",
+  "trails-data.js",
+  "trails.js",
   "layers.js",
   "offline-maps.js",
   "contributions.js",
