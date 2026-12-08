@@ -4,24 +4,24 @@
  "exclusions": {
   "by_reason": {
    "plain_height_is_bridge_structure_height": 198,
-   "plain_height_not_vehicle_path": 71451
+   "plain_height_not_vehicle_path": 71597
   },
   "by_state": {
    "AK": {
     "plain_height_not_vehicle_path": 29
    },
    "AL": {
-    "plain_height_not_vehicle_path": 71
+    "plain_height_not_vehicle_path": 72
    },
    "AR": {
     "plain_height_not_vehicle_path": 121
    },
    "AZ": {
-    "plain_height_not_vehicle_path": 1168
+    "plain_height_not_vehicle_path": 1173
    },
    "CA": {
     "plain_height_is_bridge_structure_height": 46,
-    "plain_height_not_vehicle_path": 12167
+    "plain_height_not_vehicle_path": 12170
    },
    "CO": {
     "plain_height_is_bridge_structure_height": 2,
@@ -29,7 +29,7 @@
    },
    "CT": {
     "plain_height_is_bridge_structure_height": 25,
-    "plain_height_not_vehicle_path": 676
+    "plain_height_not_vehicle_path": 683
    },
    "DC": {
     "plain_height_not_vehicle_path": 49
@@ -60,10 +60,10 @@
     "plain_height_not_vehicle_path": 1850
    },
    "IN": {
-    "plain_height_not_vehicle_path": 263
+    "plain_height_not_vehicle_path": 264
    },
    "KS": {
-    "plain_height_not_vehicle_path": 239
+    "plain_height_not_vehicle_path": 276
    },
    "KY": {
     "plain_height_not_vehicle_path": 155
@@ -74,7 +74,7 @@
    },
    "MA": {
     "plain_height_is_bridge_structure_height": 12,
-    "plain_height_not_vehicle_path": 2545
+    "plain_height_not_vehicle_path": 2547
    },
    "MD": {
     "plain_height_is_bridge_structure_height": 2,
@@ -85,15 +85,15 @@
    },
    "MI": {
     "plain_height_is_bridge_structure_height": 1,
-    "plain_height_not_vehicle_path": 5314
+    "plain_height_not_vehicle_path": 5324
    },
    "MN": {
     "plain_height_is_bridge_structure_height": 3,
-    "plain_height_not_vehicle_path": 322
+    "plain_height_not_vehicle_path": 323
    },
    "MO": {
     "plain_height_is_bridge_structure_height": 11,
-    "plain_height_not_vehicle_path": 2438
+    "plain_height_not_vehicle_path": 2471
    },
    "MS": {
     "plain_height_not_vehicle_path": 191
@@ -103,21 +103,21 @@
    },
    "NC": {
     "plain_height_is_bridge_structure_height": 3,
-    "plain_height_not_vehicle_path": 832
+    "plain_height_not_vehicle_path": 839
    },
    "ND": {
     "plain_height_not_vehicle_path": 19
    },
    "NE": {
     "plain_height_is_bridge_structure_height": 1,
-    "plain_height_not_vehicle_path": 505
+    "plain_height_not_vehicle_path": 506
    },
    "NH": {
     "plain_height_not_vehicle_path": 238
    },
    "NJ": {
     "plain_height_is_bridge_structure_height": 11,
-    "plain_height_not_vehicle_path": 348
+    "plain_height_not_vehicle_path": 351
    },
    "NM": {
     "plain_height_not_vehicle_path": 234
@@ -130,11 +130,11 @@
     "plain_height_not_vehicle_path": 4497
    },
    "OH": {
-    "plain_height_not_vehicle_path": 2416
+    "plain_height_not_vehicle_path": 2421
    },
    "OK": {
     "plain_height_is_bridge_structure_height": 4,
-    "plain_height_not_vehicle_path": 517
+    "plain_height_not_vehicle_path": 518
    },
    "OR": {
     "plain_height_is_bridge_structure_height": 1,
@@ -142,7 +142,7 @@
    },
    "PA": {
     "plain_height_is_bridge_structure_height": 2,
-    "plain_height_not_vehicle_path": 620
+    "plain_height_not_vehicle_path": 621
    },
    "SC": {
     "plain_height_not_vehicle_path": 2171
@@ -151,18 +151,18 @@
     "plain_height_not_vehicle_path": 25
    },
    "TN": {
-    "plain_height_not_vehicle_path": 614
+    "plain_height_not_vehicle_path": 615
    },
    "TX": {
     "plain_height_is_bridge_structure_height": 11,
-    "plain_height_not_vehicle_path": 8826
+    "plain_height_not_vehicle_path": 8838
    },
    "UT": {
     "plain_height_not_vehicle_path": 243
    },
    "VA": {
     "plain_height_is_bridge_structure_height": 1,
-    "plain_height_not_vehicle_path": 2929
+    "plain_height_not_vehicle_path": 2939
    },
    "VT": {
     "plain_height_is_bridge_structure_height": 4,
@@ -174,7 +174,7 @@
    },
    "WI": {
     "plain_height_is_bridge_structure_height": 6,
-    "plain_height_not_vehicle_path": 870
+    "plain_height_not_vehicle_path": 875
    },
    "WV": {
     "plain_height_is_bridge_structure_height": 2,
@@ -208,7 +208,7 @@
    "plain_height_not_vehicle_path": {
     "barrier=berm": 4,
     "barrier=block": 24,
-    "barrier=bollard": 4096,
+    "barrier=bollard": 4104,
     "barrier=border_control": 1,
     "barrier=cable_barrier": 55,
     "barrier=cattle_grid": 1,
@@ -218,13 +218,13 @@
     "barrier=council_ring": 2,
     "barrier=cycle_barrier": 5,
     "barrier=debris": 3,
-    "barrier=fence": 32980,
+    "barrier=fence": 33018,
     "barrier=full-height_turnstile": 1,
-    "barrier=gate": 5766,
+    "barrier=gate": 5816,
     "barrier=guard_rail": 104,
     "barrier=handrail": 8,
-    "barrier=hedge": 1214,
-    "barrier=jersey_barrier": 227,
+    "barrier=hedge": 1216,
+    "barrier=jersey_barrier": 228,
     "barrier=kerb": 489,
     "barrier=log": 7,
     "barrier=metal": 1,
@@ -232,7 +232,7 @@
     "barrier=netting": 1,
     "barrier=placeholder_fence": 1,
     "barrier=planter": 9,
-    "barrier=retaining_wall": 3896,
+    "barrier=retaining_wall": 3903,
     "barrier=retaining_wall;fence": 1,
     "barrier=rope": 14,
     "barrier=sally_port": 1,
@@ -245,7 +245,7 @@
     "barrier=swing_gate": 240,
     "barrier=toll_booth": 19,
     "barrier=traffic_island": 4,
-    "barrier=wall": 8974,
+    "barrier=wall": 9001,
     "barrier=yes": 6,
     "highway=bus_stop": 10,
     "highway=construction": 1,
@@ -256,7 +256,7 @@
     "highway=ladder": 21,
     "highway=motorway_link": 1,
     "highway=path": 17,
-    "highway=pedestrian": 22,
+    "highway=pedestrian": 23,
     "highway=primary": 7,
     "highway=raceway": 1,
     "highway=residential": 321,
@@ -265,7 +265,7 @@
     "highway=services": 1,
     "highway=steps": 12,
     "highway=stop": 3,
-    "highway=street_lamp": 11524,
+    "highway=street_lamp": 11534,
     "highway=tertiary": 14,
     "highway=toll_gantry": 2,
     "highway=track": 2,
@@ -277,6 +277,7 @@
     "railway=miniature": 2,
     "railway=monorail": 3,
     "railway=platform": 457,
+    "railway=radio": 2,
     "railway=rail": 4,
     "railway=roundhouse": 1,
     "railway=signal_box": 8,
@@ -298,10 +299,10 @@
     "sha256": "968f5eb0ee7d71c5ea9fa89d5536464e5876cecfdc2874e7c0b0e922ffc1bf5e"
    },
    "AL": {
-    "bytes": 2254,
-    "ids": 71,
+    "bytes": 2271,
+    "ids": 72,
     "path": "excluded/AL.json",
-    "sha256": "db086d3f6e5831bec6bf777a2afa56ce1464e5502e3da90d02923d559ddc01d7"
+    "sha256": "7171fdabc5d6d22cf9f7448f2b47815acaa8e8c9c23797174eb0dde345c3571b"
    },
    "AR": {
     "bytes": 2419,
@@ -310,16 +311,16 @@
     "sha256": "f2360029b656bdce26cb97c69e9e68e3863fd44cc8972e55a59f3023add5cfd6"
    },
    "AZ": {
-    "bytes": 11217,
-    "ids": 1168,
+    "bytes": 11256,
+    "ids": 1173,
     "path": "excluded/AZ.json",
-    "sha256": "4bde875e4528bcc1a6693815e328457c533af59b4888d1ab436de2d1a54c8f74"
+    "sha256": "d92c96f59262ed373ab8745a82a941900ff84f52092c32871d9dbe343634e0fe"
    },
    "CA": {
-    "bytes": 93504,
-    "ids": 12213,
+    "bytes": 93532,
+    "ids": 12216,
     "path": "excluded/CA.json",
-    "sha256": "87957ee5915c52b550e75b2134b9f7ec94abc75d41b4698261ce37a94c47d255"
+    "sha256": "4a687d9992c23bab2d637fde6712eb13721a30b067b3b9050e064b835a70322c"
    },
    "CO": {
     "bytes": 10162,
@@ -328,10 +329,10 @@
     "sha256": "aa5a30c4938e128d4a4b8e0326ca1c7d169e46fd9a10af6eec47dfb26b9aa348"
    },
    "CT": {
-    "bytes": 7183,
-    "ids": 701,
+    "bytes": 7233,
+    "ids": 708,
     "path": "excluded/CT.json",
-    "sha256": "b954919181f60c0b235aa87d4969e4afddb4dafc32bdc18c2086d9974c9c5445"
+    "sha256": "0a1a2d2862abf15a5c0ba9ca8c793b4a3c7da7a453f1694b8d08c75f64b38719"
    },
    "DC": {
     "bytes": 2073,
@@ -382,16 +383,16 @@
     "sha256": "3b402201af67afcf60dc0bd180ac136672c9aea653a9584f206472c201f324a6"
    },
    "IN": {
-    "bytes": 4330,
-    "ids": 263,
+    "bytes": 4462,
+    "ids": 264,
     "path": "excluded/IN.json",
-    "sha256": "d6b634367c7476b3c60d0e4535195ecf190e9d3e3d97e3a3432ded8108c7c400"
+    "sha256": "cb9583b276df37146c87cbc6364cf29ee0415b5416981849ba41213fd67600c2"
    },
    "KS": {
-    "bytes": 4127,
-    "ids": 239,
+    "bytes": 4385,
+    "ids": 276,
     "path": "excluded/KS.json",
-    "sha256": "6a3fd63e1b1a62e0544fe088ce01cb372aa527a97b4956fdb002b7c205df5d1e"
+    "sha256": "65eb96557d6b661e2e80980d859d608b03ed0705fd1f68573af03f3cdf21070f"
    },
    "KY": {
     "bytes": 3256,
@@ -406,10 +407,10 @@
     "sha256": "7c5f1888d85c6afc76d8403238cf7570adca73bd7e8d6b9a5bbe3d583b936912"
    },
    "MA": {
-    "bytes": 21880,
-    "ids": 2557,
+    "bytes": 21902,
+    "ids": 2559,
     "path": "excluded/MA.json",
-    "sha256": "b2fdf731ae9629c8c9f3cb86db3fb9ccd7f17bb3083b6e38679f0b9b92558fa6"
+    "sha256": "f1299d3a227f53a50598b77ac694ab70297abe76f2d04084fb308683f24cd44f"
    },
    "MD": {
     "bytes": 12418,
@@ -424,22 +425,22 @@
     "sha256": "35e2fd75cb1807d201aff5714c04c9f480b48e3a686bf45186f0c73d7e3a5722"
    },
    "MI": {
-    "bytes": 42779,
-    "ids": 5315,
+    "bytes": 42862,
+    "ids": 5325,
     "path": "excluded/MI.json",
-    "sha256": "db744e5cf05c2ff6b4dee6becbeece20c2b7dd8bf699996743f7e8cc27376d20"
+    "sha256": "3903674799e60c6c97de45277cd880c3328692726680a88dcd8869c90379e6ba"
    },
    "MN": {
-    "bytes": 5346,
-    "ids": 325,
+    "bytes": 5358,
+    "ids": 326,
     "path": "excluded/MN.json",
-    "sha256": "3225b99d598d8eb456a325da599ef043de7dc6433f3b37eab67c38b81f49349f"
+    "sha256": "0cd764ac7b89381934b0e5852fe86ec08849f375116a1caeff95082725069d77"
    },
    "MO": {
-    "bytes": 20604,
-    "ids": 2449,
+    "bytes": 20866,
+    "ids": 2482,
     "path": "excluded/MO.json",
-    "sha256": "ff1611dd6ae2b6b37195fd58efb879403d186e5a17e0a6547d9e67cd17e46aee"
+    "sha256": "4693dbbf8d05b1fdf5e2d18a4f28384942b6f971010eb5ba4773425825cabdda"
    },
    "MS": {
     "bytes": 2642,
@@ -454,10 +455,10 @@
     "sha256": "1c26063cc4e1c768b3646ea06e6d5c8abe3ce9ce7c3ca4d6e846add75362ffcf"
    },
    "NC": {
-    "bytes": 10050,
-    "ids": 835,
+    "bytes": 10242,
+    "ids": 842,
     "path": "excluded/NC.json",
-    "sha256": "c0292926b16f8c8bd42ac2212b5a95af5af80e07869b3ec6ecb8eb67a9007eca"
+    "sha256": "90fde1aa0789c7e59e79ec806c72fe3c9c2a659401b0445850dcfb1713e1de81"
    },
    "ND": {
     "bytes": 1682,
@@ -466,10 +467,10 @@
     "sha256": "83ab7ea70afc4fce0294d94a07a9b2c2e708c2a6ce90a051800d56fb225068c6"
    },
    "NE": {
-    "bytes": 5206,
-    "ids": 506,
+    "bytes": 5227,
+    "ids": 507,
     "path": "excluded/NE.json",
-    "sha256": "9cd18221d02c5492080174215faa648cfa1866ffc876c621653c99ea8d4447c9"
+    "sha256": "a4ffc0acbe8fc6d7a3d8ca8765ccb24add0e137bdc94186a12cc679c7ba15222"
    },
    "NH": {
     "bytes": 3668,
@@ -478,10 +479,10 @@
     "sha256": "f895549f90d5e8cbbb51ba32877afd8529d0f0868805f568556c9d713f0fc10a"
    },
    "NJ": {
-    "bytes": 5185,
-    "ids": 359,
+    "bytes": 5207,
+    "ids": 362,
     "path": "excluded/NJ.json",
-    "sha256": "439f23830517817f8fe448f1d580c164ac2190038c79be96fd5ef68f78293a55"
+    "sha256": "a3feb9a1342d7db4c1d3823e2e34ddfb4433276fcec1aa308eeb58d3838062cd"
    },
    "NM": {
     "bytes": 5188,
@@ -502,16 +503,16 @@
     "sha256": "d7fe6f75c6a4025b3436bbf60e5c186cd5e56a618d64eb8047767c94938fe0d2"
    },
    "OH": {
-    "bytes": 21505,
-    "ids": 2416,
+    "bytes": 21549,
+    "ids": 2421,
     "path": "excluded/OH.json",
-    "sha256": "fc049fb90714e088bfd4c4d5fb51ff4238fbdac7c557e328ace684cb2c94a228"
+    "sha256": "8ac50d3b34ba6688919d76784fe0edefb85c6b8d010860629fe6429d473c75df"
    },
    "OK": {
-    "bytes": 6343,
-    "ids": 521,
+    "bytes": 6354,
+    "ids": 522,
     "path": "excluded/OK.json",
-    "sha256": "67b0dca005b9b408a05f30f370f15b751a74c9f88c879de007c4bb1c78d0b5d7"
+    "sha256": "c67204e6ca8d0c3281c76cd19c634524b8c38a677ce6cf68e4cc9affb345a427"
    },
    "OR": {
     "bytes": 13785,
@@ -520,10 +521,10 @@
     "sha256": "ad7c087461ad6d533869878c99aa1352524c65ae227e80d06881e5822ee66348"
    },
    "PA": {
-    "bytes": 8347,
-    "ids": 622,
+    "bytes": 8359,
+    "ids": 623,
     "path": "excluded/PA.json",
-    "sha256": "d31ba75287d3689170e3de762f33f95eb137eea0720d101acabaa88bda84f0c2"
+    "sha256": "e494f8e0ea948131dd9d98eabf2ed7cb3a6cf7d33c6511e26f70fd18aae5beec"
    },
    "SC": {
     "bytes": 16176,
@@ -538,16 +539,16 @@
     "sha256": "dbed735835c7eb78f7fc726a8afc79069350bd65733c2647153654a24ff29acc"
    },
    "TN": {
-    "bytes": 6915,
-    "ids": 614,
+    "bytes": 6927,
+    "ids": 615,
     "path": "excluded/TN.json",
-    "sha256": "c2aabf143b2ec8090b63bb3a5e940f024cee52e25cb1e330716e6a14010ecdca"
+    "sha256": "a3247d2a25c7ebddb46e885424f09b78a9feb5f0d1f25f9829c329cae3eb43d8"
    },
    "TX": {
-    "bytes": 54191,
-    "ids": 8837,
+    "bytes": 54287,
+    "ids": 8849,
     "path": "excluded/TX.json",
-    "sha256": "5c7d67f0dca0d8bda7716e657bbff7eef0a3382547a5fc5d13607d0d75adfb66"
+    "sha256": "ceec9c0733f6562e8c91760222661f3ee2b43e6bdfde65862dd6755a9e0fa7f9"
    },
    "UT": {
     "bytes": 4278,
@@ -556,10 +557,10 @@
     "sha256": "017056619a132fc989b94366bea2dc766541a77af0bbc64569c9adc4492523ca"
    },
    "VA": {
-    "bytes": 22673,
-    "ids": 2930,
+    "bytes": 22731,
+    "ids": 2940,
     "path": "excluded/VA.json",
-    "sha256": "ca513bd002b228f7830b7a7f13f4bdd3104b3f45a51ef5c685c7978c9920971d"
+    "sha256": "e72ec784a42afad8fb3fc649df8c88e142ffd082f3eeb35e6076703a1b4ea16e"
    },
    "VT": {
     "bytes": 3588,
@@ -574,10 +575,10 @@
     "sha256": "c1f51bb07fbbf376fd86e1e660ef36ada37b7c401a76545cf626d6048670f6bc"
    },
    "WI": {
-    "bytes": 10012,
-    "ids": 876,
+    "bytes": 10047,
+    "ids": 881,
     "path": "excluded/WI.json",
-    "sha256": "dd0eb1c64d10f99a3f683d3b3369480159ca5547c7d7bdbc0ec35b55a5bdfa7f"
+    "sha256": "62f352deb6d167635f58463cc094f23ca4d25a6a3ad2c42eff769b67bcbf08da"
    },
    "WV": {
     "bytes": 2067,
@@ -592,37 +593,25 @@
     "sha256": "bdbe24d0999ee45ee2b7c8c52f1d65f84e7dcff36a14e2a30f8c052d8ec2d182"
    }
   },
-  "total": 71649
+  "total": 71795
  },
  "failures": {
-  "CT": {
+  "CO": {
    "reason": "build_failed"
   },
   "DC": {
    "reason": "build_failed"
   },
-  "HI": {
+  "FL": {
    "reason": "build_failed"
   },
   "IL": {
    "reason": "build_failed"
   },
-  "LA": {
+  "NM": {
    "reason": "build_failed"
   },
-  "MA": {
-   "reason": "build_failed"
-  },
-  "NC": {
-   "reason": "build_failed"
-  },
-  "NE": {
-   "reason": "build_failed"
-  },
-  "OR": {
-   "reason": "build_failed"
-  },
-  "WV": {
+  "NY": {
    "reason": "build_failed"
   }
  },
@@ -665,68 +654,68 @@
   },
   "AL": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 152858296,
+   "bytes": 153149915,
    "containment": "census_polygon",
-   "content_sha256": "99372c57871d45f3433712f134de9c1bd4c939d3de4a8ab8f846b9724ebc5acc",
-   "extract_candidates": 278,
-   "extract_excluded": 71,
-   "extract_timestamp": "2026-11-30T21:26:17Z",
+   "content_sha256": "3c8d745b27f9f3e39c68e457909c4c9115cb03751d0e0da0a9a73aaa7bc9ffe1",
+   "extract_candidates": 279,
+   "extract_excluded": 72,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 3,
     "no_road_structure_or_barrier_context": 6,
     "outside_requested_state": 4
    },
    "quarantined": 13,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/alabama/alabama-261130.osm.pbf",
-   "retrieved_at": "2026-12-02T00:04:29Z",
-   "source_sha256": "39fcb7b90bc37a2bb6f47e2cfe367b1be98266d91e34f2a0aa1b5e4052a4e7a1",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/alabama/alabama-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T16:53:34Z",
+   "source_sha256": "bebf705ded1d1f0a0b8d4fced708b6523b3da2d2e7f67bada69e69cb22807095",
    "url": "https://download.geofabrik.de/north-america/us/alabama-latest.osm.pbf"
   },
   "AR": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 101057583,
+   "bytes": 101187862,
    "containment": "census_polygon",
-   "content_sha256": "a7101a6604f0e555a22044094adca63c5d3b952e1ba49f665f39f8c308b7a587",
-   "extract_candidates": 66,
+   "content_sha256": "c578717de045a21f4c1ce065e00c18cdc5b5b1fbb91f0115e34fb5e0ab586d69",
+   "extract_candidates": 67,
    "extract_excluded": 121,
-   "extract_timestamp": "2026-11-30T21:26:17Z",
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 3,
     "no_road_structure_or_barrier_context": 41
    },
    "quarantined": 44,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/arkansas/arkansas-261130.osm.pbf",
-   "retrieved_at": "2026-12-02T00:06:25Z",
-   "source_sha256": "9a771a9a4e91157a8c3bfbc86cb67ecb97ec74b156961ae16464439a93219aa5",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/arkansas/arkansas-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T16:54:54Z",
+   "source_sha256": "68235d0831dc25acecb2d13f0605882553fddea9679f805e8c2958779ca71261",
    "url": "https://download.geofabrik.de/north-america/us/arkansas-latest.osm.pbf"
   },
   "AZ": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 306331062,
+   "bytes": 307173583,
    "containment": "census_polygon",
-   "content_sha256": "ae9982636f5f2c80b4d869fdcd4e3142b0ea7e2bd86490b9e9be9fb2478edfbd",
+   "content_sha256": "79323d5752b38ab7d2b4a2ea26b3d76e302b0e6ea69ccaa404604f5c6957d2df",
    "extract_candidates": 643,
-   "extract_excluded": 1168,
-   "extract_timestamp": "2026-11-30T21:26:17Z",
+   "extract_excluded": 1173,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 1,
     "no_road_structure_or_barrier_context": 19,
     "unsupported_or_incomplete_geometry": 1
    },
    "quarantined": 21,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/arizona/arizona-261130.osm.pbf",
-   "retrieved_at": "2026-12-02T00:13:09Z",
-   "source_sha256": "ff7de81ee91bc3a767e374ebe1e0d41e5eb56bcebd85af2d399703a105cf0583",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/arizona/arizona-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T16:58:42Z",
+   "source_sha256": "c54ee25a884f9873a1de2918f07ad81aff6170a588a41b6a2526659efd77b34f",
    "url": "https://download.geofabrik.de/north-america/us/arizona-latest.osm.pbf"
   },
   "CA": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 1338509479,
+   "bytes": 1339722827,
    "containment": "census_polygon",
-   "content_sha256": "1227b4826ea59b5ac594478f8008045110982f776b75bddb845e1a2ffc4c430d",
-   "extract_candidates": 4397,
-   "extract_excluded": 12213,
-   "extract_timestamp": "2026-11-30T21:26:17Z",
+   "content_sha256": "e314ebf05b6e3ee8e1f81e15a3714a9dbe7c7238f5cc003dbbf92696898c7d04",
+   "extract_candidates": 4407,
+   "extract_excluded": 12216,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 1,
     "no_road_structure_or_barrier_context": 654,
@@ -734,9 +723,9 @@
     "unsupported_or_incomplete_geometry": 10
    },
    "quarantined": 666,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/california/california-261130.osm.pbf",
-   "retrieved_at": "2026-12-02T00:39:22Z",
-   "source_sha256": "0edb14cfbea3441bc0699babf49dd32e7c9899111b2ee3a20a59d2b315c2e1d4",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/california/california-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:07:55Z",
+   "source_sha256": "17ee0a2de9218e5592d9ee8a0f98c86609b658a6d958d4d9a4791698fb6953c7",
    "url": "https://download.geofabrik.de/north-america/us/california-latest.osm.pbf"
   },
   "CO": {
@@ -759,22 +748,22 @@
   },
   "CT": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 217377387,
+   "bytes": 217848141,
    "containment": "census_polygon",
-   "content_sha256": "68f29582cae47c0917955aee691e9ec10201d23e07280b4d7bfc85fe2bde3cc1",
-   "extract_candidates": 888,
-   "extract_excluded": 701,
-   "extract_timestamp": "2026-11-01T21:21:36Z",
+   "content_sha256": "3c4142d6964757dc3173f1746567b611afc77fa48caebd632be78326edd97437",
+   "extract_candidates": 895,
+   "extract_excluded": 708,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 7,
-    "no_road_structure_or_barrier_context": 7,
+    "no_road_structure_or_barrier_context": 8,
     "outside_requested_state": 1,
     "unsupported_or_incomplete_geometry": 2
    },
-   "quarantined": 17,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/connecticut-261101.osm.pbf",
-   "retrieved_at": "2026-11-03T13:00:14Z",
-   "source_sha256": "48aa2c16aebd4469212cc9863ac51cf1012af834f3f23aafb5d5864dc47dbc3d",
+   "quarantined": 18,
+   "resolved_url": "https://download.geofabrik.de/north-america/us/connecticut/connecticut-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:03:38Z",
+   "source_sha256": "91cef75c3e182bdf055d13e5a84ebdaa21d47ed5a73378c456de6ef1d0550827",
    "url": "https://download.geofabrik.de/north-america/us/connecticut-latest.osm.pbf"
   },
   "DC": {
@@ -796,20 +785,20 @@
   },
   "DE": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 22308505,
+   "bytes": 22318181,
    "containment": "census_polygon",
-   "content_sha256": "762f97a604be25ede34ba4cc8a912c28d34300c489eeaf80333557242503d9a1",
+   "content_sha256": "0b97dac9bae4a13091d456c12392c953d8c1a6f4df1016bb03a9ecb5cd62564b",
    "extract_candidates": 119,
    "extract_excluded": 299,
-   "extract_timestamp": "2026-11-30T21:26:17Z",
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 1,
     "no_road_structure_or_barrier_context": 6
    },
    "quarantined": 7,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/delaware/delaware-261130.osm.pbf",
-   "retrieved_at": "2026-12-02T00:26:26Z",
-   "source_sha256": "9b5da00de0d6b454b9dc1f1f9f3c0114cf6017b6a03045856b90269f26357662",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/delaware/delaware-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:04:51Z",
+   "source_sha256": "7fe6acc135be421b22238492da4ebd0ac4d5d147988aff87160f723ef724374e",
    "url": "https://download.geofabrik.de/north-america/us/delaware-latest.osm.pbf"
   },
   "FL": {
@@ -832,36 +821,36 @@
   },
   "GA": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 359208169,
+   "bytes": 359480013,
    "containment": "census_polygon",
-   "content_sha256": "aef8c8392b85fcaaaec3345f413ecb56d3765b30555145d12014339cafdfdddd",
+   "content_sha256": "0cc436483b60c90f30f9662fb1a403b65d31e35ac959a70a1c611db970dfc5cf",
    "extract_candidates": 1448,
    "extract_excluded": 948,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "no_road_structure_or_barrier_context": 47
    },
    "quarantined": 47,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/georgia/georgia-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T00:51:02Z",
-   "source_sha256": "49e20917aa600b93429cb1b5e608574fbdc42fb761f8cbdbb6b0e481977b12d7",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/georgia/georgia-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:11:00Z",
+   "source_sha256": "bf60f9f9bfda0b20c535ff5da7427d3c2578b3e75a5f440ca986644edf4c9b44",
    "url": "https://download.geofabrik.de/north-america/us/georgia-latest.osm.pbf"
   },
   "HI": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 27613015,
+   "bytes": 27839330,
    "containment": "census_polygon",
-   "content_sha256": "68eef98c3b231aeed991963edb328e16834665c53b347be439ed6d350e66ebfa",
-   "extract_candidates": 67,
+   "content_sha256": "4642f443e224c64cab4d2565e158edbe9b9ded746439f7d7a7b0599a82319651",
+   "extract_candidates": 68,
    "extract_excluded": 191,
-   "extract_timestamp": "2026-10-30T21:24:51Z",
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "no_road_structure_or_barrier_context": 7
    },
    "quarantined": 7,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/hawaii-261030.osm.pbf",
-   "retrieved_at": "2026-10-31T21:50:41Z",
-   "source_sha256": "4a1b28d80479da7f6828baec1c3db4800295a1d7208ba4e0d394c1f9bd8e90f3",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/hawaii/hawaii-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:11:41Z",
+   "source_sha256": "048333e48d4c60fbc37092a69040c86cafb89796b090839a521a09a673b77417",
    "url": "https://download.geofabrik.de/north-america/us/hawaii-latest.osm.pbf"
   },
   "IA": {
@@ -922,39 +911,39 @@
   },
   "IN": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 202950372,
+   "bytes": 203265100,
    "containment": "census_polygon",
-   "content_sha256": "c31f03fd04d6f4f4a7becc43534b445cfafa9d6221c4b072887d72398d448529",
+   "content_sha256": "ed006ef3caa2cafb5112842a01fa0402ee8e8d665673cbd92c6f1b75e5aef07e",
    "extract_candidates": 733,
-   "extract_excluded": 263,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_excluded": 264,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 2,
     "no_road_structure_or_barrier_context": 8,
     "outside_requested_state": 1
    },
    "quarantined": 11,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/indiana/indiana-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T01:00:55Z",
-   "source_sha256": "5471d33149ec35f11d6b45147d6ba26481011916e0dd29b22642704d96882c20",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/indiana/indiana-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:15:30Z",
+   "source_sha256": "052b1d7f455b5a314a6144197e0cb34da56e5ff4fcbeaea77488c5bd415c6476",
    "url": "https://download.geofabrik.de/north-america/us/indiana-latest.osm.pbf"
   },
   "KS": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 118413773,
+   "bytes": 118567608,
    "containment": "census_polygon",
-   "content_sha256": "568f565b92f1feea230f9fcf9dbb5cad0588c6702de8d968dfdd0a3c7001e88c",
+   "content_sha256": "f1e15f7dfe4fe97d367bbe97c8b78b9f7ab57238f07b0f337934f24b275fbe4c",
    "extract_candidates": 400,
-   "extract_excluded": 239,
-   "extract_timestamp": "2026-11-30T21:26:17Z",
+   "extract_excluded": 276,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "no_road_structure_or_barrier_context": 13,
     "outside_requested_state": 2
    },
    "quarantined": 15,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/kansas/kansas-261130.osm.pbf",
-   "retrieved_at": "2026-12-02T01:00:24Z",
-   "source_sha256": "2046be67bbedf8548542fddea75d25248c88f31cc1e91296dd66c435901e0abd",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/kansas/kansas-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:18:30Z",
+   "source_sha256": "98bf22516be6899da87d085dc11b8d75c7901ed389544a7b779b49b75914bcfe",
    "url": "https://download.geofabrik.de/north-america/us/kansas-latest.osm.pbf"
   },
   "KY": {
@@ -978,31 +967,31 @@
   },
   "LA": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 147426564,
+   "bytes": 148011662,
    "containment": "census_polygon",
-   "content_sha256": "c9a05e78a7453c659f7ec79364d20e427cbc896e8f9d79924543d5f8f73a9493",
+   "content_sha256": "bbe42f399f965d5e71b73ac31c0d4b3dde919db3013e0c9733900f64605118b2",
    "extract_candidates": 187,
    "extract_excluded": 259,
-   "extract_timestamp": "2026-11-01T21:21:36Z",
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 5,
     "no_road_structure_or_barrier_context": 46,
     "outside_requested_state": 1
    },
    "quarantined": 52,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/louisiana-261101.osm.pbf",
-   "retrieved_at": "2026-11-03T13:15:03Z",
-   "source_sha256": "adc549957d2a116ef22fae467d8efc36498d3cf77ff7df1e245e1a06c712364b",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/louisiana/louisiana-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:19:41Z",
+   "source_sha256": "2313b13fe7d7b7ca0efa3af3cb9ea1a400e58ac4dfa26a5c444331d8f967c3b1",
    "url": "https://download.geofabrik.de/north-america/us/louisiana-latest.osm.pbf"
   },
   "MA": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 311512690,
+   "bytes": 312563745,
    "containment": "census_polygon",
-   "content_sha256": "a60c3e8fd052b9111ddde8b6bb9a6e9797afe9ebe06ee294988c70b5cda5db47",
-   "extract_candidates": 1440,
-   "extract_excluded": 2557,
-   "extract_timestamp": "2026-11-01T21:21:36Z",
+   "content_sha256": "ac9545f0c20f5a1db2a9749e4a0c0c2aec8a5ecd2e1e469b577ff24ee7cc726d",
+   "extract_candidates": 1446,
+   "extract_excluded": 2559,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 5,
     "no_road_structure_or_barrier_context": 60,
@@ -1010,103 +999,103 @@
     "unsupported_or_incomplete_geometry": 12
    },
    "quarantined": 88,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/massachusetts-261101.osm.pbf",
-   "retrieved_at": "2026-11-03T13:18:16Z",
-   "source_sha256": "f703370f2be6c729cd4ee252029420aa6738ea34b3d1bda8a2134c3465cae124",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/massachusetts/massachusetts-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:20:47Z",
+   "source_sha256": "92f904854924d168df3f9d3f47c791e676a95087806bca8bf57733368b0d8d04",
    "url": "https://download.geofabrik.de/north-america/us/massachusetts-latest.osm.pbf"
   },
   "MD": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 217692101,
+   "bytes": 217890181,
    "containment": "census_polygon",
-   "content_sha256": "ce2003adbd133eadf580d415d8361e4c3aef39640e40233570ebe1f84aab5204",
-   "extract_candidates": 884,
+   "content_sha256": "77a12862c3d8da91f27da5e6853907f74d1dc0235e77122d363e6cb3dec3c164",
+   "extract_candidates": 886,
    "extract_excluded": 1214,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 8,
     "no_road_structure_or_barrier_context": 145,
     "outside_requested_state": 13
    },
    "quarantined": 166,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/maryland/maryland-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T01:21:11Z",
-   "source_sha256": "b856a89263edf1bbd5f65153831887ed5a330b34d2c4996113ce1785f3115a91",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/maryland/maryland-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:22:09Z",
+   "source_sha256": "eb041bf2901e60b5b2ad232be1de0fd6dd21642a3f49c778c7ae2120a8247a4d",
    "url": "https://download.geofabrik.de/north-america/us/maryland-latest.osm.pbf"
   },
   "ME": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 91368824,
+   "bytes": 91405678,
    "containment": "census_polygon",
-   "content_sha256": "dd3508a9904135553ce98d482f5cf2addaa1d7d3e1bcf55deda60b82fce074d4",
-   "extract_candidates": 654,
+   "content_sha256": "f01a16ceb87c5c04f5d54bb45e4bb3292eb906d123273d3065bdfd8ce9550dd1",
+   "extract_candidates": 655,
    "extract_excluded": 156,
-   "extract_timestamp": "2026-11-30T21:26:17Z",
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 3,
     "no_road_structure_or_barrier_context": 9,
     "outside_requested_state": 4
    },
    "quarantined": 16,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/maine/maine-261130.osm.pbf",
-   "retrieved_at": "2026-12-02T01:14:27Z",
-   "source_sha256": "f191f4e7a5f9a7993d64c9fe7eee9306a9e68ef7da0b50cb9de345d47302cd73",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/maine/maine-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:22:09Z",
+   "source_sha256": "d18c4cffd8148c3d3819d7c65f2b7cb30a86bedd0074efd14a000f4569d479cd",
    "url": "https://download.geofabrik.de/north-america/us/maine-latest.osm.pbf"
   },
   "MI": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 319266280,
+   "bytes": 319593691,
    "containment": "census_polygon",
-   "content_sha256": "6217656cb12507d3032df903ebfebef239d73391738b45a5e92c50fbd5ec139b",
+   "content_sha256": "084896683b64f196cf4e9b4d06999368e68858c85f36e062023f3cee21362c42",
    "extract_candidates": 1976,
-   "extract_excluded": 5315,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_excluded": 5325,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "no_road_structure_or_barrier_context": 37,
     "outside_requested_state": 2
    },
    "quarantined": 39,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/michigan/michigan-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T01:29:01Z",
-   "source_sha256": "3c079d6268b649c0de78bc1e638686da84621626ca225dbee5e4a2efdc3c3f1a",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/michigan/michigan-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:25:15Z",
+   "source_sha256": "f51117e519501b39a8c6fee3a8096c315aebd5fc4321142372df3600c4494ec5",
    "url": "https://download.geofabrik.de/north-america/us/michigan-latest.osm.pbf"
   },
   "MN": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 291641524,
+   "bytes": 292454659,
    "containment": "census_polygon",
-   "content_sha256": "bebbf4cf5e05da8e2db772f9f6b1e779c14646951250881a5450e97516997a88",
+   "content_sha256": "074fe9513653494ccb78a0124b82f50d5e8538796c2111e143bbc14f155b33cf",
    "extract_candidates": 345,
-   "extract_excluded": 325,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_excluded": 326,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 3,
-    "no_road_structure_or_barrier_context": 49,
+    "no_road_structure_or_barrier_context": 50,
     "outside_requested_state": 13
    },
-   "quarantined": 65,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/minnesota/minnesota-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T01:29:21Z",
-   "source_sha256": "7568db5f6107252d1c269b10a6c03c4805129ba9449e9601fa037cb7d59bf042",
+   "quarantined": 66,
+   "resolved_url": "https://download.geofabrik.de/north-america/us/minnesota/minnesota-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:25:49Z",
+   "source_sha256": "a0a9e0e66e00ae279035deb43a79303b9f11f2ae97ddc5bc98ee3927d9348125",
    "url": "https://download.geofabrik.de/north-america/us/minnesota-latest.osm.pbf"
   },
   "MO": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 201656208,
+   "bytes": 201904286,
    "containment": "census_polygon",
-   "content_sha256": "be5b4abb450dc0daeb6ecd841e3847c0a1862048fa334eb862a1b8fa91477468",
-   "extract_candidates": 968,
-   "extract_excluded": 2449,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "content_sha256": "175e31387dc7824160125da25d2066509594d25e3ead0a06e1bae823cccbfaab",
+   "extract_candidates": 966,
+   "extract_excluded": 2482,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 2,
     "no_road_structure_or_barrier_context": 82,
     "outside_requested_state": 1
    },
    "quarantined": 85,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/missouri/missouri-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T01:32:44Z",
-   "source_sha256": "1657b4e0908246df63d0eb9bb6f102a6c6c25be20b9c8ba4fe7a446d4cfe68a1",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/missouri/missouri-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:27:43Z",
+   "source_sha256": "fa87a00f047d7d21ce935901436b97f11772f15d4ca51eb35f0d29292def58ce",
    "url": "https://download.geofabrik.de/north-america/us/missouri-latest.osm.pbf"
   },
   "MS": {
@@ -1130,40 +1119,40 @@
   },
   "MT": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 101974413,
+   "bytes": 102037209,
    "containment": "census_polygon",
-   "content_sha256": "c96405b87bddc28a8c00b8c47edd06577c491bbe09429ac0d23ab9191fb869a5",
+   "content_sha256": "41af8b0488ed612cd553f4ccfc9422f86f0a50d7ecb3b0baf41303699a24ffc2",
    "extract_candidates": 78,
    "extract_excluded": 552,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "no_road_structure_or_barrier_context": 8,
     "outside_requested_state": 2,
     "unsupported_or_incomplete_geometry": 5
    },
    "quarantined": 15,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/montana/montana-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T01:33:50Z",
-   "source_sha256": "28aab170816795e5d8ab6e0d1b174a44929b2234d70134c585590e82be2780f4",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/montana/montana-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:28:53Z",
+   "source_sha256": "56f0133a12325f59a0ca85156e852073e7024e06666e83efef7aa2b97080f62e",
    "url": "https://download.geofabrik.de/north-america/us/montana-latest.osm.pbf"
   },
   "NC": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 430496161,
+   "bytes": 432108782,
    "containment": "census_polygon",
-   "content_sha256": "692322252feb547e1cace854358a1f92df166b1d5cd72605173313b35b1267ce",
-   "extract_candidates": 764,
-   "extract_excluded": 835,
-   "extract_timestamp": "2026-11-01T21:21:36Z",
+   "content_sha256": "eaa477f5fb22c46dad60d95dc42198fb7ec0989a7efbfa90f9c06d122225fd6d",
+   "extract_candidates": 768,
+   "extract_excluded": 842,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 1,
-    "no_road_structure_or_barrier_context": 25,
+    "no_road_structure_or_barrier_context": 26,
     "unsupported_or_incomplete_geometry": 24
    },
-   "quarantined": 50,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/north-carolina-261101.osm.pbf",
-   "retrieved_at": "2026-11-03T13:31:11Z",
-   "source_sha256": "e52339b8cdc21a8383cf8939b09a682d3fb443ecbefd26c5676b4a941122897f",
+   "quarantined": 51,
+   "resolved_url": "https://download.geofabrik.de/north-america/us/north-carolina/north-carolina-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:31:28Z",
+   "source_sha256": "bf4fc383923e47a3674422696d610982b44f8b9cfb8d4b912145197f7b867fb6",
    "url": "https://download.geofabrik.de/north-america/us/north-carolina-latest.osm.pbf"
   },
   "ND": {
@@ -1185,58 +1174,58 @@
   },
   "NE": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 101493226,
+   "bytes": 101830779,
    "containment": "census_polygon",
-   "content_sha256": "73a12dfadff414bcefae1bad027aaee6dca2c90c76b51206bffe1a20e4cc4872",
+   "content_sha256": "4fd08c0ab72ba7af85d8fb1e20ce265adc096ef2149c8ab2577b138fe96cf4ba",
    "extract_candidates": 104,
-   "extract_excluded": 506,
-   "extract_timestamp": "2026-11-02T21:21:26Z",
+   "extract_excluded": 507,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 2,
     "no_road_structure_or_barrier_context": 12
    },
    "quarantined": 14,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/nebraska-261102.osm.pbf",
-   "retrieved_at": "2026-11-03T13:35:50Z",
-   "source_sha256": "c716f1c696d85626fcfb0c02d130fe9ca9c74cb40f56ef07f20baad5dce6a521",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/nebraska/nebraska-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:31:05Z",
+   "source_sha256": "c34b0038a87ad1b95928f5ca1b48597537e7539496e15f2ecf00bb6ed80a8efd",
    "url": "https://download.geofabrik.de/north-america/us/nebraska-latest.osm.pbf"
   },
   "NH": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 72964252,
+   "bytes": 73082061,
    "containment": "census_polygon",
-   "content_sha256": "14dbe924c37768f83e359344bf668ed7708711ee0633812de49f1b41c70688d8",
+   "content_sha256": "129847109e19fced4d3b7a28c8aae025cb4eddc0acb9a950bc5f70323ba91ea0",
    "extract_candidates": 201,
    "extract_excluded": 238,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 3,
     "no_road_structure_or_barrier_context": 19,
     "outside_requested_state": 12
    },
    "quarantined": 34,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/new-hampshire/new-hampshire-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T01:38:37Z",
-   "source_sha256": "d2a767386caff564dba9666fc0759203b90403589e6812108d84a3be3c7c9e37",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/new-hampshire/new-hampshire-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:32:28Z",
+   "source_sha256": "e6edd900631ae8ef5d85ead2e1267815d2dfd1a8d85808801826907923abf77a",
    "url": "https://download.geofabrik.de/north-america/us/new-hampshire-latest.osm.pbf"
   },
   "NJ": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 166102901,
+   "bytes": 166746556,
    "containment": "census_polygon",
-   "content_sha256": "ae499b128861d9ae2224a83ca5b27a8573781ca3162198da36f309c25df7621c",
+   "content_sha256": "74f6025a643e91e8686b7181151fc327375f8b3ccac10d1993d3270ecb90eeaa",
    "extract_candidates": 1705,
-   "extract_excluded": 359,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_excluded": 362,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 46,
     "no_road_structure_or_barrier_context": 24,
     "outside_requested_state": 73
    },
    "quarantined": 143,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/new-jersey/new-jersey-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T01:42:24Z",
-   "source_sha256": "591792ca2ad61b333189d5cddff0045f7dbe876d6cfa5ad72cb5a4bb8cc0280e",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/new-jersey/new-jersey-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:33:57Z",
+   "source_sha256": "e52534f014658497aba73dede0210f71b0fa47f047980fcf0e74e0ebf5cab291",
    "url": "https://download.geofabrik.de/north-america/us/new-jersey-latest.osm.pbf"
   },
   "NM": {
@@ -1260,21 +1249,21 @@
   },
   "NV": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 124340986,
+   "bytes": 124394811,
    "containment": "census_polygon",
-   "content_sha256": "280ed3733f61b4b78a9adb2ace0f419b37edbe2eb6e63eb4f7367ac4549f56b6",
-   "extract_candidates": 309,
+   "content_sha256": "1f2aed917370016b66ef04bdb1dc83724b2292b663b4e7c29a4cf4f8bdb8220d",
+   "extract_candidates": 306,
    "extract_excluded": 580,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 1,
     "no_road_structure_or_barrier_context": 26,
     "outside_requested_state": 4
    },
    "quarantined": 31,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/nevada/nevada-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T01:46:32Z",
-   "source_sha256": "c543c5f9c9105f5061436db9f2ad9840636484c4e6cbf4b0cf6749a8b1bff853",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/nevada/nevada-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:35:50Z",
+   "source_sha256": "e5d85df93a6bff3f155dd2c7f72342d0a13429036bfc8983990a885752504824",
    "url": "https://download.geofabrik.de/north-america/us/nevada-latest.osm.pbf"
   },
   "NY": {
@@ -1299,97 +1288,97 @@
   },
   "OH": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 328793714,
+   "bytes": 329244946,
    "containment": "census_polygon",
-   "content_sha256": "dcb965868f2565e51e3710469dd61c568e1f04b25feb5b91d5f576b028dac123",
-   "extract_candidates": 1433,
-   "extract_excluded": 2416,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "content_sha256": "7fb7ef14c39b7247d3aae691248dc004f3b426850eaea92d5e8a40b044a62551",
+   "extract_candidates": 1435,
+   "extract_excluded": 2421,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 1,
     "no_road_structure_or_barrier_context": 31,
     "outside_requested_state": 5
    },
    "quarantined": 37,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/ohio/ohio-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T01:51:57Z",
-   "source_sha256": "a05b09986d70867836435219eeba569fed6b2cc1bbadcbf0eaf353565272eade",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/ohio/ohio-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:38:28Z",
+   "source_sha256": "4d49084fcabcefa4facc649f74360c52d54aa7fc4c82fbe38d95c200996105dc",
    "url": "https://download.geofabrik.de/north-america/us/ohio-latest.osm.pbf"
   },
   "OK": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 171222938,
+   "bytes": 171434727,
    "containment": "census_polygon",
-   "content_sha256": "c762c277845648e5dcabb6820e31740d504272328490489d543b4db53a27760e",
+   "content_sha256": "0a9da6ef4288125f461da6a1289e4a614d9f9f1fa90174f7f6df1625185ec106",
    "extract_candidates": 3480,
-   "extract_excluded": 521,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_excluded": 522,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 1,
     "no_road_structure_or_barrier_context": 50,
     "outside_requested_state": 8
    },
    "quarantined": 59,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/oklahoma/oklahoma-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T01:54:35Z",
-   "source_sha256": "2273c8831606410d7c8d541bd2fd0889d963cf275490d6b5427b9b69469eab75",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/oklahoma/oklahoma-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:38:50Z",
+   "source_sha256": "a4540ba19195bad47213f0b8d3bc1853b9ff956faa4f3439c4890b07d5122c3e",
    "url": "https://download.geofabrik.de/north-america/us/oklahoma-latest.osm.pbf"
   },
   "OR": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 255114996,
+   "bytes": 256157645,
    "containment": "census_polygon",
-   "content_sha256": "95e67353e459f18a0aa9b91a26f861545ea2a78d1a10fddc68a5419ce10f4948",
-   "extract_candidates": 714,
+   "content_sha256": "ae089864c298ed8f628e6a194857a68a1ffa199a6881fb806b785c45d1b36ee2",
+   "extract_candidates": 719,
    "extract_excluded": 1269,
-   "extract_timestamp": "2026-11-01T21:21:36Z",
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 2,
-    "no_road_structure_or_barrier_context": 99,
+    "no_road_structure_or_barrier_context": 100,
     "outside_requested_state": 5
    },
-   "quarantined": 106,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/oregon-261101.osm.pbf",
-   "retrieved_at": "2026-11-03T13:46:28Z",
-   "source_sha256": "e8948c9e1f33db4287b9fe19f25b61cc11a87c654a6c718aed59bb5abbfdb41e",
+   "quarantined": 107,
+   "resolved_url": "https://download.geofabrik.de/north-america/us/oregon/oregon-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:41:42Z",
+   "source_sha256": "70cc7b7f2e1037b4aeb75686aa6124197a362d5f593fc4a13c3375a6984110f6",
    "url": "https://download.geofabrik.de/north-america/us/oregon-latest.osm.pbf"
   },
   "PA": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 351484025,
+   "bytes": 351810718,
    "containment": "census_polygon",
-   "content_sha256": "5ce2d0ee34f690ec0b059d2af41dabf3e2e6d469ed25cbf1ef595707b5e39c9e",
-   "extract_candidates": 2795,
-   "extract_excluded": 622,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "content_sha256": "39b705b8ca7c91c8f0ef91723660fb9cf82960d720156d88ba7ee494d9e6f24a",
+   "extract_candidates": 2797,
+   "extract_excluded": 623,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 5,
     "no_road_structure_or_barrier_context": 164,
     "outside_requested_state": 25
    },
    "quarantined": 194,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/pennsylvania/pennsylvania-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T02:01:42Z",
-   "source_sha256": "52ebc304777e2957fbefc346e09f8aa0d567d5fb0dcd31b04fbe52fa27d1ec55",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/pennsylvania/pennsylvania-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:42:10Z",
+   "source_sha256": "aebd33f94edadb3651ee35f51017e33983151fc2b5819da48f949d846163eb59",
    "url": "https://download.geofabrik.de/north-america/us/pennsylvania-latest.osm.pbf"
   },
   "SC": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 167055823,
+   "bytes": 167285397,
    "containment": "census_polygon",
-   "content_sha256": "c8a134cf668683c1cd4c07a072e3b3a3b131cbd3075acaacad4d5401bd00bbaf",
-   "extract_candidates": 639,
+   "content_sha256": "0f25ceda466257072ec2b75beba2412037aab7a93e82536f6cfe66c035dd83ee",
+   "extract_candidates": 643,
    "extract_excluded": 2171,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 1,
     "no_road_structure_or_barrier_context": 89,
     "outside_requested_state": 8
    },
    "quarantined": 98,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/south-carolina/south-carolina-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T01:59:39Z",
-   "source_sha256": "5fd62e6085f6a15c64e8d0a01a9a74012b489bfeddeb7a171a658b033d0c4b9c",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/south-carolina/south-carolina-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:44:14Z",
+   "source_sha256": "a876671f09f175eb9a5042e09fd5813b71e2411388295e144f31283f99917de0",
    "url": "https://download.geofabrik.de/north-america/us/south-carolina-latest.osm.pbf"
   },
   "SD": {
@@ -1409,40 +1398,40 @@
   },
   "TN": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 191999434,
+   "bytes": 192215928,
    "containment": "census_polygon",
-   "content_sha256": "99b28a36a7e84b7a7c93a135416d1c5e07e23c06086598d6f1b75ba75f4c35c5",
+   "content_sha256": "c77c35f7af49b3858c89d552bc9ac376bf569008c180d582155dbe8d96f15b5a",
    "extract_candidates": 1794,
-   "extract_excluded": 614,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_excluded": 615,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 4,
     "no_road_structure_or_barrier_context": 12,
     "outside_requested_state": 7
    },
    "quarantined": 23,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/tennessee/tennessee-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T02:04:51Z",
-   "source_sha256": "f024b02766eef7a8b4be33ac253316d30291593c021eb9b4daf4d230606f22a8",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/tennessee/tennessee-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:46:00Z",
+   "source_sha256": "08aa047dc9ef150da1ad5f7bae2f70d2b580cad09416dfccddc3bfa214cdc0ef",
    "url": "https://download.geofabrik.de/north-america/us/tennessee-latest.osm.pbf"
   },
   "TX": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 729599320,
+   "bytes": 730395809,
    "containment": "census_polygon",
-   "content_sha256": "8314730e9bd58e0efd89ef0f3f32bbb598d2cb690b5efd3daccee08020f45a92",
+   "content_sha256": "821147d78caadb73e360effd280ac7de773d6e6e1f00d913cf48ef0023eb5d04",
    "extract_candidates": 11565,
-   "extract_excluded": 8837,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_excluded": 8849,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 4,
-    "no_road_structure_or_barrier_context": 547,
+    "no_road_structure_or_barrier_context": 553,
     "outside_requested_state": 19
    },
-   "quarantined": 570,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/texas/texas-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T02:10:37Z",
-   "source_sha256": "123fd5120aff7acd8bf85b3637582e18af77ba734f4f8ee83f6bd973f29e4811",
+   "quarantined": 576,
+   "resolved_url": "https://download.geofabrik.de/north-america/us/texas/texas-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:47:06Z",
+   "source_sha256": "3324d8df10348b378a4c7be9799c573148445892347e3e2f089bdbb51d0ebb85",
    "url": "https://download.geofabrik.de/north-america/us/texas-latest.osm.pbf"
   },
   "UT": {
@@ -1464,21 +1453,21 @@
   },
   "VA": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 430221813,
+   "bytes": 430450386,
    "containment": "census_polygon",
-   "content_sha256": "29c296c3b86ff49be9b67d7810654842162843fc2efefa51c45e431492b8d717",
+   "content_sha256": "b7af45fb2662505f1a6fa37c6db630b58d8f5a51e14d81653a7e7200d2d1a816",
    "extract_candidates": 857,
-   "extract_excluded": 2930,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_excluded": 2940,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
-    "no_road_structure_or_barrier_context": 71,
+    "no_road_structure_or_barrier_context": 74,
     "outside_requested_state": 5,
     "unsupported_or_incomplete_geometry": 1
    },
-   "quarantined": 77,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/virginia/virginia-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T02:15:38Z",
-   "source_sha256": "7fa48cc6e84361007f2558435f1c304c0929acbc394b55dc6e495b66990eaabd",
+   "quarantined": 80,
+   "resolved_url": "https://download.geofabrik.de/north-america/us/virginia/virginia-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:52:01Z",
+   "source_sha256": "c2b9128828ed0f78d2f0e01b57b51ecbd1343c7c0a04cf466118d4766d4674db",
    "url": "https://download.geofabrik.de/north-america/us/virginia-latest.osm.pbf"
   },
   "VT": {
@@ -1502,59 +1491,59 @@
   },
   "WA": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 366673428,
+   "bytes": 366942179,
    "containment": "census_polygon",
-   "content_sha256": "41cd3d3f19ae27d650d2bea6fd39bcd56d36f0350114937f74aa69edbb343873",
-   "extract_candidates": 2244,
+   "content_sha256": "c4387e18698069e159cc1d1505aed2ba40f5bf026b50986488332db186196f90",
+   "extract_candidates": 2248,
    "extract_excluded": 7014,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 2,
-    "no_road_structure_or_barrier_context": 263,
+    "no_road_structure_or_barrier_context": 264,
     "outside_requested_state": 13
    },
-   "quarantined": 278,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/washington/washington-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T02:19:31Z",
-   "source_sha256": "fbdc3e361e1ec2b3327e3dd0164a62a01b9e80a7b37a17921086827d94f3a21d",
+   "quarantined": 279,
+   "resolved_url": "https://download.geofabrik.de/north-america/us/washington/washington-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:54:20Z",
+   "source_sha256": "1b8b2134d27849f05b4c2a095988db78396d741db368c39b3680742ae401565d",
    "url": "https://download.geofabrik.de/north-america/us/washington-latest.osm.pbf"
   },
   "WI": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 296528705,
+   "bytes": 296758414,
    "containment": "census_polygon",
-   "content_sha256": "5f861d34b6fc3fa2f777a4751bc86e8e9f8ee3a745b8043ca85defe17f5779ec",
+   "content_sha256": "968bafe10a5c1e956dc5ec754c8781862c0064513ef811b21c6d37ab78be8956",
    "extract_candidates": 630,
-   "extract_excluded": 876,
-   "extract_timestamp": "2026-12-01T20:58:13Z",
+   "extract_excluded": 881,
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 4,
     "no_road_structure_or_barrier_context": 166,
     "outside_requested_state": 1
    },
    "quarantined": 171,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/wisconsin/wisconsin-261201.osm.pbf",
-   "retrieved_at": "2026-12-02T02:24:24Z",
-   "source_sha256": "808f621b7def6c60fb64968944854729e2da5b602362d7ef9155558f8d565aec",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/wisconsin/wisconsin-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:56:01Z",
+   "source_sha256": "b81a4329416dd41be08b8235b1e6d2ff24a5730a8f65c93892a9e638feb4720c",
    "url": "https://download.geofabrik.de/north-america/us/wisconsin-latest.osm.pbf"
   },
   "WV": {
    "boundary_reference_sha256": "e1fd5ba6855dfc7d3219ca4bc37cdd83c0eac7d4e9ebf4ace8080d0c47f6862a",
-   "bytes": 99241141,
+   "bytes": 99605811,
    "containment": "census_polygon",
-   "content_sha256": "5ef3e232f261419bba628dd4753de170069facfb0b51b61cd3f426de0f58e763",
-   "extract_candidates": 99,
+   "content_sha256": "55bf17f1a714e28e9ea6fcf277a9b775168efedcdb489bdffa80155691e26252",
+   "extract_candidates": 100,
    "extract_excluded": 54,
-   "extract_timestamp": "2026-10-30T21:24:51Z",
+   "extract_timestamp": "2026-12-07T21:21:35Z",
    "quarantine_reasons": {
     "boundary_ambiguous": 3,
     "no_road_structure_or_barrier_context": 3,
     "outside_requested_state": 24
    },
    "quarantined": 30,
-   "resolved_url": "https://download.geofabrik.de/north-america/us/west-virginia-261030.osm.pbf",
-   "retrieved_at": "2026-10-31T22:12:40Z",
-   "source_sha256": "423c1884b83938ff787f302a3460993057c4c2a801e2ec55ab51d10d2cb32745",
+   "resolved_url": "https://download.geofabrik.de/north-america/us/west-virginia/west-virginia-261207.osm.pbf",
+   "retrieved_at": "2026-12-08T17:56:12Z",
+   "source_sha256": "f93c8c011e76c20dd6409e59598c60fc1f513d056fc753459a9d6f21dbcf6905",
    "url": "https://download.geofabrik.de/north-america/us/west-virginia-latest.osm.pbf"
   },
   "WY": {
@@ -1582,13 +1571,13 @@
    "suspect": 0
   },
   "AL": {
-   "candidates": 278,
+   "candidates": 279,
    "comparable": 160,
    "suspect": 3
   },
   "AR": {
-   "candidates": 66,
-   "comparable": 47,
+   "candidates": 67,
+   "comparable": 48,
    "suspect": 0
   },
   "AZ": {
@@ -1597,8 +1586,8 @@
    "suspect": 0
   },
   "CA": {
-   "candidates": 4397,
-   "comparable": 3162,
+   "candidates": 4407,
+   "comparable": 3172,
    "suspect": 4
   },
   "CO": {
@@ -1607,8 +1596,8 @@
    "suspect": 6
   },
   "CT": {
-   "candidates": 888,
-   "comparable": 612,
+   "candidates": 895,
+   "comparable": 617,
    "suspect": 0
   },
   "DC": {
@@ -1632,8 +1621,8 @@
    "suspect": 0
   },
   "HI": {
-   "candidates": 67,
-   "comparable": 63,
+   "candidates": 68,
+   "comparable": 64,
    "suspect": 0
   },
   "IA": {
@@ -1672,18 +1661,18 @@
    "suspect": 0
   },
   "MA": {
-   "candidates": 1440,
-   "comparable": 1020,
+   "candidates": 1446,
+   "comparable": 1025,
    "suspect": 4
   },
   "MD": {
-   "candidates": 884,
-   "comparable": 431,
+   "candidates": 886,
+   "comparable": 433,
    "suspect": 3
   },
   "ME": {
-   "candidates": 654,
-   "comparable": 612,
+   "candidates": 655,
+   "comparable": 613,
    "suspect": 0
   },
   "MI": {
@@ -1697,8 +1686,8 @@
    "suspect": 0
   },
   "MO": {
-   "candidates": 968,
-   "comparable": 762,
+   "candidates": 966,
+   "comparable": 760,
    "suspect": 2
   },
   "MS": {
@@ -1712,8 +1701,8 @@
    "suspect": 1
   },
   "NC": {
-   "candidates": 764,
-   "comparable": 250,
+   "candidates": 768,
+   "comparable": 254,
    "suspect": 0
   },
   "ND": {
@@ -1742,8 +1731,8 @@
    "suspect": 6
   },
   "NV": {
-   "candidates": 309,
-   "comparable": 188,
+   "candidates": 306,
+   "comparable": 185,
    "suspect": 0
   },
   "NY": {
@@ -1752,8 +1741,8 @@
    "suspect": 7
   },
   "OH": {
-   "candidates": 1433,
-   "comparable": 870,
+   "candidates": 1435,
+   "comparable": 872,
    "suspect": 0
   },
   "OK": {
@@ -1762,18 +1751,18 @@
    "suspect": 0
   },
   "OR": {
-   "candidates": 714,
-   "comparable": 459,
+   "candidates": 719,
+   "comparable": 464,
    "suspect": 0
   },
   "PA": {
-   "candidates": 2795,
-   "comparable": 2404,
+   "candidates": 2797,
+   "comparable": 2406,
    "suspect": 1
   },
   "SC": {
-   "candidates": 639,
-   "comparable": 569,
+   "candidates": 643,
+   "comparable": 573,
    "suspect": 0
   },
   "SD": {
@@ -1807,7 +1796,7 @@
    "suspect": 0
   },
   "WA": {
-   "candidates": 2244,
+   "candidates": 2248,
    "comparable": 1046,
    "suspect": 1
   },
@@ -1817,8 +1806,8 @@
    "suspect": 1
   },
   "WV": {
-   "candidates": 99,
-   "comparable": 92,
+   "candidates": 100,
+   "comparable": 93,
    "suspect": 0
   },
   "WY": {
@@ -1860,12 +1849,12 @@
     -157.707924,
     21.501206
    ],
-   "bytes": 34847,
+   "bytes": 35522,
    "part": 1,
    "parts": 1,
    "path": "tiles/7-7-56.json",
-   "records": 43,
-   "sha256": "4f5c68775d3350ea46cc3b5961a88b8a0bbb5833cb064b1875ac794191e28dd8",
+   "records": 44,
+   "sha256": "8e902ed71c95e0f900930feb3c6da4327948b51ad512934d5829d4875668d5ae",
    "x": 7,
    "y": 56,
    "z": 7
@@ -2290,7 +2279,7 @@
    "parts": 1,
    "path": "tiles/7-23-45.json",
    "records": 40,
-   "sha256": "3d0d6592f630a350d41d0c6bdd18bed1e8425b95d52bf98a73735ebd5093fcb5",
+   "sha256": "9e79a8eb7323510220efbc130ba34a1f149f1e3d127f8c558073aa7f2b2fab09",
    "x": 23,
    "y": 45,
    "z": 7
@@ -2897,12 +2886,12 @@
     -98.464503,
     36.441635
    ],
-   "bytes": 112555,
+   "bytes": 112559,
    "part": 1,
    "parts": 1,
    "path": "tiles/7-28-50.json",
    "records": 146,
-   "sha256": "68506ab8b78cab9e74667cefdedc15625f001a3838b608d1e0180e293ddd51d0",
+   "sha256": "8d9a60d11176ddbaa85987186d7b380ac20c3336e1ba7be838746d26e1b1ba6f",
    "x": 28,
    "y": 50,
    "z": 7
@@ -2914,12 +2903,12 @@
     -98.442932,
     31.836185
    ],
-   "bytes": 124339,
+   "bytes": 123681,
    "part": 1,
    "parts": 1,
    "path": "tiles/7-28-52.json",
-   "records": 166,
-   "sha256": "b82ef245ea70723e7b97fd8c92788a56d5b301a633b0cefb11f7834f7c8dfa48",
+   "records": 165,
+   "sha256": "46fb2e0f2908dc2a0b5bca4f323c775161e7780a98638c11bfd87cb38afd482e",
    "x": 28,
    "y": 52,
    "z": 7
@@ -3050,12 +3039,12 @@
     -92.908911,
     45.880748
    ],
-   "bytes": 24021,
+   "bytes": 24035,
    "part": 1,
    "parts": 1,
    "path": "tiles/7-30-45.json",
    "records": 21,
-   "sha256": "6e0e8bb3c3598b1d2c19eef09ac6284994130106eca8c7614c55ed6ec18744d8",
+   "sha256": "9f26d78ede4fc55ae7a6ff73609ae26f615db8d52054b73e0a3bb3f33f862be7",
    "x": 30,
    "y": 45,
    "z": 7
@@ -3106,7 +3095,7 @@
    "parts": 1,
    "path": "tiles/7-31-45.json",
    "records": 31,
-   "sha256": "23c794a94cb6f217b80841c4e946e522d3cf88f3ce2e5bd7244a46cb692f0403",
+   "sha256": "6fcf39e33b427e303d60e066c344f8db7bc47bf5907a40305e307c44fac089d8",
    "x": 31,
    "y": 45,
    "z": 7
@@ -3152,12 +3141,12 @@
     -90.014211,
     40.972863
    ],
-   "bytes": 70354,
+   "bytes": 70593,
    "part": 1,
    "parts": 1,
    "path": "tiles/7-31-48.json",
    "records": 91,
-   "sha256": "62a018dc2b278222b7cdb5d2c0cd0ca0626fe564df5f20674aef9ca2aeada26a",
+   "sha256": "778d3afec1338a6edf4e1ad4755c6faa825f9d3c3157c7b86e651a8a1e1d4e51",
    "x": 31,
    "y": 48,
    "z": 7
@@ -3339,12 +3328,12 @@
     -81.586606,
     38.785913
    ],
-   "bytes": 86580,
+   "bytes": 87259,
    "part": 1,
    "parts": 1,
    "path": "tiles/7-34-49.json",
-   "records": 120,
-   "sha256": "fc4d566917c3e7153ea578018c73c22beb07e3d60828a689efdc30d18ba2289c",
+   "records": 121,
+   "sha256": "d034cf3a3e347b14d5fc548f8402bd3feb458c604b2496f7d29da2b6804987a2",
    "x": 34,
    "y": 49,
    "z": 7
@@ -3594,12 +3583,12 @@
     -122.652379,
     45.005289
    ],
-   "bytes": 104890,
+   "bytes": 104889,
    "part": 1,
    "parts": 1,
    "path": "tiles/8-40-92.json",
    "records": 133,
-   "sha256": "6bc3e78daed5ce0223180ff7f9a83125a62d2fb1fb49626812fa74dea517bd84",
+   "sha256": "25ae053ab481b2d17f37fe73a007c64697e08f0155f7131cd61484f4144d8af1",
    "x": 40,
    "y": 92,
    "z": 8
@@ -3718,7 +3707,7 @@
    "parts": 1,
    "path": "tiles/8-42-101.json",
    "records": 77,
-   "sha256": "552c00d32d6649f096d2e9278e0369a774843098f10e8cab825b00ad67d9c691",
+   "sha256": "2c26e7ef52e90d81a0cbc509372bcddcf259be56736823df6667b7cb708413d3",
    "x": 42,
    "y": 101,
    "z": 8
@@ -3939,7 +3928,7 @@
    "parts": 1,
    "path": "tiles/8-49-103.json",
    "records": 88,
-   "sha256": "c8653d9fcbbdfdb7f6ec5aa8f1744779fbc0db1acc6197acfe631a058b39cc2c",
+   "sha256": "93d44a5e59a7d02b695be3ff75c828a196484eb2bf7fd6b64cc1ff2c91dc0885",
    "x": 49,
    "y": 103,
    "z": 8
@@ -4189,12 +4178,12 @@
     -99.846338,
     32.793361
    ],
-   "bytes": 34429,
+   "bytes": 34419,
    "part": 1,
    "parts": 1,
    "path": "tiles/8-56-103.json",
    "records": 49,
-   "sha256": "1906c4e5cbbcf8a715fe09b93fdf49947dea9a77332dc652ee426a86bcc1b0ad",
+   "sha256": "899a9c8210c4f4c98b940820730a4894720597b3eaa41bd74c40d84bed84eb12",
    "x": 56,
    "y": 103,
    "z": 8
@@ -4325,12 +4314,12 @@
     -97.031891,
     29.540325
    ],
-   "bytes": 100940,
+   "bytes": 101017,
    "part": 1,
    "parts": 1,
    "path": "tiles/8-58-106.json",
    "records": 121,
-   "sha256": "90f37228de1131c81ca235755a6869ab77408c7d2c332f44f90326b5d67e6c22",
+   "sha256": "74a0810bf521550e90ec69d55685f1971ead4f1afb7e2a5635a201ec5699a3f1",
    "x": 58,
    "y": 106,
    "z": 8
@@ -4568,7 +4557,7 @@
    "parts": 1,
    "path": "tiles/8-61-96.json",
    "records": 43,
-   "sha256": "34e64ab8c5ac8e141ed906066f5a838e06079352fe9e9ae0ba455e0a74109828",
+   "sha256": "88ec9e3b2db43afb2526f0e7f9f04f81abf5a0a1e9bbb685d48fa25de9630d02",
    "x": 61,
    "y": 96,
    "z": 8
@@ -4585,7 +4574,7 @@
    "parts": 1,
    "path": "tiles/8-61-97.json",
    "records": 24,
-   "sha256": "ed11a44ec516a1f11815766e2db3269bdeedb9315505a1703853c6df5c1c64f5",
+   "sha256": "66322be183ff79a4da86c31f6daacd6530af247c22224d716c697cac3a0d3203",
    "x": 61,
    "y": 97,
    "z": 8
@@ -4682,12 +4671,12 @@
     -93.336368,
     32.62574
    ],
-   "bytes": 26875,
+   "bytes": 26861,
    "part": 1,
    "parts": 1,
    "path": "tiles/8-61-103.json",
    "records": 37,
-   "sha256": "bf42f41f58d375daf9de3b9528f47ab00264f5c9e9de99b3d1976e3ae4a58f03",
+   "sha256": "49108caabbd8ca8279d1a90f82a7de8f75fafebad190fa4ebcaa359f3af17a87",
    "x": 61,
    "y": 103,
    "z": 8
@@ -4767,12 +4756,12 @@
     -91.718687,
     35.28846
    ],
-   "bytes": 12451,
+   "bytes": 13127,
    "part": 1,
    "parts": 1,
    "path": "tiles/8-62-101.json",
-   "records": 16,
-   "sha256": "c0cce66908c079a081b569cbf9a4e516aa4452f2036bcb2ec5f327784048024d",
+   "records": 17,
+   "sha256": "fe64c9454723002c4e0c8c0d13eb0b932c5e60b34a639ed4b10a0de624575497",
    "x": 62,
    "y": 101,
    "z": 8
@@ -4920,12 +4909,12 @@
     -90.022105,
     30.509443
    ],
-   "bytes": 63215,
+   "bytes": 63881,
    "part": 1,
    "parts": 1,
    "path": "tiles/8-63-105.json",
-   "records": 86,
-   "sha256": "d2d9a9d0465442560773b540eb38b10da7f90a0e7d72d465be47be0f7cd37541",
+   "records": 87,
+   "sha256": "2833c12ce07fa3d2472f29a1571e5ef9a22cb4b9e2367ea5aaceaa21965d6cdf",
    "x": 63,
    "y": 105,
    "z": 8
@@ -5107,12 +5096,12 @@
     -87.282959,
     33.979081
    ],
-   "bytes": 24082,
+   "bytes": 24731,
    "part": 1,
    "parts": 1,
    "path": "tiles/8-65-102.json",
-   "records": 31,
-   "sha256": "b62635b11553169c27e77cbff5c54da4c149b025a68604d2cbd7edcf641155d0",
+   "records": 32,
+   "sha256": "c7c61a46be42e1577de9c4fd0d33edc12c6f0310effbe1d58e0fa0256e881dc7",
    "x": 65,
    "y": 102,
    "z": 8
@@ -5311,12 +5300,12 @@
     -84.416741,
     40.959323
    ],
-   "bytes": 27288,
+   "bytes": 28017,
    "part": 1,
    "parts": 1,
    "path": "tiles/8-67-96.json",
-   "records": 37,
-   "sha256": "e3bbf76756e477cd7b7ca1ce9728f02cdec9fd75e1b0998768073587d1ceb63c",
+   "records": 38,
+   "sha256": "d455b033d83b9642259e0ddab8b53dc6f23db61328a1226452c0eeba8d0f477e",
    "x": 67,
    "y": 96,
    "z": 8
@@ -5736,12 +5725,12 @@
     -80.230005,
     36.410421
    ],
-   "bytes": 48873,
+   "bytes": 49552,
    "part": 1,
    "parts": 1,
    "path": "tiles/8-70-100.json",
-   "records": 60,
-   "sha256": "d6093c06c0acf7f454379b2dc2b9581ba955ad996905bfbfefb0fdeaed6ec10a",
+   "records": 61,
+   "sha256": "4db108cfcc33c339ea9c13c5fd423de7230fde9630017616b1d45cd12030e0d0",
    "x": 70,
    "y": 100,
    "z": 8
@@ -5753,12 +5742,12 @@
     -80.330901,
     35.445556
    ],
-   "bytes": 99171,
+   "bytes": 101160,
    "part": 1,
    "parts": 1,
    "path": "tiles/8-70-101.json",
-   "records": 132,
-   "sha256": "345262f69fae72f09295bd15740e599b332dc142d9a4026fc13dba7809a474c9",
+   "records": 135,
+   "sha256": "63e661f56d799429cd1ce875eb2f28cff886c3208a174c5a555ba8a5ae223b2b",
    "x": 70,
    "y": 101,
    "z": 8
@@ -5996,7 +5985,7 @@
    "parts": 1,
    "path": "tiles/8-72-97.json",
    "records": 156,
-   "sha256": "6e42d0a7d0262d1265d99bb902fc2b6c851b135edc087fc01b9e5d9a7bafe825",
+   "sha256": "d75c811987564c4208a8e911e32b71fe0b4afb1f7cc56fb57f1c35bbf3dc2099",
    "x": 72,
    "y": 97,
    "z": 8
@@ -6229,12 +6218,12 @@
     -70.323767,
     42.031708
    ],
-   "bytes": 76173,
+   "bytes": 76931,
    "part": 1,
    "parts": 1,
    "path": "tiles/8-77-95.json",
-   "records": 84,
-   "sha256": "aef479a7204b34020210413b69ed13a481d52e293abc0e5c49634e33f4639cc3",
+   "records": 85,
+   "sha256": "380ee203a033a4c6d325809233eefef4be4ca46e006c86d676af504e7fcebcd0",
    "x": 77,
    "y": 95,
    "z": 8
@@ -6251,7 +6240,7 @@
    "parts": 1,
    "path": "tiles/8-78-93.json",
    "records": 91,
-   "sha256": "7a0161be55a863f37a4ff256b62c9ff9d6405a0b22d4716ea2deac687fe6abee",
+   "sha256": "2a5ac852842bc44f6c6892bbbe05de3223d38ccb9cec00158939da52920520ed",
    "x": 78,
    "y": 93,
    "z": 8
@@ -6263,12 +6252,12 @@
     -68.195067,
     45.023762
    ],
-   "bytes": 91983,
+   "bytes": 92479,
    "part": 1,
    "parts": 1,
    "path": "tiles/8-79-92.json",
-   "records": 106,
-   "sha256": "6f7c7fdb6ce0c6eba2bce83e00c945d0c453c9756c20787d341c60bcd6ddba39",
+   "records": 107,
+   "sha256": "c58b4c8fd424947d3c829b8acc7acb880ccadb629f67d1aa042e0b9a37572c04",
    "x": 79,
    "y": 92,
    "z": 8
@@ -6331,12 +6320,12 @@
     -123.046526,
     44.088091
    ],
-   "bytes": 49902,
+   "bytes": 50524,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-80-186.json",
-   "records": 67,
-   "sha256": "98f3cce5e5d913a60a2728c7c8252b45d1f877e6dfb8b2231603e63a8307f49f",
+   "records": 68,
+   "sha256": "b167c5728559ccc8c6627e327209c47bf2275339ec1dfed02cc18834f919161e",
    "x": 80,
    "y": 186,
    "z": 9
@@ -6382,12 +6371,12 @@
     -122.343424,
     47.488267
    ],
-   "bytes": 79431,
+   "bytes": 79433,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-81-179.json",
    "records": 101,
-   "sha256": "f7095d467fcc1a36b147cc4eea25e5ec22a56b10f5dcacb27c36ffd0db2692e8",
+   "sha256": "3ea5959b235e2d810c976e100b01034efcb93bf26eed7d9729f7fc826083c226",
    "x": 81,
    "y": 179,
    "z": 9
@@ -6399,12 +6388,12 @@
     -122.404574,
     46.007488
    ],
-   "bytes": 63950,
+   "bytes": 63948,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-81-182.json",
    "records": 80,
-   "sha256": "e07ba9d9bedc2b236829294b556c9733b5c64889fdcf32554770ec7914b48dce",
+   "sha256": "5b6ab913cb2437aca84feb80d29f774e8e697e4f0ed9572abc228ffa188f6ed4",
    "x": 81,
    "y": 182,
    "z": 9
@@ -6455,7 +6444,7 @@
    "parts": 1,
    "path": "tiles/9-81-197.json",
    "records": 138,
-   "sha256": "f4701750c076a7000df5d705b6f79cfc91028e87a2bb529b9e0b1222d1b9ddab",
+   "sha256": "a98d288862570878c3256b793c8281d882bce165b25c3c859cd8829baf4ef2b9",
    "x": 81,
    "y": 197,
    "z": 9
@@ -6574,7 +6563,7 @@
    "parts": 1,
    "path": "tiles/9-83-199.json",
    "records": 6,
-   "sha256": "28e1232f24b6ec32cc37b9f560f91cd9d4870e99433f0c346f98ddd9736a3553",
+   "sha256": "9ed59b63b5931b235bda96fad3f16588e396c117e5796dec6a805783f1357c32",
    "x": 83,
    "y": 199,
    "z": 9
@@ -6688,12 +6677,12 @@
     -116.806065,
     34.287878
    ],
-   "bytes": 105904,
+   "bytes": 105909,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-89-204.json",
    "records": 143,
-   "sha256": "cc932f97d289921fa1c1f56f50a8654da0b4a69426ab08ed9c9dc8d0473fe6ea",
+   "sha256": "6830101d32c6149dbdc686b767844545d30e4cc6f00f059982d24187bd8d0286",
    "x": 89,
    "y": 204,
    "z": 9
@@ -6909,12 +6898,12 @@
     -101.954483,
     35.270154
    ],
-   "bytes": 16487,
+   "bytes": 16533,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-110-202.json",
    "records": 23,
-   "sha256": "1a3af9f03a23e956aff020123f8f7c7ed017daf4eb192e2e02b15c4e1cbd3e9f",
+   "sha256": "0b44f401d606d777cf752dbee9c75658e2d3e42844b0f8f7dd01acc302c6b72d",
    "x": 110,
    "y": 202,
    "z": 9
@@ -7232,12 +7221,12 @@
     -97.034009,
     36.579152
    ],
-   "bytes": 65879,
+   "bytes": 65757,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-117-200.json",
    "records": 95,
-   "sha256": "626214aeb26580c35d2b099811eda975b2326c0c9fba520a005dfe2ee6e7be00",
+   "sha256": "751191b4c9a13675cc921785928d72861e6b7fbe9b064c76f41376a3c6a5f96a",
    "x": 117,
    "y": 200,
    "z": 9
@@ -7436,12 +7425,12 @@
     -96.335929,
     32.54717
    ],
-   "bytes": 100441,
+   "bytes": 101715,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-118-207.json",
-   "records": 117,
-   "sha256": "7c6b3d2df042f12d3fe666739ff51eb05db957ac2298cb969c71c4e793cca2c4",
+   "records": 118,
+   "sha256": "e486665aa0cb3395ac35dff0d7f3fbdf8e80e1c4077253343ae57787f5a0e9dd",
    "x": 118,
    "y": 207,
    "z": 9
@@ -7475,7 +7464,7 @@
    "parts": 1,
    "path": "tiles/9-118-211.json",
    "records": 34,
-   "sha256": "a2610c8024c2ce4799e0978c7e55f1cb8fd0ffe0f5c7e2744ee25bade2d65d1d",
+   "sha256": "5826f504585fd5e0bb6dbe68db3835bc2b3df4c641c7572c7d352e7b04ca9f4d",
    "x": 118,
    "y": 211,
    "z": 9
@@ -7657,12 +7646,12 @@
     -94.949428,
     30.721224
    ],
-   "bytes": 64971,
+   "bytes": 65020,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-120-210.json",
    "records": 82,
-   "sha256": "ab68a2ec1416a7f53f8d2d8ad357dfda7ea52e24bbdb1a017eb96e7c5771776c",
+   "sha256": "7bb4228c641d46fb21fbe88db0db5ac351774fb5c979d0457fd2e63d09511f6c",
    "x": 120,
    "y": 210,
    "z": 9
@@ -7696,7 +7685,7 @@
    "parts": 1,
    "path": "tiles/9-121-200.json",
    "records": 34,
-   "sha256": "c0b8a82ba7b37a7a2147a6abbe2d3f70c7f8d4a4354c7e84004a032762b0874a",
+   "sha256": "c265ddb7b77e52eb42d152834cf1b08a997ae110ab4304a7b8e011e92621cd0d",
    "x": 121,
    "y": 200,
    "z": 9
@@ -7822,17 +7811,17 @@
   },
   {
    "bbox": [
-    -93.258471,
-    30.226336,
+    -93.258469,
+    30.228202,
     -93.162898,
     30.338171
    ],
-   "bytes": 14091,
+   "bytes": 13260,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-123-210.json",
-   "records": 16,
-   "sha256": "91c45cf90756c4d3cd8483c38584988ee68833b2ecff7a4a31614e0e91704412",
+   "records": 15,
+   "sha256": "1bfe5aa574aaafb1932ce1fe61c3067f52296c557f1f7c0853121c5c3cfadd52",
    "x": 123,
    "y": 210,
    "z": 9
@@ -8575,12 +8564,12 @@
     -84.403479,
     33.705523
    ],
-   "bytes": 25929,
+   "bytes": 25930,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-135-205.json",
    "records": 32,
-   "sha256": "97b72ee0b66e9946390afeded3ee9630f3a64e53cf2576432f131befe1de8705",
+   "sha256": "01d1f24dc80718179ef0199647786fbfdee9dfeddcfa1f7705f9fb9a97022880",
    "x": 135,
    "y": 205,
    "z": 9
@@ -8742,15 +8731,15 @@
    "bbox": [
     -82.83518,
     41.053027,
-    -82.598741,
+    -82.553124,
     41.441952
    ],
-   "bytes": 11587,
+   "bytes": 12287,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-138-191.json",
-   "records": 15,
-   "sha256": "ab6158c3a153c92c9e2a8f82be1ae7a3c1ec41743fc0fded28fa21b6da6a25fd",
+   "records": 16,
+   "sha256": "2c38460ee556fd479eeb7b5df17403a906db5955f4ba5f20371c7c7f71744df6",
    "x": 138,
    "y": 191,
    "z": 9
@@ -8779,12 +8768,12 @@
     -82.279746,
     34.873779
    ],
-   "bytes": 47796,
+   "bytes": 49296,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-138-203.json",
-   "records": 55,
-   "sha256": "f97170939ceaf34aa57eead19b7375792fba45574f7a1720f4a662c6dcba05ef",
+   "records": 57,
+   "sha256": "6335f86f563e6e10bb4ab9493fcadfb5f376f7bda0f1d795cf960bf63738aafe",
    "x": 138,
    "y": 203,
    "z": 9
@@ -8830,12 +8819,12 @@
     -81.630699,
     35.333861
    ],
-   "bytes": 107892,
+   "bytes": 109404,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-139-202.json",
-   "records": 124,
-   "sha256": "d27dc576169bad86671c348779a8c5b172efdf9d958874b0377841b5eebdbf1e",
+   "records": 126,
+   "sha256": "367b8eca3105b69ad0dcbdf089de055f6e792c2c40863325f92733fa42fc0a9b",
    "x": 139,
    "y": 202,
    "z": 9
@@ -8886,7 +8875,7 @@
    "parts": 1,
    "path": "tiles/9-140-191.json",
    "records": 105,
-   "sha256": "1cc22df65b3fedf2cace6a526ce21eb0d44c9657123824a085dd383fea55984a",
+   "sha256": "2f3e7f58984412ee80dbb58cc607d222b25d00e0c5dd8ca87f9d15ab9d0b9723",
    "x": 140,
    "y": 191,
    "z": 9
@@ -8898,12 +8887,12 @@
     -80.902753,
     34.242394
    ],
-   "bytes": 120553,
+   "bytes": 120652,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-140-204.json",
    "records": 153,
-   "sha256": "c72e0d7f8efc4a92f22618533dacfcdde50c64ba31f26361aaea00d8b9ab7092",
+   "sha256": "9726edfd25315d8fc7ee84bfda78d341cfbb51c089941ead4b22f65fa89495f2",
    "x": 140,
    "y": 204,
    "z": 9
@@ -9102,12 +9091,12 @@
     -79.468626,
     36.51014
    ],
-   "bytes": 118139,
+   "bytes": 118242,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-142-200.json",
    "records": 150,
-   "sha256": "5a919ebf3c1d6687ba0816e7f6cb01f74c5d7166046afe025c075a981801d726",
+   "sha256": "6f031ee904ff56252fe4235d4ad6fa6dd5ca08f7736b52db65455d8d8adb4ede",
    "x": 142,
    "y": 200,
    "z": 9
@@ -9124,7 +9113,7 @@
    "parts": 1,
    "path": "tiles/9-142-201.json",
    "records": 20,
-   "sha256": "e7816e9c3cb2571377a92aed6e74039dab2b324b0e5a5e0470c63f13c6dd04fb",
+   "sha256": "2a73ac6d25ddde4827361edbcab5781968c74f083cc6bc745235f1a857ce37ae",
    "x": 142,
    "y": 201,
    "z": 9
@@ -9153,12 +9142,12 @@
     -78.765148,
     40.946957
    ],
-   "bytes": 10707,
+   "bytes": 10753,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-143-192.json",
    "records": 15,
-   "sha256": "faf33c47a4c347b31b2836491d12bbfc5ff720783e9b97625c3561030fc9c406",
+   "sha256": "e61c03d56a35de96dbf5cbffd8789bfd201ecf153e8d044e732b23472105700e",
    "x": 143,
    "y": 192,
    "z": 9
@@ -9209,7 +9198,7 @@
    "parts": 1,
    "path": "tiles/9-143-201.json",
    "records": 144,
-   "sha256": "e8e0fe277adcf5df9fc6722efab51cc2bd534c14e72ccc33aca5c8cc0153ea6a",
+   "sha256": "ba6bb4037a1c654e5ebe45be159189c88d402646cdf7d2e1d83fce6a01690efa",
    "x": 143,
    "y": 201,
    "z": 9
@@ -9243,7 +9232,7 @@
    "parts": 1,
    "path": "tiles/9-144-201.json",
    "records": 110,
-   "sha256": "1e70d5b1778cb10d23f745c726172c3a735fb0090296c775efc224e453c7e669",
+   "sha256": "162a643363ec4a94c0d9117b43b7e70c8546d5bf2cbddc77a56fad5550b5a055",
    "x": 144,
    "y": 201,
    "z": 9
@@ -9481,7 +9470,7 @@
    "parts": 1,
    "path": "tiles/9-149-192.json",
    "records": 134,
-   "sha256": "654a112c4b91d1b931aaee6f2bf2408b108c01b4d80fbe0dfd6f0d7a69f5380c",
+   "sha256": "039be005bb21a50de4c4c8a8616a78ad6c88e96e4027d0f002588a40106110e0",
    "x": 149,
    "y": 192,
    "z": 9
@@ -9600,7 +9589,7 @@
    "parts": 1,
    "path": "tiles/9-150-193.json",
    "records": 153,
-   "sha256": "5d4495d0afc1cc19cc6a053b0f9b3d3e216acf03714441df8f93c2a5b74f8c00",
+   "sha256": "88cbdd2a299d7ccc5496b0b786cf861db0ff6d060c87a0b01b6956774cbd620d",
    "x": 150,
    "y": 193,
    "z": 9
@@ -9680,12 +9669,12 @@
     -72.444491,
     41.515367
    ],
-   "bytes": 118665,
+   "bytes": 119040,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-152-191.json",
    "records": 154,
-   "sha256": "692c7d17e8c893361d13d1360ff2e1c911b0b5d9f15d0ad0f4e4ef555dd8562d",
+   "sha256": "1a4ba5476acf95e20421f8f4b255b1bf69798627498f666b060a01d52f8358b4",
    "x": 152,
    "y": 191,
    "z": 9
@@ -9697,12 +9686,12 @@
     -71.773869,
     43.008688
    ],
-   "bytes": 33541,
+   "bytes": 34971,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-153-188.json",
-   "records": 39,
-   "sha256": "e6c015d910ba3b9ed0dbdf5263adf14b687b086c048ab8debb52dfcdbcc79b0b",
+   "records": 41,
+   "sha256": "7803b646b416bebdac1922fe9a3427ac9837d52e7936bf444412a1e1bcd297b9",
    "x": 153,
    "y": 188,
    "z": 9
@@ -9753,7 +9742,7 @@
    "parts": 1,
    "path": "tiles/9-153-191.json",
    "records": 30,
-   "sha256": "e532d7ca30cc668c1096792f3b2b7206b8d153cc434d20507b24497e8db924f2",
+   "sha256": "c6acdaaf33b5c27b4c4854669c96c730fa42c6ea964632d12c369cf6f25226d0",
    "x": 153,
    "y": 191,
    "z": 9
@@ -9804,7 +9793,7 @@
    "parts": 1,
    "path": "tiles/9-154-188.json",
    "records": 145,
-   "sha256": "2212bbda4f6c77d4744e2d75a5f1fff7824c4f2b4416b840613faff3d34a2e0a",
+   "sha256": "4011740861fea2c8003055f8f32ae99ab65a89d2819b25ad538518e3d2cf38e7",
    "x": 154,
    "y": 188,
    "z": 9
@@ -9838,7 +9827,7 @@
    "parts": 1,
    "path": "tiles/9-155-187.json",
    "records": 100,
-   "sha256": "5a15765c910ede85056c3e0771628c47d3b656c2700e4aab26e1ce45279eaa3f",
+   "sha256": "fe405b54c9b538c5b893e03391648df2b70344858ba1dab92b0658d42ca8eb7d",
    "x": 155,
    "y": 187,
    "z": 9
@@ -9865,14 +9854,14 @@
     -71.010932,
     42.066621,
     -70.728809,
-    42.550537
+    42.550547
    ],
-   "bytes": 66358,
+   "bytes": 66352,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-155-189.json",
    "records": 70,
-   "sha256": "fcd7d7a3c70af07f418a76dbe7fc91af5b6e1daf96e4cfcb5789be0bbe14fe11",
+   "sha256": "a5ef7aadf89d620256a4357bdb29d4889b504bfd5030deac004142230969ed85",
    "x": 155,
    "y": 189,
    "z": 9
@@ -9906,7 +9895,7 @@
    "parts": 1,
    "path": "tiles/9-156-185.json",
    "records": 90,
-   "sha256": "a5f07316ec3262a20b0e7e03688155e7a1c71b8634605442e2026f97f1346fd2",
+   "sha256": "cafba1ce1a5c24e85a5cc38493993c029d29b7db4ae26b089b58d9c98a5514d2",
    "x": 156,
    "y": 185,
    "z": 9
@@ -9918,12 +9907,12 @@
     -68.908812,
     44.94355
    ],
-   "bytes": 59826,
+   "bytes": 59827,
    "part": 1,
    "parts": 1,
    "path": "tiles/9-157-184.json",
    "records": 66,
-   "sha256": "c8f7232167acd82049649eaafbd08729a7ee0dc3e7a67b4aea0f32383dd9d036",
+   "sha256": "39ff4c3f91c663e20791d9d689964c771e79b4ae46ab783d3b7b16c4886992c1",
    "x": 157,
    "y": 184,
    "z": 9
@@ -9952,12 +9941,12 @@
     -122.694585,
     45.546358
    ],
-   "bytes": 48159,
+   "bytes": 51053,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-162-366.json",
-   "records": 68,
-   "sha256": "3ede27d7d49ee1677577a19669cfdb531e0b4d4e8d496aaca8fc06f8410b3065",
+   "records": 72,
+   "sha256": "74cc44b4cd81b27681466789fc28473dcee3c14497143189166a5ea4c45e4675",
    "x": 162,
    "y": 366,
    "z": 10
@@ -9991,7 +9980,7 @@
    "parts": 1,
    "path": "tiles/10-163-367.json",
    "records": 1,
-   "sha256": "d52ab2aa00d76862ac85b8094e50ede0732e80d47efd59011605a832a67acdb0",
+   "sha256": "04ad0154139a077b67c95a11a0ca6e19bac0d7ed13233bfe6bf95a1d3f0640c2",
    "x": 163,
    "y": 367,
    "z": 10
@@ -10003,12 +9992,12 @@
     -122.069915,
     47.978393
    ],
-   "bytes": 112144,
+   "bytes": 113093,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-164-356.json",
-   "records": 142,
-   "sha256": "e91387725460598a2bfeae2f383da60ef013a68d4f1e6184733af6369072ad33",
+   "records": 143,
+   "sha256": "a13ada33727697fd5c0ba0dc8914a5068db7e80543f0ed65403003eec4e5d52e",
    "x": 164,
    "y": 356,
    "z": 10
@@ -10071,12 +10060,12 @@
     -121.995283,
     37.438388
    ],
-   "bytes": 104070,
+   "bytes": 104071,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-164-397.json",
    "records": 121,
-   "sha256": "871e4be81d4171756886cf77ab2308bf01096f2cc45f415ff4d0cc5b4470ff10",
+   "sha256": "d11bdfecce7fa5505fae5735f210f7d552e4d60995c64b1d70ba43288af624cd",
    "x": 164,
    "y": 397,
    "z": 10
@@ -10084,16 +10073,16 @@
   {
    "bbox": [
     -121.97101,
-    47.845373,
-    -121.727606,
+    47.834005,
+    -121.644814,
     47.866335
    ],
-   "bytes": 5913,
+   "bytes": 6864,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-165-356.json",
-   "records": 8,
-   "sha256": "d0e18cfb0da6115fd6da89f3579bbe6f0e9c05ec08bc78e36a93b1445eb3ad10",
+   "records": 9,
+   "sha256": "f59e3149d68ed065d7d0397115f4cf407e0f51981b4ce5534eab8d68459da70c",
    "x": 165,
    "y": 356,
    "z": 10
@@ -10207,12 +10196,12 @@
     -121.298032,
     38.820864
    ],
-   "bytes": 85959,
+   "bytes": 85948,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-166-392.json",
    "records": 112,
-   "sha256": "bf47bae88754362b35986b55e634eff89f03ef36f0b8692996379d1ebca0d25b",
+   "sha256": "f75c4ec54f98224133d1f19ba0ebc31a229bf991d98b6566914cdd21dedfbe50",
    "x": 166,
    "y": 392,
    "z": 10
@@ -10224,12 +10213,12 @@
     -121.334699,
     38.550047
    ],
-   "bytes": 33463,
+   "bytes": 33462,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-166-393.json",
    "records": 44,
-   "sha256": "38062ca2dac5ae7d4ae01029f05251c697da485f5e2f416f83a59020705891de",
+   "sha256": "873b98c4ce28d6b3f23960cd049ec550a53442673c707a5b999de68316e69e2a",
    "x": 166,
    "y": 393,
    "z": 10
@@ -10513,12 +10502,12 @@
     -111.811326,
     33.43164
    ],
-   "bytes": 60524,
+   "bytes": 60523,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-193-411.json",
    "records": 79,
-   "sha256": "efdfaf305ec2accba966147e7b834011c84fda5c2c519416a5257c9a4836e076",
+   "sha256": "699dd6fca1c6ec6030ce4d81e798f6bd3db1bf9c647bc5825a682507a439e186",
    "x": 193,
    "y": 411,
    "z": 10
@@ -10632,12 +10621,12 @@
     -101.585812,
     35.323811
    ],
-   "bytes": 83988,
+   "bytes": 83999,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-222-404.json",
    "records": 115,
-   "sha256": "ce17578e5c1a0162246df7f88cb5bc12a037a870f113e0ecb8d485096050fa49",
+   "sha256": "155c30a15b3002581f22fae4737a4f940ee6c5e510d8a861cbb57d47773f0157",
    "x": 222,
    "y": 404,
    "z": 10
@@ -10870,12 +10859,12 @@
     -97.43377,
     30.735656
    ],
-   "bytes": 124427,
+   "bytes": 124426,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-234-420.json",
    "records": 173,
-   "sha256": "3ea6335fbdd1b08ffb94225a27e7c6924612911f02cc41808e5166bba63da66c",
+   "sha256": "801c80351a21a60115862819c5463623f466312a2622261d80e8a6bf83091ae4",
    "x": 234,
    "y": 420,
    "z": 10
@@ -10909,7 +10898,7 @@
    "parts": 1,
    "path": "tiles/10-234-429.json",
    "records": 143,
-   "sha256": "644c85f49be48049332cd395e13138b9494a45f6679b4153ca2a1d9632877606",
+   "sha256": "447d962871e769c0b19bc8cb22a3281c6f75f1aea38fff5eedeb7f2735049680",
    "x": 234,
    "y": 429,
    "z": 10
@@ -11142,12 +11131,12 @@
     -96.328625,
     32.842447
    ],
-   "bytes": 60515,
+   "bytes": 60534,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-237-413.json",
    "records": 86,
-   "sha256": "761a4af08eb8864c3d2249f41d629754bbbdce3b893c02ef2d3c9ce2e1924cb3",
+   "sha256": "7988e8b03e26b17f01273ae685595d90c17536cd825051cb7b87caac05d8ef81",
    "x": 237,
    "y": 413,
    "z": 10
@@ -11329,12 +11318,12 @@
     -94.570438,
     39.310853
    ],
-   "bytes": 94938,
+   "bytes": 92988,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-242-390.json",
-   "records": 118,
-   "sha256": "703f5d9211a16822fe84bd363110d533b0a7c1ae08807717c4db1a1cc2e41524",
+   "records": 115,
+   "sha256": "0033ed180089ad29895c70fb8b84cfbc774ab8231b5d1b01a336298cdac6bce3",
    "x": 242,
    "y": 390,
    "z": 10
@@ -11344,14 +11333,14 @@
     -94.828652,
     38.852518,
     -94.579106,
-    39.095913
+    39.095933
    ],
-   "bytes": 79701,
+   "bytes": 79715,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-242-391.json",
    "records": 105,
-   "sha256": "8adc02505f610df8ce4a98a417565cb16e8ad86610a5129024cca3e0cb55b93d",
+   "sha256": "b581ee8303389429d23e77556d35e133eb4e996b36354cc8080cf9c745501bc0",
    "x": 242,
    "y": 391,
    "z": 10
@@ -11380,12 +11369,12 @@
     -94.265242,
     39.096875
    ],
-   "bytes": 48374,
+   "bytes": 47699,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-243-391.json",
-   "records": 67,
-   "sha256": "35c3d21030d74303a7667b5d5fec7938778f1e2cfdb04cf8776b9a4901fc7f1f",
+   "records": 66,
+   "sha256": "3d16b17a1244d213047dcfcfb547983b3217aba26745db78f1c85d22fbf40a7e",
    "x": 243,
    "y": 391,
    "z": 10
@@ -11686,12 +11675,12 @@
     -85.930454,
     39.913977
    ],
-   "bytes": 31235,
+   "bytes": 31210,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-267-388.json",
    "records": 40,
-   "sha256": "2f445b0861914b02eb25741adcdae987dc17339c6b5f5f584063b2206afa8175",
+   "sha256": "bcdc472871f9275ff8c246dd28ef43e7fa16a53be4b1da9d1a4127db1cfebade",
    "x": 267,
    "y": 388,
    "z": 10
@@ -12626,24 +12615,24 @@
    "parts": 1,
    "path": "tiles/10-297-388.json",
    "records": 163,
-   "sha256": "f62a56ab0754b89995d828ec11ceaef8c53de93744b0364b93c8df6c00b323e2",
+   "sha256": "cd4d316c81a598edb71989000214de54668a13c0344a8a44a10badd1e960fd26",
    "x": 297,
    "y": 388,
    "z": 10
   },
   {
    "bbox": [
-    -75.18741,
+    -75.187344,
     40.189653,
     -74.893029,
     40.444057
    ],
-   "bytes": 17580,
+   "bytes": 17607,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-298-386.json",
    "records": 22,
-   "sha256": "7904bf52385d58e67b56746fed6ff291968b3775020f8edc767b15f75f22c7ae",
+   "sha256": "8a9a745af877603503c1abe0e56e0ec3e24b413dfbda9a4241bfdc1b362f4c74",
    "x": 298,
    "y": 386,
    "z": 10
@@ -12706,12 +12695,12 @@
     -73.141375,
     41.507596
    ],
-   "bytes": 64711,
+   "bytes": 65964,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-303-382.json",
-   "records": 72,
-   "sha256": "c892b7ae96af635e059d53b4253bacaa48af91651bdb2fbf400d1cb5b44bb135",
+   "records": 74,
+   "sha256": "b1b5d21ea124231a6f5cce2b0591646ef05cf93ca56851208b60383ba7127134",
    "x": 303,
    "y": 382,
    "z": 10
@@ -12808,12 +12797,12 @@
     -72.770973,
     41.726547
    ],
-   "bytes": 83076,
+   "bytes": 82856,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-304-381.json",
    "records": 86,
-   "sha256": "67d19ccd580739ce8aafc95ba71bb7b592b9a8de2f41384b643c486ee0d71dd2",
+   "sha256": "c6037c1de7d9ae1e8afb9ec63129121c76f11e1498ae452d6e5fef8356722a40",
    "x": 304,
    "y": 381,
    "z": 10
@@ -12842,29 +12831,29 @@
     -72.42313,
     42.207124
    ],
-   "bytes": 82600,
+   "bytes": 81914,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-305-379.json",
-   "records": 86,
-   "sha256": "7fc452fa1724e63b6192a069532a13922913a899612b5b3665c8fe301c050d0a",
+   "records": 85,
+   "sha256": "a6b630fa88aa6e745b98a2614eef68c602bb3e0bf034b23edfc5c3ad9d4e3deb",
    "x": 305,
    "y": 379,
    "z": 10
   },
   {
    "bbox": [
-    -72.6775,
+    -72.677631,
     41.771515,
     -72.421691,
     42.024108
    ],
-   "bytes": 76079,
+   "bytes": 76824,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-305-380.json",
-   "records": 73,
-   "sha256": "799775d70be3dac123d5d0675fef97ac1f14290a12744c0a50e27ec2fde99711",
+   "records": 74,
+   "sha256": "aa9287322750bdf02aa30f45c799f564e997d40635df49874d92944d82a46457",
    "x": 305,
    "y": 380,
    "z": 10
@@ -12876,12 +12865,12 @@
     -72.561106,
     41.772467
    ],
-   "bytes": 84283,
+   "bytes": 86726,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-305-381.json",
-   "records": 81,
-   "sha256": "4323c81ff7b2ec5eb82d9a66f0fd021c2b3bac8c0017249ad93ec853d762f5c9",
+   "records": 83,
+   "sha256": "005b2ba65164eff1c94c652e95772cfa50a0fca240a70cdda0a664743acab2d9",
    "x": 305,
    "y": 381,
    "z": 10
@@ -12893,12 +12882,12 @@
     -71.36641,
     42.552096
    ],
-   "bytes": 49559,
+   "bytes": 50968,
    "part": 1,
    "parts": 1,
    "path": "tiles/10-308-378.json",
-   "records": 59,
-   "sha256": "81b7dde1ae88eb7e0b4c40829b43a5a61aa1ff09e4f021fdbf94835b4e6c6c2a",
+   "records": 61,
+   "sha256": "ba1f4c360bb12be5d2789495ea164430183901eac624769479ff7f3b36c5b79b",
    "x": 308,
    "y": 378,
    "z": 10
@@ -12944,12 +12933,12 @@
     -122.535534,
     45.571685
    ],
-   "bytes": 105872,
+   "bytes": 105924,
    "part": 1,
    "parts": 1,
    "path": "tiles/11-326-732.json",
    "records": 141,
-   "sha256": "bf385ab376ae643726c5d1ff94094f8a3940e6259e21e3f9fa95710b1150e354",
+   "sha256": "c6cd38a6da3dad7ecf91cea87dc7739b63dda4bbe2aeb4fa45eb1c57c19fc88a",
    "x": 326,
    "y": 732,
    "z": 11
@@ -12961,12 +12950,12 @@
     -122.565409,
     45.453058
    ],
-   "bytes": 18670,
+   "bytes": 18672,
    "part": 1,
    "parts": 1,
    "path": "tiles/11-326-733.json",
    "records": 23,
-   "sha256": "fa3e6002fdbdea0a9f1f80543b93071a224c4d3dfb1302e767fbd884dc8eff9c",
+   "sha256": "307ac71a71aaee20513dc5285f2473ece6669da462710c93fdaf0e5890562e3d",
    "x": 326,
    "y": 733,
    "z": 11
@@ -13034,7 +13023,7 @@
    "parts": 1,
    "path": "tiles/11-328-791.json",
    "records": 148,
-   "sha256": "75fc2c45751dde19d915279e836837f2f17bdf801fab85ece568d6f424968f8f",
+   "sha256": "d9d09fbdb710938cd9734f7b54b6e2a2cdf2d59e9e18b1e1b3e7b83768760fd9",
    "x": 328,
    "y": 791,
    "z": 11
@@ -13051,7 +13040,7 @@
    "parts": 1,
    "path": "tiles/11-329-714.json",
    "records": 39,
-   "sha256": "378d5bcf88246ca4012180445dd107f6eddf37ab56ee8d5c40c1eae54604c834",
+   "sha256": "ebf554d41b8159a536ca75b517f93729111b3ccea269f49e426928816fdf103d",
    "x": 329,
    "y": 714,
    "z": 11
@@ -13136,7 +13125,7 @@
    "parts": 1,
    "path": "tiles/11-329-791.json",
    "records": 15,
-   "sha256": "83ea98e4f8fd092a8007599ba2e1100e2fdc3d8523fc00c376376d4e5f572193",
+   "sha256": "ae9582fdfe6176470a1770d1a19eb8b5fda4738bb971118c3b95eb66b1534d96",
    "x": 329,
    "y": 791,
    "z": 11
@@ -13250,12 +13239,12 @@
     -118.124912,
     34.016199
    ],
-   "bytes": 103012,
+   "bytes": 106675,
    "part": 1,
    "parts": 1,
    "path": "tiles/11-351-818.json",
-   "records": 138,
-   "sha256": "137ba51fe08008106b6329b6e27cddb080d1795473a246dc4ee67a54ab197825",
+   "records": 142,
+   "sha256": "8cadbb822bb8983b2b17e089b1af1ce38021e1c62111aa4b2281568cd4911474",
    "x": 351,
    "y": 818,
    "z": 11
@@ -13318,12 +13307,12 @@
     -117.803034,
     34.01614
    ],
-   "bytes": 20073,
+   "bytes": 24030,
    "part": 1,
    "parts": 1,
    "path": "tiles/11-353-818.json",
-   "records": 27,
-   "sha256": "4368da86c54102db4784ff67fa245d68f3511184da509b5e1906b36f43e09c66",
+   "records": 32,
+   "sha256": "5bf2c677c0355927813779a01a731ad4ebf8d97d3b93547d9224c52724f5885f",
    "x": 353,
    "y": 818,
    "z": 11
@@ -13386,12 +13375,12 @@
     -115.140355,
     36.275989
    ],
-   "bytes": 31802,
+   "bytes": 29441,
    "part": 1,
    "parts": 1,
    "path": "tiles/11-368-802.json",
-   "records": 38,
-   "sha256": "d9f8d62d2a91e17fba6e8abe1ef6e239c655b653e0991baf060b0b52b613fcd5",
+   "records": 35,
+   "sha256": "ea121e93712aff71f9454cfa4fa7ee140910de388da04f91501c665ab4b9bef8",
    "x": 368,
    "y": 802,
    "z": 11
@@ -13408,7 +13397,7 @@
    "parts": 1,
    "path": "tiles/11-368-803.json",
    "records": 169,
-   "sha256": "1af07cf62e39f8a01563b42d99b2bcc739ac44000cfcec624300efa81da6c53d",
+   "sha256": "c9fbb7ed86e697fdcc9013e18f8194055647898b5cb36d4f6a2b9b5a203ed07e",
    "x": 368,
    "y": 803,
    "z": 11
@@ -13986,7 +13975,7 @@
    "parts": 1,
    "path": "tiles/11-471-834.json",
    "records": 130,
-   "sha256": "37b36fd7318f134490867fc6808be16810f2db8ee3c97a66c1929b1cbce1dfd3",
+   "sha256": "9b4df0f6d9d4237ebb506a23e7d1cc2370cdc72d7dd706f2301bf35b44728314",
    "x": 471,
    "y": 834,
    "z": 11
@@ -14338,12 +14327,12 @@
     -93.164568,
     45.087096
    ],
-   "bytes": 64755,
+   "bytes": 64757,
    "part": 1,
    "parts": 1,
    "path": "tiles/11-493-736.json",
    "records": 84,
-   "sha256": "4d52ab2a512b20b0ff8621d0f445811ac8ed940a810394d00234a42e8259d5c7",
+   "sha256": "73353b76c0a055c39e02e242d926180541602959cace6c261642452cbd11443e",
    "x": 493,
    "y": 736,
    "z": 11
@@ -14661,12 +14650,12 @@
     -84.379138,
     39.226505
    ],
-   "bytes": 122227,
+   "bytes": 122252,
    "part": 1,
    "parts": 1,
    "path": "tiles/11-543-781.json",
    "records": 165,
-   "sha256": "6bb8ae5032a47de69f06131da073e1b3d22c0cd42ff1cb16fd1415b74c525697",
+   "sha256": "9daff98e84a45e3e2cae1e3e94b470093942f7311a5bad937e373420bf6c8008",
    "x": 543,
    "y": 781,
    "z": 11
@@ -14984,12 +14973,12 @@
     -77.000237,
     39.084354
    ],
-   "bytes": 49303,
+   "bytes": 51126,
    "part": 1,
    "parts": 1,
    "path": "tiles/11-585-782.json",
-   "records": 70,
-   "sha256": "bf2fc4be712cb0d1159a9685188371e8f4a0d2014f7221e65a4a5ef15c8bff83",
+   "records": 72,
+   "sha256": "440bb2901fa56079a646906b9fbd4f2182c509bf207ab786271d80ff9323e742",
    "x": 585,
    "y": 782,
    "z": 11
@@ -15273,12 +15262,12 @@
     -74.355319,
     40.579064
    ],
-   "bytes": 27955,
+   "bytes": 27956,
    "part": 1,
    "parts": 1,
    "path": "tiles/11-600-771.json",
    "records": 39,
-   "sha256": "b9abe78d8176d9cfef43e6efc3cde904430cb6e6dadbb1c32415f2d1662d16ca",
+   "sha256": "6be0ab377d0716f0e55130784f5a59929c6c0ee5785c45d21aa021ebd170528c",
    "x": 600,
    "y": 771,
    "z": 11
@@ -15312,7 +15301,7 @@
    "parts": 1,
    "path": "tiles/11-601-771.json",
    "records": 78,
-   "sha256": "1fefe4d7063ff8dfaa28a1383f1fdd5c8987d3a106172bb0f0b9495a370b28fe",
+   "sha256": "1171a2901b295835769267ff6b912ed7eff042b4afe36554c6900e145de26e63",
    "x": 601,
    "y": 771,
    "z": 11
@@ -15491,15 +15480,15 @@
    "bbox": [
     -73.650775,
     41.373865,
-    -73.475286,
+    -73.475308,
     41.514329
    ],
-   "bytes": 76939,
+   "bytes": 77818,
    "part": 1,
    "parts": 1,
    "path": "tiles/11-605-764.json",
-   "records": 66,
-   "sha256": "116ff524c69502ba0940f4b159d653e621f43c3108911b60975c02d4e994e603",
+   "records": 67,
+   "sha256": "c2996306e46693fea5145dda3ad38e05bd959f6e9fda9622d9bf7aca438712da",
    "x": 605,
    "y": 764,
    "z": 11
@@ -15533,7 +15522,7 @@
    "parts": 1,
    "path": "tiles/11-605-766.json",
    "records": 15,
-   "sha256": "a6f271390dac47511abddcdff3578442847069736568af1ccc9c3e9403a20ec6",
+   "sha256": "e00f0d66669ff8a398f2dec15bbcb7ce62652bb673f1f84b33eb7efcfe67f13f",
    "x": 605,
    "y": 766,
    "z": 11
@@ -15543,14 +15532,14 @@
     -73.651497,
     41.009752,
     -73.508931,
-    41.112091
+    41.112085
    ],
-   "bytes": 57229,
+   "bytes": 57253,
    "part": 1,
    "parts": 1,
    "path": "tiles/11-605-767.json",
    "records": 73,
-   "sha256": "6042f725540362d65b82526f6416e0b9fe46bafc152c15cab2fc5a3d5b74fae3",
+   "sha256": "ef2683a0d7b944ab0d17750fd524ec6e6bf7409626ef07bd2069037bfa37dca1",
    "x": 605,
    "y": 767,
    "z": 11
@@ -15601,7 +15590,7 @@
    "parts": 1,
    "path": "tiles/11-606-766.json",
    "records": 53,
-   "sha256": "681af8df9a2e3a54677524ef0b4e416327c44bf8b2cc3b2460cb05915497cd82",
+   "sha256": "667a43c354d3b90e502e1fb3ee6e00b2dabdf5f432e4748a24f68dcf0dc9cfb2",
    "x": 606,
    "y": 766,
    "z": 11
@@ -15618,7 +15607,7 @@
    "parts": 1,
    "path": "tiles/11-606-767.json",
    "records": 20,
-   "sha256": "20d0f81d0a70338c15b9a37837fbf94df8f51b3b443d7a4399efbbb89b1575fc",
+   "sha256": "052ddb2a2080829ad7ed70584c8385d9b9112a12a80dcd74402a87817af8d42f",
    "x": 606,
    "y": 767,
    "z": 11
@@ -15630,12 +15619,12 @@
     -73.130156,
     41.238622
    ],
-   "bytes": 75601,
+   "bytes": 76355,
    "part": 1,
    "parts": 1,
    "path": "tiles/11-607-766.json",
-   "records": 98,
-   "sha256": "b7c72a22b880481f6b7c5792aae453263d7e854a849b872613e89566cd29b43f",
+   "records": 99,
+   "sha256": "7a3909cc6de0ead5bfd5ec1e7e43f5362af7d2ff98f485ed3bdc0eea5c1c973f",
    "x": 607,
    "y": 766,
    "z": 11
@@ -15669,7 +15658,7 @@
    "parts": 1,
    "path": "tiles/11-618-757.json",
    "records": 112,
-   "sha256": "5dc9b189e843f00d01ca4d43d2116e55a141b568afbec4171830df8efd7971ac",
+   "sha256": "cde6fc52ec92ee4ab54eb2082c239197a9f774278942ab578e37ccde346446b1",
    "x": 618,
    "y": 757,
    "z": 11
@@ -15834,12 +15823,12 @@
     -122.16874,
     47.635267
    ],
-   "bytes": 87019,
+   "bytes": 88719,
    "part": 1,
    "parts": 1,
    "path": "tiles/12-657-1430.json",
-   "records": 112,
-   "sha256": "feaf38ff9d64e39074574a6332ee6a41462a7ae2807a498d15fb4a911993f165",
+   "records": 114,
+   "sha256": "71fd86cf6c8787b4bfb42e77181588db168a26176f0a3b2f29fd04ed42c43bdc",
    "x": 657,
    "y": 1430,
    "z": 12
@@ -16128,7 +16117,7 @@
    "parts": 1,
    "path": "tiles/12-702-1635.json",
    "records": 172,
-   "sha256": "268cfc76f37d75134b357cc7155eeb25e46602929dfe8437e37cb3794dc6b06b",
+   "sha256": "3569232846e89f2375f327e238f490f87e57e55bf8b4b00a2b286dabfda1572c",
    "x": 702,
    "y": 1635,
    "z": 12
@@ -16145,7 +16134,7 @@
    "parts": 1,
    "path": "tiles/12-703-1634.json",
    "records": 42,
-   "sha256": "889c90d3e69dbff99b9c137e2280a45c947ff3094636c438da6eb153a17f1ce5",
+   "sha256": "54899913f7e48c8572e57b4262f87407d591948c138418db443ac7c2fb1d3d22",
    "x": 703,
    "y": 1634,
    "z": 12
@@ -16157,12 +16146,12 @@
     -118.125044,
     34.087503
    ],
-   "bytes": 31616,
+   "bytes": 32298,
    "part": 1,
    "parts": 1,
    "path": "tiles/12-703-1635.json",
-   "records": 42,
-   "sha256": "96cd78b6515c9e8c6209b77654efb2fa961b15b63ee2e526436ca251ba28dee8",
+   "records": 43,
+   "sha256": "6ec445207aa6165e89bef1e0f7a03e68da9ce4976ffc628d66dbd376d921b706",
    "x": 703,
    "y": 1635,
    "z": 12
@@ -16451,7 +16440,7 @@
    "parts": 1,
    "path": "tiles/12-936-1685.json",
    "records": 97,
-   "sha256": "cda0db4cb2694e09d84a0d4c027e00300f6f33c1cef9cd4c2b3876d94995da44",
+   "sha256": "68e73c1f913d9451d2cc27f1cf7ac5a72aceabacf26b52c44bbe3914bab57b17",
    "x": 936,
    "y": 1685,
    "z": 12
@@ -16514,12 +16503,12 @@
     -97.467409,
     35.529905
    ],
-   "bytes": 105174,
+   "bytes": 105224,
    "part": 1,
    "parts": 1,
    "path": "tiles/12-938-1615.json",
    "records": 145,
-   "sha256": "d541a0aa40c77be9dd175b13586dc21f060c4456782f9f0376074a9cd380895e",
+   "sha256": "a4fb22916d3f7469296bc7d779af603e3d284618bc4c731492ec8454dbcbfe45",
    "x": 938,
    "y": 1615,
    "z": 12
@@ -16663,16 +16652,16 @@
   {
    "bbox": [
     -97.20175,
-    32.731455,
+    32.73146,
     -97.121106,
     32.76028
    ],
-   "bytes": 8565,
+   "bytes": 8564,
    "part": 1,
    "parts": 1,
    "path": "tiles/12-942-1653.json",
    "records": 10,
-   "sha256": "6077115f0562ff5de66aafd65e7699212a74b1fb0570354fe4866302faf0a327",
+   "sha256": "703d95b37658115efe53aa35aff3d92df4e5f0a1d4dc9c54693986dbde3c1c70",
    "x": 942,
    "y": 1653,
    "z": 12
@@ -16956,12 +16945,12 @@
     -96.76803,
     33.135421
    ],
-   "bytes": 115090,
+   "bytes": 115091,
    "part": 1,
    "parts": 1,
    "path": "tiles/12-946-1648.json",
    "records": 159,
-   "sha256": "9c908d0e4724098da14c7ae13f54db4f7d738797ab8e37e2368ddd5256199c90",
+   "sha256": "11d6875ee21f64291781e810f069cfa76654e7930997b8da4277205111facced",
    "x": 946,
    "y": 1648,
    "z": 12
@@ -17109,12 +17098,12 @@
     -96.681872,
     32.845537
    ],
-   "bytes": 43274,
+   "bytes": 43275,
    "part": 1,
    "parts": 1,
    "path": "tiles/12-947-1652.json",
    "records": 55,
-   "sha256": "18503c516cb62537a350050ba3834c9aa50a6e894b4605e4c38a575dbc9452f6",
+   "sha256": "38e20b9de12392e2bddc6a101f04b89f6b8c3c19526b2d1483a4fd6afd233f74",
    "x": 947,
    "y": 1652,
    "z": 12
@@ -17624,7 +17613,7 @@
    "parts": 1,
    "path": "tiles/12-965-1693.json",
    "records": 48,
-   "sha256": "52981a6d0f376db0382796135087b6f4054606c4de4d214a93d57354b1dad3f8",
+   "sha256": "11abf15e68f906c197d8ba6c4198c9399afe00091ed5fc61da516c73f2f9fd09",
    "x": 965,
    "y": 1693,
    "z": 12
@@ -17636,12 +17625,12 @@
     -90.264694,
     38.681514
    ],
-   "bytes": 37982,
+   "bytes": 39398,
    "part": 1,
    "parts": 1,
    "path": "tiles/12-1020-1570.json",
-   "records": 44,
-   "sha256": "5986440396377c61bfc9f3322cf28f7b9efb8cf320a9aabe56a695d58115451d",
+   "records": 46,
+   "sha256": "c85b0cbb5b6e480bc053f98684b1ba620ad8104a5a44ba8dced9d5b83d95196e",
    "x": 1020,
    "y": 1570,
    "z": 12
@@ -18282,12 +18271,12 @@
     -80.068254,
     40.378325
    ],
-   "bytes": 18623,
+   "bytes": 18625,
    "part": 1,
    "parts": 1,
    "path": "tiles/12-1136-1545.json",
    "records": 25,
-   "sha256": "c3b40e060afdabfb7b7510ab2bcdd518efd57e458d4ef29a2c9954f9427c4267",
+   "sha256": "a18d11e199d31a30a1236736dac54b9c9fd7235c0c88d00a28a501f3577c2c2d",
    "x": 1136,
    "y": 1545,
    "z": 12
@@ -18299,12 +18288,12 @@
     -79.980892,
     40.445884
    ],
-   "bytes": 75067,
+   "bytes": 76492,
    "part": 1,
    "parts": 1,
    "path": "tiles/12-1137-1544.json",
-   "records": 98,
-   "sha256": "e298c5545d692a31a725f9303560c01f5afb7cd1b6a98e5bc96fb8a2c3c80f28",
+   "records": 100,
+   "sha256": "454e8169047f63709b2ac6e609d4299a31dca8ccbbd0527f33d28ccfb9086ce0",
    "x": 1137,
    "y": 1544,
    "z": 12
@@ -18372,7 +18361,7 @@
    "parts": 1,
    "path": "tiles/12-1171-1566.json",
    "records": 70,
-   "sha256": "9ef37f11e7c27d7cb674b6620fdaaf6029b8d8136dfcb1b7f1f2c23cbe7b7f65",
+   "sha256": "33d1cdd1325f9c5dc50a46f5c070b2a030cadf52f1cc2595fb00b8ea2563a594",
    "x": 1171,
    "y": 1566,
    "z": 12
@@ -18384,12 +18373,12 @@
     -76.992558,
     38.892442
    ],
-   "bytes": 65868,
+   "bytes": 65869,
    "part": 1,
    "parts": 1,
    "path": "tiles/12-1171-1567.json",
    "records": 79,
-   "sha256": "afc037a199704a171d507bbb22106ae30334257b850a67f5bf5c1ce45ef7f138",
+   "sha256": "39dee211d7c93549d86fb8dc86189e63b33c5505fb33fb8d219d5952b0c05a5b",
    "x": 1171,
    "y": 1567,
    "z": 12
@@ -18601,16 +18590,16 @@
   {
    "bbox": [
     -74.262362,
-    40.714134,
+    40.714138,
     -74.179129,
     40.779972
    ],
-   "bytes": 104364,
+   "bytes": 104365,
    "part": 1,
    "parts": 1,
    "path": "tiles/12-1203-1539.json",
    "records": 135,
-   "sha256": "081712bd15652e0021b4c53dcfb513d5a629928b991f84d73613ce6168bafdae",
+   "sha256": "0a657ad470af3e0ab60a708458f561cef1ca592f8908328a3617a1bae324d849",
    "x": 1203,
    "y": 1539,
    "z": 12
@@ -18622,12 +18611,12 @@
     -74.175546,
     40.715647
    ],
-   "bytes": 114787,
+   "bytes": 114786,
    "part": 1,
    "parts": 1,
    "path": "tiles/12-1203-1540.json",
    "records": 141,
-   "sha256": "afff315e787406326053a882de1c9485321ecce66df0f30fe6c1c6eeadacf745",
+   "sha256": "b959fcae952bd982281a95687fe7ae32574c2f4530ca2dafe7ae1ac7e13de439",
    "x": 1203,
    "y": 1540,
    "z": 12
@@ -18656,12 +18645,12 @@
     -74.108359,
     40.972126
    ],
-   "bytes": 27959,
+   "bytes": 28086,
    "part": 1,
    "parts": 1,
    "path": "tiles/12-1204-1536.json",
    "records": 35,
-   "sha256": "6cc962fb39a613e96b54d15514c708363abc5fd0f53b6ad085dceadcf8de85a6",
+   "sha256": "b3e7c298d9d3fe7453203f4d5eca66b75f15daa098de5c177281b1358f4af081",
    "x": 1204,
    "y": 1536,
    "z": 12
@@ -18899,7 +18888,7 @@
    "parts": 1,
    "path": "tiles/12-1238-1514.json",
    "records": 69,
-   "sha256": "ede7c60f918bfc9757852a10352f9b85d7ac415ea98f393e16d03bb116837bad",
+   "sha256": "6d4a222fc88c2071ce5925b50ba590c1e016cbf8b66cb2be2f5aa6cb8eac3754",
    "x": 1238,
    "y": 1514,
    "z": 12
@@ -18911,12 +18900,12 @@
     -71.105778,
     42.358436
    ],
-   "bytes": 53762,
+   "bytes": 56548,
    "part": 1,
    "parts": 1,
    "path": "tiles/12-1238-1515.json",
-   "records": 67,
-   "sha256": "55bf324e1ff2156f1f3e4ae5e6f1e499b184be4259651a122f836dee4bff4132",
+   "records": 70,
+   "sha256": "7cd130b0baef0d5fced04d7a3b4ba8b962aa8dc12709c9528bde6b6a2034b862",
    "x": 1238,
    "y": 1515,
    "z": 12
@@ -19035,7 +19024,7 @@
    "parts": 1,
    "path": "tiles/13-1893-3305.json",
    "records": 159,
-   "sha256": "4ef51ae2592a7ac554deb8ce15c47d70f157bf58ccd9479e0bbc57dccd413747",
+   "sha256": "c047df96c1449fb52ac3d0541035a0cf0f6d2f00481e5a5e4f61da03124f92a6",
    "x": 1893,
    "y": 3305,
    "z": 13
@@ -19783,7 +19772,7 @@
    "parts": 1,
    "path": "tiles/13-2478-3029.json",
    "records": 101,
-   "sha256": "7bb3d55788ac84ca835009afe5c60bb66d81846fe8e99c1ab8fb1b23265a3fcb",
+   "sha256": "7d6da85f2d0859c23b3413298bf1fb925376f0461347b95399074d9f8f700031",
    "x": 2478,
    "y": 3029,
    "z": 13
@@ -19795,12 +19784,12 @@
     -71.059189,
     42.358544
    ],
-   "bytes": 125766,
+   "bytes": 124913,
    "part": 1,
    "parts": 1,
    "path": "tiles/13-2478-3030.json",
-   "records": 155,
-   "sha256": "4f4993daa283ba22f84e64120c1fa6aa61551878e0729c1a352340bf237e6103",
+   "records": 154,
+   "sha256": "c5067bf7bde937691e54de47e1d10dafc6aa86058b09950a430b2d9bba14a0ca",
    "x": 2478,
    "y": 3030,
    "z": 13
@@ -19868,7 +19857,7 @@
    "parts": 1,
    "path": "tiles/13-2479-3030.json",
    "records": 61,
-   "sha256": "8cee952fde63745591601a27738d4b7dd3cc7125751ef847da3e551f20826ab0",
+   "sha256": "5ac6fa291496d37fa2394c0800d4dc7726b40b8e9ff80dd7f9b44a4ed2375372",
    "x": 2479,
    "y": 3030,
    "z": 13
@@ -19896,27 +19885,23 @@
    "conditional": 9,
    "directional_only": 86,
    "mixed": 44,
-   "numeric_only": 43728,
+   "numeric_only": 43766,
    "suspect": 69,
-   "unknown": 12937
+   "unknown": 12945
   },
-  "bytes": 44728645,
-  "candidates": 56873,
-  "comparable": 43728,
-  "excluded": 71649,
+  "bytes": 44766400,
+  "candidates": 56919,
+  "comparable": 43766,
+  "excluded": 71795,
   "states_not_built": [],
   "states_with_data": 50,
   "states_with_failures": [
-   "CT",
+   "CO",
    "DC",
-   "HI",
+   "FL",
    "IL",
-   "LA",
-   "MA",
-   "NC",
-   "NE",
-   "OR",
-   "WV"
+   "NM",
+   "NY"
   ],
   "tiles": 1062
  },
