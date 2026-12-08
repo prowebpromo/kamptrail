@@ -59,6 +59,8 @@ for(const viewport of [{name:'desktop',width:1440,height:1000},{name:'phone',wid
     for(const c of cases){
       await selectCamp(page,c);await expect.poll(()=>page.evaluate(()=>KampTrailTrails.getStatus().count)).toBe(c.meta.features);
       await expand(page);const panel=page.locator('.kt-trails-control');await expect(panel).toContainText(c.meta.campground.name);
+      const offline=page.getByRole('button',{name:'Offline',exact:true});await expect(offline).toBeVisible();
+      expect(await offline.evaluate(button=>{const box=button.getBoundingClientRect(),host=button.closest('.kt-off').getBoundingClientRect(),map=document.getElementById('map').getBoundingClientRect();return Math.min(box.bottom,host.bottom,map.bottom)-Math.max(box.top,host.top,map.top)>=30;})).toBe(true);
       const rating=panel.locator('.kt-trail-rating');expect(await rating.allTextContents()).toEqual(Array(Math.min(30,c.meta.features)).fill('Not rated'));
       await expect(page.locator('.leaflet-control-attribution')).toContainText('Data compiled by the U.S. Geological Survey');
       await expect(panel).toContainText('Straight-line radius');await expect(panel).toContainText('Missing trails and hiking-use flags are unknown');
