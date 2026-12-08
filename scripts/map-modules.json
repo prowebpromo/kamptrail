@@ -18,6 +18,7 @@
   "environment.js",
   "carrier-coverage.js",
   "trails-data.js",
+  "trail-drive-times.js",
   "trails.js",
   "layers.js",
   "offline-maps.js",

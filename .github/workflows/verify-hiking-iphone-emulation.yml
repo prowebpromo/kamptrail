@@ -8,6 +8,7 @@ on:
       - trails.js
       - trail-drive-times.js
       - tests/trail-drive-times.test.js
+      - scripts/map-modules.json
       - trails-data.js
       - app.js
       - app.css
@@ -27,7 +28,7 @@ jobs:
       - run: npx playwright install --with-deps webkit
       - name: Check drive-time pilot rules
         if: github.ref_name == 'feature/hiking-drive-time-pilot-2026-12-08'
-        run: node --test tests/trail-drive-times.test.js
+        run: node --test tests/trail-drive-times.test.js tests/release-script-block.test.js
       - run: npm run build:search
       - name: Run hiking browser assertions using iPhone emulation
         run: |
@@ -43,6 +44,11 @@ jobs:
           };
           EOF
           npx playwright test --config playwright.iphone-qa.config.cjs
+      - name: Verify the drive-time pilot in desktop Chrome
+        if: github.ref_name == 'feature/hiking-drive-time-pilot-2026-12-08'
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: npx playwright test tests/browser/trails.spec.js -g 'Yosemite pilot combines'
       - uses: actions/upload-artifact@v7.0.2
         if: failure()
         with:
