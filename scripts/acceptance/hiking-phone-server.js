@@ -3,6 +3,7 @@
 
 // Private-LAN, read-only host for the built package. No API execution, proxy or upload.
 const http = require('node:http');
+const https = require('node:https');
 const fs = require('node:fs/promises');
 const {createReadStream} = require('node:fs');
 const path = require('node:path');
@@ -35,11 +36,18 @@ function args(argv) {
   const result = {port:8827, check:false};
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--check') result.check = true;
+    else if (argv[i] === '--cert' || argv[i] === '--key') {
+      const option = argv[i].slice(2);
+      const value = argv[++i];
+      if (!value || value.startsWith('--')) throw Error('--' + option + ' requires a file path.');
+      result[option] = value;
+    }
     else if (argv[i] === '--host') { result.host = argv[++i]; if (!result.host || result.host.startsWith('--')) throw Error('--host requires an explicit address.'); }
     else if (argv[i] === '--port') result.port = Number(argv[++i]);
-    else throw Error('Supported options: --host, --port, --check');
+    else throw Error('Supported options: --host, --port, --check, --cert, --key');
   }
   if (!Number.isInteger(result.port) || result.port < 1 || result.port > 65535) throw Error('Port must be an integer from 1 to 65535.');
+  if (Boolean(result.cert) !== Boolean(result.key)) throw Error('HTTPS requires both --cert and --key.');
   return result;
 }
 function safePath(target) {
@@ -117,9 +125,11 @@ function handler({root, report}, host, port) {
 async function main() {
   const options = args(process.argv.slice(2));
   const host = hostFor(options.host), data = await metadata();
-  const url = 'http://' + host + ':' + options.port + '/__qa__/';
+  const tls = options.cert ? {cert: await fs.readFile(options.cert), key: await fs.readFile(options.key)} : null;
+  const url = (tls ? 'https://' : 'http://') + host + ':' + options.port + '/__qa__/';
   if (options.check) { console.log(JSON.stringify({url, ...data.report}, null, 2)); return; }
-  const server = http.createServer(handler(data, host, options.port));
+  const serve = handler(data, host, options.port);
+  const server = tls ? https.createServer(tls, serve) : http.createServer(serve);
   server.requestTimeout = 30000; server.headersTimeout = 10000;
   server.on('error', error => { console.error(error.message); process.exitCode = 1; });
   server.listen(options.port, host, () => {
