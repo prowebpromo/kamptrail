@@ -1,0 +1,76 @@
+[
+  {
+    "file": "/workspace/scratch/5cfce7c6ba1e/kamptrail/docs/hiking/screenshots/after-phone.jpg",
+    "bytes": 57060,
+    "width": 390,
+    "height": 844,
+    "state": {
+      "scrollY": 147,
+      "camera": {
+        "lat": 37.7357655734214,
+        "lng": -119.56300735473634,
+        "z": 14
+      },
+      "trails": {
+        "enabled": true,
+        "selectedId": "osm:way:227298735",
+        "radius": 5,
+        "count": 671,
+        "loading": false,
+        "retrievedAt": "2026-12-08T03:17:36.376Z"
+      },
+      "attribution": " Leaflet | USGS The National Map, Data compiled by the U.S. Geological Survey",
+      "offline": {
+        "x": 318.859375,
+        "y": 340,
+        "width": 59.140625,
+        "height": 44,
+        "top": 340,
+        "right": 378,
+        "bottom": 384,
+        "left": 318.859375
+      },
+      "overflow": false
+    },
+    "errors": [],
+    "trailRequests": 2,
+    "source": "Exact saved USGS responses from December 7, 2026 at approximately9:44pm ET, replayed without new retrieval"
+  },
+  {
+    "file": "/workspace/scratch/5cfce7c6ba1e/kamptrail/docs/hiking/screenshots/after-desktop.jpg",
+    "bytes": 178659,
+    "width": 1440,
+    "height": 1000,
+    "state": {
+      "scrollY": 0,
+      "camera": {
+        "lat": 37.7357655734214,
+        "lng": -119.56300735473634,
+        "z": 14
+      },
+      "trails": {
+        "enabled": true,
+        "selectedId": "osm:way:227298735",
+        "radius": 5,
+        "count": 671,
+        "loading": false,
+        "retrievedAt": "2026-12-08T03:17:47.548Z"
+      },
+      "attribution": " Leaflet | USGS The National Map, Data compiled by the U.S. Geological Survey",
+      "offline": {
+        "x": 1200.359375,
+        "y": 335,
+        "width": 59.140625,
+        "height": 44,
+        "top": 335,
+        "right": 1259.5,
+        "bottom": 379,
+        "left": 1200.359375
+      },
+      "overflow": false
+    },
+    "errors": [],
+    "trailRequests": 2,
+    "source": "Exact saved USGS responses from December 7, 2026 at approximately9:44pm ET, replayed without new retrieval"
+  }
+]

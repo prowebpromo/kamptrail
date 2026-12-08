@@ -1,0 +1,13 @@
+{
+  "inventory_unique": 294,
+  "original_completed": 197,
+  "resume_completed": 98,
+  "combined_unique_completed": 294,
+  "combined_passed": 293,
+  "combined_skipped": 1,
+  "combined_failed": 0,
+  "duplicate_completions": 1,
+  "unmatched_log_rows": [],
+  "uncovered_cases": [],
+  "resume_failed_attempts": []
+}

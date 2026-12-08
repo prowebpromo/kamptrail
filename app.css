@@ -531,4 +531,5 @@ body{height:auto;min-height:100%;padding:18px 16px 0;background:#eaf0e7}
 .leaflet-container:has(.kt-trail-popup) .leaflet-top.leaflet-right{visibility:hidden}
 /* Keep the trail details inside their white control and leave the layer picker clear. */
 #map .leaflet-top.leaflet-right>.kt-trails-control{flex:0 0 auto}
+#map .leaflet-top.leaflet-right:has(>.kt-trails-control){height:calc(100% - 20px)}
 #map .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded)>.kt-trails-control{display:none}
