@@ -12,7 +12,7 @@ function campground(c){
   const feature=stateFiles.get(state).features.find(f=>f.properties.id===c.meta.campground.id);if(!feature)throw Error('Actual campground source record missing: '+c.key);return feature;
 }
 const camps=cases.map(campground);
-async function setup(page,context,{key='wildwood',mode='normal',saved=true}={}){
+async function setup(page,context,{key='wildwood',mode='normal',saved=true,launchPath='/'}={}){
   const selected=cases.find(c=>c.key===key),calls=[],errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
@@ -27,7 +27,7 @@ async function setup(page,context,{key='wildwood',mode='normal',saved=true}={}){
   await page.route('**/data/campsites/*_merged.geojson',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({type:'FeatureCollection',features:camps})}));
   await page.route('**/data/campsites/ridb-sites.json',r=>r.fulfill({contentType:'application/json',body:'{"version":1,"facilities":{}}'}));
   await page.addInitScript(({camp,saved})=>{localStorage.setItem('kt_last_position',JSON.stringify({lat:camp.lat,lng:camp.lng,zoom:12}));if(saved)localStorage.setItem('kt_layers_v1',JSON.stringify({overlays:{'Hiking trails near campground':true}}));},{camp:selected.meta.campground,saved});
-  await page.goto('/');await page.evaluate(()=>window.KampTrailMapLoader.start());
+  await page.goto(launchPath);await page.evaluate(()=>window.KampTrailMapLoader.start());
   await page.waitForFunction(id=>window.KampTrailTrails&&window.KampTrailData?.getCampsiteById(id),selected.meta.campground.id);
   return {calls,errors,selected};
 }
@@ -119,4 +119,23 @@ test('changing campground or disabling the layer cancels work and prevents stale
   await expect(page.locator('.leaflet-control-attribution')).not.toContainText('Data compiled by the U.S. Geological Survey');
   expect(await page.evaluate(()=>KampTrailTrails.getStatus())).toMatchObject({enabled:false,loading:false,count:0});
   expect(s.errors).toEqual([]);
+});
+
+test('Yosemite pilot combines drive and source difficulty filters without routing requests', async ({page,context}) => {
+  const externalRoutes=[];
+  await page.route('**/api/route.php*',async route=>{externalRoutes.push(route.request().url());await route.abort();});
+  await setup(page,context,{key:'upper-pines',launchPath:'/?trail-drive-time=pilot'});
+  await selectCamp(page,cases[0]);
+  await enable(page);
+  const pilot=page.locator('.kt-trail-drive-pilot');
+  await expect(pilot.getByRole('link',{name:'Bridalveil Fall Trail'})).toBeVisible();
+  await expect(pilot.getByRole('link',{name:'Chilnualna Falls'})).toHaveCount(0);
+  await pilot.getByLabel('Within 30 minutes by road').uncheck();
+  await pilot.getByLabel('Hike difficulty').selectOption('Very challenging');
+  await expect(pilot.getByRole('link',{name:'Chilnualna Falls'})).toBeVisible();
+  await expect(pilot.getByRole('link',{name:'Bridalveil Fall Trail'})).toHaveCount(0);
+  await selectCamp(page,cases[1]);
+  await expect(pilot).toContainText('Drive-time estimates are available for Upper Pines Campground');
+  await expect(pilot.getByLabel('Hike difficulty')).toBeHidden();
+  expect(externalRoutes).toHaveLength(0);
 });

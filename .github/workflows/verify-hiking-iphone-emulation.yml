@@ -1,11 +1,13 @@
 name: Verify hiking in iPhone-profile WebKit
 on:
   push:
-    branches: [feature/hiking-trails-near-campgrounds-2026-12-07]
+    branches: [feature/hiking-trails-near-campgrounds-2026-12-07, feature/hiking-drive-time-pilot-2026-12-08]
     paths:
       - .github/workflows/verify-hiking-iphone-emulation.yml
       - tests/browser/trails.spec.js
       - trails.js
+      - trail-drive-times.js
+      - tests/trail-drive-times.test.js
       - trails-data.js
       - app.js
       - app.css
@@ -23,6 +25,9 @@ jobs:
           node-version: '22'
       - run: npm ci
       - run: npx playwright install --with-deps webkit
+      - name: Check drive-time pilot rules
+        if: github.ref_name == 'feature/hiking-drive-time-pilot-2026-12-08'
+        run: node --test tests/trail-drive-times.test.js
       - run: npm run build:search
       - name: Run hiking browser assertions using iPhone emulation
         run: |

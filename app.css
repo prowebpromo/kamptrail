@@ -537,3 +537,10 @@ body{height:auto;min-height:100%;padding:18px 16px 0;background:#eaf0e7}
 #map .leaflet-top.leaflet-right>.kt-trails-control{flex:0 0 auto}
 #map .leaflet-top.leaflet-right:has(>.kt-trails-control){height:calc(100% - 20px)}
 #map .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded)>.kt-trails-control{display:none}
+
+.kt-trail-drive-pilot{border-block:1px solid #d8dfd5;padding-block:8px}
+.kt-trail-drive-pilot h3{font-size:inherit;margin:0 0 8px}
+.kt-trail-drive-pilot label{margin-block:6px}
+.kt-trail-drive-pilot input[type=checkbox]{vertical-align:middle}
+.kt-trail-drive-pilot ul{padding-inline-start:18px}
+.kt-trail-drive-pilot p{margin:4px 0}
