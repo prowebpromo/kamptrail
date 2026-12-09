@@ -6,29 +6,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -101.6443287,
-          47.2940283
-        ]
-      },
-      "properties": {
-        "internet_access": "yes",
-        "internet_access:fee": "no",
-        "name": "Lewis & Clark RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 922163894,
-        "osm_type": "node",
-        "id": "osm:node:922163894",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/922163894",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -97.0314252,
           47.9312446
         ]
@@ -53,7 +30,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/1975925865",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -73,7 +50,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/4353027841",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -95,7 +72,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/4353046047",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -117,7 +94,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/4353046048",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -138,7 +115,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/4419623508",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -158,7 +135,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/4945771701",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -179,7 +156,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/5017287356",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -207,7 +184,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/5272807615",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -227,7 +204,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/6337021876",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -247,7 +224,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/6818242644",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -268,7 +245,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/6818408034",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -295,7 +272,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7143795236",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -315,7 +292,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7474712367",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -335,7 +312,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7606175392",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -363,7 +340,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638845522",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -391,7 +368,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638845523",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -419,7 +396,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638845525",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -447,7 +424,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638845526",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -475,7 +452,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638845527",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -501,7 +478,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638845529",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -530,7 +507,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638933985",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -557,7 +534,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638933987",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -587,7 +564,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638933988",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -615,7 +592,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638933989",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -643,7 +620,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638933990",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -674,7 +651,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638933991",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -705,7 +682,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638933992",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -733,7 +710,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638933993",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -761,7 +738,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7638933994",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -789,7 +766,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7639005007",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -815,7 +792,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7639005009",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -843,7 +820,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7639005011",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -871,7 +848,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7639005012",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -903,7 +880,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7641793009",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -929,7 +906,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7644889256",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -956,7 +933,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7644889257",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -981,7 +958,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7644889258",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1007,7 +984,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7644889259",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1034,7 +1011,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7644889260",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1061,7 +1038,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7644889261",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1086,7 +1063,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7644889262",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1115,36 +1092,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7644889263",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -100.785612,
-          46.7434354
-        ]
-      },
-      "properties": {
-        "addr:city": "Bismark",
-        "addr:state": "ND",
-        "capacity": "109",
-        "charge": "12 USD",
-        "description": "$12-$25",
-        "fee": "yes",
-        "name": "General Sibley City Park",
-        "reservation": "yes",
-        "seasonal": "spring/summer",
-        "tourism": "camp_site",
-        "osm_id": 7644889264,
-        "osm_type": "node",
-        "id": "osm:node:7644889264",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7644889264",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1170,7 +1118,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7644889265",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1199,7 +1147,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7644889266",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1226,7 +1174,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7644889268",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1255,7 +1203,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7644889269",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1282,7 +1230,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7644889284",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1308,7 +1256,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7646848541",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1332,7 +1280,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7646848542",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1359,7 +1307,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7647974827",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1388,28 +1336,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7647974830",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -97.3778953,
-          47.9685221
-        ]
-      },
-      "properties": {
-        "name": "Grand Forks AFB FamCamp",
-        "tourism": "camp_site",
-        "osm_id": 7650624786,
-        "osm_type": "node",
-        "id": "osm:node:7650624786",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7650624786",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1440,7 +1367,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7746700645",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1460,7 +1387,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7900273191",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1480,7 +1407,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7900273192",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1500,7 +1427,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7900273193",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1521,7 +1448,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/7970978686",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1542,7 +1469,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/9181748463",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1562,7 +1489,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/9203650179",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1582,7 +1509,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/9203651696",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1603,7 +1530,7 @@
         "id": "osm:node:9375136683",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/9375136683",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1624,7 +1551,7 @@
         "id": "osm:node:9375136684",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/9375136684",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1644,7 +1571,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/9690586731",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1667,7 +1594,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/9768332799",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1695,28 +1622,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/9977145431",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -101.0281783,
-          47.2874363
-        ]
-      },
-      "properties": {
-        "name": "Washburn RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 10233867869,
-        "osm_type": "node",
-        "id": "osm:node:10233867869",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10233867869",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1738,7 +1644,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/10613149443",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1763,7 +1669,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/10693479728",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1783,7 +1689,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/10693975965",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1804,7 +1710,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/11300828692",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1824,7 +1730,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/12875756149",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1846,7 +1752,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/node/14015127152",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1884,7 +1790,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/60510386",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1905,7 +1811,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/128401622",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1941,7 +1847,7 @@
         "id": "osm:way:133438775",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/133438775",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1967,7 +1873,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/136138933",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -1988,7 +1894,7 @@
         "id": "osm:way:142496409",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/142496409",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2008,7 +1914,7 @@
         "id": "osm:way:151880999",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/151880999",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2028,7 +1934,7 @@
         "id": "osm:way:244893592",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/244893592",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2055,7 +1961,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/245749959",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2077,7 +1983,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/245749960",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2098,7 +2004,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/265065020",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2119,7 +2025,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/265332218",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2145,7 +2051,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/287140922",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2170,7 +2076,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/287732138",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2190,7 +2096,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/287733206",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2210,7 +2116,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/288642344",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2231,7 +2137,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/311568097",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2251,7 +2157,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/369403768",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2271,7 +2177,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/380112785",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2292,7 +2198,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/414866723",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2312,7 +2218,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/436174588",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2340,7 +2246,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/487071989",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2360,7 +2266,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/495291700",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2386,7 +2292,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/496238481",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2406,27 +2312,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/496506146",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -97.9253061,
-          46.522374
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 497194785,
-        "osm_type": "way",
-        "id": "osm:way:497194785",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/497194785",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2446,7 +2332,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/497212584",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2466,7 +2352,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/497212588",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2486,7 +2372,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/497212589",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2506,7 +2392,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/499668164",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2526,7 +2412,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/500302053",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2566,7 +2452,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/500531588",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2603,7 +2489,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/500531651",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2633,7 +2519,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/500531677",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2653,7 +2539,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/501079636",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2673,7 +2559,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/502938543",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2693,7 +2579,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/502938595",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2713,7 +2599,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/502938692",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2733,7 +2619,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/502938698",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2753,7 +2639,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/503134346",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2773,7 +2659,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/503134347",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2796,7 +2682,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/503259747",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2816,7 +2702,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/504320587",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2836,7 +2722,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/504412843",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2856,7 +2742,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/505407467",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2876,7 +2762,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/505407559",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2896,7 +2782,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/505872741",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2917,7 +2803,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/505886564",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2937,7 +2823,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/506059805",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2957,7 +2843,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/506059807",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2977,7 +2863,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/506097523",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -2998,7 +2884,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/506152525",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3018,7 +2904,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/506734639",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3038,7 +2924,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/507043591",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3058,7 +2944,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/507066211",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3089,7 +2975,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/508229973",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3112,7 +2998,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/511112407",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3135,7 +3021,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/511317195",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3161,7 +3047,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/511585403",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3181,7 +3067,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/511585404",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3206,7 +3092,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/512639086",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3226,7 +3112,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/513121983",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3248,7 +3134,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/513122078",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3268,7 +3154,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/523745602",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3288,7 +3174,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/524113739",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3308,7 +3194,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/524113791",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3328,7 +3214,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/524207812",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3349,7 +3235,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/547454011",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3369,7 +3255,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/548004531",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3389,7 +3275,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/548009782",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3409,7 +3295,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/579113048",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3429,7 +3315,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/592343814",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3473,7 +3359,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/617237668",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3494,7 +3380,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/618628521",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3514,7 +3400,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/636629945",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3534,7 +3420,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/641338479",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3555,7 +3441,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/675448142",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3568,14 +3454,14 @@
         ]
       },
       "properties": {
-        "tourism": "camp_site",
+        "tourism": "caravan_site",
         "osm_id": 678963270,
         "osm_type": "way",
         "id": "osm:way:678963270",
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/678963270",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3597,7 +3483,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/679045225",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3617,7 +3503,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/679045230",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3637,7 +3523,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/690754243",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3668,7 +3554,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/692064137",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3696,7 +3582,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/694809440",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3726,7 +3612,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/695956528",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3746,7 +3632,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/722949163",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3766,7 +3652,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/724168739",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3786,7 +3672,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/724586772",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3806,7 +3692,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/724641843",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3826,7 +3712,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/727594999",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3856,7 +3742,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/730298953",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3877,7 +3763,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/730329406",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3900,7 +3786,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/730788417",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3921,7 +3807,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/730788443",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3942,7 +3828,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/730812941",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -3977,7 +3863,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/730812972",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4008,7 +3894,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/737647011",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4028,7 +3914,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/787968756",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4048,7 +3934,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/787968759",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4068,7 +3954,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/788698607",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4088,7 +3974,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/789113235",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4108,7 +3994,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/790461008",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4128,7 +4014,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/790461009",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4148,7 +4034,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/790461010",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4168,7 +4054,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/790461029",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4188,7 +4074,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/790461078",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4208,7 +4094,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/791116586",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4228,7 +4114,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/791116630",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4248,7 +4134,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/791575944",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4268,7 +4154,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/791576063",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4288,7 +4174,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/794192830",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4308,7 +4194,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/796227688",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4328,7 +4214,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/796316469",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4348,7 +4234,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/798543306",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4379,7 +4265,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/798975116",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4399,7 +4285,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/799241469",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4419,7 +4305,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/799241470",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4439,7 +4325,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/799241471",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4459,7 +4345,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/799241591",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4480,7 +4366,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/799241687",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4500,7 +4386,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/800495036",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4520,7 +4406,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/800761391",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4540,7 +4426,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/801385945",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4560,7 +4446,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/801385950",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4580,7 +4466,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/802981520",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4600,7 +4486,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/802981549",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4620,7 +4506,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/803027770",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4640,7 +4526,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/803132335",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4660,7 +4546,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/803132490",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4680,7 +4566,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/803132496",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4700,7 +4586,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/803132499",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4723,7 +4609,7 @@
         "id": "osm:way:806655650",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/806655650",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4743,7 +4629,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/808467412",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4763,7 +4649,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/812914550",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4783,7 +4669,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/813977283",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4803,7 +4689,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/813977303",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4823,7 +4709,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/815942343",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4843,7 +4729,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/815942465",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4863,7 +4749,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/816220468",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4883,7 +4769,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/819968329",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4903,7 +4789,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/819968358",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4923,7 +4809,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/822556108",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4955,7 +4841,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/822644318",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4975,7 +4861,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/833690571",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -4995,7 +4881,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/833690846",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5015,7 +4901,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/833691200",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5035,7 +4921,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/835934709",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5055,7 +4941,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/839890232",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5075,7 +4961,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/839890239",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5108,7 +4994,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/858708492",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5129,7 +5015,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/859355328",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5149,7 +5035,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/860700653",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5175,7 +5061,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/868315711",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5195,7 +5081,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/868315744",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5226,7 +5112,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/874194294",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5246,7 +5132,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/885307478",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5266,7 +5152,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/885307479",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5286,7 +5172,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/885307576",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5306,7 +5192,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/886073556",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5326,7 +5212,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/886073589",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5346,7 +5232,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/887045748",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5366,7 +5252,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/894414124",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5386,7 +5272,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/894414169",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5406,7 +5292,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/894414183",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5426,7 +5312,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/894414209",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5446,7 +5332,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/894414339",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5466,7 +5352,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/894414340",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5486,7 +5372,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/894414341",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5506,7 +5392,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/894414342",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5526,7 +5412,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/898623344",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5546,7 +5432,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/898623348",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5566,7 +5452,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/904754422",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5586,7 +5472,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/908094324",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5606,7 +5492,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/908239265",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5635,7 +5521,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/909649211",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5663,7 +5549,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/909649214",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5683,7 +5569,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/914421728",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5703,7 +5589,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/915149552",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5723,7 +5609,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/915149553",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5743,7 +5629,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/915646225",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5763,7 +5649,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/915909383",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5783,7 +5669,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/916408641",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5803,7 +5689,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/917097785",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5823,7 +5709,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/917097828",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5843,7 +5729,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/917602133",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5863,7 +5749,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/917602714",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5883,7 +5769,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/917602715",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5903,7 +5789,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/917602716",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5923,7 +5809,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/917602717",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5943,7 +5829,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/918315568",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5963,7 +5849,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/918734587",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -5976,14 +5862,17 @@
         ]
       },
       "properties": {
-        "tourism": "camp_site",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Lewis & Clark RV Park",
+        "tourism": "caravan_site",
         "osm_id": 922887661,
         "osm_type": "way",
         "id": "osm:way:922887661",
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/922887661",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6003,7 +5892,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/923014047",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6023,7 +5912,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/925225872",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6043,7 +5932,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/925226180",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6063,7 +5952,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/925226181",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6083,7 +5972,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/927237410",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6103,7 +5992,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/928295608",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6123,7 +6012,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/929957080",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6151,7 +6040,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/930354653",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6171,7 +6060,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/932513196",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6195,7 +6084,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/938844941",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6215,7 +6104,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/941565552",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6235,7 +6124,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/941834933",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6256,7 +6145,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/951198459",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6276,7 +6165,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/953207969",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6296,7 +6185,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/953208287",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6316,7 +6205,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/953208408",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6336,7 +6225,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/954243708",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6356,7 +6245,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/956068317",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6376,7 +6265,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/960761818",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6398,7 +6287,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/989166499",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6419,7 +6308,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1043461067",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6443,7 +6332,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1054478793",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6464,7 +6353,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1054530734",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6485,7 +6374,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1054530735",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6498,14 +6387,30 @@
         ]
       },
       "properties": {
+        "access": "private",
+        "alt_name": "Grand Forks AFB Family Campground",
+        "camp_site": "serviced",
+        "caravans": "yes",
+        "description": "Authorized Users: Active Duty, National Guard, Reservists, Retired Military, 0-100% DAV, Purple Heart Recipients, Former POW, Veteran Caregivers, DoD Civilians",
+        "fee": "yes",
+        "name": "Grand Forks AFB FamCamp",
+        "power_supply": "yes",
+        "reservation": "no",
+        "sanitary_dump_station": "yes",
+        "short_name": "FamCamp",
+        "shower": "yes",
+        "static_caravans": "yes",
+        "tents": "yes",
+        "toilets": "yes",
         "tourism": "camp_site",
+        "website": "https://grandforks319fss.com/famcamp/",
         "osm_id": 1057653581,
         "osm_type": "way",
         "id": "osm:way:1057653581",
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1057653581",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6528,7 +6433,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1148059312",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6550,7 +6455,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1148073575",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6571,7 +6476,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1149479997",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6594,7 +6499,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1149479999",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6614,7 +6519,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1149539369",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6634,7 +6539,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1149748898",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6655,7 +6560,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1151632914",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6677,7 +6582,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1151639961",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6698,7 +6603,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1218630470",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6721,7 +6626,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1250662182",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6734,6 +6639,14 @@
         ]
       },
       "properties": {
+        "addr:city": "Bismark",
+        "addr:state": "ND",
+        "capacity": "109",
+        "charge": "12 USD",
+        "description": "$12-$25",
+        "fee": "yes",
+        "reservation": "yes",
+        "seasonal": "spring/summer",
         "tourism": "camp_site",
         "osm_id": 1285323048,
         "osm_type": "way",
@@ -6741,7 +6654,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1285323048",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6761,7 +6674,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1311282249",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6786,7 +6699,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1355221392",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6806,7 +6719,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1358008758",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6833,7 +6746,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1379009246",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6853,7 +6766,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1386289647",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6878,7 +6791,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1390739719",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6907,7 +6820,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1413387486",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6927,7 +6840,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1455499320",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6958,7 +6871,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1472034719",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6978,7 +6891,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1484026798",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -6999,7 +6912,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1525219898",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -7020,7 +6933,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1525219899",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -7041,7 +6954,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1525219900",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -7062,7 +6975,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1525219901",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -7083,7 +6996,48 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/way/1525219902",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.0279882,
+          47.2872241
+        ]
+      },
+      "properties": {
+        "name": "Washburn RV Park",
+        "tourism": "caravan_site",
+        "osm_id": 1577538464,
+        "osm_type": "way",
+        "id": "osm:way:1577538464",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/way/1577538464",
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.7496984,
+          48.039891
+        ]
+      },
+      "properties": {
+        "tourism": "camp_site",
+        "osm_id": 1579948657,
+        "osm_type": "way",
+        "id": "osm:way:1579948657",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/way/1579948657",
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -7104,7 +7058,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/relation/11203756",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -7125,7 +7079,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/relation/11203757",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -7159,7 +7113,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/relation/12705126",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -7180,7 +7134,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/relation/13845670",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -7202,7 +7156,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/relation/16714320",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -7223,7 +7177,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/relation/19086841",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -7245,7 +7199,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/relation/21175446",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -7267,7 +7221,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/relation/21175447",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -7289,7 +7243,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/relation/21175450",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     },
     {
@@ -7311,7 +7265,7 @@
         "source": "openstreetmap",
         "schema_version": 3,
         "source_url": "https://www.openstreetmap.org/relation/21175452",
-        "source_retrieved_at": "2026-10-29T03:26:20Z"
+        "source_retrieved_at": "2026-11-29T13:55:50Z"
       }
     }
   ]

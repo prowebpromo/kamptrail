@@ -172,7 +172,7 @@ test('locale: every fire-weather string has matching Spanish and French entries'
   const c = { window: {}, Intl, Date, localStorage: { getItem: () => null, setItem() {} } }; c.window = c;
   const frSrc = fs.readFileSync(path.join(root, 'locale-fr.js'), 'utf8'); vm.runInNewContext(frSrc, c);
   const fr = c.KampTrailI18nFr.messages;
-  const es = (() => { const x = { window: {}, Intl, Date, localStorage: { getItem: () => 'es', setItem() {} } }; x.window = x; vm.runInNewContext(fs.readFileSync(path.join(root, 'locale.js'), 'utf8'), x); return x.KampTrailI18n; })();
+  const es = (() => { const x = { window: {}, Intl, Date, localStorage: { getItem: () => 'es', setItem() {} } }; x.window = x; vm.runInNewContext(fs.readFileSync(path.join(root, 'locale-es.js'), 'utf8') + '\n' + fs.readFileSync(path.join(root, 'locale.js'), 'utf8'), x); return x.KampTrailI18n; })();
   const holes = x => (x.match(/\{[a-zA-Z0-9_]+\}/g) || []).sort().join();
   for (const k of keys) {
     const spanish = es.t(k); assert.notEqual(spanish, k, 'es missing: ' + k); assert.equal(holes(spanish), holes(k), 'es placeholders: ' + k);

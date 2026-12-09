@@ -23,7 +23,7 @@ const amenityTag = k => AMENITY_TAG.test(k);
 const RIG_TAG = /^(?:tents|caravans|motorhome|capacity|backcountry|group_only|static_caravans|horse|maxlength|maxtents)(?::|$)/;
 const rigTag = k => RIG_TAG.test(k);
 const feeAccessTag = k => /(^|:)(fee|charge)(:|$)/.test(k) || /^access(:|$)/.test(k);
-const osmTag = k => feeAccessTag(k) || amenityTag(k) || rigTag(k);
+const osmTag = k => k === 'tourism' || feeAccessTag(k) || amenityTag(k) || rigTag(k);
 const ownedOsmField = k => osmTag(k) || ['osm_id','osm_type','fee_status','cost','fee_text','fee_source','fee_source_record_id','fee_checked','fee_evidence','fee_evidence_records','fee_conflict'].includes(k);
 
 // Retain observations on their source element. A proximity match grants no
@@ -45,6 +45,23 @@ function memberEvidence(primary, secondary) {
   // Source snapshots fail visibly rather than silently dropping provenance.
   if (records.size > 128) throw new Error('Too many OSM member evidence records; identity review required');
   return [...records.values()];
+}
+
+// Classification ownership (tourism-type-admission candidate). tourism=* classifies the element that carries
+// it. A distinct absorbed record never lends it to the retained record. It stays on that member's attributed
+// evidence. A description copied from another record is marked with that record's id.
+function ownClassification(merged, primary, secondary) {
+  if (secondary.id === primary.id) return;
+  for(const field of ['tourism','camping_activity']){
+    if(Object.hasOwn(primary,field))merged[field]=primary[field];else delete merged[field];
+  }
+  // A description copied from a different record is that record's wording. It is marked so it never
+  // classifies the retained listing. The text itself is unchanged.
+  const own = primary.description_source_record_id || null;
+  if (merged.description && merged.description !== (primary.description || '') && merged.description === secondary.description) {
+    merged.description_source_record_id = secondary.description_source_record_id || secondary.id;
+  } else if (own) merged.description_source_record_id = own;
+  else delete merged.description_source_record_id;
 }
 
 // Name tokens that distinguish separate campgrounds when they are the only difference between two names.
@@ -152,6 +169,22 @@ class CampsiteMerger {
     if (p1.facility_id != null && String(p1.facility_id) === String(p2.facility_id)) return true;
     if (p1.osm_id != null && String(p1.osm_id) === String(p2.osm_id)
       && p1.osm_type && p1.osm_type === p2.osm_type) return true;
+    // Fuzzy names and proximity cannot join separately published canonicals. Include
+    // source_ids so a canonical already grouped under an alias stays protected too.
+    if (this.preferredIds?.size) {
+      const canonicals = p => [p.id, ...(Array.isArray(p.source_ids) ? p.source_ids : [])]
+        .filter(id => this.preferredIds.has(id));
+      const a = canonicals(p1), b = canonicals(p2);
+      if (a.length && b.length && new Set([...a, ...b]).size > 1) return false;
+    }
+    // Keep a published OSM campground and a separate RIDB facility as distinct source
+    // rows. Copying facility_id onto the OSM row rekeys it during normalization.
+    // The national index can still attach a matching facility as an attributed alias.
+    const published = this.publishedAnyIds || this.preferredIds;
+    if (published?.size) {
+      const keptOsm = p => osmIdentity(p) && p.facility_id == null && published.has(p.id);
+      if ((keptOsm(p1) && p2.facility_id != null) || (keptOsm(p2) && p1.facility_id != null)) return false;
+    }
     const distance = this.calculateDistance(lat1, lon1, lat2, lon2);
     const name1 = p1.name || p1.Name || '';
     const name2 = p2.name || p2.Name || '';
@@ -228,8 +261,8 @@ class CampsiteMerger {
       // A separate record's rig list stays with that record (2.34.0). Only the same record seen twice unions.
       rig_friendly: [...new Set([...list(primary.rig_friendly), ...(secondary.id === primary.id ? list(secondary.rig_friendly) : [])])],
       // Missing classifications remain unknown. Do not infer dispersed camping from geometry type.
-      type: ['established', 'dispersed', 'backcountry', 'rv_park'].includes(primary.type)
-        ? primary.type : (['established', 'dispersed', 'backcountry', 'rv_park'].includes(secondary.type) ? secondary.type : null),
+      type: ['established','dispersed','backcountry','rv_park','other','parking'].includes(primary.type)
+        ? primary.type : (secondary.id === primary.id && ['established','dispersed','backcountry','rv_park','other','parking'].includes(secondary.type) ? secondary.type : null),
       sources: [...new Set([
         ...list(primary.sources), primary.source,
         ...list(secondary.sources), secondary.source
@@ -270,6 +303,8 @@ class CampsiteMerger {
         merged.access_hold = {value: String(donor.fields.access).trim().toLowerCase(), source_record_id: donor.source_record_id};
       } else delete merged.access_hold;
     }
+    // After member evidence is rebuilt, so the attributed tourism value is kept on its member.
+    ownClassification(merged, primary, secondary);
     return merged;
   }
 
@@ -426,9 +461,11 @@ async function main() {
 // Canonical IDs in the committed search index, so a published listing keeps its ID across re-merges.
 function publishedIds(campsitesDir, { includeAliases = false } = {}) {
   try {
-    const sites = JSON.parse(require('fs').readFileSync(path.join(campsitesDir, 'search-index.json'), 'utf8')).sites;
+    const index = JSON.parse(require('fs').readFileSync(path.join(campsitesDir, 'search-index.json'), 'utf8'));
+    const sites = index.sites;
     if (!Array.isArray(sites)) return null;
-    return new Set(sites.flatMap(site => includeAliases ? [site.id, ...(site.legacy_ids || [])] : [site.id]));
+    const ids = sites.flatMap(site => includeAliases ? [site.id, ...(site.legacy_ids || [])] : [site.id]);
+    return new Set(includeAliases ? [...ids, ...Object.keys(index.redirects || {})] : ids);
   } catch (error) {
     return null;
   }

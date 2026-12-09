@@ -239,6 +239,61 @@ class PublicationTests(unittest.TestCase):
         self.assertTrue(all(self.api.bodies[name] == self.old[1] for name in p.POINTERS))
         self.assertFalse(any(item[0] == 'DELETE' for item in self.api.log))
 
+    def test_delayed_public_files_are_verified_once_more_before_pointer_changes(self):
+        state = self.new[0]['states']['MN']['asset']
+        manifest = f'forecast-v1-{self.new[0]["snapshot_id"]}-manifest.json'
+        reads = {state: 0, manifest: 0}
+        original = self.api.public
+
+        def public(name, limit):
+            if name in reads:
+                reads[name] += 1
+                self.assertTrue(all(self.api.bodies[slot] == self.old[1] for slot in p.POINTERS))
+                if reads[name] == 1:
+                    raise p.PublishError('public_asset_unavailable_404')
+                self.assertIn(manifest, self.api.entries)
+            return original(name, limit)
+
+        self.api.public = public
+        self.assertEqual(self.publish()['status'], 'published')
+        self.assertEqual(reads, {state: 2, manifest: 2})
+        self.assertEqual(self.api.delays, [30])
+        for name in reads:
+            self.assertEqual(self.api.log.count(('UPLOAD', name)), 1)
+
+    def test_failed_public_readback_preserves_both_pointer_ids(self):
+        for outcome in ('missing', 'corrupt', 'forbidden', 'expired'):
+            with self.subTest(outcome=outcome):
+                api = self.api = FakeGitHub()
+                api.seed(self.old)
+                name = self.new[0]['states']['MN']['asset']
+                original = api.public
+                pointer_ids = [api.entries[slot]['id'] for slot in p.POINTERS]
+                reads = []
+
+                def public(asset_name, limit):
+                    if asset_name != name:
+                        return original(asset_name, limit)
+                    reads.append(asset_name)
+                    if outcome == 'forbidden':
+                        raise p.PublishError('public_asset_unavailable_403')
+                    if outcome == 'corrupt' and len(reads) == 2:
+                        return b'x' * len(self.new[2][name])
+                    raise p.PublishError('public_asset_unavailable_404')
+
+                api.public = public
+                if outcome == 'expired':
+                    api.sleep = lambda delay: setattr(api, 'now', NOW + 7200)
+                reasons = {'missing': 'public_asset_unavailable_404', 'corrupt': 'public_asset_verification_failed',
+                           'forbidden': 'public_asset_unavailable_403', 'expired': 'stale_forecast'}
+                with self.assertRaisesRegex(p.PublishError, reasons[outcome]):
+                    self.publish()
+                self.assertEqual(len(reads), 2 if outcome in ('missing', 'corrupt') else 1)
+                self.assertEqual([api.entries[slot]['id'] for slot in p.POINTERS], pointer_ids)
+                self.assertEqual(api.log.count(('UPLOAD', name)), 1)
+                if outcome == 'forbidden':
+                    self.assertEqual(api.delays, [])
+
     def test_pointer_upload_failure_leaves_other_valid_and_can_resume(self):
         self.api.fail_upload = 'current-a.json'
         with self.assertRaisesRegex(p.PublishError, 'simulated'):
@@ -282,7 +337,8 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(result['pointer_verification'], 'public_asset_id')
         self.assertEqual(result['pointer_url_status'], 'previous')
         self.assertEqual(result['pointer_asset_id'], self.api.entries['current-a.json']['id'])
-        self.assertEqual(len(reads), 4)
+        # Four bounded propagation reads and one final independent slot read.
+        self.assertEqual(len(reads), 5)
         self.assertEqual(self.api.delays, [2, 4, 8])
         self.assertEqual(self.api.log.count(('UPLOAD', 'current-a.json')), 1)
         self.assertEqual(self.api.bodies['current-b.json'], self.old[1])
@@ -299,6 +355,62 @@ class PublicationTests(unittest.TestCase):
         with self.assertRaisesRegex(p.PublishError, 'public_asset_verification_failed'):
             self.publish()
         self.assertEqual(self.api.bodies['current-b.json'], self.old[1])
+
+    def test_empty_public_id_quota_can_confirm_exact_public_filename_and_digest(self):
+        original = self.api.asset_bytes
+        def asset_bytes(asset, limit, *, draft=False):
+            if asset.get('name') in p.POINTERS:
+                raise p.PublishError('rate_limited')
+            return original(asset, limit, draft=draft)
+        self.api.asset_bytes = asset_bytes
+        result = self.publish()
+        self.assertEqual(result['pointer_verification'], 'public_filename_and_asset_digest')
+        self.assertEqual(result['pointer_url_status'], 'current')
+        self.assertEqual(self.api.bodies['current-b.json'], self.old[1])
+
+    def test_unreadable_existing_slot_aborts_before_cleanup_even_when_pointer_is_expired(self):
+        expired = fixture(NOW - 50000, 'd' * 24)
+        self.api.delete(self.api.entries['current-b.json']['id'])
+        self.api.seed(expired, pointers=('current-b.json',))
+        original = self.api.asset_bytes
+        # The ordinary URL still returns the old other slot. Its digest does
+        # not match listed metadata, so the unique asset-ID read is needed.
+        public = self.api.public
+        self.api.public = lambda name, limit: self.old[1] if name == 'current-b.json' else public(name, limit)
+        def asset_bytes(asset, limit, *, draft=False):
+            if asset.get('name') == 'current-b.json':
+                raise p.PublishError('rate_limited')
+            return original(asset, limit, draft=draft)
+        self.api.asset_bytes = asset_bytes
+        with self.assertRaisesRegex(p.PublishError, 'rate_limited'):
+            self.publish()
+        self.assertFalse(any(item[0] in ('DELETE', 'UPLOAD') for item in self.api.log))
+        self.assertTrue(all(name in self.api.entries for name in expired[2]))
+
+    def test_rate_limit_cannot_confirm_a_stale_filename_or_missing_digest(self):
+        for missing_digest in (False, True):
+            with self.subTest(missing_digest=missing_digest):
+                api = self.api = FakeGitHub()
+                api.seed(self.old)
+                original = api.asset_bytes
+                def asset_bytes(asset, limit, *, draft=False):
+                    if asset.get('name') == 'current-a.json' and api.bodies[asset['name']] == self.new[1]:
+                        raise p.PublishError('github_rate_limited')
+                    return original(asset, limit, draft=draft)
+                api.asset_bytes = asset_bytes
+                if missing_digest:
+                    upload = api.upload
+                    def upload_no_digest(release_id, name, data):
+                        asset = upload(release_id, name, data)
+                        asset.pop('digest', None)
+                        return asset
+                    api.upload = upload_no_digest
+                else:
+                    self.delayed_pointer(count=100)
+                with self.assertRaisesRegex(p.PublishError, 'rate_limited'):
+                    self.publish()
+                self.assertEqual(api.bodies['current-b.json'], self.old[1])
+                self.assertEqual(api.log.count(('UPLOAD', 'current-a.json')), 1)
 
     def test_final_asset_identity_change_fails_after_public_byte_verification(self):
         original = self.api.assets

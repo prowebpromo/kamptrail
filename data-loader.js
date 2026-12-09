@@ -58,6 +58,32 @@
   };  const defaults=()=>({cost:'all',type:'all',rigSize:'all',roadDifficulty:'all',amenities:[],minRating:0});
   const esc=value=>String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl=value=>{try{const u=new URL(value);return /^https?:$/.test(u.protocol)?u.href:null;}catch{return null;}};
+  let history=null,historyTask=null,historyIds=new Map(),historyDigest=null,indexTask=null,catalogueGeneration=0;
+  const historyDigests=new WeakMap();
+  const historyUnavailable=(binding=false)=>Object.assign(new Error(t('Listing history is unavailable. Reconnect and retry before opening campsite records.')),{historyBinding:binding});
+  async function ensureHistory(){
+    if(history)return history;
+    if(!historyTask){const generation=catalogueGeneration;historyTask=(async()=>{
+      state.historyStatus='loading';
+      try{const data=await fetchJSON('data/campsites/withdrawn.json');if(generation!==catalogueGeneration)throw historyUnavailable();history=window.KampTrailListingHistory.validateHistory(data);historyDigest=historyDigests.get(data);historyIds=window.KampTrailListingHistory.historyMap(history);state.historyStatus='ready';return history;}
+      catch(error){if(generation===catalogueGeneration)state.historyStatus='unavailable';throw historyUnavailable();}
+      finally{if(generation===catalogueGeneration){historyTask=null;notify();}}
+    })();}
+    return historyTask;
+  }
+  const activeFeature=feature=>history?window.KampTrailListingHistory.filterActiveFeature(feature,history):null;
+  function checkHistoryBinding(data){if(!historyDigest||data?.history_sha256!==historyDigest){state.historyMismatch=true;throw historyUnavailable(true);}}
+  async function ensureAdmission(){await ensureHistory();if(!state.index)await loadIndex();checkHistoryBinding(state.index);state.historyStatus='ready';}
+  async function decodeDataset(response,target,url){
+    if(target?.kind==='geojson'){
+      const raw=await response.text(),hash=[...new Uint8Array(await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)))].map(v=>v.toString(16).padStart(2,'0')).join('');
+      if(state.index?.source_sha256?.[url]!==hash)throw historyUnavailable(true);
+      return JSON.parse(raw);
+    }
+    if(target?.kind!=='history')return response.json();
+    const raw=await response.text(),data=JSON.parse(raw);window.KampTrailListingHistory.validateHistory(data);
+    historyDigests.set(data,[...new Uint8Array(await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)))].map(v=>v.toString(16).padStart(2,'0')).join(''));return data;
+  }
   function getVisibleStates(map=state.map) {
     if(!map)return [];
     const b=map.getBounds(),s=b.getSouth(),n=b.getNorth(),west=b.getWest(),east=b.getEast();
@@ -73,12 +99,13 @@
       const scope = new URL('./', window.location.href), target = new URL(url, window.location.href);
       if (target.origin !== scope.origin || !target.href.startsWith(scope.href)) return null;
       const relative = target.pathname.slice(scope.pathname.length);
-      const kinds={'data/campsites/index.json':'index','data/campsites/agency/index.json':'agencyIndex','data/campsites/ridb-sites.json':'sites','data/campsites/ridb-amenities.json':'amenityEvidence','data/campsites/usfs-site-amenities.json':'usfsSiteEvidence','data/campsites/search-index.json':'search','data/campsites/identity-hosts.json':'identityHosts'};
+      const kinds={'data/campsites/withdrawn.json':'history','data/campsites/index.json':'index','data/campsites/agency/index.json':'agencyIndex','data/campsites/ridb-sites.json':'sites','data/campsites/ridb-amenities.json':'amenityEvidence','data/campsites/usfs-site-amenities.json':'usfsSiteEvidence','data/campsites/search-index.json':'search','data/campsites/identity-hosts.json':'identityHosts'};
       if (!relative.endsWith('.geojson') && !kinds[relative]) return null;
       return {name:`kamptrail:${scope.href}:data-v1`, url:target.href, index:kinds[relative]==='index', kind:kinds[relative]||'geojson'};
     } catch { return null; }
   }
   function validDataset(data, target) {
+    if(target?.kind==='history'){try{window.KampTrailListingHistory.validateHistory(data);return true;}catch{return false;}}
     if (target?.index) return Array.isArray(data?.states) && Number.isFinite(data.total_sites) && data.total_sites >= 0;
     if (target?.kind === 'agencyIndex') return data?.version === 1 && Array.isArray(data.states);
     if (target?.kind === 'sites') return [1, 2].includes(data?.version) && !!data.facilities && typeof data.facilities === 'object';
@@ -89,13 +116,16 @@
     return data?.type === 'FeatureCollection' && Array.isArray(data.features);
   }
   async function fetchJSON(url) {
+    const generation=catalogueGeneration;
     const controller=new AbortController(), target=datasetCacheTarget(url);
     const timer=setTimeout(()=>controller.abort(),12000);
     try {
       const response=await fetch(url,{signal:controller.signal});
       if(!response.ok)throw new Error(`HTTP ${response.status}`);
       const copy=target && typeof response.clone==='function' ? response.clone() : null;
-      const data=await response.json();
+      const parseTarget=target||(url==='data/campsites/withdrawn.json'?{kind:'history'}:url.endsWith('.geojson')?{kind:'geojson'}:null);
+      const data=await decodeDataset(response,parseTarget,url);
+      if(generation!==catalogueGeneration)throw historyUnavailable();
       if (target && !validDataset(data,target)) throw new Error('Invalid campsite data');
       // Persist the original, validated response even before a service worker controls this visit.
       if (target && copy) {
@@ -104,13 +134,14 @@
       }
       return data;
     } catch(error) {
+      if(generation!==catalogueGeneration)throw historyUnavailable();
       if (target) {
         try {
           const cache=await window.caches.open(target.name), cached=await cache.match(target.url);
-          if (cached?.ok) { const data=await cached.json();if(validDataset(data,target))return data; }
+          if (cached?.ok) { const data=await decodeDataset(cached,target,url);if(validDataset(data,target))return data; }
         } catch(cacheError) { console.warn('Saved data could not be read:',cacheError.message); }
       }
-      throw error;
+      if(error.historyBinding){state.historyMismatch=true;notify();}throw error;
     } finally {clearTimeout(timer);}
   }
 
@@ -119,7 +150,8 @@
     if(typeof CustomEvent==='function')window.dispatchEvent(new CustomEvent('kamptrail:dataupdated',{detail}));
   }
   async function loadIndex() {
-    try{state.index=await fetchJSON('data/campsites/index.json');}catch(err){console.warn('Campsite index unavailable; state loading is still available.',err.message);}
+    if(!indexTask){const generation=catalogueGeneration;indexTask=(async()=>{await ensureHistory();const data=await fetchJSON('data/campsites/index.json');if(generation!==catalogueGeneration)throw historyUnavailable();checkHistoryBinding(data);state.index=data;return data;})().catch(error=>{if(generation===catalogueGeneration)state.historyStatus='unavailable';throw historyUnavailable();}).finally(()=>{if(generation===catalogueGeneration)indexTask=null;});}
+    return indexTask;
   }
   // Static terrain samples have a separate validated cache. A stable per-state alias
   // survives manifest rotation; coordinate identity is checked again before use.
@@ -181,11 +213,27 @@
   const stateInputs=new Map(),shownIds=new Set();
   let identity=null; // {preferredIds,previousHosts,aliases} from identity-hosts.json, or null when unavailable.
   let identityTask=null,identityTried=0,identityTimer=null;
+  // Saved links already resolved against the current search index while host metadata is unavailable.
+  const resolvedRedirects=new Map();
   async function loadIdentityHosts(){
+    const generation=catalogueGeneration;
     identityTried=Date.now();
-    try{const data=await fetchJSON('data/campsites/identity-hosts.json');if(!DataQuality.validIdentityHosts(data))throw new Error('Invalid identity hosts');identity={...DataQuality.identityOptions(data),ownerOnly:true,aliases:data.hosts};}
+    try {
+      await ensureAdmission();
+      const data = await fetchJSON('data/campsites/identity-hosts.json');
+      if (generation !== catalogueGeneration) return false;
+      checkHistoryBinding(data);
+      if (!DataQuality.validIdentityHosts(data)) throw new Error('Invalid identity hosts');
+      const redirects = new Map(Object.entries(data.redirects || {})), savedAliases = new Map();
+      for (const [alias, host] of redirects) {
+        if (!savedAliases.has(host)) savedAliases.set(host, []);
+        savedAliases.get(host).push(alias);
+      }
+      identity = {...DataQuality.identityOptions(data), ownerOnly:true, aliases:data.hosts, redirects, savedAliases};
+    }
     catch(err){console.warn('Listing identity hosts unavailable; nearby records stay separate until they load.',err.message);}
-    finally{identityTask=null;}
+    finally{if(generation===catalogueGeneration)identityTask=null;}
+    if(generation!==catalogueGeneration)return false;
     if(identity){
       clearTimeout(identityTimer);
       // Reconcile once: records shown separately join their published listing. Every id shown or
@@ -202,7 +250,7 @@
   function scheduleIdentityRetry(){clearTimeout(identityTimer);identityTimer=setTimeout(()=>ensureIdentity(true),30000);identityTimer?.unref?.();}
   window.addEventListener?.('online',()=>ensureIdentity(true));
   function identityOptions(){
-    if(identity)return identity;
+    if(identity&&history)return {...identity,preferredIds:new Set([...identity.preferredIds].filter(id=>!historyIds.has(id))),previousHosts:new Map([...identity.previousHosts].filter(([id,host])=>!historyIds.has(id)&&!historyIds.has(host))),aliases:Object.fromEntries(Object.entries(identity.aliases).filter(([id])=>!historyIds.has(id)).map(([id,ids])=>[id,ids.filter(alias=>!historyIds.has(alias))]))};
     // Fallback without the published hosts: no proximity merge, so no merge the index would not
     // make and no host election that depends on load order. The same record seen in two state files
     // still joins by its id. Nearby records of one place can show as separate markers until the
@@ -215,22 +263,91 @@
     if(state.usfsDetails)DataQuality.attachUSFSSiteAmenities(f,state.usfsDetails);
   }
   function rebuildCatalogue(){
-    const input=[];
-    for(const code of [...stateInputs.keys()].sort())for(const f of stateInputs.get(code)){attachSidecars(f);input.push(f);}
-    const cleaned=DataQuality.cleanAndDedupeGeoJSON({type:'FeatureCollection',features:input},identityOptions());
-    state.allCampsites=cleaned.features;
+    const input=[],withheldMembers=new Set();
+    const independentAgencyIds=new Set(state.index?.independent_agencies || []);
+    for(const code of [...stateInputs.keys()].sort()){
+      const cached=stateInputs.get(code);
+      for(const id of cached.withheld)withheldMembers.add(id);
+      for(const f of cached.rows){attachSidecars(f);input.push(f);}
+    }
+    const cleaned=DataQuality.cleanAndDedupeGeoJSON({type:'FeatureCollection',features:input},{...identityOptions(),withheldMembers,independentAgencyIds});
+    state.allCampsites=cleaned.features.map(activeFeature).filter(Boolean);
     for(const f of state.allCampsites){attachSidecars(f);shownIds.add(f.properties.id);}
     attachLoadedElevations();
   }
+  function setStateInput(features,stateCode){
+    features=features.map(activeFeature).filter(Boolean);
+    const options={state:stateCode,siteDetails:state.siteDetails,amenityDetails:state.amenityDetails,
+      independentAgencyIds:new Set(state.index?.independent_agencies || [])};
+    const rows=DataQuality.publicationCandidates(features,options).map(raw=>DataQuality.normalizeFeature(raw,options)).filter(Boolean);
+    for(const f of rows)f.properties.forecastStates=[stateCode];
+    stateInputs.set(stateCode,{rows,withheld:DataQuality.withheldMembers(features,options)});
+  }
   function mergeLoaded(features,stateCode) {
-    const incoming=DataQuality.publicationCandidates(features,{state:stateCode}).map(raw=>DataQuality.normalizeFeature(raw,{state:stateCode})).filter(Boolean);
-    incoming.forEach(f=>{f.properties.forecastStates=[stateCode];});
-    stateInputs.set(stateCode,incoming);
+    setStateInput(features,stateCode);
     rebuildCatalogue();
   }
+  // Forest Service and BLM listings (agency files) load beside each state's merged file. A missing index or
+  // agency file is reported in getLoadStatus() and can be retried; listings already loaded are kept.
+  // Raw source records per loaded state, so a recovered agency file rebuilds the catalogue as a normal load does.
+  const mergedRaw=new Map(),agencyRaw=new Map(),agencyFailed=new Map();
+  state.agencyIndex='pending';
+  const errorText=error=>error?.name==='AbortError'?'Request timed out':String(error?.message||error);
+  const validCollection=d=>d?.type==='FeatureCollection'&&Array.isArray(d.features);
+  function fetchAgencyState(code){
+    return fetchJSON(`data/campsites/agency/${code}.geojson`).then(d=>{if(!validCollection(d))throw new Error('Invalid campsite data');return d;})
+      .catch(err=>{const error=errorText(err);console.warn(`Agency listings for ${code} unavailable: ${error}`);return {error};});
+  }
+  // Records an agency file result for a loaded state. A failure keeps any agency listings that loaded before.
+  function recordAgency(code,result){
+    if(!result)return;
+    if(result.error)agencyFailed.set(code,{error:result.error});
+    else{agencyRaw.set(code,result.features);agencyFailed.delete(code);}
+  }
+  const stateFeatures=code=>[...(mergedRaw.get(code)||[]),...(agencyRaw.get(code)||[])];
   async function loadAgencyIndex() {
-    try{const data=await fetchJSON('data/campsites/agency/index.json');if(Array.isArray(data?.states)){state.agencyStates=new Set(data.states);state.agencyCounts=data.counts&&typeof data.counts==='object'?data.counts:{};}}
-    catch(err){console.warn('Agency campsite index unavailable; Recreation.gov and OSM listings still load.',err.message);}
+    const generation=catalogueGeneration;
+    try{
+      const data=await fetchJSON('data/campsites/agency/index.json');
+      if(generation!==catalogueGeneration)return;
+      if(!Array.isArray(data?.states))throw new Error('Invalid agency index');
+      state.agencyStates=new Set(data.states);state.agencyCounts=data.counts&&typeof data.counts==='object'?data.counts:{};
+      state.agencyIndex='ok';delete state.agencyIndexError;
+    }
+    catch(err){
+      if(generation!==catalogueGeneration)return;
+      // A previously loaded index stays in use; only a visit without one reports the failure.
+      if(state.agencyIndex!=='ok'){state.agencyIndex='failed';state.agencyIndexError=errorText(err);}
+      console.warn('Agency campsite index unavailable; Recreation.gov and OSM listings still load.',err.message);
+    }
+  }
+  // Retry: the agency index if it failed, then every missing agency file of a loaded state. Recovered files
+  // merge and the catalogue is rebuilt once, with the same identity rules as a normal load.
+  function retryAgency(){
+    if(state.agencyRetry)return state.agencyRetry;
+    const generation=catalogueGeneration;
+    state.agencyRetry=(async()=>{
+      try{
+        // Stay 'failed' until the retry resolves it, so the notice clears only on real recovery.
+        if(state.agencyIndex!=='ok')await loadAgencyIndex();
+        if(state.agencyIndex==='ok'){
+          const codes=[...state.loadedStates].filter(c=>state.agencyStates.has(c)&&!state.loading.has(c)&&(agencyFailed.has(c)||!agencyRaw.has(c))).sort();
+          const results=await Promise.all(codes.map(async c=>[c,await fetchAgencyState(c)]));
+          if(generation!==catalogueGeneration)return api.getLoadStatus();
+          let changed=false;
+          for(const [code,result] of results){
+            // A state can finish a fresh load during the retry; its own result is newer.
+            if(!state.loadedStates.has(code)||!mergedRaw.has(code))continue;
+            recordAgency(code,result);
+            if(!result.error){setStateInput(stateFeatures(code),code);changed=true;}
+          }
+          if(changed)rebuildCatalogue();
+        }
+      }finally{if(generation===catalogueGeneration)state.agencyRetry=null;}
+      updateMarkers();
+      return api.getLoadStatus();
+    })();
+    return state.agencyRetry;
   }
   async function loadSiteDetails() {
     try{const data=await fetchJSON('data/campsites/ridb-sites.json');if(data&&typeof data.facilities==='object')state.siteDetails=data.facilities;}
@@ -257,21 +374,26 @@
     if(state.loading.has(code))return state.loading.get(code);
     const last=state.failed.get(code);
     if(!retry&&last&&Date.now()-last.at<15000)return;
+    const generation=catalogueGeneration;
     const task=(async()=>{
       try{
-        const agency=state.agencyStates?.has(code)?fetchJSON(`data/campsites/agency/${code}.geojson`).catch(err=>{console.warn(`Agency listings for ${code} unavailable: ${err.message}`);return null;}):null;
+        await ensureAdmission();
+        if(generation!==catalogueGeneration)return;
+        const agency=state.agencyStates?.has(code)?fetchAgencyState(code):null;
         const data=await fetchJSON(`data/campsites/${code}_merged.geojson`);
         if(data?.type!=='FeatureCollection'||!Array.isArray(data.features))throw new Error('Invalid campsite data');
-        const extra=await agency;
-        mergeLoaded([...data.features,...(extra?.type==='FeatureCollection'&&Array.isArray(extra.features)?extra.features:[])],code);
+        const agencyResult=await agency;if(generation!==catalogueGeneration)return;
+        mergedRaw.set(code,data.features);recordAgency(code,agencyResult);
+        mergeLoaded(stateFeatures(code),code);
         state.loadedStates.add(code);state.failed.delete(code);
         updateMarkers(); // Terrain lookup must not delay otherwise usable campsite markers.
         await loadElevation(code,retry);
       }catch(error){
+        if(generation!==catalogueGeneration)return;
         const message=error.name==='AbortError'?'Request timed out':error.message;
         state.failed.set(code,{error:message,at:Date.now()});
         console.warn(`Campsites for ${code} could not load: ${message}`);
-      }finally{state.loading.delete(code);}
+      }finally{if(generation===catalogueGeneration)state.loading.delete(code);}
     })();
     state.loading.set(code,task);notify();
     await task;
@@ -408,16 +530,20 @@
   function popup(site) {
     const p=site.properties,[lng,lat]=site.geometry.coordinates;
     const status=typeof p.open_status==='string'?p.open_status.trim().toLowerCase():'';
-    const closure=['closed','temporarily closed'].includes(status)?status:null;
+    // A reviewed dated closure notice in the facility's own record outranks a member's open status (owner decision 2026-11-01).
+    const ownClosure=p.own_closure_notice&&['closed','temporarily closed'].includes(p.own_closure_notice.status)?p.own_closure_notice:null;
+    const closure=ownClosure?ownClosure.status:['closed','temporarily closed'].includes(status)?status:null;
     // Rig and amenity provenance debt (2.34.0): operator and website may be inherited from a merged record and are
     // not yet guarded. The popup never shows operator. source_url is normalized from the listing's own record and is
     // set for every published listing, so the inherited website below is never reached. tests/rig-ownership.test.js pins this.
     const sourceURL=safeUrl(p.source_url || p.website || p.url);
     const siteId=esc(p.id);
     const layout=popupLayout();
-    return `<div class="kt-site-popup" tabindex="0" role="region" aria-label="${esc(t('Campsite details'))}" style="min-width:${Math.min(220,layout.width)}px;max-width:${layout.width}px;max-height:${layout.height}px;color:#263443">
+    return `<div class="kt-site-popup" data-kt-place-id="${siteId}" tabindex="0" role="region" aria-label="${esc(t('Campsite details'))}" style="min-width:${Math.min(220,layout.width)}px;max-width:${layout.width}px;max-height:${layout.height}px;color:#263443">
       <h2 style="margin:0 0 8px;font-size:15px">${esc(p.name)}</h2>
-      ${closure?`<div class="kt-closure-notice"><strong>${t("Agency reports:")} ${esc(closure)}.</strong> ${t("Confirm reopening with the operator.")}${p.season?t(" Season reported: {0}.", {"0":(esc(p.season))}):''}</div>`:''}
+      ${p.record_override?.note?'<p class="kt-record-scope">'+esc(t(p.record_override.note))+'</p>':''}
+      ${p.record_override?.state_applied?`<div class="kt-fine"><a href="${esc(safeUrl(p.record_override.source_url))}" target="_blank" rel="noopener noreferrer">${t('State correction source')}</a> · ${esc(p.record_override.checked_at)}</div>`:''}
+      ${closure?`<div class="kt-closure-notice"><strong>${ownClosure?.current_record_supports_notice===false?t("Earlier agency notice:"):t("Agency reports:")} ${esc(closure)}.</strong> ${ownClosure?.current_record_supports_notice===false?t("Current status is unverified. Confirm reopening with the operator."):t("Confirm reopening with the operator.")}${ownClosure?.notice_date?t(" Notice dated {0}.", {"0":(esc(ownClosure.notice_date))}):''}${p.season?t(" Season reported: {0}.", {"0":(esc(p.season))}):''}</div>`:''}
       <div><strong>${t("Cost:")}</strong> ${esc(costText(p))}${p.fee_evidence?` <span class="kt-muted">(${esc(p.fee_evidence)})</span>`:''}</div>
       ${p.fee_text?`<div class="kt-fee-evidence"><span class="kt-muted">${esc(p.fee_source||t("Source"))}${p.fee_checked?t(", imported {0}", {"0":(esc(p.fee_checked))}):''}:</span> “${esc(p.fee_text.length>220?p.fee_text.slice(0,217)+'…':p.fee_text)}”</div>`:''}
       ${p.fee_status==='free'||p.fee_status==='conditional'?`<div class="kt-fine">${t("This is the camping fee only. Entrance fees, passes, permits, or reservation charges may still apply.")}</div>`:''}
@@ -426,7 +552,11 @@
       ${p.restrictions?`<div><strong>${t("Restrictions:")}</strong> ${esc(p.restrictions.length>180?p.restrictions.slice(0,177)+'…':p.restrictions)}</div>`:''}
       ${p.stay_limit?`<div><strong>${t("Stay limit:")}</strong> ${esc(p.stay_limit)}</div>`:''}
       ${p.reservable?`<div class="kt-fine">${t("Reservable on Recreation.gov. Reservation charges may apply. That alone does not show the camping fee.")}</div>`:''}
-      <div><strong>${t("Type:")}</strong> ${esc(uiLabel('type',p.type))}</div>
+      <div><strong>${t("Type:")}</strong> ${esc(p.record_override?.scope==='management_area'?t('Management area'):uiLabel('type',p.type))}</div>
+      ${p.type==='lodging'&&p.kt_accommodation==='cabins'&&p.ridb_overnight_sites>1?'<p class="kt-fine kt-multi-cabin">'+esc(t("This one listing covers {0} cabins in the facility’s Recreation.gov record. The map point does not locate a particular cabin.", {"0":String(p.ridb_overnight_sites)}))+'</p>':''}
+      ${p.camping_evidence==='owner_review_evidence_changed'?'<p class="kt-fine kt-review-changed">'+esc(t("This listing’s own record changed after its type was reviewed. It shows as Other until it is reviewed again."))+'</p>':p.camping_evidence==='proposed_withdrawal_pending_review'?'<p class="kt-fine kt-pending-withdrawal">'+esc(t("This location is under review for removal from campsite search. Its own record does not establish camping. It stays listed until the review is decided."))+'</p>':p.camping_classification==='published_pending_review'?'<p class="kt-fine">'+esc(p.type_evidence?.kind==='owner_reviewed_own_record'&&p.type!=='other'?t("This listing remains under review. Its own source record still supports the camping type shown."):t("This previously listed location is under review. Its record does not establish the camping type at this point."))+'</p>':''}
+      ${p.type_evidence?.kind==='held_published_label'?'<p class="kt-fine kt-held-label">'+esc(t("The type shown is the label published before this review. Its camping type is unverified."))+'</p>':''}
+      ${p.camping_evidence==='reviewed_own_facility_record'||p.type_evidence?.kind==='owner_reviewed_own_record'?'<p class="kt-fine">'+esc(p.type_evidence?.kind==='owner_reviewed_own_record'&&p.type!=='other'?t("Camping and this camping type are described in this facility’s own Recreation.gov record."):t("Camping is described in this facility’s own Recreation.gov record. Its camping type is unverified."))+'</p>':''}
       <div><strong>GPS:</strong> <span class="kt-coordinates">${lat.toFixed(5)}, ${lng.toFixed(5)}</span></div>
       ${window.KampTrailForecast?.active(window.kamptrailFilters)?`<p class="kt-forecast-evidence kt-fine">${esc(window.KampTrailForecast.describe(site,window.kamptrailFilters))}</p>`:''}
       <div class="kt-elevation-evidence">${esc(DataQuality.elevationText(site,window.kamptrailFilters?.elevationUnit||'ft'))}</div>
@@ -520,6 +650,7 @@
       const size=n>=5000?46:n>=1000?40:34;
       const ll=BUBBLE_ANCHOR[code]||[(b.s+b.n)/2,(b.w+b.e)/2];
       const m=L.marker(ll,{icon:bubbleIcon(size,n),title:t("{0}: about {1} source listings. Select to zoom in.", {"0":(code),"1":(n.toLocaleString(window.KampTrailI18n?.locale() || 'en-US'))}),keyboard:true,zIndexOffset:n});
+      m.on('add',()=>{const el=m.getElement?.();if(el)el.setAttribute('aria-label',t('{state}: {short}, about {count} source listings. Select to zoom in.',{state:window.KampTrailStateNames?.[code]||code,short:short(n),count:n.toLocaleString(window.KampTrailI18n?.locale()||'en-US')}));});
       m.on('click',()=>{state.map.fitBounds([[b.s,b.w],[b.n,b.e]],{maxZoom:9});if(state.map.getZoom()<DETAIL_ZOOM)state.map.setView([(b.s+b.n)/2,(b.w+b.e)/2],DETAIL_ZOOM);});
       group.addLayer(m);group.items.push({code,n,base:size,size,ll,marker:m,line:null,dx:0,dy:0});
     }
@@ -534,17 +665,17 @@
     for(const it of [...g.items].sort((a,b)=>b.n-a.n)){
       const size=Math.round(it.base*scale),resized=size!==it.size;it.size=size;
       const p=state.map.latLngToLayerPoint(it.ll);
-      const free=(x,y)=>placed.every(q=>Math.hypot(q.x-x,q.y-y)>=(q.r+it.size/2+3));
+      const free=(x,y)=>placed.every(q=>Math.hypot(q.x-x,q.y-y)>=(q.r+Math.max(44,it.size)/2+3));
       let dx=0,dy=0;
       if(!free(p.x,p.y)){
         let found=false;
-        for(let ring=1;ring<=6&&!found;ring++){
+        for(let ring=1;ring<=16&&!found;ring++){
           const dist=ring*it.size*0.75;
           for(const a of BUBBLE_DIRECTIONS){const x=p.x+Math.cos(a)*dist,y=p.y+Math.sin(a)*dist;if(free(x,y)){dx=Math.round(x-p.x);dy=Math.round(y-p.y);found=true;break;}}
         }
       }
-      placed.push({x:p.x+dx,y:p.y+dy,r:it.size/2});
-      if(resized||dx!==it.dx||dy!==it.dy){it.dx=dx;it.dy=dy;it.marker.setIcon(bubbleIcon(it.size,it.n,dx,dy));}
+      placed.push({x:p.x+dx,y:p.y+dy,r:Math.max(44,it.size)/2});
+      if(resized||dx!==it.dx||dy!==it.dy){it.dx=dx;it.dy=dy;it.marker.setIcon(bubbleIcon(it.size,it.n,dx,dy));const el=it.marker.getElement?.();if(el)el.setAttribute('aria-label',t('{state}: {short}, about {count} source listings. Select to zoom in.',{state:window.KampTrailStateNames?.[it.code]||it.code,short:short(it.n),count:it.n.toLocaleString(window.KampTrailI18n?.locale()||'en-US')}));}
       if(dx||dy){const end=state.map.layerPointToLatLng([p.x+dx,p.y+dy]);if(it.line)it.line.setLatLngs([it.ll,end]);else it.line=L.polyline([it.ll,end],{className:'kt-state-leader',interactive:false,weight:1.5,color:'#24613f',opacity:.8});if(!g.hasLayer(it.line))g.addLayer(it.line);}
       else if(it.line&&g.hasLayer(it.line))g.removeLayer(it.line);
     }
@@ -571,13 +702,14 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.37.0',
+    version:'2.51.0',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
       window.addEventListener?.('kamptrail:discoveryupdated',()=>updateMarkers());
       window.addEventListener?.('kamptrail:forecastupdated',()=>{updateMarkers();requestForecast();});
       state.map=map;state.config=config;
+      map.on('popupopen',event=>{const id=event.popup?.getElement?.()?.querySelector('[data-kt-place-id]')?.dataset.ktPlaceId;const site=id&&api.getCampsiteById(id);if(site)window.KampTrailBeta?.viewPlace(site);});
       state.clusterGroup=L.markerClusterGroup({maxClusterRadius:50,spiderfyOnMaxZoom:true,showCoverageOnHover:false,chunkedLoading:true,chunkProgress:(done,total)=>{state.chunking=done<total;}});
       let timer;
       map.on('zoomend',layoutOverview);
@@ -585,7 +717,7 @@
       // Optional evidence must not delay the map when its request is slow or unavailable.
       // Sidecar evidence attaches before deduplication, as in the index build, so arrival rebuilds.
       loadAmenityDetails().then(()=>{
-        if(state.amenityDetails&&stateInputs.size)rebuildCatalogue();
+        if(state.amenityDetails&&stateInputs.size){for(const code of stateInputs.keys())setStateInput(stateFeatures(code),code);rebuildCatalogue();}
         updateMarkers();
       });
       loadUSFSSiteDetails().then(()=>{
@@ -596,13 +728,14 @@
       // Identity hosts are awaited at most 3 s beside the other metadata. A slow or failed file never
       // blocks the map: listings load in the no-merge fallback and reconcile when the file arrives.
       const hosts=ensureIdentity(true);
-      await Promise.all([loadIndex(),loadSiteDetails(),loadAgencyIndex(),Promise.race([hosts,new Promise(r=>{const t=setTimeout(r,3000);t?.unref?.();})])]);
+      await Promise.all([ensureHistory().catch(()=>{}),loadIndex().catch(()=>{}),loadSiteDetails(),loadAgencyIndex(),Promise.race([hosts,new Promise(r=>{const t=setTimeout(r,3000);t?.unref?.();})])]);
       if(state.overview&&map.hasLayer(state.overview))map.removeLayer(state.overview);state.overview=null;
       await onView();
     },
     loadSearchIndex(force=false){
-      if(force)state.searchIndexPromise=null;
-      if(!state.searchIndexPromise)state.searchIndexPromise=fetchJSON('data/campsites/search-index.json').then(d=>{if(d.version!==1||!Array.isArray(d.sites))throw new Error('Search index unavailable');return d;}).catch(e=>{state.searchIndexPromise=null;throw e;});
+      const generation=catalogueGeneration;
+      if(force){state.searchIndexPromise=null;resolvedRedirects.clear();}
+      if(!state.searchIndexPromise)state.searchIndexPromise=ensureAdmission().then(()=>fetchJSON('data/campsites/search-index.json')).then(d=>{if(generation!==catalogueGeneration)throw historyUnavailable();checkHistoryBinding(d);if(d.version!==1||!Array.isArray(d.sites))throw new Error('Search index unavailable');return {...d,sites:d.sites.filter(s=>!historyIds.has(String(s.id))).map(s=>({...s,legacy_ids:(s.legacy_ids||[]).filter(id=>!historyIds.has(String(id)))}))};}).catch(e=>{if(generation===catalogueGeneration)state.searchIndexPromise=null;throw e;});
       return state.searchIndexPromise;
     },
     // Read-only render of one listing's popup markup, for tests and the evidence fixture.
@@ -613,14 +746,37 @@
     getAllCampsites:()=>state.allCampsites,
     // Any id ever published (canonical or legacy) finds its listing, also while only some of its states are loaded.
     // Every published id of one listing: its index id first, then its legacy ids.
-    identityIds(id){const key=String(id),host=api.publishedId(key);return [...new Set([host,...(identity?.aliases[host]||[]),key])];},
+    identityIds(id){const key=String(id);if(historyIds.has(key))return [key];const host=api.publishedId(key);return [...new Set([host,...(identity?.aliases[host]||[]),...(identity?.savedAliases.get(host)||[]),key])].filter(alias=>!historyIds.has(alias));},
     getCampsiteById(id){
+      if(!history||historyIds.has(String(id)))return undefined;
       const key=String(id),wanted=[key,...api.identityIds(key)];
       for(const want of wanted){const site=state.allCampsites.find(s=>s.properties.id===want||s.properties.legacy_ids?.includes(want));if(site)return site;}
       return undefined;
     },
     // The listing's id in the published index. A listing shown before all its states load can carry a member's own id.
-    publishedId(id){const key=String(id);return identity?.previousHosts.get(key)||key;},
+    publishedId(id){const key=String(id);if(historyIds.has(key))return key;const host=identity ? identity.previousHosts.get(key)||identity.redirects.get(key) : resolvedRedirects.get(key);return host&&!historyIds.has(host)?host:key;},
+    async resolveListing(id){
+      const generation=catalogueGeneration, key=String(id);await ensureHistory();
+      const record=historyIds.get(key);if(record)return {kind:'historical',record,feature:window.KampTrailListingHistory.historicalFeature(record)};
+      let feature=api.getCampsiteById(key);
+      if (!feature) {
+        const lookup = api.loadSearchIndex();
+        const index = await lookup;
+        const host = Object.hasOwn(index.redirects || {}, key) ? index.redirects[key] : key;
+        const entry = index.sites.find(site => site.id === host || site.legacy_ids?.includes(key));
+        if (entry) {
+          await api.loadStates(entry.states);
+          if (generation !== catalogueGeneration) throw historyUnavailable();
+          feature = api.getCampsiteById(host);
+          if (!identity && lookup === state.searchIndexPromise && key !== host && entry.id === host && feature) {
+            resolvedRedirects.set(key,host);
+          }
+        }
+      }
+      return feature?{kind:'active',feature}:{kind:'missing'};
+    },
+    getHistoricalById:id=>historyIds.get(String(id)),
+    async retryHistory(){catalogueGeneration++;resolvedRedirects.clear();history=null;historyTask=null;indexTask=null;historyDigest=null;historyIds=new Map();state.historyMismatch=false;state.index=null;state.searchIndexPromise=null;identity=null;identityTask=null;stateInputs.clear();mergedRaw.clear();agencyRaw.clear();agencyFailed.clear();state.agencyStates=new Set();state.agencyCounts={};state.agencyIndex='pending';delete state.agencyIndexError;state.agencyRetry=null;state.loading.clear();state.loadedStates.clear();state.failed.clear();state.allCampsites=[];updateMarkers();await ensureAdmission();await loadAgencyIndex();state.historyStatus='ready';ensureIdentity(true);await onView();notify();return api.getLoadStatus();},
     getIdentityStatus:()=>({hosts:identity?'published':'fallback',shown:shownIds.size}),
     // Retry the published host file now (also retried every 30 s, on reconnect and on state loads).
     async retryIdentity(){if(identityTask)await identityTask;return ensureIdentity(true);},
@@ -636,7 +792,10 @@
     refreshForecast:()=>requestForecast(true),
     getForecastStatus(){const f=api.getCurrentFilters(),forecast=window.KampTrailForecast;return{...forecast?.status(),unknown:forecast?.active(f)?api.getVisibleCampsites({...f,forecastMinC:null,forecastMaxC:null}).filter(s=>!forecast.get(s,f.forecastHours)).length:0};},
     getElevationStatus(){const f=api.getCurrentFilters();return{loading:[...elevationStatus.values()].includes('loading'),saved:[...elevationStatus.values()].includes('saved'),unavailable:[...elevationStatus].filter(([,v])=>v==='unavailable').map(([k])=>k),unknown:DataQuality.elevationRange(f).active?api.getVisibleCampsites({...f,elevationMin:null,elevationMax:null}).filter(s=>!DataQuality.elevationInfo(s)).length:0};},
-    getLoadStatus:()=>({loadedStates:[...state.loadedStates],loadingStates:[...state.loading.keys()],failedStates:[...state.failed].map(([code,f])=>({state:code,error:f.error})),totalSites:state.allCampsites.length,loading:state.loading.size>0,overview:!detailVisible(),catalogueTotal:Object.values(stateTotals()).reduce((a,b)=>a+b,0)}),
+    getLoadStatus:()=>({history:state.historyMismatch?'unavailable':state.historyStatus||'pending',loadedStates:[...state.loadedStates],loadingStates:[...state.loading.keys()],failedStates:[...state.failed].map(([code,f])=>({state:code,error:f.error})),totalSites:state.allCampsites.length,loading:state.loading.size>0,overview:!detailVisible(),catalogueTotal:Object.values(stateTotals()).reduce((a,b)=>a+b,0),
+      // Forest Service and BLM listings: 'ok', 'failed' or 'pending' for the index, and loaded states whose agency file failed.
+      agencyIndex:state.agencyIndex,...(state.agencyIndexError?{agencyIndexError:state.agencyIndexError}:{}),agencyFailedStates:[...agencyFailed].map(([code,f])=>({state:code,error:f.error})).sort((a,b)=>a.state.localeCompare(b.state))}),
+    retryAgency,
     loadStates:async codes=>{const result=await loadBatch(codes,true);if(detailVisible()&&window.KampTrailForecast?.active(api.getCurrentFilters()))await window.KampTrailForecast.ensureStates(codes);return result;},
     refresh:()=>detailVisible()?loadBatch(getVisibleStates(),true):Promise.resolve(api.getLoadStatus()),
     getStateTotals:stateTotals,
