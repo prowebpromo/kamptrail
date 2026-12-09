@@ -1,7 +1,7 @@
 # Review dimensions (R5, package A)
 
 Contract: `docs/replica/COMPLETION_CONTRACTS.md`, R5, with the owner decisions of November 1, 2026.
-Version: not bumped. The release version is set when this branch is rebased after earlier releases land.
+Version: 2.52.0, set December 9, 2026 after main 2.51.0 was merged in. Released together with R7 package B (`docs/SEASONAL_CROWDS_FULLNESS_R7.md`). Owner release approval: December 9, 2026.
 
 ## What was added
 
