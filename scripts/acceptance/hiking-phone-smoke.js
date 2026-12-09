@@ -6,7 +6,7 @@ const {spawn, execFileSync} = require('node:child_process');
 const {chromium} = require('playwright');
 
 const ROOT = path.resolve(__dirname, '../..');
-const OUT = path.join(ROOT, 'docs/hiking/evidence/direct-browser-2026-12-08');
+const OUT = path.join(ROOT, 'test-results/hiking-phone-smoke');
 const URL = 'http://127.0.0.1:8872/__qa__/';
 const places = [
   ['upper-pines', 'osm:way:227298735'],
