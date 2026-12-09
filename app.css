@@ -502,10 +502,6 @@ body{height:auto;min-height:100%;padding:18px 16px 0;background:#eaf0e7}
 }
 .kt-workspace #install-kamptrail,.kt-workspace [data-install-open]{display:none!important}
 
-#app.kt-map-expanded{max-width:none}
-#app.kt-map-expanded main{height:max(640px, 85dvh)}
-#kt-map-wheel-note{flex-basis:100%;margin:0;color:#52674e;font-size:12px;line-height:1.4}
-
 .kt-overnight-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 12px 0; padding: 10px; }
 .kt-overnight-popup { max-height: min(42vh, 340px); overflow: auto; }
 .kt-overnight-popup nav { display: grid; margin-top: 8px; gap: 5px; }

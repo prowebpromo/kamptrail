@@ -73,7 +73,10 @@ test('state policy failure keeps sourced locations usable with explicit unknown 
 test('a second official region shows its own publisher, scoped policy and saved coordinate identity',async({page,context})=>{
   const {errors}=await setup(page,context,{regions:['TX','MT']});await show(page);await page.evaluate(()=>map.setView([47.3498,-110.8961],10));
   const c=page.locator('.kt-rest-control');await expect(c).toContainText('1 official rest-area location');await expect(c).toContainText('Coverage: Montana, Texas');
-  const p=await popup(page);await expect(p).toContainText(montana.records[0].name);await expect(p).toContainText('Montana Department of Transportation location list retrieved');
+  await page.getByTitle(montana.records[0].name,{exact:true}).click();
+  const p=page.locator('.kt-rest-popup');
+  await expect(p).toHaveAttribute('data-rest-area-id',montana.records[0].id);
+  await expect(p).toContainText(montana.records[0].name);await expect(p).toContainText('Montana Department of Transportation location list retrieved');
   await expect(p).toContainText('does not establish permission to park or sleep overnight');await expect(p).toContainText('overnight parking Allowed');await expect(p).toContainText('camping Prohibited');await expect(p).toContainText('Maximum stay: 12 hours');
   await expect(p.getByRole('link',{name:'Montana Department of Transportation place source',exact:true})).toHaveAttribute('href','https://mdt.mt.gov/travinfo/restarea.aspx');
   await p.getByRole('button',{name:'Save rest-area stop',exact:true}).click();const saved=await page.evaluate(()=>KampTrailTrip.getStops());expect(saved[0].feature.properties.id).toBe('spot:47.34980,-110.89610');expect(saved[0].feature.properties.source).toBe('Montana Department of Transportation');
