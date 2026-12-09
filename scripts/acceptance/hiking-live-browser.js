@@ -105,11 +105,10 @@ async function main() {
     browser = await chromium.launch(launch);
     report.browserVersion = browser.version();
     report.launchArguments = launch.args;
-    const wildwood = JSON.parse(await fs.readFile(path.join(ROOT, 'tests/fixtures/trails/wildwood-meta.json'), 'utf8')).campground;
+    const wildwood = JSON.parse(await fs.readFile(path.join(ROOT, 'tests/fixtures/trails/wildwood-campground.json'), 'utf8'));
     report.comparisonBase = await captureBase(browser, wildwood);
     for (const {key, viewport} of cases) {
-      const meta = JSON.parse(await fs.readFile(path.join(ROOT, 'tests/fixtures/trails', key + '-meta.json'), 'utf8'));
-      const camp = meta.campground;
+      const camp = JSON.parse(await fs.readFile(path.join(ROOT, 'tests/fixtures/trails', key + '-campground.json'), 'utf8'));
       const context = await browserContext(browser, viewport);
       const page = await context.newPage();
       const requests = [], responses = [], errors = [], jobs = [];
