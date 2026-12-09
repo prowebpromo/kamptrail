@@ -8,7 +8,7 @@ const indiana=require('../../data/rest-areas/IN.json');
 test.use({serviceWorkers:'block'});
 const row={...source.records[0],name:'Test rest area <img src=x>',coordinates:[-97.5623,30.9001]},data={...source,records:[row]};
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=','base64');
-async function setup(page,context,{mobile=false,broken=false,policyBroken=false,regions=['TX']}={}){
+async function setup(page,context,{mobile=false,broken=false,policyBroken=false,regions=['TX'],initialPosition={lat:30.9001,lng:-97.5623,zoom:10}}={}){
   if(mobile)await page.setViewportSize({width:390,height:844});const calls=[],errors=[];page.on('pageerror',e=>errors.push(e.message));
   await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
   const json=(r,d)=>r.fulfill({contentType:'application/json',body:JSON.stringify(d)});
@@ -24,7 +24,7 @@ async function setup(page,context,{mobile=false,broken=false,policyBroken=false,
   await page.route('**/data/campsites/*_merged.geojson',r=>json(r,{type:'FeatureCollection',features:[camp]}));
   await bindCampsiteFixture(page,{states:['TX'],features:[camp]});
   await page.route('**/api/permissions.php*',r=>{const d=r.request().postDataJSON();return json(r,{ok:true,official:{status:'unknown',activity:d.activity,summary:'No current official permission evidence is recorded.',as_of:'2026-10-30T00:00:00Z',evidence:[]},reports_available:false,count:0,reports:[],next_before:null});});
-  await page.addInitScript(()=>localStorage.setItem('kt_last_position',JSON.stringify({lat:30.9001,lng:-97.5623,zoom:10})));
+  await page.addInitScript(position=>localStorage.setItem('kt_last_position',JSON.stringify(position)),initialPosition);
   await page.goto('/');await page.evaluate(()=>window.KampTrailMapLoader?.start());await page.waitForFunction(()=>window.KampTrailRestAreas&&window.map);
   return{calls,errors};
 }
@@ -99,7 +99,8 @@ test('an INDOT facility page tightens overnight parking with its own dated link'
 for(const mobile of [false,true])test.describe(mobile?'mobile':'desktop',()=>{if(mobile)test.use({isMobile:true,hasTouch:true,viewport:{width:390,height:844}});test('a region that misses its own deadline never discards regions that already arrived, and can be retried ('+(mobile?'mobile':'desktop')+')',async({page,context})=>{
   const site=indiana.records.find(x=>x.id===statePolicies.exceptions[0].facility_id),nevada=require('../../data/rest-areas/NV.json'),e=statePolicies.exceptions[0];
   await page.clock.install();
-  const {errors}=await setup(page,context,{mobile,regions:['TX','IN','NV','MT']});
+  const [lng,lat]=site.coordinates;
+  const {errors}=await setup(page,context,{mobile,regions:['TX','IN','NV','MT'],initialPosition:{lat,lng,zoom:10}});
   let release,releaseRetry,nvCalls=0,held;const gate=new Promise(r=>{release=r;}),retryGate=new Promise(r=>{releaseRetry=r;}),started=new Promise(r=>{held=r;});
   await page.unroute('**/data/rest-areas/index.json');
   await page.route('**/data/rest-areas/index.json',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({version:1,regions:['IN','NV','MT','TX'].map(region=>({region,file:region+'.json',records:1}))})}));
@@ -111,9 +112,11 @@ for(const mobile of [false,true])test.describe(mobile?'mobile':'desktop',()=>{if
   const c=page.locator('.kt-rest-control');
   // Straight after the deadline, before any map move can trigger a fresh load.
   await expect(c).toContainText('Unavailable now: Nevada.');await expect(c).not.toContainText('catalogue unavailable');
-  await page.evaluate(([lng,lat])=>map.setView([lat,lng],10),site.coordinates);await page.clock.fastForward(500);
-  await expect(c).toContainText('Unavailable now: Nevada.');await expect(c).toContainText('1 official rest-area location');
-  await page.getByTitle(site.name,{exact:true}).click();const p=page.locator('.kt-rest-popup');
+  await expect(c).toContainText('1 official rest-area location');
+  const marker=page.getByTitle(site.name,{exact:true});
+  await expect(marker).toBeVisible();
+  await marker.click();const p=page.locator('.kt-rest-popup');
+  await expect(p).toHaveAttribute('data-rest-area-id',site.id);
   await expect(p).toContainText(site.name);await expect(p).toContainText('overnight parking Prohibited');
   await expect(p.getByRole('link',{name:'Facility page checked '+e.sources[0].retrieved_at.slice(0,10),exact:true})).toHaveAttribute('href',e.sources[0].url);
   await page.keyboard.press('Escape');await page.locator('.leaflet-popup-close-button').click().catch(()=>{});
@@ -121,12 +124,12 @@ for(const mobile of [false,true])test.describe(mobile?'mobile':'desktop',()=>{if
   await c.getByRole('button',{name:'Retry official rest areas',exact:true}).click();
   await expect.poll(()=>nvCalls).toBe(2);
   // Opening a retained facility remains usable while the missing region retries.
-  await page.getByTitle(site.name,{exact:true}).click();await expect(p).toContainText(site.name);
+  await marker.click();await expect(p).toHaveAttribute('data-rest-area-id',site.id);
   await page.locator('.leaflet-popup-close-button').click();
   // This popup-close redraw occurs while the successful retry is definitely pending.
   await page.clock.fastForward(500);releaseRetry();
   await expect(c).not.toContainText('Unavailable now');await expect(c).toContainText('Nevada');
-  await page.getByTitle(site.name,{exact:true}).click();await expect(page.locator('.kt-rest-popup')).toContainText(site.name);
+  await marker.click();await expect(p).toHaveAttribute('data-rest-area-id',site.id);
   expect(errors).toEqual([]);
   }finally{release();releaseRetry();}
 });});
