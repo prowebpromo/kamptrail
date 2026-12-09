@@ -16,7 +16,7 @@ for file in contexts:
     print("FAILURE CONTEXT",file.parent.name)
     lines = file.read_text().splitlines()
     for s in lines:
-        if re.search(r"Unavailable now|official rest[- ]area location|Round Rock|Greenfield|Anaconda|Rest Area Westbound|Map center|Gree[nf]|Central Texas|bound rest area|rest-area marker",s,re.I):
+        if re.search(r"Unavailable now|official rest[- ]area location|Round Rock|Greenfield|Anaconda|Test rest area|popup|dialog|coordinates|latitude|longitude|Check this location|Land management|Rest Area Westbound|Map center|Gree[nf]|Central Texas|bound rest area|rest-area marker",s,re.I):
             print("  ",line(s))
 for file in archives:
     print("TRACE",file.parent.name)
@@ -35,11 +35,12 @@ for file in archives:
                 detail=p.get('selector') or p.get('expression') or p.get('assertion') or ''
                 if 'expect' in str(e.get('method','')).lower():
                     detail+=' '+str(p.get('expectedText',''))[:210]
-                print('  action',e.get('apiName',e.get('method')),line(detail)[:260])
+                print('  action',e.get('callId'),e.get('apiName',e.get('method')),line(detail)[:260])
             snapshots=[e for e in events if e.get('type')=='frame-snapshot' and e.get('snapshot',{}).get('isMainFrame')]
             for e in snapshots[-12:]:
                 snapshot=e['snapshot']
                 marker_titles=[]
+                popups=[]
                 status=[]
                 def inspect(node):
                     if isinstance(node,str):
@@ -48,7 +49,8 @@ for file in archives:
                     if not isinstance(node,list): return
                     if len(node)>1 and isinstance(node[1],dict):
                         attrs=node[1]
+                        if 'leaflet-popup' in attrs.get('class','') or 'spot-info' in attrs.get('class',''): popups.append(attrs.get('class',''))
                         if 'kt-rest-icon' in attrs.get('class',''): marker_titles.append(attrs.get('title',''))
                     for child in node[1:]: inspect(child)
                 inspect(snapshot.get('html'))
-                if marker_titles or status: print('  snapshot delta',snapshot.get('snapshotName'),marker_titles[:8],status[:4])
+                if marker_titles or status or popups: print('  snapshot delta',snapshot.get('snapshotName'),marker_titles[:8],status[:4],popups[:7])
