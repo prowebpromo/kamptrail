@@ -19,7 +19,7 @@
   "Historical listing. Current status is unverified. Original source dates are shown when you view the record.": "Fiche historique. L’état actuel n’est pas vérifié. Les dates originales de la source figurent dans la fiche.",
   "Saved location only. Current listing status could not yet be verified.": "Emplacement enregistré uniquement. L’état actuel du lieu n’a pas encore pu être vérifié.",
   "KampTrail map preview near Moab, Utah": "Aperçu de la carte KampTrail près de Moab, Utah",
-  "See mapped hiking trails near a campground, check who manages the land, and save your stops.": "Consultez les sentiers de randonnée cartographiés près d’un camping, vérifiez qui gère les terrains et enregistrez vos étapes.",
+  "Find hiking trails near a campground, check land management and save your stops.": "Trouvez des sentiers près d’un camping, vérifiez qui gère les terrains et enregistrez vos étapes.",
   "Choose a state or search to start.": "Choisissez un État ou lancez une recherche pour commencer.",
   "A clearer view, a simpler start": "Une vue plus claire, un démarrage plus simple",
   "The homepage has a simpler photographic layout, organized map shortcuts and more readable guides. The map, saved stops and planning tools are unchanged.": "La page d’accueil propose une présentation photographique simplifiée, des raccourcis organisés et des guides plus lisibles. La carte, les étapes enregistrées et les outils de planification restent les mêmes.",
