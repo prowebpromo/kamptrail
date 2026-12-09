@@ -525,28 +525,36 @@ body{height:auto;min-height:100%;padding:18px 16px 0;background:#eaf0e7}
 .kt-coverage-key i{display:inline-block;width:.8em;height:.8em;margin-right:.3em;border:1px solid #64717a}
 .kt-coverage-key-covered{background:#1860b0}.kt-coverage-key-uncovered{background:#707070}.kt-coverage-key-missing{background:transparent}
 /* Opt-in trail lookup stays inside the map on narrow screens. */
-.kt-trails-control{box-sizing:border-box;width:300px;max-width:calc(100vw - 70px);background:#fff;color:#263443;border:1px solid #c8d3cf;border-radius:8px;box-shadow:0 2px 8px #182f2626;font:13px/1.45 system-ui,sans-serif}
-.kt-trails-control details{max-height:min(450px,52vh);overflow:auto;overscroll-behavior:contain}
-.kt-trails-control summary{padding:10px 12px;cursor:pointer;font-weight:700;color:#742864;overflow-wrap:anywhere}
-.kt-trails-control details> :not(summary){margin:8px 12px}
-.kt-trails-control label{display:block;font-weight:600}
-.kt-trails-control select{display:block;max-width:100%;min-height:36px;margin-top:4px;font:inherit}
-.kt-trails-control button{max-width:100%;min-height:36px;white-space:normal;text-align:left;font:inherit}
-.kt-trails-control p,.kt-trail-popup p{overflow-wrap:anywhere}
-.kt-trails-control .kt-trail-list{padding-left:20px;max-height:180px;overflow:auto;overscroll-behavior:contain}
-.kt-trails-control li{margin:6px 0;overflow-wrap:anywhere}
-.kt-trails-control a,.kt-trail-popup a{color:#4f2154;text-decoration:underline}
-.kt-trails-control :focus-visible{outline:3px solid #742864;outline-offset:2px}
-.kt-trails-status{font-weight:600}
+:is(.kt-trails-control,.kt-ohv-control){box-sizing:border-box;width:300px;max-width:calc(100vw - 70px);background:#fff;color:#263443;border:1px solid #c8d3cf;border-radius:8px;box-shadow:0 2px 8px #182f2626;font:13px/1.45 system-ui,sans-serif}
+:is(.kt-trails-control,.kt-ohv-control) details{max-height:min(450px,52vh);overflow:auto;overscroll-behavior:contain}
+:is(.kt-trails-control,.kt-ohv-control) summary{padding:10px 12px;cursor:pointer;font-weight:700;color:#742864;overflow-wrap:anywhere}
+:is(.kt-trails-control,.kt-ohv-control) details> :not(summary){margin:8px 12px}
+:is(.kt-trails-control,.kt-ohv-control) label{display:block;font-weight:600}
+:is(.kt-trails-control,.kt-ohv-control) select{display:block;max-width:100%;min-height:36px;margin-top:4px;font:inherit}
+:is(.kt-trails-control,.kt-ohv-control) button{max-width:100%;min-height:36px;white-space:normal;text-align:left;font:inherit}
+:is(.kt-trails-control,.kt-ohv-control) p,.kt-trail-popup p{overflow-wrap:anywhere}
+:is(.kt-trails-control,.kt-ohv-control) .kt-trail-list{padding-left:20px;max-height:180px;overflow:auto;overscroll-behavior:contain}
+:is(.kt-trails-control,.kt-ohv-control) li{margin:6px 0;overflow-wrap:anywhere}
+:is(.kt-trails-control,.kt-ohv-control) a,.kt-trail-popup a{color:#4f2154;text-decoration:underline}
+:is(.kt-trails-control,.kt-ohv-control) :focus-visible{outline:3px solid #742864;outline-offset:2px}
+:is(.kt-trails-status,.kt-ohv-status){font-weight:600}
 .kt-trail-popup{max-width:260px;overflow-wrap:anywhere}
 .kt-trail-popup h2{font-size:15px;margin:0 0 8px}
-@media(max-width:760px){.kt-trails-control{width:260px;font-size:12px}.kt-trails-control details{max-height:42vh}.kt-trails-control button,.kt-trails-control select{min-height:40px}.kt-trails-control .kt-trail-list{max-height:125px}}
+@media(max-width:760px){:is(.kt-trails-control,.kt-ohv-control){width:260px;font-size:12px}:is(.kt-trails-control,.kt-ohv-control) details{max-height:42vh}:is(.kt-trails-control,.kt-ohv-control) button,:is(.kt-trails-control,.kt-ohv-control) select{min-height:40px}:is(.kt-trails-control,.kt-ohv-control) .kt-trail-list{max-height:125px}}
 
-.kt-trails-body>*{margin:8px 0}
+:is(.kt-trails-body,.kt-ohv-body)>*{margin:8px 0}
 .kt-trail-rating{display:block;font-size:11px;color:#4a5553}
-.kt-trails-actions{display:flex;flex-wrap:wrap;gap:8px}
+:is(.kt-trails-actions,.kt-ohv-actions){display:flex;flex-wrap:wrap;gap:8px}
 .leaflet-container:has(.kt-trail-popup) .leaflet-top.leaflet-right{visibility:hidden}
 /* Keep the trail details inside their white control and leave the layer picker clear. */
-#map .leaflet-top.leaflet-right>.kt-trails-control{flex:0 0 auto}
-#map .leaflet-top.leaflet-right:has(>.kt-trails-control){height:calc(100% - 20px)}
-#map .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded)>.kt-trails-control{display:none}
+#map .leaflet-top.leaflet-right>:is(.kt-trails-control,.kt-ohv-control){flex:0 0 auto}
+#map .leaflet-top.leaflet-right:has(>:is(.kt-trails-control,.kt-ohv-control)){height:calc(100% - 20px)}
+#map .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded)>:is(.kt-trails-control,.kt-ohv-control){display:none}
+
+.kt-ohv-results{padding-inline-start:18px}
+.kt-ohv-results p{margin:2px 0}
+#map .leaflet-top.leaflet-right:has(>.kt-trails-control):has(>.kt-ohv-control) details{max-height:min(270px,24vh)}
+.kt-ohv-popup{margin:6px 0}
+.kt-ohv-popup p,.kt-ohv-popup ul{margin:3px 0}
+.kt-ohv-popup ul{padding-inline-start:18px}
+.kt-ohv-popup summary{cursor:pointer}
