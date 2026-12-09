@@ -1,0 +1,406 @@
+{
+  "commit": "8189f1127ee2b3eb3d0cb8bab7bbcbf9de7a6c8a",
+  "checkedAt": "2026-12-09T23:47:15.107Z",
+  "app": "dist/kamptrail",
+  "method": "Native Chrome, fresh context per trial, local static app and public live USGS. Phone is touch-emulated with 4x CPU slowdown. Runner network, no bandwidth throttle. One observation per area and width. Received bytes use CDP encodedDataLength including transport headers. The shared search index is counted separately when requested after enabling. Timing starts on checkbox click and ends after the first camp result plus two animation frames.",
+  "trials": [
+    {
+      "name": "Yosemite Valley, California",
+      "center": [
+        -119.563,
+        37.738
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "cpuSlowdown": 4,
+      "screenshots": [
+        "yosemite-390-off.png",
+        "yosemite-390-areas.png",
+        "yosemite-390-campgrounds.png"
+      ],
+      "passed": true,
+      "featureRequestsBeforeEnable": 0,
+      "inputToCampResultsMs": 4425,
+      "cells": [
+        {
+          "id": "grid:-2392:755",
+          "lat": 37.775,
+          "lng": -119.575,
+          "label": "Northwest",
+          "segments": "28 mapped segments",
+          "miles": "12.4 mapped mi",
+          "agencies": "Publishers: National Park Service",
+          "selected": false
+        },
+        {
+          "id": "grid:-2391:755",
+          "lat": 37.775,
+          "lng": -119.525,
+          "label": "Northeast",
+          "segments": "17 mapped segments",
+          "miles": "14.0 mapped mi",
+          "agencies": "Publishers: National Park Service",
+          "selected": false
+        },
+        {
+          "id": "grid:-2392:754",
+          "lat": 37.725,
+          "lng": -119.575,
+          "label": "Southwest",
+          "segments": "511 mapped segments",
+          "miles": "46.0 mapped mi",
+          "agencies": "Publishers: National Park Service",
+          "selected": true
+        },
+        {
+          "id": "grid:-2391:754",
+          "lat": 37.725,
+          "lng": -119.525,
+          "label": "Southeast",
+          "segments": "37 mapped segments",
+          "miles": "16.3 mapped mi",
+          "agencies": "Publishers: National Park Service",
+          "selected": false
+        }
+      ],
+      "status": "Select a cell to find campgrounds. A segment crossing cells counts in each. Miles include only the part inside.",
+      "difficulty": "Difficulty: Not rated",
+      "checkedLabel": " · Checked 2026-12-09 UTC",
+      "credit": {
+        "text": "Data compiled by the U.S. Geological Survey",
+        "href": "https://www.usgs.gov/national-digital-trails/how-access-or-view-usgs-trails-dataset"
+      },
+      "radiusMiles": 5,
+      "campgroundStatus": "Campgrounds within 5 mi: 9",
+      "displayedCampgrounds": 9,
+      "firstCampgrounds": [
+        "Curry Village",
+        "Upper Pines Campground",
+        "Lower Pines Campground",
+        "Housekeeping Camp",
+        "North Pines Campground"
+      ],
+      "network": [
+        {
+          "group": "usgs",
+          "requests": 6,
+          "receivedBytes": 606127,
+          "decodedBodyBytes": 602434
+        },
+        {
+          "group": "feature",
+          "requests": 4,
+          "receivedBytes": 26861,
+          "decodedBodyBytes": 25989
+        },
+        {
+          "group": "sharedIndex",
+          "requests": 1,
+          "receivedBytes": 8799499,
+          "decodedBodyBytes": 8799296
+        }
+      ]
+    },
+    {
+      "name": "Yosemite Valley, California",
+      "center": [
+        -119.563,
+        37.738
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "cpuSlowdown": 1,
+      "screenshots": [
+        "yosemite-1280-off.png",
+        "yosemite-1280-areas.png",
+        "yosemite-1280-campgrounds.png"
+      ],
+      "passed": true,
+      "featureRequestsBeforeEnable": 0,
+      "inputToCampResultsMs": 1383,
+      "cells": [
+        {
+          "id": "grid:-2392:755",
+          "lat": 37.775,
+          "lng": -119.575,
+          "label": "Northwest",
+          "segments": "28 mapped segments",
+          "miles": "12.4 mapped mi",
+          "agencies": "Publishers: National Park Service",
+          "selected": false
+        },
+        {
+          "id": "grid:-2391:755",
+          "lat": 37.775,
+          "lng": -119.525,
+          "label": "Northeast",
+          "segments": "17 mapped segments",
+          "miles": "14.0 mapped mi",
+          "agencies": "Publishers: National Park Service",
+          "selected": false
+        },
+        {
+          "id": "grid:-2392:754",
+          "lat": 37.725,
+          "lng": -119.575,
+          "label": "Southwest",
+          "segments": "511 mapped segments",
+          "miles": "46.0 mapped mi",
+          "agencies": "Publishers: National Park Service",
+          "selected": true
+        },
+        {
+          "id": "grid:-2391:754",
+          "lat": 37.725,
+          "lng": -119.525,
+          "label": "Southeast",
+          "segments": "37 mapped segments",
+          "miles": "16.3 mapped mi",
+          "agencies": "Publishers: National Park Service",
+          "selected": false
+        }
+      ],
+      "status": "Select a cell to find campgrounds. A segment crossing cells counts in each. Miles include only the part inside.",
+      "difficulty": "Difficulty: Not rated",
+      "checkedLabel": " · Checked 2026-12-09 UTC",
+      "credit": {
+        "text": "Data compiled by the U.S. Geological Survey",
+        "href": "https://www.usgs.gov/national-digital-trails/how-access-or-view-usgs-trails-dataset"
+      },
+      "radiusMiles": 5,
+      "campgroundStatus": "Campgrounds within 5 mi: 9",
+      "displayedCampgrounds": 9,
+      "firstCampgrounds": [
+        "Curry Village",
+        "Upper Pines Campground",
+        "Lower Pines Campground",
+        "Housekeeping Camp",
+        "North Pines Campground"
+      ],
+      "network": [
+        {
+          "group": "usgs",
+          "requests": 6,
+          "receivedBytes": 606097,
+          "decodedBodyBytes": 602434
+        },
+        {
+          "group": "feature",
+          "requests": 4,
+          "receivedBytes": 26861,
+          "decodedBodyBytes": 25989
+        },
+        {
+          "group": "sharedIndex",
+          "requests": 1,
+          "receivedBytes": 8799499,
+          "decodedBodyBytes": 8799296
+        }
+      ]
+    },
+    {
+      "name": "Moab, Utah",
+      "center": [
+        -109.55,
+        38.575
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "cpuSlowdown": 4,
+      "screenshots": [
+        "moab-390-off.png",
+        "moab-390-areas.png",
+        "moab-390-campgrounds.png"
+      ],
+      "passed": true,
+      "featureRequestsBeforeEnable": 0,
+      "inputToCampResultsMs": 1810,
+      "cells": [
+        {
+          "id": "grid:-2192:771",
+          "lat": 38.575,
+          "lng": -109.575,
+          "label": "Northwest",
+          "segments": "6 mapped segments",
+          "miles": "1.9 mapped mi",
+          "agencies": "Publishers: Utah Automated Geographic Reference Center (AGRC)",
+          "selected": true
+        },
+        {
+          "id": "grid:-2191:771",
+          "lat": 38.575,
+          "lng": -109.525,
+          "label": "Northeast",
+          "segments": "11 mapped segments",
+          "miles": "3.0 mapped mi",
+          "agencies": "Publishers: Bureau of Land Management, Utah Automated Geographic Reference Center (AGRC)",
+          "selected": false
+        },
+        {
+          "id": "grid:-2192:770",
+          "lat": 38.525,
+          "lng": -109.575,
+          "label": "Southwest",
+          "segments": "0 mapped segments",
+          "miles": "0.0 mapped mi",
+          "agencies": "Publishers: None mapped",
+          "selected": false
+        },
+        {
+          "id": "grid:-2191:770",
+          "lat": 38.525,
+          "lng": -109.525,
+          "label": "Southeast",
+          "segments": "0 mapped segments",
+          "miles": "0.0 mapped mi",
+          "agencies": "Publishers: None mapped",
+          "selected": false
+        }
+      ],
+      "status": "Select a cell to find campgrounds. A segment crossing cells counts in each. Miles include only the part inside.",
+      "difficulty": "Difficulty: Not rated",
+      "checkedLabel": " · Checked 2026-12-09 UTC",
+      "credit": {
+        "text": "Data compiled by the U.S. Geological Survey",
+        "href": "https://www.usgs.gov/national-digital-trails/how-access-or-view-usgs-trails-dataset"
+      },
+      "radiusMiles": 5,
+      "campgroundStatus": "Campgrounds within 5 mi: 38",
+      "displayedCampgrounds": 20,
+      "firstCampgrounds": [
+        "Portal RV Resort - Moab",
+        "Site 1 - Group Site",
+        "Sun Outdoors North Moab",
+        "King's Bottom Campground",
+        "King's Bottom Camping Area"
+      ],
+      "network": [
+        {
+          "group": "usgs",
+          "requests": 2,
+          "receivedBytes": 24574,
+          "decodedBodyBytes": 23598
+        },
+        {
+          "group": "feature",
+          "requests": 4,
+          "receivedBytes": 26861,
+          "decodedBodyBytes": 25989
+        },
+        {
+          "group": "sharedIndex",
+          "requests": 1,
+          "receivedBytes": 8799499,
+          "decodedBodyBytes": 8799296
+        }
+      ]
+    },
+    {
+      "name": "Moab, Utah",
+      "center": [
+        -109.55,
+        38.575
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "cpuSlowdown": 1,
+      "screenshots": [
+        "moab-1280-off.png",
+        "moab-1280-areas.png",
+        "moab-1280-campgrounds.png"
+      ],
+      "passed": true,
+      "featureRequestsBeforeEnable": 0,
+      "inputToCampResultsMs": 579,
+      "cells": [
+        {
+          "id": "grid:-2192:771",
+          "lat": 38.575,
+          "lng": -109.575,
+          "label": "Northwest",
+          "segments": "6 mapped segments",
+          "miles": "1.9 mapped mi",
+          "agencies": "Publishers: Utah Automated Geographic Reference Center (AGRC)",
+          "selected": true
+        },
+        {
+          "id": "grid:-2191:771",
+          "lat": 38.575,
+          "lng": -109.525,
+          "label": "Northeast",
+          "segments": "11 mapped segments",
+          "miles": "3.0 mapped mi",
+          "agencies": "Publishers: Bureau of Land Management, Utah Automated Geographic Reference Center (AGRC)",
+          "selected": false
+        },
+        {
+          "id": "grid:-2192:770",
+          "lat": 38.525,
+          "lng": -109.575,
+          "label": "Southwest",
+          "segments": "0 mapped segments",
+          "miles": "0.0 mapped mi",
+          "agencies": "Publishers: None mapped",
+          "selected": false
+        },
+        {
+          "id": "grid:-2191:770",
+          "lat": 38.525,
+          "lng": -109.525,
+          "label": "Southeast",
+          "segments": "0 mapped segments",
+          "miles": "0.0 mapped mi",
+          "agencies": "Publishers: None mapped",
+          "selected": false
+        }
+      ],
+      "status": "Select a cell to find campgrounds. A segment crossing cells counts in each. Miles include only the part inside.",
+      "difficulty": "Difficulty: Not rated",
+      "checkedLabel": " · Checked 2026-12-09 UTC",
+      "credit": {
+        "text": "Data compiled by the U.S. Geological Survey",
+        "href": "https://www.usgs.gov/national-digital-trails/how-access-or-view-usgs-trails-dataset"
+      },
+      "radiusMiles": 5,
+      "campgroundStatus": "Campgrounds within 5 mi: 38",
+      "displayedCampgrounds": 20,
+      "firstCampgrounds": [
+        "Portal RV Resort - Moab",
+        "Site 1 - Group Site",
+        "Sun Outdoors North Moab",
+        "King's Bottom Campground",
+        "King's Bottom Camping Area"
+      ],
+      "network": [
+        {
+          "group": "usgs",
+          "requests": 2,
+          "receivedBytes": 24577,
+          "decodedBodyBytes": 23598
+        },
+        {
+          "group": "feature",
+          "requests": 4,
+          "receivedBytes": 26861,
+          "decodedBodyBytes": 25989
+        },
+        {
+          "group": "sharedIndex",
+          "requests": 1,
+          "receivedBytes": 8799499,
+          "decodedBodyBytes": 8799296
+        }
+      ]
+    }
+  ],
+  "browser": "158.0.8127.88",
+  "passed": true
+}
