@@ -68,6 +68,12 @@ for(const viewport of [{name:'desktop',width:1440,height:1000},{name:'mobile',wi
   await expect(region).toContainText('Fullness (camping spaces occupied): 4.7/5 · 3 explicit ratings · 1 = nearly empty, 5 = completely full');
   await expect(region).toContainText('Quietness by night: 5.0/5 · 3 explicit ratings');await expect(region).toContainText('Cleanliness: 3.0/5');
   await expect(region).not.toContainText('Quietness: ');
+  // R7: the seasonal panel shows crowds and fullness per season with counts, the minimum sample and the scale direction.
+  await expect(seasonal).toContainText('Crowds and fullness: 5 is more crowded or fuller. Other aspects: 5 is the better experience.');
+  await expect(seasonal).toContainText('Winter (Dec–Feb) · Crowds (how crowded it felt): insufficient evidence · 1 explicit rating · visits 2026-03-01 to 2026-03-01 · 1 = not crowded, 5 = very crowded');
+  await expect(seasonal).toContainText('Summer (Jun–Aug) · Crowds (how crowded it felt): insufficient evidence · 2 explicit ratings · visits 2026-07-10 to 2026-08-31 · 1 = not crowded, 5 = very crowded');
+  await expect(seasonal).toContainText('Summer (Jun–Aug) · Fullness (camping spaces occupied): insufficient evidence · 2 explicit ratings · visits 2026-07-10 to 2026-08-31 · 1 = nearly empty, 5 = completely full');
+  await expect(seasonal).not.toContainText('Cleanliness');await expect(seasonal).not.toContainText('Quietness by');
   const dialog=page.getByRole('dialog',{name:'Reviews and photos'});await expect(dialog).toContainText('Season rated: Winter');
   expect(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
   const AxeBuilder=require('@axe-core/playwright').default;expect((await new AxeBuilder({page}).include('#kt-community').analyze()).violations).toEqual([]);
