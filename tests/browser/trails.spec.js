@@ -155,6 +155,14 @@ for (const input of ['mouse', 'keyboard', 'touch']) {
       await expect.poll(() => page.evaluate(() => KampTrailTrails.getStatus().selectedId)).toBe(site);
       expect(s.calls).toHaveLength(0);
       const opener = page.getByRole('button', {name: 'Map layers', exact: true});
+      if (phone) {
+        expect(await page.evaluate(() => matchMedia('(hover: none)').matches)).toBe(true);
+        // The browser can deliver a compatibility mouseover to the layer picker
+        // revealed by the popup's close. Only tapping the opener should expand it.
+        await opener.dispatchEvent('mouseover', {bubbles: true});
+        await expect(opener).toHaveAttribute('aria-expanded', 'false');
+        await expect(page.locator('.leaflet-control-layers')).not.toHaveClass(/leaflet-control-layers-expanded/);
+      }
       const box = page.getByRole('checkbox', {name: 'Hiking trails near campground', exact: true});
       const mapState = () => page.evaluate(() => [map.getZoom(), map.getCenter().lat, map.getCenter().lng, KampTrailLayers.getBase()]);
       const before = await mapState();
