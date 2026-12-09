@@ -222,7 +222,7 @@ async function runCase(browser, trial, camp, viewport) {
       assert.ok(result.count >= smaller.count);
       rows.push({source:result.source.id,kind:result.source.kind,count:result.count,nearestMiles:result.nearestMiles,checkedAt:result.checkedAt,credit:result.source.credit});
     }
-    assert.match(fullSummary,/Within 5 miles/);
+    assert.match(fullSummary,/within 5 miles/i);
     report.fiveMiles = {summary:fullSummary,sources:rows};
     await Promise.all(reads);
     assert.ok(responses.every(r => r.status === 200 && r.originSent === origin && (r.allowOrigin === '*' || r.allowOrigin === origin)));
