@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.51.0', messages:{
+  global.KampTrailI18nFr = {version:'2.52.0', messages:{
   "Listing history is unavailable. Reconnect and retry before opening campsite records.": "L’historique des lieux est indisponible. Reconnectez-vous et réessayez avant d’ouvrir les fiches.",
   "Historical listing": "Fiche historique",
   "Close historical listing": "Fermer la fiche historique",
@@ -2155,6 +2155,34 @@
   "Published areas: {areas}.": "Zones publiées : {areas}.",
   "Published areas: {count}.": "Zones publiées : {count}.",
   "Outdoor LTE model: at least 5 Mbps down and 1 Mbps up. Signal inside your RV may differ.": "Modèle LTE à l’extérieur : au moins 5 Mbit/s en réception et 1 Mbit/s en envoi. Le signal dans votre VR peut varier.",
-  "Signal inside your RV may differ from this model.": "Le signal dans votre VR peut différer de cette modélisation."
+  "Signal inside your RV may differ from this model.": "Le signal dans votre VR peut différer de cette modélisation.",
+  "Quietness by day": "Tranquillité le jour",
+  "Quietness by night": "Tranquillité la nuit",
+  "Cleanliness": "Propreté",
+  "Very dirty": "Très sale",
+  "Very clean": "Très propre",
+  "Crowds (how crowded it felt)": "Affluence (impression de foule)",
+  "Not crowded": "Pas de foule",
+  "Very crowded": "Très bondé",
+  "Fullness (camping spaces occupied)": "Remplissage (emplacements occupés)",
+  "Nearly empty": "Presque vide",
+  "Completely full": "Complet",
+  "{0}: {1} · {2} explicit {3} · 1 = {4}, 5 = {5}": "{0} : {1} · {3} explicites : {2} · 1 = {4}, 5 = {5}",
+  "Visit sub-rating averages are unavailable.": "Les moyennes des sous-notes de visite ne sont pas disponibles.",
+  "Crowds and fullness are separate. Crowds is how crowded the place felt. Fullness is the share of camping spaces that were occupied. For both, 5 means more crowded or fuller. For every other aspect, 5 is the better experience.": "L’affluence et le remplissage sont distincts. L’affluence est l’impression de foule sur place. Le remplissage est la part des emplacements de camping occupés. Pour les deux, 5 signifie plus de monde ou plus plein. Pour tous les autres aspects, 5 est la meilleure expérience.",
+  "No season until you enter a visit date": "Aucune saison tant que la date de visite n’est pas saisie",
+  "Enter your visit date. Without one, your sub-ratings add nothing to any season.": "Saisissez la date de votre visite. Sans elle, vos sous-notes ne comptent pour aucune saison.",
+  "{0} (from your visit date)": "{0} (d’après votre date de visite)",
+  "{0} (my stay crossed into this season)": "{0} (mon séjour s’est prolongé sur cette saison)",
+  "Your visit date {0} falls in {1}. Confirm it, or if your stay crossed a season boundary, choose the season you are rating.": "Votre date de visite {0} tombe en {1}. Confirmez-la ou, si votre séjour a chevauché deux saisons, choisissez la saison que vous notez.",
+  "Season being rated": "Saison notée",
+  "Used only for seasonal sub-ratings. US calendar seasons: winter Dec–Feb, spring Mar–May, summer Jun–Aug, fall Sep–Nov.": "Sert uniquement aux sous-notes saisonnières. Saisons du calendrier américain : hiver déc.–févr., printemps mars–mai, été juin–août, automne sept.–nov.",
+  "Season rated: {0}": "Saison notée : {0}",
+  "Visit sub-rating averages": "Moyennes des sous-notes de visite",
+  "All published visits with an explicit 1–5 score for each aspect. An average appears only from 3 ratings. Crowds and fullness: 5 is more crowded or fuller. Other aspects: 5 is the better experience. Categorical noise and crowding reports are counted separately and never converted to scores.": "Toutes les visites publiées avec une note explicite de 1 à 5 pour chaque aspect. Une moyenne n’apparaît qu’à partir de 3 notes. Affluence et remplissage : 5 signifie plus de monde ou plus plein. Autres aspects : 5 est la meilleure expérience. Les observations par catégorie sur le bruit et l’affluence sont comptées à part et jamais converties en notes.",
+  "Loading visit sub-ratings…": "Chargement des sous-notes de visite…",
+  "visit date not reported": "date de visite non indiquée",
+  "1 = {0}, 5 = {1}": "1 = {0}, 5 = {1}",
+  "Crowds and fullness: 5 is more crowded or fuller. Other aspects: 5 is the better experience.": "Affluence et remplissage : 5 signifie plus de monde ou plus plein. Autres aspects : 5 est la meilleure expérience."
 }};
 })(typeof window !== 'undefined' ? window : globalThis);
