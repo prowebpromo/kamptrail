@@ -1,0 +1,55 @@
+name: Verify trail-first discovery with live USGS
+on:
+  push:
+    branches: [review/trail-first-discovery-20261209]
+    paths: [.github/workflows/review-trail-first.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: 8189f1127ee2b3eb3d0cb8bab7bbcbf9de7a6c8a
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/build-release.js
+      - name: Measure live grid cells and campgrounds on the release build
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+          TRAIL_AREAS_APP_DIR: dist/kamptrail
+        run: node scripts/acceptance/trail-areas-live.cjs
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: trail-discovery-review
+          path: test-results/trail-areas/
+          if-no-files-found: error
+  screenshots:
+    needs: browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: review/trail-first-discovery-20261209
+          sparse-checkout: docs/trail-area-review
+      - uses: actions/download-artifact@v5
+        with:
+          name: trail-discovery-review
+          path: docs/trail-area-review/8189f1127ee2b3eb3d0cb8bab7bbcbf9de7a6c8a
+      - name: Attach browser evidence to the review branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/trail-area-review/8189f1127ee2b3eb3d0cb8bab7bbcbf9de7a6c8a/*.png docs/trail-area-review/8189f1127ee2b3eb3d0cb8bab7bbcbf9de7a6c8a/results.json
+          git diff --cached --quiet || git commit -m 'Record trail-first discovery browser checks'
+          git push origin HEAD:refs/heads/review/trail-first-discovery-20261209
