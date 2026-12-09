@@ -215,7 +215,7 @@ Package A (R5 dimensions) builds to these decisions. Evidence: `docs/REVIEW_DIME
 - **Out of scope:** truck-legal routing, weight and width enforcement, and RV-access certification.
 - **Before public release:** verify provider terms, free-tier entitlement, caching and GPX rights, request budgets and production behavior. No paid service.
 
-### R12. Fire-weather overlay (could, 0.5, partial)
+### R12. Fire-weather overlay (could, 0.5, yes)
 
 - **Source:** a dated fire-weather polygon overlay, separate from smoke.
 - **Added:**
@@ -226,6 +226,7 @@ Package A (R5 dimensions) builds to these decisions. Evidence: `docs/REVIEW_DIME
   - Captured from the NWS `/alerts` endpoint (the previous 7 days), with capture URL, timestamp and hash.
   - Synthetic edge cases are labeled synthetic.
   - Historical fixtures are never shown as current alerts.
+- **Status:** live in 2.53.0. Tested on the first authentic positive capture (a Maui Red Flag Warning, December 9, 2026) and verified on kamptrail.com during that warning on desktop and mobile, including a saved-session upgrade check. Evidence: [production check](evidence/2026-12-09-live-2.53.0-fire-weather.txt), `docs/acceptance/2.53.0-live-2026-12-09.md`. Owner approved the credit on December 9, 2026.
 
 ### R13. Spanish and French (could, 0.5, partial)
 
@@ -266,6 +267,7 @@ Escalate to the owner only for:
 | 2026-10-31 | 2.29.1 | 99/109 = 90.8 | Baseline for these contracts | `docs/replica/parity-queue.md` |
 | 2026-10-31 | 2.30.0 | 100/109 = 91.7 | R2 cell-signal filter and R4 road-difficulty filter partial to yes (+0.5 each) after verified live 2.30.0 and an end-to-end submission-to-filter test | `docs/replica/evidence/2026-10-31-live-2.30.0.txt`, PR #146 run 41239742146 |
 | 2026-11-20 | 2.49.0 | 102/109 = 93.6 | R1 carrier coverage overlay no to yes (+2). Initial geographic coverage is two states. | [Production evidence](evidence/2026-11-20-live-2.49.0.json), [acceptance run 44736088828](https://github.com/prowebpromo/kamptrail/actions/runs/44736088828) |
+| 2026-12-09 | 2.53.0 | 102.5/109 = 94.0 | R12 fire-weather overlay partial to yes (+0.5) after the authentic positive capture, live acceptance during an active Red Flag Warning and a live saved-session upgrade check. Owner approved. | [Production evidence](evidence/2026-12-09-live-2.53.0-fire-weather.txt), [publish run 48313880204](https://github.com/prowebpromo/kamptrail/actions/runs/48313880204), PR #165 head 15faaee3 |
 
 ## Reproducible score calculation
 

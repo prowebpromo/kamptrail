@@ -129,7 +129,7 @@ The capture workflow keeps a first positive only when `tests/fixtures/fire-weath
 
 Released as 2.53.0 on December 9, 2026 with the owner's approval of that date. Live acceptance on kamptrail.com during the same active warning: `docs/acceptance/2.53.0-live-2026-12-09.md` (32 of 32 checks, desktop and mobile).
 
-Parity credit: still none claimed here. `features.csv` is unchanged. The positive-alert fixture requirement is now met by the files above, for the owner to accept.
+Parity credit: awarded December 9, 2026 with the owner's approval (R12 partial to yes, score 93.6 to 94.0). Saved-session upgrade check on kamptrail.com: 26 of 26, in `docs/replica/evidence/2026-12-09-live-2.53.0-fire-weather.txt`. Earlier note, kept for the record: `features.csv` is unchanged. The positive-alert fixture requirement is now met by the files above, for the owner to accept.
 
 ## Readiness and parity credit
 

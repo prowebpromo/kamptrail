@@ -1,0 +1,73 @@
+R12 fire-weather overlay, production evidence, December 9, 2026
+Release 2.53.0, PR #165, merge commit eade3202d14e2c9ae83bf38a31715da43821fa5c
+Exact-head CI: PR head 15faaee35b2c46786598d1f362a9cafce7f303e2, all six checks passed first attempt
+Publish: https://github.com/prowebpromo/kamptrail/actions/runs/48313880204
+Live release.json source_commit: eade3202d14e2c9ae83bf38a31715da43821fa5c
+Owner approval of credit: Chuck, December 9, 2026
+
+== Live acceptance (scripts/acceptance/live-2.53.0-fire-weather-check.js), 14:08 UTC
+PASS release.json source commit | eade3202d14e2c9ae83bf38a31715da43821fa5c
+PASS proxy answers the fixed fire-weather query | HTTP 200, 1 message(s), retrieved 2026-12-09T14:08:09+00:00
+PASS proxy never marks live data as a fixture
+PASS proxy forwards no long NWS text
+  live: Red Flag Warning | Update | Maui Leeward West; Maui Central Valley South | expires 2026-12-10T04:00:00+00:00 | zones fire/HIZ328,fire/HIZ330 | geometry none
+PASS desktop: page version meta
+PASS desktop: fire-weather module version
+PASS desktop: nothing is requested before the layer is turned on
+PASS desktop: layer is off by default
+PASS desktop: layer requests the fixed query and gets HTTP 200 | [{"kind":"firewx","zone":null,"status":200}]
+PASS desktop: panel shows when the data was retrieved | Fire weather alertsNWS Red Flag Warnings and Fire Weather Watches only. Separate from fire perimeters, smoke and closures. Not an emergency warning service. Check local authorities and posted restrictions before travel.C
+PASS desktop: no test-data banner on live data
+PASS desktop: not labelled stale or failed
+PASS desktop: panel lists exactly the current alerts from the proxy | shown 1, expected 1
+  shown: Red Flag WarningOriginal source text (publisher language)Red Flag Warning issued December 9 at 2:11AM HST until December 9 at 6:00PM HST by NWS Honolulu HIIssued 12/9/2026, 7:11:00 AM · effective 12/9/2026, 7:11:00 AM · expires 12/9/2026, 11:00:00 PMMaui Leewa
+PASS desktop: zone outlines requested only for zone-only alerts, all HTTP 200 | [{"kind":"zone","zone":"fire/HIZ328","status":200},{"kind":"zone","zone":"fire/HIZ330","status":200}]
+PASS desktop: an outline is drawn on the map | 1 path(s)
+PASS desktop: page and panel fit the viewport width
+PASS desktop: fire and smoke layers stay off
+PASS desktop: no page errors
+PASS mobile: page version meta
+PASS mobile: fire-weather module version
+PASS mobile: nothing is requested before the layer is turned on
+PASS mobile: layer is off by default
+PASS mobile: layer requests the fixed query and gets HTTP 200 | [{"kind":"firewx","zone":null,"status":200}]
+PASS mobile: panel shows when the data was retrieved | Fire weather alertsNWS Red Flag Warnings and Fire Weather Watches only. Separate from fire perimeters, smoke and closures. Not an emergency warning service. Check local authorities and posted restrictions before travel.C
+PASS mobile: no test-data banner on live data
+PASS mobile: not labelled stale or failed
+PASS mobile: panel lists exactly the current alerts from the proxy | shown 1, expected 1
+  shown: Red Flag WarningOriginal source text (publisher language)Red Flag Warning issued December 9 at 2:11AM HST until December 9 at 6:00PM HST by NWS Honolulu HIIssued 12/9/2026, 7:11:00 AM · effective 12/9/2026, 7:11:00 AM · expires 12/9/2026, 11:00:00 PMMaui Leewa
+PASS mobile: zone outlines requested only for zone-only alerts, all HTTP 200 | [{"kind":"zone","zone":"fire/HIZ328","status":200},{"kind":"zone","zone":"fire/HIZ330","status":200}]
+PASS mobile: an outline is drawn on the map | 1 path(s)
+PASS mobile: page and panel fit the viewport width
+PASS mobile: fire and smoke layers stay off
+PASS mobile: no page errors
+{"base":"https://kamptrail.com","version":"2.53.0","release":{"source_commit":"eade3202d14e2c9ae83bf38a31715da43821fa5c"},"live_messages":1,"checked":32,"failed":0,"at":"2026-12-09T14:08:40.007Z"}
+
+== Live saved-session upgrade check (scripts/acceptance/live-2.53.0-fire-weather-upgrade-check.js), 15:59 UTC
+PASS release.json source commit | eade3202d14e2c9ae83bf38a31715da43821fa5c
+PASS live proxy answer read | 1 message(s)
+PASS desktop: visit 1 runs 2.53.0
+PASS desktop: saved basemap kept | Topo
+PASS desktop: saved public land layer restored
+PASS desktop: saved land opacity kept
+PASS desktop: saved stop kept | osm:way:1068725008
+PASS desktop: saved language kept | en
+PASS desktop: fire weather stays off for a returning visitor
+PASS desktop: fire weather loads the live answer in the saved language | Current alerts: 1. Retrieved 12/9/2026, 10:58:17 AM.
+PASS desktop: choice saved beside the earlier settings | {"base":"Topo","overlays":{"Public land (BLM, USFS, NPS)":true,"Smoke plumes (NOAA)":false,"Fire weather alerts (NWS)":true},"landOpacity":0.5}
+PASS desktop: visit 2 restores fire weather and every earlier setting | {"base":"Topo","land":true,"fire":true,"trip":["osm:way:1068725008"]}
+PASS desktop: no page errors
+PASS mobile: visit 1 runs 2.53.0
+PASS mobile: saved basemap kept | Topo
+PASS mobile: saved public land layer restored
+PASS mobile: saved land opacity kept
+PASS mobile: saved stop kept | osm:way:1068725008
+PASS mobile: saved language kept | es
+PASS mobile: fire weather stays off for a returning visitor
+PASS mobile: fire weather loads the live answer in the saved language | Alertas vigentes: 1. Obtenidas 9/12/2026, 10:58:17 a.m..
+PASS mobile: choice saved beside the earlier settings | {"base":"Topo","overlays":{"Public land (BLM, USFS, NPS)":true,"Smoke plumes (NOAA)":false,"Fire weather alerts (NWS)":true},"landOpacity":0.5}
+PASS mobile: visit 2 restores fire weather and every earlier setting | {"base":"Topo","land":true,"fire":true,"trip":["osm:way:1068725008"]}
+PASS mobile: no page errors
+PASS service worker: 2.53.0 cache in use, no older KampTrail cache left | kamptrail:https://kamptrail.com/:data-v1,kamptrail:https://kamptrail.com/:kt-v99
+PASS service worker: second visit runs 2.53.0
+{"base":"https://kamptrail.com","version":"2.53.0","release":{"source_commit":"eade3202d14e2c9ae83bf38a31715da43821fa5c"},"live_messages":1,"checked":26,"failed":0,"at":"2026-12-09T15:59:32.549Z"}
