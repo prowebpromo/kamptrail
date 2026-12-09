@@ -10,12 +10,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     env:
-      KT_SMOKE_ORIGIN: 'http://127.0.0.1:8872'
+      KT_SMOKE_ORIGIN: 'https://kamptrail.com'
       CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: 'a1da719047451e787aedf86d0e1eaab9357edba7'
+          ref: 'dbf20e0429593f35d2996f7d1e7f84919e8fae3d'
           path: application
           persist-credentials: false
       - uses: actions/checkout@v7.0.1
@@ -30,7 +30,7 @@ jobs:
       - name: Check the revision and install the browser driver
         working-directory: application
         run: |
-          test "$(git rev-parse HEAD)" = 'a1da719047451e787aedf86d0e1eaab9357edba7'
+          test "$(git rev-parse HEAD)" = 'dbf20e0429593f35d2996f7d1e7f84919e8fae3d'
           npm ci
           if [ "$KT_SMOKE_ORIGIN" = 'http://127.0.0.1:8872' ]; then npm run build:search; fi
       - name: Test the map in Chrome with real agency data
@@ -41,6 +41,6 @@ jobs:
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
-          name: map-check-a1da719047451e787aedf86d0e1eaab9357edba7
+          name: map-check-dbf20e0429593f35d2996f7d1e7f84919e8fae3d
           path: application/test-results/ohv-live-browser/
           retention-days: 90
