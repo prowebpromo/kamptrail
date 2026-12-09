@@ -99,6 +99,32 @@ The proxy keeps at most 2,000 retired ids in `firewx-retired.json`, each until t
 
 If a write ever fails, the previous file is kept, filtering continues from memory, and `retired_unsaved` is set.
 
+## Authentic positive capture, December 9, 2026
+
+A real Red Flag Warning was active for two Maui fire zones (Maui Leeward West, Maui Central Valley South) on December 9, 2026. Two captures were saved byte for byte from the agent workspace, each with a manifest of URL, HTTP status, UTC retrieval time, byte count and SHA-256:
+
+- `tests/fixtures/fire-weather/captured/first-positive/`: the output of `scripts/capture_fire_weather_fixtures.py --days 7`, unchanged. Window 2026-12-02T10:47:41Z to 2026-12-09T10:47:41Z. The script marked it positive: 9 fire alert features (7 Red Flag Warning messages for Maui, 2 Fire Weather Watch messages for Guam).
+- `tests/fixtures/fire-weather/captured/first-positive-active/`: the exact production query (`/alerts/active` with the fixed event and status parameters) at 2026-12-09T10:48:34Z, which returned the one active warning, plus the two fire zones it names (`fire/HIZ328`, `fire/HIZ330`).
+
+`tests/firewx-first-positive.test.js` runs the server normaliser and the browser module on these bytes. Nothing in it is synthetic. Where a check moves the clock, it says so.
+
+| Check | Result |
+|---|---|
+| Every saved file matches its manifest, and no unlisted file is present | pass |
+| The proxy returns one zone-only Red Flag Warning with both zones, drops the long NWS text, and retires the message it replaces | pass |
+| The same bytes one second before the stated expiry still show the warning. At the expiry they show none, on the server and in the browser | pass |
+| Both real zone geometries resolve through the proxy, lie on Maui, and draw as one shape. A zone answer for another id is refused | pass |
+| The real chain of 2 issues and 5 updates shows as one warning (the newest), not one row per message | pass |
+| The paginated history answer is refused as incomplete | pass |
+
+No code change was needed. The module handled the real records as the synthetic cases predicted.
+
+What this does not show: a polygon-bearing fire alert (these real alerts are zone-only), a real Cancel message, and behaviour in a browser against the live feed during an active warning.
+
+The capture workflow keeps a first positive only when `tests/fixtures/fire-weather/captured/first-positive/` is absent on main, so it will not open a second copy after this merges.
+
+Parity credit: still none claimed here. `features.csv` is unchanged. The positive-alert fixture requirement is now met by the files above, for the owner to accept.
+
 ## Readiness and parity credit
 
 - Code readiness: built and unit tested against synthetic alerts and real zone geometry. Browser results are below.
