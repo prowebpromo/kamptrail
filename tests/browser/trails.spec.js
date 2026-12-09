@@ -185,6 +185,10 @@ for (const input of ['mouse', 'keyboard', 'touch']) {
           await box.click();
         }
         await expect.poll(() => page.evaluate(() => KampTrailTrails.getStatus().enabled)).toBe(enabled);
+        await expect(page.getByRole('checkbox', {name: 'Hiking trails near campground', exact: true, includeHidden: true})).toBeChecked({checked: enabled});
+        // A second map tap can trigger Leaflet's double-tap zoom. Once off,
+        // compare the camera before sending any further map gesture.
+        if (phone && !enabled) break;
         if (input === 'keyboard') {
           await page.keyboard.press('Escape');
           await expect(opener).toBeFocused();

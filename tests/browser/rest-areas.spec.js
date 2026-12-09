@@ -28,14 +28,20 @@ async function setup(page,context,{mobile=false,broken=false,policyBroken=false,
   await page.goto('/');await page.evaluate(()=>window.KampTrailMapLoader?.start());await page.waitForFunction(()=>window.KampTrailRestAreas&&window.map);
   return{calls,errors};
 }
-async function show(page,{keyboard=false}={}){
+async function show(page,{keyboard=false,touch=false}={}){
  await page.locator('#map').scrollIntoViewIfNeeded();
  const checkbox=page.getByLabel('Official rest areas',{exact:true});
- if(keyboard)await page.getByRole('button',{name:'Map layers',exact:true}).press('Enter');else await page.locator('.leaflet-control-layers').hover();
+ const opener=page.getByRole('button',{name:'Map layers',exact:true});
+ if(keyboard)await opener.press('Enter');
+ else if(touch)await opener.tap();
+ else await page.locator('.leaflet-control-layers').hover();
  await expect(page.locator('.leaflet-control-layers')).toHaveClass(/leaflet-control-layers-expanded/);
  // Leaflet suppresses clicks for one task while expanding the menu.
  await page.evaluate(()=>new Promise(resolve=>setTimeout(resolve,0)));
- if(keyboard){await checkbox.focus();await checkbox.press('Space');await expect(checkbox).toBeChecked();}else await checkbox.check();
+ if(keyboard){await checkbox.focus();await checkbox.press('Space');}
+ else if(touch)await checkbox.tap();
+ else await checkbox.check();
+ await expect(checkbox).toBeChecked();
 }
 async function popup(page){await page.locator('#map').click({position:{x:2,y:40}});await page.evaluate(()=>map.eachLayer(l=>{if(l.ktRestAreaId)l.openPopup();}));return page.locator('.kt-rest-popup');}
 test('rest areas load only when requested, retain provenance, and never turn 24h parking into permission',async({page,context})=>{
@@ -92,7 +98,7 @@ for(const mobile of [false,true])test.describe(mobile?'mobile':'desktop',()=>{if
   await page.route('**/data/rest-areas/index.json',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({version:1,regions:['IN','NV','MT','TX'].map(region=>({region,file:region+'.json',records:1}))})}));
   await page.route('**/data/rest-areas/NV.json',async r=>{nvCalls++;if(nvCalls===1){held();await gate.catch(()=>{});return r.abort().catch(()=>{});}await retryGate;return r.fulfill({contentType:'application/json',body:JSON.stringify(nevada)});});
   try{
-  await show(page);await started;
+  await show(page,{touch:mobile});await started;
   // Move past the 20 second request deadline while Nevada is still held.
   await page.clock.fastForward(21000);
   const c=page.locator('.kt-rest-control');
