@@ -111,22 +111,34 @@ for(const mobile of [false,true])test.describe(mobile?'mobile':'desktop',()=>{if
   const c=page.locator('.kt-rest-control');
   // Straight after the deadline, before any map move can trigger a fresh load.
   await expect(c).toContainText('Unavailable now: Nevada.');await expect(c).not.toContainText('catalogue unavailable');
-  await page.evaluate(([lng,lat])=>map.setView([lat,lng],10),site.coordinates);await page.clock.fastForward(500);
+  // A touch dismissal can start a Leaflet zoom in Texas. Let pending frames
+  // and the transition finish before issuing a second camera command.
+  await page.clock.runFor(500);
+  await expect(page.locator('#map .leaflet-map-pane')).not.toHaveClass(/\bleaflet-zoom-anim\b/);
+  await page.evaluate(([lng, lat]) => map.setView([lat, lng], 10, { animate: false }), site.coordinates);
+  await page.waitForFunction(id => {
+    let found = false;
+    map.eachLayer(marker => {
+      if (marker.ktRestAreaId === id && marker.getElement()?.isConnected) found = true;
+    });
+    return found;
+  }, site.id);
   await expect(c).toContainText('Unavailable now: Nevada.');await expect(c).toContainText('1 official rest-area location');
   await page.getByTitle(site.name,{exact:true}).click();const p=page.locator('.kt-rest-popup');
+  await expect(p).toHaveAttribute('data-rest-area-id',site.id);
   await expect(p).toContainText(site.name);await expect(p).toContainText('overnight parking Prohibited');
   await expect(p.getByRole('link',{name:'Facility page checked '+e.sources[0].retrieved_at.slice(0,10),exact:true})).toHaveAttribute('href',e.sources[0].url);
-  await page.keyboard.press('Escape');await page.locator('.leaflet-popup-close-button').click().catch(()=>{});
+  await page.getByRole('button',{name:'Close popup',exact:true}).click();
   release();
   await c.getByRole('button',{name:'Retry official rest areas',exact:true}).click();
   await expect.poll(()=>nvCalls).toBe(2);
   // Opening a retained facility remains usable while the missing region retries.
-  await page.getByTitle(site.name,{exact:true}).click();await expect(p).toContainText(site.name);
+  await page.getByTitle(site.name,{exact:true}).click();await expect(p).toHaveAttribute('data-rest-area-id',site.id);await expect(p).toContainText(site.name);
   await page.locator('.leaflet-popup-close-button').click();
   // This popup-close redraw occurs while the successful retry is definitely pending.
   await page.clock.fastForward(500);releaseRetry();
   await expect(c).not.toContainText('Unavailable now');await expect(c).toContainText('Nevada');
-  await page.getByTitle(site.name,{exact:true}).click();await expect(page.locator('.kt-rest-popup')).toContainText(site.name);
+  await page.getByTitle(site.name,{exact:true}).click();await expect(p).toHaveAttribute('data-rest-area-id',site.id);await expect(p).toContainText(site.name);
   expect(errors).toEqual([]);
   }finally{release();releaseRetry();}
 });});
