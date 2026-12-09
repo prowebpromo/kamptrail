@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: 8189f1127ee2b3eb3d0cb8bab7bbcbf9de7a6c8a
+          ref: 92920d9bf48aaf87f08f328cc6fc4c141b823b89
           persist-credentials: false
       - uses: actions/setup-node@v7.1.0
         with:
@@ -45,11 +45,11 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           name: trail-discovery-review
-          path: docs/trail-area-review/8189f1127ee2b3eb3d0cb8bab7bbcbf9de7a6c8a
+          path: docs/trail-area-review/92920d9bf48aaf87f08f328cc6fc4c141b823b89
       - name: Attach browser evidence to the review branch
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- docs/trail-area-review/8189f1127ee2b3eb3d0cb8bab7bbcbf9de7a6c8a/*.png docs/trail-area-review/8189f1127ee2b3eb3d0cb8bab7bbcbf9de7a6c8a/results.json
+          git add -- docs/trail-area-review/92920d9bf48aaf87f08f328cc6fc4c141b823b89/*.png docs/trail-area-review/92920d9bf48aaf87f08f328cc6fc4c141b823b89/results.json
           git diff --cached --quiet || git commit -m 'Record trail-first discovery browser checks'
           git push origin HEAD:refs/heads/review/trail-first-discovery-20261209
