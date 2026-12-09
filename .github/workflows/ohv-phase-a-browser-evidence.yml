@@ -1,0 +1,82 @@
+name: Verify Phase A OHV browser evidence
+on:
+  push:
+    branches: [qa/ohv-phase-a-browser-evidence]
+    paths: ['.github/workflows/ohv-phase-a-browser-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: a1da719047451e787aedf86d0e1eaab9357edba7
+          path: feature
+          persist-credentials: false
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: dd288dbe2797ecd0de2f30aa0845593957adee37
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - name: Install and verify exact revisions
+        working-directory: feature
+        run: |
+          test "$(git rev-parse HEAD)" = "a1da719047451e787aedf86d0e1eaab9357edba7"
+          test "$(git -C ../baseline rev-parse HEAD)" = "dd288dbe2797ecd0de2f30aa0845593957adee37"
+          npm ci
+          npm run build:search
+      - name: Compare base, layer off and layer on in Chrome
+        working-directory: feature
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+          OHV_BASELINE_ORIGIN: http://127.0.0.1:8873
+          OHV_BASELINE_SHA: dd288dbe2797ecd0de2f30aa0845593957adee37
+        run: |
+          (cd ../baseline && PORT=8873 exec node scripts/serve.js) > "$RUNNER_TEMP/ohv-baseline.log" 2>&1 &
+          baseline_pid=$!
+          trap 'kill "$baseline_pid" 2>/dev/null || true' EXIT
+          curl --retry 12 --retry-all-errors --retry-delay 1 --fail --silent http://127.0.0.1:8873/ --output /dev/null
+          node scripts/acceptance/ohv-live-browser.js
+          node -e "const r=require('./test-results/ohv-live-browser/results.json');for(const t of r.trials)console.log(t.campground.name,t.viewport.width,t.summary,JSON.stringify(t.sources?.map(s=>[s.source,s.status,s.count,s.nearestMiles,s.checkedAt])));"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: phase-a-ohv-browser-evidence
+          path: feature/test-results/ohv-live-browser/
+          retention-days: 90
+  screenshots:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qa/ohv-phase-a-browser-evidence
+          sparse-checkout: docs/ohv-review
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: phase-a-ohv-browser-evidence
+          path: ${{ runner.temp }}/ohv-evidence
+      - name: Save the reviewed images on the evidence branch
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          dir="docs/ohv-review/a1da719047451e787aedf86d0e1eaab9357edba7"
+          mkdir -p "$dir"
+          for width in 390 1280; do
+            for state in base before after campground-popup; do
+              file="$RUNNER_TEMP/ohv-evidence/$state-$width.png"
+              test "$(file --brief --mime-type "$file")" = image/png
+              cp "$file" "$dir/"
+            done
+          done
+          cp "$RUNNER_TEMP/ohv-evidence/results.json" "$dir/"
+          git add -- "$dir"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record OHV browser evidence for a1da719047451e787aedf86d0e1eaab9357edba7'
+          git push origin HEAD:refs/heads/qa/ohv-phase-a-browser-evidence
