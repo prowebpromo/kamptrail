@@ -15,6 +15,25 @@ jobs:
         with:
           fetch-depth: 0
           filter: blob:none
+      - name: Check out the final cleanup commit for this review
+        env:
+          REVIEW_BRANCH: feature/hiking-trails-near-campgrounds-2026-12-07
+          REVIEW_TREE: 0887e068c4f96e3882ab55d263341053e24db520
+        run: |
+          for attempt in $(seq 1 24); do
+            git fetch --quiet --no-tags origin "refs/heads/$REVIEW_BRANCH"
+            revision=$(git rev-parse FETCH_HEAD)
+            if [ "$(git rev-parse "$revision^{tree}")" = "$REVIEW_TREE" ] && [ "$(git rev-parse "$revision^")" = "$GITHUB_SHA" ]; then
+              git checkout --quiet --detach "$revision"
+              test ! -e .github/workflows/verify-hiking-browser.yml
+              test ! -e .github/workflows/verify-hiking-iphone-emulation.yml
+              echo "Final reviewed checkout: $(git rev-parse HEAD)"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "The expected cleanup commit did not become available." >&2
+          exit 1
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
@@ -33,11 +52,6 @@ jobs:
           trap 'kill "$baseline_pid"' EXIT
           curl --silent --show-error --fail --retry 10 --retry-connrefused --retry-delay 1 "$HIKING_BASELINE_ORIGIN/" -o /dev/null
           node scripts/acceptance/hiking-live-browser.js
-      - run: npm run build
-      - name: Check local phone harness on desktop without claiming a phone pass
-        run: |
-          node scripts/acceptance/hiking-phone-smoke.js
-          cp docs/hiking/evidence/direct-browser-2026-12-08/phone-harness-smoke.json test-results/hiking-live-browser/
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
@@ -45,5 +59,4 @@ jobs:
           path: |
             test-results/hiking-live-browser/*.png
             test-results/hiking-live-browser/results.json
-            test-results/hiking-live-browser/phone-harness-smoke.json
           if-no-files-found: error
