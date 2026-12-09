@@ -29,7 +29,7 @@
     "sourceOriginators": [
       "National Park Service"
     ],
-    "rawFile": "../../../tests/fixtures/trails/upper-pines.geojson"
+    "rawFile": null
   },
   {
     "url": "https://partnerships.nationalmap.gov/arcgis/rest/services/USGSTrails/MapServer/0/query?f=json&where=trailtype%3D%27Terra+Trail%27+AND+hikerpedestrian+IN+%28%27Y%27%2C%27Yes%27%29&geometry=-71.7938534%2C44.0764017&geometryType=esriGeometryPoint&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&distance=5&units=esriSRUnit_StatuteMile&returnGeometry=false&returnCountOnly=true",
@@ -63,7 +63,7 @@
     "sourceOriginators": [
       "New Hampshire GRANIT"
     ],
-    "rawFile": "../../../tests/fixtures/trails/wildwood.geojson"
+    "rawFile": null
   },
   {
     "url": "https://partnerships.nationalmap.gov/arcgis/rest/services/USGSTrails/MapServer/0/query?f=json&where=trailtype%3D%27Terra+Trail%27+AND+hikerpedestrian+IN+%28%27Y%27%2C%27Yes%27%29&geometry=-109.5270972%2C38.5676972&geometryType=esriGeometryPoint&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&distance=5&units=esriSRUnit_StatuteMile&returnGeometry=false&returnCountOnly=true",
@@ -99,6 +99,6 @@
       "Bureau of Land Management",
       "National Park Service"
     ],
-    "rawFile": "../../../tests/fixtures/trails/sand-flats-group.geojson"
+    "rawFile": null
   }
 ]

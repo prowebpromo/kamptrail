@@ -32,7 +32,7 @@
 
 [Verified] The relay also returned exact USGS Topo image bytes for the browser’s current viewport requests. There was no substituted map imagery.
 
-[Verified] Raw live count/geometry responses are evidence/ count responses and hash-identical source geometry snapshots linked from evidence/transport-records.json. ui-results.json records UI state and network results. transport-records.json records source fetches. Browser fixture tests: ../../tests/browser/trails.spec.js. The temporary capture helper is not a deployed asset.
+[Verified] The December 7 count responses are retained in evidence/. The geometry receipts in evidence/transport-records.json preserve the retrieval times, counts and hashes. Raw geometry was discarded. ui-results.json records UI state and network results. transport-records.json records source fetches. Browser fixture tests: ../../tests/browser/trails.spec.js. The temporary capture helper is not a deployed asset.
 
 [Inferred] This confirms integration with real source records through the environment relay. It does not establish direct anonymous browser connectivity from a deployed site, service availability under production traffic, or physical-phone performance.
 

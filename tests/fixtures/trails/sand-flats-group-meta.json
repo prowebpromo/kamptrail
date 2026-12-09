@@ -47,68 +47,6 @@
   "vertices": 374,
   "maintainer_expected": "BLM",
   "matching_maintainer_records": 7,
-  "expected_examples": [
-    {
-      "objectid": 2692960,
-      "name": "Slickrock",
-      "permanentidentifier": "{9DC467E0-C0A5-40BF-A913-A689A171A859}",
-      "sourceoriginator": "Bureau of Land Management",
-      "primarytrailmaintainer": "BLM",
-      "hikerpedestrian": "Yes",
-      "approx_pin_line_miles": 1.558,
-      "difficulty": "Not rated"
-    },
-    {
-      "objectid": 2692980,
-      "name": "Slickrock",
-      "permanentidentifier": "{B78201FB-DA56-40ED-A283-2EC75F380BEE}",
-      "sourceoriginator": "Bureau of Land Management",
-      "primarytrailmaintainer": "BLM",
-      "hikerpedestrian": "Yes",
-      "approx_pin_line_miles": 1.952,
-      "difficulty": "Not rated"
-    },
-    {
-      "objectid": 2692989,
-      "name": "Moab Canyon Bike Path",
-      "permanentidentifier": "{842DAD25-2799-455C-91AB-4620B84B6E1E}",
-      "sourceoriginator": "Bureau of Land Management",
-      "primarytrailmaintainer": "BLM",
-      "hikerpedestrian": "Yes",
-      "approx_pin_line_miles": 4.636,
-      "difficulty": "Not rated"
-    },
-    {
-      "objectid": 2692990,
-      "name": "Moab Canyon Bike Path",
-      "permanentidentifier": "{582E82AE-BCA2-478F-B7D3-F2AA2ACD159E}",
-      "sourceoriginator": "Bureau of Land Management",
-      "primarytrailmaintainer": "BLM",
-      "hikerpedestrian": "Yes",
-      "approx_pin_line_miles": 4.685,
-      "difficulty": "Not rated"
-    },
-    {
-      "objectid": 2692993,
-      "name": "Moab Canyon Bike Path",
-      "permanentidentifier": "{83F397E6-759B-40F2-8DA9-B9EC67D4E266}",
-      "sourceoriginator": "Bureau of Land Management",
-      "primarytrailmaintainer": "BLM",
-      "hikerpedestrian": "Yes",
-      "approx_pin_line_miles": 4.749,
-      "difficulty": "Not rated"
-    },
-    {
-      "objectid": 2693022,
-      "name": "Moab Canyon Bike Path",
-      "permanentidentifier": "{C94ECEE1-B10B-482E-AA19-031D7D2453EF}",
-      "sourceoriginator": "Bureau of Land Management",
-      "primarytrailmaintainer": "BLM",
-      "hikerpedestrian": "Yes",
-      "approx_pin_line_miles": 4.799,
-      "difficulty": "Not rated"
-    }
-  ],
   "distance_formula": "QA only, local equirectangular projection x=(lon-lon0)*69.0934*cos(lat0), y=(lat-lat0)*69.0934; minimum Euclidean point-segment distance in miles. This is not travel distance or a hiking rating.",
   "maximum_approx_min_pin_line_distance_miles": 4.973
 }
