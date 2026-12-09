@@ -10,17 +10,42 @@
     && site.properties && site.properties.id != null && String(site.properties.id).trim() !== '';
   const clone = value => JSON.parse(JSON.stringify(value));
   const nameOf = site => String(site.properties.name || t("Saved campsite"));
-  const notify = message => window.showToast?.(message, 'error');
-  const info = message => window.showToast?.(message, 'info');
+  const listingResolutions=new Map(),resolvingListings=new Set();
+  const historicalRecord=stop=>localOnlyStop(stop)?null:listingResolutions.get(stop.id)?.record||window.KampTrailData?.getHistoricalById?.(stop.id)||null;
+  const localOnlyStop=stop=>['service','spot','imported'].includes(stop.feature?.properties?.type)||/^(?:spot:|gpx:)/.test(stop.id);
+  function resolveSavedListings(){
+    const api=window.KampTrailData;if(!api?.resolveListing)return;
+    for(const stop of st.stops){
+      if(localOnlyStop(stop)||resolvingListings.has(stop.id)||listingResolutions.has(stop.id))continue;
+      resolvingListings.add(stop.id);
+      api.resolveListing(stop.id).then(result=>{listingResolutions.set(stop.id,result);render();}).catch(()=>{listingResolutions.set(stop.id,{kind:'unavailable'});render();}).finally(()=>resolvingListings.delete(stop.id));
+    }
+  }
+  function announce(message,type){
+    const notice=st.el?.querySelector('#kt-trip-notice');
+    if(notice){notice.hidden=false;notice.textContent=message;notice.classList.toggle('is-error',type==='error');}
+    window.showToast?.(message,type);
+  }
+  const notify = message => announce(message,'error');
+  const info = message => announce(message,'info');
   const isDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
   const cleanText = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
   function syncRevision() {
-    const key=JSON.stringify(st.stops.map(stop=>[stop.id,valid(stop.feature)?stop.feature.geometry.coordinates.slice(0,2):null]));
+    const key=JSON.stringify(st.stops.map(stop=>{const site=getSite(stop);return [stop.id,valid(site)?site.geometry.coordinates.slice(0,2):null];}));
     if(key!==st.topologyKey){st.topologyKey=key;st.revision++;if(typeof window.CustomEvent==='function')window.dispatchEvent(new window.CustomEvent('kamptrail:tripchanged',{detail:{revision:st.revision}}));}
     return st.revision;
   }
+  let persistenceRequested=false, backupDismissed=false;
+  try{backupDismissed=sessionStorage.getItem('kt_backup_dismissed')==='1';}catch{}
+  function protectStops(){
+    if(!persistenceRequested&&st.stops.length){persistenceRequested=true;try{Promise.resolve(navigator.storage?.persist?.()).catch(()=>{});}catch{}}
+  }
+  function backupPrompt(force=false){
+    const box=st.el?.querySelector('#kt-trip-backup');if(!box)return;
+    box.hidden=backupDismissed||!st.stops.length||(!force&&st.stops.length<3);
+  }
   function save() {
-    syncRevision();
+    syncRevision();protectStops();
     try { localStorage.setItem('kt_trip',JSON.stringify(st.stops));st.storageAvailable=true;return true; }
     catch { st.storageAvailable=false;notify(t("Your browser could not save these stops. Changes are available only while this page stays open."));return false; }
   }
@@ -34,13 +59,22 @@
     try { st.showRoute = localStorage.getItem('kt_trip_route') === '1'; } catch {}
   }
   function getSite(stop) {
+    const record=historicalRecord(stop);if(record)return window.KampTrailListingHistory.historicalFeature(record);
     // A saved service may share an OSM identity with a campground; keep its service evidence.
-    if(stop.feature?.properties?.type==='service')return valid(stop.feature)?stop.feature:null;
-    // Any published id (canonical or alias) finds its listing. The saved id itself is never
-    // rewritten: which member a browser shows can depend on which states have loaded.
+    if(stop.feature?.properties?.type==='service' || Array.isArray(stop.feature?.properties?.overnight_states))return valid(stop.feature)?stop.feature:null;
+    // Resolve current display/routing data without rewriting the saved id or original snapshot.
     const current=window.KampTrailData?.getCampsiteById(stop.id);
-    if(valid(current)) stop.feature=clone(current);
+    if(valid(current))return clone(current);
     return valid(stop.feature) ? stop.feature : null;
+  }
+  function captureMissingSnapshots(){
+    let changed=false;
+    for(const stop of st.stops){
+      if(valid(stop.feature)||historicalRecord(stop))continue;
+      const current=window.KampTrailData?.getCampsiteById(stop.id);
+      if(valid(current)){stop.feature=clone(current);changed=true;}
+    }
+    return changed;
   }
   // A new stop saves the listing's published index id, so it does not depend on load order.
   const savedId = site => String(site.properties.type==='service'||site.properties.type==='imported'?site.properties.id:(window.KampTrailData?.publishedId?.(site.properties.id) ?? site.properties.id));
@@ -87,7 +121,7 @@
   function stayKey(stop){return `${stop.id}|${stop.depart||stop.arrive}`;}
   function stayDue(stop,site,today=localToday()){
     const date=stop.depart||stop.arrive;
-    return !!(site&&site.properties?.type!=='service'&&isDate(date)&&date<=today&&!stayDismissed()[stayKey(stop)]);
+    return !!(site&&!site.properties?.historical_listing&&(!window.KampTrailData?.resolveListing||listingResolutions.get(stop.id)?.kind==='active')&&site.properties?.type!=='service'&&isDate(date)&&date<=today&&!stayDismissed()[stayKey(stop)]);
   }
   function dismissStay(stop){const v=stayDismissed();v[stayKey(stop)]=localToday();try{localStorage.setItem(STAY_KEY,JSON.stringify(v));}catch{}}
   function stayPrompt(stop,site,label){
@@ -100,16 +134,26 @@
   function button(text,action) {
     const el=document.createElement('button');el.type='button';el.className='btn';el.textContent=text;el.onclick=action;return el;
   }
-  function viewStop(stop) {
+  async function viewStop(stop) {
+    if(window.KampTrailData?.resolveListing&&!localOnlyStop(stop)){
+      try{const result=await window.KampTrailData.resolveListing(stop.id);listingResolutions.set(stop.id,result);if(result.kind==='historical'){close();window.KampTrailHistorical?.open(result.record,stop.id);return;}}
+      catch(error){notify(error.message);return;}
+    }
     const site=getSite(stop);if(!site)return;
     close();
     st.savedMarker?.remove();st.savedMarker=null;
-    if(site.properties.type!=='service'&&window.KampTrailData?.focusCampsite?.(stop.id))return;
+    if(site.properties.type!=='service'&&!Array.isArray(site.properties.overnight_states)&&window.KampTrailData?.focusCampsite?.(stop.id))return;
     const [lng,lat]=site.geometry.coordinates;
     st.map.setView([lat,lng],12);
     // A snapshot location remains viewable even if its source region is not loaded.
     if(window.L?.marker) {
       const popup=document.createElement('div');
+      if (Array.isArray(site.properties.overnight_states)) {
+        popup.dataset.overnightSavedId = stop.id;
+        const policy = document.createElement('p');
+        policy.textContent = site.properties.overnight_policy || '';
+        popup.append(policy);
+      }
       const title=document.createElement('strong');title.textContent=nameOf(site);
       const note=document.createElement('p');note.textContent=stop.note ? stop.note : (site.properties.type==='service'?t("Saved service location. Confirm current access and opening with the operator."):t("Saved location. Confirm current campsite access with the operator."));
       const evidence=document.createElement('p');if(site.properties.type==='service')evidence.textContent=typeof site.properties.service_evidence==='string'?site.properties.service_evidence.slice(0,4000):t("Dated service evidence unavailable. Opening, RV access and overnight permission are unverified.");
@@ -140,6 +184,7 @@
     if(points.length<2){notify(t("Save at least two stops to calculate a road route."));return;}
     if(sites.some(s=>!s)){notify(t("An older stop has no coordinates. Resolve or remove it before routing."));return;}
     if(points.length>MAX_ROUTE_STOPS){notify(t("Road routing covers up to {count} stops. Split this into shorter trips.", {count:MAX_ROUTE_STOPS}));return;}
+    backupPrompt(true);
     if(st.driveBusy)return;st.driveBusy=true;
     const btn=st.el.querySelector('#kt-trip-drive');btn.disabled=true;btn.textContent=t("Calculating road route…");const requestedKey=pointsKey(points),refresh=!!currentDrive();
     try{
@@ -205,24 +250,29 @@
     box.hidden=false;
   }
   function render() {
+    resolveSavedListings();
     if(!st.el)return;
     // Only an exact repeat of a saved id is collapsed. Different saved ids are kept as saved.
     const seen=new Set();st.stops=st.stops.filter(stop=>{getSite(stop);if(seen.has(stop.id))return false;seen.add(stop.id);return true;});
     const badge=document.getElementById('trip-count');if(badge)badge.textContent=`(${st.stops.length})`;
     st.el.querySelector('.kt-saved-note').textContent=st.storageAvailable?t("Saved on this device. Confirm current access before traveling."):t("Browser storage is unavailable. Changes are available only while this page stays open.");
     const list=st.el.querySelector('#kt-trip-list');list.replaceChildren();
+    if(st.stops.length)list.setAttribute('role','list');else list.removeAttribute('role');
     st.el.querySelector('#kt-trip-clear').hidden=!st.stops.length;
     st.el.querySelector('#kt-trip-tools').hidden=!st.stops.length;
     const road=currentDrive();
     st.el.querySelector('#kt-trip-route').checked=st.showRoute&&!!road;st.el.querySelector('#kt-trip-route').disabled=!road;
     st.el.querySelector('#kt-trip-discover').disabled=!road;st.el.querySelector('#kt-trip-terrain').disabled=!road;st.el.querySelector('#kt-trip-clearance').disabled=!road;st.el.querySelector('#kt-trip-view-route').disabled=!road;
+    st.el.querySelector('#kt-trip-car-notice').hidden=!road;
     st.el.querySelector('#kt-trip-route-status').textContent=road?t("{0} road route from {1}.{2}", {"0":(road.raw.from_cache?t("Saved"):t("Calculated")),"1":(road.raw.calculated_at.slice(0,10)),"2":(road.raw.offline?t(" Offline: conditions may have changed."):road.raw.source_unavailable?t(" Routing service unavailable; showing the saved route."):'')}):t("Calculate a road route to draw roads and search along the trip.");
-    renderSummary();renderLegs();
+    renderSummary();renderLegs();backupPrompt();
+    const ios=/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
+    st.el.querySelector('#kt-trip-ios').hidden=!ios||window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone===true;
     st.el.querySelector('#kt-trip-drive').hidden=st.stops.length<2;st.el.querySelector('#kt-trip-drive-credit').hidden=!currentDrive();
     if(!st.stops.length) {const empty=document.createElement('p');empty.textContent=t("No saved stops yet. Save a campsite from its listing or map popup, long-press the map to save any spot, or import a GPX file.");list.append(empty);return;}
     st.stops.forEach((stop,index)=>{
       const site=getSite(stop),coords=site?.geometry.coordinates;
-      const card=document.createElement('article');card.className='kt-saved-stop';card.setAttribute('role','listitem');
+      const card=document.createElement('div');card.className='kt-saved-stop';card.setAttribute('role','listitem');
       const title=document.createElement('h3');title.textContent=`${index+1}. ${site?nameOf(site):t("Saved stop {0}", {"0":(stop.id)})}`;
       const detail=document.createElement('p');
       let text=coords ? `${coords[1].toFixed(4)}, ${coords[0].toFixed(4)}` : t("This older saved stop has no location details. Find and save the campsite again, or remove this entry.");
@@ -241,8 +291,62 @@
       const up=button(t("Up"),()=>move(index,-1));up.classList.add('kt-trip-up');up.disabled=index===0;up.setAttribute('aria-label',t("Move {name} up", {name:label}));
       const down=button(t("Down"),()=>move(index,1));down.classList.add('kt-trip-down');down.disabled=index===st.stops.length-1;down.setAttribute('aria-label',t("Move {name} down", {name:label}));
       const remove=button(t("Remove"),()=>{st.stops=st.stops.filter(item=>item!==stop);save();render();drawRoute();st.el.querySelector('#kt-trip-close').focus();});remove.classList.add('kt-trip-del');remove.setAttribute('aria-label',t("Remove {name}", {name:label}));
-      actions.append(up,down,remove);card.append(title,detail,actions);if(stayDue(stop,site))card.append(stayPrompt(stop,site,label));card.append(stopEditor(stop));list.append(card);
+      actions.append(up,down,remove);card.append(title,detail);
+      const record=historicalRecord(stop);
+      if(record){const notice=document.createElement('p');notice.className='kt-saved-history';notice.textContent=t('Historical listing. Current status is unverified. Original source dates are shown when you view the record.');card.append(notice);}
+      else if(!localOnlyStop(stop)&&window.KampTrailData?.resolveListing&&listingResolutions.get(stop.id)?.kind!=='active'){const notice=document.createElement('p');notice.textContent=t('Saved location only. Current listing status could not yet be verified.');card.append(notice);}
+      card.append(actions);if(stayDue(stop,site))card.append(stayPrompt(stop,site,label));card.append(stopEditor(stop));list.append(card);
     });
+  }
+  // Local recovery backup. GPX remains an interchange format, not a full trip restore.
+  const BACKUP_BYTES=1024*1024, BACKUP_STOPS=200;
+  const backupError=()=>new Error(t("Invalid trip backup. Use a KampTrail version 1 JSON backup with at most 200 stops and 1 MB."));
+  function backupObject(value,keys){
+    return !!value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length===keys.length&&keys.every(key=>Object.hasOwn(value,key));
+  }
+  function safeBackupData(value,depth=0){
+    if(depth>20)return false;
+    if(value===null||typeof value==='string'||typeof value==='boolean')return true;
+    if(typeof value==='number')return Number.isFinite(value);
+    if(!value||typeof value!=='object')return false;
+    return Object.entries(value).every(([key,item])=>!['__proto__','prototype','constructor'].includes(key)&&safeBackupData(item,depth+1));
+  }
+  function parseBackup(text){
+    if(typeof text!=='string'||new Blob([text]).size>BACKUP_BYTES)throw backupError();
+    let data;try{data=JSON.parse(text);}catch{throw backupError();}
+    if(!backupObject(data,['format','version','stops'])||data.format!=='kamptrail-trip'||data.version!==1||!Array.isArray(data.stops)||data.stops.length>BACKUP_STOPS||!safeBackupData(data))throw backupError();
+    const ids=new Set();
+    for(const stop of data.stops){
+      if(!backupObject(stop,['id','feature','note','arrive','depart'])||typeof stop.id!=='string'||!stop.id.trim()||ids.has(stop.id)||typeof stop.note!=='string'||stop.note.length>1000||![stop.arrive,stop.depart].every(date=>date===''||(isDate(date)&&Number.isFinite(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date)))throw backupError();
+      ids.add(stop.id);
+      const feature=stop.feature;
+      if(feature!==null&&(!backupObject(feature,['type','geometry','properties'])||feature.type!=='Feature'||!backupObject(feature.geometry,['type','coordinates'])||!feature.properties||typeof feature.properties!=='object'||Array.isArray(feature.properties)||!['string','number'].includes(typeof feature.properties.id)||!valid(feature)))throw backupError();
+    }
+    return data.stops;
+  }
+  function buildBackup(){
+    const text=JSON.stringify({format:'kamptrail-trip',version:1,stops:clone(st.stops)});
+    parseBackup(text);return text;
+  }
+  function exportBackup(){
+    let text;try{text=buildBackup();}catch(error){notify(error.message);return;}
+    const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));link.download=`kamptrail-trip-${new Date().toISOString().slice(0,10)}.json`;
+    document.body.append(link);link.click();setTimeout(()=>{URL.revokeObjectURL(link.href);link.remove();},1000);
+    info(t("JSON backup downloaded. It contains your notes, dates and locations. Keep it private."));
+  }
+  async function importBackup(file){
+    if(!file)return false;
+    let stops;
+    try{
+      if(file.size>BACKUP_BYTES)throw backupError();
+      stops=parseBackup(await file.text());
+    }catch(error){notify(error.message||t("That trip backup could not be read."));return false;}
+    if(st.stops.length&&!confirm(t("Replace all saved stops on this device with this JSON backup? Your current stops will be removed. Export a JSON backup first if you want to keep them.")))return false;
+    // Persist first: a blocked/quota-limited write must leave both copies untouched.
+    try{localStorage.setItem('kt_trip',JSON.stringify(stops));}
+    catch{notify(t("Your browser could not restore this backup. Your previous saved stops are unchanged."));return false;}
+    st.stops=stops;st.storageAvailable=true;st.recoveryStates.clear();syncRevision();protectStops();render();drawRoute();
+    info(t("Trip backup restored on this device."));return true;
   }
   // ---- GPX ----
   const xml = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -254,6 +358,7 @@
     return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="KampTrail" xmlns="http://www.topografix.com/GPX/1/1">\n  <metadata><name>KampTrail trip</name><time>${new Date().toISOString()}</time></metadata>\n${wpts.join('\n')}\n  <rte><name>KampTrail trip</name>\n${rtepts.join('\n')}\n  </rte>\n</gpx>\n`;
   }
   function exportGPX() {
+    backupPrompt(true);
     if(!st.stops.some(getSite)){notify(t("There are no saved locations to export."));return;}
     const missing=st.stops.filter(s=>!getSite(s)).length;
     const blob=new Blob([toGPX()],{type:'application/gpx+xml'});
@@ -294,11 +399,16 @@
     }).catch(err=>notify(err.message||t("That GPX file could not be read.")));
   }
   function drawer() {
-    const d=document.createElement('div');d.id='kt-trip-drawer';d.hidden=true;
+    const d=document.createElement('dialog');d.id='kt-trip-drawer';d.hidden=true;
     d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','kt-saved-title');d.setAttribute('aria-hidden','true');
     d.innerHTML=`<div class="kt-saved-header"><h2 id="kt-saved-title">${t("Saved stops")}</h2><button type="button" class="btn" id="kt-trip-close" aria-label="${t("Close saved stops")}">${t("Close")}</button></div>
+      <p id="kt-trip-notice" class="kt-trip-notice" role="status" aria-live="polite" hidden></p>
       <p class="kt-saved-note">${t("Saved on this device. Confirm current access before traveling.")}</p>
+      <div id="kt-trip-backup" class="kt-backup-prompt" hidden><p>${t("Back up your full trip with Export JSON backup. Browser storage can be cleared or removed. GPX exports locations for other apps.")}</p><button type="button" class="btn" id="kt-trip-backup-export">${t("Export GPX backup")}</button><button type="button" class="btn" id="kt-trip-backup-dismiss">${t("Dismiss backup reminder")}</button></div>
+      <p id="kt-trip-ios" class="kt-ios-storage-note">${t("On iPhone or iPad, adding KampTrail to the Home Screen may help retain saved data. Keep a JSON backup too.")}</p>
+      <p class="kt-backup-privacy">${t("JSON backups contain your notes, dates and saved locations. Keep them private. Import replaces your saved stops after confirmation.")}</p>
       <p id="kt-trip-summary" role="status" aria-live="polite"></p>
+      <p id="kt-trip-car-notice" class="kt-car-route-notice" hidden>${t("Car route. Not checked for your rig’s height, weight or length. Check posted restrictions.")} <a href="#beta-faq" id="kt-trip-route-faq">${t("Routing limitations")}</a></p>
       <div id="kt-trip-tools">
         <div class="kt-trip-row"><button type="button" class="btn" id="kt-trip-directions">${t("Directions for the whole trip")}</button><button type="button" class="btn" id="kt-trip-drive">${t("Calculate road route")}</button></div>
         <p class="kt-route-credit" id="kt-trip-drive-credit" hidden>Routes and drive times: car routing by <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener noreferrer">OSRM (FOSSGIS)</a>, map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">fix the map</a>. Not checked for RV height, weight, or length.</p>
@@ -313,14 +423,19 @@
         <button type="button" class="btn" id="kt-trip-export">${t("Export GPX")}</button>
         <button type="button" class="btn" id="kt-trip-import">${t("Import GPX")}</button>
         <input type="file" id="kt-trip-file" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
+        <button type="button" class="btn" id="kt-trip-backup-json-export">${t("Export JSON backup")}</button>
+        <button type="button" class="btn" id="kt-trip-backup-json-import">${t("Import JSON backup")}</button>
+        <input type="file" id="kt-trip-backup-json-file" accept=".json,application/json" hidden>
         <button type="button" class="btn" id="kt-trip-clear">${t("Clear saved stops")}</button>
       </div>`;
     const style=document.createElement('style');style.textContent=`
       #kt-trip-drawer {position:fixed;top:12px;right:0;width:390px;max-width:calc(100vw - 12px);height:calc(100dvh - 24px);display:flex;flex-direction:column;background:#10281f;color:#e3f0e5;border:1px solid #55705b;border-radius:12px 0 0 12px;box-shadow:-4px 0 20px #0006;z-index:1600;overflow:hidden}
       #kt-trip-drawer[hidden],#kt-trip-drawer [hidden] {display:none!important}
       #kt-trip-drawer .kt-saved-header {padding:12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #45624b}
+      #kt-trip-notice {flex:none;margin:10px 12px 0;padding:10px;border:1px solid #73947b;border-radius:6px;font-size:13px;line-height:1.5}
+      #kt-trip-notice.is-error {color:#fff1d9;border-color:#e3b359}
       #kt-trip-drawer h2 {font-size:18px;margin:0;flex:1}
-      #kt-trip-drawer .kt-saved-note,#kt-trip-summary {font-size:12px;line-height:1.5;margin:10px 14px 0;color:#bed3c4}
+      #kt-trip-drawer .kt-saved-note,#kt-trip-drawer .kt-backup-privacy,#kt-trip-drawer .kt-ios-storage-note,#kt-trip-summary {font-size:12px;line-height:1.5;margin:10px 14px 0;color:#bed3c4}
       #kt-trip-summary {font-weight:600;color:#e3f0e5}
       #kt-trip-tools {padding:8px 14px 0;display:grid;gap:8px}
       #kt-trip-tools .kt-route-toggle {font-size:12px;display:flex;gap:6px;align-items:center}
@@ -336,6 +451,7 @@
       #kt-trip-drawer .kt-stay-prompt p {flex-basis:100%;margin:0}
       #kt-trip-drawer .btn {display:inline-block;text-decoration:none;border:1px solid #73947b;background:#203d2e;color:#f5fff7;padding:7px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;min-height:34px}
       #kt-trip-drawer .btn:disabled {opacity:.45;cursor:default}
+      #kt-trip-drawer #kt-trip-backup-json-export,#kt-trip-drawer #kt-trip-backup-json-import {min-height:44px;min-width:44px}
       #kt-trip-drawer .btn:focus-visible,#kt-trip-drawer input:focus-visible,#kt-trip-drawer textarea:focus-visible,#kt-trip-drawer summary:focus-visible {outline:3px solid #e2a535;outline-offset:2px}
       #kt-trip-drawer .kt-stop-details {margin-top:8px;font-size:12px}
       #kt-trip-drawer .kt-stop-details summary {cursor:pointer;color:#cfe3d4;min-height:28px}
@@ -345,20 +461,24 @@
       #kt-trip-drawer textarea {width:100%;resize:vertical}
       #kt-trip-drawer .kt-saved-footer {padding:12px;border-top:1px solid #45624b;display:flex;gap:7px;flex-wrap:wrap}
     `;
+    const scroll=document.createElement('div');scroll.className='kt-trip-scroll';
+    for(const child of [...d.children])if(!child.classList.contains('kt-saved-header')&&!child.classList.contains('kt-saved-footer')&&!child.classList.contains('kt-trip-notice'))scroll.append(child);
+    d.insertBefore(scroll,d.querySelector('.kt-saved-footer'));
+    d.addEventListener('cancel',event=>{event.preventDefault();close();});
+    d.addEventListener('close',()=>{if(!d.open)close();});
     document.head.append(style);document.body.append(d);return d;
   }
   function open() {
     if(!st.el)return;
-    st.previousFocus=document.activeElement;st.open=true;render();st.el.hidden=false;st.el.style.right='0';st.el.setAttribute('aria-hidden','false');
+    if(!st.open)st.previousFocus=document.activeElement;st.open=true;document.body.classList.add('kt-trip-sheet-open');render();st.el.hidden=false;st.el.style.right='0';st.el.setAttribute('aria-hidden','false');
     document.getElementById('trip')?.setAttribute('aria-expanded','true');
-    const app=document.getElementById('app');if(app)app.inert=true;
+    if(!st.el.open)st.el.showModal();
     st.el.querySelector('#kt-trip-close').focus();
   }
   function close() {
     if(!st.el||!st.open)return;
-    st.open=false;st.el.hidden=true;st.el.setAttribute('aria-hidden','true');
+    st.open=false;st.el.close();document.body.classList.remove('kt-trip-sheet-open');st.el.hidden=true;st.el.setAttribute('aria-hidden','true');
     document.getElementById('trip')?.setAttribute('aria-expanded','false');
-    const app=document.getElementById('app');if(app)app.inert=false;
     const target=st.previousFocus?.isConnected?st.previousFocus:document.getElementById('trip');target?.focus();
   }
   function recoverLegacyStops() {
@@ -367,17 +487,20 @@
     if(!status || (!status.loading && !status.totalSites && !status.loadedStates?.length))return;
     const codes=[...new Set(st.stops.filter(stop=>!getSite(stop)).map(stop=>stop.id.match(/^([A-Z]{2})[-_]/)?.[1]).filter(code=>code&&!st.recoveryStates.has(code)))];
     codes.forEach(code=>st.recoveryStates.add(code));
-    if(codes.length)Promise.resolve(window.KampTrailData?.loadStates?.(codes)).then(()=>{render();save();}).catch(()=>{});
+    if(codes.length)Promise.resolve(window.KampTrailData?.loadStates?.(codes)).then(()=>{if(captureMissingSnapshots())save();render();drawRoute();}).catch(()=>{});
   }
   window.KampTrailTrip={
-    version:'2.37.0',
-    getRevision(){st.stops.forEach(getSite);return syncRevision();},
+    version:'2.51.0',
+    getRevision(){return syncRevision();},
     init(map) {
       if(st.el)return;
-      st.map=map;load();st.el=drawer();render();drawRoute();
+      st.map=map;load();if(captureMissingSnapshots())save();st.el=drawer();render();drawRoute();
       const trigger=document.getElementById('trip');trigger?.setAttribute('aria-expanded','false');trigger?.setAttribute('aria-controls','kt-trip-drawer');
       if(trigger)trigger.onclick=()=>st.open?close():open();
       st.el.querySelector('#kt-trip-close').onclick=close;
+      st.el.querySelector('#kt-trip-backup-export').onclick=exportGPX;
+      st.el.querySelector('#kt-trip-backup-dismiss').onclick=()=>{backupDismissed=true;try{sessionStorage.setItem('kt_backup_dismissed','1');}catch{}backupPrompt();};
+      st.el.querySelector('#kt-trip-route-faq').onclick=()=>{close();const question=document.querySelector('#beta-faq details:last-of-type');if(question)question.open=true;};
       st.el.querySelector('#kt-trip-clear').onclick=()=>{if(confirm(t("Remove all saved stops from this device?"))){st.stops=[];save();render();drawRoute();st.el.querySelector('#kt-trip-close').focus();}};
       st.el.querySelector('#kt-trip-directions').onclick=showLegs;
       st.el.querySelector('#kt-trip-drive').onclick=fetchDrive;
@@ -387,29 +510,22 @@
       const file=st.el.querySelector('#kt-trip-file');
       st.el.querySelector('#kt-trip-import').onclick=()=>file.click();
       file.onchange=()=>{importGPX(file.files[0]);file.value='';};
-      document.addEventListener('keydown',event=>{
-        if(!st.open)return;
-        if(event.key==='Escape'){event.preventDefault();close();return;}
-        if(event.key==='Tab') {
-          const focusable=[...st.el.querySelectorAll('button:not([disabled]),a[href],input:not([hidden]),textarea,summary')].filter(el=>!el.hidden&&!el.closest('[hidden]')&&el.getClientRects().length>0);
-          const first=focusable[0],last=focusable[focusable.length-1];
-          if(!st.el.contains(document.activeElement)){event.preventDefault();(event.shiftKey?last:first).focus();}
-          else if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
-          else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
-        }
-      });
-      window.addEventListener('kamptrail:dataupdated',()=>{const before=JSON.stringify(st.stops);render();if(JSON.stringify(st.stops)!==before){save();drawRoute();}recoverLegacyStops();});
+      st.el.querySelector('#kt-trip-backup-json-export').onclick=exportBackup;
+      const backupFile=st.el.querySelector('#kt-trip-backup-json-file');
+      st.el.querySelector('#kt-trip-backup-json-import').onclick=()=>backupFile.click();
+      backupFile.onchange=()=>{importBackup(backupFile.files[0]);backupFile.value='';};
+      window.addEventListener('kamptrail:dataupdated',()=>{if(window.KampTrailData?.getLoadStatus?.().history==='ready')for(const[id,result]of listingResolutions)if(result.kind==='unavailable')listingResolutions.delete(id);const before=st.topologyKey;if(captureMissingSnapshots())save();syncRevision();render();if(st.topologyKey!==before)drawRoute();recoverLegacyStops();});
     },
     addStop(id,snapshot) {
-      const site=window.KampTrailData?.getCampsiteById(id) || snapshot;
+      const site=Array.isArray(snapshot?.properties?.overnight_states) ? snapshot : window.KampTrailData?.getCampsiteById(id) || snapshot;
       if(!valid(site)){notify(t("That campsite has not loaded yet. Try again after its listing loads."));return;}
       const key=savedId(site);
       if(st.stops.some(stop=>sameListing(stop,site))){open();return;}
-      st.stops.push({id:key,feature:clone(site),note:'',arrive:'',depart:''});save();render();drawRoute();open();
+      st.stops.push({id:key,feature:clone(site),note:'',arrive:'',depart:''});const persisted=save();render();drawRoute();open();if(persisted)window.KampTrailBeta?.saveStop(site);
     },
     toggle(){st.open?close():open();},
     getStops(){return st.stops.map(stop=>({id:stop.id,feature:getSite(stop),note:stop.note,arrive:stop.arrive,depart:stop.depart}));},
     // Exposed for tests and the share module.
-    routeLegs, toGPX, parseGPX
+    routeLegs, toGPX, parseGPX, buildBackup, parseBackup, importBackup
   };
 })();

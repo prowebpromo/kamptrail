@@ -230,4 +230,96 @@ test('the kept record is not replaced when it is already published as a listing 
   const result = await merger.mergeDatasets([{type: 'FeatureCollection', features: [
     osmSite(30, 'Highway K', -90.7666667, 37.3241667), osmSite(31, 'Highway K', -90.7612754, 37.3250398)]}]);
   assert.equal(result.features[0].properties.id, 'osm:way:30');
+  assert.equal(result.features.length, 1);
+  assert.deepEqual(new Set(result.features[0].properties.source_ids), new Set(['osm:way:30', 'osm:way:31']));
+});
+
+test('a renamed nearby listing cannot fuzzy-merge two separately published canonical IDs', async () => {
+  const sites = [
+    osmSite(407716029, 'Geico Ground Red Premium', -81.0668171, 29.1872808),
+    osmSite(407716030, 'Geico Grounds Red Premium', -81.0697843, 29.1836323)
+  ];
+  const originals = structuredClone(sites);
+  for (const features of [sites, [...sites].reverse()]) {
+    const merger = new CampsiteMerger();
+    merger.preferredIds = new Set(sites.map(site => site.properties.id));
+    merger.publishedAnyIds = new Set(merger.preferredIds);
+    assert.ok(merger.stringSimilarity(sites[0].properties.name, sites[1].properties.name) > .85);
+    const result = await merger.mergeDatasets([{features}]);
+    assert.equal(result.duplicatesRemoved, 0);
+    assert.equal(result.features.length, 2);
+    for (const original of sites) {
+      const kept = result.features.find(site => site.properties.id === original.properties.id);
+      assert.ok(kept, original.properties.id);
+      assert.deepEqual(kept.geometry, original.geometry);
+      assert.deepEqual(kept.properties.source_ids, [original.properties.id]);
+    }
+  }
+  assert.deepEqual(sites, originals);
+});
+
+test('an alias cannot indirectly fuzzy-merge two published canonical identities', async () => {
+  const merger = new CampsiteMerger();
+  merger.preferredIds = new Set(['osm:way:31', 'osm:way:32']);
+  merger.publishedAnyIds = new Set(['osm:way:30', ...merger.preferredIds]);
+  const result = await merger.mergeDatasets([{features: [
+    osmSite(30, 'Highway K', -90.76, 37.32),
+    osmSite(31, 'Highway K', -90.76, 37.321),
+    osmSite(32, 'Highway K', -90.76, 37.322)
+  ]}]);
+  assert.equal(result.features.length, 2);
+  assert.equal(result.duplicatesRemoved, 1);
+  assert.deepEqual(new Set(result.features[0].properties.source_ids), new Set(['osm:way:30', 'osm:way:31']));
+  assert.equal(result.features[1].properties.id, 'osm:way:32');
+});
+
+test('new unpublished fuzzy duplicates still merge with published identity guards enabled', async () => {
+  const merger = new CampsiteMerger();
+  merger.preferredIds = new Set(['osm:way:99']);
+  merger.publishedAnyIds = new Set(['osm:way:99']);
+  const result = await merger.mergeDatasets([{features: [
+    osmSite(407716029, 'Geico Ground Red Premium', -81.0668171, 29.1872808),
+    osmSite(407716030, 'Geico Grounds Red Premium', -81.0697843, 29.1836323)
+  ]}]);
+  assert.equal(result.features.length, 1);
+  assert.equal(result.duplicatesRemoved, 1);
+  assert.deepEqual(result.features[0].properties.source_ids, ['osm:way:407716029', 'osm:way:407716030']);
+});
+
+test('a new RIDB row keeps its own facility ID beside a published OSM listing', async () => {
+  const merger = new CampsiteMerger();
+  const campground = point({id:'osm:way:234239616', osm_type:'way', osm_id:234239616, name:'Fallen Leaf Campground', tourism:'camp_site'});
+  const facility = point({id:'ridb:232769', facility_id:'232769', name:'Fallen Leaf Campground', source:'recreation.gov'});
+  merger.preferredIds = new Set([campground.properties.id]);
+  merger.publishedAnyIds = new Set(merger.preferredIds);
+  for (const features of [[facility,campground], [campground,facility]]) {
+    const merged = await merger.mergeDatasets([{features}]);
+    assert.equal(merged.features.length, 2);
+    assert.equal(merged.features.find(f => f.properties.id === campground.properties.id).properties.facility_id, undefined);
+  }
+});
+
+test('unverified same-name RIDB facility cannot suppress an agency campground', () => {
+  const quality = require('../../data-quality');
+  const agency = point({id:'usfs:80672', name:'Green River Camps', camping_activity:'Campground Camping', source:'US Forest Service'});
+  const facility = point({id:'ridb:248861', facility_id:'248861', name:'Green River Camps', source:'recreation.gov', type:'other'});
+  for (const features of [[facility,agency], [agency,facility]]) {
+    const separateAgencies=new Set();
+    const independentAgencyIds=new Set([agency.properties.id]);
+    const admitted = quality.publicationCandidates(features,{independentAgencyIds,separateAgencies});
+    assert.deepEqual([...separateAgencies],[agency.properties.id]);
+    assert.deepEqual(admitted.map(f => f.properties.id), [agency.properties.id]);
+  }
+});
+
+test('a published OSM alias keeps its own current record alongside the Recreation.gov host', async () => {
+  const merger = new CampsiteMerger();
+  const osm = point({id:'osm:node:3106288245', osm_type:'node', osm_id:3106288245, name:'Shady Campground', tourism:'camp_site'});
+  const ridb = point({id:'ridb:237734', facility_id:'237734', name:'Shady Campground', source:'recreation.gov'});
+  merger.preferredIds = new Set([ridb.properties.id]);
+  merger.publishedAnyIds = new Set([ridb.properties.id, osm.properties.id]);
+  for (const features of [[osm,ridb], [ridb,osm]]) {
+    const snapshot = await merger.mergeDatasets([{features}]);
+    assert.deepEqual(snapshot.features.map(f => f.properties.id).sort(), [osm.properties.id, ridb.properties.id]);
+  }
 });

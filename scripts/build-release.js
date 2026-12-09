@@ -1,14 +1,22 @@
 const fs=require('node:fs/promises'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),out=path.join(root,'dist','kamptrail');
-const files=['index.html','locale.js','locale-fr.js','how-to.html','app.js','app.css','manifest.json','service-worker.js','data-quality.js','data-loader.js','filters.js','trip-planner.js','routes.js','spot-info.js','share.js','layers.js','mvum.js','offline-maps.js','contributions.js','community.js','permissions.js','rest-areas.js','clearances.js','rig-profile.js','route-elevation.js','route-clearance.js','community-discovery.js','environment.js','firewx.js','forecast.js','services.js','icon-192.png','icon-512.png','og.png','LICENSE','DATA_SOURCES.md'];
+const {replaceScriptBlock}=require('./release-script-block.js');
+const files=['googled752656373e8ed52.html','consent-analytics.js','consent-controls.js','analytics-bootstrap.js','analytics-settings.js','beta.js','overnight-guides.js','overnight-parking.js','data/overnight/stops.json','plan.html','about.html','record-overrides.js','provider-config.json','shell.js','map-loader.js','locale-es.js','robots.txt','sitemap.xml','favicon.ico','icon-maskable-192.png','icon-maskable-512.png','media/onboarding/desktop.webp','media/hero/moab-map-preview-small.webp','media/hero/lakeside-mobile.webp','index.html','locale.js','locale-fr.js','how-to.html','app.js','app.css','manifest.json','service-worker.js','data-quality.js','listing-history.js','data-loader.js','filters.js','trip-planner.js','routes.js','spot-info.js','share.js','carrier-coverage.js','layers.js','mvum.js','offline-maps.js','contributions.js','feedback.js','install.js','safety.js','updates.html','tools.html','guides.html','resources.css','media/about/chuck-and-cindy.jpg','media/hero/lakeside-photo.webp','media/hero/moab-map-preview.webp','terms.html','safety.html','privacy.html','legal.css','community.js','permissions.js','rest-areas.js','clearances.js','rig-profile.js','route-elevation.js','route-clearance.js','community-discovery.js','environment.js','firewx.js','forecast.js','services.js','brand-mark.svg','apple-touch-icon.png','favicon-32.png','media/onboarding/browse.jpg','media/onboarding/filters.jpg','media/onboarding/offline.jpg','icon-192.png','icon-512.png','og.png','LICENSE','DATA_SOURCES.md'];
 (async()=>{
+  require('./build-record-overrides.js').build();
   require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/build-permissions.js')],{cwd:root,stdio:'inherit'});
   require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/build-rest-policies.js')],{cwd:root,stdio:'inherit'});
   await fs.rm(out,{recursive:true,force:true});await fs.mkdir(out,{recursive:true});
-  for(const file of files)await fs.copyFile(path.join(root,file),path.join(out,file));
+  for(const file of files){await fs.mkdir(path.dirname(path.join(out,file)),{recursive:true});await fs.copyFile(path.join(root,file),path.join(out,file));}
+  await fs.mkdir(path.join(out,'vendor','fcc-pmtiles'), {recursive:true});
+  await fs.writeFile(path.join(out,'vendor','fcc-pmtiles','reader.js'),await require('./build-fcc-reader.js')());
+  await fs.copyFile(path.join(root,'integrations','fcc-pmtiles','LICENSES.txt'),path.join(out,'vendor','fcc-pmtiles','LICENSES.txt'));
   for(const dir of ['leaflet','markercluster'])await fs.cp(path.join(root,'vendor',dir),path.join(out,'vendor',dir),{recursive:true});
   await fs.cp(path.join(root,'media','how-to'),path.join(out,'media','how-to'),{recursive:true});
   await fs.mkdir(path.join(out,'data','campsites'),{recursive:true});
+  // Historical identities ship with the exact current catalogue that reserves them.
+  const {raw:historyRaw}=require('./validate-history-release.js').validateHistoryRelease(path.join(root,'data/campsites'));
+  await fs.writeFile(path.join(out,'data/campsites/withdrawn.json'),historyRaw);
   for(const file of await fs.readdir(path.join(root,'data','campsites'))){if(/^[A-Z]{2}_merged\.geojson$/.test(file)||['index.json','search-index.json','identity-hosts.json','ridb-sites.json','coordinate-index.json'].includes(file))await fs.copyFile(path.join(root,'data','campsites',file),path.join(out,'data','campsites',file));}
   const amenityPath=path.join(root,'data','campsites','ridb-amenities.json');
   if(await fs.stat(amenityPath).then(s=>s.isFile()).catch(()=>false)){
@@ -117,9 +125,9 @@ const files=['index.html','locale.js','locale-fr.js','how-to.html','app.js','app
     }
   }
   // Contributions API: only these public PHP entry points and their private helpers. Never configuration or credentials.
-  const apiFiles=['api/.htaccess','api/health.php','api/clearance-reports.php','api/_lib/clearance-reports.php','api/environment.php','api/_lib/environment.php','api/forecast.php','api/_lib/forecast.php','api/route.php','api/_lib/routing.php','api/community.php','api/community-discovery.php','api/_lib/observations.php','api/photo.php','api/submit.php','api/status.php','api/admin.php','api/fcc-setup.php','api/_lib/.htaccess','api/_lib/bootstrap.php','api/_lib/community.php','api/_lib/community-admin.php','api/_lib/migrations.php','api/permissions.php','api/route-elevation.php','api/_lib/route-elevation.php','api/_lib/permissions.php','api/_lib/permissions-migration.php','api/_lib/permissions-admin.php','api/_lib/permission-evidence.php'];
+  const apiFiles=['api/_lib/notifications.php','api/_lib/notification-worker.php','api/_lib/phpmailer/Exception.php','api/_lib/phpmailer/PHPMailer.php','api/_lib/phpmailer/SMTP.php','api/_lib/phpmailer/LICENSE','api/_lib/phpmailer/UPSTREAM.txt','api/.htaccess','api/health.php','api/clearance-reports.php','api/_lib/clearance-reports.php','api/environment.php','api/_lib/environment.php','api/forecast.php','api/_lib/forecast.php','api/route.php','api/_lib/routing.php','api/community.php','api/community-discovery.php','api/_lib/observations.php','api/photo.php','api/submit.php','api/_lib/feedback.php','api/status.php','api/admin.php','api/fcc-setup.php','api/_lib/.htaccess','api/_lib/bootstrap.php','api/_lib/community.php','api/_lib/community-admin.php','api/_lib/migrations.php','api/permissions.php','api/route-elevation.php','api/_lib/route-elevation.php','api/_lib/permissions.php','api/_lib/permissions-migration.php','api/_lib/permissions-admin.php','api/_lib/permission-evidence.php'];
   await fs.mkdir(path.join(out,'api','_lib'),{recursive:true});
-  for(const file of apiFiles)await fs.copyFile(path.join(root,file),path.join(out,file));
+  for(const file of apiFiles){await fs.mkdir(path.dirname(path.join(out,file)),{recursive:true});await fs.copyFile(path.join(root,file),path.join(out,file));}
   const permissionRoot=path.join(root,'api','_data','permissions');
   for(const file of await fs.readdir(permissionRoot)){
     if(!/^(?:[a-f0-9]{2}\.json|official\.json|manifest\.json|\.htaccess)$/.test(file))throw new Error('Unexpected protected permission asset');
@@ -131,7 +139,26 @@ const files=['index.html','locale.js','locale-fr.js','how-to.html','app.js','app
     const rel=path.posix.join('api',file.split(path.sep).join('/'));
     if((await fs.stat(path.join(root,rel))).isFile()&&!apiFiles.includes(rel))throw new Error(`Unlisted API file would be skipped: ${rel}. Add it to apiFiles deliberately.`);
   }
+  const mapModules=JSON.parse(await fs.readFile(path.join(root,'scripts/map-modules.json'),'utf8'));
+  const joined=(await Promise.all(mapModules.map(file=>fs.readFile(path.join(root,file),'utf8')))).join('\n;\n');
+  const packed=await require('esbuild').transform(joined,{minify:true,target:'es2020',legalComments:'inline'});
+  await fs.writeFile(path.join(out,'app.bundle.js'),packed.code);
+  const scriptTags=mapModules.map(file=>`  <script type="application/x-kamptrail-map" data-src="${file}?v=${require('../package.json').version}"></script>\n`).join('');
+  const htmlFile=path.join(out,'index.html');
+  await fs.writeFile(htmlFile,replaceScriptBlock(await fs.readFile(htmlFile,'utf8'),scriptTags,`  <script type="application/x-kamptrail-map" data-src="app.bundle.js?v=${require('../package.json').version}"></script>\n`,'Map'));
+  const analyticsModules=['consent-analytics.js','consent-controls.js','analytics-bootstrap.js','analytics-settings.js'];
+  const analyticsSource=(await Promise.all(analyticsModules.map(file=>fs.readFile(path.join(root,file),'utf8')))).join('\n;\n');
+  const analyticsPacked=await require('esbuild').transform(analyticsSource,{minify:true,target:'es2020',legalComments:'inline'});
+  await fs.writeFile(path.join(out,'analytics.bundle.js'),analyticsPacked.code);
+  const analyticsTags=analyticsModules.map(file=>`  <script defer src="${file}?v=${require('../package.json').version}"></script>\n`).join('');
+  await fs.writeFile(htmlFile,replaceScriptBlock(await fs.readFile(htmlFile,'utf8'),analyticsTags,`  <script defer src="analytics.bundle.js?v=${require('../package.json').version}"></script>\n`,'Analytics'));
+  const swFile=path.join(out,'service-worker.js');
+  let worker=await fs.readFile(swFile,'utf8');
+  for(const file of mapModules)worker=worker.replaceAll("'"+file+"',",'').replaceAll(",'"+file+"'",'');
+  for(const file of analyticsModules)worker=worker.replaceAll("'"+file+"',",'').replaceAll(",'"+file+"'",'');
+  worker=worker.replace("'locale.js',","'locale.js','app.bundle.js','analytics.bundle.js',");
+  await fs.writeFile(swFile,worker);
   // Prefer the app over a hosting provider's default landing page.
-  await fs.writeFile(path.join(out,'.htaccess'),'DirectoryIndex index.html\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteRule (^|/)\\.(?!well-known/) - [F,L]\n</IfModule>\n');
+  await fs.copyFile(path.join(root,'hosting.htaccess'),path.join(out,'.htaccess'));
   console.log(`MVP static release built: ${out}`);
 })().catch(error=>{console.error(error);process.exitCode=1;});

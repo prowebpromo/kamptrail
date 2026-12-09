@@ -27,7 +27,10 @@ test('layers control offers topo, satellite, public land and RV services from pu
   await ready(page);
   const labels=await page.locator('.leaflet-control-layers label').allTextContents();
   for(const name of ['Standard','Topo','Satellite','Public land (BLM, USFS, NPS)','Services (7 categories)'])expect(labels.join('|')).toContain(name);
+  await page.locator('#map').scrollIntoViewIfNeeded();
   await page.locator('.leaflet-control-layers').hover();
+  await expect(page.locator('.leaflet-control-layers')).toHaveClass(/leaflet-control-layers-expanded/);
+  await page.evaluate(()=>new Promise(resolve=>setTimeout(resolve,0)));
   await page.getByLabel('Topo').check();
   await expect.poll(()=>calls.some(u=>u.includes('basemap.nationalmap.gov')&&u.includes('USGSTopo'))).toBe(true);
   await page.getByLabel('Public land (BLM, USFS, NPS)').check();
@@ -37,7 +40,7 @@ test('layers control offers topo, satellite, public land and RV services from pu
   await expect(page.locator('.kt-services-status')).toContainText('Zoom to level 10');
   await page.evaluate(()=>map.setZoom(11));
   await expect.poll(()=>page.locator('.kt-svc-icon,.kt-svc-cluster').count()).toBeGreaterThan(0);
-  await page.reload({waitUntil:'domcontentloaded'});
+  await page.reload({waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());
   await page.waitForFunction(()=>window.KampTrailLayers?.getBase()==='Topo');
   expect(await page.evaluate(()=>KampTrailLayers.isOn('Public land (BLM, USFS, NPS)'))).toBe(true);
   expect(errors).toEqual([]);
@@ -84,8 +87,8 @@ test('amenity and rig filters persist and match only reported data',async({page,
   expect(await page.evaluate(()=>{const shown=new Set(KampTrailData.getVisibleCampsites().map(s=>s.properties.id)),all=KampTrailData.getVisibleCampsites({...KampTrailData.getCurrentFilters(),amenities:[]});return all.every(s=>shown.has(s.properties.id)===(DataQuality.amenityEvidence(s.properties).amenities.toilet.status==='present'));})).toBe(true);
   await page.locator('#f-rig').selectOption('tent');
   expect(await page.evaluate(()=>KampTrailData.getVisibleCampsites().every(s=>s.properties.rig_friendly.includes('tent')))).toBe(true);
-  await page.reload({waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>KampTrailData.getLoadStatus().totalSites>0&&!KampTrailData.getLoadStatus().loading);
+  await page.reload({waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());
+  await page.waitForFunction(()=>window.KampTrailData?.getLoadStatus().totalSites>0&&!KampTrailData.getLoadStatus().loading);
   await page.locator('#filters').click();
   await expect(page.locator('[name="f-amenity"][value="toilet"]')).toBeChecked();
   await expect(page.locator('#f-rig')).toHaveValue('tent');
@@ -155,8 +158,8 @@ test('rig length and hookup filters use Recreation.gov site details and popups s
   expect(await page.evaluate(()=>KampTrailData.getVisibleCampsites().every(s=>s.properties.rv_max_length>=35))).toBe(true);
   await page.locator('[name="f-hookup"][value="electric"]').check();
   expect(await page.evaluate(()=>KampTrailData.getVisibleCampsites().every(s=>DataQuality.matchingSites(s.properties,35,['electric'])>0))).toBe(true);
-  await page.reload({waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>KampTrailData.getLoadStatus().totalSites>0&&!KampTrailData.getLoadStatus().loading);
+  await page.reload({waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());
+  await page.waitForFunction(()=>window.KampTrailData?.getLoadStatus().totalSites>0&&!KampTrailData.getLoadStatus().loading);
   await page.locator('#filters').click();await expect(page.locator('#f-length')).toHaveValue('35');
   const id=await page.evaluate(()=>KampTrailData.getAllCampsites().find(s=>DataQuality.matchingSites(s.properties,35,['electric'])>0).properties.id);
   await page.evaluate(id=>KampTrailData.focusCampsite(id),id);
@@ -197,6 +200,15 @@ test('offline maps save USGS Topo tiles for the view and refuse oversized areas'
   const plan=await page.evaluate(()=>KampTrailOffline.plan(map.getBounds(),map.getZoom()));
   expect(plan.tooMany).toBe(false);expect(plan.zmin).toBe(15);expect(plan.zmax).toBe(16);
   await page.getByRole('button',{name:'Save this area'}).click();
+  const acknowledgement=page.getByRole('dialog',{name:'Before you continue'});
+  await expect(acknowledgement).toBeVisible();
+  await expect(acknowledgement.getByRole('button',{name:'Continue',exact:true})).toBeDisabled();
+  await acknowledgement.getByRole('button',{name:'Cancel',exact:true}).click();
+  expect(await page.evaluate(()=>localStorage.getItem('kt_safety_ack_v1'))).toBeNull();
+  expect(await page.evaluate(async()=>{const name=KampTrailOffline.cacheName();return (await caches.keys()).includes(name)?(await(await caches.open(name)).keys()).length:0;})).toBe(0);
+  await page.getByRole('button',{name:'Save this area'}).click();
+  await acknowledgement.getByRole('checkbox').check();
+  await acknowledgement.getByRole('button',{name:'Continue',exact:true}).click();
   await expect(page.locator('.kt-off-status')).toContainText('1 saved area',{timeout:30000});
   const cached=await page.evaluate(async()=>(await (await caches.open(KampTrailOffline.cacheName())).keys()).length);
   expect(cached).toBe(plan.urls.length);

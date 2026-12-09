@@ -1,3 +1,4 @@
+const {bindCampsiteFixture}=require('./helpers/campsite-fixture');
 const {test,expect}=require('@playwright/test');
 const AxeBuilder=require('@axe-core/playwright').default;
 const source=require('../../data/rest-areas/TX.json');
@@ -21,14 +22,17 @@ async function setup(page,context,{mobile=false,broken=false,policyBroken=false,
   await page.route('**/data/campsites/agency/index.json',r=>json(r,{version:1,states:[]}));
   await page.route('**/data/campsites/ridb-sites.json',r=>json(r,{version:1,facilities:{}}));
   await page.route('**/data/campsites/*_merged.geojson',r=>json(r,{type:'FeatureCollection',features:[camp]}));
+  await bindCampsiteFixture(page,{states:['TX'],features:[camp]});
   await page.route('**/api/permissions.php*',r=>{const d=r.request().postDataJSON();return json(r,{ok:true,official:{status:'unknown',activity:d.activity,summary:'No current official permission evidence is recorded.',as_of:'2026-10-30T00:00:00Z',evidence:[]},reports_available:false,count:0,reports:[],next_before:null});});
   await page.addInitScript(()=>localStorage.setItem('kt_last_position',JSON.stringify({lat:30.9001,lng:-97.5623,zoom:10})));
-  await page.goto('/');await page.waitForFunction(()=>window.KampTrailRestAreas&&window.map);
+  await page.goto('/');await page.evaluate(()=>window.KampTrailMapLoader?.start());await page.waitForFunction(()=>window.KampTrailRestAreas&&window.map);
   return{calls,errors};
 }
 async function show(page,{keyboard=false}={}){
+ await page.locator('#map').scrollIntoViewIfNeeded();
  const checkbox=page.getByLabel('Official rest areas',{exact:true});
  if(keyboard)await page.getByRole('button',{name:'Map layers',exact:true}).press('Enter');else await page.locator('.leaflet-control-layers').hover();
+ await expect(page.locator('.leaflet-control-layers')).toHaveClass(/leaflet-control-layers-expanded/);
  // Leaflet suppresses clicks for one task while expanding the menu.
  await page.evaluate(()=>new Promise(resolve=>setTimeout(resolve,0)));
  if(keyboard){await checkbox.focus();await checkbox.press('Space');await expect(checkbox).toBeChecked();}else await checkbox.check();
@@ -83,10 +87,11 @@ for(const mobile of [false,true])test.describe(mobile?'mobile':'desktop',()=>{if
   const site=indiana.records.find(x=>x.id===statePolicies.exceptions[0].facility_id),nevada=require('../../data/rest-areas/NV.json'),e=statePolicies.exceptions[0];
   await page.clock.install();
   const {errors}=await setup(page,context,{mobile,regions:['TX','IN','NV','MT']});
-  let release,nvCalls=0,held;const gate=new Promise(r=>{release=r;}),started=new Promise(r=>{held=r;});
+  let release,releaseRetry,nvCalls=0,held;const gate=new Promise(r=>{release=r;}),retryGate=new Promise(r=>{releaseRetry=r;}),started=new Promise(r=>{held=r;});
   await page.unroute('**/data/rest-areas/index.json');
   await page.route('**/data/rest-areas/index.json',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({version:1,regions:['IN','NV','MT','TX'].map(region=>({region,file:region+'.json',records:1}))})}));
-  await page.route('**/data/rest-areas/NV.json',async r=>{nvCalls++;if(nvCalls===1){held();await gate.catch(()=>{});return r.abort().catch(()=>{});}return r.fulfill({contentType:'application/json',body:JSON.stringify(nevada)});});
+  await page.route('**/data/rest-areas/NV.json',async r=>{nvCalls++;if(nvCalls===1){held();await gate.catch(()=>{});return r.abort().catch(()=>{});}await retryGate;return r.fulfill({contentType:'application/json',body:JSON.stringify(nevada)});});
+  try{
   await show(page);await started;
   // Move past the 20 second request deadline while Nevada is still held.
   await page.clock.fastForward(21000);
@@ -100,8 +105,15 @@ for(const mobile of [false,true])test.describe(mobile?'mobile':'desktop',()=>{if
   await expect(p.getByRole('link',{name:'Facility page checked '+e.sources[0].retrieved_at.slice(0,10),exact:true})).toHaveAttribute('href',e.sources[0].url);
   await page.keyboard.press('Escape');await page.locator('.leaflet-popup-close-button').click().catch(()=>{});
   release();
-  await c.getByRole('button',{name:'Retry official rest areas',exact:true}).click();await page.clock.fastForward(500);
+  await c.getByRole('button',{name:'Retry official rest areas',exact:true}).click();
+  await expect.poll(()=>nvCalls).toBe(2);
+  // Opening a retained facility remains usable while the missing region retries.
+  await page.getByTitle(site.name,{exact:true}).click();await expect(p).toContainText(site.name);
+  await page.locator('.leaflet-popup-close-button').click();
+  // This popup-close redraw occurs while the successful retry is definitely pending.
+  await page.clock.fastForward(500);releaseRetry();
   await expect(c).not.toContainText('Unavailable now');await expect(c).toContainText('Nevada');
   await page.getByTitle(site.name,{exact:true}).click();await expect(page.locator('.kt-rest-popup')).toContainText(site.name);
   expect(errors).toEqual([]);
+  }finally{release();releaseRetry();}
 });});

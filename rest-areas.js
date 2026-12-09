@@ -122,6 +122,8 @@
       try{return await readJSON(url,limit,own.signal);}finally{global.clearTimeout(timer);master.signal.removeEventListener('abort',stop);}
     }
     async function load(force=false){
+      // A later viewport or popup redraw must share a running retry, not supersede it with stale cached data.
+      if(pending&&!controller?.signal.aborted)return pending;
       if(data&&!force)return data;if(pending)return pending;
       const master=controller=new AbortController(),prior=data;
       pending=(async()=>{
@@ -156,8 +158,9 @@
     map.on('overlayadd overlayremove',e=>{if(e.layer===layer){if(!active()){++view;controller?.abort();}redraw();}});
     let timer;map.on('moveend',()=>{global.clearTimeout(timer);timer=global.setTimeout(()=>redraw(),180);});map.on('popupclose',()=>global.setTimeout(()=>{if(!map._popup?.isOpen?.())redraw();},0));
     global.addEventListener('offline',()=>{++view;controller?.abort();redraw();});global.addEventListener('online',()=>redraw());
+    layer.loadOvernightRecords = load;
     return layer;
   }
-  const api={version:'2.37.0',requestTimeoutMs:20000,REGIONS,validateIndex,validate,validatePolicies,resolvePolicy,policyFor,policyDescription,place,feature,describe,within,detail,init};
+  const api={version:'2.51.0',requestTimeoutMs:20000,REGIONS,validateIndex,validate,validatePolicies,resolvePolicy,policyFor,policyDescription,place,feature,describe,within,detail,init};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else global.KampTrailRestAreas=api;
 })(typeof window!=='undefined'?window:globalThis);

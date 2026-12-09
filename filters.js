@@ -7,7 +7,7 @@
   const HOOKUPS=[['electric',t("Electric")],['water',t("Water")],['sewer',t("Sewer")]];
   const defaults=()=>({cost:'all',type:'all',rigSize:'all',roadDifficulty:'all',amenities:[],minRating:0,rigLength:0,rigIncludeUnknown:false,hookups:[],minReviews:1,scoreSeason:'',minScore_quietness:0,minScore_shade:0,minScore_comfort:0,observedDays:365,elevationMin:null,elevationMax:null,elevationUnit:'ft',forecastMinC:null,forecastMaxC:null,forecastHours:24,forecastUnit:'F'});
   const state={filters:defaults(),panel:null,button:null};
-  function close(){state.panel.style.display='none';state.button.setAttribute('aria-expanded','false');}
+  function close(){if(!state.panel.open)return;state.panel.close();state.panel.style.display='none';document.body.classList.remove('kt-filter-sheet-open');state.button.setAttribute('aria-expanded','false');state.button.focus();}
   function count(f){return Number(f.cost!=='all')+Number(f.type!=='all')+Number(f.rigSize!=='all')+f.amenities.length+Number(f.rigLength>0)+f.hookups.length+Number(f.minRating>0)+Number(f.minReviews>1)+(window.KampTrailDiscovery?.scoreFilterCount(f)||0)+Object.keys(window.KampTrailDiscovery?.AXES||{}).filter(k=>f['observed_'+k]).length+Number(!!f.observed_carrier)+Number(!!f.observed_signal)+Number(!!f.observed_radio)+Number(DataQuality.elevationRange(f).active)+Number(window.KampTrailForecast?.active(f));}
   function apply(origin='manual'){
     const f=state.filters;
@@ -58,10 +58,10 @@
     Object.assign(state.filters,f);sync();apply('profile');return true;
   }
   window.KampTrailFilters={
-    version:'2.37.0',
+    version:'2.51.0',
     init(map){
-      const p=document.createElement('div');p.id='kt-filter-panel';p.style.cssText='display:none;position:absolute;left:12px;width:300px;border-radius:10px;box-shadow:0 4px 20px #0003';
-      p.setAttribute('role','region');p.setAttribute('aria-label',t("Campsite filters"));
+      const p=document.createElement('dialog');p.id='kt-filter-panel';p.style.cssText='display:none;position:absolute;left:12px;width:300px;border-radius:10px;box-shadow:0 4px 20px #0003';
+      p.setAttribute('aria-label',t("Campsite filters"));
       p.innerHTML=`<div class="filter-header"><h2 style="flex:1">${t("Filters")}</h2><button id="kt-f-reset" class="btn">${t("Reset")}</button><button id="kt-f-close" class="btn" aria-label="${t("Close filters")}">${t("Close")}</button></div>
         <div class="filter-body"><p id="kt-rig-filter-status" class="filter-note" role="status">${t("Profile matching is off.")}</p><button type="button" id="kt-filter-rig-profile" class="btn">${t("Rig profile")}</button><strong>${t("Reported fee")}</strong><div class="cost-options">
         <label><input type="radio" name="f-cost" value="all" checked> ${t("All fees")}</label>
@@ -69,7 +69,7 @@
         <label><input type="radio" name="f-cost" value="conditional"> ${t("Free with conditions")}</label>
         <label><input type="radio" name="f-cost" value="paid"> ${t("Paid")}</label>
         <label><input type="radio" name="f-cost" value="unknown"> ${t("Unknown")}</label></div>
-        <label for="f-type"><strong>${t("Campsite type")}</strong></label><select id="f-type"><option value="all">${t("All types")}</option><option value="established">${t("Campground")}</option><option value="dispersed">${t("Dispersed")}</option><option value="backcountry">${t("Backcountry")}</option><option value="parking">${t("Overnight parking")}</option><option value="other">${t("Other / unspecified")}</option></select>
+        <label for="f-type"><strong>${t("Campsite type")}</strong></label><select id="f-type"><option value="all">${t("All types")}</option><option value="established">${t("Campground")}</option><option value="dispersed">${t("Dispersed")}</option><option value="backcountry">${t("Backcountry")}</option><option value="parking">${t("Overnight parking")}</option><option value="lodging">${t("Lookout, cabin or other lodging")}</option><option value="other">${t("Other / unspecified")}</option></select>
         <fieldset class="kt-elevation-filters"><legend>${t("Approximate terrain elevation")}</legend>
         <label for="f-elevation-unit">${t("Elevation units")}</label><select id="f-elevation-unit"><option value="ft">${t("Feet (ft)")}</option><option value="m">${t("Metres (m)")}</option></select>
         <div class="kt-elevation-bounds"><label>${t("Minimum")}<input id="f-elevation-min" type="number" step="any" inputmode="decimal" aria-describedby="f-elevation-help f-elevation-error" placeholder="${t("No minimum")}"></label><label>${t("Maximum")}<input id="f-elevation-max" type="number" step="any" inputmode="decimal" aria-describedby="f-elevation-help f-elevation-error" placeholder="${t("No maximum")}"></label></div>
@@ -89,12 +89,12 @@
         <fieldset class="amenity-options"><legend><strong>${t("Amenities reported")}</strong></legend>${AMENITIES.map(([v,l])=>`<label><input type="checkbox" name="f-amenity" value="${v}"> ${l}</label>`).join('')}</fieldset>
         <p class="filter-note" id="f-amenity-scope">${t("Amenity filters use only the evidence each popup shows: the listing's own OpenStreetMap element, Forest Service site records and Recreation.gov campsite records. With a length or hookup filter on, campsite-record amenities count only if tied to the fitting campsite, which these records are not.")}</p>
         <p class="filter-note">${t("Rig and amenity filters show only listings whose source reports them. Many listings have no data, so these filters hide a lot. Unknown fees remain unknown. Confirm with the operator.")}</p></div>`;
-      map.getContainer().append(p);L.DomEvent.disableClickPropagation(p);L.DomEvent.disableScrollPropagation(p);
+      document.body.append(p);p.setAttribute('role','dialog');p.setAttribute('aria-label',t('Filters'));L.DomEvent.disableClickPropagation(p);L.DomEvent.disableScrollPropagation(p);
       state.panel=p;
       try{
         const saved=JSON.parse(localStorage.getItem('kt_filters_mvp')||'{}');
         if(['all','free','conditional','paid','unknown'].includes(saved.cost))state.filters.cost=saved.cost;
-        if(['all','established','dispersed','backcountry','parking','other'].includes(saved.type))state.filters.type=saved.type;
+        if(['all','established','dispersed','backcountry','parking','lodging','other'].includes(saved.type))state.filters.type=saved.type;
         if(RIGS.some(([v])=>v===saved.rigSize))state.filters.rigSize=saved.rigSize;
         const forecast={forecastMinC:saved.forecastMinC??null,forecastMaxC:saved.forecastMaxC??null,forecastHours:saved.forecastHours??24,forecastUnit:saved.forecastUnit==='C'?'C':'F'};if(window.KampTrailForecast?.range(forecast).valid)Object.assign(state.filters,forecast);
         const e={elevationMin:saved.elevationMin??null,elevationMax:saved.elevationMax??null};if(DataQuality.elevationRange(e).valid)Object.assign(state.filters,e);state.filters.elevationUnit=saved.elevationUnit==='m'?'m':'ft';
@@ -151,11 +151,28 @@
       }
       sync();
       state.button=document.getElementById('filters');
-      state.button.onclick=()=>{const open=p.style.display==='none';p.style.display=open?'block':'none';state.button.setAttribute('aria-expanded',String(open));};
+      const show=document.createElement('button');show.type='button';show.id='kt-filter-show';show.className='btn primary';show.onclick=close;const footer=document.createElement('div');footer.className='kt-filter-footer';footer.append(show);p.append(footer);
+      const resultCount=()=>{show.textContent=window.KampTrailData?.getLoadStatus?.().overview?t('View map to choose an area'):t('Show {count} results',{count:window.KampTrailData?.getVisibleCampsites?.().length||0});};window.addEventListener('kamptrail:dataupdated',resultCount);resultCount();
+      const body=p.querySelector('.filter-body');
+      for(const note of [...body.querySelectorAll('p.filter-note')]){if(note.getAttribute('role')||/status|error/.test(note.id))continue;const info=document.createElement('details');info.className='kt-filter-info';const summary=document.createElement('summary');summary.textContent=t('About these filters');note.before(info);info.append(summary,note);}
+      // Group existing controls without rebuilding them or changing their listeners and values.
+      const nodes=[...body.children];let group=null;
+      for(const node of nodes){
+        const heading=node.matches('.kt-elevation-filters')?'Elevation and weather':node.matches('label[for="f-length"]')?'Rig and hookups':node.matches('.kt-camper-filters')?'Camper reports':!group?'Fee and type':null;
+        if(heading){group=document.createElement('details');group.className='kt-filter-group';group.open=true;const title=document.createElement('summary');title.textContent=t(heading);group.append(title);body.append(group);}group.append(node);
+      }
+      const mobile=matchMedia('(max-width:760px)');
+      const present=()=>{p.style.display='flex';p.setAttribute('aria-modal',String(mobile.matches));if(mobile.matches)p.showModal();else p.show();};
+      state.button.onclick=()=>{if(p.open){close();return;}present();document.body.classList.add('kt-filter-sheet-open');state.button.setAttribute('aria-expanded','true');p.querySelector('#kt-f-close').focus();resultCount();};
+      // Keep a nested dialog on top during rotation; update the panel after it closes.
+      const updatePresentation=()=>{if(!p.open||mobile.matches===p.matches(':modal')||[...document.querySelectorAll('dialog[open]')].some(d=>d!==p))return;const focus=document.activeElement;p.close();present();if(p.contains(focus))focus.focus();};
+      mobile.addEventListener('change',updatePresentation);
+      document.addEventListener('close',updatePresentation,true);
+      p.addEventListener('cancel',event=>{event.preventDefault();close();});
       p.querySelector('#kt-filter-rig-profile').onclick=()=>window.KampTrailRigProfile?.open();
       p.querySelector('#kt-f-reset').onclick=reset;p.querySelector('#kt-f-close').onclick=()=>{close();state.button.focus();};
       p.querySelectorAll('[name="f-cost"]').forEach(el=>el.onchange=()=>{state.filters.cost=el.value;apply();});
-      p.querySelector('#f-type').onchange=e=>{state.filters.type=e.target.value;apply();};
+      p.querySelector('#f-type').onchange=e=>{state.filters.type=e.target.value;if(state.filters.entryLayer==='overnight-parking' && state.filters.type!=='parking')delete state.filters.entryLayer;apply();};
       p.querySelector('#f-rig').onchange=e=>{state.filters.rigSize=e.target.value;apply();};
       p.querySelectorAll('[name="f-amenity"]').forEach(el=>el.onchange=()=>{state.filters.amenities=[...p.querySelectorAll('[name="f-amenity"]:checked')].map(i=>i.value);apply();});
       const len=p.querySelector('#f-length');
@@ -166,8 +183,8 @@
       len.onchange=()=>{clearTimeout(lenTimer);setLen(true);};
       p.querySelector('#f-length-unknown').onchange=e=>{state.filters.rigIncludeUnknown=e.target.checked;apply();};
       p.querySelectorAll('[name="f-hookup"]').forEach(el=>el.onchange=()=>{state.filters.hookups=[...p.querySelectorAll('[name="f-hookup"]:checked')].map(i=>i.value);apply();});
-      document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&p.open&&(!e.target.closest('dialog[open]')||e.target.closest('dialog[open]')===p)){e.preventDefault();close();}});
       apply();
-    },reset,applyProfile,setElevationFilters,setForecastFilters,setIncludeUnknownLength(on){state.filters.rigIncludeUnknown=!!on;sync();apply();},getFilters:()=>({...state.filters,amenities:[...state.filters.amenities],hookups:[...state.filters.hookups]})
+    },reset,applyEntry(mode){state.filters=defaults();if(mode==='overnight-parking')state.filters.type='parking';if(mode==='free-camping')state.filters.cost='free';if(mode==='blm')state.filters.catalogueSource='blm';if(['overnight-parking','rest-areas','dump-stations'].includes(mode))state.filters.entryLayer=mode;sync();apply('entry');},applyProfile,setElevationFilters,setForecastFilters,setIncludeUnknownLength(on){state.filters.rigIncludeUnknown=!!on;sync();apply();},getFilters:()=>({...state.filters,amenities:[...state.filters.amenities],hookups:[...state.filters.hookups]})
   };
 })();
