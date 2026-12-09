@@ -1,22 +1,114 @@
-name: Inspect the Greenfield browser trace
+name: Check the published hiking layer
 on:
   push:
     branches: [qa/published-210-ddd2d6f]
-permissions:
-  contents: read
-  actions: read
+permissions: {}
 jobs:
-  trace:
+  fixture:
+    name: Repeat the Greenfield deadline test on desktop and mobile
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 14
+    permissions:
+      contents: read
+    env:
+      CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: Read the first regression attempt trace
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright test tests/browser/rest-areas.spec.js --grep 'a region that misses its own deadline' --repeat-each=20 --workers=3 --reporter=list
+      - if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: repeat-failure-traces
+          path: test-results
+  currentRestAreas:
+    name: Open public rest-area markers in Montana and Indiana
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/acceptance/current-rest-210.cjs
+      - if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: current-rest-area-check
+          path: test-results/published-210
+  release:
+    name: Wait for the standard Hostinger release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      actions: read
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for check in $(seq 1 74); do
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/48379896259")
+            test "$(jq -r .head_sha <<< "$run")" = ddd2d6f8b84f94bbf6e3a66bb604d75daff06417
+            if [ "$(jq -r .status <<< "$run")" = completed ]; then
+              jq -r ".conclusion" <<< "$run"
+              test "$(jq -r .conclusion <<< "$run")" = success
+              exit
+            fi
+            sleep 30
+          done
+          exit 1
+  browser:
+    needs: release
+    name: Read the published site in Chrome
+    timeout-minutes: 16
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/acceptance/published-210.cjs
+      - name: Save screenshots and check results
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: published-kamptrail-210
+          path: test-results/published-210/
+          if-no-files-found: warn
+          retention-days: 14
+  cleanup:
+    name: Remove the temporary verification branch
+    needs: [browser, fixture, currentRestAreas]
+    if: success() && github.ref == 'refs/heads/qa/published-210-ddd2d6f'
+    timeout-minutes: 2
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Remove the verified temporary ref
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16325851553/zip" > "$RUNNER_TEMP/report.zip"
-          unzip -q "$RUNNER_TEMP/report.zip" -d "$RUNNER_TEMP/report"
-          python scripts/acceptance/inspect-210-trace.py "$RUNNER_TEMP/report"
+          set -eu
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/qa/published-210-ddd2d6f" --jq .object.sha)
+          test "$head" = "$GITHUB_SHA"
+          gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/qa/published-210-ddd2d6f"
