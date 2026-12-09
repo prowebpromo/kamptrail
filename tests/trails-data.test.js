@@ -1,7 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
+const cases = require('./fixtures/trails/synthetic');
 const trails = require('../trails-data.js');
 
 const center = [-110, 40];
@@ -50,10 +49,8 @@ test('query restricts the public USGS source to explicit terrestrial hiking and 
   assert.equal(count.searchParams.get('outFields'), null);
 });
 
-for (const [label, maintainer, expectedName] of [['upper-pines', 'NPS', 'Valley Loop Trail'], ['wildwood', 'FS', 'Mount Pemigewasset Trail'], ['sand-flats-group', 'BLM', 'Slickrock']]) {
-  test(`actual ${label} campground snapshot loads with individual source hiking flags and no invented rating`, async () => {
-    const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/trails', `${label}.geojson`)));
-    const meta = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/trails', `${label}-meta.json`)));
+for (const {key, maintainer, data: fixture, meta} of cases) {
+  test(`synthetic ${key} segments retain source properties and unrated difficulty`, async () => {
     const point = [meta.campground.lng, meta.campground.lat];
     const {result, calls} = await loadFeatures(fixture.features, point);
     assert.equal(result.sourceCount, fixture.features.length);
@@ -63,16 +60,21 @@ for (const [label, maintainer, expectedName] of [['upper-pines', 'NPS', 'Valley 
     assert.equal(result.bytes, expectedBytes);
     assert.equal(calls.length, 2);
     assert.equal(new URL(calls[0].url).searchParams.get('returnCountOnly'), 'true');
-    assert.equal(calls[1].options.credentials, 'omit');
+    for (const {options} of calls) {
+      assert.equal(options.credentials, 'omit');
+      assert.equal(options.cache, 'no-store');
+    }
     const visible = trails.filter(result.features, point, 5);
     assert.equal(visible.length, fixture.features.length);
-    assert.ok(visible.some(f => f.properties.name === expectedName && f.properties.primarytrailmaintainer === maintainer));
+    assert.ok(visible.some(f => f.properties.name === 'Test trail 1' && f.properties.primarytrailmaintainer === maintainer));
     assert.ok(visible.every(f => !Object.hasOwn(f.properties, 'difficulty')));
     assert.ok(visible.every(f => ['Y', 'Yes'].includes(f.properties.hikerpedestrian)));
     const distances = visible.map(f => trails.distance(point, f));
     assert.deepEqual(distances, [...distances].sort((a, b) => a - b));
     // The smaller radius filters geometric proximity only, never missing difficulty.
-    assert.ok(trails.filter(visible, point, 2).every(f => trails.distance(point, f) <= 2));
+    const near = trails.filter(visible, point, 2);
+    assert.equal(near.length, key === 'wildwood' ? 0 : Math.ceil(fixture.features.length / 2));
+    assert.ok(near.every(f => trails.distance(point, f) <= 2));
   });
 }
 

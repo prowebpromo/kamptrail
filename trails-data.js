@@ -116,7 +116,7 @@
     });
   }
   async function readJSON(url, cap, fetcher, signal) {
-    const response = await withAbort(fetcher(url, {signal, credentials: 'omit', referrerPolicy: 'no-referrer'}), signal);
+    const response = await withAbort(fetcher(url, {signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'}), signal);
     check(response?.ok, 'Trail source is unavailable. Reconnect and retry.');
     const declared = response.headers?.get('content-length');
     if (declared && /^\d+$/.test(declared) && Number(declared) > cap) {

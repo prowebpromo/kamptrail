@@ -12,6 +12,9 @@ jobs:
       CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
@@ -19,15 +22,28 @@ jobs:
       - run: npm ci
       - run: npm run build:search
       - name: Verify native cross-origin USGS fetch in the full app
-        run: node scripts/acceptance/hiking-live-browser.js
+        run: |
+          export HIKING_BASELINE_SHA="$(git merge-base HEAD origin/main)"
+          baseline="$RUNNER_TEMP/kamptrail-hiking-base"
+          git worktree add --detach "$baseline" "$HIKING_BASELINE_SHA"
+          npm --prefix "$baseline" run build:search
+          export HIKING_BASELINE_ORIGIN=http://127.0.0.1:8873
+          NODE_PATH="$PWD/node_modules" PORT=8873 node "$baseline/scripts/serve.js" &
+          baseline_pid=$!
+          trap 'kill "$baseline_pid"' EXIT
+          curl --silent --show-error --fail --retry 10 --retry-connrefused --retry-delay 1 "$HIKING_BASELINE_ORIGIN/" -o /dev/null
+          node scripts/acceptance/hiking-live-browser.js
       - run: npm run build
       - name: Check local phone harness on desktop without claiming a phone pass
-        run: node scripts/acceptance/hiking-phone-smoke.js
+        run: |
+          node scripts/acceptance/hiking-phone-smoke.js
+          cp docs/hiking/evidence/direct-browser-2026-12-08/phone-harness-smoke.json test-results/hiking-live-browser/
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: direct-usgs-browser-evidence
           path: |
-            test-results/hiking-live-browser/
-            docs/hiking/evidence/direct-browser-2026-12-08/phone-harness-smoke.json
+            test-results/hiking-live-browser/*.png
+            test-results/hiking-live-browser/results.json
+            test-results/hiking-live-browser/phone-harness-smoke.json
           if-no-files-found: error

@@ -33,18 +33,6 @@
   "vertices": 81,
   "maintainer_expected": "FS",
   "matching_maintainer_records": 1,
-  "expected_examples": [
-    {
-      "objectid": 2749518,
-      "name": "Mount Pemigewasset Trail",
-      "permanentidentifier": "df7174d2-68a5-481b-94aa-75160a52673b",
-      "sourceoriginator": "New Hampshire GRANIT",
-      "primarytrailmaintainer": "FS",
-      "hikerpedestrian": "Y",
-      "approx_pin_line_miles": 4.869,
-      "difficulty": "Not rated"
-    }
-  ],
   "distance_formula": "QA only, local equirectangular projection x=(lon-lon0)*69.0934*cos(lat0), y=(lat-lat0)*69.0934; minimum Euclidean point-segment distance in miles. This is not travel distance or a hiking rating.",
   "maximum_approx_min_pin_line_distance_miles": 4.969
 }

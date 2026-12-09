@@ -21,6 +21,47 @@ const creditURL = 'https://www.usgs.gov/national-digital-trails/how-access-or-vi
 const check = (ok, message) => { if (!ok) throw Error(message); };
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+async function openCampground(page, origin, camp, compare) {
+  if (compare) {
+    await page.addInitScript(() => localStorage.setItem('kt_layers_v1', JSON.stringify({base: 'Topo'})));
+  }
+  await page.goto(origin + '/#site=' + encodeURIComponent(camp.id), {waitUntil: 'domcontentloaded'});
+  const popup = page.locator('.kt-site-popup[data-kt-place-id="' + camp.id + '"]');
+  await popup.waitFor({state: 'visible', timeout: 45000});
+  await page.locator('.leaflet-popup').getByRole('button', {name: 'Close popup', exact: true}).click();
+  await popup.waitFor({state: 'hidden'});
+  await frameMap(page);
+  if (compare) {
+    // Give all comparison images the same camera, including any popup autopan.
+    await page.evaluate(camp => { map.setView([camp.lat, camp.lng], 12, {animate: false}); }, camp);
+    await page.waitForFunction(() => {
+      if (map.getZoom() !== 12 || map._animatingZoom || map._panAnim?._inProgress) return false;
+      const tiles = [...document.querySelectorAll('.leaflet-tile-pane img')].filter(tile => tile.src.includes('/USGSTopo/MapServer/tile/12/'));
+      return tiles.length > 0 && tiles.every(tile => tile.complete && tile.naturalWidth > 0);
+    }, undefined, {timeout: 30000});
+  }
+}
+async function frameMap(page) {
+  await page.locator('#map').evaluate(element => element.scrollIntoView({block: 'center', behavior: 'instant'}));
+}
+async function captureBase(browser, camp) {
+  const origin = process.env.HIKING_BASELINE_ORIGIN;
+  if (!origin) return null;
+  const sha = process.env.HIKING_BASELINE_SHA;
+  check(/^http:\/\/127\.0\.0\.1:\d+$/.test(origin) && /^[0-9a-f]{40}$/.test(sha), 'Invalid local comparison checkout.');
+  for (const viewport of [desktop, phone]) {
+    const context = await browser.newContext({viewport, serviceWorkers: 'block'});
+    try {
+      const page = await context.newPage();
+      await openCampground(page, origin, camp, true);
+      check(!await page.locator('.kt-trails-control').count() && !await page.getByRole('checkbox', {name: 'Hiking trails near campground', includeHidden: true}).count(), 'Expected the pre-feature base.');
+      await page.screenshot({path: path.join(OUT, 'base-' + viewport.width + '.png')});
+    } finally { await context.close(); }
+  }
+  console.log(JSON.stringify({comparisonBase: sha, campground: camp.name, zoom: 12, basemap: 'Topo', widths: [desktop.width, phone.width]}));
+  return sha;
+}
+
 async function main() {
   await fs.mkdir(OUT, {recursive: true});
   const report = {
@@ -56,6 +97,8 @@ async function main() {
     browser = await chromium.launch(launch);
     report.browserVersion = browser.version();
     report.launchArguments = launch.args;
+    const wildwood = JSON.parse(await fs.readFile(path.join(ROOT, 'tests/fixtures/trails/wildwood-meta.json'), 'utf8')).campground;
+    report.comparisonBase = await captureBase(browser, wildwood);
     for (const {key, viewport} of cases) {
       const meta = JSON.parse(await fs.readFile(path.join(ROOT, 'tests/fixtures/trails', key + '-meta.json'), 'utf8'));
       const camp = meta.campground;
@@ -97,9 +140,7 @@ async function main() {
         })());
       });
       try {
-        await page.goto(ORIGIN + '/#site=' + encodeURIComponent(camp.id), {waitUntil: 'domcontentloaded'});
-        const popup = page.locator('.kt-site-popup[data-kt-place-id="' + camp.id + '"]');
-        await popup.waitFor({state: 'visible', timeout: 45000});
+        await openCampground(page, ORIGIN, camp, key === 'wildwood');
         await page.waitForFunction(id => window.KampTrailTrails?.getStatus().selectedId === id, camp.id);
         const actual = await page.evaluate(id => {
           const feature = KampTrailData.getCampsiteById(id);
@@ -112,22 +153,6 @@ async function main() {
         const toggle = page.getByRole('checkbox', {name: 'Hiking trails near campground', exact: true, includeHidden: true});
         const mapCredit = page.locator('.leaflet-control-attribution').getByRole('link', {name: sourceCredit, exact: true});
         check(!await toggle.isChecked() && !await mapCredit.count() && !await page.locator('.kt-trails-control').count(), 'Trail UI present while disabled.');
-        await page.locator('.leaflet-popup').getByRole('button', {name: 'Close popup', exact: true}).click();
-        await popup.waitFor({state: 'hidden'});
-        const mapFrame = page.locator('#map');
-        const frameMap = () => mapFrame.evaluate(element => element.scrollIntoView({block: 'center', behavior: 'instant'}));
-        await frameMap();
-        await page.waitForFunction(() => !map._animatingZoom && !map._panAnim?._inProgress);
-        if (key === 'wildwood') {
-          // A five-mile search extends beyond the initial campsite close-up.
-          let zoom = await page.evaluate(() => map.getZoom());
-          while (zoom > 12) {
-            await page.locator('.leaflet-control-zoom-out').click();
-            await page.waitForFunction(last => map.getZoom() < last && !map._animatingZoom, zoom);
-            zoom = await page.evaluate(() => map.getZoom());
-          }
-          check(zoom === 12, 'Wildwood comparison needs the same zoom at both widths.');
-        }
         const offRequestsBeforeEnable = requests.length;
         if (key === 'wildwood') await page.screenshot({path: path.join(OUT, 'before-' + viewport.width + '.png')});
         for (const radius of [5, 2]) {
@@ -197,7 +222,7 @@ async function main() {
             offRequestsBeforeEnable,
             sourceStatus: records.map(row => row.status), uiStateReadyMs}));
           if (key === 'wildwood' && radius === 5) {
-            await frameMap();
+            await frameMap(page);
             if (viewport.width === phone.width) {
               await list.evaluate(element => {
                 const panel = element.closest('details');
@@ -218,7 +243,7 @@ async function main() {
         const observed = await page.evaluate(() => window.KampTrailTrails?.getStatus() ?? null).catch(() => null);
         report.failures.push({key, viewport, phase, message: error.message, stack: error.stack, observed, requests, responses, pageErrors: errors});
         console.error(key + ' (' + phase + '): ' + error.message);
-        await page.screenshot({path: path.join(OUT, key + '-' + viewport.width + '-failure.jpg'), type: 'jpeg', quality: 90}).catch(() => {});
+        await page.screenshot({path: path.join(OUT, key + '-' + viewport.width + '-failure.png')}).catch(() => {});
       } finally { await Promise.allSettled(jobs); await context.close(); }
     }
     // Public GETs from the existing HTTPS origin. No PR assets are injected or
