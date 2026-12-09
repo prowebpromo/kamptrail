@@ -13,7 +13,7 @@ async function openSite(page,context){
  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
  await page.addInitScript(()=>localStorage.setItem('kt_last_position',JSON.stringify({lat:39.33,lng:-108.7,zoom:11})));
  await page.goto(harness.base+'/',{waitUntil:'domcontentloaded'});
- await page.waitForFunction(()=>KampTrailData.getLoadStatus().totalSites>0&&!KampTrailData.getLoadStatus().loading);
+ await page.evaluate(()=>window.KampTrailMapLoader?.start());await page.waitForFunction(()=>window.KampTrailData?.getLoadStatus().totalSites>0&&!KampTrailData.getLoadStatus().loading);
  const id=await page.evaluate(()=>{const p=KampTrailData.getVisibleCampsites()[0].properties;KampTrailData.focusCampsite(p.id);return String(KampTrailData.publishedId?.(p.id)??p.id);});
  await page.locator('.leaflet-popup').getByRole('button',{name:'Reviews and photos',exact:true}).click();
  return id;
@@ -90,7 +90,7 @@ for(const viewport of [{name:'desktop',width:1440,height:1000},{name:'mobile',wi
   expect(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
   await dialog.getByRole('button',{name:'Close',exact:true}).first().click();
   // Load the real discovery page through the filters. A rejected page would show the refresh error instead.
-  await page.getByRole('button',{name:'Open filters',exact:true}).click();const panel=page.getByRole('region',{name:'Campsite filters'});
+  await page.getByRole('button',{name:'Open filters',exact:true}).click();const panel=page.getByRole('dialog',{name:'Filters',exact:true});
   await panel.getByLabel('Observation age',{exact:true}).selectOption('0');await panel.getByLabel('Reported noise',{exact:true}).selectOption('noisy');
   await expect.poll(()=>page.evaluate(()=>KampTrailDiscovery.status())).toContain('Published camper evidence checked');
   await expect(panel).not.toContainText('could not refresh');
