@@ -1,0 +1,46 @@
+name: Verify Near OHV map and nearby layers
+on:
+  push:
+    branches: [qa/ohv-phase-a-browser-evidence]
+    paths: ['.github/workflows/ohv-release-review.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      KT_SMOKE_ORIGIN: 'http://127.0.0.1:8872'
+      CHROMIUM_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: 'a1da719047451e787aedf86d0e1eaab9357edba7'
+          path: application
+          persist-credentials: false
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: 'a5d33d67f052f269115fc837a405a594703063a7'
+          path: verification
+          sparse-checkout: scripts/acceptance
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - name: Check the revision and install the browser driver
+        working-directory: application
+        run: |
+          test "$(git rev-parse HEAD)" = 'a1da719047451e787aedf86d0e1eaab9357edba7'
+          npm ci
+          if [ "$KT_SMOKE_ORIGIN" = 'http://127.0.0.1:8872' ]; then npm run build:search; fi
+      - name: Test the map in Chrome with real agency data
+        working-directory: application
+        run: |
+          cp ../verification/scripts/acceptance/ohv-release-review.js scripts/acceptance/ohv-release-review.js
+          node scripts/acceptance/ohv-release-review.js
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: map-check-a1da719047451e787aedf86d0e1eaab9357edba7
+          path: application/test-results/ohv-live-browser/
+          retention-days: 90
