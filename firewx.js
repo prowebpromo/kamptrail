@@ -200,7 +200,7 @@
     if (!alerts.length) st.list.append(node('p', t('No current Red Flag Warnings or Fire Weather Watches were returned. This does not mean fire danger is low or conditions are safe.'), 'kt-firewx-empty'));
     const hiddenCount = hidden.cancelled + hidden.superseded + hidden.expired;
     if (hiddenCount) st.list.append(node('p', t('{0} ended, cancelled or replaced alerts are not shown.', { 0: hiddenCount }), 'kt-fine'));
-    setStatus(t('{0} current alerts. Retrieved {1}.', { 0: alerts.length, 1: stamp(d.retrieved_at) }) + (st.failed ? ' ' + t('Could not refresh.') : '') + (kind === 'stale' ? ' ' + t('Stale.') : ''));
+    setStatus(t('Current alerts: {0}. Retrieved {1}.', { 0: alerts.length, 1: stamp(d.retrieved_at) }) + (st.failed ? ' ' + t('Could not refresh.') : '') + (kind === 'stale' ? ' ' + t('Stale.') : ''));
   }
 
   // ---- loading ---------------------------------------------------------------------------------------------------
@@ -284,5 +284,5 @@
     return { [LABEL]: st.group };
   }
 
-  global.KampTrailFireWeather = { version: '2.51.0', LABEL, EVENTS, FRESH_MS, STALE_MAX_MS, ZONE_BUDGET, init, refresh, render, validate, validateZone, freshness, ageMinutes, select, retiredIds, usableSnapshot, neededZones, resolveShape };
+  global.KampTrailFireWeather = { version: '2.53.0', LABEL, EVENTS, FRESH_MS, STALE_MAX_MS, ZONE_BUDGET, init, refresh, render, validate, validateZone, freshness, ageMinutes, select, retiredIds, usableSnapshot, neededZones, resolveShape };
 })(typeof window !== 'undefined' ? window : globalThis);

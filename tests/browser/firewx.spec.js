@@ -108,7 +108,7 @@ for (const view of [{ name: 'desktop', size: { width: 1440, height: 1000 } }, { 
       await expect(a).toContainText(/Issued .* expires /);
       await expect(a.getByRole('link', { name: 'National Weather Service source' })).toBeVisible();
       await expect(page.locator('path.kt-firewx-shape')).toHaveCount(0);
-      await expect(panel(page).locator('[data-firewx-status]')).toContainText('1 current alerts');
+      await expect(panel(page).locator('[data-firewx-status]')).toContainText('Current alerts: 1.');
       expect(await noOverflow(page)).toBe(true);
       const audit = await new AxeBuilder({ page }).include('.kt-firewx-control').analyze();
       expect(audit.violations).toEqual([]);
@@ -151,7 +151,7 @@ for (const view of [{ name: 'desktop', size: { width: 1440, height: 1000 } }, { 
       await expect(card(page, 'urn:synthetic:original')).toHaveCount(0);
       s.cases = 'original_only';
       await panel(page).getByRole('button', { name: 'Refresh fire weather alerts' }).click();
-      await expect(panel(page).locator('[data-firewx-status]')).toContainText('0 current alerts');
+      await expect(panel(page).locator('[data-firewx-status]')).toContainText('Current alerts: 0.');
       await expect(card(page, 'urn:synthetic:original')).toHaveCount(0);
       await expect(card(page, 'urn:synthetic:update')).toHaveCount(0);
       await expect(page.locator('path.kt-firewx-shape')).toHaveCount(0);
@@ -193,7 +193,7 @@ for (const view of [{ name: 'desktop', size: { width: 1440, height: 1000 } }, { 
     test('a fresh tab hides an alert the proxy reports as retired even when the feed shows it alone', async ({ page, context }) => {
       await setup(page, context, { cases: 'original_only', retired: ['urn:synthetic:original'] });
       await enable(page); await open(page);
-      await expect(panel(page).locator('[data-firewx-status]')).toContainText('0 current alerts');
+      await expect(panel(page).locator('[data-firewx-status]')).toContainText('Current alerts: 0.');
       await expect(card(page, 'urn:synthetic:original')).toHaveCount(0);
     });
 

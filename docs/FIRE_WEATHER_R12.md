@@ -119,7 +119,11 @@ A real Red Flag Warning was active for two Maui fire zones (Maui Leeward West, M
 
 No code change was needed. The module handled the real records as the synthetic cases predicted.
 
-What this does not show: a polygon-bearing fire alert (these real alerts are zone-only), a real Cancel message, and behaviour in a browser against the live feed during an active warning.
+Browser against the live feed, same day: with the warning still active, the release build was served by the real PHP proxy from the agent workspace and `scripts/acceptance/live-2.53.0-fire-weather-check.js` was run against it at 2026-12-09T11:49Z. 32 of 32 checks passed on desktop and mobile: nothing requested before opt-in, one warning listed, both zone outlines requested and drawn on Maui, no test-data banner, no stale label, no overflow.
+
+That run showed the status line reading "1 current alerts". It now reads "Current alerts: 1." in English, Spanish and French.
+
+What this does not show: a polygon-bearing fire alert (these real alerts are zone-only) and a real Cancel message.
 
 The capture workflow keeps a first positive only when `tests/fixtures/fire-weather/captured/first-positive/` is absent on main, so it will not open a second copy after this merges.
 
