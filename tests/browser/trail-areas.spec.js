@@ -1,0 +1,91 @@
+'use strict';
+const {test, expect} = require('@playwright/test');
+const {bindCampsiteFixture} = require('./helpers/campsite-fixture');
+const {category, openArea, toggleLayer} = require('../../scripts/acceptance/trail-areas-live.cjs');
+
+test.use({serviceWorkers: 'block'});
+const center = {lng: -119.575, lat: 37.725};
+const agency = 'Example public agency';
+const point = (id, name, fee, type, lng, lat) => ({
+  type: 'Feature', properties: {id, name, fee_status: fee, type}, geometry: {type: 'Point', coordinates: [lng, lat]}
+});
+const camps = [
+  point('osm:node:1', 'Mapped Campground', 'paid', 'established', -119.575, 37.725),
+  point('osm:node:2', 'Mapped Dispersed Site', 'free', 'dispersed', -119.573, 37.726),
+  point('osm:node:3', 'Distant Campground', 'paid', 'established', -118.0, 38.5)
+];
+const trail = {type: 'Feature', id: 11, properties: {objectid: 11, sourceoriginator: agency, trailtype: 'Terra Trail', hikerpedestrian: 'Y'},
+  geometry: {type: 'LineString', coordinates: [[-119.576, 37.725], [-119.574, 37.725]]}};
+
+async function openFixture(page, context, failed = false) {
+  const requests = [];
+  page.on('request', req => {
+    const group = category(req.url());
+    if (group) requests.push(group);
+  });
+  // No external I/O in regression tests. Only the live evidence runner contacts USGS.
+  await context.route(/^https:\/\//, route => route.abort());
+  await page.route('https://partnerships.nationalmap.gov/**', async route => {
+    const params = new URL(route.request().url()).searchParams;
+    if (failed) return route.fulfill({status: 503, body: 'Unavailable'});
+    if (params.get('returnIdsOnly') === 'true') {
+      return route.fulfill({json: {objectIdFieldName: 'objectid', objectIds: [11]}});
+    }
+    if (params.get('objectIds') === '11') {
+      return route.fulfill({json: {type: 'FeatureCollection', features: [trail]}});
+    }
+    return route.fulfill({status: 400, body: 'Unexpected USGS query'});
+  });
+  await bindCampsiteFixture(page, {states: ['CA'], features: camps});
+  await page.route('**/data/campsites/*_merged.geojson', route => route.fulfill({contentType: 'application/json', body: JSON.stringify({type: 'FeatureCollection', features: camps})}));
+  const toggle = await openArea(page, '/', center, true);
+  return {requests, toggle};
+}
+
+test('trail areas stay off despite a saved enabled preference and moving the map loads no discovery data', async ({page, context}) => {
+  const {toggle, requests} = await openFixture(page, context);
+  await expect(toggle).not.toBeChecked();
+  await page.evaluate(() => {
+    map.panTo([37.74, -119.568], {animate: false});
+    map.fire('moveend');
+  });
+  await expect(page.locator('.kt-trail-areas')).toHaveCount(0);
+  expect(requests.filter(group => group === 'feature' || group === 'usgs')).toEqual([]);
+  expect(await page.evaluate(() => typeof window.KampTrailAreaCamps)).toBe('undefined');
+});
+
+test('trail areas show mapped segments and nearby camps with fee and dispersed filters', async ({page, context}) => {
+  const {toggle, requests} = await openFixture(page, context);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  const options = panel.locator('.kt-trail-area-choice');
+  await expect(options).toHaveCount(4);
+  const chosen = options.filter({hasText: agency});
+  await chosen.click();
+  await expect(chosen).toHaveAttribute('aria-pressed', 'true');
+  await expect(chosen.locator('.kt-trail-segments')).toContainText(/\b1\b/);
+  await expect(chosen.locator('.kt-trail-miles')).toContainText(/\d/);
+  await expect(chosen.locator('.kt-trail-agencies')).toContainText(agency);
+  await expect(panel.locator('.kt-trail-difficulty')).toContainText('Not rated');
+  await expect(panel.locator('.kt-trail-area-credit')).toHaveAttribute('href', /^https:\/\//);
+  const names = panel.locator('.kt-trail-area-camp-name');
+  await expect(names).toHaveCount(2);
+  await expect(names).toHaveText(['Mapped Campground', 'Mapped Dispersed Site']);
+  await panel.locator('.kt-trail-area-cost').selectOption('paid');
+  await expect(names).toHaveText(['Mapped Campground']);
+  await panel.locator('.kt-trail-area-cost').selectOption('free');
+  await panel.locator('.kt-trail-area-type').selectOption('dispersed');
+  await expect(names).toHaveText(['Mapped Dispersed Site']);
+  expect(requests.filter(group => group === 'usgs')).toHaveLength(2);
+  await toggleLayer(page, toggle, false);
+  await expect(panel).toHaveCount(0);
+});
+
+test('trail areas report a failed source on screen without displaying empty summaries', async ({page, context}) => {
+  const {toggle} = await openFixture(page, context, true);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await expect(panel.locator('.kt-trail-area-status')).toContainText(/USGS trail data unavailable/i);
+  await expect(panel.locator('.kt-trail-area-choice')).toHaveCount(0);
+  await expect(panel.locator('.kt-trail-area-camp-name')).toHaveCount(0);
+});
