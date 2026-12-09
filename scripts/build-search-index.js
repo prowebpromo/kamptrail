@@ -6,7 +6,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+require('./build-record-overrides.js').build();
 const DataQuality = require('../data-quality.js');
+const History = require('../listing-history.js');
 
 function featureIds(feature) {
   const p = feature.properties;
@@ -32,12 +34,15 @@ function listingRow(feature, quality = DataQuality, states = []) {
   return {id:p.id,legacy_ids:(p.legacy_ids||[]).filter(id=>id!==p.id),name:p.name,states,lat,lng,m};
 }
 
-function buildSearchIndex(collections, quality = DataQuality, siteDetails = null, elevationSnapshots = [], preferredIds = null, previousHosts = null, amenitySidecars = {}) {
+function buildSearchIndex(collections, quality = DataQuality, siteDetails = null, elevationSnapshots = [], preferredIds = null, previousHosts = null, amenitySidecars = {}, history = null) {
+  if (history) History.validateHistory(history);
   // Amenity evidence is attached exactly as the map attaches it, so search and route filters match the popup.
   const attachAmenities = feature => {
     if (amenitySidecars.ridb) quality.attachRIDBAmenities(feature, amenitySidecars.ridb);
     if (amenitySidecars.usfs) quality.attachUSFSSiteAmenities(feature, amenitySidecars.usfs);
   };
+  const separateAgencies = new Set();
+  const agencyIdentity = {independentAgencyIds:preferredIds, separateAgencies};
   const input = [];
   const stateById = new Map();
   for (const {state, geojson} of collections) {
@@ -45,8 +50,11 @@ function buildSearchIndex(collections, quality = DataQuality, siteDetails = null
     if (geojson?.type !== 'FeatureCollection' || !Array.isArray(geojson.features)) {
       throw new Error(`${state} is not a GeoJSON FeatureCollection`);
     }
-    for (const raw of quality.publicationCandidates(geojson.features,{state})) {
-      const feature = quality.normalizeFeature(raw, {state});
+    const active = geojson.features.map(raw => History.filterActiveFeature(raw, history)).filter(Boolean);
+    // Own overnight campsite records corroborate a Recreation.gov record's own facility type.
+    const options = {state, ...agencyIdentity, ...(siteDetails ? {siteDetails} : {}), ...(amenitySidecars.ridb ? {amenityDetails:amenitySidecars.ridb} : {})};
+    for (const raw of quality.publicationCandidates(active,options)) {
+      const feature = quality.normalizeFeature(raw, options);
       if (!feature) continue;
       if(siteDetails)quality.attachSiteDetails(feature,siteDetails);
       attachAmenities(feature);
@@ -58,7 +66,9 @@ function buildSearchIndex(collections, quality = DataQuality, siteDetails = null
     }
   }
 
-  const cleaned = quality.cleanAndDedupeGeoJSON({type:'FeatureCollection', features:input}, {...(preferredIds ? {preferredIds} : {}), ...(previousHosts ? {previousHosts} : {})});
+  // Members of unclassified hosts stay withheld across state files.
+  const withheldMembers = quality.withheldMembers ? new Set(collections.flatMap(({state, geojson}) => [...quality.withheldMembers(geojson.features.map(raw=>History.filterActiveFeature(raw,history)).filter(Boolean), {state, ...(siteDetails ? {siteDetails} : {}), ...(amenitySidecars.ridb ? {amenityDetails:amenitySidecars.ridb} : {})})])) : null;
+  const cleaned = quality.cleanAndDedupeGeoJSON({type:'FeatureCollection', features:input}, {...agencyIdentity, ...(preferredIds ? {preferredIds} : {}), ...(previousHosts ? {previousHosts} : {}), ...(siteDetails ? {siteDetails} : {}), ...(amenitySidecars.ridb ? {amenityDetails:amenitySidecars.ridb} : {}), ...(withheldMembers ? {withheldMembers} : {})});
   const sites = cleaned.features.map(feature => {
     quality.attachElevation(feature,elevationSnapshots);
     attachAmenities(feature);
@@ -71,8 +81,26 @@ function buildSearchIndex(collections, quality = DataQuality, siteDetails = null
     if (!states.size) throw new Error(`No source snapshot found for ${feature.properties.id}`);
     return listingRow(feature, quality, [...states].sort());
   });
+  // Keep a saved link on its surviving published host after its source stops contributing.
+  // These links never appear in current source membership, amenities, or map admission.
+  const canonicals = new Set(sites.map(site => site.id));
+  const currentIds = new Set(sites.flatMap(site => [site.id, ...site.legacy_ids]));
+  const reserved = History.reservedIds(history);
+  const missing = new Map([...(previousHosts || [])].filter(([id, host]) =>
+    canonicals.has(host) && !currentIds.has(id) && !reserved.has(id)));
+  // A source still in a snapshot must pass the ordinary membership and continuity gates.
+  if (missing.size) for (const {geojson} of collections) for (const {properties} of geojson.features) {
+    if (!properties) continue;
+    missing.delete(properties.id);
+    for (const id of properties.source_ids || []) missing.delete(id);
+    for (const id of properties.legacy_ids || []) missing.delete(id);
+  }
+  const links = [...missing].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
   sites.sort((a,b) => a.name.localeCompare(b.name, 'en') || a.id.localeCompare(b.id, 'en'));
-  return {version:1, filter_version:1, community_version:1, elevation_version:1, amenity_version:1, sites};
+  return {version:1, filter_version:1, community_version:1, elevation_version:1, amenity_version:1,
+    ...(separateAgencies.size ? {independent_agencies:[...separateAgencies].sort()} : {}),
+    ...(links.length ? {redirects:Object.fromEntries(links)} : {}),
+    ...(history ? {history_sha256:crypto.createHash('sha256').update(History.serializeHistory(history)).digest('hex')} : {}), sites};
 }
 
 function readElevationSnapshots(directory){
@@ -113,12 +141,15 @@ function publishedIds(directory) {
 function publishedHosts(directory) {
   const file = path.join(directory, 'search-index.json');
   if (!fs.existsSync(file)) return null;
-  const sites = JSON.parse(fs.readFileSync(file, 'utf8')).sites, hosts = new Map();
+  const index = JSON.parse(fs.readFileSync(file, 'utf8')), sites = index.sites;
+  const hosts = new Map(Object.entries(index.redirects || {}));
   if (Array.isArray(sites)) for (const site of sites) for (const alias of site.legacy_ids || []) hosts.set(alias, site.id);
   return hosts;
 }
 
 function buildFromDirectory(directory) {
+  const historyPath=path.join(directory,'withdrawn.json');
+  const history=fs.existsSync(historyPath)?History.validateHistory(JSON.parse(fs.readFileSync(historyPath,'utf8'))):{version:1,listings:[]};
   const files = fs.readdirSync(directory).filter(name => /^[A-Z]{2}_merged\.geojson$/.test(name)).sort();
   if (files.length !== 50) {
     throw new Error(`Expected 50 saved state snapshots; found ${files.length}. Search index was not replaced.`);
@@ -128,21 +159,32 @@ function buildFromDirectory(directory) {
   const sidecar=(name,valid)=>{const file=path.join(directory,name);if(!fs.existsSync(file))return null;const data=JSON.parse(fs.readFileSync(file,'utf8'));if(!valid(data))throw new Error('Invalid amenity evidence: '+name);return data;};
   const amenitySidecars={ridb:sidecar('ridb-amenities.json',DataQuality.validRIDBAmenities),usfs:sidecar('usfs-site-amenities.json',DataQuality.validUSFSSiteAmenities)};
   // Agency records (USFS, BLM) load beside each state snapshot, so search must index them too.
-  return buildSearchIndex(files.map(name => {
+  const sourceHashes={};
+  const readSource=name=>{
+    const raw=fs.readFileSync(path.join(directory,name));
+    sourceHashes['data/campsites/'+name.replaceAll('\\','/')]=crypto.createHash('sha256').update(raw).digest('hex');
+    return JSON.parse(raw.toString('utf8'));
+  };
+  const result=buildSearchIndex(files.map(name => {
     const state = name.slice(0,2);
-    const geojson = JSON.parse(fs.readFileSync(path.join(directory,name), 'utf8'));
+    const geojson = readSource(name);
     const agencyFile = path.join(directory, 'agency', `${state}.geojson`);
     if (fs.existsSync(agencyFile)) {
-      const agency = JSON.parse(fs.readFileSync(agencyFile, 'utf8'));
+      const agency = readSource('agency/'+`${state}.geojson`);
       if (agency?.type === 'FeatureCollection' && Array.isArray(agency.features)) geojson.features = [...geojson.features, ...agency.features];
     }
     return {state, geojson};
-  }),DataQuality,siteDetails,readElevationSnapshots(directory),publishedIds(directory),publishedHosts(directory),amenitySidecars);
+  }),DataQuality,siteDetails,readElevationSnapshots(directory),publishedIds(directory),publishedHosts(directory),amenitySidecars,history);
+  result.source_sha256=sourceHashes;
+  return result;
 }
 
 if (require.main === module) {
   const directory = path.resolve(__dirname, '../data/campsites');
   try {
+    const historyPath=path.join(directory,'withdrawn.json');
+    const history=fs.existsSync(historyPath)?History.validateHistory(JSON.parse(fs.readFileSync(historyPath,'utf8'))):{version:1,listings:[]};
+    fs.writeFileSync(historyPath,History.serializeHistory(history));
     const result = buildFromDirectory(directory);
     if (!result.sites.length) throw new Error('No publishable campsites found. Search index was not replaced.');
     const output = path.join(directory, 'search-index.json');
@@ -151,8 +193,21 @@ if (require.main === module) {
     fs.renameSync(temporary, output);
     // Canonical hosts for the browser, so the map elects the same listing ids as this index.
     const hosts=path.join(directory,'identity-hosts.json');
-    fs.writeFileSync(hosts+'.tmp',JSON.stringify(require('./build-identity-hosts.js').identityHosts(fs.readFileSync(output,'utf8')))+'\n');
+    fs.writeFileSync(hosts+'.tmp',JSON.stringify({...require('./build-identity-hosts.js').identityHosts(fs.readFileSync(output,'utf8')),history_sha256:result.history_sha256})+'\n');
     fs.renameSync(hosts+'.tmp',hosts);
+    const stateIndex=path.join(directory,'index.json');
+    if(fs.existsSync(stateIndex)){
+      const metadata=JSON.parse(fs.readFileSync(stateIndex,'utf8'));
+      metadata.history_sha256=result.history_sha256;
+      metadata.source_sha256=result.source_sha256;
+      if (result.independent_agencies) metadata.independent_agencies=result.independent_agencies;
+      else delete metadata.independent_agencies;
+      if(Array.isArray(metadata.states)){
+        metadata.states=metadata.states.map(row=>({...row,count:result.sites.filter(site=>site.states.includes(row.state)).length}));
+        metadata.total_sites=metadata.states.reduce((total,row)=>total+row.count,0);
+      }
+      fs.writeFileSync(stateIndex+'.tmp',JSON.stringify(metadata,null,2)+'\n');fs.renameSync(stateIndex+'.tmp',stateIndex);
+    }
     const identity=path.join(directory,'coordinate-index.json');
     fs.writeFileSync(identity+'.tmp',JSON.stringify(coordinateIndex(result.sites))+'\n');
     fs.renameSync(identity+'.tmp',identity);

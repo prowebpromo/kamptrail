@@ -7,7 +7,7 @@
   const TOPO = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/';
   const MAX_TILES = 3000, AVG_KB = 20, MAX_ZOOM = 16, CONCURRENCY = 3;
   const STORE = 'kt_offline_areas_v1';
-  const st = {map: null, panel: null, button: null, running: null};
+  const st = {map: null, panel: null, button: null, running: null, saving: false};
   const cacheName = () => `kamptrail:${new URL('./', location.href).href}:tiles-v1`;
   const tileUrl = (z, x, y) => `${TOPO}${z}/${y}/${x}`;
   function lon2x(lng, z) { return Math.floor((lng + 180) / 360 * 2 ** z); }
@@ -28,9 +28,9 @@
   function saveAreas(list) { try { localStorage.setItem(STORE, JSON.stringify(list)); } catch {} }
   async function download(urls, onProgress, signal) {
     const cache = await caches.open(cacheName());
-    let done = 0, failed = 0, next = 0;
+    let done = 0, failed = 0, next = 0, quota=false;
     async function worker() {
-      while (next < urls.length && !signal.aborted) {
+      while (next < urls.length && !signal.aborted && !quota) {
         const url = urls[next++];
         try {
           if (!(await cache.match(url))) {
@@ -39,12 +39,12 @@
             await cache.put(url, r);
             await new Promise(res => setTimeout(res, 60)); // pace requests to the USGS service
           }
-        } catch (e) { if (signal.aborted) break; failed++; }
+        } catch (e) { if (signal.aborted) break; failed++;if(e.name==='QuotaExceededError')quota=true; }
         done++; onProgress(done, failed);
       }
     }
     await Promise.all(Array.from({length: CONCURRENCY}, worker));
-    return {done, failed};
+    return {done, failed, quota};
   }
   function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
   // Inventory only this app scope; never create caches or fetch data while checking.
@@ -109,16 +109,22 @@
     const inventory = await readiness();
     const checklist = p.querySelector('.kt-off-readiness');
     if (checklist) checklist.replaceChildren(...readinessLines(inventory).map(text => el('li', text)));
-    const tiles = list.reduce((n, a) => n + (a.saved || 0), 0);
+    // Downloads can overlap, be retried or lose entries to browser eviction.
+    // Count the current unique cache entries rather than historical download totals.
+    const tiles = inventory.available ? inventory.tiles.toLocaleString(window.KampTrailI18n?.locale() || 'en-US') : t('Unknown');
     let usage = '';
     try { const est = await navigator.storage?.estimate?.(); if (est && est.usage) usage = t(" · about {0} MB used by this site", {"0":(Math.round(est.usage / 1048576))}); } catch {}
-    p.querySelector('.kt-off-status').textContent = list.length ? t("{0} saved {1}, {2} map tiles{3}", {"0":(list.length),"1":(t(list.length === 1 ? 'area' : 'areas')),"2":(tiles.toLocaleString(window.KampTrailI18n?.locale() || 'en-US')),"3":(usage)}) : t("No map areas saved yet.");
+    p.querySelector('.kt-off-status').textContent = list.length ? t("{0} saved {1}, {2} map tiles{3}", {"0":(list.length),"1":(t(list.length === 1 ? 'area' : 'areas')),"2":tiles,"3":(usage)}) : t("No map areas saved yet.");
     p.querySelector('.kt-off-delete').hidden = !list.length;
   }
   async function saveArea() {
-    if (st.running) return;
+    if (st.running || st.saving) return;
+    st.saving = true;
+    try {
+    if (!window.KampTrailSafety || await window.KampTrailSafety.request() !== true) return;
     if (!navigator.onLine) { window.showToast?.(t("Connect to the internet to save a map area."), 'error'); return; }
-    const pl = plan(st.map.getBounds(), st.map.getZoom());
+    const b = st.map.getBounds();
+    const pl = plan(b, st.map.getZoom());
     if (st.map.getZoom() < 8) { window.showToast?.(t("Zoom in to the area you will camp in (zoom 8 or closer), then save."), 'error'); return; }
     if (pl.tooMany) { window.showToast?.(t("That area needs more than {0} tiles. Zoom in and save a smaller area.", {"0":(MAX_TILES.toLocaleString(window.KampTrailI18n?.locale() || 'en-US'))}), 'error'); return; }
     const mb = Math.max(1, Math.round(pl.urls.length * AVG_KB / 1024));
@@ -128,16 +134,28 @@
     const bar = st.panel.querySelector('.kt-off-progress'), cancel = st.panel.querySelector('.kt-off-cancel'), btn = st.panel.querySelector('.kt-off-save');
     bar.hidden = false; cancel.hidden = false; btn.disabled = true; bar.max = pl.urls.length; bar.value = 0;
     cancel.onclick = () => controller.abort();
-    const b = st.map.getBounds();
     const res = await download(pl.urls, (d) => { bar.value = d; }, controller.signal);
     st.running = null; bar.hidden = true; cancel.hidden = true; btn.disabled = false;
     const saved = res.done - res.failed;
     if (saved > 0) {
-      const list = areas(); list.push({s: b.getSouth(), w: b.getWest(), n: b.getNorth(), e: b.getEast(), zmin: pl.zmin, zmax: pl.zmax, saved, at: new Date().toISOString().slice(0, 10)}); saveAreas(list);
+      const area = {s: b.getSouth(), w: b.getWest(), n: b.getNorth(), e: b.getEast(), zmin: pl.zmin, zmax: pl.zmax, saved, at: new Date().toISOString().slice(0, 10)};
+      const list = areas().filter(a => !['s','w','n','e','zmin','zmax'].every(key => a[key] === area[key]));
+      list.push(area); saveAreas(list);
     }
     render();
-    if (controller.signal.aborted) window.showToast?.(t("Stopped. {0} tiles were saved.", {"0":(saved.toLocaleString(window.KampTrailI18n?.locale() || 'en-US'))}));
+    if(res.quota)window.showToast?.(t("Device storage is full. Existing saved areas remain. Free space or choose a smaller area."),'error',9000);
+    else if (controller.signal.aborted) window.showToast?.(t("Stopped. {0} tiles were saved.", {"0":(saved.toLocaleString(window.KampTrailI18n?.locale() || 'en-US'))}));
     else window.showToast?.(res.failed ? t("Saved {0} tiles. {1} failed. Save again to retry the gaps.", {"0":(saved.toLocaleString(window.KampTrailI18n?.locale() || 'en-US')),"1":(res.failed)}) : t("Map area saved. Choose the Topo map to use it offline."), res.failed ? 'error' : 'info', 9000);
+    } catch { window.showToast?.(t('Could not save this map area. Please try again.'), 'error'); }
+    finally {
+      st.saving = false;
+      st.running = null;
+      if (st.panel) {
+        st.panel.querySelector('.kt-off-save').disabled = false;
+        st.panel.querySelector('.kt-off-progress').hidden = true;
+        st.panel.querySelector('.kt-off-cancel').hidden = true;
+      }
+    }
   }
   async function clearAll() {
     if (!confirm(t("Delete all saved map areas from this device?"))) return;
@@ -173,7 +191,7 @@
     };
     addEventListener('offline', nudge); nudge();
   }
-  const api = {version: '2.35.0', init, plan, cacheName, TOPO, readiness, readinessLines};
+  const api = {version: '2.51.0', init, plan, cacheName, TOPO, readiness, readinessLines};
   if (typeof window !== 'undefined') window.KampTrailOffline = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();

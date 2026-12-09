@@ -11,12 +11,13 @@
 
   function basemaps() {
     let errors = 0;
-    const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'});
+    const osm = L.tileLayer((window.KampTrailProviders?.tiles?.standard || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'), {maxZoom: 19, attribution: (window.KampTrailProviders?.attribution?.standard || '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>')});
+    let lastTileNotice=0;osm.on('tileerror',()=>{if(Date.now()-lastTileNotice>15000){lastTileNotice=Date.now();window.showToast?.(t('Standard map tiles are unavailable. Choose Topo or Satellite in Layers. Saved stops still work.'),'error');}});
     osm.on('tileerror', () => { if (++errors === 3 && navigator.onLine) window.showToast?.(t("Map imagery is temporarily unavailable. Campsite search, lists, and saved stops still work."), 'error'); });
     return {
       Standard: osm,
-      Topo: L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}', {maxNativeZoom: 16, maxZoom: 19, attribution: 'USGS The National Map'}),
-      Satellite: L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', {maxNativeZoom: 16, maxZoom: 19, attribution: 'USGS The National Map: orthoimagery'})
+      Topo: L.tileLayer((window.KampTrailProviders?.tiles?.topo || 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}'), {maxNativeZoom: 16, maxZoom: 19, attribution: (window.KampTrailProviders?.attribution?.topo || 'USGS The National Map')}),
+      Satellite: L.tileLayer((window.KampTrailProviders?.tiles?.satellite || 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}'), {maxNativeZoom: 16, maxZoom: 19, attribution: (window.KampTrailProviders?.attribution?.satellite || 'USGS The National Map: orthoimagery')})
     };
   }
   function landLayer() {
@@ -139,12 +140,13 @@
     const restAreas = window.KampTrailRestAreas?.init(map);
     const clearances = window.KampTrailClearances?.init(map);
     st.services = L.markerClusterGroup ? L.markerClusterGroup({maxClusterRadius: 40, showCoverageOnHover: false, chunkedLoading: false, iconCreateFunction: c => L.divIcon({className: 'kt-svc-cluster', html: `<span>${c.getChildCount()}</span>`, iconSize: [28, 28]})}) : L.layerGroup();
-    st.overlays = {'Public land (BLM, USFS, NPS)': land, [SERVICE_LAYER]: st.services, ...(restAreas?{'Official rest areas':restAreas}:{}), ...(clearances?{'Reported height tags (Rhode Island pilot)':clearances}:{}), 'USFS motor vehicle roads': roads, ...environment};
+    st.overlays = {'Public land (BLM, USFS, NPS)': land, [SERVICE_LAYER]: st.services, ...(restAreas?{'Official rest areas':restAreas}:{}), ...(clearances?{'Clearance candidates (OpenStreetMap)':clearances}:{}), 'USFS motor vehicle roads': roads, ...environment};
     st.landLegend = legendControl();
     serviceControl().addTo(map);
     let serviceTimer;
     map.on('moveend',()=>{st.serviceAbort?.abort();++st.serviceSequence;clearTimeout(serviceTimer);serviceTimer=setTimeout(()=>loadServices(),180);});
     const control = L.control.layers(Object.fromEntries(Object.entries(bases).map(([name,layer])=>[t(name),layer])), Object.fromEntries(Object.entries(st.overlays).map(([name,layer])=>[t(name),layer])), {position: 'topright', collapsed: true}).addTo(map);
+    window.KampTrailCoverage?.init(map, control);
     const container = control.getContainer();
     // Visual and keyboard order agree; hiding later panels never moves this picker.
     const corner = container.parentNode;
@@ -155,7 +157,9 @@
     map.on('baselayerchange', e => { st.base = Object.keys(bases).find(name=>bases[name]===e.layer) || st.base; const p = readPrefs(); p.base = st.base; writePrefs(p); });
     map.on('overlayadd overlayremove', e => {
       const on = e.type === 'overlayadd';
-      const p = readPrefs(); p.overlays = p.overlays || {}; p.overlays[Object.keys(st.overlays).find(name=>st.overlays[name]===e.layer) || e.name] = on; writePrefs(p);
+      if (!st.overnight) {
+        const p = readPrefs(); p.overlays = p.overlays || {}; p.overlays[Object.keys(st.overlays).find(name=>st.overlays[name]===e.layer) || e.name] = on; writePrefs(p);
+      }
       if (e.layer === land) { on ? st.landLegend.addTo(map) : st.landLegend.remove(); }
       if (e.layer === st.services) {
         if(on)map.attributionControl?.addAttribution(SERVICE_ATTRIBUTION);else map.attributionControl?.removeAttribution(SERVICE_ATTRIBUTION);
@@ -173,5 +177,16 @@
       openSpot(e.latlng);
     });
   }
-  window.KampTrailLayers = {version: '2.35.0', init, openSpot, loadServices, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
+  // Suspend optional overlays while the dedicated mode owns the displayed pins.
+  // Restore the visitor's layers without rewriting their device preferences.
+  function pauseOverlays(on) {
+    if (on && !st.overnight) {
+      st.overnight = Object.values(st.overlays).filter(layer => st.map.hasLayer(layer));
+      for (const layer of st.overnight) st.map.removeLayer(layer);
+    } else if (!on && st.overnight) {
+      for (const layer of st.overnight) st.map.addLayer(layer);
+      st.overnight = null;
+    }
+  }
+  window.KampTrailLayers = {pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.51.0', init, openSpot, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
 })();

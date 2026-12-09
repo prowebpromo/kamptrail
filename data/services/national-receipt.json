@@ -1,0 +1,1636 @@
+{
+  "aggregate": {
+    "version": 1,
+    "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+    "regions": [
+      "AK",
+      "AL",
+      "AR",
+      "AZ",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "FL",
+      "GA",
+      "HI",
+      "IA",
+      "ID",
+      "IL",
+      "IN",
+      "KS",
+      "KY",
+      "LA",
+      "MA",
+      "MD",
+      "ME",
+      "MI",
+      "MN",
+      "MO",
+      "MS",
+      "MT",
+      "NC",
+      "ND",
+      "NE",
+      "NH",
+      "NJ",
+      "NM",
+      "NV",
+      "NY",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VA",
+      "VT",
+      "WA",
+      "WI",
+      "WV",
+      "WY"
+    ],
+    "national_complete": true,
+    "snapshot_id": "de709741e730d07d5208e12a",
+    "total": 255234,
+    "shards": 1141,
+    "manifest_bytes": 350725,
+    "manifest_sha256": "b980ec9aafc8a43cbf54d13dd3761d3fdf52c88d331cc19661f9f2dad8b9c461",
+    "source_files": {
+      "sources/AK.json": "8102b2569f75bd4fea1086f77300366d87caf423228f3ea2a86e9be9b8672362",
+      "sources/AL.json": "ca408bc742aeccda777f45d85601d85e836bd390adc149671e11d95770f0baaa",
+      "sources/AR.json": "b00ff76bccaee1ef54042ce7d92d812d545f22cec91ed5fdb09c4f890c426c9d",
+      "sources/AZ.json": "e03a5212bf10d7fc4e794d2241c21eb6882fee7ad45efc7f221f0229584ff18e",
+      "sources/CA.json": "247f9a5259d8b631a1797302867d84581840c988082f05f3c9ed68330adce98e",
+      "sources/CO.json": "0d40ab198d0e2dddff2ec669d25e5a31d1f0d2c3603c66ce30c8585e699f719c",
+      "sources/CT.json": "56402652330892a4cbea0528bfec624e384089718248f9f0ae304ead08af901b",
+      "sources/DE.json": "8257c6d14ef60ed1c01dbda0d49199f5b621d296ba050e7e6262e5e93a65a705",
+      "sources/FL.json": "876ce8a50c4238c7f56debcc1521bd7692ce41760e9ea7fdf8e4775ab81e79ac",
+      "sources/GA.json": "835215e89430d5a62e7e6c8002492f97ea18f55e251aca946bb4347465c1afc8",
+      "sources/HI.json": "3f973251cff1783b9979ad446ca9056b1e58fdd0495a7e4a60e0fb2daca3a979",
+      "sources/IA.json": "ec750883cde44479deb4e8551e4128fb7baa687a9caf81dbaf6492ada48bdaa0",
+      "sources/ID.json": "448221ba25dbc655b645b00eebb3392f73653c636e7e0cff5718d914ea162aa4",
+      "sources/IL.json": "f04ba95bc7143391b4e33be60bffe8d290232a7dc5400ac577831b5c57dd7c3b",
+      "sources/IN.json": "cec6cfdf4316e7bc3e89992fa0ece39c21e0699d4437d8bf75090d1a18935758",
+      "sources/KS.json": "385b65da966b5618f6b9b72e2b5f85354a5bd747a443afcd5626459910d80c18",
+      "sources/KY.json": "5f180b9f3729bc639e0bc66d0df6a364f31397f84285a11c650e6de5fdea78eb",
+      "sources/LA.json": "e877b27e16b5b70f8ea601a45cb90ea228492b93ac2449083691f6aebe1e7bd1",
+      "sources/MA.json": "d45eddfd277039a2a28bb7a5ce648a6a091847d7076c41c48705d9d7bbb7f7b1",
+      "sources/MD.json": "548ba9f8858d732a68eac1434379ec42c320b23ec816a82cd246b2b47111c651",
+      "sources/ME.json": "a57a57d23107ecc0f2d0f72dabe69ecfa01f2728cb659ec5b568be14595a8e52",
+      "sources/MI.json": "05304067aaa42e8050468578baafe66cd14709a956231993e0899ccfc02afa86",
+      "sources/MN.json": "b83b92aaca4937dfb882a25e1203249f3b25e5253b464be7c21714ce1f6dc72d",
+      "sources/MO.json": "354d8a27d994184c68acab9b5f5a5043015be411683f4f7cbf2ca756b8578e53",
+      "sources/MS.json": "98412138799c1bf481a86d73af7e05cb74deaf9c91d8b44eda6e249ecce8e741",
+      "sources/MT.json": "44c850d2cae02ac3b3ec1bd29478bb4eead1ce20b9412484673dadb304758000",
+      "sources/NC.json": "b020bbb45b76fd24628bcec4cca0936eca05d5b095564ff0fb9361361a742477",
+      "sources/ND.json": "9fd8adfea9aee4a12e9843a6d8d4c34885467550ff3007d981e9df47ffe3f408",
+      "sources/NE.json": "0249ad07c2915729a37685b6766a27c7eddbfdfef51db14bf78513ed139b79e8",
+      "sources/NH.json": "56c39d9b07e330621729a4716a5c0e5386c229b1da3289b8b767f54a59cb787a",
+      "sources/NJ.json": "e9b048a98f0c76f17d6574bb375f336927019ff8d38045f9508d0f67484190f5",
+      "sources/NM.json": "cf38cb95b74f53cabe3c200af97483f29eee32be3b59a818ce2a5e2caf8a563d",
+      "sources/NV.json": "d8d604f4d026836ad9776884e86bd286c30273d115e7ceedc7ff7734b2cd84e8",
+      "sources/NY.json": "a7c5bf4a0d91f3d96569872fc30f368a61e2de8ef25dc220259feeaef2856268",
+      "sources/OH.json": "bc135ac33d665ddcf951cd11c337a967cb9d8119358dd3bc272529f44c86477f",
+      "sources/OK.json": "4eeffc60268911cc128e2b12fd93aa78df6064be46c76a84304dccc40d1a79b7",
+      "sources/OR.json": "03e1fbfb4612d6e5ea22796670c45eb17f867dc7fb7f60f93f86d66bac3ca593",
+      "sources/PA.json": "1e38169ec385470fe68a6f39931775509185a730c8e04ea483332d3424558fe9",
+      "sources/RI.json": "c7bb0eca16498fabb3e6fbfbc73153340aebb3e73c257e5127ead44cc79456ae",
+      "sources/SC.json": "99db73d92f4d66234dc3893a4e20065a75b396e1511dc353f264676ec6e735e6",
+      "sources/SD.json": "e6c9d567dfae51703ec01f234d7ea198b96ad21f4b2a2d7b7b5c3a0c58d8bb82",
+      "sources/TN.json": "26a8fc68388e4ac4ff883f3a31a63ea63943af4f4f223e86c94351a5408ea72a",
+      "sources/TX.json": "a59074a7a6ca673f2c2dcf121b448a4666916bd4dc5022eeb5e66afd261b7fc6",
+      "sources/UT.json": "0668d36c8c9e7c39e678557d15e77df5ac165ea83b3f4da64b52f3fe33b3e455",
+      "sources/VA.json": "06de99e761fd673ff2f7f0e084273ef6079b9a19b02c065e9a923b42c542b1a2",
+      "sources/VT.json": "1a047d4c7b6c0b69764b33877cbe7535593b06245dc08067844ab38d61e816ac",
+      "sources/WA.json": "346b661c0579bc246f6e5440347d74d3db1e57f1a7ace4695e2909b2d56e405b",
+      "sources/WI.json": "35bd02cf548e603045e390af23f82b52dba44817fb172ccfdd1277ec72e14185",
+      "sources/WV.json": "d7e519ccd0074c5b696aaae78878a12ce6ce4e9786875eb7db94561188e11cf7",
+      "sources/WY.json": "a60f3c8a574f84a46e315fa3e6fec7a1975a05c27088a438a144d2d06477d28d",
+      "sources/legacy.json": "d966e545bd97f0483ee38d332dd2729677aec2c88295cc845894f831ffcf2c5f"
+    },
+    "state_receipts": {
+      "AK": {
+        "version": 1,
+        "region": "AK",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:16:43Z",
+        "runtime_seconds": 97.17,
+        "accepted": 872,
+        "hashes": {
+          "source.json": "8102b2569f75bd4fea1086f77300366d87caf423228f3ea2a86e9be9b8672362",
+          "report.json": "d524042dc43aedfe846470b127605668abc75be01d6039a12ac73cdde2b4a14b"
+        }
+      },
+      "AL": {
+        "version": 1,
+        "region": "AL",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:16:46Z",
+        "runtime_seconds": 100.624,
+        "accepted": 4179,
+        "hashes": {
+          "source.json": "ca408bc742aeccda777f45d85601d85e836bd390adc149671e11d95770f0baaa",
+          "report.json": "a78ab3a568596e7107f9a72734a6541ce5155270e3f6aaddcb3c5df6e2ce1727"
+        }
+      },
+      "AR": {
+        "version": 1,
+        "region": "AR",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:18:16Z",
+        "runtime_seconds": 65.177,
+        "accepted": 2500,
+        "hashes": {
+          "source.json": "b00ff76bccaee1ef54042ce7d92d812d545f22cec91ed5fdb09c4f890c426c9d",
+          "report.json": "3ff38b74a780de8c272c3edf790ca8fc752bacf6597d80524063fbcc17d1e0e0"
+        }
+      },
+      "AZ": {
+        "version": 1,
+        "region": "AZ",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:21:00Z",
+        "runtime_seconds": 214.324,
+        "accepted": 5220,
+        "hashes": {
+          "source.json": "e03a5212bf10d7fc4e794d2241c21eb6882fee7ad45efc7f221f0229584ff18e",
+          "report.json": "26c5561c4ac62698ef342f0f1ecfc175978739fcee6b90ecf61ccb76977effae"
+        }
+      },
+      "CA": {
+        "version": 1,
+        "region": "CA",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:32:20Z",
+        "runtime_seconds": 816.861,
+        "accepted": 21873,
+        "hashes": {
+          "source.json": "247f9a5259d8b631a1797302867d84581840c988082f05f3c9ed68330adce98e",
+          "report.json": "a87fa01e301d6b4f4823aaa3b8094e23a0b4b9581e5eb6174799e1ee55faafa4"
+        }
+      },
+      "CO": {
+        "version": 1,
+        "region": "CO",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:25:40Z",
+        "runtime_seconds": 251.449,
+        "accepted": 4788,
+        "hashes": {
+          "source.json": "0d40ab198d0e2dddff2ec669d25e5a31d1f0d2c3603c66ce30c8585e699f719c",
+          "report.json": "486424328ef5c3060681d643cece10ec597c607f676654a23a9d0be6977068df"
+        }
+      },
+      "CT": {
+        "version": 1,
+        "region": "CT",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:27:53Z",
+        "runtime_seconds": 101.943,
+        "accepted": 2424,
+        "hashes": {
+          "source.json": "56402652330892a4cbea0528bfec624e384089718248f9f0ae304ead08af901b",
+          "report.json": "fec96fa06601a6ea2d716d96e1768f4cf66e60fa33bfdc653b5936e814557ebd"
+        }
+      },
+      "DE": {
+        "version": 1,
+        "region": "DE",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:28:49Z",
+        "runtime_seconds": 22.566,
+        "accepted": 697,
+        "hashes": {
+          "source.json": "8257c6d14ef60ed1c01dbda0d49199f5b621d296ba050e7e6262e5e93a65a705",
+          "report.json": "30bf91fd5009e036be17f55f9aa69f9aab05a6307bdaf92a770f3d3373574c51"
+        }
+      },
+      "FL": {
+        "version": 1,
+        "region": "FL",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:37:13Z",
+        "runtime_seconds": 475.076,
+        "accepted": 13177,
+        "hashes": {
+          "source.json": "876ce8a50c4238c7f56debcc1521bd7692ce41760e9ea7fdf8e4775ab81e79ac",
+          "report.json": "69ed93665a1b9bda3cf7a58e6e51ae46af3bb74081cc119e21c4d550b6c86a29"
+        }
+      },
+      "GA": {
+        "version": 1,
+        "region": "GA",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:38:13Z",
+        "runtime_seconds": 324.865,
+        "accepted": 8686,
+        "hashes": {
+          "source.json": "835215e89430d5a62e7e6c8002492f97ea18f55e251aca946bb4347465c1afc8",
+          "report.json": "bebbd21536ec146666fb432aa29810beecc003fd6b30cdca2262269e9db210df"
+        }
+      },
+      "HI": {
+        "version": 1,
+        "region": "HI",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:36:47Z",
+        "runtime_seconds": 24.117,
+        "accepted": 932,
+        "hashes": {
+          "source.json": "3f973251cff1783b9979ad446ca9056b1e58fdd0495a7e4a60e0fb2daca3a979",
+          "report.json": "228ccb0e416e003c2a9acbcefb77995148d200ca8e023e6419d044482ff53b2c"
+        }
+      },
+      "IA": {
+        "version": 1,
+        "region": "IA",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:39:31Z",
+        "runtime_seconds": 68.026,
+        "accepted": 3399,
+        "hashes": {
+          "source.json": "ec750883cde44479deb4e8551e4128fb7baa687a9caf81dbaf6492ada48bdaa0",
+          "report.json": "1e2cc5f8f48c40a63fc9012747b4de7365e662b6d7089ca72610ff144c273466"
+        }
+      },
+      "ID": {
+        "version": 1,
+        "region": "ID",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:40:03Z",
+        "runtime_seconds": 83.742,
+        "accepted": 1749,
+        "hashes": {
+          "source.json": "448221ba25dbc655b645b00eebb3392f73653c636e7e0cff5718d914ea162aa4",
+          "report.json": "5f7e44f6a0553d652467d11c5fbf4589f561e5dbf26b9e30e9af6bd74bc84a85"
+        }
+      },
+      "IL": {
+        "version": 1,
+        "region": "IL",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:42:37Z",
+        "runtime_seconds": 161.559,
+        "accepted": 9123,
+        "hashes": {
+          "source.json": "f04ba95bc7143391b4e33be60bffe8d290232a7dc5400ac577831b5c57dd7c3b",
+          "report.json": "55502374e535be4af6dd82939f1666a747aeed2d06da4ca66dca62d8a1320392"
+        }
+      },
+      "IN": {
+        "version": 1,
+        "region": "IN",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:42:26Z",
+        "runtime_seconds": 112.088,
+        "accepted": 5353,
+        "hashes": {
+          "source.json": "cec6cfdf4316e7bc3e89992fa0ece39c21e0699d4437d8bf75090d1a18935758",
+          "report.json": "2e8d3eac27d7397c2cb8f2ea2794ee6d8027e845f840e209c1150e24350f2f38"
+        }
+      },
+      "KS": {
+        "version": 1,
+        "region": "KS",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:43:57Z",
+        "runtime_seconds": 62.772,
+        "accepted": 2623,
+        "hashes": {
+          "source.json": "385b65da966b5618f6b9b72e2b5f85354a5bd747a443afcd5626459910d80c18",
+          "report.json": "3998e9577d03b7fa64df7e94f3bf32b25675dff52f698cccf26a3b17a8f09ce1"
+        }
+      },
+      "KY": {
+        "version": 1,
+        "region": "KY",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:44:54Z",
+        "runtime_seconds": 107.535,
+        "accepted": 3404,
+        "hashes": {
+          "source.json": "5f180b9f3729bc639e0bc66d0df6a364f31397f84285a11c650e6de5fdea78eb",
+          "report.json": "35c462d7831d431c80b3f9dc23266a29e6eb54751e80df0c306b3248509144bf"
+        }
+      },
+      "LA": {
+        "version": 1,
+        "region": "LA",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:45:57Z",
+        "runtime_seconds": 86.675,
+        "accepted": 2911,
+        "hashes": {
+          "source.json": "e877b27e16b5b70f8ea601a45cb90ea228492b93ac2449083691f6aebe1e7bd1",
+          "report.json": "6502669c684d53353b5b8f91a0e588c1a7e392013a5d110173fa2ff18dbfe030"
+        }
+      },
+      "MA": {
+        "version": 1,
+        "region": "MA",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:48:52Z",
+        "runtime_seconds": 210.479,
+        "accepted": 4047,
+        "hashes": {
+          "source.json": "d45eddfd277039a2a28bb7a5ce648a6a091847d7076c41c48705d9d7bbb7f7b1",
+          "report.json": "0bbe529857012db6cb9b7bbec55c37b1ae3cde3f76ba5066a3319fd3fb7a5a2c"
+        }
+      },
+      "MD": {
+        "version": 1,
+        "region": "MD",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:49:45Z",
+        "runtime_seconds": 198.26,
+        "accepted": 4570,
+        "hashes": {
+          "source.json": "548ba9f8858d732a68eac1434379ec42c320b23ec816a82cd246b2b47111c651",
+          "report.json": "0af88f055b7e87158392fdaef8cb2a714ef4f668f653feff5f47962e3aa928ca"
+        }
+      },
+      "ME": {
+        "version": 1,
+        "region": "ME",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:50:35Z",
+        "runtime_seconds": 72.541,
+        "accepted": 1519,
+        "hashes": {
+          "source.json": "a57a57d23107ecc0f2d0f72dabe69ecfa01f2728cb659ec5b568be14595a8e52",
+          "report.json": "50031ded854473ee577f9daaf492403a0945a83395c7bad132c073d47f88a4c2"
+        }
+      },
+      "MI": {
+        "version": 1,
+        "region": "MI",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:52:18Z",
+        "runtime_seconds": 128.662,
+        "accepted": 11636,
+        "hashes": {
+          "source.json": "05304067aaa42e8050468578baafe66cd14709a956231993e0899ccfc02afa86",
+          "report.json": "35b91c2dca28eb2aaf766ba8beb0b7650633bb102f4fc62cb71243e76a598268"
+        }
+      },
+      "MN": {
+        "version": 1,
+        "region": "MN",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:54:10Z",
+        "runtime_seconds": 187.108,
+        "accepted": 4847,
+        "hashes": {
+          "source.json": "b83b92aaca4937dfb882a25e1203249f3b25e5253b464be7c21714ce1f6dc72d",
+          "report.json": "5d55e838c6a2c96d18802ec33f03e5ec246cfdbe44f03bfb178b20ff0c0468d3"
+        }
+      },
+      "MO": {
+        "version": 1,
+        "region": "MO",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:54:13Z",
+        "runtime_seconds": 87.255,
+        "accepted": 4691,
+        "hashes": {
+          "source.json": "354d8a27d994184c68acab9b5f5a5043015be411683f4f7cbf2ca756b8578e53",
+          "report.json": "2d071d56b1b047e52e9b4d56af3f7f79a22cdd6ef6415a90fd895c53c0769f5f"
+        }
+      },
+      "MS": {
+        "version": 1,
+        "region": "MS",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:55:31Z",
+        "runtime_seconds": 53.11,
+        "accepted": 2242,
+        "hashes": {
+          "source.json": "98412138799c1bf481a86d73af7e05cb74deaf9c91d8b44eda6e249ecce8e741",
+          "report.json": "a5e5d42c96cb5eb2872c2bd0a7518d1a17d49ebd5776951a636e65328d174b95"
+        }
+      },
+      "MT": {
+        "version": 1,
+        "region": "MT",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:55:43Z",
+        "runtime_seconds": 62.008,
+        "accepted": 1486,
+        "hashes": {
+          "source.json": "44c850d2cae02ac3b3ec1bd29478bb4eead1ce20b9412484673dadb304758000",
+          "report.json": "c172877fe750a4d9944ed6c4072988c5a3b6da6d7b6a3f7a1c186c830635c661"
+        }
+      },
+      "NC": {
+        "version": 1,
+        "region": "NC",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:58:52Z",
+        "runtime_seconds": 185.117,
+        "accepted": 8426,
+        "hashes": {
+          "source.json": "b020bbb45b76fd24628bcec4cca0936eca05d5b095564ff0fb9361361a742477",
+          "report.json": "b48dbc690a78233cf42b1654b1cc4b09354810776da3692cc69e32a142e5ce21"
+        }
+      },
+      "ND": {
+        "version": 1,
+        "region": "ND",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:57:15Z",
+        "runtime_seconds": 66.822,
+        "accepted": 825,
+        "hashes": {
+          "source.json": "9fd8adfea9aee4a12e9843a6d8d4c34885467550ff3007d981e9df47ffe3f408",
+          "report.json": "0ee3b03698368418755bf8dd08179ff35b842d3ff3040070a28e16b761f85292"
+        }
+      },
+      "NE": {
+        "version": 1,
+        "region": "NE",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:58:35Z",
+        "runtime_seconds": 52.479,
+        "accepted": 1971,
+        "hashes": {
+          "source.json": "0249ad07c2915729a37685b6766a27c7eddbfdfef51db14bf78513ed139b79e8",
+          "report.json": "0dea9b8bcc815297a02b998dc4c77de28707f8e3b3ab6f4b155c71cd32d039c5"
+        }
+      },
+      "NH": {
+        "version": 1,
+        "region": "NH",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T11:59:52Z",
+        "runtime_seconds": 45.584,
+        "accepted": 1645,
+        "hashes": {
+          "source.json": "56c39d9b07e330621729a4716a5c0e5386c229b1da3289b8b767f54a59cb787a",
+          "report.json": "a30dd5fd17ca03a5331df049af16d328b3f9f0d50dc806ce572a88105005ef04"
+        }
+      },
+      "NJ": {
+        "version": 1,
+        "region": "NJ",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:01:08Z",
+        "runtime_seconds": 103.254,
+        "accepted": 5318,
+        "hashes": {
+          "source.json": "e9b048a98f0c76f17d6574bb375f336927019ff8d38045f9508d0f67484190f5",
+          "report.json": "d4f5d375a42c38835ab2cd4384556f21c87225aa031c42f416bd712293e2744d"
+        }
+      },
+      "NM": {
+        "version": 1,
+        "region": "NM",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:01:41Z",
+        "runtime_seconds": 79.048,
+        "accepted": 2267,
+        "hashes": {
+          "source.json": "cf38cb95b74f53cabe3c200af97483f29eee32be3b59a818ce2a5e2caf8a563d",
+          "report.json": "a2c337171c8f6c58f8c99fdf15aee3bc63556bb28ab846b1564de96fde618c2e"
+        }
+      },
+      "NV": {
+        "version": 1,
+        "region": "NV",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:03:08Z",
+        "runtime_seconds": 90.28,
+        "accepted": 2432,
+        "hashes": {
+          "source.json": "d8d604f4d026836ad9776884e86bd286c30273d115e7ceedc7ff7734b2cd84e8",
+          "report.json": "31966859e2ea2cabc1960a40edb1c02e38208e585ec377896b11c9b138317a53"
+        }
+      },
+      "NY": {
+        "version": 1,
+        "region": "NY",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:17:32Z",
+        "runtime_seconds": 923.172,
+        "accepted": 13770,
+        "hashes": {
+          "source.json": "a7c5bf4a0d91f3d96569872fc30f368a61e2de8ef25dc220259feeaef2856268",
+          "report.json": "513eb19182195974f4309b25a0608d70d3ee4a587a704f5f344fa5f9231f8c6f"
+        }
+      },
+      "OH": {
+        "version": 1,
+        "region": "OH",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:07:12Z",
+        "runtime_seconds": 213.303,
+        "accepted": 9340,
+        "hashes": {
+          "source.json": "bc135ac33d665ddcf951cd11c337a967cb9d8119358dd3bc272529f44c86477f",
+          "report.json": "66597ba3f7071bf0be25d17f1169ef569ab7129b1f65f7ca379076ceb8f2795b"
+        }
+      },
+      "OK": {
+        "version": 1,
+        "region": "OK",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:09:51Z",
+        "runtime_seconds": 128.996,
+        "accepted": 3475,
+        "hashes": {
+          "source.json": "4eeffc60268911cc128e2b12fd93aa78df6064be46c76a84304dccc40d1a79b7",
+          "report.json": "f1a6d6003ead31e8906bd009832c9fe6267c303b4b4c4b2af3d169a043514914"
+        }
+      },
+      "OR": {
+        "version": 1,
+        "region": "OR",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:13:19Z",
+        "runtime_seconds": 176.291,
+        "accepted": 4003,
+        "hashes": {
+          "source.json": "03e1fbfb4612d6e5ea22796670c45eb17f867dc7fb7f60f93f86d66bac3ca593",
+          "report.json": "62014768f58d707e3bc06eed3ba98d42b3eecbedbed459cfd403a01cde2a8854"
+        }
+      },
+      "PA": {
+        "version": 1,
+        "region": "PA",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:17:50Z",
+        "runtime_seconds": 230.178,
+        "accepted": 9157,
+        "hashes": {
+          "source.json": "1e38169ec385470fe68a6f39931775509185a730c8e04ea483332d3424558fe9",
+          "report.json": "7725cacd8390aa7372cd0ecf1e5ef536736a98baa8797b652f5790e7c6ff96d9"
+        }
+      },
+      "RI": {
+        "version": 1,
+        "region": "RI",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:18:36Z",
+        "runtime_seconds": 35.087,
+        "accepted": 493,
+        "hashes": {
+          "source.json": "c7bb0eca16498fabb3e6fbfbc73153340aebb3e73c257e5127ead44cc79456ae",
+          "report.json": "ce0ae9f4397de0b331646d5b740bfb244f08ca646640335bed5e981f4efa0be0"
+        }
+      },
+      "SC": {
+        "version": 1,
+        "region": "SC",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:20:11Z",
+        "runtime_seconds": 113.113,
+        "accepted": 4894,
+        "hashes": {
+          "source.json": "99db73d92f4d66234dc3893a4e20065a75b396e1511dc353f264676ec6e735e6",
+          "report.json": "13919bb3bbf0beee89d475bbdbd5a1ff3175ea344e5d170820b6dade6255f8f6"
+        }
+      },
+      "SD": {
+        "version": 1,
+        "region": "SD",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:21:00Z",
+        "runtime_seconds": 116.93,
+        "accepted": 1380,
+        "hashes": {
+          "source.json": "e6c9d567dfae51703ec01f234d7ea198b96ad21f4b2a2d7b7b5c3a0c58d8bb82",
+          "report.json": "a6deeb575b7819c3b5895a584a062331419efb82d7bd0bdd3fdec4e9b46388e7"
+        }
+      },
+      "TN": {
+        "version": 1,
+        "region": "TN",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:26:29Z",
+        "runtime_seconds": 349.755,
+        "accepted": 5376,
+        "hashes": {
+          "source.json": "26a8fc68388e4ac4ff883f3a31a63ea63943af4f4f223e86c94351a5408ea72a",
+          "report.json": "30fabacd008a7f924836fab25a195b6c179312ec3c118f6a4cda4b81433828ef"
+        }
+      },
+      "TX": {
+        "version": 1,
+        "region": "TX",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:27:14Z",
+        "runtime_seconds": 341.015,
+        "accepted": 22710,
+        "hashes": {
+          "source.json": "a59074a7a6ca673f2c2dcf121b448a4666916bd4dc5022eeb5e66afd261b7fc6",
+          "report.json": "c28e5c4b87474c2b2e50fe766d12292483c7a6e8032c3ca954b8d3d131e23bf3"
+        }
+      },
+      "UT": {
+        "version": 1,
+        "region": "UT",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:29:38Z",
+        "runtime_seconds": 162.419,
+        "accepted": 2987,
+        "hashes": {
+          "source.json": "0668d36c8c9e7c39e678557d15e77df5ac165ea83b3f4da64b52f3fe33b3e455",
+          "report.json": "f5902f4f0f734a7f7eba2ab12516ec407bd718fa95ba0ace02e44198830fb3b4"
+        }
+      },
+      "VA": {
+        "version": 1,
+        "region": "VA",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:32:16Z",
+        "runtime_seconds": 274.963,
+        "accepted": 8456,
+        "hashes": {
+          "source.json": "06de99e761fd673ff2f7f0e084273ef6079b9a19b02c065e9a923b42c542b1a2",
+          "report.json": "1f1f1996bcba6b018b843e7ed54da76531e43a48fde0df9a895e5345d22fb532"
+        }
+      },
+      "VT": {
+        "version": 1,
+        "region": "VT",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:30:42Z",
+        "runtime_seconds": 35.98,
+        "accepted": 1032,
+        "hashes": {
+          "source.json": "1a047d4c7b6c0b69764b33877cbe7535593b06245dc08067844ab38d61e816ac",
+          "report.json": "3abd8705d01202f33b23f9bd4b98d79d53b929e7742f4b261f16e8cc669d91f7"
+        }
+      },
+      "WA": {
+        "version": 1,
+        "region": "WA",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:33:59Z",
+        "runtime_seconds": 168.804,
+        "accepted": 7456,
+        "hashes": {
+          "source.json": "346b661c0579bc246f6e5440347d74d3db1e57f1a7ace4695e2909b2d56e405b",
+          "report.json": "db02850524633635add3b63835a097c68c259f2529a645d2d35e4e06a87d0364"
+        }
+      },
+      "WI": {
+        "version": 1,
+        "region": "WI",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:34:46Z",
+        "runtime_seconds": 121.368,
+        "accepted": 6031,
+        "hashes": {
+          "source.json": "35bd02cf548e603045e390af23f82b52dba44817fb172ccfdd1277ec72e14185",
+          "report.json": "71592a2de844937b0b057afe4f1090977f24cabd71023da3b6e45949c9c53034"
+        }
+      },
+      "WV": {
+        "version": 1,
+        "region": "WV",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:35:18Z",
+        "runtime_seconds": 50.598,
+        "accepted": 2067,
+        "hashes": {
+          "source.json": "d7e519ccd0074c5b696aaae78878a12ce6ce4e9786875eb7db94561188e11cf7",
+          "report.json": "394ff84786de35b2ea175db6ea9e5191f65dfb5c83f385717e885fa392466886"
+        }
+      },
+      "WY": {
+        "version": 1,
+        "region": "WY",
+        "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+        "registry_sha256": "7415f36abbd9fe35069ff9737e19a08058ae2419eac52cc7f9138acb0af06dee",
+        "finished_at": "2026-11-29T12:38:27Z",
+        "runtime_seconds": 37.389,
+        "accepted": 775,
+        "hashes": {
+          "source.json": "a60f3c8a574f84a46e315fa3e6fec7a1975a05c27088a438a144d2d06477d28d",
+          "report.json": "dc3ce49359f64fc9fbca719340048b0ad442156e14d4d3399d40167907ed2118"
+        }
+      }
+    }
+  },
+  "promotion": {
+    "batch": "46256246660-a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+    "source_commit": "a085bd16eb9b9b3681303f0f7c50cdf7d0699bfd",
+    "snapshot_id": "de709741e730d07d5208e12a",
+    "states": {
+      "AK": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/alaska-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:16:14Z",
+        "sha256": "adf37cb997055859b78d363c88ff035b053c445bb0e9dbd6f1470fbc553c625d",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "AL": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/alabama-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:16:27Z",
+        "sha256": "87ed38846c9f38925a5557af999c0ad61ab833a01657617a490b290e207f5fb8",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "AR": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/arkansas-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:17:58Z",
+        "sha256": "03c01d086c4bb5c8bce54c86fbb81f3cd0f9c809d202c7e880f35d655d986856",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "AZ": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/arizona-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:20:18Z",
+        "sha256": "f2bd5032177591d4f458f49a9ecdc18b36b31d20c1123f87b8b680b5a4215f2e",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "CA": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/california-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:29:42Z",
+        "sha256": "6db0dadf70aec2486920233aa1b553839013fa0d89ae3a9ce84de2008c58cb70",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "CO": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/colorado-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:24:50Z",
+        "sha256": "36ec90afabe670d327565c60adf73681cb9fa403cd18567d6329e83c1e150648",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "CT": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/connecticut-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:27:31Z",
+        "sha256": "73fb0644a2ef0d230b9170a83f20d57d9b2ea53016bc62de1c6d3f6067232c8b",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "DE": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/delaware-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:28:40Z",
+        "sha256": "1a2181584bcd8c402ce652b3962eef4d7ae9a07a6f80ce27be278d94f4f2b2c1",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "FL": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/florida-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:35:45Z",
+        "sha256": "b51a1eefbae5ffdd96428433daed79632b81f31065fd71008676bbd7f9b57955",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "GA": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/georgia-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:37:18Z",
+        "sha256": "92b2f732ef9652bab231d6315fb0f4ed4e5e01c1a85703b5cfb636585e87a768",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "HI": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/hawaii-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:36:40Z",
+        "sha256": "954a8e9a7c12ece9e952018651a1bd2eb7d210f90e03b29e3ee2e56c3bcec8db",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "IA": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/iowa-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:39:07Z",
+        "sha256": "100170926c95cc83deec2a8d99201ebf6f7f3c89eb0592ae012561a85363c1c5",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "ID": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/idaho-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:39:49Z",
+        "sha256": "499e2479debfcd1b8c15a5b093064bea2700ced2717095dd53797da03890d948",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "IL": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/illinois-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:41:59Z",
+        "sha256": "9f52ff081ae652823a4bdd9621daaa642f00ac0aa2e0928d43e51fe78513ef21",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "IN": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/indiana-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:42:01Z",
+        "sha256": "d212a2ee0c67fbf5210e40abc464f90daefd7303306d3d89bc8d044127251d9f",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "KS": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/kansas-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:43:42Z",
+        "sha256": "bd7326a85359d887492601672abea71d9f4dcf129d540844136e13458060da46",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "KY": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/kentucky-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:44:29Z",
+        "sha256": "3b746017f2eca674350cb11318d54abfaaa001b619ef09dab5df4a719895220b",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "LA": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/louisiana-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:45:39Z",
+        "sha256": "37d7b23f68d9301f46bd3da4d3407b0d736f293567910c8fa61e9cd6c5ff1fb8",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "MA": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/massachusetts-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:48:21Z",
+        "sha256": "5f259374bc4befc592c1d35dced6f9ec2399187e83326d9b4d4b505b6ab78d00",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "MD": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/maryland-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:48:56Z",
+        "sha256": "e7fd93cb641bdc06cde4a3d3682c527823b4aa9648eb455740485c5236d2d80e",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "ME": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/maine-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:50:22Z",
+        "sha256": "bfbdf03b2f02708f815d6d3dca48aa44255b7dfc6c9338f63f6517dac44e0beb",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "MI": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/michigan-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:51:49Z",
+        "sha256": "85599156f45d6b18c85a34b3ba99231233e77517be876a737d1b76de3a7df1e2",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "MN": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/minnesota-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:53:27Z",
+        "sha256": "79fbd21a7849ea75d59db9382684674326364b66ba9bd59c6e979d6f4139c303",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "MO": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/missouri-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:53:42Z",
+        "sha256": "7bfc0580ad38c73d605a6ce5c2536650ac5402aeb4a65270e4e5bda11a33b406",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "MS": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/mississippi-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:55:15Z",
+        "sha256": "a8e0fb81f7355b45282f79ab5839cea9e2802bc98f9e026a2820178fa48d854d",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "MT": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/montana-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:55:26Z",
+        "sha256": "7bc7229b17e5cced14f1d516ac56ddaf1acde340fc30d029197d1e26b9f35bfc",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "NC": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/north-carolina-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:58:05Z",
+        "sha256": "481c836e6cfae95a4ea8c6b2abcc9fe5587915b85750934fb4530ccd6dcf73c6",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "ND": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/north-dakota-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:57:06Z",
+        "sha256": "03b2f065f906ee1064d5ebdea379521145007416bd62e00e7b42e94908ef7785",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "NE": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/nebraska-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:58:19Z",
+        "sha256": "0ca5b0d7def93a37b642ab6ed318e4c72d19e7d4141c5870bfd9ef680ac0bf15",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "NH": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/new-hampshire-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T11:59:38Z",
+        "sha256": "571b304318a9d53d27c268c4b4d5497831ee4a92bb5152afdc1ae9a85aedae37",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "NJ": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/new-jersey-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:00:45Z",
+        "sha256": "6b95a82fabbeb990b9780e38b07f789b3392360a735ac5e5200b83bdf8baf28f",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "NM": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/new-mexico-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:01:20Z",
+        "sha256": "c00bf044a26fbc89b91f49fdc807d8cbbdf941a8409a487cfa32b9a712180404",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "NV": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/nevada-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:02:47Z",
+        "sha256": "776557be64662b72c57d24f6d6335b14067d9e79496903ecc2c3273cb2194c09",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "NY": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:16:12Z",
+        "sha256": "e9da31454e54d42392430c2b3b390e4add976011c84ef5f8211e79aa991929e0",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "OH": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/ohio-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:06:31Z",
+        "sha256": "c42e32f7429db518cce7426107e9bbb038af4b446c2d449065a92d6466afea34",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "OK": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/oklahoma-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:09:29Z",
+        "sha256": "020ae7535d476c4fdbc085e05668ad14674ccbe45c62dff2bfa60c0fc701163d",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "OR": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/oregon-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:12:41Z",
+        "sha256": "4287fc9d5b76a97b8d3b4f39198ee6483ea8fded1c9b8de5e2d48224e0aebd42",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "PA": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/pennsylvania-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:17:06Z",
+        "sha256": "b5b4d684f493e2176bd597c16b7911f166a9c95270cb58ac31da4de1aa081fc4",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "RI": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/rhode-island-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:18:28Z",
+        "sha256": "4eacbf23e9641d2115e2dda5d292783a15fcaca232bffcf451b3d6e44281c55f",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "SC": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/south-carolina-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:19:35Z",
+        "sha256": "c5d6e221eb86eae14efb10b88a7595201003b686f5b0b16387b3d507e6f1bdbe",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "SD": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/south-dakota-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:20:50Z",
+        "sha256": "a44bac2e2b334f905c4ec8e2012b1a0755257f4ddff1d4d9bda76d4e759b1188",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "TN": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/tennessee-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:25:52Z",
+        "sha256": "5b9505b65610b32f9ad05f04c1138115f0aa546253c1c67ac862ea09793f5726",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "TX": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/texas-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:25:44Z",
+        "sha256": "1f523a6e2f93f13768674d6fd1b5a3a53e3967947a517b47f38f76388f42e3b4",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "UT": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/utah-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:29:13Z",
+        "sha256": "42c09fb5c3b4d9db1631314b1185817ed0948423d74b6876c7953206cf54e05c",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "VA": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/virginia-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:31:32Z",
+        "sha256": "bc8e9ffca782ef6974416dbbb04944f1b2d12ac8a27b1109dcedab0ffa7edf98",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "VT": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/vermont-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:30:36Z",
+        "sha256": "482b9fdd6624dc006335cecf0b4c2a8a4758ca393bb082bfa803897231a15c60",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "WA": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/washington-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:32:58Z",
+        "sha256": "203b024b35ed54586f206487ce4e82d998b9f3b9a7edc007eb956bbedd14811a",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "WI": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/wisconsin-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:34:12Z",
+        "sha256": "2321eae344ac6f2f2b9804a724b57bf48529298fb22bf17534811549f3b59a48",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "WV": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/west-virginia-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:35:00Z",
+        "sha256": "0b710ea9315c5c697b0a482e9e09d65fd949d18f834603546dd801b0a04859ec",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      },
+      "WY": {
+        "kind": "geofabrik",
+        "url": "https://download.geofabrik.de/north-america/us/wyoming-latest.osm.pbf",
+        "extract_timestamp": "2026-11-28T21:20:38Z",
+        "retrieved_at": "2026-11-29T12:38:15Z",
+        "sha256": "e40711861ecbb0d199537b301f95c9b010a258619dcdce0203395df46404c2f8",
+        "license": "ODbL-1.0",
+        "categories": [
+          "dump",
+          "water",
+          "lpg",
+          "showers",
+          "laundry",
+          "groceries",
+          "fuel"
+        ]
+      }
+    },
+    "identities": 255234,
+    "shards": 1141,
+    "manifest_bytes": 350725,
+    "oldest_extract": "2026-11-28T21:20:38Z",
+    "newest_extract": "2026-11-28T21:20:38Z",
+    "legacy_exact_identities": {
+      "also_in_state_extracts": 4521,
+      "absent_from_complete_state_extracts": 11,
+      "selected_legacy_rows": 0
+    }
+  }
+}

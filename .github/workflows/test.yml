@@ -14,7 +14,9 @@ permissions:
   contents: read
 jobs:
   regression:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    env:
+      CHROMIUM_PATH: /usr/bin/google-chrome
     services:
       mysql:
         image: mysql:8.0
@@ -28,16 +30,17 @@ jobs:
           --health-interval=10s
           --health-timeout=5s
           --health-retries=10
-    timeout-minutes: 25
+    # Full browser coverage takes about 20 minutes; allow setup and packaging too.
+    timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.ref || github.sha }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.11'
       - run: npm ci
@@ -60,15 +63,18 @@ jobs:
         env:
           KT_MYSQL_CONTAINER: ${{ job.services.mysql.id }}
       - run: npm run test:python
-      - run: npx playwright install --with-deps chromium
+      - name: Verify runner Chrome
+        run: |
+          test -x /usr/bin/google-chrome
+          /usr/bin/google-chrome --version
       - run: npm run build:search
       - run: npm run test:browser
       - run: npm run build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: kamptrail-static
           path: dist/kamptrail
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         if: failure()
         with:
           name: browser-test-report
