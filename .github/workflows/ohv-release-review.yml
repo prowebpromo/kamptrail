@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v7.0.1
         with:
-          ref: 'a5d33d67f052f269115fc837a405a594703063a7'
+          ref: 'c64174117a91fea5ffbc155ffafd2d79a99a8b11'
           path: verification
           sparse-checkout: scripts/acceptance
           persist-credentials: false
