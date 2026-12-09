@@ -1,0 +1,73 @@
+name: Check phone-width campground popup
+on:
+  push:
+    branches: [qa/ohv-phase-a-browser-evidence]
+    paths: ['.github/workflows/ohv-review-popup-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  trace:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          run-id: 48405937088
+          artifact-ids: 16337714927
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Read the failed popup interaction
+        shell: python
+        run: |
+          import json, pathlib, zipfile
+          root = pathlib.Path('evidence')
+          for t in root.rglob('error-context.md'):
+              print('Error context:', t.name)
+              data = t.read_text().splitlines()
+              for i, l in enumerate(data):
+                  if any(k in l.lower() for k in ('close popup', 'sand flats', 'zoom in', 'offline maps')):
+                      print(l[:250])
+          for t in root.rglob('trace.zip'):
+              print('Trace:', t.parent.name)
+              with zipfile.ZipFile(t) as z:
+                  for name in z.namelist():
+                      if not name.endswith('.trace'): continue
+                      events = [json.loads(l) for l in z.read(name).splitlines() if l.strip()]
+                      actions = [e for e in events if e.get('type') in ('before','after','input','log')]
+                      for e in actions[-84:]:
+                          vals = {k:e[k] for k in ('type','apiName','method','callId','point','inputSnapshot','afterSnapshot','message','title') if k in e}
+                          if e.get('params',{}).get('selector'):
+                              vals['selector'] = e['params']['selector']
+                          print(json.dumps(vals)[:650])
+                      snaps = [e.get('snapshot',{}) for e in events if e.get('type')=='frame-snapshot']
+                      for x in snaps[-8:]:
+                          markup = str(x.get('html',''))
+                          print('snapshot', x.get('snapshotName'),x.get('viewport'), 'targets:', [(t,markup.count(t)) for t in ('leaflet-popup-close-button','leaflet-zoom-anim','leaflet-pan-anim','kt-site-popup','kt-trail-popup')])
+  repeats:
+    strategy:
+      fail-fast: false
+      matrix:
+        revision: [dd288dbe2797ecd0de2f30aa0845593957adee37, a1da719047451e787aedf86d0e1eaab9357edba7]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ matrix.revision }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - name: Install dependencies and build the search index
+        run: |
+          npm ci
+          npm run build:search
+      - name: Repeat the same phone case eight times with no retries
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: npx playwright test tests/browser/trails.spec.js --grep 'phone.*defaults off despite saved true' --repeat-each=8 --retries=0 --workers=1
+      - if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: popup-traces-${{ matrix.revision }}
+          path: test-results/
