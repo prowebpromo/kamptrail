@@ -2,13 +2,6 @@ name: Verify direct hiking browser access
 on:
   push:
     branches: [feature/hiking-trails-near-campgrounds-2026-12-07]
-    paths:
-      - .github/workflows/verify-hiking-browser.yml
-      - scripts/acceptance/hiking-live-browser.js
-      - scripts/acceptance/hiking-phone-smoke.js
-      - scripts/acceptance/hiking-phone-server.js
-      - scripts/acceptance/hiking-phone.html
-      - scripts/acceptance/hiking-phone.js
 permissions:
   contents: read
 jobs:
@@ -34,5 +27,7 @@ jobs:
         if: always()
         with:
           name: direct-usgs-browser-evidence
-          path: docs/hiking/evidence/direct-browser-2026-12-08
+          path: |
+            test-results/hiking-live-browser/
+            docs/hiking/evidence/direct-browser-2026-12-08/phone-harness-smoke.json
           if-no-files-found: error
