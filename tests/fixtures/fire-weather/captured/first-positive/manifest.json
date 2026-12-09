@@ -1,0 +1,101 @@
+{
+ "captured_by": "scripts/capture_fire_weather_fixtures.py",
+ "user_agent": "KampTrail fire-weather fixture capture (https://kamptrail.com)",
+ "window": {
+  "start": "2026-12-02T10:47:41Z",
+  "end": "2026-12-09T10:47:41Z",
+  "days": 7
+ },
+ "files": [
+  {
+   "file": "alerts/red-flag-warning-p1.json",
+   "kind": "nws-alerts",
+   "event": "Red Flag Warning",
+   "url": "https://api.weather.gov/alerts?event=Red+Flag+Warning&start=2026-12-02T10%3A47%3A41Z&end=2026-12-09T10%3A47%3A41Z&limit=500",
+   "http_status": 200,
+   "retrieved_at": "2026-12-09T10:47:41Z",
+   "bytes": 36125,
+   "sha256": "f2fa785a35df3d7d5628286a0cc398790920b147de150dc46c4fd4ae24ef2937",
+   "feature_count": 7
+  },
+  {
+   "file": "alerts/red-flag-warning-p2.json",
+   "kind": "nws-alerts",
+   "event": "Red Flag Warning",
+   "url": "https://api.weather.gov/alerts?event%5B0%5D=Red%20Flag%20Warning&start=2026-12-02T10:47:41Z&end=2026-12-09T10:47:41Z&limit=500&cursor=eyJ0IjoxNzk2NTgzNjYwLCJpIjoidXJuOm9pZDoyLjQ5LjAuMS44NDAuMC4wZjAwOTY3MGNmOTZiMzdlNDVkM2E3NjFiMWMzN2IwYmUxMzBhMDE3LjAwMS4xIn0%3D",
+   "http_status": 200,
+   "retrieved_at": "2026-12-09T10:47:42Z",
+   "bytes": 279,
+   "sha256": "a7a32d4a059ec37f1d9f40e0da78e3f44f00af12efbb217d94f3a35ffad1a279",
+   "feature_count": 0
+  },
+  {
+   "file": "alerts/fire-weather-watch-p1.json",
+   "kind": "nws-alerts",
+   "event": "Fire Weather Watch",
+   "url": "https://api.weather.gov/alerts?event=Fire+Weather+Watch&start=2026-12-02T10%3A47%3A41Z&end=2026-12-09T10%3A47%3A41Z&limit=500",
+   "http_status": 200,
+   "retrieved_at": "2026-12-09T10:47:43Z",
+   "bytes": 9230,
+   "sha256": "04a0e3dbb316733882dad5826922a30d66732f51512b49460625a532cc7a1c21",
+   "feature_count": 2
+  },
+  {
+   "file": "alerts/fire-weather-watch-p2.json",
+   "kind": "nws-alerts",
+   "event": "Fire Weather Watch",
+   "url": "https://api.weather.gov/alerts?event%5B0%5D=Fire%20Weather%20Watch&start=2026-12-02T10:47:41Z&end=2026-12-09T10:47:41Z&limit=500&cursor=eyJ0IjoxNzk2MjM0NTgwLCJpIjoidXJuOm9pZDoyLjQ5LjAuMS44NDAuMC42Njc2N2NlYTY3OTFjOTkzNWJmNWFlMGViZWJiNDk2NGM5YmFkNWM5LjAwMS4xIn0%3D",
+   "http_status": 200,
+   "retrieved_at": "2026-12-09T10:47:45Z",
+   "bytes": 281,
+   "sha256": "9116b3f6610dbab86748add14aef7661130ac2af669435c9171b94b9fbb5b2e2",
+   "feature_count": 0
+  },
+  {
+   "file": "alerts/small-craft-advisory-p1.json",
+   "kind": "nws-alerts",
+   "event": "Small Craft Advisory",
+   "url": "https://api.weather.gov/alerts?event=Small+Craft+Advisory&start=2026-12-02T10%3A47%3A41Z&end=2026-12-09T10%3A47%3A41Z&limit=1",
+   "http_status": 200,
+   "retrieved_at": "2026-12-09T10:47:46Z",
+   "bytes": 4249,
+   "sha256": "d7c1baeeba9daef91a2b9a734eb16fe928d1ece76a92ad8fd2496cdd5808deaa",
+   "feature_count": 1
+  },
+  {
+   "file": "zones/fire_COZ214.json",
+   "kind": "nws-zone",
+   "url": "https://api.weather.gov/zones/fire/COZ214",
+   "http_status": 200,
+   "retrieved_at": "2026-12-09T10:47:47Z",
+   "bytes": 25822,
+   "sha256": "0c817bceedcf6afa179857150fad08f156002e91f0aac018715d8896591eec6b",
+   "cache_control": "public, max-age=2592000, s-maxage=604800",
+   "geometry_type": "Polygon"
+  },
+  {
+   "file": "zones/fire_CAZ281.json",
+   "kind": "nws-zone",
+   "url": "https://api.weather.gov/zones/fire/CAZ281",
+   "http_status": 200,
+   "retrieved_at": "2026-12-09T10:47:48Z",
+   "bytes": 7005,
+   "sha256": "8f0efc4c5a1bcd790377b4ba851a2d9bcd7adf9e46537bb584a1c3f72728fc89",
+   "cache_control": "public, max-age=2592000, s-maxage=604800",
+   "geometry_type": "Polygon"
+  },
+  {
+   "file": "zones/fire_NMZ104.json",
+   "kind": "nws-zone",
+   "url": "https://api.weather.gov/zones/fire/NMZ104",
+   "http_status": 200,
+   "retrieved_at": "2026-12-09T10:47:49Z",
+   "bytes": 61094,
+   "sha256": "9272cc7021d99f18bd421b25fc845b9faea6ff932cf3ea2a3032910bd3e788fd",
+   "cache_control": "public, max-age=1330850, s-maxage=604800",
+   "geometry_type": "Polygon"
+  }
+ ],
+ "fire_alert_features": 9,
+ "positive": true
+}

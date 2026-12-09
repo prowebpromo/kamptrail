@@ -229,7 +229,7 @@ footer{background:#fff;border-top:1px solid var(--c-border);padding:7px 16px;fon
 .kt-language small{display:none;position:absolute;top:100%;right:0;width:230px;padding:8px;background:#10281f;color:#fff;border:1px solid #73947b;z-index:1300;font-size:12px}.kt-language:focus-within small{display:block}
 @media(max-width:760px){header{position:relative}.brand{padding-right:95px}.brand span{display:none}.kt-language{position:absolute;right:12px;top:7px;width:85px}.kt-language select{width:100%;min-height:30px}.kt-language small{grid-column:auto}.app-intro .kt-language-scope{font-size:11px}}
 .land-guidance-list{font-size:14px;margin:10px 0;padding-left:22px}.land-guidance-list li{margin:10px 0}
-.kt-seasonal-values{white-space:pre-line;font-size:12px;line-height:1.6}.kt-seasonal-scores{margin:12px 0}.kt-seasonal-scores h4{margin:8px 0}
+.kt-seasonal-values,.kt-site-score-values{white-space:pre-line;font-size:12px;line-height:1.6;overflow-wrap:anywhere}.kt-seasonal-scores,.kt-site-scores{margin:12px 0}.kt-seasonal-scores h4,.kt-site-scores h4{margin:8px 0}
 
 .kt-review-video{margin:14px 0;padding:12px;border:1px solid var(--c-border);border-radius:8px}.kt-review-video h5{font-size:15px;margin:0 0 8px}.kt-review-video .btn{display:block;margin-top:12px}.kt-video-player{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;margin-top:12px}
 
@@ -242,6 +242,23 @@ footer{background:#fff;border-top:1px solid var(--c-border);padding:7px 16px;fon
 .kt-usfs-site[open] {max-height:280px;overflow:auto;overflow-wrap:anywhere;}
 .kt-usfs-site ul {padding-left:18px;}
 .kt-usfs-text {white-space:pre-line;}
+
+/* R12 fire-weather alerts. Own tokens and shapes, never the fire-perimeter or smoke colors. Warning is solid, watch is dashed. */
+:root{--firewx-warning:#b3261e;--firewx-watch:#7a4a00;--firewx-stroke:3;--firewx-opacity:.2;--firewx-gap:8px;--firewx-width:300px;--firewx-height:34dvh;--firewx-font:12px;--firewx-key:14px}
+.kt-firewx-control{max-width:min(var(--firewx-width),calc(100vw - var(--firewx-gap)*4));padding:var(--firewx-gap);background:var(--environment-bg);color:var(--c-text);border:1px solid var(--c-border);border-radius:var(--environment-radius);font-size:var(--firewx-font);line-height:1.5;margin-top:var(--firewx-gap)}
+.kt-firewx-control summary{font-weight:700;cursor:pointer}
+.kt-firewx-body{max-height:var(--firewx-height);overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.kt-firewx-body p{margin:var(--firewx-gap) 0}
+.kt-firewx-body .btn{margin:var(--firewx-gap) var(--firewx-gap) 0 0}
+.kt-firewx-alert{border-top:1px solid var(--c-border);padding:var(--firewx-gap) 0}
+.kt-firewx-alert h2{margin:0;font-size:1.1em}
+.kt-firewx-alert[data-kind=warning] h2{border-left:6px solid var(--firewx-warning);padding-left:var(--firewx-gap)}
+.kt-firewx-alert[data-kind=watch] h2{border-left:6px dashed var(--firewx-watch);padding-left:var(--firewx-gap)}
+.kt-firewx-stale,.kt-firewx-fixture{font-weight:700;padding:4px var(--firewx-gap);border:2px solid currentColor;border-radius:4px}
+.kt-firewx-stale{color:#7a4a00}.kt-firewx-fixture{color:#4a3b8c}
+.kt-firewx-failed{font-weight:600;margin:0 0 6px;color:#7a1f1f}
+.kt-firewx-key{list-style:none;padding:0;margin:var(--firewx-gap) 0}.kt-firewx-key li{display:flex;align-items:center;gap:var(--firewx-gap)}
+.kt-firewx-key i{width:var(--firewx-key);height:var(--firewx-key);display:inline-block;border:3px solid var(--firewx-warning)}.kt-firewx-key i.kt-firewx-key-watch{border:3px dashed var(--firewx-watch)}
 .kt-odbl{font-size:11px;line-height:1.35;color:#3d4f3a;overflow-wrap:anywhere}.kt-odbl a{color:#1d4f7a}
 .kt-clearance-control button{margin-right:.3rem}
 .kt-clearance-verdict{font-weight:700}.kt-clearance-conflict{color:#8f1d16}.kt-clearance-above{color:#1d4f7a}

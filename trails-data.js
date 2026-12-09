@@ -169,7 +169,7 @@
       clearTimeout(timer); signal?.removeEventListener('abort', externalAbort);
     }
   }
-  const api = {version: '2.51.0', SERVICE, query, load, filter, distance};
+  const api = {version: '2.53.0', SERVICE, query, load, filter, distance};
   root.KampTrailTrailData = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
