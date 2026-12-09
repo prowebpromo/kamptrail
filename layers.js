@@ -156,7 +156,22 @@
     if (corner && corner.firstChild !== container) corner.insertBefore(container, corner.firstChild);
     container.setAttribute('aria-label', t("Map layers"));
     const toggle = container.querySelector('.leaflet-control-layers-toggle');
-    if (toggle) { toggle.setAttribute('aria-label', t("Map layers")); toggle.title = t("Map layers"); toggle.setAttribute('role', 'button'); }
+    if (toggle) {
+      toggle.setAttribute('aria-label', t("Map layers"));
+      toggle.title = t("Map layers");
+      toggle.setAttribute('role', 'button');
+      const expanded = () => container.classList.contains('leaflet-control-layers-expanded');
+      const announceState = () => toggle.setAttribute('aria-expanded', String(expanded()));
+      announceState();
+      new MutationObserver(announceState).observe(container, {attributes: true, attributeFilter: ['class']});
+      container.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !expanded()) return;
+        event.preventDefault();
+        event.stopPropagation();
+        control.collapse();
+        toggle.focus({preventScroll: true});
+      });
+    }
     map.on('baselayerchange', e => { st.base = Object.keys(bases).find(name=>bases[name]===e.layer) || st.base; const p = readPrefs(); p.base = st.base; writePrefs(p); });
     map.on('overlayadd overlayremove', e => {
       const on = e.type === 'overlayadd';
