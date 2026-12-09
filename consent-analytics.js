@@ -148,5 +148,5 @@
       gtag('event',event,{...safe,send_to:measurementId});
     };
   }
-  return Object.freeze({version:'2.52.0',createAdapter,createGa4Transport,pageContext});
+  return Object.freeze({version:'2.53.0',createAdapter,createGa4Transport,pageContext});
 });

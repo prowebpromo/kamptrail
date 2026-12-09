@@ -1,0 +1,36 @@
+{
+ "captured_by": "curl from the release session, December 9, 2026, with the fixture capture User-Agent. Saved byte for byte.",
+ "user_agent": "KampTrail fire-weather fixture capture (https://kamptrail.com)",
+ "note": "The exact production query (KE_ALERTS with event and status) while a Red Flag Warning was active, plus the two fire zones it names. The three requests were made within one minute starting at retrieved_at.",
+ "positive": true,
+ "files": [
+  {
+   "file": "active.json",
+   "kind": "nws-alerts-active",
+   "url": "https://api.weather.gov/alerts/active?event=Red+Flag+Warning%2cFire+Weather+Watch&status=actual",
+   "http_status": 200,
+   "retrieved_at": "2026-12-09T10:48:34Z",
+   "bytes": 5863,
+   "sha256": "9fccb6e9e069480ba75c707f7ed61253f83dbd357f9d23fa384565fe2013f885",
+   "feature_count": 1
+  },
+  {
+   "file": "zones/fire_HIZ328.json",
+   "kind": "nws-zone",
+   "url": "https://api.weather.gov/zones/fire/HIZ328",
+   "http_status": 200,
+   "retrieved_at": "2026-12-09T10:48:34Z",
+   "bytes": 37701,
+   "sha256": "243774fab8045f992fecf86f9a585ab9d7094963ab0987fe46eceb08d7263fe4"
+  },
+  {
+   "file": "zones/fire_HIZ330.json",
+   "kind": "nws-zone",
+   "url": "https://api.weather.gov/zones/fire/HIZ330",
+   "http_status": 200,
+   "retrieved_at": "2026-12-09T10:48:34Z",
+   "bytes": 10564,
+   "sha256": "40edc4b278ce8aab91d64e695f4587ca5f53a31f78ad0928c2e222a20465dd2f"
+  }
+ ]
+}
