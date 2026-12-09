@@ -1,0 +1,36 @@
+{
+  "id": "ridb:266144",
+  "legacy_ids": [
+    "blm-facility:266144"
+  ],
+  "name": "Sand Flats Recreation Area Group Campsites",
+  "states": [
+    "UT"
+  ],
+  "lat": 38.5676972,
+  "lng": -109.5270972,
+  "m": {
+    "f": "unknown",
+    "t": "established",
+    "s": [
+      "toilet"
+    ],
+    "g": [
+      [
+        25,
+        0,
+        5
+      ],
+      [
+        30,
+        0,
+        1
+      ]
+    ],
+    "e": {
+      "m": 1341.790161133,
+      "k": "38.5676972,-109.5270972",
+      "d": "2026-10-30T01:58:25.706013Z"
+    }
+  }
+}

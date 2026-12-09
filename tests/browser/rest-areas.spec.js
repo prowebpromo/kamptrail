@@ -28,14 +28,24 @@ async function setup(page,context,{mobile=false,broken=false,policyBroken=false,
   await page.goto('/');await page.evaluate(()=>window.KampTrailMapLoader?.start());await page.waitForFunction(()=>window.KampTrailRestAreas&&window.map);
   return{calls,errors};
 }
-async function show(page,{keyboard=false}={}){
+async function show(page,{keyboard=false,touch=false}={}){
  await page.locator('#map').scrollIntoViewIfNeeded();
  const checkbox=page.getByLabel('Official rest areas',{exact:true});
- if(keyboard)await page.getByRole('button',{name:'Map layers',exact:true}).press('Enter');else await page.locator('.leaflet-control-layers').hover();
+ const opener=page.getByRole('button',{name:'Map layers',exact:true});
+ if(keyboard)await opener.press('Enter');
+ else if(touch)await opener.tap();
+ else await page.locator('.leaflet-control-layers').hover();
  await expect(page.locator('.leaflet-control-layers')).toHaveClass(/leaflet-control-layers-expanded/);
  // Leaflet suppresses clicks for one task while expanding the menu.
  await page.evaluate(()=>new Promise(resolve=>setTimeout(resolve,0)));
- if(keyboard){await checkbox.focus();await checkbox.press('Space');await expect(checkbox).toBeChecked();}else await checkbox.check();
+ if(keyboard){await checkbox.focus();await checkbox.press('Space');}
+ else if(touch)await checkbox.tap();
+ else await checkbox.check();
+ await expect(checkbox).toBeChecked();
+ if(touch){
+   await page.locator('#map').tap({position:{x:2,y:40}});
+   await expect(opener).toHaveAttribute('aria-expanded','false');
+ }
 }
 async function popup(page){await page.locator('#map').click({position:{x:2,y:40}});await page.evaluate(()=>map.eachLayer(l=>{if(l.ktRestAreaId)l.openPopup();}));return page.locator('.kt-rest-popup');}
 test('rest areas load only when requested, retain provenance, and never turn 24h parking into permission',async({page,context})=>{
@@ -63,7 +73,10 @@ test('state policy failure keeps sourced locations usable with explicit unknown 
 test('a second official region shows its own publisher, scoped policy and saved coordinate identity',async({page,context})=>{
   const {errors}=await setup(page,context,{regions:['TX','MT']});await show(page);await page.evaluate(()=>map.setView([47.3498,-110.8961],10));
   const c=page.locator('.kt-rest-control');await expect(c).toContainText('1 official rest-area location');await expect(c).toContainText('Coverage: Montana, Texas');
-  const p=await popup(page);await expect(p).toContainText(montana.records[0].name);await expect(p).toContainText('Montana Department of Transportation location list retrieved');
+  await page.getByTitle(montana.records[0].name,{exact:true}).click();
+  const p=page.locator('.kt-rest-popup');
+  await expect(p).toHaveAttribute('data-rest-area-id',montana.records[0].id);
+  await expect(p).toContainText(montana.records[0].name);await expect(p).toContainText('Montana Department of Transportation location list retrieved');
   await expect(p).toContainText('does not establish permission to park or sleep overnight');await expect(p).toContainText('overnight parking Allowed');await expect(p).toContainText('camping Prohibited');await expect(p).toContainText('Maximum stay: 12 hours');
   await expect(p.getByRole('link',{name:'Montana Department of Transportation place source',exact:true})).toHaveAttribute('href','https://mdt.mt.gov/travinfo/restarea.aspx');
   await p.getByRole('button',{name:'Save rest-area stop',exact:true}).click();const saved=await page.evaluate(()=>KampTrailTrip.getStops());expect(saved[0].feature.properties.id).toBe('spot:47.34980,-110.89610');expect(saved[0].feature.properties.source).toBe('Montana Department of Transportation');
@@ -92,7 +105,7 @@ for(const mobile of [false,true])test.describe(mobile?'mobile':'desktop',()=>{if
   await page.route('**/data/rest-areas/index.json',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({version:1,regions:['IN','NV','MT','TX'].map(region=>({region,file:region+'.json',records:1}))})}));
   await page.route('**/data/rest-areas/NV.json',async r=>{nvCalls++;if(nvCalls===1){held();await gate.catch(()=>{});return r.abort().catch(()=>{});}await retryGate;return r.fulfill({contentType:'application/json',body:JSON.stringify(nevada)});});
   try{
-  await show(page);await started;
+  await show(page,{touch:mobile});await started;
   // Move past the 20 second request deadline while Nevada is still held.
   await page.clock.fastForward(21000);
   const c=page.locator('.kt-rest-control');
