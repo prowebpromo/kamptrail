@@ -42,6 +42,10 @@ async function show(page,{keyboard=false,touch=false}={}){
  else if(touch)await checkbox.tap();
  else await checkbox.check();
  await expect(checkbox).toBeChecked();
+ if(touch){
+   await page.locator('#map').tap({position:{x:2,y:40}});
+   await expect(opener).toHaveAttribute('aria-expanded','false');
+ }
 }
 async function popup(page){await page.locator('#map').click({position:{x:2,y:40}});await page.evaluate(()=>map.eachLayer(l=>{if(l.ktRestAreaId)l.openPopup();}));return page.locator('.kt-rest-popup');}
 test('rest areas load only when requested, retain provenance, and never turn 24h parking into permission',async({page,context})=>{
