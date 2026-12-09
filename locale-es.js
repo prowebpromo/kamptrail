@@ -29,6 +29,7 @@
   "Publisher unreported": "Organismo no indicado",
   "Publisher unspecified": "Organismo sin especificar",
   "None mapped": "Ninguno cartografiado",
+  "1 mapped segment": "1 tramo cartografiado",
   "{count} mapped segments": "Tramos cartografiados: {count}",
   "{miles} mapped mi": "Millas cartografiadas: {miles}",
   "Publishers: {agencies}": "Organismos que publican los datos: {agencies}",

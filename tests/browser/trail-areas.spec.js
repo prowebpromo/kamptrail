@@ -56,14 +56,19 @@ test('trail areas stay off despite a saved enabled preference and moving the map
 
 test('trail areas show mapped segments and nearby camps with fee and dispersed filters', async ({page, context}) => {
   const {toggle, requests} = await openFixture(page, context);
+  const indexRequestsBeforeEnable = requests.filter(group => group === 'sharedIndex').length;
   await toggleLayer(page, toggle, false);
   const panel = page.locator('.kt-trail-areas');
   const options = panel.locator('.kt-trail-area-choice');
   await expect(options).toHaveCount(4);
+  await expect(panel.locator('.kt-trail-area-choice[aria-pressed="false"]')).toHaveCount(4);
+  await expect(panel.locator('.kt-trail-area-nearby')).toBeHidden();
+  await expect(panel.locator('.kt-trail-area-camp-name')).toHaveCount(0);
+  expect(requests.filter(group => group === 'sharedIndex')).toHaveLength(indexRequestsBeforeEnable);
   const chosen = options.filter({hasText: agency});
   await chosen.click();
   await expect(chosen).toHaveAttribute('aria-pressed', 'true');
-  await expect(chosen.locator('.kt-trail-segments')).toContainText(/\b1\b/);
+  await expect(chosen.locator('.kt-trail-segments')).toHaveText('1 mapped segment');
   await expect(chosen.locator('.kt-trail-miles')).toContainText(/\d/);
   await expect(chosen.locator('.kt-trail-agencies')).toContainText(agency);
   await expect(panel.locator('.kt-trail-difficulty')).toContainText('Not rated');
