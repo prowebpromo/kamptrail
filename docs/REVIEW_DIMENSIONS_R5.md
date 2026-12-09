@@ -61,7 +61,7 @@ A published review without a usable visit date reaches the discovery page as a g
 ### Out of scope here (packages B and C)
 
 - R6 filters: the filter panel keeps only the original three numeric score filters (`FILTER_SCORES`). Direction-aware crowds and fullness filters come in package B or C.
-- R7 seasonal display: the seasonal panel keeps showing the original three aspects (`SEASONAL_SCORES`). The API already returns seasonal sums for the new axes, honouring the confirmed season.
+- R7 seasonal display: the seasonal panel keeps showing the original three aspects (`SEASONAL_SCORES`). The API already returns seasonal sums for the new axes, honouring the confirmed season. Package B adds seasonal crowds and fullness on branch `feat/seasonal-crowds-fullness-r7`: see `docs/SEASONAL_CROWDS_FULLNESS_R7.md`.
 
 ## Files
 
