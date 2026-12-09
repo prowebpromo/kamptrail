@@ -20,6 +20,8 @@
   "carrier-coverage.js",
   "trails-data.js",
   "trails.js",
+  "ohv-data.js",
+  "ohv.js",
   "layers.js",
   "offline-maps.js",
   "contributions.js",
