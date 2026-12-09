@@ -3,7 +3,7 @@
 
   const VERSION = '2.52.0';
   const site = 'https://boondockorbust.com';
-  const hub = site + '/boondocking-guide/free-rv-parking-is-disappearing-fast-where-you-can-still-stay-overnight/#state-guides';
+  const hub = site + '/resources/overnight-rv-parking/#state-guides';
   const endpoint = site + '/wp-json/wp/v2/posts';
   const pageSize = 100;
 
