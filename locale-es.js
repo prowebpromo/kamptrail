@@ -31,7 +31,7 @@
   "Historical listing. Current status is unverified. Original source dates are shown when you view the record.": "Registro histórico. El estado actual no está verificado. Las fechas originales de la fuente aparecen al ver el registro.",
   "Saved location only. Current listing status could not yet be verified.": "Solo ubicación guardada. Aún no se ha podido verificar el estado actual del lugar.",
   "KampTrail map preview near Moab, Utah": "Vista previa del mapa de KampTrail cerca de Moab, Utah",
-  "See mapped hiking trails near a campground, check who manages the land, and save your stops.": "Consulta los senderos cartografiados cerca de un camping, comprueba quién gestiona el terreno y guarda tus paradas.",
+  "Find hiking trails near a campground, check land management and save your stops.": "Busca senderos cerca de un camping, mira quién gestiona el terreno y guarda tus paradas.",
   "Choose a state or search to start.": "Elige un estado o busca para empezar.",
   "A clearer view, a simpler start": "Una vista más clara y un comienzo más sencillo",
   "The homepage has a simpler photographic layout, organized map shortcuts and more readable guides. The map, saved stops and planning tools are unchanged.": "La página de inicio tiene un diseño fotográfico más sencillo, accesos al mapa organizados y guías más legibles. El mapa, las paradas guardadas y las herramientas de planificación no cambian.",
