@@ -1,0 +1,548 @@
+{
+  "commit": "a1da719047451e787aedf86d0e1eaab9357edba7",
+  "startedAt": "2026-12-09T21:11:00.119Z",
+  "appOrigin": "http://127.0.0.1:8872",
+  "transport": "Native browser CORS requests to official sources",
+  "trials": [
+    {
+      "campground": {
+        "id": "ridb:266144",
+        "name": "Sand Flats Recreation Area Group Campsites",
+        "lat": 38.5676972,
+        "lng": -109.5270972
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "radiusMiles": 2,
+      "expected": "positive",
+      "requests": [
+        {
+          "source": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/2",
+          "method": "GET",
+          "resourceType": "fetch"
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts/MapServer/7",
+          "method": "GET",
+          "resourceType": "fetch"
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/2",
+          "method": "GET",
+          "resourceType": "fetch"
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "method": "GET",
+          "resourceType": "fetch"
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "method": "GET",
+          "resourceType": "fetch"
+        }
+      ],
+      "responses": [
+        {
+          "source": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/2",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts/MapServer/7",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/2",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        }
+      ],
+      "screenshots": [
+        "before-1280.png",
+        "after-1280.png",
+        "campground-popup-1280.png"
+      ],
+      "screenshotTiles": {
+        "before-1280.png": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0
+        },
+        "after-1280.png": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0
+        },
+        "campground-popup-1280.png": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0
+        }
+      },
+      "passed": true,
+      "requestsBeforeEnable": 0,
+      "input": "desktop mouse",
+      "summary": "Within 2 miles · Trail segments: 13 · OHV area points: 0. Nearest mapped feature: 1.1 mi",
+      "sources": [
+        {
+          "source": "usfs-mvum",
+          "status": "ok",
+          "count": 0,
+          "nearestMiles": null,
+          "checkedAt": "2026-12-09T21:11:17.876Z",
+          "credit": "U.S. Forest Service",
+          "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/2",
+          "visibleText": "Forest Service MVUM trails\n\nMotorized trail segments: 0\n\nU.S. Forest Service · Checked 2026-12-09 UTC"
+        },
+        {
+          "source": "blm-ohv-area",
+          "status": "ok",
+          "count": 0,
+          "nearestMiles": null,
+          "checkedAt": "2026-12-09T21:11:18.124Z",
+          "credit": "Bureau of Land Management, Headquarters",
+          "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts/MapServer/7",
+          "visibleText": "BLM designated OHV areas\n\nDesignated area points: 0\n\nBureau of Land Management, Headquarters · Checked 2026-12-09 UTC"
+        },
+        {
+          "source": "blm-motorized",
+          "status": "ok",
+          "count": 0,
+          "nearestMiles": null,
+          "checkedAt": "2026-12-09T21:11:18.284Z",
+          "credit": "Bureau of Land Management, Headquarters",
+          "url": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/2",
+          "visibleText": "BLM public motorized trails\n\nMotorized trail segments: 0\n\nBureau of Land Management, Headquarters · Checked 2026-12-09 UTC"
+        },
+        {
+          "source": "blm-limited",
+          "status": "ok",
+          "count": 13,
+          "nearestMiles": 1.0664054286211666,
+          "checkedAt": "2026-12-09T21:11:18.461Z",
+          "credit": "Bureau of Land Management, Headquarters",
+          "url": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "visibleText": "BLM limited public motorized trails\n\nMotorized trail segments: 13 · Nearest: 1.1 mi\n\nBureau of Land Management, Headquarters · Checked 2026-12-09 UTC"
+        }
+      ],
+      "popup": {
+        "summary": "Within 2 miles · Trail segments: 13 · OHV area points: 0. Nearest mapped feature: 1.1 mi",
+        "sources": 4
+      }
+    },
+    {
+      "campground": {
+        "id": "ridb:266144",
+        "name": "Sand Flats Recreation Area Group Campsites",
+        "lat": 38.5676972,
+        "lng": -109.5270972
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "radiusMiles": 2,
+      "expected": "positive",
+      "requests": [
+        {
+          "source": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/2",
+          "method": "GET",
+          "resourceType": "fetch"
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts/MapServer/7",
+          "method": "GET",
+          "resourceType": "fetch"
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/2",
+          "method": "GET",
+          "resourceType": "fetch"
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "method": "GET",
+          "resourceType": "fetch"
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "method": "GET",
+          "resourceType": "fetch"
+        }
+      ],
+      "responses": [
+        {
+          "source": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/2",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts/MapServer/7",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/2",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        }
+      ],
+      "screenshots": [
+        "before-390.png",
+        "after-390.png",
+        "campground-popup-390.png"
+      ],
+      "screenshotTiles": {
+        "before-390.png": {
+          "total": 12,
+          "loaded": 12,
+          "pending": 0
+        },
+        "after-390.png": {
+          "total": 12,
+          "loaded": 12,
+          "pending": 0
+        },
+        "campground-popup-390.png": {
+          "total": 12,
+          "loaded": 12,
+          "pending": 0
+        }
+      },
+      "passed": true,
+      "requestsBeforeEnable": 0,
+      "input": "touch-only mobile-profile Chrome",
+      "summary": "Within 2 miles · Trail segments: 13 · OHV area points: 0. Nearest mapped feature: 1.1 mi",
+      "sources": [
+        {
+          "source": "usfs-mvum",
+          "status": "ok",
+          "count": 0,
+          "nearestMiles": null,
+          "checkedAt": "2026-12-09T21:11:21.736Z",
+          "credit": "U.S. Forest Service",
+          "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/2",
+          "visibleText": "Forest Service MVUM trails\n\nMotorized trail segments: 0\n\nU.S. Forest Service · Checked 2026-12-09 UTC"
+        },
+        {
+          "source": "blm-ohv-area",
+          "status": "ok",
+          "count": 0,
+          "nearestMiles": null,
+          "checkedAt": "2026-12-09T21:11:21.853Z",
+          "credit": "Bureau of Land Management, Headquarters",
+          "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts/MapServer/7",
+          "visibleText": "BLM designated OHV areas\n\nDesignated area points: 0\n\nBureau of Land Management, Headquarters · Checked 2026-12-09 UTC"
+        },
+        {
+          "source": "blm-motorized",
+          "status": "ok",
+          "count": 0,
+          "nearestMiles": null,
+          "checkedAt": "2026-12-09T21:11:21.877Z",
+          "credit": "Bureau of Land Management, Headquarters",
+          "url": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/2",
+          "visibleText": "BLM public motorized trails\n\nMotorized trail segments: 0\n\nBureau of Land Management, Headquarters · Checked 2026-12-09 UTC"
+        },
+        {
+          "source": "blm-limited",
+          "status": "ok",
+          "count": 13,
+          "nearestMiles": 1.0664054286211666,
+          "checkedAt": "2026-12-09T21:11:22.074Z",
+          "credit": "Bureau of Land Management, Headquarters",
+          "url": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "visibleText": "BLM limited public motorized trails\n\nMotorized trail segments: 13 · Nearest: 1.1 mi\n\nBureau of Land Management, Headquarters · Checked 2026-12-09 UTC"
+        }
+      ],
+      "popup": {
+        "summary": "Within 2 miles · Trail segments: 13 · OHV area points: 0. Nearest mapped feature: 1.1 mi",
+        "sources": 4
+      }
+    },
+    {
+      "campground": {
+        "id": "osm:way:227298735",
+        "name": "Upper Pines Campground",
+        "lat": 37.7357507,
+        "lng": -119.5630245
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "radiusMiles": 2,
+      "expected": "zero",
+      "requests": [
+        {
+          "source": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/2",
+          "method": "GET",
+          "resourceType": "fetch"
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts/MapServer/7",
+          "method": "GET",
+          "resourceType": "fetch"
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/2",
+          "method": "GET",
+          "resourceType": "fetch"
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "method": "GET",
+          "resourceType": "fetch"
+        }
+      ],
+      "responses": [
+        {
+          "source": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/2",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts/MapServer/7",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/2",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        }
+      ],
+      "screenshots": [],
+      "screenshotTiles": {},
+      "passed": true,
+      "requestsBeforeEnable": 0,
+      "input": "desktop mouse",
+      "summary": "Trail segments: 0 · OHV area points: 0. No designated routes or OHV area points mapped within 2 miles by these sources.",
+      "sources": [
+        {
+          "source": "usfs-mvum",
+          "status": "ok",
+          "count": 0,
+          "nearestMiles": null,
+          "checkedAt": "2026-12-09T21:11:27.290Z",
+          "credit": "U.S. Forest Service",
+          "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/2",
+          "visibleText": "Forest Service MVUM trails\n\nMotorized trail segments: 0\n\nU.S. Forest Service · Checked 2026-12-09 UTC"
+        },
+        {
+          "source": "blm-ohv-area",
+          "status": "ok",
+          "count": 0,
+          "nearestMiles": null,
+          "checkedAt": "2026-12-09T21:11:27.652Z",
+          "credit": "Bureau of Land Management, Headquarters",
+          "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts/MapServer/7",
+          "visibleText": "BLM designated OHV areas\n\nDesignated area points: 0\n\nBureau of Land Management, Headquarters · Checked 2026-12-09 UTC"
+        },
+        {
+          "source": "blm-motorized",
+          "status": "ok",
+          "count": 0,
+          "nearestMiles": null,
+          "checkedAt": "2026-12-09T21:11:27.691Z",
+          "credit": "Bureau of Land Management, Headquarters",
+          "url": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/2",
+          "visibleText": "BLM public motorized trails\n\nMotorized trail segments: 0\n\nBureau of Land Management, Headquarters · Checked 2026-12-09 UTC"
+        },
+        {
+          "source": "blm-limited",
+          "status": "ok",
+          "count": 0,
+          "nearestMiles": null,
+          "checkedAt": "2026-12-09T21:11:27.626Z",
+          "credit": "Bureau of Land Management, Headquarters",
+          "url": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "visibleText": "BLM limited public motorized trails\n\nMotorized trail segments: 0\n\nBureau of Land Management, Headquarters · Checked 2026-12-09 UTC"
+        }
+      ],
+      "popup": {
+        "summary": "Trail segments: 0 · OHV area points: 0. No designated routes or OHV area points mapped within 2 miles by these sources.",
+        "sources": 4
+      }
+    },
+    {
+      "campground": {
+        "id": "osm:way:227298735",
+        "name": "Upper Pines Campground",
+        "lat": 37.7357507,
+        "lng": -119.5630245
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "radiusMiles": 2,
+      "expected": "zero",
+      "requests": [
+        {
+          "source": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/2",
+          "method": "GET",
+          "resourceType": "fetch"
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts/MapServer/7",
+          "method": "GET",
+          "resourceType": "fetch"
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/2",
+          "method": "GET",
+          "resourceType": "fetch"
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "method": "GET",
+          "resourceType": "fetch"
+        }
+      ],
+      "responses": [
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts/MapServer/7",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        },
+        {
+          "source": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/2",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        },
+        {
+          "source": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/2",
+          "status": 200,
+          "originSent": "http://127.0.0.1:8872",
+          "allowOrigin": "http://127.0.0.1:8872",
+          "fromWorker": false
+        }
+      ],
+      "screenshots": [],
+      "screenshotTiles": {},
+      "passed": true,
+      "requestsBeforeEnable": 0,
+      "input": "touch-only mobile-profile Chrome",
+      "summary": "Trail segments: 0 · OHV area points: 0. No designated routes or OHV area points mapped within 2 miles by these sources.",
+      "sources": [
+        {
+          "source": "usfs-mvum",
+          "status": "ok",
+          "count": 0,
+          "nearestMiles": null,
+          "checkedAt": "2026-12-09T21:11:33.220Z",
+          "credit": "U.S. Forest Service",
+          "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/2",
+          "visibleText": "Forest Service MVUM trails\n\nMotorized trail segments: 0\n\nU.S. Forest Service · Checked 2026-12-09 UTC"
+        },
+        {
+          "source": "blm-ohv-area",
+          "status": "ok",
+          "count": 0,
+          "nearestMiles": null,
+          "checkedAt": "2026-12-09T21:11:32.883Z",
+          "credit": "Bureau of Land Management, Headquarters",
+          "url": "https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts/MapServer/7",
+          "visibleText": "BLM designated OHV areas\n\nDesignated area points: 0\n\nBureau of Land Management, Headquarters · Checked 2026-12-09 UTC"
+        },
+        {
+          "source": "blm-motorized",
+          "status": "ok",
+          "count": 0,
+          "nearestMiles": null,
+          "checkedAt": "2026-12-09T21:11:33.011Z",
+          "credit": "Bureau of Land Management, Headquarters",
+          "url": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/2",
+          "visibleText": "BLM public motorized trails\n\nMotorized trail segments: 0\n\nBureau of Land Management, Headquarters · Checked 2026-12-09 UTC"
+        },
+        {
+          "source": "blm-limited",
+          "status": "ok",
+          "count": 0,
+          "nearestMiles": null,
+          "checkedAt": "2026-12-09T21:11:32.852Z",
+          "credit": "Bureau of Land Management, Headquarters",
+          "url": "https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/3",
+          "visibleText": "BLM limited public motorized trails\n\nMotorized trail segments: 0\n\nBureau of Land Management, Headquarters · Checked 2026-12-09 UTC"
+        }
+      ],
+      "popup": {
+        "summary": "Trail segments: 0 · OHV area points: 0. No designated routes or OHV area points mapped within 2 miles by these sources.",
+        "sources": 4
+      }
+    }
+  ],
+  "browser": "158.0.8127.88",
+  "baseCommit": "dd288dbe2797ecd0de2f30aa0845593957adee37",
+  "finishedAt": "2026-12-09T21:11:34.277Z",
+  "passed": true
+}
