@@ -1,7 +1,7 @@
 /* Dedicated overnight map. Each marker carries the evidence for that location. */
 (function (root) {
   'use strict';
-  const VERSION = '2.52.0';
+  const VERSION = '2.53.0';
   const disclaimer = 'A pin is a place to ask about, not permission to stay.';
   const kindNames = {casino: 'Casinos', 'truck-stop': 'Truck-stop chains', rest: 'Rest areas', dump: 'Dump stations'};
   let session;
