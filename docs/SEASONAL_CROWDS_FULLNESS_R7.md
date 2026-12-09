@@ -1,6 +1,6 @@
 # R7 package B: seasonal crowds and fullness
 
-Status: built on branch `feat/seasonal-crowds-fullness-r7` (PR #211) and folded into `feat/review-dimensions-r5` (PR #162) for release as 2.52.0 on December 9, 2026, with the owner's release approval of that date. No score change. R7 stays partial until deployed evidence meets the contract in `docs/replica/COMPLETION_CONTRACTS.md`.
+Status: built on branch `feat/seasonal-crowds-fullness-r7` (PR #211) and folded into `feat/review-dimensions-r5` (PR #162) for release as 2.52.0 on December 9, 2026, with the owner's release approval of that date. No score change. R7 stays partial until deployed evidence meets the contract in `docs/replica/COMPLETION_CONTRACTS.md`. Live on kamptrail.com since December 9, 2026: `docs/acceptance/2.52.0-live-2026-12-09.md` (38 of 38 checks, desktop and mobile).
 
 Built December 8, 2026, in an unattended session.
 

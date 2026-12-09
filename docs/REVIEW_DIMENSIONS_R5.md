@@ -1,7 +1,7 @@
 # Review dimensions (R5, package A)
 
 Contract: `docs/replica/COMPLETION_CONTRACTS.md`, R5, with the owner decisions of November 1, 2026.
-Version: 2.52.0, set December 9, 2026 after main 2.51.0 was merged in. Released together with R7 package B (`docs/SEASONAL_CROWDS_FULLNESS_R7.md`). Owner release approval: December 9, 2026.
+Version: 2.52.0, set December 9, 2026 after main 2.51.0 was merged in. Released together with R7 package B (`docs/SEASONAL_CROWDS_FULLNESS_R7.md`). Owner release approval: December 9, 2026. Live on kamptrail.com since December 9, 2026: `docs/acceptance/2.52.0-live-2026-12-09.md` (38 of 38 checks, desktop and mobile).
 
 ## What was added
 
