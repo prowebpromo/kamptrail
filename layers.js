@@ -149,8 +149,11 @@
     let serviceTimer;
     map.on('moveend',()=>{st.serviceAbort?.abort();++st.serviceSequence;clearTimeout(serviceTimer);serviceTimer=setTimeout(()=>loadServices(),180);});
     const control = L.control.layers(Object.fromEntries(Object.entries(bases).map(([name,layer])=>[t(name),layer])), Object.fromEntries(Object.entries(st.overlays).map(([name,layer])=>[t(name),layer])), {position: 'topright', collapsed: true}).addTo(map);
-    window.KampTrailCoverage?.init(map, control);
     const container = control.getContainer();
+    // Closing a popup can send a compatibility mouseover to the control beneath
+    // the finger. Touch-only screens open the picker with its own tap target.
+    if (matchMedia('(hover: none)').matches) L.DomEvent.off(container, 'mouseenter mouseleave');
+    window.KampTrailCoverage?.init(map, control);
     // Visual and keyboard order agree; hiding later panels never moves this picker.
     const corner = container.parentNode;
     if (corner && corner.firstChild !== container) corner.insertBefore(container, corner.firstChild);
