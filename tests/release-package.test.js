@@ -60,8 +60,11 @@ test('built release contains agency index dependencies and supports a custom-dom
   assert.equal(videos.length,3);
   for(const video of videos){assert.equal(video['@type'],'VideoObject');for(const key of ['name','description','thumbnailUrl','uploadDate','duration','embedUrl'])assert.ok(video[key],`VideoObject missing ${key}`);}
   for(const [,url]of howTo.matchAll(/(?:src|href)="([^"]+)"/g)){
-    if(/^(?:https?:|#|\.\/$)/.test(url))continue;
-    assert.ok(fs.existsSync(path.join(out,url)),`Missing how-to dependency: ${url}`);
+    if(/^https?:/.test(url))continue;
+    // A same-page anchor needs no file. A link to the app root (./ or ./#section) needs the packaged index.html.
+    const file=url.split('#')[0].split('?')[0].replace(/^\.\/$/,'index.html');
+    if(!file)continue;
+    assert.ok(fs.existsSync(path.join(out,file)),`Missing how-to dependency: ${url}`);
   }
   const permissionDir=path.join(out,'api','_data','permissions');
   assert.equal(fs.readFileSync(path.join(permissionDir,'.htaccess'),'utf8'),'Require all denied\n','Generated identity data must be denied over HTTP');

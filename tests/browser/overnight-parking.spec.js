@@ -50,6 +50,10 @@ test('rest-area and dump pins use the same disclaimer and live guide fallback', 
   await page.goto('/?mode=overnight-parking&state=TX');
   const filters = page.getByRole('group', {name:'Overnight parking filters'});
   await expect(filters).toBeVisible();
+  // The state entry starts a Leaflet zoom animation after opening these controls.
+  // A setView during that zoom can be ignored even with animate:false.
+  await expect(page.getByLabel('Jump to a state', {exact:true})).toHaveValue('TX');
+  await page.waitForFunction(() => map.getZoom() === 8 && !map._animatingZoom && !map._panAnim?._inProgress);
   await page.evaluate(({lat,lng}) => {
     // Inject one known dump after exercising the production service loader in its own suite.
     KampTrailServices.loadBounds = async () => ({
@@ -59,6 +63,9 @@ test('rest-area and dump pins use the same disclaimer and live guide fallback', 
     });
     map.setView([lat,lng], 12, {animate:false});
   }, {lat,lng});
+  await expect.poll(() => page.evaluate(({lat,lng}) =>
+    map.getZoom() === 12 && map.getCenter().distanceTo([lat,lng]) < 1 &&
+    map.getBounds().contains([lat,lng]), {lat,lng})).toBe(true);
   for (const [name, id] of [[rest.name, rest.id], ['Fixture dump station', 'osm:node:100']]) {
     await page.getByTitle(name,{exact:true}).click();
     const popup = page.locator('[data-overnight-id="' + id + '"]');

@@ -1,0 +1,25 @@
+{
+  "id": "osm:way:227298735",
+  "legacy_ids": [],
+  "name": "Upper Pines Campground",
+  "states": [
+    "CA",
+    "NV"
+  ],
+  "lat": 37.7357507,
+  "lng": -119.5630245,
+  "m": {
+    "f": "unknown",
+    "t": "established",
+    "a": [
+      "toilet",
+      "water",
+      "dump"
+    ],
+    "e": {
+      "m": 1218.395141602,
+      "k": "37.7357507,-119.5630245",
+      "d": "2026-10-29T23:41:29.839957Z"
+    }
+  }
+}

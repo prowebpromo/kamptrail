@@ -40,6 +40,7 @@
   }
 
   // Services use the same dated, spatially bounded loader as nearby and routes.
+  const TRAILS_LAYER = 'Hiking trails near campground';
   const SERVICE_LAYER = 'Services (7 categories)';
   const SERVICE_ATTRIBUTION='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
   function serviceIcon(kind) {
@@ -140,25 +141,44 @@
     const fireWeather = window.KampTrailFireWeather?.init(map);
     const restAreas = window.KampTrailRestAreas?.init(map);
     const clearances = window.KampTrailClearances?.init(map);
+    const trails = window.KampTrailTrails?.init(map);
     st.services = L.markerClusterGroup ? L.markerClusterGroup({maxClusterRadius: 40, showCoverageOnHover: false, chunkedLoading: false, iconCreateFunction: c => L.divIcon({className: 'kt-svc-cluster', html: `<span>${c.getChildCount()}</span>`, iconSize: [28, 28]})}) : L.layerGroup();
-    st.overlays = {'Public land (BLM, USFS, NPS)': land, [SERVICE_LAYER]: st.services, ...(restAreas?{'Official rest areas':restAreas}:{}), ...(clearances?{'Clearance candidates (OpenStreetMap)':clearances}:{}), 'USFS motor vehicle roads': roads, ...environment, ...fireWeather};
+    st.overlays = {'Public land (BLM, USFS, NPS)': land, [SERVICE_LAYER]: st.services, ...(restAreas?{'Official rest areas':restAreas}:{}), ...(clearances?{'Clearance candidates (OpenStreetMap)':clearances}:{}), 'USFS motor vehicle roads': roads, ...(trails?{[TRAILS_LAYER]:trails}:{}), ...environment, ...fireWeather};
     st.landLegend = legendControl();
     serviceControl().addTo(map);
     let serviceTimer;
     map.on('moveend',()=>{st.serviceAbort?.abort();++st.serviceSequence;clearTimeout(serviceTimer);serviceTimer=setTimeout(()=>loadServices(),180);});
     const control = L.control.layers(Object.fromEntries(Object.entries(bases).map(([name,layer])=>[t(name),layer])), Object.fromEntries(Object.entries(st.overlays).map(([name,layer])=>[t(name),layer])), {position: 'topright', collapsed: true}).addTo(map);
-    window.KampTrailCoverage?.init(map, control);
     const container = control.getContainer();
+    // Closing a popup can send a compatibility mouseover to the control beneath
+    // the finger. Touch-only screens open the picker with its own tap target.
+    if (matchMedia('(hover: none)').matches) L.DomEvent.off(container, 'mouseenter mouseleave');
+    window.KampTrailCoverage?.init(map, control);
     // Visual and keyboard order agree; hiding later panels never moves this picker.
     const corner = container.parentNode;
     if (corner && corner.firstChild !== container) corner.insertBefore(container, corner.firstChild);
     container.setAttribute('aria-label', t("Map layers"));
     const toggle = container.querySelector('.leaflet-control-layers-toggle');
-    if (toggle) { toggle.setAttribute('aria-label', t("Map layers")); toggle.title = t("Map layers"); toggle.setAttribute('role', 'button'); }
+    if (toggle) {
+      toggle.setAttribute('aria-label', t("Map layers"));
+      toggle.title = t("Map layers");
+      toggle.setAttribute('role', 'button');
+      const expanded = () => container.classList.contains('leaflet-control-layers-expanded');
+      const announceState = () => toggle.setAttribute('aria-expanded', String(expanded()));
+      announceState();
+      new MutationObserver(announceState).observe(container, {attributes: true, attributeFilter: ['class']});
+      container.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !expanded()) return;
+        event.preventDefault();
+        event.stopPropagation();
+        control.collapse();
+        toggle.focus({preventScroll: true});
+      });
+    }
     map.on('baselayerchange', e => { st.base = Object.keys(bases).find(name=>bases[name]===e.layer) || st.base; const p = readPrefs(); p.base = st.base; writePrefs(p); });
     map.on('overlayadd overlayremove', e => {
       const on = e.type === 'overlayadd';
-      if (!st.overnight) {
+      if (!st.overnight && e.layer !== trails) {
         const p = readPrefs(); p.overlays = p.overlays || {}; p.overlays[Object.keys(st.overlays).find(name=>st.overlays[name]===e.layer) || e.name] = on; writePrefs(p);
       }
       if (e.layer === land) { on ? st.landLegend.addTo(map) : st.landLegend.remove(); }
@@ -168,7 +188,7 @@
       }
     });
     if(prefs.overlays?.['RV services (dump, water, propane)']&&prefs.overlays[SERVICE_LAYER]===undefined)prefs.overlays[SERVICE_LAYER]=true;
-    Object.entries(prefs.overlays || {}).forEach(([name, on]) => { if (on && st.overlays[name]) st.overlays[name].addTo(map); });
+    Object.entries(prefs.overlays || {}).forEach(([name, on]) => { if (on && name !== TRAILS_LAYER && st.overlays[name]) st.overlays[name].addTo(map); });
     // Spot check: long-press or right-click anywhere. Single tap also works while public land is shown.
     map.on('mousedown touchstart', () => { st.popupOpenAtDown = !!map._popup && map.hasLayer(map._popup); });
     map.on('contextmenu', e => openSpot(e.latlng));
