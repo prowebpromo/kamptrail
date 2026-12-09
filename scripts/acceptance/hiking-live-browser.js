@@ -21,6 +21,14 @@ const creditURL = 'https://www.usgs.gov/national-digital-trails/how-access-or-vi
 const check = (ok, message) => { if (!ok) throw Error(message); };
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+function browserContext(browser, viewport) {
+  const touch = viewport.width === phone.width;
+  return browser.newContext({viewport, isMobile: touch, hasTouch: touch, deviceScaleFactor: 1, serviceWorkers: 'block'});
+}
+function activate(page, element, options) {
+  return page.viewportSize().width === phone.width ? element.tap(options) : element.click(options);
+}
+
 async function openCampground(page, origin, camp, compare) {
   if (compare) {
     await page.addInitScript(() => localStorage.setItem('kt_layers_v1', JSON.stringify({base: 'Topo'})));
@@ -28,7 +36,7 @@ async function openCampground(page, origin, camp, compare) {
   await page.goto(origin + '/#site=' + encodeURIComponent(camp.id), {waitUntil: 'domcontentloaded'});
   const popup = page.locator('.kt-site-popup[data-kt-place-id="' + camp.id + '"]');
   await popup.waitFor({state: 'visible', timeout: 45000});
-  await page.locator('.leaflet-popup').getByRole('button', {name: 'Close popup', exact: true}).click();
+  await activate(page, page.locator('.leaflet-popup').getByRole('button', {name: 'Close popup', exact: true}));
   await popup.waitFor({state: 'hidden'});
   await frameMap(page);
   if (compare) {
@@ -50,7 +58,7 @@ async function captureBase(browser, camp) {
   const sha = process.env.HIKING_BASELINE_SHA;
   check(/^http:\/\/127\.0\.0\.1:\d+$/.test(origin) && /^[0-9a-f]{40}$/.test(sha), 'Invalid local comparison checkout.');
   for (const viewport of [desktop, phone]) {
-    const context = await browser.newContext({viewport, serviceWorkers: 'block'});
+    const context = await browserContext(browser, viewport);
     try {
       const page = await context.newPage();
       await openCampground(page, origin, camp, true);
@@ -70,7 +78,7 @@ async function main() {
     appOrigin: ORIGIN, sourceHost: HOST,
     device: 'GitHub runner desktop browser. This is not a physical-phone test.',
     transport: 'Native browser fetch, normal CORS/web security, no routes, mocks, replay, relay or custom fetcher.',
-    activationScope: 'Public campsite share link, layer-picker checkbox, radius selector and Hide trails button. The phone-width run uses a desktop browser.',
+    activationScope: 'Public campsite share link, layer-picker checkbox, radius selector and Hide trails button. Mouse input at desktop width and touch input on mobile-profile Chrome; no physical phone is measured.',
     latencyDefinition: 'UI-state-ready latency plus two animation-frame opportunities. Includes automation/polling overhead; not a pure render benchmark or phone measurement.',
     trials: [], failures: []
   };
@@ -102,7 +110,7 @@ async function main() {
     for (const {key, viewport} of cases) {
       const meta = JSON.parse(await fs.readFile(path.join(ROOT, 'tests/fixtures/trails', key + '-meta.json'), 'utf8'));
       const camp = meta.campground;
-      const context = await browser.newContext({viewport, serviceWorkers: 'block'});
+      const context = await browserContext(browser, viewport);
       const page = await context.newPage();
       const requests = [], responses = [], errors = [], jobs = [];
       let phase = 'catalogue preparation';
@@ -160,19 +168,25 @@ async function main() {
           phase = radius === 5 ? 'layer activation for source transport' : 'radius change';
           if (radius === 5) {
             check(requestIndex === 0, 'Native source requested before enabling the layer.');
-            await picker.press('Enter');
+            phase = 'open the layer picker';
+            await activate(page, picker);
             await toggle.waitFor({state: 'visible'});
-            await toggle.press('Space');
+            check(await picker.getAttribute('aria-expanded') === 'true', 'Opened layer picker did not announce its state.');
+            phase = 'select hiking trails';
+            await activate(page, toggle);
             await page.waitForFunction(() => KampTrailTrails.getStatus().enabled);
             check(await toggle.isChecked(), 'Layer selector did not activate the trail layer.');
-            await page.keyboard.press('Escape');
+            phase = 'dismiss the layer picker';
+            if (await page.locator('.leaflet-control-layers-expanded').count()) {
+              await activate(page, page.locator('#map'), {position: {x: 2, y: 40}});
+            }
             await page.waitForFunction(() => !document.querySelector('.leaflet-control-layers-expanded'));
-            check(await picker.evaluate(button => document.activeElement === button), 'Escape did not return focus to the layer picker.');
+            check(await picker.getAttribute('aria-expanded') === 'false', 'Closed layer picker did not announce its state.');
             const details = page.locator('.kt-trails-control details');
-            if (!await details.evaluate(element => element.open)) await details.locator('summary').click();
+            if (!await details.evaluate(element => element.open)) await activate(page, details.locator('summary'));
           } else {
             const details = page.locator('.kt-trails-control details');
-            if (!await details.evaluate(element => element.open)) await details.locator('summary').click();
+            if (!await details.evaluate(element => element.open)) await activate(page, details.locator('summary'));
             await page.getByLabel('Trail search radius', {exact: true}).selectOption(String(radius));
           }
           phase = 'native source load at ' + radius + ' miles';
@@ -217,7 +231,7 @@ async function main() {
           state.panelCredit = await panelCredit.isVisible() && await panelCredit.getAttribute('href') === creditURL;
           check(state.listed === Math.min(30, state.count) && state.notRated === state.listed, 'Missing or unexpected trail difficulty.');
           check(state.mapCredit && state.panelCredit, 'Missing visible linked USGS credit.');
-          console.log(JSON.stringify({campground: actual.name, viewport, radius, rendered: state.count,
+          console.log(JSON.stringify({campground: actual.name, viewport, input: viewport.width === phone.width ? 'touch' : 'mouse', radius, rendered: state.count,
             listed: state.listed, notRated: state.notRated, mapCreditVisible: state.mapCredit, panelCreditVisible: state.panelCredit,
             offRequestsBeforeEnable,
             sourceStatus: records.map(row => row.status), uiStateReadyMs}));
@@ -233,16 +247,23 @@ async function main() {
           }
         }
         const details = page.locator('.kt-trails-control details');
-        if (!await details.evaluate(element => element.open)) await details.locator('summary').click();
+        if (!await details.evaluate(element => element.open)) await activate(page, details.locator('summary'));
         const beforeHide = requests.length;
-        await page.getByRole('button', {name: 'Hide trails', exact: true}).click();
+        await activate(page, page.getByRole('button', {name: 'Hide trails', exact: true}));
         const hidden = await page.evaluate(() => KampTrailTrails.getStatus());
         check(!hidden.enabled && hidden.count === 0 && requests.length === beforeHide && !await mapCredit.count() && !await page.locator('.kt-trails-control').count(), 'Hide did not remove trails and credit without new source requests.');
         check(errors.length === 0, 'JavaScript page errors: ' + errors.join('; '));
       } catch (error) {
-        const observed = await page.evaluate(() => window.KampTrailTrails?.getStatus() ?? null).catch(() => null);
+        const observed = await page.evaluate(() => {
+          const picker = document.querySelector('.leaflet-control-layers');
+          const active = document.activeElement;
+          const label = [...(picker?.querySelectorAll('label') ?? [])].find(item => item.textContent.trim() === 'Hiking trails near campground');
+          return {trails: window.KampTrailTrails?.getStatus(), checked: label?.querySelector('input')?.checked,
+            pickerExpanded: picker?.classList.contains('leaflet-control-layers-expanded'), focus: active?.outerHTML.slice(0, 220),
+            popup: document.querySelector('.leaflet-popup')?.className || null, width: innerWidth, height: innerHeight};
+        }).catch(() => null);
         report.failures.push({key, viewport, phase, message: error.message, stack: error.stack, observed, requests, responses, pageErrors: errors});
-        console.error(key + ' (' + phase + '): ' + error.message);
+        console.error(JSON.stringify({key, viewport, phase, message: error.message, stack: error.stack, observed, sourceRequests: requests.length}));
         await page.screenshot({path: path.join(OUT, key + '-' + viewport.width + '-failure.png')}).catch(() => {});
       } finally { await Promise.allSettled(jobs); await context.close(); }
     }
