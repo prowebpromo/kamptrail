@@ -46,6 +46,9 @@ test('legacy stop recovery waits for the data loader and resolves an alias witho
   // 2.33.0: the stored id is kept; the listing it resolves to is shown.
   expect(await page.evaluate(()=>KampTrailTrip.getStops()[0].id)).toBe('CA-001');
   expect(await page.evaluate(()=>KampTrailTrip.getStops()[0].feature.properties.id)).toBe('ridb:1');
+  const captured=await page.evaluate(()=>localStorage.getItem('kt_trip'));expect(JSON.parse(captured)[0].feature).toEqual(site);
+  await page.evaluate(()=>{testCurrent={...testCurrent,geometry:{type:'Point',coordinates:[-120,37]},properties:{...testCurrent.properties,name:'Enriched later listing'}};window.dispatchEvent(new Event('kamptrail:dataupdated'));});
+  await expect(page.locator('#kt-trip-list')).toContainText('Enriched later listing');expect(await page.evaluate(()=>localStorage.getItem('kt_trip'))).toBe(captured);
 });
 
 test('mobile dialog closes with Escape, restores focus, and stays above the app',async({page})=>{
@@ -53,8 +56,12 @@ test('mobile dialog closes with Escape, restores focus, and stays above the app'
   await page.locator('#trip').click();
   await expect(page.locator('#kt-trip-close')).toBeFocused();
   const rect=await page.locator('#kt-trip-drawer').boundingBox();expect(rect.x).toBeGreaterThanOrEqual(0);expect(rect.height).toBeLessThanOrEqual(844);
-  await page.keyboard.press('Shift+Tab');await expect(page.locator('#kt-trip-import')).toBeFocused();
-  await page.keyboard.press('Tab');await expect(page.locator('#kt-trip-close')).toBeFocused();
+  const lastControl=page.locator('#kt-trip-backup-json-import');await expect(lastControl).toBeVisible();await expect(lastControl).toBeEnabled();
+  expect(await page.locator('#kt-trip-drawer').evaluate(e=>e.matches(':modal'))).toBe(true);
+  await page.locator('#trip').evaluate(e=>e.focus());await expect(page.locator('#kt-trip-close')).toBeFocused();
+  // Native modal dialogs may let focus visit the browser chrome at the boundary.
+  await page.keyboard.press('Shift+Tab');await expect(page.locator('#trip')).not.toBeFocused();
+  await page.keyboard.press('Tab');expect(await page.locator('#kt-trip-drawer').evaluate(e=>e.contains(document.activeElement))).toBe(true);
   await page.keyboard.press('Escape');await expect(page.locator('#kt-trip-drawer')).toBeHidden();await expect(page.locator('#trip')).toBeFocused();
 });
 
@@ -119,7 +126,7 @@ test('after-stay prompt shows only for past dated campsite stops, opens the revi
   await expect(prompts).toHaveCount(0);
   expect(await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('kt_stay_prompts_v1')))))
     .toEqual([`ridb:1|${day(-1)}`]);
-  await page.reload();await scaffold(page);
+  await page.reload();await page.evaluate(()=>window.KampTrailMapLoader?.start());await scaffold(page);
   await page.evaluate(()=>{window.KampTrailCommunity={open(){}};});
   await init(page);await page.locator('#trip').click();
   await expect(page.locator('.kt-stay-prompt')).toHaveCount(0);

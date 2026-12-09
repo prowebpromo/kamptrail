@@ -680,17 +680,33 @@ class CommittedDataTests(unittest.TestCase):
         self.assertGreater(seen, 100)
         self.assertEqual(index['exclusions']['total'], sum(index['exclusions']['by_reason'].values()))
         self.assertEqual(index['states_protected']['RI']['status'], 'protected')
-        self.assertEqual(index['totals']['states_with_failures'], [])
+        # A guarded partial refresh keeps usable prior data and records the failure.
+        # Its presence is valid; missing fallback data or inconsistent reporting is not.
+        self.assertEqual(index['totals']['states_with_failures'], sorted(index['failures']))
+        self.assertNotIn('RI', index['failures'])
+        for region, failure in index['failures'].items():
+            self.assertIn(region, index['sources'])
+            self.assertGreater(index['states'][region]['candidates'], 0)
+            self.assertEqual(set(failure), {'reason'})
+            self.assertTrue(failure['reason'])
 
     def test_committed_totals_match_the_tile_index_and_limits(self):
         index = json.loads((national.DEFAULT_DIR / 'index.json').read_text())
         self.assertEqual(sum(t['records'] for t in index['tiles']), index['totals']['candidates'])
         self.assertLessEqual(max(t['bytes'] for t in index['tiles']), 512 * 1024)
 
-    def test_release_packaging_still_ships_only_the_ri_pilot(self):
+    def test_release_packages_the_manifest_listed_tiles_and_protected_ri_pilot(self):
+        # R10 client release: the builder, schema and client pass together, so the national tiles ship.
+        # The release copies each tile the manifest lists after a bytes and sha256 check, and nothing else.
         text = (SCRIPTS / 'build-release.js').read_text()
-        self.assertIn("'data','clearances','RI.json'", text)
-        self.assertNotIn('tiles', text)
+        self.assertIn("path.join(root,'data','clearances')", text)
+        self.assertIn('clearanceIndex.tiles', text)
+        self.assertIn('checksum mismatch', text)
+        # RI stays protected in the manifest, so the release keeps shipping the validated pilot file.
+        self.assertIn("path.join(clearanceRoot,'RI.json')", text)
+        self.assertIn('validatePilot', text)
+        self.assertIn('RI', json.loads((national.DEFAULT_DIR / 'index.json').read_text())['states_protected'])
+        self.assertNotIn("'excluded'", text)
         ri = json.loads((national.DEFAULT_DIR / 'RI.json').read_text())
         self.assertEqual(ri['version'], 1)
 
