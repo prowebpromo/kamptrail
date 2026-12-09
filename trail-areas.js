@@ -183,13 +183,14 @@
       campSection.hidden = false;
       loadCamps();
     }
-    function render(result, point) {
+    function render(result) {
       // Match card positions to the geographic grid, so a selection is easy to find on the map.
       const sorted = [...result.areas].sort((a,b) => b.center[1] - a.center[1] || a.center[0] - b.center[0]);
       const names = [t('Northwest'), t('Northeast'), t('Southwest'), t('Southeast')];
       sorted.forEach((area, i) => {
         const name = names[i];
         const node = button('', () => choose(area), 'kt-trail-area-choice');
+        node.setAttribute('aria-pressed', 'false');
         node.dataset.areaId = area.id;
         node.dataset.lng = area.center[0];
         node.dataset.lat = area.center[1];
@@ -198,13 +199,14 @@
           : area.segmentCount ? t('Publisher unreported') : t('None mapped');
         node.append(
           element('strong', 'kt-trail-area-label', name),
-          element('span', 'kt-trail-segments', t('{count} mapped segments', {count:area.segmentCount})),
+          element('span', 'kt-trail-segments', area.segmentCount === 1 ? t('1 mapped segment')
+            : t('{count} mapped segments', {count:area.segmentCount})),
           element('span', 'kt-trail-miles', t('{miles} mapped mi', {miles:area.miles.toFixed(1)})),
           element('span', 'kt-trail-agencies', t('Publishers: {agencies}', {agencies}))
         );
         const [west, south, east, north] = area.bounds;
         const shape = L.rectangle([[south, west], [north, east]], {
-          color:'#466952', fillColor:'#398050', bubblingMouseEvents:false
+          color:'#466952', weight:2, dashArray:'5 4', fillColor:'#398050', fillOpacity:0.06, bubblingMouseEvents:false
         }).addTo(layerGroup);
         shape.bindTooltip(document.createTextNode(name));
         shape.on('click', () => choose(area));
@@ -217,11 +219,6 @@
       status.textContent = sorted.some(a => a.segmentCount)
         ? t('Select a cell to find campgrounds. A segment crossing cells counts in each. Miles include only the part inside.')
         : t('No mapped hiking segments in these cells. USGS coverage varies by area.');
-      // Prefer the cell at the search point when it has hiking records.
-      const atPoint = sorted.find(a => a.segmentCount && point[0] >= a.bounds[0] && point[0] < a.bounds[2] &&
-        point[1] >= a.bounds[1] && point[1] < a.bounds[3]);
-      const first = atPoint || sorted.find(a => a.segmentCount) || sorted[0];
-      if (first) choose(first);
     }
     async function refresh() {
       areaRequest?.abort();
@@ -240,7 +237,7 @@
       search.disabled = true;
       try {
         const result = await global.KampTrailAreaData.loadAreas(point, {signal:request.signal});
-        if (!request.signal.aborted && !closed) render(result, point);
+        if (!request.signal.aborted && !closed) render(result);
       } catch (error) {
         if (request.signal.aborted || closed) return;
         clearResults();

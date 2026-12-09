@@ -13,8 +13,8 @@ const origin = 'http://127.0.0.1:' + (process.env.TRAIL_AREAS_PORT || '8873');
 const out = path.resolve(root, process.env.TRAIL_AREAS_OUT || 'test-results/trail-areas');
 const appDir = path.resolve(root, process.env.TRAIL_AREAS_APP_DIR || '.');
 const places = [
-  {key: 'yosemite', name: 'Yosemite Valley, California', lat: 37.738, lng: -119.563},
-  {key: 'moab', name: 'Moab, Utah', lat: 38.575, lng: -109.55}
+  {key: 'yosemite', name: 'Yosemite Valley, California', lat: 37.738, lng: -119.563, selectedCenter: [-119.575, 37.725]},
+  {key: 'moab', name: 'Moab, Utah', lat: 38.575, lng: -109.55, selectedCenter: [-109.575, 38.575]}
 ];
 const sizes = [{width: 390, height: 844}, {width: 1280, height: 900}];
 function category(value) {
@@ -59,10 +59,10 @@ async function monitor(context, page) {
   const devtools = await context.newCDPSession(page);
   await devtools.send('Network.enable');
   const byId = new Map();
-  let enabled = false;
+  let phase = 'off';
   devtools.on('Network.requestWillBeSent', ({requestId, request}) => {
     const group = category(request.url);
-    if (group) byId.set(requestId, {group, phase: enabled ? 'on' : 'off', status: null, receivedBytes: null, decodedBodyBytes: 0});
+    if (group) byId.set(requestId, {group, phase, status: null, receivedBytes: null, decodedBodyBytes: 0});
   });
   devtools.on('Network.responseReceived', ({requestId, response}) => {
     const row = byId.get(requestId);
@@ -80,7 +80,36 @@ async function monitor(context, page) {
     const row = byId.get(requestId);
     if (row) row.error = errorText;
   });
-  return {requests: byId, enable: () => { enabled = true; }, devtools};
+  return {requests: byId, startPhase: next => { phase = next; }, devtools};
+}
+// Start at real pointer activation, finish after the requested UI is visible
+// and has had two animation-frame opportunities. Browser-side timing avoids
+// counting test-runner polling or screenshot time.
+async function timeInput(locator, selector, key) {
+  await locator.evaluate((el, {selector, key}) => {
+    el.addEventListener('click', () => {
+      const start = performance.now();
+      function observe() {
+        const target = document.querySelector(selector);
+        if (!target || target.getClientRects().length === 0) return requestAnimationFrame(observe);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          performance.measure(key, {start, end: performance.now()});
+        }));
+      }
+      requestAnimationFrame(observe);
+    }, {once: true, capture: true});
+  }, {selector, key});
+}
+async function measuredMs(page, key) {
+  await page.waitForFunction(name => performance.getEntriesByName(name).length > 0, key);
+  return page.evaluate(name => Math.round(performance.getEntriesByName(name).at(-1).duration), key);
+}
+function transfer(rows, phase) {
+  return ['usgs', 'feature', 'sharedIndex'].map(group => {
+    const requests = rows.filter(row => row.phase === phase && row.group === group);
+    return {group, requests: requests.length, receivedBytes: requests.reduce((v, r) => v + r.receivedBytes, 0),
+      decodedBodyBytes: requests.reduce((v, r) => v + r.decodedBodyBytes, 0)};
+  });
 }
 async function serve() {
   const port = new URL(origin).port;
@@ -131,47 +160,52 @@ async function run(browser, area, viewport) {
     assert.equal(report.featureRequestsBeforeEnable, 0);
     report.screenshots.push(await snapshot(page, area, viewport.width, 'off'));
     await picker(page, touch);
-    // Measure from the actual input event to a rendered list. Includes native
-    // source/catalog latency, CPU and Playwright observation overhead.
-    await toggle.evaluate(el => el.addEventListener('click', () => performance.mark('trail-areas-input'), {once: true, capture: true}));
-    net.enable();
+    await timeInput(toggle, '.kt-trail-area-choice', 'compare-areas');
+    net.startPhase('compare');
     await toggleLayer(page, toggle, touch);
     const choices = panel.locator('.kt-trail-area-choice');
     await choices.first().waitFor({state: 'visible', timeout: 90000});
+    report.activationToVisibleAreasMs = await measuredMs(page, 'compare-areas');
     assert.equal(await choices.count(), 4);
     const campNames = panel.locator('.kt-trail-area-camp-name');
-    await campNames.first().waitFor({state: 'attached', timeout: 60000});
-    report.inputToCampResultsMs = await page.evaluate(async () => {
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      return Math.round(performance.now() - performance.getEntriesByName('trail-areas-input').at(-1).startTime);
-    });
+    assert.equal(await campNames.count(), 0);
     report.cells = await observedRows(panel);
-    assert.ok(report.cells.filter(row => row.selected).length === 1 && report.cells.every(row => row.id && Number.isFinite(row.lat) && Number.isFinite(row.lng) && row.segments && row.miles && row.agencies));
+    assert.ok(report.cells.every(row => !row.selected && row.id && Number.isFinite(row.lat) && Number.isFinite(row.lng) && row.segments && row.miles && row.agencies));
     report.status = await panel.locator('.kt-trail-area-status').innerText();
     report.difficulty = await panel.locator('.kt-trail-difficulty').innerText();
     assert.match(report.difficulty, /Not rated/i);
     const credit = panel.locator('a.kt-trail-area-credit');
     report.checkedLabel = await panel.locator('.kt-trail-area-date').innerText();
     assert.match(report.checkedLabel, /\d{4}-\d{2}-\d{2}/);
-    assert.match(report.cells.find(row => row.selected).segments, /[1-9]\d* mapped segments/i);
     report.credit = {text: await credit.innerText(), href: await credit.getAttribute('href')};
     assert.match(report.credit.href, /^https:\/\/(www\.usgs\.gov|partnerships\.nationalmap\.gov)\//);
+    await choices.first().scrollIntoViewIfNeeded();
+    report.screenshots.push(await snapshot(page, area, viewport.width, 'areas'));
+
+    const [lng, lat] = area.selectedCenter;
+    const index = report.cells.findIndex(row => row.lng === lng && row.lat === lat);
+    assert.ok(index >= 0, 'Chosen cell missing for ' + area.name);
+    const chosen = choices.nth(index);
+    report.selectedCell = report.cells[index].id;
+    assert.match(report.cells[index].segments, /[1-9]\d* mapped segments?\b/i);
+    assert.equal([...net.requests.values()].filter(row => row.phase === 'compare' && row.group === 'sharedIndex').length, 0, 'Comparing cells loaded the campground index.');
+    await timeInput(chosen, '.kt-trail-area-camp-name', 'select-cell');
+    net.startPhase('select');
+    await activate(chosen, touch);
+    await campNames.first().waitFor({state: 'attached', timeout: 60000});
+    report.selectionToCampResultsMs = await measuredMs(page, 'select-cell');
+    assert.equal(await chosen.getAttribute('aria-pressed'), 'true');
     report.radiusMiles = Number(await panel.locator('.kt-trail-area-radius').inputValue());
     report.campgroundStatus = await panel.locator('.kt-trail-camp-status').innerText();
     report.displayedCampgrounds = await campNames.count();
-    report.firstCampgrounds = (await campNames.allTextContents()).slice(0, 5);
-    await choices.locator('.kt-trail-area-label').first().scrollIntoViewIfNeeded();
-    report.screenshots.push(await snapshot(page, area, viewport.width, 'areas'));
+    report.firstCampgrounds = await campNames.evaluateAll(links => links.slice(0, 5).map(a => ({name: a.textContent.trim(), hash: a.hash})));
+    assert.ok(report.firstCampgrounds.every(camp => camp.name && camp.hash.startsWith('#site=')));
     await campNames.first().scrollIntoViewIfNeeded();
     report.screenshots.push(await snapshot(page, area, viewport.width, 'campgrounds'));
-    const rows = [...net.requests.values()].filter(row => row.phase === 'on');
-    assert.ok(rows.some(row => row.group === 'usgs') && rows.some(row => row.group === 'feature'));
+    const rows = [...net.requests.values()];
+    assert.ok(rows.some(r => r.phase === 'compare' && r.group === 'usgs') && rows.some(r => r.phase === 'compare' && r.group === 'feature'));
     assert.ok(rows.every(row => row.status === 200 && row.receivedBytes !== null && !row.error), 'Incomplete response data');
-    report.network = ['usgs', 'feature', 'sharedIndex'].map(group => {
-      const requests = rows.filter(row => row.group === group);
-      return {group, requests: requests.length, receivedBytes: requests.reduce((v, r) => v + r.receivedBytes, 0),
-        decodedBodyBytes: requests.reduce((v, r) => v + r.decodedBodyBytes, 0)};
-    });
+    report.network = Object.fromEntries(['off', 'compare', 'select'].map(phase => [phase, transfer(rows, phase)]));
     report.passed = true;
   } catch (error) {
     report.error = error.message;
@@ -185,7 +219,7 @@ async function run(browser, area, viewport) {
 async function main() {
   await fs.mkdir(out, {recursive: true});
   const report = {commit: execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim(), checkedAt: new Date().toISOString(),
-    app: path.relative(root, appDir) || '.', method: 'Native Chrome, fresh context per trial, local static app and public live USGS. Phone is touch-emulated with 4x CPU slowdown. Runner network, no bandwidth throttle. One observation per area and width. Received bytes use CDP encodedDataLength including transport headers. The shared search index is counted separately when requested after enabling. Timing starts on checkbox click and ends after the first camp result plus two animation frames.', trials: []};
+    app: path.relative(root, appDir) || '.', method: 'Native Chrome, fresh context per trial, local static app and public live USGS. Phone is touch-emulated with 4x CPU slowdown. Runner network, no bandwidth throttle. One observation per area and width. Received bytes use CDP encodedDataLength including transport headers. Requests are assigned to the off, comparison or cell-selection phase when they start. Shared campground index bytes are reported separately. The two timings start at the respective checkbox/cell click and end at visible area choices or campground results, plus two animation frames.', trials: []};
   let server, browser;
   try {
     server = await serve();
