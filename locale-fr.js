@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.54.0', messages:{
+  global.KampTrailI18nFr = {version:'2.55.0', messages:{
   "{lat}°, {lng}°": "{lat}°, {lng}°",
   "Hiking days wanted": "Jours de randonnée souhaités",
   "Named trails across these cells: {count}. That covers {days} hiking days.": "Sentiers nommés dans ces cellules : {count}. Cela couvre {days} jours de randonnée.",
@@ -16,7 +16,6 @@
   "Calculating a car route\u2026": "Calcul d’un itinéraire en voiture…",
   "Check drive time": "Voir le temps de trajet",
   "Drive time unavailable.": "Temps de trajet indisponible.",
-  "Straight-line miles from cell center ({point}). Drive times are car routes to the cell center, not to a trailhead.": "Miles en ligne droite depuis le centre de la cellule ({point}). Les temps sont des itinéraires en voiture vers le centre de la cellule, pas vers un départ de sentier.",
   "Estimate climbing for the longest trails": "Estimer le dénivelé des sentiers les plus longs",
   "No named trails in this cell to estimate.": "Aucun sentier nommé dans cette cellule à estimer.",
   "Estimating climbing: {done} of {total} trails\u2026": "Estimation du dénivelé : {done} sentiers sur {total}…",
@@ -33,6 +32,12 @@
   "Sampled the longest {used} of {total} mapped parts.": "Les {used} plus longues parties sur {total} tracées ont été échantillonnées.",
   "The terrain service did not answer for part of this trail. Try again in a minute.": "Le service de terrain n’a pas répondu pour une partie de ce sentier. Réessayez dans une minute.",
   "USGS has no elevation data for part of this trail.": "L’USGS n’a pas de données d’altitude pour une partie de ce sentier.",
+  "Straight-line miles from cell center ({point}). Drive times are car routes to a Forest Service trailhead in the cell when one is listed, otherwise to the cell center.": "Miles en ligne droite depuis le centre de la cellule ({point}). Les temps sont des itinéraires en voiture vers un départ de sentier du Service forestier dans la cellule s'il est répertorié, sinon vers le centre de la cellule.",
+  "To {name} trailhead: {band}": "Vers le départ du sentier {name} : {band}",
+  "Checking Forest Service trailheads…": "Recherche des départs de sentier du Service forestier…",
+  "Forest Service trailheads in this cell: {count}. Drive times go to the one nearest each campground.": "Départs de sentier du Service forestier dans cette cellule : {count}. Les temps vont vers le plus proche de chaque camping.",
+  "No Forest Service trailheads listed in this cell. Drive times go to the cell center.": "Aucun départ de sentier du Service forestier répertorié dans cette cellule. Les temps vont vers le centre de la cellule.",
+  "Trailhead data unavailable. Drive times go to the cell center.": "Données des départs de sentier indisponibles. Les temps vont vers le centre de la cellule.",
   "Trail-first discovery": "Explorer par sentier",
   "Search this map area": "Rechercher dans cette zone de la carte",
   "Yosemite Valley, CA": "Vallée de Yosemite, CA",

@@ -70,3 +70,21 @@ test('canceling one selection cannot publish its late result or cancel a second 
   await assert.rejects(nearby(center, 5, {}, {signal: controller.signal, loadIndex() {calls++;}}), {name: 'AbortError'});
   assert.equal(calls, 0);
 });
+
+test('trailheads keep valid Forest Service points inside the cell, dedupe, and reject bad responses', async () => {
+  const {trailheads} = require('../trail-area-camps.js');
+  const bounds = [-119.6, 37.7, -119.55, 37.75];
+  const f = (id, name, lng, lat, type = 'Point') => ({properties: {objectid: id, site_name: name}, geometry: {type, coordinates: [lng, lat]}});
+  const reply = body => async url => {
+    assert.match(String(url), /site_type%3D%27TRAILHEAD%27/);
+    return {ok: true, text: async () => JSON.stringify(body)};
+  };
+  const heads = await trailheads(bounds, {fetcher: reply({features: [
+    f(1, 'VALLEY  LOOP', -119.58, 37.72), f(1, 'DUPLICATE', -119.58, 37.72), f(2, 'ON EAST EDGE', -119.55, 37.72),
+    f(3, 'OUTSIDE', -119.5, 37.72), f(4, '', -119.58, 37.72), f(5, 'LINE', -119.58, 37.72, 'LineString'), f(6, 'NORTH', -119.57, 37.74)
+  ]})});
+  assert.deepEqual(heads.map(h => [h.id, h.name]), [[1, 'Valley Loop'], [6, 'North']]);
+  await assert.rejects(trailheads(bounds, {fetcher: reply({error: {code: 500}})}));
+  await assert.rejects(trailheads(bounds, {fetcher: async () => ({ok: false})}));
+  await assert.rejects(trailheads([1, 2], {fetcher: reply({features: []})}));
+});
