@@ -14,7 +14,7 @@ const camps = [
   point('osm:node:2', 'Mapped Dispersed Site', 'free', 'dispersed', -119.573, 37.726),
   point('osm:node:3', 'Distant Campground', 'paid', 'established', -118.0, 38.5)
 ];
-const trail = {type: 'Feature', id: 11, properties: {objectid: 11, sourceoriginator: agency, trailtype: 'Terra Trail', hikerpedestrian: 'Y'},
+const trail = {type: 'Feature', id: 11, properties: {objectid: 11, name: 'Mapped Ridge Trail', sourceoriginator: agency, trailtype: 'Terra Trail', hikerpedestrian: 'Y'},
   geometry: {type: 'LineString', coordinates: [[-119.576, 37.725], [-119.574, 37.725]]}};
 
 async function openFixture(page, context, failed = false) {
@@ -93,4 +93,39 @@ test('trail areas report a failed source on screen without displaying empty summ
   await expect(panel.locator('.kt-trail-area-status')).toContainText(/USGS trail data unavailable/i);
   await expect(panel.locator('.kt-trail-area-choice')).toHaveCount(0);
   await expect(panel.locator('.kt-trail-area-camp-name')).toHaveCount(0);
+});
+
+test('trail areas count named trails against the hiking days wanted, time a drive on request and offer the Topo map', async ({page, context}) => {
+  let routeCalls = 0;
+  await page.route('**/api/route.php', route => {
+    routeCalls++;
+    return route.fulfill({json: {route: {
+      calculated_at: new Date().toISOString(), distance: 16093, duration: 1500,
+      geometry: {type: 'LineString', coordinates: [[-119.575, 37.725], [-119.573, 37.726]]},
+      legs: [{distance: 16093, duration: 1500}], leg_ends: [1]
+    }}});
+  });
+  const {toggle} = await openFixture(page, context);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  const summary = panel.locator('.kt-trail-summary');
+  await expect(summary).toContainText('Named trails across these cells: 1');
+  await expect(summary).toContainText('fewer than 5 hiking days');
+  await panel.locator('.kt-trail-days').selectOption('2');
+  await expect(summary).toContainText('fewer than 2 hiking days');
+  const chosen = panel.locator('.kt-trail-area-choice').filter({hasText: agency});
+  await expect(chosen.locator('.kt-trail-named')).toHaveText('1 named trail');
+  await chosen.click();
+  await expect(panel.locator('.kt-trail-area-radius option')).toHaveText(['2 miles', '5 miles', '10 miles', '15 miles', '25 miles']);
+  const items = panel.locator('.kt-trail-area-nearby li');
+  await items.first().getByRole('button', {name: 'Check drive time'}).click();
+  await expect(items.first().locator('.kt-trail-area-drive')).toContainText('1 min drive. 30 min or less.');
+  expect(routeCalls).toBe(0);
+  const second = items.nth(1);
+  await second.getByRole('button', {name: 'Check drive time'}).click();
+  await expect(second.locator('.kt-trail-area-drive')).toContainText('25 min drive. 30 min or less.');
+  await expect(second.locator('.kt-trail-area-drive')).toHaveAttribute('data-band', 'near');
+  expect(routeCalls).toBe(1);
+  await panel.getByRole('button', {name: 'Show Topo map'}).click();
+  expect(await page.evaluate(() => window.KampTrailLayers.getBase())).toBe('Topo');
 });
