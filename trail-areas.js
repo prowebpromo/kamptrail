@@ -75,6 +75,51 @@
       button(t('Show Topo map'), () => global.KampTrailLayers?.setBase?.('Topo'), 'kt-trail-topo')
     );
 
+    const climb = element('section', 'kt-trail-area-climb');
+    climb.hidden = true;
+    const climbStatus = statusNode('kt-trail-climb-status');
+    const climbList = element('ol', 'kt-trail-climb-list');
+    let climbRun = 0;
+    const FEET = 3.28084;
+    const feet = metres => Math.round(metres * FEET).toLocaleString(global.KampTrailI18n?.locale?.() || 'en-US');
+    async function estimateClimb() {
+      const run = ++climbRun;
+      climbList.replaceChildren();
+      const index = lastResult.areas.findIndex(item => item.id === selected.id);
+      const trails = lastResult.trails.filter(trail => trail.cellMiles[index] > 0)
+        .sort((a, b) => b.cellMiles[index] - a.cellMiles[index] || a.name.localeCompare(b.name)).slice(0, 6);
+      if (!trails.length) { climbStatus.textContent = t('No named trails in this cell to estimate.'); return; }
+      climbButton.disabled = true;
+      let finished = 0;
+      for (const trail of trails) {
+        climbStatus.textContent = t('Estimating climbing: {done} of {total} trails…', {done:finished, total:trails.length});
+        const item = element('li');
+        item.append(element('strong', '', trail.name));
+        try {
+          const result = await global.KampTrailTrailElevation.estimate(trail.paths);
+          if (run !== climbRun || closed) return;
+          const info = result.summary;
+          item.append(element('span', 'kt-trail-climb-detail', info
+            ? t('Climb about {gain} ft, descent about {loss} ft, high point {high} ft. {points} sample points, about {spacing} ft apart.',
+              {gain:feet(info.gainM), loss:feet(info.lossM), high:feet(info.maxM), points:result.samples, spacing:feet(result.spacingMeters)})
+            : t('Elevation data is incomplete for this trail.')));
+        } catch (error) {
+          if (run !== climbRun || closed) return;
+          item.append(element('span', 'kt-trail-climb-detail', error?.status === 429 || error?.status === 503
+            ? t('The terrain service is busy. Try again in a minute.') : t('Terrain data unavailable for this trail.')));
+          climbList.append(item);
+          break;
+        }
+        climbList.append(item);
+        finished++;
+      }
+      if (run !== climbRun || closed) return;
+      climbButton.disabled = false;
+      climbStatus.textContent = t('USGS terrain at sampled points along the mapped path. Sparse samples understate climbing. This is not a difficulty rating.');
+    }
+    const climbButton = button(t('Estimate climbing for the longest trails'), estimateClimb, 'kt-trail-climb-button');
+    climb.append(climbButton, climbStatus, climbList);
+
     const campSection = element('section', 'kt-trail-area-nearby');
     campSection.hidden = true;
     const campHeading = element('h3');
@@ -96,7 +141,7 @@
     const retry = button(t('Retry campground search'), loadCamps);
     more.hidden = retry.hidden = true;
     campSection.append(campHeading, centerNote, filters, campStatus, camps, more, retry);
-    body.append(search, status, places, days.label, summary2, grid, rating, sourceLine, campSection);
+    body.append(search, status, places, days.label, summary2, grid, climb, rating, sourceLine, campSection);
     disclosure.append(summary, body);
     box.append(disclosure);
     L.DomEvent.disableClickPropagation(box);
@@ -131,6 +176,10 @@
       date.textContent = '';
       rating.hidden = true;
       summary2.textContent = '';
+      climbRun++;
+      climb.hidden = true;
+      climbList.replaceChildren();
+      climbStatus.textContent = '';
       lastResult = null;
     }
     function updateSummary() {
@@ -232,6 +281,11 @@
       campHeading.textContent = t('Campgrounds near the {cell} cell', {cell:choices.get(area.id).name});
       centerNote.textContent = t('Straight-line miles from cell center ({point}). Drive times are car routes to the cell center, not to a trailhead.', {point:pointLabel(area.center)});
       campSection.hidden = false;
+      climbRun++;
+      climbList.replaceChildren();
+      climbStatus.textContent = '';
+      climbButton.disabled = false;
+      climb.hidden = !global.KampTrailTrailElevation || !global.KampTrailRouteElevation;
       loadCamps();
     }
     function render(result) {

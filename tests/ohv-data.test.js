@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const {SOURCES, query, normalize, load} = require('../ohv-data.js');
 
 const center = [-110, 40];
-const [forest, area, motorized, limited] = SOURCES;
+const [forest, area, motorized, limited, staging] = SOURCES;
 const json = payload => new Response(JSON.stringify(payload));
 const collection = features => ({type: 'FeatureCollection', features});
 const line = (source, id, coordinates = [[-110.01, 40], [-109.99, 40]]) => ({
@@ -11,6 +11,9 @@ const line = (source, id, coordinates = [[-110.01, 40], [-109.99, 40]]) => ({
 });
 const areaPoint = (id, coordinates) => ({
   type: 'Feature', id, properties: {OBJECTID: id, FET_TYPE: 12}, geometry: {type: 'Point', coordinates}
+});
+const stagingPoint = (id, coordinates) => ({
+  type: 'Feature', id, properties: {objectid: id, site_type: 'OHV STAGING AREA'}, geometry: {type: 'Point', coordinates}
 });
 function fixture(handler) {
   const calls = [];
@@ -24,8 +27,9 @@ function fixture(handler) {
   return {calls, fetcher};
 }
 
-test('queries target the four intended layers and include only required fields', () => {
-  assert.equal(SOURCES.length, 4);
+test('queries target the five intended layers and include only required fields', () => {
+  assert.equal(SOURCES.length, 5);
+  assert.ok(staging.url.endsWith('/EDW_RecInfraRecreationSites_02/MapServer/0'));
   assert.ok(forest.url.endsWith('/EDW_MVUM_01/MapServer/2'));
   assert.ok(area.url.endsWith('/BLM_Natl_Recs_pts/MapServer/7'));
   assert.ok(motorized.url.endsWith('/BLM_Natl_GTLF_Public_Display/MapServer/2'));
@@ -41,8 +45,8 @@ test('queries target the four intended layers and include only required fields',
     assert.equal(count.searchParams.get('distance'), '2');
     assert.equal(count.searchParams.get('units'), 'esriSRUnit_StatuteMile');
     const p = new URL(query(source, center, 5, {offset: 10})).searchParams;
-    assert.equal(p.get('where'), source === area ? 'FET_TYPE=12' : '1=1');
-    assert.equal(p.get('outFields'), source === area ? 'OBJECTID,FET_TYPE' : source.oid);
+    assert.equal(p.get('where'), source === area ? 'FET_TYPE=12' : source === staging ? "site_type='OHV STAGING AREA'" : '1=1');
+    assert.equal(p.get('outFields'), source === area ? 'OBJECTID,FET_TYPE' : source === staging ? 'objectid,site_type' : source.oid);
     assert.equal(p.get('resultOffset'), '10');
     assert.equal(p.get('f'), 'geojson');
     assert.equal(p.get('orderByFields'), source.oid + ' ASC');
@@ -72,20 +76,23 @@ test('normalization measures nearest point on the route and distance to mapped O
 test('successes, confirmed zeroes and unavailable sources are independently dated', async () => {
   const mock = fixture((source, p) => {
     if (source === limited) return json({error: {message: 'Layer offline'}});
-    if (p.has('returnCountOnly')) return json({count: source === area ? 2 : source === forest ? 1 : 0});
+    if (p.has('returnCountOnly')) return json({count: source === area ? 2 : source === forest ? 1 : source === staging ? 1 : 0});
+    if (source === staging) return json(collection([stagingPoint(21, [-110, 40.02])]));
     if (source === area) return json(collection([areaPoint(17, [-110, 40.01]), areaPoint(18, [-110, 40.05])]));
     return json(collection([line(forest, 16)]));
   });
   const published = [];
   const results = await load(center, 2, {fetcher: mock.fetcher, onSource: item => published.push(item)});
   assert.deepEqual(results.map(x => x.source.id), SOURCES.map(s => s.id));
-  assert.deepEqual(results.map(x => [x.status, x.count]), [['ok', 1], ['ok', 1], ['ok', 0], ['unavailable', null]]);
+  assert.deepEqual(results.map(x => [x.status, x.count]), [['ok', 1], ['ok', 1], ['ok', 0], ['unavailable', null], ['ok', 1]]);
   assert.equal(results[0].nearestMiles, 0);
   assert.ok(results[1].nearestMiles < 0.7);
   assert.equal(results[2].nearestMiles, null);
   assert.equal(results[3].nearestMiles, null);
   assert.deepEqual(new Set(published), new Set(results));
-  assert.equal(mock.calls.length, 6);
+  assert.equal(results[4].source.kind, 'staging');
+  assert.ok(results[4].nearestMiles > 1.3 && results[4].nearestMiles < 1.5);
+  assert.equal(mock.calls.length, 8);
   for (const r of results) {
     assert.ok(Number.isFinite(Date.parse(r.checkedAt)));
     assert.ok(r.source.credit);
@@ -161,12 +168,18 @@ test('one stalled layer times out after the other sources report their results',
   const seen = [];
   const pending = load(center, 2, {fetcher: mock.fetcher, onSource: result => {
     seen.push(result);
-    if (seen.length === 3) completed();
+    if (seen.length === 4) completed();
   }});
   await othersReady;
   assert.ok(seen.every(row => row.status === 'ok'));
   t.mock.timers.tick(20000);
   const results = await pending;
   assert.deepEqual([results[1].status, results[1].count], ['unavailable', null]);
-  assert.equal(seen.length, 4);
+  assert.equal(seen.length, 5);
+});
+
+test('a staging record must carry the OHV staging type and a point', () => {
+  assert.equal(normalize(staging, center, stagingPoint(5, [-110, 40.01])).id, 5);
+  assert.throws(() => normalize(staging, center, {...stagingPoint(6, center), properties: {objectid: 6, site_type: 'TRAILHEAD'}}));
+  assert.throws(() => normalize(staging, center, line(staging, 7)));
 });
