@@ -92,3 +92,14 @@ test('estimate returns the climb with its sample spacing', async () => {
   assert.equal(result.summary.lossM, 0);
   assert.ok(result.spacingMeters > 90 && result.spacingMeters < 130);
 });
+
+test('a trail with many mapped parts stays within one terrain request and keeps its longest parts', () => {
+  const parts = Array.from({length: 60}, (_, i) => [[-119.6 + i * 0.001, 37.7], [-119.6 + i * 0.001 + 0.0005 + (i === 7 ? 0.05 : 0), 37.7]]);
+  const plan = samplePaths(parts);
+  assert.ok(plan.samples.length <= 50);
+  assert.equal(plan.partsTotal, 60);
+  assert.equal(plan.partsUsed, 25);
+  assert.ok(plan.samples.some(s => s.part === 7));
+  assert.deepEqual(plan.samples.map(s => s.id), plan.samples.map((_, i) => i));
+  assert.ok(plan.samples.every((s, i) => i === 0 || s.part >= plan.samples[i - 1].part));
+});

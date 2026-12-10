@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.53.0', messages:{
+  global.KampTrailI18nFr = {version:'2.54.0', messages:{
   "{lat}°, {lng}°": "{lat}°, {lng}°",
   "Hiking days wanted": "Jours de randonnée souhaités",
   "Named trails across these cells: {count}. That covers {days} hiking days.": "Sentiers nommés dans ces cellules : {count}. Cela couvre {days} jours de randonnée.",
@@ -30,6 +30,9 @@
   "OHV staging area: unknown, the Forest Service source is unavailable.": "Aire de départ VTT : inconnue, la source du Service forestier est indisponible.",
   "OHV staging area: yes. The Forest Service lists one {distance} away.": "Aire de départ VTT : oui. Le Service forestier en répertorie une à {distance}.",
   "OHV staging area: none listed by the Forest Service within {radius} miles. BLM and private staging are not covered.": "Aire de départ VTT : aucune répertoriée par le Service forestier dans un rayon de {radius} milles. Les aires du BLM et privées ne sont pas couvertes.",
+  "Sampled the longest {used} of {total} mapped parts.": "Les {used} plus longues parties sur {total} tracées ont été échantillonnées.",
+  "The terrain service did not answer for part of this trail. Try again in a minute.": "Le service de terrain n’a pas répondu pour une partie de ce sentier. Réessayez dans une minute.",
+  "USGS has no elevation data for part of this trail.": "L’USGS n’a pas de données d’altitude pour une partie de ce sentier.",
   "Trail-first discovery": "Explorer par sentier",
   "Search this map area": "Rechercher dans cette zone de la carte",
   "Yosemite Valley, CA": "Vallée de Yosemite, CA",

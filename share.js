@@ -62,5 +62,5 @@
     }
     return `${REPO}/issues/new?${p}`;
   }
-  window.KampTrailShare = {version: '2.53.0', linkFor, share, parse, issueUrl, REPO};
+  window.KampTrailShare = {version: '2.54.0', linkFor, share, parse, issueUrl, REPO};
 })();
