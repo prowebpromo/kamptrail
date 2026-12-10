@@ -32,7 +32,7 @@
       for (let col = x; col < x + 2; col++) {
         cells.push({
           id: `grid:${col}:${row}`, bounds: [col / 20, row / 20, (col + 1) / 20, (row + 1) / 20],
-          center: [(col + 0.5) / 20, (row + 0.5) / 20], segmentCount: 0, miles: 0, agencies: new Set()
+          center: [(col + 0.5) / 20, (row + 0.5) / 20], segmentCount: 0, miles: 0, agencies: new Set(), names: new Set(), unnamedSegments: 0
         });
       }
     }
@@ -77,6 +77,10 @@
     check(feature.type === 'Feature' && trails.isHiking(feature), 'USGS returned a record without explicit hiking use.');
     const source = feature.properties.sourceoriginator;
     check(source === null || (typeof source === 'string' && source.length <= 130), 'USGS returned an invalid source publisher.');
+    const rawName = feature.properties.name;
+    check(rawName === undefined || rawName === null || (typeof rawName === 'string' && rawName.length <= 200), 'USGS returned an invalid trail name.');
+    const trailName = typeof rawName === 'string' ? rawName.trim().replace(/\s+/g, ' ') : '';
+    const named = trailName && !/^(null|unnamed|unknown|no name)$/i.test(trailName) ? trailName.toLowerCase() : '';
     const publisher = source?.trim();
     const agency = publisher && !/^null$/i.test(publisher) ? publisher : 'Publisher unspecified';
     const geometry = feature.geometry;
@@ -97,6 +101,8 @@
       cells[c].segmentCount++;
       cells[c].miles += miles[c];
       cells[c].agencies.add(agency);
+      if (named) cells[c].names.add(named);
+      else cells[c].unnamedSegments++;
     }
   }
 
@@ -142,7 +148,7 @@
       for (let start = 0; start < ids.length; start += PAGE_SIZE) {
         const batch = ids.slice(start, start + PAGE_SIZE);
         const page = await read({f: 'geojson', objectIds: batch.join(','), outSR: '4326', returnGeometry: 'true',
-          outFields: 'objectid,sourceoriginator,trailtype,hikerpedestrian', geometryPrecision: '6'}, MAX_BYTES);
+          outFields: 'objectid,name,sourceoriginator,trailtype,hikerpedestrian', geometryPrecision: '6'}, MAX_BYTES);
         check(page.type === 'FeatureCollection' && Array.isArray(page.features) && page.features.length === batch.length,
           'USGS returned an incomplete set of trail records. Please retry.');
         const pending = new Set(batch);
@@ -153,7 +159,10 @@
           addFeature(feature, cells, budget);
         }
       }
-      return {areas: cells.map(cell => ({...cell, agencies: [...cell.agencies].sort()})),
+      // Names are USGS source text. A trail that crosses cells counts once in the combined total.
+      const allNames = new Set(cells.flatMap(cell => [...cell.names]));
+      return {areas: cells.map(({names, ...cell}) => ({...cell, agencies: [...cell.agencies].sort(), namedTrails: names.size})),
+        namedTrails: allNames.size,
         checkedAt: new Date().toISOString(), sourceCount: ids.length, bytes: budget.bytes};
     } finally {
       clearTimeout(timer);

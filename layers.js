@@ -192,6 +192,7 @@
     st.map = map;
     const prefs = readPrefs();
     const bases = basemaps();
+    st.bases = bases;
     st.base = bases[prefs.base] ? prefs.base : 'Standard';
     bases[st.base].addTo(map);
     const land = landLayer();
@@ -270,5 +271,5 @@
       st.overnight = null;
     }
   }
-  window.KampTrailLayers = {pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.53.0', init, openSpot, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
+  window.KampTrailLayers = {getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.53.0', init, openSpot, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
 })();

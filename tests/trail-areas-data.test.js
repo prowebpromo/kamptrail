@@ -124,3 +124,31 @@ test('guards dense searches and cancels an aborted search before issuing a reque
   await assert.rejects(loadAreas(center, {...canceled, signal: AbortSignal.abort()}), {name: 'AbortError'});
   assert.equal(canceled.calls.length, 0);
 });
+
+test('counts distinct named trails per cell and overall, and leaves unnamed segments out of the name count', async () => {
+  const named = (id, name, points) => {
+    const feature = line(id, points);
+    feature.properties.name = name;
+    return feature;
+  };
+  const data = [{objectIds: [1, 2, 3, 4, 5]}, collection([
+    named(1, 'Ridge Trail', [[0.01, 0.01], [0.04, 0.01]]),
+    named(2, ' ridge  trail ', [[0.01, 0.02], [0.04, 0.02]]),
+    named(3, 'Lake Loop', [[0.01, 0.03], [0.08, 0.03]]),
+    named(4, 'null', [[0.01, 0.04], [0.04, 0.04]]),
+    line(5, [[0.01, 0.045], [0.04, 0.045]])
+  ])];
+  const summary = await loadAreas(center, source(data));
+  const [southwest, southeast] = summary.areas;
+  assert.equal(southwest.namedTrails, 2);
+  assert.equal(southwest.unnamedSegments, 2);
+  assert.equal(southeast.namedTrails, 1);
+  assert.equal(summary.namedTrails, 2);
+  assert.ok(!('names' in southwest));
+});
+
+test('rejects an oversized or non-text trail name', async () => {
+  const bad = line(1, [[0.01, 0.01], [0.04, 0.01]]);
+  bad.properties.name = 'x'.repeat(201);
+  await assert.rejects(loadAreas(center, source([{objectIds: [1]}, collection([bad])])), /invalid trail name/);
+});
