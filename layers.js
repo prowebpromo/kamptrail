@@ -77,7 +77,7 @@
     layer.on('add', async () => {
       const current = ++visit;
       try {
-        await Promise.all(['trail-areas.css', 'trail-areas-data.js', 'trail-area-camps.js', 'trail-areas.js'].map(loadAreaAsset));
+        await Promise.all(['trail-areas.css', 'trail-areas-data.js', 'trail-area-camps.js', 'trail-elevation.js', 'trail-areas.js'].map(loadAreaAsset));
         if (current === visit) cleanup = window.KampTrailTrailAreas.mount(map, layer);
       } catch {
         if (current !== visit) return;

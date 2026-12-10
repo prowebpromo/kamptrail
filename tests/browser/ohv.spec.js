@@ -7,7 +7,7 @@ const upperPines = require('../fixtures/trails/upper-pines-campground.json');
 
 test.use({serviceWorkers: 'block'});
 
-const sourcePath = /\/(?:EDW_MVUM_01\/MapServer\/2|BLM_Natl_Recs_pts\/MapServer\/7|BLM_Natl_GTLF_Public_Display\/MapServer\/[23])\/query(?:\?|$)/i;
+const sourcePath = /\/(?:EDW_MVUM_01\/MapServer\/2|BLM_Natl_Recs_pts\/MapServer\/7|BLM_Natl_GTLF_Public_Display\/MapServer\/[23]|EDW_RecInfraRecreationSites_02\/MapServer\/0)\/query(?:\?|$)/i;
 const areaPath = '/BLM_Natl_Recs_pts/MapServer/7/query';
 const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=', 'base64');
 const checkbox = page => page.getByRole('checkbox', {name: 'Near OHV use', exact: true, includeHidden: true});
@@ -29,9 +29,14 @@ async function prepare(page, context, camp, onRequest) {
     const url = new URL(route.request().url());
     calls.push(url);
     if (onRequest && await onRequest(route, url)) return;
-    const hasPoint = url.pathname.endsWith(areaPath) && camp.id === sandFlats.id;
+    const staging = url.pathname.includes('/EDW_RecInfraRecreationSites_02/');
+    const hasPoint = (url.pathname.endsWith(areaPath) || staging) && camp.id === sandFlats.id;
     const countOnly = url.searchParams.get('returnCountOnly') === 'true';
     if (countOnly) return route.fulfill({json: {count: hasPoint ? 1 : 0}});
+    if (staging) return route.fulfill({json: {type: 'FeatureCollection', features: hasPoint ? [{
+      type: 'Feature', properties: {objectid: 202, site_type: 'OHV STAGING AREA'},
+      geometry: {type: 'Point', coordinates: [camp.lng + 0.01, camp.lat]}
+    }] : []}});
     // Deliberately synthetic OHV feature, offset from the campground pin.
     const features = hasPoint ? [{
       type: 'Feature', properties: {OBJECTID: 101, FET_TYPE: 12},
@@ -71,10 +76,10 @@ async function checkDisabled(page, calls) {
   expect(calls).toHaveLength(0);
 }
 
-async function checkFourSources(page) {
-  await expect(rows(page)).toHaveCount(4);
+async function checkSources(page) {
+  await expect(rows(page)).toHaveCount(5);
   const results = await page.evaluate(() => KampTrailOHV.getStatus().results);
-  expect(results).toHaveLength(4);
+  expect(results).toHaveLength(5);
   for (const result of results) {
     const row = panel(page).locator('[data-source="' + result.source.id + '"]');
     await expect(row).toHaveAttribute('data-status', result.status);
@@ -91,8 +96,8 @@ for (const camp of [sandFlats, upperPines]) {
     await checkDisabled(page, calls);
     await enable(page);
     await expect(panel(page).getByRole('combobox', {name: 'OHV search radius'})).toHaveValue('2');
-    const results = await checkFourSources(page);
-    expect(calls.filter(url => url.searchParams.get('returnCountOnly') === 'true')).toHaveLength(4);
+    const results = await checkSources(page);
+    expect(calls.filter(url => url.searchParams.get('returnCountOnly') === 'true')).toHaveLength(5);
     expect(results.every(result => result.status === 'ok')).toBe(true);
     const area = results.find(result => result.source.id === 'blm-ohv-area');
     if (camp.id === sandFlats.id) {
@@ -104,11 +109,13 @@ for (const camp of [sandFlats, upperPines]) {
       expect(results.every(result => result.count === 0 && result.nearestMiles === null)).toBe(true);
       await expect(panel(page).getByRole('status')).toContainText('No designated routes or OHV area points mapped within 2 miles');
     }
+    await expect(panel(page).getByRole('status')).toContainText(camp.id === sandFlats.id
+      ? 'OHV staging area: yes. The Forest Service lists one' : 'OHV staging area: none listed by the Forest Service within 2 miles');
     await expect(panel(page)).toContainText(/unmapped/i);
     await expect(panel(page)).not.toContainText(/OHV[ -]free|safe from OHV noise/i);
     await panel(page).getByRole('combobox', {name: 'OHV search radius'}).selectOption('5');
-    await expect.poll(() => calls.filter(url => url.searchParams.get('distance') === '5' && url.searchParams.get('returnCountOnly') === 'true').length).toBe(4);
-    await expect(rows(page)).toHaveCount(4);
+    await expect.poll(() => calls.filter(url => url.searchParams.get('distance') === '5' && url.searchParams.get('returnCountOnly') === 'true').length).toBe(5);
+    await expect(rows(page)).toHaveCount(5);
     const checked = calls.length;
     const summary = await panel(page).getByRole('status').innerText();
     const card = page.getByRole('article').filter({has: page.getByRole('heading', {name: camp.name, exact: true})});
@@ -116,7 +123,7 @@ for (const camp of [sandFlats, upperPines]) {
     const popup = page.locator('.kt-site-popup[data-kt-place-id="' + camp.id + '"] .kt-ohv-popup');
     await expect(popup.getByRole('status')).toHaveText(summary);
     await popup.locator('summary').click();
-    await expect(popup.locator('[data-source][data-status="ok"]')).toHaveCount(4);
+    await expect(popup.locator('[data-source][data-status="ok"]')).toHaveCount(5);
     expect(calls).toHaveLength(checked);
   });
 }
@@ -128,7 +135,7 @@ test('an unavailable trail source is shown alongside a successful OHV area resul
     return true;
   });
   await enable(page);
-  const results = await checkFourSources(page);
+  const results = await checkSources(page);
   expect(results.find(r => r.source.id === 'usfs-mvum')).toMatchObject({status: 'unavailable', count: null, nearestMiles: null});
   await expect(panel(page).locator('[data-source="usfs-mvum"]')).toContainText(/unavailable/i);
   expect(results.find(r => r.source.id === 'blm-ohv-area')).toMatchObject({status: 'ok', count: 1});

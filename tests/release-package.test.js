@@ -6,7 +6,7 @@ const path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 const out=path.join(root,'dist','kamptrail');
-const lazyAreaAssets=['trail-areas-data.js','trail-area-camps.js','trail-areas.js','trail-areas.css'];
+const lazyAreaAssets=['trail-areas-data.js','trail-area-camps.js','trail-elevation.js','trail-areas.js','trail-areas.css'];
 
 test('release keeps runtime versions, handshake and first-party asset URLs consistent',()=>{
   const version=require('../package.json').version;
