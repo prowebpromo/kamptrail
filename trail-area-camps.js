@@ -59,6 +59,42 @@
     }).sort((a, b) => a.miles - b.miles || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
   }
 
-  root.KampTrailAreaCamps = {nearby};
+  const TRAILHEAD_URL = 'https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0/query';
+  const MAX_TRAILHEADS = 50;
+  const MAX_TRAILHEAD_BYTES = 1024 * 1024;
+
+  // Forest Service trailhead points inside one grid cell. Other agencies publish no comparable layer here.
+  async function trailheads(bounds, {signal, fetcher = root.fetch} = {}) {
+    if (!Array.isArray(bounds) || bounds.length !== 4 || !bounds.every(Number.isFinite)) {
+      throw new Error('Choose a valid area.');
+    }
+    const [west, south, east, north] = bounds;
+    const params = new URLSearchParams({
+      f: 'geojson', where: "site_type='TRAILHEAD'", geometry: bounds.join(','), geometryType: 'esriGeometryEnvelope',
+      inSR: '4326', outSR: '4326', spatialRel: 'esriSpatialRelIntersects', outFields: 'objectid,site_name',
+      returnGeometry: 'true', orderByFields: 'objectid ASC', resultRecordCount: String(MAX_TRAILHEADS)
+    });
+    const response = await fetcher(TRAILHEAD_URL + '?' + params, {signal, headers: {Accept: 'application/json'}});
+    if (!response.ok) throw new Error('Trailhead data unavailable');
+    const text = await response.text();
+    if (text.length > MAX_TRAILHEAD_BYTES) throw new Error('Trailhead data unavailable');
+    const payload = JSON.parse(text);
+    if (!payload || payload.error || !Array.isArray(payload.features)) throw new Error('Trailhead data unavailable');
+    const seen = new Set();
+    const heads = [];
+    for (const feature of payload.features) {
+      const [lng, lat] = feature?.geometry?.type === 'Point' ? feature.geometry.coordinates || [] : [];
+      const id = feature?.properties?.objectid;
+      const name = String(feature?.properties?.site_name ?? '').trim().replace(/\s+/g, ' ').toLowerCase()
+        .replace(/(^|[\s(-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+      if (!validLocation(lng, lat) || lng < west || lng >= east || lat < south || lat >= north ||
+          !name || name.length > 80 || seen.has(id)) continue;
+      seen.add(id);
+      heads.push({id, name, lng, lat});
+    }
+    return heads;
+  }
+
+  root.KampTrailAreaCamps = {nearby, trailheads};
   if (typeof module !== 'undefined' && module.exports) module.exports = root.KampTrailAreaCamps;
 })(typeof window !== 'undefined' ? window : globalThis);

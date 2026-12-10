@@ -130,6 +130,36 @@ test('trail areas count named trails against the hiking days wanted, time a driv
   expect(await page.evaluate(() => window.KampTrailLayers.getBase())).toBe('Topo');
 });
 
+test('trail areas time the drive to the nearest Forest Service trailhead in the cell when one is listed', async ({page, context}) => {
+  const routed = [];
+  await page.route('**/api/route.php', route => {
+    routed.push(JSON.parse(route.request().postData() || '{}'));
+    return route.fulfill({json: {route: {
+      calculated_at: new Date().toISOString(), distance: 16093, duration: 1500,
+      geometry: {type: 'LineString', coordinates: [[-119.575, 37.725], [-119.573, 37.726]]},
+      legs: [{distance: 16093, duration: 1500}], leg_ends: [1]
+    }}});
+  });
+  const head = (id, name, lng, lat) => ({type: 'Feature', properties: {objectid: id, site_name: name}, geometry: {type: 'Point', coordinates: [lng, lat]}});
+  await page.route('https://apps.fs.usda.gov/**', route => {
+    expect(new URL(route.request().url()).searchParams.get('where')).toBe("site_type='TRAILHEAD'");
+    return route.fulfill({json: {type: 'FeatureCollection', features: [
+      head(1, 'FAR RIDGE TRAILHEAD', -119.59, 37.71), head(2, 'VALLEY LOOP', -119.572, 37.727),
+      head(3, 'OUTSIDE CELL', -119.5, 37.9)
+    ]}});
+  });
+  const {toggle} = await openFixture(page, context);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await panel.locator('.kt-trail-area-choice').filter({hasText: agency}).click();
+  await expect(panel.locator('.kt-trail-area-heads')).toContainText('Forest Service trailheads in this cell: 2');
+  const second = panel.locator('.kt-trail-area-nearby li').nth(1);
+  await second.getByRole('button', {name: 'Check drive time'}).click();
+  await expect(second.locator('.kt-trail-area-drive')).toContainText('To Valley Loop trailhead: 25 min drive. 30 min or less.');
+  expect(routed).toHaveLength(1);
+  expect(JSON.stringify(routed[0])).toContain('-119.572');
+});
+
 test('trail areas estimate climbing for the longest named trails from sampled USGS terrain', async ({page, context}) => {
   let requests = 0;
   await page.route('**/api/route-elevation.php', route => {
