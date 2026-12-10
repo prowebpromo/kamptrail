@@ -1,0 +1,34 @@
+name: Verify published trail-first map
+on:
+  push:
+    branches: [qa/trail-area-release-d31cf3d]
+    paths:
+      - '.github/workflows/verify-trail-first-production.yml'
+      - 'scripts/acceptance/production-*.cjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CHROMIUM_PATH: /usr/bin/google-chrome
+      RELEASE_SHA: d31cf3d389697f024aa752b3e2d6a2906f2ca3f7
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Verify the manifest, trail cells, campground filters and existing layers
+        run: node scripts/acceptance/production-trail-first-smoke.cjs
+      - name: Keep live results, screenshots and failure traces
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: production-trail-first-browser
+          path: test-results/production-trail-first/
+          if-no-files-found: error
