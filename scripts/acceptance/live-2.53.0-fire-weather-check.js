@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Live acceptance for 2.53.0 (R12 fire-weather alert overlay). Read-only: turns the layer on and reads what the
+// Live acceptance for 2.54.0 (R12 fire-weather alert overlay). Read-only: turns the layer on and reads what the
 // production proxy returns from the National Weather Service at that moment. It compares the panel with that answer.
-// Usage: node scripts/acceptance/live-2.53.0-fire-weather-check.js [base] [expected source commit] [lat,lng,zoom]
+// Usage: node scripts/acceptance/live-2.54.0-fire-weather-check.js [base] [expected source commit] [lat,lng,zoom]
 const {chromium}=require('@playwright/test');
-const base=(process.argv[2]||'https://kamptrail.com').replace(/\/$/,''),commit=process.argv[3]||'',version='2.53.0';
+const base=(process.argv[2]||'https://kamptrail.com').replace(/\/$/,''),commit=process.argv[3]||'',version='2.54.0';
 const [lat,lng,zoom]=(process.argv[4]||'20.80,-156.45,9').split(',').map(Number);   // Maui by default: the December 9, 2026 warning area
 const LAYER='Fire weather alerts (NWS)';
 const results=[];const ok=(name,pass,detail='')=>{results.push({name,pass:!!pass,detail});console.log((pass?'PASS ':'FAIL ')+name+(detail?' | '+detail:''));};

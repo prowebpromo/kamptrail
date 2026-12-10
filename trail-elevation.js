@@ -2,6 +2,7 @@
 (function (root) {
   'use strict';
   const MAX_POINTS = 40;
+  const MAX_REQUEST = 50;
   const MIN_VALID_SHARE = 0.8;
   const MIN_STEP_M = 3; // Smaller changes between samples are within terrain-model noise.
   const finite = Number.isFinite;
@@ -26,10 +27,23 @@
     }).filter(part => part.length > 0);
     const total = parts.reduce((sum, part) => sum + part.length, 0);
     if (!total) throw new Error('The trail has no measurable length.');
-    const budget = Math.max(2 * parts.length, maxPoints);
+    // One request holds at most MAX_REQUEST points. Many-part trails keep their longest parts.
+    const used = [...parts.keys()].sort((a, b) => parts[b].length - parts[a].length || a - b)
+      .slice(0, Math.floor(MAX_REQUEST / 2)).sort((a, b) => a - b);
+    const usedLength = used.reduce((sum, index) => sum + parts[index].length, 0);
+    const budget = Math.min(MAX_REQUEST, Math.max(2 * used.length, maxPoints));
+    const counts = new Map(used.map(index => [index, 2]));
+    let spare = budget - 2 * used.length;
+    const shares = used.map(index => ({index, want: spare * parts[index].length / usedLength}));
+    for (const share of shares) { const whole = Math.floor(share.want); counts.set(share.index, counts.get(share.index) + whole); share.rest = share.want - whole; }
+    spare = budget - [...counts.values()].reduce((sum, value) => sum + value, 0);
+    for (const share of shares.sort((a, b) => b.rest - a.rest || a.index - b.index).slice(0, spare)) counts.set(share.index, counts.get(share.index) + 1);
     const samples = [];
-    parts.forEach((part, partIndex) => {
-      const count = Math.max(2, Math.round(budget * part.length / total));
+    let spacing = 0;
+    for (const partIndex of used) {
+      const part = parts[partIndex];
+      const count = counts.get(partIndex);
+      spacing = Math.max(spacing, part.length / (count - 1));
       let cursor = 1;
       for (let n = 0; n < count; n++) {
         const distance = part.length * n / (count - 1);
@@ -38,9 +52,8 @@
         const point = along(part.path[cursor - 1], part.path[cursor], span ? (distance - part.cumulative[cursor - 1]) / span : 0);
         samples.push({id: samples.length, part: partIndex, lng: +point[0].toFixed(7), lat: +point[1].toFixed(7), distance_m: distance});
       }
-    });
-    const spacing = Math.max(...parts.map(part => part.length / (Math.max(2, Math.round(budget * part.length / total)) - 1)));
-    return {samples, totalMeters: total, spacingMeters: spacing};
+    }
+    return {samples, totalMeters: total, spacingMeters: spacing, partsUsed: used.length, partsTotal: parts.length};
   }
   // Gain and loss use values 3 m apart or more, so model noise on flat ground adds nothing.
   // Samples far apart understate climbing, so the spacing always accompanies the result.
@@ -71,13 +84,14 @@
     if (!validate(data, request)) throw new Error('Terrain response could not be validated.');
     const byId = new Map(data.samples.map(sample => [sample.id, sample]));
     return {values: request.map(({id}) => byId.get(id)?.status === 'value' ? byId.get(id).elevation_m : null),
+      unavailable: data.samples.filter(sample => sample.status === 'unavailable').length,
       retrievedAt: data.retrieved_at, source: data.source};
   }
   async function estimate(paths, options) {
     const plan = samplePaths(paths);
     const result = await elevations(plan.samples, options);
     return {summary: summarize(plan.samples, result.values), totalMeters: plan.totalMeters, spacingMeters: plan.spacingMeters,
-      samples: plan.samples.length, retrievedAt: result.retrievedAt};
+      samples: plan.samples.length, retrievedAt: result.retrievedAt, unavailable: result.unavailable, partsUsed: plan.partsUsed, partsTotal: plan.partsTotal};
   }
   const api = {MAX_POINTS, MIN_STEP_M, samplePaths, summarize, elevations, estimate};
   root.KampTrailTrailElevation = api;
