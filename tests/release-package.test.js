@@ -6,6 +6,7 @@ const path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 const out=path.join(root,'dist','kamptrail');
+const lazyAreaAssets=['trail-areas-data.js','trail-area-camps.js','trail-areas.js','trail-areas.css'];
 
 test('release keeps runtime versions, handshake and first-party asset URLs consistent',()=>{
   const version=require('../package.json').version;
@@ -15,7 +16,7 @@ test('release keeps runtime versions, handshake and first-party asset URLs consi
   assert.ok(html.includes(`<meta name="kamptrail-version" content="${version}">`));
   assert.ok(html.includes(`>v${version}</a>`));
   const scripts=[...html.matchAll(/<script[^>]*\b(?:data-)?src="([^"/]+\.js)(\?[^"]*)?"/g)];
-  const runtimeFiles=fs.readdirSync(root).filter(file=>file.endsWith('.js')&&!file.endsWith('.spec.js')&&!['service-worker.js','playwright.config.js','locale-es.js','locale-fr.js'].includes(file)).sort();
+  const runtimeFiles=fs.readdirSync(root).filter(file=>file.endsWith('.js')&&!file.endsWith('.spec.js')&&!lazyAreaAssets.includes(file)&&!['service-worker.js','playwright.config.js','locale-es.js','locale-fr.js'].includes(file)).sort();
   // The French catalogue loads only when French is selected; locale.js requests it with the same version.
   assert.match(fs.readFileSync(path.join(root,'locale.js'),'utf8'),new RegExp(`const FR_VERSION = '${version.replaceAll('.','\\.')}'`));
   assert.match(fs.readFileSync(path.join(root,'locale-fr.js'),'utf8'),new RegExp(`version:'${version.replaceAll('.','\\.')}'`));
@@ -48,6 +49,10 @@ test('built release contains agency index dependencies and supports a custom-dom
   const html=fs.readFileSync(path.join(out,'index.html'),'utf8');
   const worker=fs.readFileSync(path.join(out,'service-worker.js'),'utf8');
   const shell=require('node:vm').runInNewContext('('+worker.match(/const SHELL = (\[[\s\S]*?\]);/)[1]+')');
+  for (const file of lazyAreaAssets) {
+    assert.ok(fs.statSync(path.join(out,file)).size > 0, 'Release must include '+file);
+    assert.ok(!shell.includes(file) && !html.includes(file), 'Load '+file+' only after activation');
+  }
   for(const [,src]of html.matchAll(/<script\b[^>]*\b(?:data-)?src="([^"]+)"/g))assert.ok(shell.includes(src.split('?')[0]),`Offline shell must cache the script actually requested by packaged HTML: ${src}`);
   assert.match(html,/data-src="app\.bundle\.js\?v=/);assert.match(html,/src="analytics\.bundle\.js\?v=/);
   assert.equal(html.match(/<meta name="kamptrail-version" content="([^"]+)">/)?.[1],require('../package.json').version,'Packaged app metadata must match the release version');

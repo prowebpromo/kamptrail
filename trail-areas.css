@@ -1,0 +1,48 @@
+.kt-trail-areas {
+  box-sizing: border-box;
+  width: min(348px, calc(100vw - 68px));
+  background: #fff;
+  color: #233a2c;
+  border: 1px solid #b9c8ba;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #182f2626;
+  font: 13px/1.4 system-ui, sans-serif;
+}
+.kt-trail-areas details { max-height: min(66vh, 620px); overflow: auto; overscroll-behavior: contain; }
+.kt-trail-areas summary { cursor: pointer; font-weight: 700; padding: 9px 12px; color: #205138; }
+.kt-trail-area-body { padding: 0 10px 10px; }
+.kt-trail-areas p, .kt-trail-areas h3 { margin: 6px 0; }
+.kt-trail-areas h3 { font-size: 14px; }
+.kt-trail-areas button, .kt-trail-areas select {
+  border: 1px solid #a7bcab; border-radius: 5px; background: #fff; color: #224e36;
+  padding: 5px 8px; font: inherit; cursor: pointer; min-height: 36px;
+}
+.kt-trail-areas button:disabled { cursor: wait; opacity: .7; }
+.kt-trail-areas :focus-visible { outline: 3px solid #276647; outline-offset: -2px; }
+.kt-trail-areas a { color: #245439; text-decoration: underline; }
+.kt-trail-area-search { width: 100%; }
+.kt-trail-area-places:not([hidden]) { display: flex; flex-wrap: wrap; gap: 5px; }
+.kt-trail-area-grid, .kt-trail-area-filters { display: grid; gap: 5px; }
+.kt-trail-area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kt-trail-area-choice { text-align: left; overflow-wrap: anywhere; }
+.kt-trail-area-choice > * { display: block; }
+.kt-trail-area-choice[aria-pressed=true] { background: #eaf3e8; border-color: #286644; box-shadow: inset 0 0 0 1px #286644; }
+.kt-trail-agencies, .kt-trail-area-source, .kt-trail-area-center, .kt-trail-difficulty { font-size: 12px; }
+.kt-trail-area-nearby { padding-top: 4px; border-top: 1px solid #d3ded4; }
+.kt-trail-area-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kt-trail-area-filters label { font-size: 12px; font-weight: 600; }
+.kt-trail-area-filters select { display: block; width: 100%; margin-top: 3px; padding: 3px; }
+.kt-trail-area-camps { margin: 0; padding: 0; list-style: none; }
+.kt-trail-area-camps li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid #e8ede8; }
+.kt-trail-area-camp-name { overflow-wrap: anywhere; }
+.kt-trail-area-camps li span { flex-shrink: 0; }
+.kt-trail-area-more { margin-top: 5px; }
+#map .leaflet-top.leaflet-right:has(>.kt-trail-areas) { height: calc(100% - 20px); }
+#map .leaflet-top.leaflet-right>.kt-trail-areas { flex: 0 1 auto; overflow: auto; overscroll-behavior: contain; }
+#map .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded)>.kt-trail-areas { display: none; }
+@media (max-width:760px) {
+  .kt-trail-areas { width: min(278px, calc(100vw - 60px)); }
+  .kt-trail-areas details { max-height: min(48vh, 440px); }
+  .kt-trail-areas button, .kt-trail-areas select, .kt-trail-areas summary { min-height: 40px; box-sizing: border-box; }
+  .kt-trail-area-camps li { min-height: 34px; }
+}
