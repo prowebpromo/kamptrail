@@ -1,7 +1,7 @@
 /* Opt-in, source-reported hiking trail context near one selected campground. */
 (function(global){
   'use strict';
-  const VERSION='2.54.0';
+  const VERSION='2.55.0';
   const SOURCE='https://www.usgs.gov/national-digital-trails/how-access-or-view-usgs-trails-dataset';
   const SERVICE='https://partnerships.nationalmap.gov/arcgis/rest/services/USGSTrails/MapServer/0';
   const CREDIT='<a href="'+SOURCE+'" target="_blank" rel="noopener noreferrer">Data compiled by the U.S. Geological Survey</a>';
