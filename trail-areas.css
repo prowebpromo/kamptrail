@@ -46,3 +46,11 @@
   .kt-trail-areas button, .kt-trail-areas select, .kt-trail-areas summary { min-height: 40px; box-sizing: border-box; }
   .kt-trail-area-camps li { min-height: 34px; }
 }
+
+.kt-trail-named { display: block; font-weight: 600; }
+.kt-trail-days { display: block; margin: .4rem 0; }
+.kt-trail-summary { margin: .25rem 0 .5rem; }
+.kt-trail-area-drive { display: block; font-size: .85em; }
+.kt-trail-area-drive[data-band="near"] { color: #13533b; font-weight: 600; }
+.kt-trail-area-drive[data-band="far"] { color: #8a3b12; }
+.kt-trail-topo, .kt-trail-area-drive-check { margin: .25rem 0; }
