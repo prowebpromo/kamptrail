@@ -176,7 +176,7 @@
     }));
   }
 
-  const api = {version: '2.53.0', SOURCES, query, normalize, load};
+  const api = {version: '2.54.0', SOURCES, query, normalize, load};
   root.KampTrailOHVData = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

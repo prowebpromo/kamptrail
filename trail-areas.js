@@ -87,7 +87,7 @@
       climbList.replaceChildren();
       const index = lastResult.areas.findIndex(item => item.id === selected.id);
       const trails = lastResult.trails.filter(trail => trail.cellMiles[index] > 0)
-        .sort((a, b) => b.cellMiles[index] - a.cellMiles[index] || a.name.localeCompare(b.name)).slice(0, 6);
+        .sort((a, b) => b.cellMiles[index] - a.cellMiles[index] || a.name.localeCompare(b.name)).slice(0, 4);
       if (!trails.length) { climbStatus.textContent = t('No named trails in this cell to estimate.'); return; }
       climbButton.disabled = true;
       let finished = 0;
@@ -102,7 +102,9 @@
           item.append(element('span', 'kt-trail-climb-detail', info
             ? t('Climb about {gain} ft, descent about {loss} ft, high point {high} ft. {points} sample points, about {spacing} ft apart.',
               {gain:feet(info.gainM), loss:feet(info.lossM), high:feet(info.maxM), points:result.samples, spacing:feet(result.spacingMeters)})
-            : t('Elevation data is incomplete for this trail.')));
+              + (result.partsUsed < result.partsTotal ? ' ' + t('Sampled the longest {used} of {total} mapped parts.', {used:result.partsUsed, total:result.partsTotal}) : '')
+            : result.unavailable ? t('The terrain service did not answer for part of this trail. Try again in a minute.')
+            : t('USGS has no elevation data for part of this trail.')));
         } catch (error) {
           if (run !== climbRun || closed) return;
           item.append(element('span', 'kt-trail-climb-detail', error?.status === 429 || error?.status === 503
