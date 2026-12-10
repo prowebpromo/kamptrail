@@ -1,0 +1,64 @@
+{
+  "site": "https://kamptrail.com/",
+  "checkedAt": "2026-12-10T16:14:03.752Z",
+  "report": [
+    {
+      "size": "phone",
+      "errors": [],
+      "summary": "Named trails across these cells: 26. That covers 5 hiking days.",
+      "daysOptions": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "cells": [
+        "6 named trails",
+        "3 named trails",
+        "21 named trails",
+        "7 named trails"
+      ],
+      "radii": [
+        "2 miles",
+        "5 miles",
+        "10 miles",
+        "15 miles",
+        "25 miles"
+      ],
+      "campCount": 20,
+      "drive": "11 min drive. 30 min or less.",
+      "base": "Topo"
+    },
+    {
+      "size": "desktop",
+      "errors": [],
+      "summary": "Named trails across these cells: 26. That covers 5 hiking days.",
+      "daysOptions": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "cells": [
+        "6 named trails",
+        "3 named trails",
+        "21 named trails",
+        "7 named trails"
+      ],
+      "radii": [
+        "2 miles",
+        "5 miles",
+        "10 miles",
+        "15 miles",
+        "25 miles"
+      ],
+      "campCount": 20,
+      "drive": "11 min drive. 30 min or less.",
+      "base": "Topo"
+    }
+  ]
+}
