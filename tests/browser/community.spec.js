@@ -13,7 +13,9 @@ async function setup(page,context,{down=false,monthly}={}){
  await page.addInitScript(()=>localStorage.setItem('kt_last_position',JSON.stringify({lat:39.33,lng:-108.7,zoom:11})));
  await page.goto('/',{waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());await page.waitForFunction(()=>window.KampTrailData?.getLoadStatus().totalSites>0&&!KampTrailData.getLoadStatus().loading);
  const id=await page.evaluate(()=>KampTrailData.getVisibleCampsites()[0].properties.id);await page.evaluate(id=>KampTrailData.focusCampsite(id),id);
- await page.locator('.leaflet-popup').getByRole('button',{name:'Reviews and photos',exact:true}).click();return sent;
+ // The popup renders before its button handler is bound on a slow runner. Retry the click until the dialog opens.
+ const opener=page.locator('.leaflet-popup').getByRole('button',{name:'Reviews and photos',exact:true}),dialog=page.getByRole('dialog',{name:'Reviews and photos'});
+ await expect(async()=>{if(!await dialog.isVisible())await opener.click({timeout:3000});await expect(dialog).toBeVisible({timeout:3000});}).toPass({timeout:30000});return sent;
 }
 test('read moderated reviews and photos, safely render text, and report content',async({page,context})=>{
  const sent=await setup(page,context),d=page.getByRole('dialog',{name:'Reviews and photos'});
