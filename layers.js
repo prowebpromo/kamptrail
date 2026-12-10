@@ -42,6 +42,64 @@
   // Services use the same dated, spatially bounded loader as nearby and routes.
   const TRAILS_LAYER = 'Hiking trails near campground';
   const OHV_LAYER = 'Near OHV use';
+  const TRAIL_AREAS_LAYER = 'Trail-first discovery';
+
+  // Keep feature assets out of the normal map bundle and offline install.
+  // A failed asset can be retried on the next activation.
+  const areaAssets = new Map();
+  function loadAreaAsset(file) {
+    if (areaAssets.has(file)) return areaAssets.get(file);
+    const style = file.endsWith('.css');
+    const node = document.createElement(style ? 'link' : 'script');
+    const loaded = new Promise((resolve, reject) => {
+      node.onload = resolve;
+      node.onerror = () => {
+        areaAssets.delete(file);
+        node.remove();
+        reject(new Error('Trail area assets unavailable'));
+      };
+      if (style) {
+        node.rel = 'stylesheet';
+        node.href = file;
+      } else {
+        node.src = file;
+      }
+      document.head.appendChild(node);
+    });
+    areaAssets.set(file, loaded);
+    return loaded;
+  }
+
+  function trailAreaLayer(map) {
+    const layer = L.layerGroup();
+    let visit = 0;
+    let cleanup;
+    layer.on('add', async () => {
+      const current = ++visit;
+      try {
+        await Promise.all(['trail-areas.css', 'trail-areas-data.js', 'trail-area-camps.js', 'trail-areas.js'].map(loadAreaAsset));
+        if (current === visit) cleanup = window.KampTrailTrailAreas.mount(map, layer);
+      } catch {
+        if (current !== visit) return;
+        const notice = L.control({position: 'topright'});
+        notice.onAdd = () => {
+          const box = L.DomUtil.create('div', 'leaflet-bar leaflet-control-layers');
+          box.setAttribute('role', 'alert');
+          box.textContent = t('Trail discovery could not load. Turn the layer off and on to retry.');
+          return box;
+        };
+        notice.addTo(map);
+        cleanup = () => notice.remove();
+      }
+    });
+    layer.on('remove', () => {
+      visit++;
+      cleanup?.();
+      cleanup = null;
+      layer.clearLayers();
+    });
+    return layer;
+  }
   const SERVICE_LAYER = 'Services (7 categories)';
   const SERVICE_ATTRIBUTION='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
   function serviceIcon(kind) {
@@ -144,8 +202,9 @@
     const clearances = window.KampTrailClearances?.init(map);
     const trails = window.KampTrailTrails?.init(map);
     const ohv = window.KampTrailOHV?.init(map);
+    const areas = trailAreaLayer(map);
     st.services = L.markerClusterGroup ? L.markerClusterGroup({maxClusterRadius: 40, showCoverageOnHover: false, chunkedLoading: false, iconCreateFunction: c => L.divIcon({className: 'kt-svc-cluster', html: `<span>${c.getChildCount()}</span>`, iconSize: [28, 28]})}) : L.layerGroup();
-    st.overlays = {'Public land (BLM, USFS, NPS)': land, [SERVICE_LAYER]: st.services, ...(restAreas?{'Official rest areas':restAreas}:{}), ...(clearances?{'Clearance candidates (OpenStreetMap)':clearances}:{}), 'USFS motor vehicle roads': roads, ...(trails?{[TRAILS_LAYER]:trails}:{}), ...(ohv?{[OHV_LAYER]:ohv}:{}), ...environment, ...fireWeather};
+    st.overlays = {'Public land (BLM, USFS, NPS)': land, [SERVICE_LAYER]: st.services, ...(restAreas?{'Official rest areas':restAreas}:{}), ...(clearances?{'Clearance candidates (OpenStreetMap)':clearances}:{}), 'USFS motor vehicle roads': roads, ...(trails?{[TRAILS_LAYER]:trails}:{}), ...(ohv?{[OHV_LAYER]:ohv}:{}), [TRAIL_AREAS_LAYER]:areas, ...environment, ...fireWeather};
     st.landLegend = legendControl();
     serviceControl().addTo(map);
     let serviceTimer;
@@ -180,7 +239,7 @@
     map.on('baselayerchange', e => { st.base = Object.keys(bases).find(name=>bases[name]===e.layer) || st.base; const p = readPrefs(); p.base = st.base; writePrefs(p); });
     map.on('overlayadd overlayremove', e => {
       const on = e.type === 'overlayadd';
-      if (!st.overnight && e.layer !== trails && e.layer !== ohv) {
+      if (!st.overnight && e.layer !== trails && e.layer !== ohv && e.layer !== areas) {
         const p = readPrefs(); p.overlays = p.overlays || {}; p.overlays[Object.keys(st.overlays).find(name=>st.overlays[name]===e.layer) || e.name] = on; writePrefs(p);
       }
       if (e.layer === land) { on ? st.landLegend.addTo(map) : st.landLegend.remove(); }
@@ -190,7 +249,7 @@
       }
     });
     if(prefs.overlays?.['RV services (dump, water, propane)']&&prefs.overlays[SERVICE_LAYER]===undefined)prefs.overlays[SERVICE_LAYER]=true;
-    Object.entries(prefs.overlays || {}).forEach(([name, on]) => { if (on && name !== TRAILS_LAYER && name !== OHV_LAYER && st.overlays[name]) st.overlays[name].addTo(map); });
+    Object.entries(prefs.overlays || {}).forEach(([name, on]) => { if (on && name !== TRAILS_LAYER && name !== OHV_LAYER && name !== TRAIL_AREAS_LAYER && st.overlays[name]) st.overlays[name].addTo(map); });
     // Spot check: long-press or right-click anywhere. Single tap also works while public land is shown.
     map.on('mousedown touchstart', () => { st.popupOpenAtDown = !!map._popup && map.hasLayer(map._popup); });
     map.on('contextmenu', e => openSpot(e.latlng));
