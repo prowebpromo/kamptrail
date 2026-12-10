@@ -96,6 +96,13 @@
         for (let c = 0; c < cells.length; c++) miles[c] += clippedMiles(path[n - 1], path[n], cells[c]);
       }
     }
+    if (named) {
+      // Keep each named trail's own mapped paths so a selected cell can sample terrain on request.
+      const entry = budget.trails.get(named) || {name: trailName, paths: [], cellMiles: Array(cells.length).fill(0)};
+      for (const path of parts) entry.paths.push(path);
+      for (let c = 0; c < cells.length; c++) entry.cellMiles[c] += miles[c];
+      budget.trails.set(named, entry);
+    }
     for (let c = 0; c < cells.length; c++) {
       if (miles[c] === 0) continue;
       cells[c].segmentCount++;
@@ -117,7 +124,7 @@
     if (signal?.aborted) abort();
     else signal?.addEventListener('abort', abort, {once: true});
     const timer = setTimeout(() => controller.abort(new DOMException('USGS trail search timed out. Try again.', 'TimeoutError')), TIMEOUT_MS);
-    const budget = {bytes: 0, vertices: 0};
+    const budget = {bytes: 0, vertices: 0, trails: new Map()};
     async function read(params, cap) {
       let result;
       try {
@@ -163,6 +170,7 @@
       const allNames = new Set(cells.flatMap(cell => [...cell.names]));
       return {areas: cells.map(({names, ...cell}) => ({...cell, agencies: [...cell.agencies].sort(), namedTrails: names.size})),
         namedTrails: allNames.size,
+        trails: [...budget.trails.values()].filter(trail => trail.cellMiles.some(value => value > 0)),
         checkedAt: new Date().toISOString(), sourceCount: ids.length, bytes: budget.bytes};
     } finally {
       clearTimeout(timer);
