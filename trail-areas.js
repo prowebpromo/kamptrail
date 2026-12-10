@@ -65,13 +65,21 @@
     source.rel = 'noopener noreferrer';
     const sourceLine = element('p', 'kt-trail-area-source');
     sourceLine.append(source, date);
-    const rating = element('p', 'kt-trail-difficulty', t('Difficulty: Not rated'));
+    const days = selectField(t('Hiking days wanted'), 'kt-trail-days',
+      [2, 3, 4, 5, 6, 7].map(value => [String(value), String(value)]), '5');
+    const summary2 = statusNode('kt-trail-summary');
+    const rating = element('div', 'kt-trail-difficulty');
+    rating.append(
+      element('p', '', t('Difficulty: Not rated')),
+      element('p', 'kt-fine', t('USGS trail data has no easy, moderate or strenuous rating and no elevation gain. Use the Topo map to read contour lines along the trail.')),
+      button(t('Show Topo map'), () => global.KampTrailLayers?.setBase?.('Topo'), 'kt-trail-topo')
+    );
 
     const campSection = element('section', 'kt-trail-area-nearby');
     campSection.hidden = true;
     const campHeading = element('h3');
     const centerNote = element('p', 'kt-trail-area-center');
-    const radii = [2, 5, 10].map(value => [String(value), t('{radius} miles', {radius:value})]);
+    const radii = [2, 5, 10, 15, 25].map(value => [String(value), t('{radius} miles', {radius:value})]);
     const radius = selectField(t('Radius'), 'kt-trail-area-radius', radii, '5');
     const existing = global.KampTrailFilters?.getFilters?.() || {};
     const cost = selectField(t('Fee'), 'kt-trail-area-cost', [
@@ -88,7 +96,7 @@
     const retry = button(t('Retry campground search'), loadCamps);
     more.hidden = retry.hidden = true;
     campSection.append(campHeading, centerNote, filters, campStatus, camps, more, retry);
-    body.append(search, status, places, grid, rating, sourceLine, campSection);
+    body.append(search, status, places, days.label, summary2, grid, rating, sourceLine, campSection);
     disclosure.append(summary, body);
     box.append(disclosure);
     L.DomEvent.disableClickPropagation(box);
@@ -105,6 +113,8 @@
     let matches = [];
     let shown = 0;
     let closed = false;
+    let lastResult = null;
+    const driveTimes = new Map();
 
     function clearResults() {
       campRequest?.abort();
@@ -115,11 +125,27 @@
       grid.replaceChildren();
       camps.replaceChildren();
       choices.clear();
+      driveTimes.clear();
       shapes.clear();
       layerGroup.clearLayers();
       date.textContent = '';
       rating.hidden = true;
+      summary2.textContent = '';
+      lastResult = null;
     }
+    function updateSummary() {
+      if (!lastResult) return;
+      const wanted = Number(days.select.value);
+      const total = lastResult.namedTrails;
+      summary2.textContent = total >= wanted
+        ? t('Named trails across these cells: {count}. That covers {days} hiking days.', {count:total, days:wanted})
+        : t('Named trails across these cells: {count}. That is fewer than {days} hiking days. Unnamed segments may still hold more hikes.', {count:total, days:wanted});
+      for (const [id, choice] of choices) {
+        const area = lastResult.areas.find(item => item.id === id);
+        choice.trails.textContent = area.namedTrails === 1 ? t('1 named trail') : t('{count} named trails', {count:area.namedTrails});
+      }
+    }
+    days.select.onchange = updateSummary;
     function appendCamps() {
       const end = Math.min(matches.length, shown + 20);
       for (; shown < end; shown++) {
@@ -133,6 +159,31 @@
               link.href === location.href && global.KampTrailData.focusCampsite(camp.id)) event.preventDefault();
         };
         item.append(link, element('span', '', t('{miles} mi', {miles:camp.miles.toFixed(1)})));
+        const drive = element('span', 'kt-trail-area-drive');
+        drive.setAttribute('role', 'status');
+        const key = selected.id + '|' + camp.id;
+        const show = minutes => {
+          drive.dataset.band = minutes <= 30 ? 'near' : minutes <= 45 ? 'ok' : 'far';
+          drive.textContent = minutes <= 30 ? t('{minutes} min drive. 30 min or less.', {minutes})
+            : minutes <= 45 ? t('{minutes} min drive. Within 45 min.', {minutes}) : t('{minutes} min drive. Over 45 min.', {minutes});
+        };
+        const check = button(t('Check drive time'), async () => {
+          check.disabled = true;
+          drive.textContent = t('Calculating a car route…');
+          try {
+            // A campground at the cell center needs no route, and the router rejects identical points.
+            const atCenter = camp.lng === selected.center[0] && camp.lat === selected.center[1];
+            const route = atCenter ? {duration: 0} : await global.KampTrailRoutes.calculate([selected.center, [camp.lng, camp.lat]]);
+            const minutes = Math.max(1, Math.round(route.duration / 60));
+            driveTimes.set(key, minutes);
+            if (!closed) { show(minutes); check.remove(); }
+          } catch (error) {
+            drive.textContent = error?.message || t('Drive time unavailable.');
+            check.disabled = false;
+          }
+        }, 'kt-trail-area-drive-check');
+        if (driveTimes.has(key)) show(driveTimes.get(key)); else item.append(check);
+        item.append(drive);
         camps.append(item);
       }
       more.hidden = shown >= matches.length;
@@ -179,7 +230,7 @@
       }
       shapes.get(area.id).bringToFront();
       campHeading.textContent = t('Campgrounds near the {cell} cell', {cell:choices.get(area.id).name});
-      centerNote.textContent = t('Straight-line miles from cell center ({point}).', {point:pointLabel(area.center)});
+      centerNote.textContent = t('Straight-line miles from cell center ({point}). Drive times are car routes to the cell center, not to a trailhead.', {point:pointLabel(area.center)});
       campSection.hidden = false;
       loadCamps();
     }
@@ -201,6 +252,7 @@
           element('strong', 'kt-trail-area-label', name),
           element('span', 'kt-trail-segments', area.segmentCount === 1 ? t('1 mapped segment')
             : t('{count} mapped segments', {count:area.segmentCount})),
+          element('span', 'kt-trail-named'),
           element('span', 'kt-trail-miles', t('{miles} mapped mi', {miles:area.miles.toFixed(1)})),
           element('span', 'kt-trail-agencies', t('Publishers: {agencies}', {agencies}))
         );
@@ -211,9 +263,11 @@
         shape.bindTooltip(document.createTextNode(name));
         shape.on('click', () => choose(area));
         shapes.set(area.id, shape);
-        choices.set(area.id, {node, name});
+        choices.set(area.id, {node, name, trails:node.querySelector('.kt-trail-named')});
         grid.append(node);
       });
+      lastResult = result;
+      updateSummary();
       date.textContent = t(' · Checked {date} UTC', {date:String(result.checkedAt).slice(0, 10)});
       rating.hidden = false;
       status.textContent = sorted.some(a => a.segmentCount)
