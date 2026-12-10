@@ -1,7 +1,7 @@
 /* BoB entry states and device-local engagement. No analytics network client. */
 (function(root){
   'use strict';
-  const VERSION='2.54.0';
+  const VERSION='2.55.0';
   const MODES=Object.freeze({
     'overnight-parking':{label:'Overnight parking',note:'Inspect a stop’s source and call ahead before you travel.'},
     'rest-areas':{label:'Official rest areas',note:'Official rest-area layer is on. Coverage is incomplete. A location or stay limit does not establish overnight permission.'},
