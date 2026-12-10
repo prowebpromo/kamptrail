@@ -35,6 +35,7 @@
     let detail = t('Unavailable. Coverage is unknown.');
     if (status === 'ok') {
       detail = source.kind === 'area' ? t('Designated area points: {count}', {count}) :
+        source.kind === 'staging' ? t('Listed staging areas: {count}', {count}) :
         t('Motorized trail segments: {count}', {count});
       if (nearestMiles !== null) detail += ' · ' + t('Nearest: {distance}', {distance: miles(nearestMiles)});
     }
@@ -67,12 +68,20 @@
     return count ? t('at least {count}', {count}) : t('Unknown');
   }
 
+  // Yes only where the Forest Service lists a staging area. Anything else is "not listed", never "no".
+  function stagingLine(rows) {
+    const row = rows.find(item => item.source.kind === 'staging');
+    if (!row || row.status !== 'ok') return t('OHV staging area: unknown, the Forest Service source is unavailable.');
+    if (row.count > 0) return t('OHV staging area: yes. The Forest Service lists one {distance} away.', {distance: miles(row.nearestMiles)});
+    return t('OHV staging area: none listed by the Forest Service within {radius} miles. BLM and private staging are not covered.', {radius});
+  }
+
   function summarize(rows) {
     const complete = rows.filter(row => row.status === 'ok');
     if (!complete.length) return t('OHV sources are unavailable. Nearby mapped use is unknown.');
     const distances = complete.filter(row => row.nearestMiles !== null).map(row => row.nearestMiles);
     const partial = complete.length !== rows.length;
-    const counts = t('Trail segments: {segments} · OHV area points: {areas}', {
+    const counts = stagingLine(rows) + ' ' + t('Trail segments: {segments} · OHV area points: {areas}', {
       segments: countByKind(rows, 'segment'), areas: countByKind(rows, 'area')
     });
     if (!distances.length) return counts + '. ' + (partial ?

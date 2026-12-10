@@ -87,7 +87,7 @@
    load.onclick=()=>session.load();refresh.onclick=()=>session.load();retry.onclick=()=>session.load({missing:true});cancel.onclick=()=>session.cancel();clear.onclick=()=>session.clear();units.onchange=()=>{unit=units.value;render();};dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const all=[...dialog.querySelectorAll('button,select,input,summary,a[href]')].filter(n=>!n.disabled&&!n.hidden&&n.getClientRects().length),first=all[0],last=all.at(-1);if(e.shiftKey&&env.document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&env.document.activeElement===last){e.preventDefault();first.focus();}});dialog.showModal();closeBtn.focus();render();return true;
   }
   env.addEventListener?.('kamptrail:tripchanged',()=>active?.invalidate());env.addEventListener?.('kamptrail:routechanged',()=>active?.invalidate());env.addEventListener?.('offline',()=>active?.cancel(t('Offline: showing available dated samples and gaps for this exact route.')));
-  return{version:VERSION,open,close,invalidate:reason=>active?.invalidate(reason),sampleRoute,identity};
+  return{version:VERSION,open,close,invalidate:reason=>active?.invalidate(reason),sampleRoute,identity,validateResponse};
  }
  const api={create,createSession,createStore,sampleRoute,identity,canonical,validRoute,validateResponse,validProfile,toUnit,distance,interpolate,POLICY,CACHE};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else global.KampTrailRouteElevation=create(global);

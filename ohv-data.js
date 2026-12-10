@@ -14,7 +14,10 @@
     {id: 'blm-motorized', name: 'BLM public motorized trails', kind: 'segment',
       url: transportation + '2', credit: blmCredit, oid: 'OBJECTID'},
     {id: 'blm-limited', name: 'BLM limited public motorized trails', kind: 'segment',
-      url: transportation + '3', credit: blmCredit, oid: 'OBJECTID'}
+      url: transportation + '3', credit: blmCredit, oid: 'OBJECTID'},
+    {id: 'usfs-ohv-staging', name: 'Forest Service OHV staging areas', kind: 'staging',
+      url: 'https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0',
+      credit: 'U.S. Forest Service', oid: 'objectid', where: "site_type='OHV STAGING AREA'"}
   ].map(Object.freeze));
 
   const PAGE_SIZE = 200;
@@ -35,7 +38,7 @@
     if (!SOURCES.includes(source)) throw new TypeError('Unknown OHV source');
     if (!Number.isSafeInteger(offset) || offset < 0) throw new RangeError('Invalid result offset');
     const params = new URLSearchParams({
-      f: count ? 'json' : 'geojson', where: source.kind === 'area' ? 'FET_TYPE=12' : '1=1',
+      f: count ? 'json' : 'geojson', where: source.where || (source.kind === 'area' ? 'FET_TYPE=12' : '1=1'),
       geometry: point.join(','), geometryType: 'esriGeometryPoint', inSR: '4326', outSR: '4326',
       distance: String(radius), units: 'esriSRUnit_StatuteMile', spatialRel: 'esriSpatialRelIntersects',
       returnGeometry: String(!count)
@@ -43,7 +46,7 @@
     if (count) {
       params.set('returnCountOnly', 'true');
     } else {
-      params.set('outFields', source.kind === 'area' ? source.oid + ',FET_TYPE' : source.oid);
+      params.set('outFields', source.kind === 'area' ? source.oid + ',FET_TYPE' : source.kind === 'staging' ? source.oid + ',site_type' : source.oid);
       params.set('orderByFields', source.oid + ' ASC');
       params.set('resultOffset', String(offset));
       params.set('resultRecordCount', String(PAGE_SIZE));
@@ -75,6 +78,9 @@
     if (feature?.type !== 'Feature' || !Number.isSafeInteger(id) || id < 0 ||
         (feature.id != null && String(feature.id) !== String(id))) {
       throw new Error('Invalid feature identity');
+    }
+    if (source.kind === 'staging' && feature.properties.site_type !== 'OHV STAGING AREA') {
+      throw new Error('Unexpected OHV staging feature type');
     }
     if (source.kind === 'area' && feature.properties.FET_TYPE !== 12) {
       throw new Error('Unexpected OHV area feature type');

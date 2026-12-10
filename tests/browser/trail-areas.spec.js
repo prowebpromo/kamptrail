@@ -129,3 +129,28 @@ test('trail areas count named trails against the hiking days wanted, time a driv
   await panel.getByRole('button', {name: 'Show Topo map'}).click();
   expect(await page.evaluate(() => window.KampTrailLayers.getBase())).toBe('Topo');
 });
+
+test('trail areas estimate climbing for the longest named trails from sampled USGS terrain', async ({page, context}) => {
+  let requests = 0;
+  await page.route('**/api/route-elevation.php', route => {
+    requests++;
+    const {samples} = route.request().postDataJSON();
+    const now = new Date().toISOString().slice(0, 19) + 'Z';
+    return route.fulfill({json: {ok: true, version: 1, retrieved_at: now,
+      source: {name: 'USGS 3DEP', url: 'https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer', units: 'meters', datum: null},
+      samples: samples.map(sample => ({id: sample.id, lat: sample.lat, lon: sample.lon, status: 'value',
+        elevation_m: 1000 + sample.id * 10, datum: null, source_updated_at: null, retrieved_at: now}))}});
+  });
+  const {toggle} = await openFixture(page, context);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await expect(panel.locator('.kt-trail-area-climb')).toBeHidden();
+  await panel.locator('.kt-trail-area-choice').filter({hasText: agency}).click();
+  await panel.getByRole('button', {name: 'Estimate climbing for the longest trails'}).click();
+  const row = panel.locator('.kt-trail-climb-list li');
+  await expect(row).toHaveCount(1);
+  await expect(row.locator('strong')).toHaveText('Mapped Ridge Trail');
+  await expect(row.locator('.kt-trail-climb-detail')).toContainText(/Climb about [\d,]+ ft, descent about 0 ft/);
+  await expect(panel.locator('.kt-trail-climb-status')).toContainText('not a difficulty rating');
+  expect(requests).toBe(1);
+});

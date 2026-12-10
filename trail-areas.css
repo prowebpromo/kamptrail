@@ -54,3 +54,8 @@
 .kt-trail-area-drive[data-band="near"] { color: #13533b; font-weight: 600; }
 .kt-trail-area-drive[data-band="far"] { color: #8a3b12; }
 .kt-trail-topo, .kt-trail-area-drive-check { margin: .25rem 0; }
+
+.kt-trail-area-climb { margin: .5rem 0; }
+.kt-trail-climb-list { margin: .25rem 0 0; padding: 0; list-style: none; }
+.kt-trail-climb-list li { padding: 5px 0; border-bottom: 1px solid #e8eee9; }
+.kt-trail-climb-detail { display: block; font-size: .85em; }
