@@ -1,0 +1,90 @@
+{
+  "site": "https://kamptrail.com/",
+  "checkedAt": "2026-12-10T18:33:43.814Z",
+  "report": [
+    {
+      "size": "phone",
+      "errors": [],
+      "climb": [
+        "Bike PathClimb about 36 ft, descent about 17 ft, high point 4,010 ft. 50 sample points, about 2,912 ft apart. Sampled the longest 25 of 120 mapped parts.",
+        "Valley Loop TrailThe terrain service did not answer for part of this trail. Try again in a minute.",
+        "Four Mile TrailClimb about 3,245 ft, descent about 44 ft, high point 7,184 ft. 40 sample points, about 638 ft apart.",
+        "Pohono TrailClimb about 639 ft, descent about 359 ft, high point 7,758 ft. 40 sample points, about 334 ft apart."
+      ],
+      "staging": {
+        "status": "ok",
+        "count": 1,
+        "nearestMiles": 0.0007369599343940536,
+        "all": [
+          [
+            "usfs-mvum",
+            "ok",
+            0
+          ],
+          [
+            "blm-ohv-area",
+            "ok",
+            0
+          ],
+          [
+            "blm-motorized",
+            "ok",
+            0
+          ],
+          [
+            "blm-limited",
+            "ok",
+            0
+          ],
+          [
+            "usfs-ohv-staging",
+            "ok",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "size": "desktop",
+      "errors": [],
+      "climb": [
+        "Bike PathClimb about 36 ft, descent about 17 ft, high point 4,010 ft. 50 sample points, about 2,912 ft apart. Sampled the longest 25 of 120 mapped parts.",
+        "Valley Loop TrailClimb about 284 ft, descent about 159 ft, high point 4,093 ft. 50 sample points, about 4,411 ft apart. Sampled the longest 25 of 28 mapped parts.",
+        "Four Mile TrailClimb about 3,245 ft, descent about 44 ft, high point 7,184 ft. 40 sample points, about 638 ft apart.",
+        "Pohono TrailClimb about 639 ft, descent about 359 ft, high point 7,758 ft. 40 sample points, about 334 ft apart."
+      ],
+      "staging": {
+        "status": "ok",
+        "count": 1,
+        "nearestMiles": 0.0007369599343940536,
+        "all": [
+          [
+            "usfs-mvum",
+            "ok",
+            0
+          ],
+          [
+            "blm-ohv-area",
+            "ok",
+            0
+          ],
+          [
+            "blm-motorized",
+            "ok",
+            0
+          ],
+          [
+            "blm-limited",
+            "ok",
+            0
+          ],
+          [
+            "usfs-ohv-staging",
+            "ok",
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}
