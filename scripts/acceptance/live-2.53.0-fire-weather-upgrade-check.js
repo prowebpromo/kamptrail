@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Live saved-session upgrade check for 2.53.0 (R12). A visitor who saved settings and a stop on 2.52.0 returns:
+// Live saved-session upgrade check for 2.54.0 (R12). A visitor who saved settings and a stop on 2.52.0 returns:
 // their saved basemap, layers, stop and language survive, fire weather stays off until chosen, and once chosen it
 // loads the live NWS answer and is restored on the next visit. A second context keeps the service worker on.
-// Usage: node scripts/acceptance/live-2.53.0-fire-weather-upgrade-check.js [base] [expected source commit]
+// Usage: node scripts/acceptance/live-2.54.0-fire-weather-upgrade-check.js [base] [expected source commit]
 const {chromium}=require('@playwright/test');
-const base=(process.argv[2]||'https://kamptrail.com').replace(/\/$/,''),commit=process.argv[3]||'',version='2.53.0';
+const base=(process.argv[2]||'https://kamptrail.com').replace(/\/$/,''),commit=process.argv[3]||'',version='2.54.0';
 const LAYER='Fire weather alerts (NWS)',LAND='Public land (BLM, USFS, NPS)';
 const results=[];const ok=(name,pass,detail='')=>{results.push({name,pass:!!pass,detail});console.log((pass?'PASS ':'FAIL ')+name+(detail?' | '+detail:''));};
 const saved252={base:'Topo',overlays:{[LAND]:true,'Smoke plumes (NOAA)':false},landOpacity:0.5};
@@ -24,7 +24,7 @@ async function ready(page){await page.evaluate(()=>window.KampTrailMapLoader?.st
   page.on('request',r=>{if(r.url().includes('/api/environment.php'))asked.push(new URL(r.url()).searchParams.get('kind'));});
   try{
    await page.goto(base+'/?ts='+Date.now(),{waitUntil:'domcontentloaded',timeout:60000});await ready(page);
-   ok(tag+'visit 1 runs 2.53.0',await page.locator('meta[name="kamptrail-version"]').getAttribute('content')===version);
+   ok(tag+'visit 1 runs 2.54.0',await page.locator('meta[name="kamptrail-version"]').getAttribute('content')===version);
    const s1=await page.evaluate(([LAND,LAYER])=>({base:KampTrailLayers.getBase(),land:KampTrailLayers.isOn(LAND),fire:KampTrailLayers.isOn(LAYER),prefs:JSON.parse(localStorage.getItem('kt_layers_v1')),trip:JSON.parse(localStorage.getItem('kt_trip')).map(s=>s.id),lang:window.KampTrailI18n?.language}),[LAND,LAYER]);
    ok(tag+'saved basemap kept',s1.base==='Topo',s1.base);
    ok(tag+'saved public land layer restored',s1.land===true);
@@ -49,14 +49,14 @@ async function ready(page){await page.evaluate(()=>window.KampTrailMapLoader?.st
   }catch(e){ok(tag+'run completed',false,String(e).slice(0,400));}
   await context.close();
  }
- // Service worker on: two visits, the second served under the 2.53.0 cache.
+ // Service worker on: two visits, the second served under the 2.54.0 cache.
  const ctx=await browser.newContext({viewport:{width:1440,height:1000}});const page=await ctx.newPage();
  try{
   await page.goto(base+'/?ts='+Date.now(),{waitUntil:'domcontentloaded'});await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForTimeout(3000);
   await page.reload({waitUntil:'domcontentloaded'});await page.waitForTimeout(2000);
   const caches=await page.evaluate(async()=>(await caches.keys()));
-  ok('service worker: 2.53.0 cache in use, no older KampTrail cache left',caches.some(k=>/:kt-v99$/.test(k))&&!caches.some(k=>{const m=k.match(/:kt-v(\d+)$/);return m&&Number(m[1])<99;}),caches.join(','));
-  ok('service worker: second visit runs 2.53.0',await page.locator('meta[name="kamptrail-version"]').getAttribute('content')===version);
+  ok('service worker: 2.54.0 cache in use, no older KampTrail cache left',caches.some(k=>/:kt-v99$/.test(k))&&!caches.some(k=>{const m=k.match(/:kt-v(\d+)$/);return m&&Number(m[1])<99;}),caches.join(','));
+  ok('service worker: second visit runs 2.54.0',await page.locator('meta[name="kamptrail-version"]').getAttribute('content')===version);
  }catch(e){ok('service worker run completed',false,String(e).slice(0,300));}
  await ctx.close();await browser.close();
  const failed=results.filter(r=>!r.pass);console.log(JSON.stringify({base,version,release,live_messages:liveCount,checked:results.length,failed:failed.length,at:new Date().toISOString()}));
