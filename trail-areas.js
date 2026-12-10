@@ -1,0 +1,260 @@
+/* Compare mapped hiking segments first, then look for camps around a cell center. */
+(function (global) {
+  'use strict';
+
+  const sourceURL = 'https://www.usgs.gov/national-digital-trails/how-access-or-view-usgs-trails-dataset';
+  const t = (key, params = {}) => global.KampTrailI18n?.t(key, params) ??
+    key.replace(/\{(\w+)\}/g, (token, name) => Object.hasOwn(params, name) ? String(params[name]) : token);
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function button(text, action, className) {
+    const node = element('button', className, text);
+    node.type = 'button';
+    node.onclick = action;
+    return node;
+  }
+  function selectField(text, className, options, initial) {
+    const label = element('label', '', text);
+    const select = element('select', className);
+    for (const [value, title] of options) {
+      const option = element('option', '', title);
+      option.value = value;
+      select.append(option);
+    }
+    select.value = initial;
+    label.append(select);
+    return {label, select};
+  }
+  function statusNode(className) {
+    const node = element('p', className);
+    node.setAttribute('role', 'status');
+    return node;
+  }
+  function pointLabel([lng, lat]) {
+    return t('{lat}°, {lng}°', {lat: lat.toFixed(3), lng: lng.toFixed(3)});
+  }
+
+  function mount(map, layerGroup) {
+    const box = element('div', 'kt-trail-areas');
+    const disclosure = element('details');
+    disclosure.open = true;
+    const summary = element('summary', '', t('Trail-first discovery'));
+    const body = element('div', 'kt-trail-area-body');
+    const search = button(t('Search this map area'), refresh, 'kt-trail-area-search');
+    const status = statusNode('kt-trail-area-status');
+    const places = element('div', 'kt-trail-area-places');
+    places.append(
+      button(t('Yosemite Valley, CA'), () => searchPlace(37.736, -119.563)),
+      button(t('Sand Flats, UT'), () => searchPlace(38.568, -109.527))
+    );
+    function searchPlace(lat, lng) {
+      map.setView([lat, lng], 12, {animate:false});
+      refresh();
+    }
+    const grid = element('div', 'kt-trail-area-grid');
+    grid.setAttribute('role', 'group');
+    grid.setAttribute('aria-label', t('Choose a grid cell'));
+    const date = element('span', 'kt-trail-area-date');
+    const source = element('a', 'kt-trail-area-credit', t('Data compiled by the U.S. Geological Survey'));
+    source.href = sourceURL;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    const sourceLine = element('p', 'kt-trail-area-source');
+    sourceLine.append(source, date);
+    const rating = element('p', 'kt-trail-difficulty', t('Difficulty: Not rated'));
+
+    const campSection = element('section', 'kt-trail-area-nearby');
+    campSection.hidden = true;
+    const campHeading = element('h3');
+    const centerNote = element('p', 'kt-trail-area-center');
+    const radii = [2, 5, 10].map(value => [String(value), t('{radius} miles', {radius:value})]);
+    const radius = selectField(t('Radius'), 'kt-trail-area-radius', radii, '5');
+    const existing = global.KampTrailFilters?.getFilters?.() || {};
+    const cost = selectField(t('Fee'), 'kt-trail-area-cost', [
+      ['all', t('All fees')], ['free', t('Free')], ['paid', t('Paid')]
+    ], ['free', 'paid'].includes(existing.cost) ? existing.cost : 'all');
+    const type = selectField(t('Camping type'), 'kt-trail-area-type', [
+      ['all', t('All camping')], ['dispersed', t('Dispersed')]
+    ], existing.type === 'dispersed' ? 'dispersed' : 'all');
+    const filters = element('div', 'kt-trail-area-filters');
+    filters.append(radius.label, cost.label, type.label);
+    const campStatus = statusNode('kt-trail-camp-status');
+    const camps = element('ol', 'kt-trail-area-camps');
+    const more = button(t('Show more campgrounds'), () => appendCamps(), 'kt-trail-area-more');
+    const retry = button(t('Retry campground search'), loadCamps);
+    more.hidden = retry.hidden = true;
+    campSection.append(campHeading, centerNote, filters, campStatus, camps, more, retry);
+    body.append(search, status, places, grid, rating, sourceLine, campSection);
+    disclosure.append(summary, body);
+    box.append(disclosure);
+    L.DomEvent.disableClickPropagation(box);
+    L.DomEvent.disableScrollPropagation(box);
+    const control = L.control({position:'topright'});
+    control.onAdd = () => box;
+    control.addTo(map);
+
+    const shapes = new Map();
+    const choices = new Map();
+    let selected = null;
+    let areaRequest;
+    let campRequest;
+    let matches = [];
+    let shown = 0;
+    let closed = false;
+
+    function clearResults() {
+      campRequest?.abort();
+      selected = null;
+      matches = [];
+      shown = 0;
+      campSection.hidden = true;
+      grid.replaceChildren();
+      camps.replaceChildren();
+      choices.clear();
+      shapes.clear();
+      layerGroup.clearLayers();
+      date.textContent = '';
+      rating.hidden = true;
+    }
+    function appendCamps() {
+      const end = Math.min(matches.length, shown + 20);
+      for (; shown < end; shown++) {
+        const camp = matches[shown];
+        const item = element('li');
+        const link = element('a', 'kt-trail-area-camp-name', camp.name);
+        link.href = global.KampTrailShare.linkFor({site:camp.id});
+        // A second click on an already-open share URL doesn't fire hashchange.
+        link.onclick = event => {
+          if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey &&
+              link.href === location.href && global.KampTrailData.focusCampsite(camp.id)) event.preventDefault();
+        };
+        item.append(link, element('span', '', t('{miles} mi', {miles:camp.miles.toFixed(1)})));
+        camps.append(item);
+      }
+      more.hidden = shown >= matches.length;
+    }
+    async function loadCamps() {
+      campRequest?.abort();
+      if (!selected || closed) return;
+      const request = new AbortController();
+      campRequest = request;
+      const miles = Number(radius.select.value);
+      matches = [];
+      shown = 0;
+      camps.replaceChildren();
+      retry.hidden = more.hidden = true;
+      campStatus.textContent = t('Finding nearby campgrounds…');
+      try {
+        const result = await global.KampTrailAreaCamps.nearby(selected.center, miles, {
+          cost:cost.select.value, type:type.select.value
+        }, {signal:request.signal});
+        if (request.signal.aborted || closed) return;
+        matches = result;
+        campStatus.textContent = matches.length
+          ? t('Campgrounds within {radius} mi: {count}', {radius:miles, count:matches.length})
+          : t('No matching campgrounds within {radius} mi.', {radius:miles});
+        appendCamps();
+      } catch (error) {
+        if (request.signal.aborted || closed) return;
+        campStatus.textContent = t('Campground data unavailable. Retry to check this area.');
+        retry.hidden = false;
+      }
+    }
+    for (const field of [radius, cost, type]) field.select.onchange = loadCamps;
+
+    function choose(area) {
+      if (closed || selected?.id === area.id) return;
+      selected = area;
+      for (const [id, choice] of choices) {
+        const active = id === area.id;
+        choice.node.setAttribute('aria-pressed', String(active));
+        shapes.get(id).setStyle({
+          color:active ? '#13533b' : '#466952', weight:active ? 3 : 2,
+          dashArray:active ? null : '5 4', fillOpacity:active ? 0.22 : 0.06
+        });
+      }
+      shapes.get(area.id).bringToFront();
+      campHeading.textContent = t('Campgrounds near the {cell} cell', {cell:choices.get(area.id).name});
+      centerNote.textContent = t('Straight-line miles from cell center ({point}).', {point:pointLabel(area.center)});
+      campSection.hidden = false;
+      loadCamps();
+    }
+    function render(result) {
+      // Match card positions to the geographic grid, so a selection is easy to find on the map.
+      const sorted = [...result.areas].sort((a,b) => b.center[1] - a.center[1] || a.center[0] - b.center[0]);
+      const names = [t('Northwest'), t('Northeast'), t('Southwest'), t('Southeast')];
+      sorted.forEach((area, i) => {
+        const name = names[i];
+        const node = button('', () => choose(area), 'kt-trail-area-choice');
+        node.setAttribute('aria-pressed', 'false');
+        node.dataset.areaId = area.id;
+        node.dataset.lng = area.center[0];
+        node.dataset.lat = area.center[1];
+        const agencies = area.agencies.length ? area.agencies.map(agency =>
+          agency === 'Publisher unspecified' ? t('Publisher unreported') : agency).join(', ')
+          : area.segmentCount ? t('Publisher unreported') : t('None mapped');
+        node.append(
+          element('strong', 'kt-trail-area-label', name),
+          element('span', 'kt-trail-segments', area.segmentCount === 1 ? t('1 mapped segment')
+            : t('{count} mapped segments', {count:area.segmentCount})),
+          element('span', 'kt-trail-miles', t('{miles} mapped mi', {miles:area.miles.toFixed(1)})),
+          element('span', 'kt-trail-agencies', t('Publishers: {agencies}', {agencies}))
+        );
+        const [west, south, east, north] = area.bounds;
+        const shape = L.rectangle([[south, west], [north, east]], {
+          color:'#466952', weight:2, dashArray:'5 4', fillColor:'#398050', fillOpacity:0.06, bubblingMouseEvents:false
+        }).addTo(layerGroup);
+        shape.bindTooltip(document.createTextNode(name));
+        shape.on('click', () => choose(area));
+        shapes.set(area.id, shape);
+        choices.set(area.id, {node, name});
+        grid.append(node);
+      });
+      date.textContent = t(' · Checked {date} UTC', {date:String(result.checkedAt).slice(0, 10)});
+      rating.hidden = false;
+      status.textContent = sorted.some(a => a.segmentCount)
+        ? t('Select a cell to find campgrounds. A segment crossing cells counts in each. Miles include only the part inside.')
+        : t('No mapped hiking segments in these cells. USGS coverage varies by area.');
+    }
+    async function refresh() {
+      areaRequest?.abort();
+      clearResults();
+      places.hidden = map.getZoom() >= 9;
+      if (map.getZoom() < 9) {
+        status.textContent = t('Choose a starting area below, or zoom in on a park or town and search.');
+        search.disabled = false;
+        return;
+      }
+      const center = map.wrapLatLng(map.getCenter());
+      const point = [center.lng, center.lat];
+      const request = new AbortController();
+      areaRequest = request;
+      status.textContent = t('Checking USGS hiking segments…');
+      search.disabled = true;
+      try {
+        const result = await global.KampTrailAreaData.loadAreas(point, {signal:request.signal});
+        if (!request.signal.aborted && !closed) render(result);
+      } catch (error) {
+        if (request.signal.aborted || closed) return;
+        clearResults();
+        status.textContent = error?.code === 'too-dense'
+          ? t('This area exceeds the USGS search size limit. Move the map and search a different area.')
+          : t('USGS trail data unavailable. Retry or search another map area.');
+      } finally {
+        if (!request.signal.aborted && !closed) search.disabled = false;
+      }
+    }
+    refresh();
+    return () => {
+      closed = true;
+      areaRequest?.abort();
+      clearResults();
+      control.remove();
+    };
+  }
+  global.KampTrailTrailAreas = {mount};
+})(window);

@@ -1,5 +1,15 @@
 # MVP source credits
 
+## Trail-first discovery
+
+Data compiled by the U.S. Geological Survey. This optional map view searches USGS National Digital Trails for terrestrial segments explicitly marked for hiking (`trailtype='Terra Trail'` and `hikerpedestrian` equal to `Y` or `Yes`). The grid covers contributors across land-management boundaries. Each search covers a 0.1° × 0.1° box containing the map center and divides it into four fixed 0.05° × 0.05° cells. The ground width of a cell varies with latitude. [USGS layer and fields](https://partnerships.nationalmap.gov/arcgis/rest/services/USGSTrails/MapServer/0) · [USGS public-domain dataset](https://www.usgs.gov/national-digital-trails/how-access-or-view-usgs-trails-dataset)
+
+Each cell counts a USGS record once if any positive length falls inside it. A record that crosses two cells counts once in each. Mapped miles include only the portions inside each cell. KampTrail clips each path edge to the grid in WGS84 coordinates, then measures the clipped edges using spherical great-circle distance in statute miles. The request uses six decimal places of coordinate precision. A path running along a shared cell boundary contributes to only the eastern or northern neighbor. If two source records cover the same physical path, both contribute to the totals. Counts and miles describe mapped records. They do not measure distinct hiking routes, trail quality, difficulty, or access. Difficulty is **Not rated**.
+
+The publisher list uses each record’s `sourceoriginator`. A missing value appears as “Publisher unspecified.” The checked date is the time KampTrail finished retrieving the records from USGS. Original survey, edit and publication dates can differ. Each new search reads the source again. The browser processes the geometry in memory and ships no trail summary file. There is no agency-data build or scheduled refresh.
+
+KampTrail first requests matching object IDs for the local search box, then fetches geometry in batches of up to 128 IDs. The December 7, 2026 source inspection recorded a 2,000-feature response limit. On a single search, the app accepts at most 4,096 IDs, 200,000 vertices and 6 MiB of decoded response data. The search times out after 60 seconds. Missing records, transfer limits and source errors stop the search before it displays totals. [Recorded USGS service inspection](docs/hiking/sources/research-usgs.md)
+
 ## Hiking trails prototype
 
 The optional hiking layer queries the [USGS National Digital Trails public-domain aggregate](https://partnerships.nationalmap.gov/arcgis/rest/services/USGSTrails/MapServer/0) only after the visitor enables it and selects a campground. Credit: **Data compiled by the U.S. Geological Survey**. The map displays linked credit while the layer is enabled. Native source providers, maintainers and available source dates remain in trail details.
