@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.54.0',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.55.0',messages:{
   "{lat}°, {lng}°": "{lat}°, {lng}°",
   "Hiking days wanted": "Días de senderismo deseados",
   "Named trails across these cells: {count}. That covers {days} hiking days.": "Senderos con nombre en estas celdas: {count}. Cubre {days} días de senderismo.",
@@ -14,7 +14,6 @@
   "Calculating a car route\u2026": "Calculando una ruta en auto…",
   "Check drive time": "Ver tiempo de viaje",
   "Drive time unavailable.": "Tiempo de viaje no disponible.",
-  "Straight-line miles from cell center ({point}). Drive times are car routes to the cell center, not to a trailhead.": "Millas en línea recta desde el centro de la celda ({point}). Los tiempos son rutas en auto al centro de la celda, no a un inicio de sendero.",
   "Estimate climbing for the longest trails": "Estimar el desnivel de los senderos más largos",
   "No named trails in this cell to estimate.": "No hay senderos con nombre en esta celda para estimar.",
   "Estimating climbing: {done} of {total} trails\u2026": "Estimando el desnivel: {done} de {total} senderos…",
@@ -31,6 +30,12 @@
   "Sampled the longest {used} of {total} mapped parts.": "Se muestrearon las {used} partes más largas de {total} trazadas.",
   "The terrain service did not answer for part of this trail. Try again in a minute.": "El servicio de terreno no respondió para parte de este sendero. Inténtalo de nuevo en un minuto.",
   "USGS has no elevation data for part of this trail.": "El USGS no tiene datos de elevación para parte de este sendero.",
+  "Straight-line miles from cell center ({point}). Drive times are car routes to a Forest Service trailhead in the cell when one is listed, otherwise to the cell center.": "Millas en línea recta desde el centro de la celda ({point}). Los tiempos son rutas en auto a un sendero del Servicio Forestal en la celda si hay uno registrado, o al centro de la celda.",
+  "To {name} trailhead: {band}": "Al inicio del sendero {name}: {band}",
+  "Checking Forest Service trailheads…": "Buscando inicios de sendero del Servicio Forestal…",
+  "Forest Service trailheads in this cell: {count}. Drive times go to the one nearest each campground.": "Inicios de sendero del Servicio Forestal en esta celda: {count}. Los tiempos van al más cercano a cada campamento.",
+  "No Forest Service trailheads listed in this cell. Drive times go to the cell center.": "No hay inicios de sendero del Servicio Forestal registrados en esta celda. Los tiempos van al centro de la celda.",
+  "Trailhead data unavailable. Drive times go to the cell center.": "Datos de inicios de sendero no disponibles. Los tiempos van al centro de la celda.",
   "Trail-first discovery": "Explorar por senderos",
   "Search this map area": "Buscar en esta zona del mapa",
   "Yosemite Valley, CA": "Valle de Yosemite, CA",
