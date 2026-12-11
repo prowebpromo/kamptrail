@@ -1,0 +1,30 @@
+{
+  "site": "https://kamptrail.com/",
+  "checkedAt": "2026-12-11T00:04:13.572Z",
+  "report": [
+    {
+      "size": "phone",
+      "errors": [],
+      "cells": [
+        {
+          "cell": 0,
+          "note": "Forest Service trailheads in this cell: 1. Drive times go to the one nearest each campground."
+        }
+      ],
+      "drive": "To 370/4601 Junction Th trailhead: 165 min drive. Over 45 min.",
+      "campName": "Three Creek Lake Campground"
+    },
+    {
+      "size": "desktop",
+      "errors": [],
+      "cells": [
+        {
+          "cell": 0,
+          "note": "Forest Service trailheads in this cell: 1. Drive times go to the one nearest each campground."
+        }
+      ],
+      "drive": "To 370/4601 Junction Th trailhead: 165 min drive. Over 45 min.",
+      "campName": "Three Creek Lake Campground"
+    }
+  ]
+}

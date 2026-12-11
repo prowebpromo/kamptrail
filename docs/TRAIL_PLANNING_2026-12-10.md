@@ -26,3 +26,12 @@ Results, stated as partial where partial:
 - Estimates on long trails are coarse: Valley Loop uses 50 points over many miles. The panel prints the spacing and says sparse samples understate climbing.
 - Two defects found in the PR #219 live check and fixed in PR #220: more than 50 samples for a trail with 120 mapped parts, and a 7 day JavaScript cache on unversioned lazy assets. Version 2.54.0 and service worker cache kt-v103 now ship.
 - Not verified: first-load behavior for a visitor who already holds the 2.53.0 service worker cache. The existing upgrade browser spec passed in CI.
+
+## Trailhead drive times, version 2.55.0 (PR #223, merged as 7687f13)
+
+- Each campground drive time now routes to the nearest Forest Service trailhead (EDW Recreation Sites, site_type TRAILHEAD) inside the selected cell, nearest by straight line to that campground. With none listed, or when the layer fails, it routes to the cell center and the panel says so.
+- Not covered: BLM and other agencies. The BLM trailhead layer returned nothing in my one test area, so it was not verified and not used.
+- Names come from the agency as entered, so some read as abbreviations (for example "370/4601 Junction Th").
+- Live check on kamptrail.com after the deploy, desktop 1280x900 and phone 390x844, no page errors: Tumalo Falls area, cell 1 lists 1 trailhead, first campground (Three Creek Lake Campground) shows "To 370/4601 Junction Th trailhead: 165 min drive. Over 45 min." Output: `docs/acceptance/trailhead-drive-2.55.0-live-2026-12-10.json`, checker `scripts/acceptance/trailhead-drive-live.cjs`.
+- That 165 minute figure is the router's answer, not a defect. The same campground is 2.8 straight-line miles from the cell center and routes in about 151 minutes from the center. A second route call for the trailhead returned a busy error in my side check, so only the page result above is recorded for the trailhead.
+- Cache: version 2.55.0, service worker `kt-v104`.
