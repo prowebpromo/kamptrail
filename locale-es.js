@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.55.0',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.55.1',messages:{
   "{lat}°, {lng}°": "{lat}°, {lng}°",
   "Hiking days wanted": "Días de senderismo deseados",
   "Named trails across these cells: {count}. That covers {days} hiking days.": "Senderos con nombre en estas celdas: {count}. Cubre {days} días de senderismo.",
@@ -2296,7 +2296,7 @@
   "Fire Weather Watch (dashed outline)": "Vigilancia de clima de incendio (contorno discontinuo)",
   "NWS Red Flag Warnings and Fire Weather Watches only. Separate from fire perimeters, smoke and closures. Not an emergency warning service. Check local authorities and posted restrictions before travel.": "Solo advertencias de bandera roja y vigilancias de clima de incendio del NWS. Separado de los perímetros de incendio, el humo y los cierres. No es un servicio de alertas de emergencia. Consulta a las autoridades locales y las restricciones publicadas antes de viajar.",
   "Refresh fire weather alerts": "Actualizar alertas de clima de incendio",
-  "Current alerts: {0}. Retrieved {1}.": "Alertas vigentes: {0}. Obtenidas {1}.",
+  "Current alerts: {0}. Retrieved {1}.": "Alertas vigentes: {0}. Obtenidas el {1}",
   "Stale.": "Desactualizado.",
   "Stale: retrieved {0}. These alerts may have changed or ended. Check the NWS source.": "Desactualizado: obtenido {0}. Estas alertas pueden haber cambiado o terminado. Consulta la fuente del NWS.",
   "Could not refresh. These alerts are from the last good update.": "No se pudo actualizar. Estas alertas son de la última actualización correcta.",
