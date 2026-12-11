@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.55.0', messages:{
+  global.KampTrailI18nFr = {version:'2.55.1', messages:{
   "{lat}°, {lng}°": "{lat}°, {lng}°",
   "Hiking days wanted": "Jours de randonnée souhaités",
   "Named trails across these cells: {count}. That covers {days} hiking days.": "Sentiers nommés dans ces cellules : {count}. Cela couvre {days} jours de randonnée.",
