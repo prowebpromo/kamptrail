@@ -15,7 +15,7 @@ async function openSite(page,context){
  await page.goto(harness.base+'/',{waitUntil:'domcontentloaded'});
  await page.evaluate(()=>window.KampTrailMapLoader?.start());await page.waitForFunction(()=>window.KampTrailData?.getLoadStatus().totalSites>0&&!KampTrailData.getLoadStatus().loading);
  const id=await page.evaluate(()=>{const p=KampTrailData.getVisibleCampsites()[0].properties;KampTrailData.focusCampsite(p.id);return String(KampTrailData.publishedId?.(p.id)??p.id);});
- await page.locator('.leaflet-popup').getByRole('button',{name:'Reviews and photos',exact:true}).click();
+ await expect(async()=>{if(!await page.getByRole('dialog',{name:'Reviews and photos'}).isVisible())await page.locator('.leaflet-popup').getByRole('button',{name:'Reviews and photos',exact:true}).click({timeout:3000});await expect(page.getByRole('dialog',{name:'Reviews and photos'})).toBeVisible({timeout:3000});}).toPass({timeout:30000});
  return id;
 }
 async function submit(page,{crowds,fullness,visited,season,expectSeasons}){
@@ -44,7 +44,7 @@ async function submit(page,{crowds,fullness,visited,season,expectSeasons}){
  const id=(await res.json()).id;await reopen(page);return id;
 }
 // Close whatever the community dialog shows and reopen the site's reviews, which reloads them from the API.
-async function reopen(page){await page.locator('#kt-community').getByRole('button',{name:'Close',exact:true}).first().click();await page.locator('.leaflet-popup').getByRole('button',{name:'Reviews and photos',exact:true}).click();const region=page.getByRole('region',{name:'Visit sub-rating averages'});await expect(region.locator('.kt-site-score-values')).not.toHaveText('Loading visit sub-ratings…');return region;}
+async function reopen(page){await page.locator('#kt-community').getByRole('button',{name:'Close',exact:true}).first().click();await expect(async()=>{if(!await page.getByRole('dialog',{name:'Reviews and photos'}).isVisible())await page.locator('.leaflet-popup').getByRole('button',{name:'Reviews and photos',exact:true}).click({timeout:3000});await expect(page.getByRole('dialog',{name:'Reviews and photos'})).toBeVisible({timeout:3000});}).toPass({timeout:30000});const region=page.getByRole('region',{name:'Visit sub-rating averages'});await expect(region.locator('.kt-site-score-values')).not.toHaveText('Loading visit sub-ratings…');return region;}
 
 for(const viewport of [{name:'desktop',width:1440,height:1000},{name:'mobile',width:390,height:844}]){
  test(`${viewport.name}: new dimensions submit, moderate and publish an average only at 3 ratings`,async({page,context})=>{
