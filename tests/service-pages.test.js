@@ -1,0 +1,57 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const sp=require('../scripts/build-state-pages.js'),svc=require('../scripts/build-service-pages.js');
+const freeSlugs=new Set(sp.build().rows.map(r=>sp.slugOf(r.name)));
+const services=svc.build({freeSlugs});
+const withLinks=sp.build({services:services.rows});
+const ld=html=>JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1].replace(/\\u003c/g,'<'));
+
+test('service pages have one h1, canonical, valid structured data, as-of date and no active free-camping nav state',()=>{
+  assert.ok(services.files.size>=40);
+  for(const [rel,html] of services.files){
+    assert.equal((html.match(/<h1\b/g)||[]).length,1,rel);
+    const url='https://kamptrail.com/'+(rel.endsWith('index.html')?rel.replace('index.html',''):rel);
+    assert.ok(html.includes(`<link href="${url}" rel="canonical"/>`),rel);
+    const data=ld(html);assert.ok(data['@graph'].some(n=>n['@type']==='CollectionPage'),rel);
+    assert.match(html,/(?:Data as of|as of) [A-Z][a-z]+ \d+, 2026/i,rel);
+    assert.ok(!html.includes('aria-current="page">Free camping'),rel);
+    assert.match(html,/OpenStreetMap contributors/,rel);
+  }
+});
+test('service pages state what is not verified and make no fee, hours or drinkability claims',()=>{
+  for(const [rel,html] of services.files){
+    const copy=html.replace(/<table[\s\S]*?<\/table>/g,'');
+    assert.match(copy,/not verified|Not verified|does not verify|nobody from KampTrail/i,rel);
+    assert.ok(!/\b(?:open 24|24 hours|free to use|no charge|potable water|safe to drink)\b/i.test(copy),rel);
+  }
+});
+test('hub counts equal the sum of state page rows for each kind',()=>{
+  for(const kind of ['dump','water']){
+    const rows=services.rows.filter(r=>r.kind===kind);assert.ok(rows.length>=3,kind);
+    let tableRows=0;
+    for(const r of rows){const html=services.files.get(`${svc.KINDS[kind].dir}/${r.slug}.html`);assert.ok(html,r.slug);const n=(html.match(/\/#spot=/g)||[]).length;assert.equal(n,r.count,r.slug);tableRows+=n;assert.ok(r.count>=svc.MIN_ITEMS,r.slug);}
+    const hub=services.files.get(`${svc.KINDS[kind].dir}/index.html`);assert.ok(hub.includes(tableRows.toLocaleString('en-US')),kind);
+  }
+});
+test('every spot link carries valid coordinates inside the lower 48, Alaska or Hawaii range',()=>{
+  for(const [rel,html] of services.files)for(const m of html.matchAll(/\/#spot=(-?\d+\.\d+),(-?\d+\.\d+)/g)){const lat=+m[1],lng=+m[2];assert.ok(lat>17&&lat<72&&lng>-180&&lng<-60,rel+': '+m[0]);}
+});
+test('state free-camping pages link to the service pages that exist for the same state',()=>{
+  const html=withLinks.files.get('free-camping/colorado.html');
+  assert.match(html,/RV dump stations \(\d+\)/);
+});
+test('sitemap includes every service page',()=>{
+  const map=sp.sitemap(withLinks.rows,svc.sitemapUrls(services));
+  for(const [rel] of services.files){const url='https://kamptrail.com/'+(rel.endsWith('index.html')?rel.replace('index.html',''):rel);assert.ok(map.includes(`<loc>${url}</loc>`),url);}
+});
+
+test('service state pages link to the free-camping page for the same state',()=>{
+  const html=services.files.get('rv-dump-stations/colorado.html');
+  assert.ok(html.includes('/free-camping/colorado.html'));
+});
+test('state page titles stay under 70 characters and no generated copy claims unknown-fee areas charge nothing',()=>{
+  for(const [rel,html] of withLinks.files){const t=html.match(/<title>(.*?)<\/title>/)[1];assert.ok(t.length<=70,rel+' '+t.length);assert.ok(!/charge nothing/.test(html),rel);}
+});
+test('service pages need enough named rows and no placeholder site names appear on free pages',()=>{
+  for(const r of services.rows){const h=services.files.get(`${svc.KINDS[r.kind].dir}/${r.slug}.html`);assert.ok((h.match(/Unnamed /g)||[]).length<=r.count-8,r.slug);}
+  for(const [rel,html] of withLinks.files)assert.ok(!/>(?:Camp)?Sites? #?\d+</i.test(html),rel);
+});

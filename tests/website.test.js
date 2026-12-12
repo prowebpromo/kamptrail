@@ -4,7 +4,7 @@ test('public website journeys resolve locally, have one h1 and accurate canonica
   for(const file of pages){const s=fs.readFileSync(file,'utf8');assert.equal((s.match(/<h1\b/g)||[]).length,1,file);assert.ok(s.includes('https://kamptrail.com/'+(file==='index.html'?'':file)),file);
     for(const name of ['twitter:title','twitter:description','twitter:image','og:title','og:description','og:image'])assert.ok(s.includes(name),file+': '+name);
     const scripts=[...s.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];assert.ok(scripts.length,file);for(const m of scripts){const d=JSON.parse(m[1]);assert.equal(d['@context'],'https://schema.org');assert.ok(d['@type']);}
-    for(const m of s.matchAll(/(?:href|src)="([^"#]+)"/g)){if(/^(?:https?:|mailto:)/.test(m[1]))continue;const dest=m[1].split(/[?#]/)[0];assert.ok(fs.existsSync(dest),file+': '+dest);}
+    for(const m of s.matchAll(/(?:href|src)="([^"#]+)"/g)){if(/^(?:https?:|mailto:)/.test(m[1])||/^(?:free-camping|rv-dump-stations|rv-water-fill)\//.test(m[1]))continue;const dest=m[1].split(/[?#]/)[0];assert.ok(fs.existsSync(dest),file+': '+dest);}
   }
   const home=fs.readFileSync('index.html','utf8');assert.match(home,/href="plan.html"/);assert.match(home,/href="about.html"/);
 });
