@@ -20,8 +20,14 @@ Crawlable static pages generated at build time into the production package only.
 ## Tests
 tests/state-pages.test.js and tests/service-pages.test.js. Two existing link checks now skip the three generated directories.
 
-## Live acceptance
-Recorded after deploy below.
+## Live acceptance (2026-12-12)
+- Merge SHA eec98150b40dbb9f7afbaa59807ad971fb0b2480. https://kamptrail.com/release.json showed it after the Publish Hostinger run succeeded.
+- Live 200: /free-camping/, /free-camping/colorado.html, /rv-dump-stations/, /rv-dump-stations/texas.html, /rv-water-fill/, /sitemap.xml (96 URLs).
+- Desktop: Colorado page rendered with one h1, summary block, as-of line and listing table.
+- Mobile (390 px frame): no page-level horizontal overflow on four pages, tables scroll inside their wrapper.
+- Deep link /#site=<id> loads the app. Homepage hero and shortcut row render.
+- Not tested: a real phone, and the in-map popup for each listed id.
+- CI on the PR head f4cee5f: all jobs passed. A first run failed one 390 px homepage test because the header link wrapped. The link moved to the footer.
 
 ## Known limits
 - Six same-name listing pairs about 500 m apart appear twice on free pages (different source ids). Name match is never identity under the owner rules, so they are not merged.
