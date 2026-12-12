@@ -158,6 +158,18 @@ const files=['googled752656373e8ed52.html','consent-analytics.js','consent-contr
   await fs.writeFile(path.join(out,'analytics.bundle.js'),analyticsPacked.code);
   const analyticsTags=analyticsModules.map(file=>`  <script defer src="${file}?v=${require('../package.json').version}"></script>\n`).join('');
   await fs.writeFile(htmlFile,replaceScriptBlock(await fs.readFile(htmlFile,'utf8'),analyticsTags,`  <script defer src="analytics.bundle.js?v=${require('../package.json').version}"></script>\n`,'Analytics'));
+  // Every other public page loads the same bundle so a saved choice applies site-wide.
+  // These pages draw no controls: the bundle reads the stored choice and nothing else.
+  {
+    const version=require('../package.json').version,pages=[];
+    for(const name of ['about.html','guides.html','how-to.html','plan.html','privacy.html','safety.html','terms.html','tools.html','updates.html'])pages.push([name,'analytics.bundle.js']);
+    for(const dir of ['free-camping','rv-dump-stations','rv-water-fill'])for(const name of await fs.readdir(path.join(out,dir)).catch(()=>[]))if(name.endsWith('.html'))pages.push([path.posix.join(dir,name),'/analytics.bundle.js']);
+    for(const [rel,src] of pages){
+      const file=path.join(out,rel),html=await fs.readFile(file,'utf8');
+      if(html.includes('analytics.bundle.js')||html.split('</body>').length!==2)throw new Error(`Cannot add the analytics bundle exactly once to ${rel}`);
+      await fs.writeFile(file,html.replace('</body>',`<script defer src="${src}?v=${version}"></script>\n</body>`));
+    }
+  }
   const swFile=path.join(out,'service-worker.js');
   let worker=await fs.readFile(swFile,'utf8');
   for(const file of mapModules)worker=worker.replaceAll("'"+file+"',",'').replaceAll(",'"+file+"'",'');
