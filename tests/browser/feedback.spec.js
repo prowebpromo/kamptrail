@@ -17,7 +17,7 @@ for (const viewport of [{width:1440,height:1000},{width:390,height:844}]) {
       expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
       await navigation.getByRole('link', {name:'Guides',exact:true}).click();
       await expect(page.getByRole('heading', {name:'RV camping guides and how-to help',exact:true})).toBeVisible();
-      await expect(page.locator('.resource-card')).toHaveCount(9);
+      await expect(page.locator('.resource-card')).toHaveCount(12);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
       await page.getByRole('link', {name:'Watch the offline walkthrough'}).click();
