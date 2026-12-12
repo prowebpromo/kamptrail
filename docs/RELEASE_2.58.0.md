@@ -32,6 +32,19 @@ Owner decision, December 12, 2026: keep optional analytics opt-in and, after a v
 ## Independent review
 A reviewer that did not write the change read the diff against nine requirements (no Google request before a grant, no query, fragment, credential or third-party path in any call, revocation, funnel gating, one page view per load, Boondock or Bust unchanged, headless mount and build injection, disclosure accuracy, regressions). No blockers. Its findings on the "asks again" wording, private referrer hosts and two test gaps are fixed in this release.
 
+## Live acceptance (2026-12-12)
+- Merge SHA 4caafc7132b5f09bcec80650531cf152a3ecde6e (PR #231, squash of head a9ec419). https://kamptrail.com/release.json showed it after the Publish Hostinger run succeeded.
+- CI on the PR head a9ec419: all jobs passed. The first Test KampTrail run failed one unrelated browser test (trails.spec.js:69 desktop, layer checkbox click timeout). The rerun passed. The first publish run failed one unrelated browser test (community.spec.js:25, "Reviews and photos" click timeout). The rerun passed and deployed.
+- Live 200 with the bundle tag exactly once at v=2.58.0 and no Google address in the HTML: /, /tools.html, /about.html, /privacy.html, /free-camping/, /free-camping/colorado.html, /rest-areas/, /rv-dump-stations/texas.html, /rv-water-fill/.
+- Live privacy.html shows Version 2026-12-12 and the page-view wording. The live bundle carries the v3 key and the pageViews switch.
+- Headless Chromium against the live site at 1440 px and 390 px, with Google's loader replaced by an inert stub so no hit was sent:
+  - State page with no saved choice: no Google request, no queue, no controls drawn, no horizontal overflow.
+  - Homepage after "Allow optional analytics": one loader request, then `page_view` followed by `kt_measurement_started`, both for https://kamptrail.com/.
+  - /rest-areas/?q=private with the saved grant: one `page_view` for https://kamptrail.com/rest-areas/ with no query, no funnel event, no horizontal overflow.
+  - After "Revoke and clear choice": /tools.html made no Google request and created no queue.
+  - No page errors at either width.
+- Not tested: a real phone, a real hit arriving in GA4, and the referrer from a real search results page (covered only by the pre-release local check).
+
 ## Not verified
 - A real hit arriving in the GA4 property. The local check used a stub loader.
 - That gtag.js sends no referrer when `page_referrer` is empty and the browser has one (for example an Android app link). Same dependency as 2.56.0.
