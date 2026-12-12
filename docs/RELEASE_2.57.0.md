@@ -11,7 +11,7 @@
 ## Limits
 - Oregon and Virginia have policy records but no location files, so they have no page.
 - Rest-area data covers 13 states only. No national coverage is claimed.
-- Permission wording is copied from the policy records. KampTrail does not infer a rule from a stay limit.
+- Permission wording comes from the policy records. States whose record says the rules were not reviewed (CA, IA, IN, KS, MI) show "Not reviewed", not "Not stated". Internal data notes are not printed. Indiana shows the facility-level rule from its exceptions.
 
 ## Live acceptance
 Recorded after deploy.
