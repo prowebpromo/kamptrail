@@ -201,7 +201,7 @@ ${table(groups.dispersedOther, `Dispersed areas in ${name} with no fee stated`)}
   html += AGENCY_RULES + methodBlock(name, dataDate, counts);
   html += `<section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Plan the trip</h2>
 <p>Save stops on the <a href="/#explore">KampTrail map</a>, then send the route to Google Maps in legs or export GPX. See <a href="/plan.html">how to plan a trip</a> or read the <a href="/guides.html">camping guides</a>.</p>
-${services.length ? '<p>Also in ' + esc(name) + ': ' + services.map(r => `<a href="${r.url}">${r.kind === 'dump' ? 'RV dump stations' : 'RV water fill points'} (${fmt(r.count)})</a>`).join(' · ') + '</p>' : ''}
+${services.length ? '<p>Also in ' + esc(name) + ': ' + services.map(r => `<a href="${r.url}">${r.kind === 'dump' ? 'RV dump stations' : r.kind === 'rest' ? 'Rest areas and overnight rules' : 'RV water fill points'} (${fmt(r.count)})</a>`).join(' · ') + '</p>' : ''}
 <p><a href="/free-camping/">Free camping in other states</a></p></section>
 `;
   html += foot;

@@ -56,7 +56,7 @@ test('built release contains agency index dependencies and supports a custom-dom
   for(const [,src]of html.matchAll(/<script\b[^>]*\b(?:data-)?src="([^"]+)"/g))assert.ok(shell.includes(src.split('?')[0]),`Offline shell must cache the script actually requested by packaged HTML: ${src}`);
   assert.match(html,/data-src="app\.bundle\.js\?v=/);assert.match(html,/src="analytics\.bundle\.js\?v=/);
   // Every other public page loads the consent-gated bundle exactly once so a saved choice applies site-wide.
-  for(const rel of ['about.html','guides.html','how-to.html','plan.html','privacy.html','safety.html','terms.html','tools.html','updates.html','free-camping/index.html','free-camping/colorado.html','rv-dump-stations/index.html','rv-water-fill/index.html']){
+  for(const rel of ['about.html','guides.html','how-to.html','plan.html','privacy.html','safety.html','terms.html','tools.html','updates.html','free-camping/index.html','free-camping/colorado.html','rv-dump-stations/index.html','rv-water-fill/index.html','rest-areas/index.html']){
     const page=fs.readFileSync(path.join(out,rel),'utf8'),tags=page.match(/<script defer src="\/?analytics\.bundle\.js\?v=[0-9.]+"><\/script>/g)||[];
     assert.equal(tags.length,1,rel);assert.equal(tags[0].includes('"/analytics'),rel.includes('/'),rel);assert.equal(/googletagmanager|google-analytics/.test(page),false,rel);
   }
