@@ -34,6 +34,33 @@
     return {site:url.origin===APP?'app':'bob',path:url.pathname,url:url.origin+url.pathname};
   }
 
+  // Page views cover the app's public pages only. A path is lowercase folder
+  // names plus an optional .html file. Query strings and fragments never leave.
+  const PAGE_PATH=/^\/(?:[a-z0-9][a-z0-9-]*\/)*(?:[a-z0-9][a-z0-9-]*\.html)?$/;
+  function pageViewContext(value){
+    let url;try{url=new URL(value);}catch{return null;}
+    if(url.username||url.password||url.origin!==APP||!PAGE_PATH.test(url.pathname))return null;
+    for(const key of url.searchParams.keys()){
+      if(/preview|draft|admin|customiz|elementor/i.test(key)||['p','page_id','post','post_id','action','__stage_build'].includes(key.toLowerCase()))return null;
+    }
+    return {site:'app',path:url.pathname,url:url.origin+url.pathname};
+  }
+
+  // A referrer is reduced before it is sent. KampTrail pages keep their path, a
+  // recognized Boondock or Bust article keeps its path and every other public
+  // site is cut to its origin. Queries, fragments and other sites' paths never leave.
+  function safeReferrer(value){
+    let url;try{url=new URL(value);}catch{return '';}
+    if(!['https:','http:'].includes(url.protocol)||url.username||url.password||!url.hostname)return '';
+    if(url.origin===APP)return pageViewContext(url.href)?.url||APP+'/';
+    if(url.origin===BOB)return ARTICLES.has(url.pathname)?BOB+url.pathname:BOB+'/';
+    // Private hosts say nothing useful about a channel: no IP literals, localhost,
+    // single-label names or custom ports.
+    const host=url.hostname;
+    if(url.port||!host.includes('.')||/^[\d.]+$/.test(host)||host.startsWith('[')||/(?:^|\.)(?:localhost|local|internal|lan|home|corp|test|invalid)$/i.test(host))return '';
+    return url.origin+'/';
+  }
+
   function parameters(page,detail){
     const article=ARTICLES.has(detail.article_path)?detail.article_path:'';
     let source=SOURCES.has(detail.source)?detail.source:'other';
@@ -148,5 +175,5 @@
       gtag('event',event,{...safe,send_to:measurementId});
     };
   }
-  return Object.freeze({version:'2.57.0',createAdapter,createGa4Transport,pageContext});
+  return Object.freeze({version:'2.58.0',createAdapter,createGa4Transport,pageContext,pageViewContext,safeReferrer});
 });
