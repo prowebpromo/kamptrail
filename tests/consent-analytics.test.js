@@ -135,3 +135,23 @@ test('optional GA4 wrapper rejects raw query/fragment URLs, staging and unknown 
   for(const page_location of ['https://kamptrail.com/?email=secret','https://kamptrail.com/#spot=38,-109','https://lightslategrey-emu-717044.hostingersite.com/','https://boondockorbust.com/wp-admin/'])send('kt_search_performed',{page_location});
   send('private_event',{page_location:'https://kamptrail.com/'});assert.equal(calls.length,0);
 });
+
+test('page-view pages are public KampTrail paths only, without query or fragment',()=>{
+  const p=require('../consent-analytics.js');
+  for(const [href,url] of [['https://kamptrail.com/','https://kamptrail.com/'],['https://kamptrail.com/tools.html?a=1#b','https://kamptrail.com/tools.html'],['https://kamptrail.com/free-camping/','https://kamptrail.com/free-camping/'],['https://kamptrail.com/rv-dump-stations/texas.html','https://kamptrail.com/rv-dump-stations/texas.html']])assert.equal(p.pageViewContext(href)?.url,url,href);
+  for(const href of ['https://kamptrail.com/api/health.php','https://kamptrail.com/data/campsites/index.json','https://kamptrail.com/Tools.html','https://kamptrail.com/a%20b.html','https://kamptrail.com//x.html','https://kamptrail.com/tools.html?preview=1','https://user:pw@kamptrail.com/','https://boondockorbust.com/resources/interstate-rest-areas/','http://kamptrail.com/','https://kamptrail.com.example.com/','not a url',undefined])assert.equal(p.pageViewContext(href),null,String(href));
+});
+test('a referrer is cut to its site unless it is KampTrail or a recognized article',()=>{
+  const p=require('../consent-analytics.js');
+  for(const [input,output] of [
+    ['https://www.google.com/search?q=private','https://www.google.com/'],
+    ['https://duckduckgo.com/','https://duckduckgo.com/'],
+    ['http://example.com/a/b?c=d#e','http://example.com/'],
+    ['https://kamptrail.com/tools.html?x=1#y','https://kamptrail.com/tools.html'],
+    ['https://kamptrail.com/api/health.php?x=1','https://kamptrail.com/'],
+    ['https://boondockorbust.com/resources/interstate-rest-areas/?utm=1','https://boondockorbust.com/resources/interstate-rest-areas/'],
+    ['https://boondockorbust.com/some-private-draft/?p=9','https://boondockorbust.com/'],
+    ['http://192.168.1.20:8080/x',''],['https://10.0.0.5/',''],['https://[::1]/a',''],['http://localhost/a',''],['https://intranet/a',''],['https://wiki.corp/a',''],['https://example.com:8443/a',''],
+    ['https://user:pw@example.com/a',''],['android-app://com.google.android.gm/',''],['javascript:alert(1)',''],['',''],[undefined,'']
+  ])assert.equal(p.safeReferrer(input),output,String(input));
+});
