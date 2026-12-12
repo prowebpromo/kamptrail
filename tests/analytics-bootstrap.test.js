@@ -156,4 +156,6 @@ test('revoking after a page view stops the tag and a later grant does not repeat
   const f=fixture({href:'https://kamptrail.com/tools.html',release:PAGES,grant:true});ready(f);assert.equal(events(f).length,1);
   f.storage.removeItem(consent.STORAGE_KEY);f.win.emit('storage',{key:consent.STORAGE_KEY,storageArea:f.storage});
   assert.equal(f.win['ga-disable-'+bootstrap.MEASUREMENT_ID],true);assert.equal(f.api.getStatus().measuring,false);assert.equal(events(f).length,1);
+  f.storage.setItem(consent.STORAGE_KEY,JSON.stringify({version:2,choice:'granted',savedAt:2000000000000,expiresAt:2000000001000}));f.win.emit('storage',{key:consent.STORAGE_KEY,storageArea:f.storage});
+  assert.equal(f.api.getStatus().measuring,true);assert.equal(f.win['ga-disable-'+bootstrap.MEASUREMENT_ID],false);assert.equal(events(f).filter(cmd=>cmd[1]==='page_view').length,1);
 });
