@@ -21,13 +21,15 @@ test('each page has one h1, a canonical, valid structured data, as-of line and a
     assert.ok(!html.includes('aria-current="page">Free camping'),rel);
   }
 });
-test('rule wording matches the state policy record and never upgrades an unknown rule',()=>{
+test('rule wording matches the policy record, never upgrades an unknown rule, and says not reviewed where the record says so',()=>{
   for(const r of out.rows){
-    const html=out.files.get(`rest-areas/${r.slug}.html`),p=byState.get(r.code).rules;
-    assert.equal(html.includes('The sources explicitly allow overnight parking.'),p.overnight_parking==='allowed',r.code);
-    assert.equal(html.includes('The sources explicitly prohibit overnight parking.'),p.overnight_parking==='prohibited',r.code);
-    assert.equal(html.includes('The sources do not state whether overnight parking is allowed.'),p.overnight_parking==='unknown',r.code);
-    assert.equal(html.includes('The sources explicitly prohibit camping.'),p.camping==='prohibited',r.code);
+    const html=out.files.get(`rest-areas/${r.slug}.html`),pol=byState.get(r.code),p=pol.rules,nr=/^Location source only/.test(pol.interpretation);
+    assert.equal(html.includes('KampTrail has not reviewed'),nr,r.code);
+    assert.equal(html.includes('The sources explicitly allow overnight parking.'),!nr&&p.overnight_parking==='allowed',r.code);
+    assert.equal(html.includes('The sources explicitly prohibit overnight parking.'),!nr&&p.overnight_parking==='prohibited',r.code);
+    assert.equal(html.includes('The sources do not state whether overnight parking is allowed.'),!nr&&p.overnight_parking==='unknown',r.code);
+    assert.equal(html.includes('The sources explicitly prohibit camping.'),!nr&&p.camping==='prohibited',r.code);
+    for(const bad of ['This policy adds no facility locations','no overnight grant is projected','Following the 2026-10-30 convention','Only the explicit activity facts'])assert.ok(!html.includes(bad),r.code+' '+bad);
   }
 });
 test('facility rows show an overnight rule only for facilities that have an exception record',()=>{
