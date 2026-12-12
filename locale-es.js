@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.55.1',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.56.0',messages:{
   "{lat}°, {lng}°": "{lat}°, {lng}°",
   "Hiking days wanted": "Días de senderismo deseados",
   "Named trails across these cells: {count}. That covers {days} hiking days.": "Senderos con nombre en estas celdas: {count}. Cubre {days} días de senderismo.",

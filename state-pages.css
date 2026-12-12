@@ -1,0 +1,10 @@
+.kt-summary{font-size:18px;line-height:1.65;max-width:820px;margin:8px 0 12px}
+.kt-asof{font-size:14px;color:#50634c;margin:0 0 20px}
+.kt-table-wrap{overflow-x:auto;margin:16px 0 32px;-webkit-overflow-scrolling:touch}
+.kt-listings{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+.kt-listings caption{text-align:left;font-weight:700;padding:0 0 8px}
+.kt-listings th,.kt-listings td{border-bottom:1px solid #d5dfd1;padding:8px 10px;text-align:left;vertical-align:top}
+.kt-listings thead th{background:#eef3ea;position:sticky;top:0}
+.kt-listings tbody th{font-weight:600}
+.kt-listings a{display:inline-flex;min-height:44px;align-items:center}
+@media(max-width:640px){.kt-summary{font-size:16px}}

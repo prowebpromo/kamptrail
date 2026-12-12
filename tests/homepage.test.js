@@ -55,6 +55,8 @@ test('resource directories ship existing BoB tools with explicit formats and wor
     for (const match of source.matchAll(/(?:href|src)="([^"#]+)"/g)) {
       if (/^https?:/.test(match[1])) continue;
       const destination = match[1].split(/[?#]/)[0];
+      // State pages are generated at build time. tests/state-pages.test.js covers them.
+      if (/^(?:free-camping|rv-dump-stations|rv-water-fill)\//.test(destination)) continue;
       assert.ok(fs.existsSync(destination), destination);
     }
   }
