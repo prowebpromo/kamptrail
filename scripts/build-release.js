@@ -15,9 +15,9 @@ const files=['googled752656373e8ed52.html','consent-analytics.js','consent-contr
   await fs.cp(path.join(root,'media','how-to'),path.join(out,'media','how-to'),{recursive:true});
   // Crawlable state pages are generated from the published index, so they cannot drift from the data.
   {
-    const statePages=require('./build-state-pages.js'),servicePages=require('./build-service-pages.js'),freeSlugs=new Set(statePages.build().rows.map(r=>statePages.slugOf(r.name))),services=servicePages.build({freeSlugs}),built=statePages.build({services:services.rows});
-    for(const files of [built.files,services.files])for(const [rel,html] of files){await fs.mkdir(path.dirname(path.join(out,rel)),{recursive:true});await fs.writeFile(path.join(out,rel),html);}
-    await fs.writeFile(path.join(out,'sitemap.xml'),statePages.sitemap(built.rows,servicePages.sitemapUrls(services)));
+    const statePages=require('./build-state-pages.js'),servicePages=require('./build-service-pages.js'),restPages=require('./build-rest-area-pages.js'),freeSlugs=new Set(statePages.build().rows.map(r=>statePages.slugOf(r.name))),services=servicePages.build({freeSlugs}),restPages_=restPages.build({freeSlugs}),built=statePages.build({services:[...services.rows,...restPages_.rows]});
+    const rest=restPages_;for(const files of [built.files,services.files,rest.files])for(const [rel,html] of files){await fs.mkdir(path.dirname(path.join(out,rel)),{recursive:true});await fs.writeFile(path.join(out,rel),html);}
+    await fs.writeFile(path.join(out,'sitemap.xml'),statePages.sitemap(built.rows,[...servicePages.sitemapUrls(services),...restPages.sitemapUrls(rest)]));
   }
   await fs.mkdir(path.join(out,'data','campsites'),{recursive:true});
   // Historical identities ship with the exact current catalogue that reserves them.
