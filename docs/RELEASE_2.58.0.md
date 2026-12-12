@@ -43,10 +43,16 @@ A reviewer that did not write the change read the diff against nine requirements
   - /rest-areas/?q=private with the saved grant: one `page_view` for https://kamptrail.com/rest-areas/ with no query, no funnel event, no horizontal overflow.
   - After "Revoke and clear choice": /tools.html made no Google request and created no queue.
   - No page errors at either width.
-- Not tested: a real phone, a real hit arriving in GA4, and the referrer from a real search results page (covered only by the pre-release local check).
+- Real-hit test in desktop Chrome with the real Google loader, owner approved (2026-12-12):
+  - The first load was served 2.57.0 by the installed service worker. The next load ran 2.58.0 without clearing caches.
+  - "Allow optional analytics" on the homepage: gtag.js loaded (200) and one collect request returned 204 with `en=page_view`, `dl=https://kamptrail.com/`, an empty `dr` and `dt=KampTrail`.
+  - Arriving at /free-camping/colorado.html?utm_test=private#top from www.google.com: the collect request carried `dl=https://kamptrail.com/free-camping/colorado.html` and `dr=https://www.google.com/`. The query and fragment were not sent.
+  - GA4 Realtime for property 562540990 showed 1 active user, 2 page_view events and 1 kt_measurement_started. This was the property's first data.
+  - "Revoke and clear choice": /tools.html then made no Google request, created no queue and held no saved choice or analytics cookie.
+  - The property now holds one test visit attributed to google, made by this test.
+- Not tested: a real phone, and a click from a real search result (the Google arrival above was a scripted navigation from www.google.com).
 
 ## Not verified
-- A real hit arriving in the GA4 property. The local check used a stub loader.
 - That gtag.js sends no referrer when `page_referrer` is empty and the browser has one (for example an Android app link). Same dependency as 2.56.0.
 
 ## Known limits
