@@ -1,0 +1,245 @@
+#!/usr/bin/env node
+'use strict';
+
+// Build crawlable state pages for RV dump stations and water fill points.
+// Inputs: data/services/services.json (v1 compatibility projection), data/services/index.json (source dates),
+// Census state boundaries, GeoNames cities5000. No network, no geocoding, no inferred facts.
+// Open hours, fees, RV fit, potability and overnight permission are not in the data and are never stated.
+const fs = require('node:fs');
+const path = require('node:path');
+const base = require('./build-state-pages.js');
+
+const {esc, fmt, longDate, head, foot, breadcrumb, loadBoundaries, assignState, nearestPlace, readJson, root, SITE} = base.helpers;
+const {STATES, slugOf} = base;
+const MIN_ITEMS = 15;
+const MIN_NAMED = 8;
+
+const KINDS = {
+  dump: {
+    code: 'd', dir: 'rv-dump-stations',
+    plural: 'dump stations', singular: 'dump station', unnamed: 'Unnamed dump station',
+    heading: 'RV dump stations', hubName: 'RV dump stations by state',
+    tagged: 'tagged as a sanitary dump station',
+    other: 'water'
+  },
+  water: {
+    code: 'w', dir: 'rv-water-fill',
+    plural: 'water fill points', singular: 'water fill point', unnamed: 'Unnamed water fill point',
+    heading: 'RV water fill points', hubName: 'RV water fill points by state',
+    tagged: 'tagged as a water point',
+    other: 'dump'
+  }
+};
+
+const NOT_VERIFIED = 'open hours, fees, whether RVs fit, whether the site is open to non-customers';
+
+const dateOnly = iso => String(iso).slice(0, 10);
+
+function stateSource(index, code) {
+  const geo = index.coverage.filter(c => c.kind === 'geofabrik' && c.retrieved_at);
+  const own = geo.find(c => c.region === code);
+  if (own) return {retrieved: dateOnly(own.retrieved_at), extract: own.extract_timestamp ? dateOnly(own.extract_timestamp) : null};
+  const latest = geo.map(c => dateOnly(c.retrieved_at)).sort().at(-1);
+  return {retrieved: latest, extract: null};
+}
+
+function cityText(n) {
+  if (!n) return 'n/a';
+  return n.miles < 1 ? `In or next to ${n.name}, ${n.state}` : `${n.name}, ${n.state} (${fmt(n.miles)} mi)`;
+}
+
+function table(kind, items, caption) {
+  const body = items.map(s => {
+    const name = s.name ? esc(s.name) : kind.unnamed;
+    const link = `/#spot=${s.lat.toFixed(5)},${s.lng.toFixed(5)}`;
+    return `<tr><th scope="row">${name}</th><td>${esc(cityText(s.near))}</td><td>${s.lat.toFixed(4)}, ${s.lng.toFixed(4)}</td><td><a href="${link}">Open on map</a></td></tr>`;
+  }).join('\n');
+  return `<div class="kt-table-wrap"><table class="kt-listings"><caption>${esc(caption)}</caption>
+<thead><tr><th scope="col">Name</th><th scope="col">Nearest city of 5,000+</th><th scope="col">Coordinates</th><th scope="col">Map</th></tr></thead>
+<tbody>
+${body}
+</tbody></table></div>`;
+}
+
+function credits() {
+  return `<p>“Nearest city” is a straight-line distance to the closest city of 5,000 or more people, not a driving distance. City data: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0. Service data includes OpenStreetMap contributors (ODbL).</p>`;
+}
+
+function methodBlock(kind, place, src, count) {
+  const dateText = src.extract
+    ? `an extract dated ${esc(longDate(src.extract))}, retrieved ${esc(longDate(src.retrieved))}`
+    : `an extract retrieved ${esc(longDate(src.retrieved))}`;
+  return `<h2 id="method">How KampTrail counts ${kind.plural}</h2>
+<p><strong>Method.</strong> KampTrail compiled this list from OpenStreetMap contributors through a Geofabrik extract of ${esc(place)}, using ${dateText}. KampTrail counted every item the source tags as a ${kind.singular}. That gave ${fmt(count)} ${kind.plural} in ${esc(place)}. Each item was assigned to a state by its coordinates against Census Bureau state boundaries.</p>
+<p><strong>Not verified.</strong> KampTrail has not checked ${NOT_VERIFIED}${kind === KINDS.water ? ', or whether the water is drinkable' : ''}. Nobody from KampTrail visited each site. The map point is a representative location and may not be the entrance.</p>
+${credits()}
+`;
+}
+
+function beforeYouGo(kind) {
+  const items = [
+    'Confirm hours, fees and RV access with the operator. These are not in KampTrail’s data.',
+    'The map point may not be the entrance. Check the site before you drive in.'
+  ];
+  if (kind === KINDS.water) items.push('Whether the water is drinkable is not verified here. Ask the operator before you drink or cook with it.');
+  return `<h2 id="before-you-go">Before you go</h2>
+<ul>
+${items.map(i => `<li>${i}</li>`).join('\n')}
+</ul>
+`;
+}
+
+function fixNav(html) {
+  return html.replace(' aria-current="page"', '');
+}
+
+function clip(text, max) {
+  return text.length <= max ? text : text.slice(0, max - 1).trimEnd() + '…';
+}
+
+function statePage(kind, other, name, items, src, otherExists, freeExists, version) {
+  const slug = slugOf(name), url = `${SITE}/${kind.dir}/${slug}.html`;
+  const n = items.length;
+  const dateText = longDate(src.retrieved);
+  let title = `${kind.heading} in ${name}: ${fmt(n)} mapped locations | KampTrail`;
+  if (title.length > 70) title = `${kind.heading} in ${name}: ${fmt(n)} mapped | KampTrail`;
+  const description = clip(`${fmt(n)} ${kind.plural} in ${name} from OpenStreetMap, listed by nearest city with map links. Compiled ${dateText}. Confirm hours and RV access.`, 160);
+  const jsonld = {'@context': 'https://schema.org', '@graph': [
+    {'@type': 'CollectionPage', name: title, url, description, dateModified: src.retrieved, inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'}, about: {'@type': 'State', name}},
+    breadcrumb([['KampTrail', SITE + '/'], [kind.hubName, `${SITE}/${kind.dir}/`], [name, url]])
+  ]};
+  let html = head({title, description, canonical: url, version, jsonld});
+  html += `<p class="resource-eyebrow"><a href="/${kind.dir}/">${esc(kind.hubName)}</a></p>
+<h1>${esc(kind.heading)} in ${esc(name)}</h1>
+<p class="kt-summary"><strong>KampTrail’s ${esc(name)} data lists ${fmt(n)} ${kind.plural} from OpenStreetMap, compiled ${esc(dateText)}.</strong> Confirm hours, fees and RV access with the operator.</p>
+<p class="kt-asof">Data as of ${esc(dateText)}. Sorted by nearest city of 5,000 or more people.</p>
+<nav aria-label="On this page" class="resource-jump"><a href="#list">List (${fmt(n)})</a><a href="#before-you-go">Before you go</a><a href="#method">Method</a></nav>
+<h2 id="list">${esc(kind.heading)} in ${esc(name)}</h2>
+${table(kind, items, `${kind.heading} in ${name}, ${fmt(n)} locations`)}
+${beforeYouGo(kind)}${methodBlock(kind, name, src, n)}`;
+  const links = [];
+  if (otherExists) links.push(`<a href="/${other.dir}/${slug}.html">${esc(other.heading)} in ${esc(name)}</a>`);
+  if (freeExists) links.push(`<a href="/free-camping/${slug}.html">Free camping in ${esc(name)}</a>`);
+  links.push(`<a href="/${kind.dir}/">${esc(kind.hubName)}</a>`);
+  html += `<section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Plan the trip</h2>
+<p>Save stops on the <a href="/#explore">KampTrail map</a>, then send the route to Google Maps in legs or export GPX. See <a href="/plan.html">how to plan a trip</a>.</p>
+<p>${links.join(' · ')}</p></section>
+` + foot;
+  return fixNav(html);
+}
+
+function hubPage(kind, other, rows, otherHubExists, dates, version) {
+  const url = `${SITE}/${kind.dir}/`;
+  const total = rows.reduce((n, r) => n + r.count, 0);
+  const lo = dates[0], hi = dates.at(-1);
+  const dateText = lo === hi ? longDate(hi) : `${longDate(lo)} to ${longDate(hi)}`;
+  let title = `${kind.heading} by state: ${fmt(total)} mapped locations | KampTrail`;
+  if (title.length > 70) title = `${kind.heading} by state: ${fmt(total)} mapped | KampTrail`;
+  const description = clip(`${fmt(total)} ${kind.plural} across ${rows.length} states from OpenStreetMap, with map links. Compiled ${dateText}. Confirm hours and RV access.`, 160);
+  const jsonld = {'@context': 'https://schema.org', '@graph': [
+    {'@type': 'CollectionPage', name: title, url, description, dateModified: hi, inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'},
+      mainEntity: {'@type': 'ItemList', numberOfItems: rows.length, itemListElement: rows.map((r, i) => ({'@type': 'ListItem', position: i + 1, name: `${kind.heading} in ${r.name}`, url: `${SITE}/${kind.dir}/${slugOf(r.name)}.html`}))}},
+    breadcrumb([['KampTrail', SITE + '/'], [kind.hubName, url]])
+  ]};
+  const body = rows.map(r => `<tr><th scope="row"><a href="/${kind.dir}/${slugOf(r.name)}.html">${esc(r.name)}</a></th><td>${fmt(r.count)}</td></tr>`).join('\n');
+  let html = head({title, description, canonical: url, version, jsonld}) + `<p class="resource-eyebrow">KampTrail public beta</p>
+<h1>${esc(kind.hubName)}</h1>
+<p class="kt-summary"><strong>KampTrail’s data lists ${fmt(total)} ${kind.plural} from OpenStreetMap across ${rows.length} states, compiled ${esc(dateText)}.</strong> Confirm hours, fees and RV access with the operator.</p>
+<p class="kt-asof">Data as of ${esc(dateText)}.</p>
+<div class="kt-table-wrap"><table class="kt-listings"><caption>${esc(kind.heading)} by state</caption>
+<thead><tr><th scope="col">State</th><th scope="col">${esc(kind.heading)} mapped</th></tr></thead>
+<tbody>
+${body}
+</tbody></table></div>
+<p>States with fewer than ${MIN_ITEMS} ${kind.plural} have no page yet. Their locations are still on the <a href="/#explore">map</a>.</p>
+${beforeYouGo(kind)}<h2 id="method">How KampTrail counts ${kind.plural}</h2>
+<p><strong>Method.</strong> KampTrail compiled this list from OpenStreetMap contributors through Geofabrik state extracts retrieved ${esc(dateText)}. KampTrail counted every item the source tags as a ${kind.singular}. Each item was assigned to a state by its coordinates against Census Bureau state boundaries.</p>
+<p><strong>Not verified.</strong> KampTrail has not checked ${NOT_VERIFIED}${kind === KINDS.water ? ', or whether the water is drinkable' : ''}. Nobody from KampTrail visited each site.</p>
+${credits()}
+<section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Related lists</h2>
+<p>${otherHubExists ? `<a href="/${other.dir}/">${esc(other.hubName)}</a> · ` : ''}<a href="/free-camping/">Free camping by state</a> · <a href="/#explore">KampTrail map</a></p></section>
+` + foot;
+  return fixNav(html);
+}
+
+let last = null;
+
+function build(options = {}) {
+  const freeSlugs = options.freeSlugs || new Set();
+  const version = readJson('package.json').version;
+  const services = readJson('data/services/services.json');
+  const index = readJson('data/services/index.json');
+  const bounds = loadBoundaries();
+  const per = {dump: {}, water: {}};
+  const dropped = {dump: 0, water: 0};
+  let ignored = 0;
+  for (const [lng, lat, code, name] of services.items) {
+    const key = code === 'd' ? 'dump' : code === 'w' ? 'water' : null;
+    if (!key) { ignored++; continue; }
+    const st = assignState({lat, lng, states: []}, bounds);
+    if (!st) { dropped[key]++; continue; }
+    (per[key][st] ||= []).push({lat, lng, name: String(name || '').trim()});
+  }
+  const stateCodes = Object.keys(STATES).sort((a, b) => STATES[a].localeCompare(STATES[b]));
+  const qualifying = {dump: new Set(), water: new Set()}, skipped = {dump: [], water: []};
+  for (const k of Object.keys(per)) for (const c of stateCodes) {
+    const n = (per[k][c] || []).length, named = (per[k][c] || []).filter(x => x.name).length;
+    if (n >= MIN_ITEMS && named >= MIN_NAMED) qualifying[k].add(c); else if (n > 0) skipped[k].push(`${c}:${n}`);
+  }
+  const files = new Map(), rows = [], hubDates = {dump: [], water: []};
+  for (const kk of ['dump', 'water']) {
+    const kind = KINDS[kk], other = KINDS[kk === 'dump' ? 'water' : 'dump'], otherKey = kk === 'dump' ? 'water' : 'dump';
+    const kindRows = [];
+    for (const code of stateCodes) {
+      if (!qualifying[kk].has(code)) continue;
+      const name = STATES[code], slug = slugOf(name), src = stateSource(index, code);
+      const items = per[kk][code];
+      for (const s of items) s.near = nearestPlace(s);
+      const cityKey = s => s.near ? s.near.name : '￿';
+      items.sort((a, b) => cityKey(a).localeCompare(cityKey(b), 'en') || (a.name || '￿').localeCompare(b.name || '￿', 'en') || a.lat - b.lat || a.lng - b.lng);
+      const freeExists = freeSlugs.has(slug);
+      files.set(`${kind.dir}/${slug}.html`, statePage(kind, other, name, items, src, qualifying[otherKey].has(code), freeExists, version));
+      const row = {kind: kk, code, name, slug, count: items.length, url: `${SITE}/${kind.dir}/${slug}.html`, retrieved: src.retrieved,
+        coords: items.map(s => [s.lat, s.lng])};
+      kindRows.push(row); rows.push(row); hubDates[kk].push(src.retrieved);
+    }
+    hubDates[kk].sort();
+  }
+  for (const kk of ['dump', 'water']) {
+    const kind = KINDS[kk], other = KINDS[kk === 'dump' ? 'water' : 'dump'];
+    const kindRows = rows.filter(r => r.kind === kk);
+    files.set(`${kind.dir}/index.html`, hubPage(kind, other, kindRows, kindRows.length > 0 && rows.some(r => r.kind !== kk), hubDates[kk], version));
+  }
+  const dataDate = longDate(hubDates.dump.concat(hubDates.water).sort().at(-1));
+  last = {files, rows, dataDate, dropped, ignored, skipped};
+  return last;
+}
+
+function sitemapUrls(result) {
+  const r = result || last || build();
+  const urls = [];
+  for (const kk of ['dump', 'water']) {
+    const kind = KINDS[kk], kindRows = r.rows.filter(x => x.kind === kk);
+    if (!kindRows.length) continue;
+    urls.push(`${SITE}/${kind.dir}/`);
+    for (const row of kindRows) urls.push(row.url);
+  }
+  return urls;
+}
+
+if (require.main === module) {
+  const result = build();
+  for (const k of Object.values(KINDS)) {
+    fs.rmSync(path.join(root, k.dir), {recursive: true, force: true});
+    fs.mkdirSync(path.join(root, k.dir), {recursive: true});
+  }
+  for (const [rel, html] of result.files) fs.writeFileSync(path.join(root, rel), html);
+  for (const kk of ['dump', 'water']) {
+    const rs = result.rows.filter(r => r.kind === kk);
+    console.log(`${kk}: ${rs.length} state pages, ${rs.reduce((n, r) => n + r.count, 0)} items`);
+  }
+  console.log(`files written: ${result.files.size}, dropped outside US: dump ${result.dropped.dump}, water ${result.dropped.water}, propane ignored: ${result.ignored}`);
+  console.log(`skipped under ${MIN_ITEMS}: dump [${result.skipped.dump.join(' ')}], water [${result.skipped.water.join(' ')}]`);
+  console.log(`data date: ${result.dataDate}`);
+}
+module.exports = {build, sitemapUrls, KINDS, MIN_ITEMS};
