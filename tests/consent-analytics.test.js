@@ -151,6 +151,7 @@ test('a referrer is cut to its site unless it is KampTrail or a recognized artic
     ['https://kamptrail.com/api/health.php?x=1','https://kamptrail.com/'],
     ['https://boondockorbust.com/resources/interstate-rest-areas/?utm=1','https://boondockorbust.com/resources/interstate-rest-areas/'],
     ['https://boondockorbust.com/some-private-draft/?p=9','https://boondockorbust.com/'],
+    ['http://192.168.1.20:8080/x',''],['https://10.0.0.5/',''],['https://[::1]/a',''],['http://localhost/a',''],['https://intranet/a',''],['https://wiki.corp/a',''],['https://example.com:8443/a',''],
     ['https://user:pw@example.com/a',''],['android-app://com.google.android.gm/',''],['javascript:alert(1)',''],['',''],[undefined,'']
   ])assert.equal(p.safeReferrer(input),output,String(input));
 });

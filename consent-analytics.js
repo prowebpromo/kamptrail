@@ -47,13 +47,17 @@
   }
 
   // A referrer is reduced before it is sent. KampTrail pages keep their path, a
-  // recognized Boondock or Bust article keeps its path and every other site is
-  // cut to its origin. Queries, fragments and other sites' paths never leave.
+  // recognized Boondock or Bust article keeps its path and every other public
+  // site is cut to its origin. Queries, fragments and other sites' paths never leave.
   function safeReferrer(value){
     let url;try{url=new URL(value);}catch{return '';}
     if(!['https:','http:'].includes(url.protocol)||url.username||url.password||!url.hostname)return '';
     if(url.origin===APP)return pageViewContext(url.href)?.url||APP+'/';
     if(url.origin===BOB)return ARTICLES.has(url.pathname)?BOB+url.pathname:BOB+'/';
+    // Private hosts say nothing useful about a channel: no IP literals, localhost,
+    // single-label names or custom ports.
+    const host=url.hostname;
+    if(url.port||!host.includes('.')||/^[\d.]+$/.test(host)||host.startsWith('[')||/(?:^|\.)(?:localhost|local|internal|lan|home|corp|test|invalid)$/i.test(host))return '';
     return url.origin+'/';
   }
 
