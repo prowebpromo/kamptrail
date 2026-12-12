@@ -12,18 +12,18 @@
 })(typeof globalThis==='object'?globalThis:this,function(preparation,controlsModule){
   'use strict';
   const MEASUREMENT_ID='G-VQE0H1DNKL',QUEUE='ktBetaAnalyticsQueue',COOKIE_PREFIX='ktbeta';
-  const DEFAULT_RELEASE=Object.freeze({enabled:false,loadGoogleTag:false,automaticCollectionReviewed:false});
+  const DEFAULT_RELEASE=Object.freeze({enabled:false,loadGoogleTag:false,automaticCollectionReviewed:false,pageViews:false});
   const DENIED=Object.freeze({analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   const mounts=new WeakMap();
   function mount(options={}){
     const doc=options.document||options.container?.ownerDocument,win=options.window||doc?.defaultView;
     if(!win||!doc||!options.container)throw new TypeError('A window, document and consent container are required.');
     if(mounts.has(win))return mounts.get(win);
-    if(typeof preparation?.createAdapter!=='function'||typeof preparation?.pageContext!=='function'||typeof controlsModule?.mount!=='function')throw new Error('Reviewed consent modules are required.');
+    if(typeof preparation?.createAdapter!=='function'||typeof preparation?.pageContext!=='function'||typeof preparation?.pageViewContext!=='function'||typeof preparation?.safeReferrer!=='function'||typeof controlsModule?.mount!=='function')throw new Error('Reviewed consent modules are required.');
     const adapter=preparation.createAdapter({window:win,document:doc});
     if(typeof adapter.isEligible!=='function'||typeof adapter.measurementStarted!=='function')throw new Error('The adapter must expose its eligibility gate and measurement boundary.');
     let release={...DEFAULT_RELEASE},controls=null,consent=false,destroyed=false,syncing=false;
-    let queue=null,script=null,loading=false,ready=false,measuring=false,configured=false,failed=false,ownerConflict=false,generation=0;
+    let queue=null,script=null,loading=false,ready=false,measuring=false,configured=false,failed=false,ownerConflict=false,generation=0,pageViewSent=false;
     function applyRelease(input={}){
       for(const key of Object.keys(DEFAULT_RELEASE))if(Object.hasOwn(input,key)){
         if(typeof input[key]!=='boolean')throw new TypeError(key+' must be boolean.');
@@ -37,7 +37,11 @@
       if('gtag' in win||'dataLayer' in win||foreignScript)ownerConflict=true;
       return !ownerConflict;
     }
-    function livePermission(){return !destroyed&&release.enabled&&release.loadGoogleTag&&release.automaticCollectionReviewed&&consent&&controls?.getStatus().analyticsConsent===true&&adapter.isEligible()&&ownershipIsClear();}
+    // A page view is allowed on any public KampTrail page once the pageViews
+    // switch is on. Funnel events stay limited to the adapter's own pages.
+    function pageViewPage(){return release.pageViews?preparation.pageViewContext(win.location.href):null;}
+    function eligible(){return adapter.isEligible()||!!pageViewPage();}
+    function livePermission(){return !destroyed&&release.enabled&&release.loadGoogleTag&&release.automaticCollectionReviewed&&consent&&controls?.getStatus().analyticsConsent===true&&eligible()&&ownershipIsClear();}
     function gtag(){if(queue)queue.push(arguments);}
     function clearDedicatedCookies(){
       // This reserved prefix belongs only to the candidate property. Do not clear
@@ -58,20 +62,28 @@
       if(loading){generation++;script?.remove();script=null;loading=false;ready=false;}
     }
     function safeFields(){
-      const page=preparation.pageContext(win.location.href);
-      return page&&{page_location:page.url,page_referrer:'',page_title:page.site==='app'?'KampTrail':'Boondock or Bust'};
+      const page=preparation.pageContext(win.location.href)||pageViewPage();
+      // Only the reduced referrer is sent, and only with page views switched on.
+      const referrer=release.pageViews&&page?.site==='app'?preparation.safeReferrer(doc.referrer):'';
+      return page&&{page_location:page.url,page_referrer:referrer,page_title:page.site==='app'?'KampTrail':'Boondock or Bust'};
     }
     function activate(){
       if(!ready||!livePermission()){pause();return;}
       const fields=safeFields();if(!fields){pause();return;}
       win['ga-disable-'+MEASUREMENT_ID]=false;
       // Safe automatic fields precede config. No raw query, hash, referrer, title,
-      // ad signals, personalized ads or automatic page_view are passed here.
+      // ad signals, personalized ads or automatic page_view are passed here. The
+      // one page_view below is sent by hand with the same reduced fields.
       gtag('set',{...fields,allow_google_signals:false,allow_ad_personalization_signals:false});
       gtag('consent','update',{...DENIED,analytics_storage:'granted'});
       if(!configured){
         gtag('config',MEASUREMENT_ID,{...fields,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:COOKIE_PREFIX,cookie_domain:'none',cookie_expires:5184000,cookie_update:false});
         configured=true;
+      }
+      // One page view per page load, first, so the session carries its referrer.
+      if(!pageViewSent&&pageViewPage()){
+        pageViewSent=true;
+        gtag('event','page_view',{...fields,send_to:MEASUREMENT_ID});
       }
       if(!measuring){
         measuring=true;adapter.configure({enabled:true});
@@ -126,10 +138,10 @@
       adapter,controls,
       configure(input={}){if(destroyed)throw new Error('Bootstrap was destroyed.');applyRelease(input);sync();return api;},
       refresh(){controls.refresh();sync();return api;},
-      getStatus(){if(!destroyed)sync();return Object.freeze({release:Object.freeze({...release}),eligible:adapter.isEligible(),analyticsConsent:consent,loading,ready,measuring,failed,ownerConflict,destroyed});},
+      getStatus(){if(!destroyed)sync();return Object.freeze({release:Object.freeze({...release}),eligible:eligible(),pageViewSent,analyticsConsent:consent,loading,ready,measuring,failed,ownerConflict,destroyed});},
       destroy(){if(destroyed)return;destroyed=true;pause();controls.destroy();adapter.destroy();win.removeEventListener('popstate',onResume);win.removeEventListener('pageshow',onResume);win.removeEventListener('focus',onResume);doc.removeEventListener('visibilitychange',onResume);mounts.delete(win);}
     });
     mounts.set(win,api);sync();return api;
   }
-  return Object.freeze({version:'2.56.0',mount,DEFAULT_RELEASE,MEASUREMENT_ID,QUEUE,COOKIE_PREFIX});
+  return Object.freeze({version:'2.57.0',mount,DEFAULT_RELEASE,MEASUREMENT_ID,QUEUE,COOKIE_PREFIX});
 });

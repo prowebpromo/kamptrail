@@ -12,7 +12,7 @@ test('nonproduction integrated optional choices stay off after grant, reload and
   expect(await page.evaluate(()=>KampTrailAnalytics.getStatus().measuring)).toBe(false);
   await page.reload();await page.locator('#kt-analytics-settings>summary').click();await expect(choices).toContainText('allow optional analytics');
   await choices.getByRole('button',{name:'Revoke and clear choice',exact:true}).click();
-  expect(await page.evaluate(()=>localStorage.getItem('kt_optional_analytics_choice_v2'))).toBe(null);
+  expect(await page.evaluate(()=>localStorage.getItem('kt_optional_analytics_choice_v3'))).toBe(null);
   expect(await page.evaluate(()=>typeof window.ktBetaAnalyticsQueue)).toBe('undefined');expect(google).toEqual([]);
   for(const width of [360,1440]){await page.setViewportSize({width,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect((await new AxeBuilder({page}).include('#kt-analytics-settings').analyze()).violations).toEqual([]);}
 });
