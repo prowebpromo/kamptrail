@@ -247,5 +247,5 @@
     return {enabled: Boolean(view), selectedId: campground?.id ?? null, radius, loading: Boolean(controller), results: results.slice()};
   }
 
-  global.KampTrailOHV = {version: '2.57.0', init, getStatus};
+  global.KampTrailOHV = {version: '2.58.0', init, getStatus};
 })(window);

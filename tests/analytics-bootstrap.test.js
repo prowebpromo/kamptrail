@@ -124,3 +124,38 @@ test('an existing BoB gtag/dataLayer or Google script blocks a second analytics 
 });
 
  test('off-era version-one grant cannot activate the current fresh consent version',()=>{const f=fixture({release:RELEASE});f.storage.setItem('kt_optional_analytics_choice_v1',JSON.stringify({version:1,choice:'granted',savedAt:2000000000000,expiresAt:2000000001000}));f.api.refresh();assert.equal(f.api.getStatus().analyticsConsent,false);assert.equal(f.doc.requests.length,0);});
+
+const PAGES={...RELEASE,pageViews:true};
+test('page views stay off unless their own release switch is on',()=>{
+  const f=fixture({release:RELEASE,grant:true});f.doc.referrer='https://www.google.com/search?q=private';ready(f);
+  assert.deepEqual(events(f).map(cmd=>cmd[1]),['kt_measurement_started']);assert.equal(config(f)[0][2].page_referrer,'');assert.equal(f.api.getStatus().pageViewSent,false);
+  const other=fixture({href:'https://kamptrail.com/free-camping/colorado.html',release:RELEASE,grant:true});assert.equal(other.doc.requests.length,0);assert.equal(Object.hasOwn(other.win,bootstrap.QUEUE),false);
+});
+test('a consented page view is sent once, first, with the query, fragment and referrer path removed',()=>{
+  const f=fixture({release:PAGES});f.doc.referrer='https://www.google.com/search?q=private+canary#frag';
+  assert.equal(f.doc.requests.length,0);f.click('Allow optional analytics');ready(f);
+  assert.deepEqual(events(f).map(cmd=>cmd[1]),['page_view','kt_measurement_started']);
+  assert.deepEqual(events(f)[0][2],{page_location:'https://kamptrail.com/',page_referrer:'https://www.google.com/',page_title:'KampTrail',send_to:bootstrap.MEASUREMENT_ID});
+  assert.equal(config(f)[0][2].send_page_view,false);assert.equal(config(f)[0][2].page_referrer,'https://www.google.com/');
+  f.win.emit('focus');f.win.emit('pageshow');f.doc.emit('visibilitychange');f.metric('kt_marker_viewed');
+  assert.equal(events(f).filter(cmd=>cmd[1]==='page_view').length,1);assert.equal(events(f).at(-1)[2].page_referrer,'');
+  for(const secret of ['private','canary','frag','email','secret'])assert.equal(JSON.stringify(f.commands()).includes(secret),false,secret);f.untouched();
+});
+test('other public pages send only a page view, and only from a saved grant',()=>{
+  const denied=fixture({href:'https://kamptrail.com/free-camping/colorado.html?utm_source=private#top',release:PAGES});
+  assert.equal(denied.doc.requests.length,0);assert.equal(Object.hasOwn(denied.win,bootstrap.QUEUE),false);
+  const f=fixture({href:'https://kamptrail.com/free-camping/colorado.html?utm_source=private#top',release:PAGES,grant:true});f.doc.referrer='https://kamptrail.com/free-camping/?x=private';ready(f);
+  assert.deepEqual(events(f).map(cmd=>cmd[1]),['page_view']);
+  assert.deepEqual(events(f)[0][2],{page_location:'https://kamptrail.com/free-camping/colorado.html',page_referrer:'https://kamptrail.com/free-camping/',page_title:'KampTrail',send_to:bootstrap.MEASUREMENT_ID});
+  f.metric('kt_marker_viewed');assert.deepEqual(events(f).map(cmd=>cmd[1]),['page_view']);assert.equal(JSON.stringify(f.commands()).includes('private'),false);
+  for(const href of ['https://kamptrail.com/api/health.php','https://kamptrail.com/Admin/','https://kamptrail.com/tools.html?preview=1','https://example.com/tools.html']){
+    const blocked=fixture({href,release:PAGES,grant:true});assert.equal(blocked.doc.requests.length,0,href);
+  }
+});
+test('revoking after a page view stops the tag and a later grant does not repeat the page view',()=>{
+  const f=fixture({href:'https://kamptrail.com/tools.html',release:PAGES,grant:true});ready(f);assert.equal(events(f).length,1);
+  f.storage.removeItem(consent.STORAGE_KEY);f.win.emit('storage',{key:consent.STORAGE_KEY,storageArea:f.storage});
+  assert.equal(f.win['ga-disable-'+bootstrap.MEASUREMENT_ID],true);assert.equal(f.api.getStatus().measuring,false);assert.equal(events(f).length,1);
+  f.storage.setItem(consent.STORAGE_KEY,JSON.stringify({version:2,choice:'granted',savedAt:2000000000000,expiresAt:2000000001000}));f.win.emit('storage',{key:consent.STORAGE_KEY,storageArea:f.storage});
+  assert.equal(f.api.getStatus().measuring,true);assert.equal(f.win['ga-disable-'+bootstrap.MEASUREMENT_ID],false);assert.equal(events(f).filter(cmd=>cmd[1]==='page_view').length,1);
+});
