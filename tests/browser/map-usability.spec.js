@@ -1,0 +1,123 @@
+// Release 2.59.0: search suggestions and pin, expanded map, closable legends, popup position restore.
+const {test,expect}=require('@playwright/test');
+const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=','base64');
+test.use({serviceWorkers:'block'});
+test.describe.configure({timeout:90000});
+async function ready(page,position={lat:42.65,lng:-73.75,zoom:8}){
+  await page.addInitScript(position=>{if(!localStorage.getItem('kt_last_position'))localStorage.setItem('kt_last_position',JSON.stringify(position));},position);
+  await page.goto('/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>window.KampTrailData?.getLoadStatus().totalSites>0&&!KampTrailData.getLoadStatus().loading);
+}
+test.beforeEach(async({context})=>{
+  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+});
+
+test('typing shows matching places before Search is pressed, and choosing one drops a pin at that place',async({page})=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await ready(page);
+  const box=page.locator('#destination'),results=page.locator('#search-results');
+  await box.pressSequentially('gunni',{delay:20});
+  await expect(results).toBeVisible();
+  const match=results.getByRole('button',{name:'Gunnison, CO · City'});
+  await expect(match).toBeVisible();
+  // Arrow keys reach the matches from the box.
+  await box.press('ArrowDown');
+  await expect(results.locator('button').first()).toBeFocused();
+  await match.click();
+  await expect(results).toBeHidden();
+  await expect(box).toHaveValue('Gunnison, CO');
+  await expect.poll(()=>page.evaluate(()=>map.getCenter().lat)).toBeCloseTo(38.5458,2);
+  expect(await page.evaluate(()=>map.getZoom())).toBe(10);
+  const pin=await page.evaluate(()=>KampTrailSearchPin.get());
+  expect(pin.lat).toBeCloseTo(38.5458,2);expect(pin.lng).toBeCloseTo(-106.9253,2);
+  await expect(page.locator('#map .kt-search-pin')).toHaveCount(1);
+  await expect(page.locator('#map .kt-search-pin-label')).toHaveText('Gunnison, CO');
+  // The pin stays put when the map moves, and a new search replaces it.
+  await page.evaluate(()=>map.panBy([200,0],{animate:false}));
+  expect((await page.evaluate(()=>KampTrailSearchPin.get())).lat).toBeCloseTo(38.5458,2);
+  await box.fill('42.65, -73.75');await box.press('Enter');
+  await expect(page.locator('#map .kt-search-pin')).toHaveCount(1);
+  expect((await page.evaluate(()=>KampTrailSearchPin.get())).lat).toBeCloseTo(42.65,4);
+  await page.locator('#map .kt-search-pin').click();
+  await page.getByRole('button',{name:'Remove pin'}).click();
+  await expect(page.locator('#map .kt-search-pin')).toHaveCount(0);
+  // Nothing typed leaves the device.
+  await box.fill('zzzzqq');
+  await expect(results).toContainText('No city or state matches yet');
+  expect(errors).toEqual([]);
+});
+
+test('the map uses a wide window, expands to fill it, and never scrolls the page sideways',async({page})=>{
+  await page.setViewportSize({width:1728,height:1000});
+  await ready(page);
+  const width=()=>page.locator('#map').evaluate(el=>el.getBoundingClientRect().width);
+  expect(await width()).toBeGreaterThan(1150);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
+  const tool=page.locator('#kt-expand-map');
+  await tool.click();
+  await expect(tool).toHaveAttribute('aria-pressed','true');
+  await expect(tool).toHaveText('Exit expanded map');
+  const box=await page.locator('#map').boundingBox();
+  expect(box.width).toBeGreaterThan(1350);
+  expect(box.height).toBeGreaterThan(780);
+  await expect(page.locator('#destination')).toBeVisible();
+  await expect(page.locator('#filters')).toBeVisible();
+  await expect(page.locator('.kt-home-hero')).toBeHidden();
+  expect(await page.evaluate(()=>{const s=map.getSize(),r=document.getElementById('map').getBoundingClientRect();return Math.abs(s.x-r.width)<2&&Math.abs(s.y-r.height)<2;})).toBe(true);
+  // The control on the map leaves expanded mode, and Escape does too.
+  await page.locator('.kt-expand-control button').click();
+  await expect(tool).toHaveAttribute('aria-pressed','false');
+  await expect(page.locator('.kt-home-hero')).toBeVisible();
+  await tool.click();
+  await page.locator('#map').focus();
+  await page.keyboard.press('Escape');
+  await expect(tool).toHaveAttribute('aria-pressed','false');
+  // The filter panel still opens above the expanded map.
+  await tool.click();
+  await page.locator('#filters').click();
+  await expect(page.locator('#kt-filter-panel')).toBeVisible();
+});
+
+test('map legends close, reopen and remember the choice',async({page})=>{
+  await ready(page);
+  const key=page.locator('#map .map-key');
+  await expect(key).toContainText('Reported free');
+  await key.getByRole('button',{name:'Hide Fee colors'}).click();
+  await expect(key.getByText('Reported free')).toBeHidden();
+  const reopen=key.getByRole('button',{name:'Show Fee colors'});
+  await expect(reopen).toBeVisible();
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(page.locator('#map .map-key').getByText('Reported free')).toBeHidden();
+  await page.locator('#map .map-key').getByRole('button',{name:'Show Fee colors'}).click();
+  await expect(page.locator('#map .map-key').getByText('Reported free')).toBeVisible();
+  await page.evaluate(()=>KampTrailLayers.showLand());
+  const land=page.locator('#map .kt-land-legend');
+  await land.getByRole('button',{name:'Hide Public land key'}).click();
+  await expect(land.getByText('Forest Service')).toBeHidden();
+  await expect(land.getByRole('button',{name:'Show Public land key'})).toBeVisible();
+});
+
+test('closing a popup returns the map to where it was before the popup moved it',async({page})=>{
+  await ready(page);
+  const state=()=>page.evaluate(()=>{const c=map.getCenter();return [c.lat,c.lng,map.getZoom()];});
+  const settle=()=>page.waitForFunction(()=>!map._panAnim?._inProgress&&!map._animatingZoom);
+  await page.evaluate(()=>map.setView([42.65,-73.75],11,{animate:false}));
+  const before=await state();
+  // A popup anchored at the top edge forces the map to slide down to fit it.
+  await page.evaluate(()=>{const top=map.getBounds().getNorth();L.popup().setLatLng([top,-73.75]).setContent('<div style="width:200px;height:220px">Test popup</div>').openOn(map);});
+  await expect.poll(async()=>Math.abs((await state())[0]-before[0])).toBeGreaterThan(0.005);
+  await settle();
+  await page.evaluate(()=>map.closePopup());
+  await expect.poll(async()=>Math.abs((await state())[0]-before[0])).toBeLessThan(0.0005);
+  // If the visitor moves the map while the popup is open, closing it leaves the map alone.
+  await settle();
+  await page.evaluate(()=>{const top=map.getBounds().getNorth();L.popup().setLatLng([top,-73.75]).setContent('<div style="width:200px;height:220px">Test popup</div>').openOn(map);});
+  await expect.poll(async()=>Math.abs((await state())[0]-before[0])).toBeGreaterThan(0.005);
+  await settle();
+  await page.evaluate(()=>map.panBy([300,0],{animate:false}));
+  const moved=await state();
+  await page.evaluate(()=>map.closePopup());
+  await page.waitForTimeout(600);
+  const after=await state();
+  expect(after[1]).toBeCloseTo(moved[1],4);expect(after[0]).toBeCloseTo(moved[0],4);
+});

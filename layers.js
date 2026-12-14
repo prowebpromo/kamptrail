@@ -34,9 +34,21 @@
       const slider=document.createElement('input');slider.type='range';slider.min='10';slider.max='100';slider.step='5';slider.value=String(Math.round((st.overlays['Public land (BLM, USFS, NPS)']?.options.opacity||0.55)*100));
       slider.oninput=()=>{const opacity=Number(slider.value)/100;st.overlays['Public land (BLM, USFS, NPS)']?.setOpacity(opacity);const prefs=readPrefs();prefs.landOpacity=opacity;writePrefs(prefs);};label.append(slider);el.append(label);
       L.DomEvent.disableClickPropagation(el);
+      closableLegend(el,'land',t("Public land key"));
       return el;
     };
     return c;
+  }
+  // Map legends can be closed to uncover the map. The choice is remembered on this device.
+  function closableLegend(el,key,label){
+    const KEY='kt_legends_hidden_v1';
+    const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(_){return {};}};
+    const close=document.createElement('button');close.type='button';close.className='kt-legend-close';close.textContent=t("Hide");close.setAttribute('aria-label',t("Hide {name}",{name:label}));
+    const open=document.createElement('button');open.type='button';open.className='kt-legend-open';open.textContent=label;open.setAttribute('aria-label',t("Show {name}",{name:label}));
+    const set=(hidden,save)=>{el.classList.toggle('kt-legend-collapsed',hidden);if(save){const all=read();all[key]=hidden;try{localStorage.setItem(KEY,JSON.stringify(all));}catch(_){}}};
+    close.onclick=()=>{set(true,true);open.focus();};open.onclick=()=>{set(false,true);close.focus();};
+    el.append(close,open);set(read()[key]===true,false);
+    return el;
   }
 
   // Services use the same dated, spatially bounded loader as nearby and routes.
@@ -60,9 +72,9 @@
       };
       if (style) {
         node.rel = 'stylesheet';
-        node.href = file + '?v=' + encodeURIComponent('2.58.0');
+        node.href = file + '?v=' + encodeURIComponent('2.59.0');
       } else {
-        node.src = file + '?v=' + encodeURIComponent('2.58.0');
+        node.src = file + '?v=' + encodeURIComponent('2.59.0');
       }
       document.head.appendChild(node);
     });
@@ -271,5 +283,5 @@
       st.overnight = null;
     }
   }
-  window.KampTrailLayers = {getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.58.0', init, openSpot, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
+  window.KampTrailLayers = {closableLegend, getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.59.0', init, openSpot, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
 })();

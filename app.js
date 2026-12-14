@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.58.0' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.58.0')) {
+  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.59.0' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.59.0')) {
     showToast(t("Updating KampTrail. This page will reload automatically when the update is ready."),'info',0);
     document.getElementById('result-summary').textContent=t("Updating the saved app…");
     return;
@@ -52,12 +52,40 @@
   key.onAdd=()=>{
     const el=L.DomUtil.create('div','map-key');
     el.innerHTML=`<span><i style="background:#258543"></i>${t("Reported free")}</span><span><i style="background:#b07d10"></i>${t("Free with conditions")}</span><span><i style="background:#2375b9"></i>${t("Paid")}</span><span><i style="background:#687780"></i>${t("Fee unknown")}</span>`;
-    L.DomEvent.disableClickPropagation(el);return el;
+    L.DomEvent.disableClickPropagation(el);KampTrailLayers.closableLegend(el,'fees',t("Fee colors"));return el;
   };key.addTo(map);
   const resize = () => map.invalidateSize();
   addEventListener('resize', resize);
   new ResizeObserver(resize).observe(document.getElementById('map'));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) resize(); });
+
+  // Expanded map: the search bar, campsite list and map fill the window. Escape or the same button returns to the page.
+  const expandButtons=[];
+  function setExpanded(on){
+    document.body.classList.toggle('kt-map-full',on);
+    for(const b of expandButtons){b.textContent=t(on?"Exit expanded map":"Expand map");b.setAttribute('aria-pressed',String(on));}
+    if(!on)document.getElementById('explore')?.scrollIntoView({block:'start'});
+    resize();setTimeout(resize,60);
+  }
+  const expandTool=document.getElementById('kt-expand-map');
+  if(expandTool){
+    expandButtons.push(expandTool);
+    const expandControl=L.control({position:'topleft'});
+    expandControl.onAdd=()=>{const box=L.DomUtil.create('div','kt-expand-control leaflet-control'),b=document.createElement('button');b.type='button';b.textContent=t("Expand map");b.setAttribute('aria-pressed','false');box.append(b);expandButtons.push(b);L.DomEvent.disableClickPropagation(box);return box;};
+    expandControl.addTo(map);
+    for(const b of expandButtons)b.addEventListener('click',()=>setExpanded(!document.body.classList.contains('kt-map-full')));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('kt-map-full')&&!document.querySelector('dialog[open]')&&!map._popup?.isOpen?.()&&document.getElementById('search-results').hidden&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||''))setExpanded(false);});
+  }
+
+  // Opening a popup can slide the map to fit it. Closing it slides the map back, unless you moved or zoomed in between.
+  let panFrom=null,panTo=null;
+  map.on('autopanstart',()=>{if(!panFrom)panFrom={center:map.getCenter(),zoom:map.getZoom()};panTo=null;map.once('moveend',()=>{if(panFrom)panTo=map.getCenter();});});
+  map.on('popupclose',()=>setTimeout(()=>{
+    if(map._popup&&map.hasLayer(map._popup))return;
+    const from=panFrom,to=panTo;panFrom=panTo=null;
+    if(!from||!to||map.getZoom()!==from.zoom)return;
+    if(map.latLngToContainerPoint(to).distanceTo(map.latLngToContainerPoint(map.getCenter()))<3)map.panTo(from.center,{animate:true,duration:.25});
+  },0));
 
   // A single, replaceable location marker. Permission failure never blocks the app.
   let locationLayer;
@@ -258,43 +286,96 @@
     searchResults.append(button);choices.push({label,action,button});
   }
   let searching = false, choices=[];
-  document.getElementById('search-form').onsubmit = async e => {
-    e.preventDefault();
-    if (searching) return;
-    const query = document.getElementById('destination').value.trim();
-    if (!query) {searchResults.hidden = true;return;}
-    window.KampTrailBeta?.search();
-    const coords = query.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
-    if (coords) {
-      const lat = +coords[1],lng = +coords[2];
-      if (Math.abs(lat) > 85 || Math.abs(lng) > 180) return showToast(t("Enter valid latitude, longitude coordinates."), 'error');
-      map.setView([lat,lng],11); searchResults.hidden = true; return;
-    }
-    if(navigator.onLine===false)showToast(t('You are offline. Search can use only names previously saved on this device. Coordinates still work.'));
-    searching = true;
-    await Promise.all([placeLoad,ensureSiteIndex()]);
-    searching = false;
+  const destination = document.getElementById('destination');
+  const showResults = open => {searchResults.hidden=!open;};
+  // One pin marks the last place searched, so the spot stays findable after zooming or panning.
+  let searchPin=null;
+  function dropPin(lat,lng,label){
+    // Bring the map into view when a search is run from higher up the page.
+    const mapBox=document.getElementById('map').getBoundingClientRect();
+    if(innerHeight-mapBox.top<300&&!document.body.classList.contains('kt-map-full'))document.getElementById('explore').scrollIntoView({block:'start'});
+    searchPin?.remove();
+    searchPin=L.marker([lat,lng],{icon:L.divIcon({className:'kt-search-pin',html:'<span></span>',iconSize:[30,38],iconAnchor:[15,36]}),title:t("Searched location: {name}",{name:label}),alt:t("Searched location: {name}",{name:label}),zIndexOffset:900}).addTo(map);
+    searchPin.bindTooltip(label,{permanent:true,direction:'top',offset:[0,-36],className:'kt-search-pin-label'});
+    const box=document.createElement('div');box.className='kt-search-pin-popup';
+    const text=document.createElement('p');text.textContent=t("Searched location: {name}",{name:label});
+    const remove=document.createElement('button');remove.type='button';remove.textContent=t("Remove pin");remove.onclick=()=>{searchPin?.remove();searchPin=null;};
+    box.append(text,remove);searchPin.bindPopup(box,{autoPan:false});
+  }
+  window.KampTrailSearchPin={get:()=>searchPin?searchPin.getLatLng():null};
+  // Matches for the search box. With prefix set, the last word may be unfinished, for suggestions while typing.
+  function findMatches(query,prefix){
     const key = normalize(query);
-    searchResults.replaceChildren();choices=[];
-    Object.entries(stateNames).filter(([c,n]) => key === normalize(c) || key === normalize(n)).forEach(([c,n]) => addChoice(t("{name} · State", {name:n}), () => jumpState(c)));
+    const out={key,states:[],sites:[],cities:[]};
+    if(!key)return out;
+    out.states=Object.entries(stateNames).filter(([c,n]) => key === normalize(c) || key === normalize(n) || (prefix && key.length>2 && normalize(n).startsWith(key)));
     const indexedSites = campsiteIndex.length ? campsiteIndex : KampTrailData.getAllCampsites().map(s=>({id:s.properties.id,name:s.properties.name,states:[],lat:s.geometry.coordinates[1],lng:s.geometry.coordinates[0]}));
-    const campsiteMatches = indexedSites.filter(s=>normalize(s.name).includes(key)).slice(0,8);
-    campsiteMatches.forEach(site=>addChoice(t("{name} · Campsite", {name:site.name}),async()=>{
+    if(!prefix||key.length>2)out.sites=indexedSites.filter(s=>normalize(s.name).includes(key)).slice(0,prefix?5:8);
+    const words = key.split(' '),last=words.length-1;
+    out.cities = places.filter(p => {
+      const city = normalize(p.name), state = normalize(p.state), fullState = normalize(stateNames[p.state] || 'District of Columbia');
+      const names = [city,...(p.aliases || []).map(normalize)];
+      return words.every((w,i) => names.some(n => n.split(' ').some(part=>part===w||(prefix&&i===last&&part.startsWith(w)))) || state === w || fullState.split(' ').some(part=>part===w||(prefix&&i===last&&w.length>1&&part.startsWith(w))));
+    }).sort((a,b) => {
+      const exact = p => normalize(p.name) === key || normalize(`${p.name} ${p.state}`) === key;
+      const starts = p => normalize(`${p.name} ${p.state}`).startsWith(key);
+      return Number(exact(b)) - Number(exact(a)) || (prefix ? Number(starts(b)) - Number(starts(a)) : 0) || b.population - a.population;
+    }).slice(0,8);
+    return out;
+  }
+  function listMatches(found){
+    searchResults.replaceChildren();choices=[];
+    found.states.forEach(([c,n]) => addChoice(t("{name} · State", {name:n}), () => jumpState(c)));
+    found.sites.forEach(site=>addChoice(t("{name} · Campsite", {name:site.name}),async()=>{
       showToast(t("Opening campsite…"));
       await KampTrailData.loadStates(site.states);
       if(!KampTrailData.focusCampsite(site.id))showToast(t("This campsite area could not load. Connect to the internet and retry."), 'error');
       else {document.getElementById('toast').classList.remove('show');if(innerWidth<761)setList(false);}
     }));
-    const words = key.split(' ');
-    const cityMatches = places.filter(p => {
-      const city = normalize(p.name), state = normalize(p.state), fullState = normalize(stateNames[p.state] || 'District of Columbia');
-      const names = [city,...(p.aliases || []).map(normalize)];
-      return words.every(w => names.some(n => n.split(' ').includes(w)) || state === w || fullState.split(' ').includes(w));
-    }).sort((a,b) => {
-      const exact = p => normalize(p.name) === key || normalize(`${p.name} ${p.state}`) === key;
-      return Number(exact(b)) - Number(exact(a)) || b.population - a.population;
-    }).slice(0,8);
-    cityMatches.forEach(p => addChoice(t("{name}, {state} · City", {name:p.name,state:p.state}), () => {map.setView([p.lat,p.lng],8);KampTrailData.refresh();}));
+    found.cities.forEach(p => addChoice(t("{name}, {state} · City", {name:p.name,state:p.state}), () => {destination.value=`${p.name}, ${p.state}`;map.setView([p.lat,p.lng],10);dropPin(p.lat,p.lng,`${p.name}, ${p.state}`);KampTrailData.refresh();}));
+  }
+  // Suggestions while typing use the city list and listings already on this device. Nothing typed is sent anywhere.
+  let typeTimer=0,typed=0;
+  destination.addEventListener('input',()=>{
+    clearTimeout(typeTimer);const run=++typed;
+    typeTimer=setTimeout(async()=>{
+      const query=destination.value.trim();
+      if(query.length<2||/^-?\d/.test(query)){showResults(false);return;}
+      await placeLoad;
+      if(run!==typed||destination.value.trim()!==query)return;
+      listMatches(findMatches(query,true));
+      const hint=document.createElement('p');hint.className='kt-search-hint';
+      hint.textContent=choices.length?t("Choose a match, or press Search to also look up campsite names."):t("No city or state matches yet. Press Search to also look up campsite names, or enter latitude, longitude.");
+      searchResults.append(hint);showResults(true);
+    },140);
+  });
+  // Arrow keys move between the box and its matches. Enter on a match opens it.
+  destination.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!searchResults.hidden&&choices.length){e.preventDefault();choices[0].button.focus();}});
+  searchResults.addEventListener('keydown',e=>{
+    if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+    const at=choices.findIndex(c=>c.button===document.activeElement);if(at<0)return;
+    e.preventDefault();
+    if(e.key==='ArrowUp'&&at===0)destination.focus();else choices[Math.min(choices.length-1,at+(e.key==='ArrowDown'?1:-1))].button.focus();
+  });
+  document.getElementById('search-form').onsubmit = async e => {
+    e.preventDefault();
+    if (searching) return;
+    clearTimeout(typeTimer);typed++;
+    const query = destination.value.trim();
+    if (!query) {showResults(false);return;}
+    window.KampTrailBeta?.search();
+    const coords = query.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+    if (coords) {
+      const lat = +coords[1],lng = +coords[2];
+      if (Math.abs(lat) > 85 || Math.abs(lng) > 180) return showToast(t("Enter valid latitude, longitude coordinates."), 'error');
+      map.setView([lat,lng],11); dropPin(lat,lng,`${lat}, ${lng}`); showResults(false); return;
+    }
+    if(navigator.onLine===false)showToast(t('You are offline. Search can use only names previously saved on this device. Coordinates still work.'));
+    searching = true;
+    await Promise.all([placeLoad,ensureSiteIndex()]);
+    searching = false;
+    const found=findMatches(query,false),key=found.key,campsiteMatches=found.sites,cityMatches=found.cities;
+    listMatches(found);
     if (!searchResults.childNodes.length) {
       const note = document.createElement('p');
       note.textContent = t("No match. Try a city and state (Albany, NY), choose a state, or enter latitude, longitude. Try a campground name or a nearby city.");
@@ -303,11 +384,11 @@
     const exactCities=cityMatches.filter(p=>normalize(p.name+' '+p.state)===key||normalize(p.name+' '+(stateNames[p.state]||''))===key);
     const exactSites=campsiteMatches.filter(p=>normalize(p.name)===key);
     const unique=choices.length===1?choices[0]:exactCities.length===1&&!exactSites.length?choices.find(c=>c.label===t('{name}, {state} · City',{name:exactCities[0].name,state:exactCities[0].state})):exactSites.length===1&&!cityMatches.length?choices.find(c=>c.label===t('{name} · Campsite',{name:exactSites[0].name})):null;
-    if(unique){searchResults.hidden=true;await unique.action();showToast(t('Opened {name}',{name:unique.label}));}
-    else {searchResults.hidden=false;if(choices.length>1)showToast(t('Several places match. Choose a result.'));}
+    if(unique){showResults(false);await unique.action();showToast(t('Opened {name}',{name:unique.label}));}
+    else {showResults(true);if(choices.length>1)showToast(t('Several places match. Choose a result.'));}
   };
-  document.addEventListener('keydown', e => {if(e.key === 'Escape') searchResults.hidden = true;});
-  document.addEventListener('click', e => {if (!e.target.closest('.search-bar')) searchResults.hidden = true;});
+  document.addEventListener('keydown', e => {if(e.key === 'Escape') showResults(false);});
+  document.addEventListener('click', e => {if (!e.target.closest('.search-bar')) showResults(false);});
 
   // Initialize controls before requesting data. Slow sources cannot disable tools.
   KampTrailFilters.init(map);

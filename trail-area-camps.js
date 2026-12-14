@@ -95,6 +95,39 @@
     return heads;
   }
 
-  root.KampTrailAreaCamps = {nearby, trailheads};
+  const BLM_TRAILHEAD_URL = 'https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts/MapServer/14/query';
+
+  // BLM recreation points whose subtype is "Trail Head". Access points and other subtypes are left out.
+  async function blmTrailheads(bounds, {signal, fetcher = root.fetch} = {}) {
+    if (!Array.isArray(bounds) || bounds.length !== 4 || !bounds.every(Number.isFinite)) {
+      throw new Error('Choose a valid area.');
+    }
+    const [west, south, east, north] = bounds;
+    const params = new URLSearchParams({
+      f: 'geojson', where: "FET_SUBTYPE='Trail Head'", geometry: bounds.join(','), geometryType: 'esriGeometryEnvelope',
+      inSR: '4326', outSR: '4326', spatialRel: 'esriSpatialRelIntersects', outFields: 'OBJECTID,FET_NAME,FET_SUBTYPE',
+      returnGeometry: 'true', orderByFields: 'OBJECTID ASC', resultRecordCount: String(MAX_TRAILHEADS)
+    });
+    const response = await fetcher(BLM_TRAILHEAD_URL + '?' + params, {signal, headers: {Accept: 'application/json'}});
+    if (!response.ok) throw new Error('Trailhead data unavailable');
+    const text = await response.text();
+    if (text.length > MAX_TRAILHEAD_BYTES) throw new Error('Trailhead data unavailable');
+    const payload = JSON.parse(text);
+    if (!payload || payload.error || !Array.isArray(payload.features)) throw new Error('Trailhead data unavailable');
+    const seen = new Set();
+    const heads = [];
+    for (const feature of payload.features) {
+      const [lng, lat] = feature?.geometry?.type === 'Point' ? feature.geometry.coordinates || [] : [];
+      const id = feature?.properties?.OBJECTID;
+      const name = String(feature?.properties?.FET_NAME ?? '').trim().replace(/\s+/g, ' ');
+      if (feature?.properties?.FET_SUBTYPE !== 'Trail Head' || !validLocation(lng, lat) || lng < west || lng >= east ||
+          lat < south || lat >= north || !name || name.length > 80 || seen.has(id)) continue;
+      seen.add(id);
+      heads.push({id: 'blm:' + id, name, lng, lat});
+    }
+    return heads;
+  }
+
+  root.KampTrailAreaCamps = {nearby, trailheads, blmTrailheads};
   if (typeof module !== 'undefined' && module.exports) module.exports = root.KampTrailAreaCamps;
 })(typeof window !== 'undefined' ? window : globalThis);

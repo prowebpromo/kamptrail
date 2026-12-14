@@ -22,17 +22,22 @@
     return Array.isArray(point) && point.length === 2 && point.every(Number.isFinite) &&
       Math.abs(point[0]) <= 180 && Math.abs(point[1]) <= 90;
   }
-  function gridAt(point) {
+  // size 1 gives the base 0.05-degree cells. Sizes 2 and 4 give 0.1 and 0.2-degree cells for a wider map view.
+  function gridAt(point, size = 1) {
     check(validPoint(point), 'A valid map center is required.');
+    check(size === 1 || size === 2 || size === 4, 'Unsupported trail search size.');
     // Integer indices keep shared boundaries identical, including west of Greenwich.
-    const x = Math.min(1799, Math.floor(point[0] * 10)) * 2;
-    const y = Math.min(899, Math.floor(point[1] * 10)) * 2;
+    const step = 2 * size;
+    // Base cells keep their fixed grid. Wider blocks snap to the cell grid nearest the map center, so the view stays covered.
+    const origin = value => size === 1 ? Math.floor(value * 20 / step) * step : Math.round((value * 20 - size) / size) * size;
+    const x = Math.max(-3600, Math.min(3600 - step, origin(point[0])));
+    const y = Math.max(-1800, Math.min(1800 - step, origin(point[1])));
     const cells = [];
-    for (let row = y; row < y + 2; row++) {
-      for (let col = x; col < x + 2; col++) {
+    for (let row = y; row < y + step; row += size) {
+      for (let col = x; col < x + step; col += size) {
         cells.push({
-          id: `grid:${col}:${row}`, bounds: [col / 20, row / 20, (col + 1) / 20, (row + 1) / 20],
-          center: [(col + 0.5) / 20, (row + 0.5) / 20], segmentCount: 0, miles: 0, agencies: new Set(), names: new Set(), unnamedSegments: 0
+          id: `grid:${col}:${row}` + (size === 1 ? '' : `:${size}`), bounds: [col / 20, row / 20, (col + size) / 20, (row + size) / 20],
+          center: [(col + size / 2) / 20, (row + size / 2) / 20], segmentCount: 0, miles: 0, agencies: new Set(), names: new Set(), unnamedSegments: 0
         });
       }
     }
@@ -98,10 +103,14 @@
     }
     if (named) {
       // Keep each named trail's own mapped paths so a selected cell can sample terrain on request.
-      const entry = budget.trails.get(named) || {name: trailName, paths: [], cellMiles: Array(cells.length).fill(0)};
+      const entry = budget.trails.get(named) || {name: trailName, paths: [], cellMiles: Array(cells.length).fill(0), publishers: new Set()};
       for (const path of parts) entry.paths.push(path);
       for (let c = 0; c < cells.length; c++) entry.cellMiles[c] += miles[c];
+      entry.publishers.add(agency);
       budget.trails.set(named, entry);
+    } else if (miles.some(value => value > 0)) {
+      // Unnamed mapped paths are kept for drawing only. They are never counted as named trails.
+      for (const path of parts) budget.unnamed.push(path);
     }
     for (let c = 0; c < cells.length; c++) {
       if (miles[c] === 0) continue;
@@ -116,15 +125,15 @@
   function query(params) {
     return `${trails.SERVICE}/query?${new URLSearchParams({where: trails.WHERE, ...params})}`;
   }
-  async function loadAreas(point, {signal, fetchImpl = root.fetch} = {}) {
-    const cells = gridAt(point);
+  async function loadAreas(point, {signal, fetchImpl = root.fetch, size = 1} = {}) {
+    const cells = gridAt(point, size);
     const envelope = [...cells[0].bounds.slice(0, 2), ...cells[3].bounds.slice(2)].join(',');
     const controller = new AbortController();
     const abort = () => controller.abort(signal.reason);
     if (signal?.aborted) abort();
     else signal?.addEventListener('abort', abort, {once: true});
     const timer = setTimeout(() => controller.abort(new DOMException('USGS trail search timed out. Try again.', 'TimeoutError')), TIMEOUT_MS);
-    const budget = {bytes: 0, vertices: 0, trails: new Map()};
+    const budget = {bytes: 0, vertices: 0, trails: new Map(), unnamed: []};
     async function read(params, cap) {
       let result;
       try {
@@ -170,7 +179,10 @@
       const allNames = new Set(cells.flatMap(cell => [...cell.names]));
       return {areas: cells.map(({names, ...cell}) => ({...cell, agencies: [...cell.agencies].sort(), namedTrails: names.size})),
         namedTrails: allNames.size,
-        trails: [...budget.trails.values()].filter(trail => trail.cellMiles.some(value => value > 0)),
+        trails: [...budget.trails.values()].filter(trail => trail.cellMiles.some(value => value > 0))
+          .map(({publishers, ...trail}) => ({...trail, publishers: [...publishers].sort()})),
+        unnamedPaths: budget.unnamed, size,
+        bounds: [...cells[0].bounds.slice(0, 2), ...cells[3].bounds.slice(2)],
         checkedAt: new Date().toISOString(), sourceCount: ids.length, bytes: budget.bytes};
     } finally {
       clearTimeout(timer);
