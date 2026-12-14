@@ -1,0 +1,811 @@
+{
+  "origin": "https://kamptrail.com",
+  "checkedAt": "2026-12-14T21:05:53.841Z",
+  "runs": [
+    {
+      "size": "desktop",
+      "viewport": [
+        1728,
+        1000
+      ],
+      "version": "2.59.1",
+      "suggestionBeforeSearch": true,
+      "pin": {
+        "lat": 38.54582,
+        "lng": -106.92532,
+        "zoom": 10,
+        "label": "Gunnison, CO"
+      },
+      "sidewaysScroll": false,
+      "mapBox": [
+        1288,
+        800
+      ],
+      "feeKeyHidden": true,
+      "popupRestore": {
+        "movedByDegrees": 0.2639,
+        "restored": true
+      },
+      "expandedMapBox": [
+        1418,
+        846
+      ],
+      "expandedSearchVisible": true,
+      "trail": {
+        "status": "Select a purple trail for details. Choose a TH marker to find camps near that trailhead, or select a cell to browse the area. Searched area: the four outlined cells, about 22 by 28 miles.",
+        "summary": "Different named trails in this search: 43. Each cell counts the trail names that cross it. The total counts each name once. A trail can cross a cell without a trailhead there. Planning 5 days? Check access and route length before counting a name as a hike.",
+        "heading": "Named trails in the searched area: 43",
+        "trailheads": "Trailheads listed in the searched area: 7. They are the TH markers on the map. Sources: Forest Service and BLM. Other trailheads may exist.",
+        "trailheadMarkers": 7,
+        "zoom": 11,
+        "detailsOverflow": "visible",
+        "firstTrail": "South Rim",
+        "popup": [
+          "South Rim",
+          "",
+          "5.3 mapped mi inside the searched area"
+        ],
+        "selectedHead": "Bambi's Trailhead · BLM",
+        "origin": "Campgrounds near Bambi's Trailhead",
+        "cell": {
+          "heading": "Named trails in the Southeast cell: 30",
+          "trailheads": "Trailheads listed in this cell: 5. Drive times go to the one nearest each campground.",
+          "camps": "Campgrounds within 5 mi: 2"
+        },
+        "closedLeavesNothing": true
+      },
+      "pageErrors": []
+    },
+    {
+      "size": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "version": "2.59.1",
+      "suggestionBeforeSearch": true,
+      "pin": {
+        "lat": 38.54582,
+        "lng": -106.92532,
+        "zoom": 10,
+        "label": "Gunnison, CO"
+      },
+      "sidewaysScroll": false,
+      "mapBox": [
+        390,
+        574
+      ],
+      "feeKeyHidden": true,
+      "popupRestore": {
+        "movedByDegrees": 0.2639,
+        "restored": true
+      },
+      "expandedMapBox": [
+        390,
+        570
+      ],
+      "expandedSearchVisible": true,
+      "trail": {
+        "status": "Select a purple trail for details. Choose a TH marker to find camps near that trailhead, or select a cell to browse the area. Searched area: the four outlined cells, about 22 by 28 miles.",
+        "summary": "Different named trails in this search: 43. Each cell counts the trail names that cross it. The total counts each name once. A trail can cross a cell without a trailhead there. Planning 5 days? Check access and route length before counting a name as a hike.",
+        "heading": "Named trails in the searched area: 43",
+        "trailheads": "Trailheads listed in the searched area: 7. They are the TH markers on the map. Sources: Forest Service and BLM. Other trailheads may exist.",
+        "trailheadMarkers": 7,
+        "zoom": 10,
+        "detailsOverflow": "visible",
+        "firstTrail": "South Rim",
+        "popup": [
+          "South Rim",
+          "",
+          "5.3 mapped mi inside the searched area"
+        ],
+        "selectedHead": "Bambi's Trailhead · BLM",
+        "origin": "Campgrounds near Bambi's Trailhead",
+        "cell": {
+          "heading": "Named trails in the Southeast cell: 30",
+          "trailheads": "Trailheads listed in this cell: 5. Drive times go to the one nearest each campground.",
+          "camps": "Campgrounds within 5 mi: 2"
+        },
+        "closedLeavesNothing": true
+      },
+      "pageErrors": []
+    }
+  ],
+  "release": {
+    "source_commit": "6c4479ef9c0867ae73b01f93a5e286d386431411"
+  },
+  "supplemental": {
+    "desktop": {
+      "viewport": {
+        "width": 1728,
+        "height": 1000
+      },
+      "touch": false,
+      "errors": [],
+      "agency": [
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "gis.blm.gov",
+          200
+        ],
+        [
+          "apps.fs.usda.gov",
+          200
+        ],
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "apps.fs.usda.gov",
+          200
+        ],
+        [
+          "gis.blm.gov",
+          200
+        ],
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "apps.fs.usda.gov",
+          200
+        ],
+        [
+          "gis.blm.gov",
+          200
+        ]
+      ],
+      "checks": [
+        {
+          "choice": "Bambi's Trailhead",
+          "heading": "Campgrounds near Bambi's Trailhead",
+          "note": "Distances are straight-line miles from this trailhead (38.465°, -106.943°). Drive times go from each campground to this trailhead.",
+          "mark": "Trailhead: Bambi's Trailhead",
+          "camps": [
+            {
+              "name": "Gunnison KOA",
+              "miles": 4.4,
+              "drive": ""
+            },
+            {
+              "name": "Mesa RV Resort",
+              "miles": 4.7,
+              "drive": ""
+            }
+          ],
+          "drive": "To Bambi's Trailhead trailhead: 20 min drive. 30 min or less.",
+          "request": [
+            [
+              -106.9464428,
+              38.5288527
+            ],
+            [
+              -106.94339585965193,
+              38.46472621788382
+            ]
+          ],
+          "radiusVerified": true,
+          "routeDirectionVerified": true,
+          "durationShown": true
+        },
+        {
+          "choice": "Hartman Rocks Base Area",
+          "heading": "Campgrounds near Hartman Rocks Base Area",
+          "note": "Distances are straight-line miles from this trailhead (38.506°, -106.942°). Drive times go from each campground to this trailhead.",
+          "mark": "Trailhead: Hartman Rocks Base Area",
+          "camps": [
+            {
+              "name": "Gunnison KOA",
+              "miles": 1.6,
+              "drive": ""
+            },
+            {
+              "name": "Mesa RV Resort",
+              "miles": 2.8,
+              "drive": ""
+            },
+            {
+              "name": "Palisades Senior RV Park",
+              "miles": 2.9,
+              "drive": ""
+            }
+          ],
+          "drive": "To Hartman Rocks Base Area trailhead: 9 min drive. 30 min or less.",
+          "request": [
+            [
+              -106.9464428,
+              38.5288527
+            ],
+            [
+              -106.94167826465981,
+              38.505946183689346
+            ]
+          ],
+          "radiusVerified": true,
+          "routeDirectionVerified": true,
+          "durationShown": true
+        }
+      ],
+      "version": "2.59.1",
+      "typedDuringStartup": true,
+      "pin": "Gunnison, CO",
+      "offBeforeSearch": true,
+      "grid": [
+        "grid:-2144:772:4",
+        "grid:-2140:772:4",
+        "grid:-2144:768:4",
+        "grid:-2140:768:4"
+      ],
+      "initial": "Named trails in the searched area: 43",
+      "markers": [
+        "Trailhead: Bambi's Trailhead",
+        "Trailhead: Hartman Rocks Base Area",
+        "Trailhead: McCabe Trails Entrance",
+        "Trailhead: Mill Castle",
+        "Trailhead: Rainbow",
+        "Trailhead: Signal Peak",
+        "Trailhead: Signal Peak Campus"
+      ],
+      "repeat": [
+        "grid:-2144:772:4",
+        "grid:-2140:772:4",
+        "grid:-2144:768:4",
+        "grid:-2140:768:4"
+      ],
+      "markerName": "Bambi's Trailhead",
+      "markerLocation": "38.465°, -106.943°",
+      "indexSHA256": "95d3c444c1648e51a8df4433496eee5c190e3be4ff9964eb8bfed4ff18ae39dd",
+      "routingStatus": [
+        200,
+        200
+      ],
+      "radii": [
+        [
+          "2",
+          1
+        ],
+        [
+          "10",
+          8
+        ],
+        [
+          "5",
+          3
+        ]
+      ],
+      "reset": true,
+      "panned": [
+        "grid:-2132:772:4",
+        "grid:-2128:772:4",
+        "grid:-2132:768:4",
+        "grid:-2128:768:4"
+      ],
+      "closed": true,
+      "earlyClose": true,
+      "earlyOffsetPixels": 0,
+      "manualOffsetPixels": 0,
+      "bothKeysHidden": true,
+      "pass": true
+    },
+    "touch": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "touch": true,
+      "errors": [],
+      "agency": [
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "gis.blm.gov",
+          200
+        ],
+        [
+          "apps.fs.usda.gov",
+          200
+        ],
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "apps.fs.usda.gov",
+          200
+        ],
+        [
+          "gis.blm.gov",
+          200
+        ],
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "partnerships.nationalmap.gov",
+          200
+        ],
+        [
+          "apps.fs.usda.gov",
+          200
+        ],
+        [
+          "gis.blm.gov",
+          200
+        ]
+      ],
+      "checks": [
+        {
+          "choice": "Bambi's Trailhead",
+          "heading": "Campgrounds near Bambi's Trailhead",
+          "note": "Distances are straight-line miles from this trailhead (38.465°, -106.943°). Drive times go from each campground to this trailhead.",
+          "mark": "Trailhead: Bambi's Trailhead",
+          "camps": [
+            {
+              "name": "Gunnison KOA",
+              "miles": 4.4,
+              "drive": ""
+            },
+            {
+              "name": "Mesa RV Resort",
+              "miles": 4.7,
+              "drive": ""
+            }
+          ],
+          "drive": "To Bambi's Trailhead trailhead: 20 min drive. 30 min or less.",
+          "request": [
+            [
+              -106.9464428,
+              38.5288527
+            ],
+            [
+              -106.94339585965193,
+              38.46472621788382
+            ]
+          ],
+          "radiusVerified": true,
+          "routeDirectionVerified": true,
+          "durationShown": true
+        },
+        {
+          "choice": "Hartman Rocks Base Area",
+          "heading": "Campgrounds near Hartman Rocks Base Area",
+          "note": "Distances are straight-line miles from this trailhead (38.506°, -106.942°). Drive times go from each campground to this trailhead.",
+          "mark": "Trailhead: Hartman Rocks Base Area",
+          "camps": [
+            {
+              "name": "Gunnison KOA",
+              "miles": 1.6,
+              "drive": ""
+            },
+            {
+              "name": "Mesa RV Resort",
+              "miles": 2.8,
+              "drive": ""
+            },
+            {
+              "name": "Palisades Senior RV Park",
+              "miles": 2.9,
+              "drive": ""
+            }
+          ],
+          "drive": "To Hartman Rocks Base Area trailhead: 9 min drive. 30 min or less.",
+          "request": [
+            [
+              -106.9464428,
+              38.5288527
+            ],
+            [
+              -106.94167826465981,
+              38.505946183689346
+            ]
+          ],
+          "radiusVerified": true,
+          "routeDirectionVerified": true,
+          "durationShown": true
+        }
+      ],
+      "version": "2.59.1",
+      "typedDuringStartup": false,
+      "pin": "Gunnison, CO",
+      "beforeExpand": [
+        {
+          "lat": 38.54582,
+          "lng": -106.92532
+        },
+        10,
+        {
+          "x": 390,
+          "y": 574
+        }
+      ],
+      "afterExpand": [
+        {
+          "lat": 38.54601733154524,
+          "lng": -106.92581176757812
+        },
+        10,
+        {
+          "x": 390,
+          "y": 570
+        }
+      ],
+      "offBeforeSearch": true,
+      "grid": [
+        "grid:-2144:772:4",
+        "grid:-2140:772:4",
+        "grid:-2144:768:4",
+        "grid:-2140:768:4"
+      ],
+      "initial": "Named trails in the searched area: 43",
+      "markers": [
+        "Trailhead: Bambi's Trailhead",
+        "Trailhead: Hartman Rocks Base Area",
+        "Trailhead: McCabe Trails Entrance",
+        "Trailhead: Mill Castle",
+        "Trailhead: Rainbow",
+        "Trailhead: Signal Peak",
+        "Trailhead: Signal Peak Campus"
+      ],
+      "repeat": [
+        "grid:-2144:772:4",
+        "grid:-2140:772:4",
+        "grid:-2144:768:4",
+        "grid:-2140:768:4"
+      ],
+      "markerName": "Bambi's Trailhead",
+      "markerLocation": "38.465°, -106.943°",
+      "indexSHA256": "95d3c444c1648e51a8df4433496eee5c190e3be4ff9964eb8bfed4ff18ae39dd",
+      "routingStatus": [
+        200,
+        200
+      ],
+      "radii": [
+        [
+          "2",
+          1
+        ],
+        [
+          "10",
+          8
+        ],
+        [
+          "5",
+          3
+        ]
+      ],
+      "reset": true,
+      "panned": [
+        "grid:-2134:770:2",
+        "grid:-2132:770:2",
+        "grid:-2134:768:2",
+        "grid:-2132:768:2"
+      ],
+      "closed": true,
+      "pass": true
+    },
+    "returningProfile": [
+      {
+        "target": "2.59.0",
+        "start": "2026-12-14T20:07:55.770Z",
+        "active": {
+          "version": "2.59.0",
+          "controller": true,
+          "cache": [
+            "kamptrail:https://kamptrail.com/:kt-v109"
+          ],
+          "summary": "Loading campsite listings…",
+          "map": true
+        },
+        "pin": "Gunnison, CO",
+        "final": {
+          "version": "2.59.0",
+          "controller": true,
+          "cache": [
+            "kamptrail:https://kamptrail.com/:kt-v109"
+          ],
+          "summary": "0 in this view · 0 loaded · Loading…",
+          "map": true
+        },
+        "pass": true,
+        "errors": [],
+        "failed": [],
+        "finished": "2026-12-14T20:07:59.577Z"
+      },
+      {
+        "target": "2.59.1",
+        "start": "2026-12-14T21:05:53.950Z",
+        "active": {
+          "version": "2.59.1",
+          "controller": true,
+          "cache": [
+            "kamptrail:https://kamptrail.com/:kt-v110"
+          ],
+          "summary": "Loading campsite listings…",
+          "map": true
+        },
+        "pin": "Gunnison, CO",
+        "final": {
+          "version": "2.59.1",
+          "controller": true,
+          "cache": [
+            "kamptrail:https://kamptrail.com/:kt-v110"
+          ],
+          "summary": "144 in this view · 1,528 loaded",
+          "map": true
+        },
+        "pass": true,
+        "errors": [],
+        "failed": [],
+        "finished": "2026-12-14T21:06:12.227Z"
+      }
+    ],
+    "rapidTouch": {
+      "initial": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "touch": true,
+        "errors": [],
+        "agency": [
+          [
+            "partnerships.nationalmap.gov",
+            200
+          ],
+          [
+            "partnerships.nationalmap.gov",
+            200
+          ],
+          [
+            "apps.fs.usda.gov",
+            200
+          ],
+          [
+            "gis.blm.gov",
+            200
+          ],
+          [
+            "partnerships.nationalmap.gov",
+            200
+          ],
+          [
+            "partnerships.nationalmap.gov",
+            200
+          ],
+          [
+            "apps.fs.usda.gov",
+            200
+          ],
+          [
+            "gis.blm.gov",
+            200
+          ]
+        ],
+        "checks": [],
+        "version": "2.59.1",
+        "typedDuringStartup": true,
+        "pin": "Gunnison, CO",
+        "offBeforeSearch": true,
+        "grid": [
+          "grid:-2138:774:2",
+          "grid:-2136:774:2",
+          "grid:-2138:772:2",
+          "grid:-2136:772:2"
+        ],
+        "initial": "Named trails in the searched area: 0",
+        "markers": [],
+        "repeat": [
+          "grid:-2138:774:2",
+          "grid:-2136:774:2",
+          "grid:-2138:772:2",
+          "grid:-2136:772:2"
+        ],
+        "failure": "No Bambi marker available in shifted grid. The Find camps here step could not start.",
+        "panel": "Close\nTrails",
+        "pass": false
+      },
+      "repeat": {
+        "checkedAt": "2026-12-14T21:07:27.496Z",
+        "origin": "https://kamptrail.com",
+        "runs": [
+          {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "touch": true,
+            "errors": [],
+            "agency": [
+              [
+                "partnerships.nationalmap.gov",
+                200
+              ],
+              [
+                "partnerships.nationalmap.gov",
+                200
+              ],
+              [
+                "apps.fs.usda.gov",
+                200
+              ],
+              [
+                "gis.blm.gov",
+                200
+              ]
+            ],
+            "checks": [],
+            "version": "2.59.1",
+            "typedDuringStartup": true,
+            "pin": "Gunnison, CO",
+            "before": [
+              {
+                "lat": 38.54582,
+                "lng": -106.92532
+              },
+              10,
+              {
+                "x": 390,
+                "y": 574
+              }
+            ],
+            "offBeforeSearch": true,
+            "expanded": [
+              {
+                "lat": 38.54601733154524,
+                "lng": -106.92581176757812
+              },
+              10,
+              {
+                "x": 390,
+                "y": 570
+              }
+            ],
+            "grid": [
+              "grid:-2138:774:2",
+              "grid:-2136:774:2",
+              "grid:-2138:772:2",
+              "grid:-2136:772:2"
+            ],
+            "after": [
+              {
+                "lat": 38.68068570907945,
+                "lng": -106.81526184082033
+              },
+              11,
+              {
+                "x": 390,
+                "y": 570
+              }
+            ],
+            "summary": "Named trails in the searched area: 0"
+          }
+        ]
+      },
+      "with700msPause": {
+        "checkedAt": "2026-12-14T21:07:47.295Z",
+        "origin": "https://kamptrail.com",
+        "runs": [
+          {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "touch": true,
+            "errors": [],
+            "agency": [
+              [
+                "partnerships.nationalmap.gov",
+                200
+              ],
+              [
+                "partnerships.nationalmap.gov",
+                200
+              ],
+              [
+                "partnerships.nationalmap.gov",
+                200
+              ],
+              [
+                "apps.fs.usda.gov",
+                200
+              ],
+              [
+                "gis.blm.gov",
+                200
+              ]
+            ],
+            "checks": [],
+            "version": "2.59.1",
+            "typedDuringStartup": true,
+            "pin": "Gunnison, CO",
+            "before": [
+              {
+                "lat": 38.54582,
+                "lng": -106.92532
+              },
+              10,
+              {
+                "x": 390,
+                "y": 574
+              }
+            ],
+            "offBeforeSearch": true,
+            "expanded": [
+              {
+                "lat": 38.54601733154524,
+                "lng": -106.92581176757812
+              },
+              10,
+              {
+                "x": 390,
+                "y": 570
+              }
+            ],
+            "grid": [
+              "grid:-2144:772:4",
+              "grid:-2140:772:4",
+              "grid:-2144:768:4",
+              "grid:-2140:768:4"
+            ],
+            "after": [
+              {
+                "lat": 38.60077361738762,
+                "lng": -106.99996948242189
+              },
+              10,
+              {
+                "x": 390,
+                "y": 570
+              }
+            ],
+            "summary": "Named trails in the searched area: 43"
+          }
+        ]
+      }
+    }
+  }
+}
