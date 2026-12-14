@@ -6,7 +6,7 @@ const out = {origin:process.env.KT_ORIGIN, source:process.env.KT_EXPECT_SHA, che
 (async () => {
  const browser=await firefox.launch();
  const page=await browser.newPage({viewport:{width:out.width,height:out.height},serviceWorkers:'block'});
- page.setDefaultTimeout(45000);
+ await require('./pace.cjs')(page);
  page.on('pageerror', e=>out.errors.push(e.message));
  page.on('response', r=>{if(r.status()===429 && new URL(r.url()).hostname==='kamptrail.com')out.limited=true;});
  try {
