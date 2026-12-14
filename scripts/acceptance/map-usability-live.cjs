@@ -97,8 +97,12 @@ async function run(browser, size) {
     }));
     assert.ok(visible>=0);
     await page.locator('#map .kt-trailhead-icon').nth(visible).click();
-    row.trail.markerName=await page.locator('.kt-trail-area-popup h2').innerText();
+    row.trail.markerName=await page.locator('.kt-trail-area-popup h2').textContent();
     await page.locator('.kt-head-camps').click();
+    row.trail.fromMarker=await panel.locator('.kt-trail-area-nearby h3').innerText();
+    console.log("MARKER",JSON.stringify({title:row.trail.markerName,destination:row.trail.fromMarker,note:await panel.locator('.kt-trail-area-center').textContent(),selected:await panel.locator('.kt-trailhead-select option:checked').textContent(),cells:await panel.locator('.kt-trail-area-choice[aria-pressed=true]').allInnerTexts()}));
+    await page.screenshot({path:'live-marker-result.png'});
+    await page.waitForFunction(name=>document.querySelector('.kt-trail-area-nearby h3').textContent.includes(name),row.trail.markerName,{timeout:4500});
     row.trail.fromMarker=await panel.locator('.kt-trail-area-nearby h3').innerText();
     assert.ok(row.trail.fromMarker.includes(row.trail.markerName));
     await page.waitForFunction(()=>/Campgrounds within|No matching campgrounds/.test(document.querySelector('.kt-trail-camp-status')?.textContent||''));
