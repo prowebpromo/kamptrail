@@ -1,7 +1,26 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.59.0', messages:{
+  global.KampTrailI18nFr = {version:'2.59.1', messages:{
+  "Trails": "Sentiers",
+  "Find camps near a trailhead": "Chercher des campings près d’un départ de sentier",
+  "Nearby campgrounds": "Campings à proximité",
+  "Change search point": "Changer de point de recherche",
+  "Named trails": "Sentiers nommés",
+  "All four cells": "Les quatre cases",
+  "Different named trails in this search: {count}.": "Noms de sentiers distincts dans cette recherche : {count}.",
+  "Each cell counts the trail names that cross it. The total counts each name once. A trail can cross a cell without a trailhead there.": "Chaque case compte les noms des sentiers qui la traversent. Le total compte chaque nom une seule fois. Un sentier peut traverser une case sans y avoir de point de départ.",
+  "At one name per day, this is fewer than {days} hiking days. Check access and route length.": "À raison d’un nom par jour, cela fait moins de {days} jours de randonnée. Vérifiez l’accès et la longueur du parcours.",
+  "Planning {days} days? Check access and route length before counting a name as a hike.": "Vous prévoyez {days} jours ? Vérifiez l’accès et la distance avant de compter un nom comme une randonnée.",
+  "Listed trailheads: {count}": "Départs de sentier répertoriés : {count}",
+  "Use cell center": "Utiliser le centre de la case",
+  "Choose a trailhead": "Choisir un départ de sentier",
+  "Listed by {agency}. Confirm which trails you can reach here with the land manager.": "Répertorié par {agency}. Vérifiez auprès du gestionnaire quels sentiers sont accessibles depuis ce point.",
+  "Find camps here": "Chercher des campings ici",
+  "Campgrounds near {name}": "Campings près de {name}",
+  "Distances are straight-line miles from this trailhead ({point}). Drive times go from each campground to this trailhead.": "Les distances sont en miles à vol d’oiseau depuis ce départ de sentier ({point}). Les trajets en voiture vont de chaque camping à ce point.",
+  "Find camps near a trailhead on the map": "Trouver des campings près d’un départ de sentier sur la carte",
+  "In Trail-first discovery, select a TH marker and choose Find camps here. Compare campgrounds by distance, fee and camping type. A line crossing a cell does not tell you which trailhead serves that trail.": "Dans la recherche par sentier, sélectionnez un repère TH puis Chercher des campings ici. Comparez les campings par distance, tarif et type. Une ligne qui traverse une case ne précise pas quel départ dessert le sentier.",
   "A source returned only its first 50, so this list is incomplete. Zoom in and search a smaller area for the rest.": "Une source n’a renvoyé que ses 50 premiers résultats, la liste est donc incomplète. Zoomez et recherchez une zone plus petite pour voir le reste.",
   "A bigger map and clearer trail discovery": "Une carte plus grande et des sentiers plus clairs",
   "The map now uses wide screens and can expand to fill the window. Search suggests places as you type and pins the place you searched. Map legends can be closed. Closing a campsite popup returns the map to where it was. Trail-first discovery now draws named trails you can select, lists them, marks Forest Service and BLM trailheads, and covers the map area you search.": "La carte exploite désormais les grands écrans et peut s’agrandir pour remplir la fenêtre. La recherche propose des lieux pendant la saisie et place un repère sur le lieu recherché. Les légendes de la carte peuvent être fermées. Fermer la fiche d’un camping ramène la carte là où elle était. Explorer par sentier trace maintenant les sentiers nommés, que vous pouvez sélectionner, les liste, indique les départs de sentier du Service forestier et du BLM, et couvre la zone de carte recherchée.",
