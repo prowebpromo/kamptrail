@@ -313,7 +313,16 @@ test('trailhead marker and chooser center the radius on a listed point and route
   const camp = panel.locator('.kt-trail-area-camps li').filter({hasText:'Mapped Dispersed Site'});
   await camp.getByText('Check drive time').click();
   await expect(camp.locator('.kt-trail-area-drive')).toContainText('Ridge West');
+  // Selecting from the list should recover an offscreen point after moving the map.
+  await page.evaluate(() => map.panBy([-1200,0], {animate:false}));
   await panel.locator('.kt-trailhead-select').selectOption({label:'Valley East · BLM'});
+  await expect(page.locator('#map .kt-chosen-head')).toHaveAttribute('title', 'Trailhead: Valley East');
+  expect(await page.evaluate(() => {
+    const icon = document.querySelector('.kt-chosen-head').getBoundingClientRect();
+    const mapRect = document.querySelector('#map').getBoundingClientRect();
+    const panel = document.querySelector('.kt-trail-areas').getBoundingClientRect();
+    return icon.left >= mapRect.left && icon.right < panel.left && icon.top >= mapRect.top && icon.bottom <= mapRect.bottom;
+  })).toBe(true);
   await expect(names).toHaveCount(2);
   await expect(panel.locator('.kt-trail-area-nearby h3')).toContainText('Valley East');
   await camp.getByText('Check drive time').click();
@@ -326,4 +335,14 @@ test('trailhead marker and chooser center the radius on a listed point and route
   await panel.getByText('All four cells').click();
   await expect(panel.locator('.kt-trail-area-nearby')).toBeHidden();
   await expect(panel.locator('.kt-trail-area-trails h3')).toContainText('searched area');
+});
+
+test('an unavailable trailhead source does not turn a partial search into a claim of no trailheads', async ({page, context}) => {
+  await page.route('https://gis.blm.gov/**', route => route.fulfill({json:{features:[]}}));
+  const {toggle} = await openFixture(page, context);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await panel.locator('.kt-trail-area-choice').first().click();
+  await expect(panel.locator('.kt-trail-area-heads')).toContainText('list may be incomplete');
+  await expect(panel.locator('.kt-trailhead-select')).toBeHidden();
 });

@@ -1,5 +1,7 @@
 /* Optional Spanish UI catalogue. */
 (function(global){'use strict';global.KampTrailI18nEs={version:'2.59.1',messages:{
+  "No trailheads returned for this cell. The list may be incomplete. Drive times go to the cell center.": "No se encontraron inicios de sendero en esta celda. La lista puede estar incompleta. Los tiempos en coche se calculan hasta el centro de la celda.",
+  "Select a purple trail for details. Choose a TH marker to find camps near that trailhead, or select a cell to browse the area.": "Elige un sendero morado para ver los detalles. Selecciona un marcador TH para buscar campamentos cerca de ese inicio de sendero o elige una celda para explorar la zona.",
   "Trails": "Senderos",
   "Find camps near a trailhead": "Buscar campamentos cerca de un inicio de sendero",
   "Nearby campgrounds": "Campamentos cercanos",

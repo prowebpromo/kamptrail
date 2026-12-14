@@ -2,6 +2,8 @@
 (function (global) {
   'use strict';
   global.KampTrailI18nFr = {version:'2.59.1', messages:{
+  "No trailheads returned for this cell. The list may be incomplete. Drive times go to the cell center.": "Aucun départ de sentier trouvé dans cette case. La liste peut être incomplète. Les temps de trajet sont calculés jusqu’au centre de la case.",
+  "Select a purple trail for details. Choose a TH marker to find camps near that trailhead, or select a cell to browse the area.": "Sélectionnez un sentier violet pour afficher les détails. Choisissez un repère TH pour trouver des campings près de ce départ de sentier ou une case pour explorer les environs.",
   "Trails": "Sentiers",
   "Find camps near a trailhead": "Chercher des campings près d’un départ de sentier",
   "Nearby campgrounds": "Campings à proximité",
