@@ -184,7 +184,7 @@
       btn.onclick = () => { panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', String(!panel.hidden)); if (!panel.hidden) render(); };
       const shut = () => { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus({preventScroll:true}); };
       close.onclick = shut;
-      wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); shut(); } });
+      wrap.onkeydown = e => { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); shut(); } };
       wrap.append(btn, panel);
       L.DomEvent.disableClickPropagation(wrap); L.DomEvent.disableScrollPropagation(wrap);
       st.panel = panel; st.button = btn;
