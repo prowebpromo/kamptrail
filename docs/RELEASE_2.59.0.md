@@ -41,3 +41,15 @@ Version 2.59.0, service worker cache `kt-v109`.
 
 ## Independent review
 A reviewer that did not write the change read the diff. Fixed from its findings before merge: the taller map rule lost to an older, more specific rule, Escape did not leave the expanded map from the search box, content behind the expanded map stayed in the tab order, capped trailhead lists were not flagged on screen, a trailhead marker error could leave the panel stuck on "Checking", the popup restore could cancel a move already in progress, and focus was lost when the trail panel closed. No injection path was found.
+
+## Live acceptance (2026-12-14)
+- Merge SHA 6a164732c3a7ee2bbbe176f496e20861c57fb3f7 (PR #234, squash of head d92ac58, owner approved the merge). https://kamptrail.com/release.json showed it after the Publish Hostinger run (49351886068) succeeded.
+- CI on the PR head d92ac58: regression, both catalogue jobs, lhci and live-guides passed.
+- Runner: `scripts/acceptance/map-usability-live.cjs` against https://kamptrail.com with the real USGS, Forest Service and BLM services. Output: `docs/acceptance/map-usability-2.59.0-live-2026-12-14.json`. Headless Chromium, service workers blocked. The check is a point-in-time check.
+- Desktop 1728x1000 and phone 390x844, both with no page errors:
+  - Page reports version 2.59.0. No sideways scroll.
+  - Typing "gunni" listed "Gunnison, CO · City" before Search was pressed. Choosing it set the pin at 38.5458, -106.9253 with the label "Gunnison, CO" at zoom 10.
+  - Map box 1288x800 on desktop (was 808x680 at the same window in 2.58.0) and 1418x848 expanded. Phone 390x574, expanded 390x576.
+  - The fee key hid. A popup at the top edge moved the map 0.26 degrees and closing it restored the position.
+  - Trail-first discovery from the town view: 43 named trails, 7 trailhead markers, block about 22 by 28 miles. Selecting "South Rim" opened its popup. The Southeast cell listed 30 named trails, 5 trailheads and 2 campgrounds within 5 miles. Close removed the panel and markers.
+- Not tested: a real phone, Firefox, Vivaldi, and a visitor who already holds the 2.58.0 service worker cache.
