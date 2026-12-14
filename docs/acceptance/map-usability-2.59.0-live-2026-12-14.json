@@ -1,0 +1,113 @@
+{
+  "origin": "https://kamptrail.com",
+  "checkedAt": "2026-12-14T18:15:32.666Z",
+  "runs": [
+    {
+      "size": "desktop",
+      "viewport": [
+        1728,
+        1000
+      ],
+      "version": "2.59.0",
+      "suggestionBeforeSearch": true,
+      "pin": {
+        "lat": 38.54582,
+        "lng": -106.92532,
+        "zoom": 10,
+        "label": "Gunnison, CO"
+      },
+      "sidewaysScroll": false,
+      "mapBox": [
+        1288,
+        800
+      ],
+      "feeKeyHidden": true,
+      "popupRestore": {
+        "movedByDegrees": 0.2639,
+        "restored": true
+      },
+      "expandedMapBox": [
+        1418,
+        848
+      ],
+      "expandedSearchVisible": true,
+      "trail": {
+        "status": "Trails are drawn in purple. Select a line or a name below for details. Select a cell to find campgrounds near it. Searched area: the four outlined cells, about 22 by 28 miles.",
+        "summary": "Different named trails in this search: 43. That covers 5 hiking days at one trail a day. A trail that crosses cells is counted in each cell, so the cell counts can add up to more.",
+        "heading": "Named trails in the searched area: 43",
+        "trailheads": "Trailheads listed in the searched area: 7. They are the TH markers on the map. Sources: Forest Service and BLM. Other trailheads may exist.",
+        "trailheadMarkers": 7,
+        "zoom": 11,
+        "detailsOverflow": "visible",
+        "firstTrail": "South Rim",
+        "popup": [
+          "South Rim",
+          "",
+          "5.3 mapped mi inside the searched area"
+        ],
+        "cell": {
+          "heading": "Named trails in the Southeast cell: 30",
+          "trailheads": "Trailheads listed in this cell: 5. Drive times go to the one nearest each campground.",
+          "camps": "Campgrounds within 5 mi: 2"
+        },
+        "closedLeavesNothing": true
+      },
+      "pageErrors": []
+    },
+    {
+      "size": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "version": "2.59.0",
+      "suggestionBeforeSearch": true,
+      "pin": {
+        "lat": 38.54582,
+        "lng": -106.92532,
+        "zoom": 10,
+        "label": "Gunnison, CO"
+      },
+      "sidewaysScroll": false,
+      "mapBox": [
+        390,
+        574
+      ],
+      "feeKeyHidden": true,
+      "popupRestore": {
+        "movedByDegrees": 0.2639,
+        "restored": true
+      },
+      "expandedMapBox": [
+        390,
+        576
+      ],
+      "expandedSearchVisible": true,
+      "trail": {
+        "status": "Trails are drawn in purple. Select a line or a name below for details. Select a cell to find campgrounds near it. Searched area: the four outlined cells, about 22 by 28 miles.",
+        "summary": "Different named trails in this search: 43. That covers 5 hiking days at one trail a day. A trail that crosses cells is counted in each cell, so the cell counts can add up to more.",
+        "heading": "Named trails in the searched area: 43",
+        "trailheads": "Trailheads listed in the searched area: 7. They are the TH markers on the map. Sources: Forest Service and BLM. Other trailheads may exist.",
+        "trailheadMarkers": 7,
+        "zoom": 10,
+        "detailsOverflow": "visible",
+        "firstTrail": "South Rim",
+        "popup": [
+          "South Rim",
+          "",
+          "5.3 mapped mi inside the searched area"
+        ],
+        "cell": {
+          "heading": "Named trails in the Southeast cell: 30",
+          "trailheads": "Trailheads listed in this cell: 5. Drive times go to the one nearest each campground.",
+          "camps": "Campgrounds within 5 mi: 2"
+        },
+        "closedLeavesNothing": true
+      },
+      "pageErrors": []
+    }
+  ],
+  "release": {
+    "source_commit": "6a164732c3a7ee2bbbe176f496e20861c57fb3f7"
+  }
+}
