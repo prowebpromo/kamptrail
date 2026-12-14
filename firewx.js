@@ -207,7 +207,7 @@
   async function loadZones(seq, signal) {
     const { alerts } = select(st.data.data.features, Date.now(), st.retired);
     for (const zone of neededZones(alerts, st.zones)) {
-      if (seq !== st.seq || !st.enabled || !navigator.onLine) return;
+      if (seq !== st.seq || !st.enabled || (globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)) return;
       try {
         const d = await global.KampTrailEnvironment.request('zone', zone, signal);
         if (seq !== st.seq) return;
@@ -224,7 +224,7 @@
   async function refresh() {
     if (!st.enabled) return;
     const seq = ++st.seq; st.controller?.abort(); clearTimeout(st.timer);
-    if (!navigator.onLine) { st.data = null; st.failed = false; render(); setStatus(t('Offline: live context is hidden. Reconnect and refresh.')); return; }
+    if ((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)) { st.data = null; st.failed = false; render(); setStatus(t('Offline: live context is hidden. Reconnect and refresh.')); return; }
     const controller = new AbortController(); st.controller = controller;
     const timeout = setTimeout(() => controller.abort(), 45000);
     setStatus(t('Loading official source…'));
@@ -284,5 +284,5 @@
     return { [LABEL]: st.group };
   }
 
-  global.KampTrailFireWeather = { version: '2.59.1', LABEL, EVENTS, FRESH_MS, STALE_MAX_MS, ZONE_BUDGET, init, refresh, render, validate, validateZone, freshness, ageMinutes, select, retiredIds, usableSnapshot, neededZones, resolveShape };
+  global.KampTrailFireWeather = { version: '2.59.2', LABEL, EVENTS, FRESH_MS, STALE_MAX_MS, ZONE_BUDGET, init, refresh, render, validate, validateZone, freshness, ageMinutes, select, retiredIds, usableSnapshot, neededZones, resolveShape };
 })(typeof window !== 'undefined' ? window : globalThis);

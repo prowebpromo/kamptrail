@@ -13,7 +13,7 @@
     let errors = 0;
     const osm = L.tileLayer((window.KampTrailProviders?.tiles?.standard || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'), {maxZoom: 19, attribution: (window.KampTrailProviders?.attribution?.standard || '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>')});
     let lastTileNotice=0;osm.on('tileerror',()=>{if(Date.now()-lastTileNotice>15000){lastTileNotice=Date.now();window.showToast?.(t('Standard map tiles are unavailable. Choose Topo or Satellite in Layers. Saved stops still work.'),'error');}});
-    osm.on('tileerror', () => { if (++errors === 3 && navigator.onLine) window.showToast?.(t("Map imagery is temporarily unavailable. Campsite search, lists, and saved stops still work."), 'error'); });
+    osm.on('tileerror', () => { if (++errors === 3 && !(globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)) window.showToast?.(t("Map imagery is temporarily unavailable. Campsite search, lists, and saved stops still work."), 'error'); });
     return {
       Standard: osm,
       Topo: L.tileLayer((window.KampTrailProviders?.tiles?.topo || 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}'), {maxNativeZoom: 16, maxZoom: 19, attribution: (window.KampTrailProviders?.attribution?.topo || 'USGS The National Map')}),
@@ -72,9 +72,9 @@
       };
       if (style) {
         node.rel = 'stylesheet';
-        node.href = file + '?v=' + encodeURIComponent('2.59.1');
+        node.href = file + '?v=' + encodeURIComponent('2.59.2');
       } else {
-        node.src = file + '?v=' + encodeURIComponent('2.59.1');
+        node.src = file + '?v=' + encodeURIComponent('2.59.2');
       }
       document.head.appendChild(node);
     });
@@ -283,5 +283,5 @@
       st.overnight = null;
     }
   }
-  window.KampTrailLayers = {closableLegend, getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.59.1', init, openSpot, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
+  window.KampTrailLayers = {closableLegend, getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.59.2', init, openSpot, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
 })();

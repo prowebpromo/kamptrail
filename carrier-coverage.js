@@ -1,7 +1,7 @@
 /* FCC provider-reported mobile coverage. Each selected carrier uses its published tiles only. */
 (function (global) {
   'use strict';
-  const VERSION = '2.59.1';
+  const VERSION = '2.59.2';
   const ROOT = 'data/fcc-coverage/';
   const CARRIERS = {verizon: 'Verizon', att: 'AT&T', 't-mobile': 'T-Mobile'};
   const t = (key, params) => global.KampTrailI18n?.t(key, params) ??
@@ -215,7 +215,7 @@
       if (!id || !data || !selectedCarrier) return;
       const m = data.value;
       const markDate = global.KampTrailI18n?.date(m.asOf) || m.asOf;
-      const note = freshness(m, !global.navigator.onLine, data.fallback);
+      const note = freshness(m, (global.KampTrailNet?global.KampTrailNet.offline():global.navigator.onLine===false), data.fallback);
       const description = t('{carrier} · {technology} · {environment} · FCC filing {date}.', {
         carrier:CARRIERS[id],technology:t(m.technology),environment:t(m.environment),date:markDate
       }) + (note ? ' ' + t(note) : '');
@@ -300,7 +300,7 @@
     }
     async function refresh() {
       const current = ++generation;
-      const loaded = await preferredManifest(new URL(ROOT, doc.baseURI), storage, global.navigator.onLine);
+      const loaded = await preferredManifest(new URL(ROOT, doc.baseURI), storage, !(global.KampTrailNet?global.KampTrailNet.offline():global.navigator.onLine===false));
       if (current !== generation) return;
       const previous = select.value;
       data = loaded;

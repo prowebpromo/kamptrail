@@ -52,7 +52,7 @@
   });
   function resumePublic() {
     if (state.dialog?.open && state.publicView) {
-      if (navigator.onLine) state.publicView.refresh();
+      if (!(globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)) state.publicView.refresh();
       else expirePublic(state.publicView, true);
     }
   }
@@ -194,10 +194,10 @@
         more.hidden = !out.next_before; more.dataset.before = out.next_before || '';
       } catch (error) {
         if (generation !== state.generation || error.name === 'AbortError') return;
-        summary.replaceChildren(document.createTextNode(navigator.onLine ? t("Permission information could not be loaded. Availability and permission remain unknown.") : t("Offline: current permission information and reports are unavailable. This is not a zero count or a permission decision.")), button(t("Retry"), () => load(before)));
+        summary.replaceChildren(document.createTextNode(!(globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false) ? t("Permission information could not be loaded. Availability and permission remain unknown.") : t("Offline: current permission information and reports are unavailable. This is not a zero count or a permission decision.")), button(t("Retry"), () => load(before)));
       } finally {if (generation === state.generation) more.disabled = false;}
     }
-    if (!navigator.onLine) {expirePublic(view, true); return;}
+    if ((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)) {expirePublic(view, true); return;}
     await load();
   }
   function codePanel(body, token) {
@@ -321,5 +321,5 @@
       catch (error) {if (generation === state.generation) {feedback.textContent = error.message; send.disabled = false;}}
     };
   }
-  window.KampTrailPermissions = {version: '2.59.1', open, mine, answerSection};
+  window.KampTrailPermissions = {version: '2.59.2', open, mine, answerSection};
 })();

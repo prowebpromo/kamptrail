@@ -195,6 +195,7 @@
     const shapes = new Map();
     const choices = new Map();
     const lines = new Map();
+    const halos = [];
     let activeLine = null;
     let selected = null;
     let selectedHead = null;
@@ -241,6 +242,7 @@
       driveTimes.clear();
       shapes.clear();
       lines.clear();
+      halos.length = 0;
       activeLine = null;
       map.closePopup();
       layerGroup.clearLayers();
@@ -520,6 +522,7 @@
         return;
       }
       shapes.get(area.id).bringToFront();
+      for (const halo of halos) halo.bringToFront();
       for (const line of lines.values()) line.bringToFront();
       campHeading.textContent = head ? t('Campgrounds near {name}', {name:head.name}) : t('Campgrounds near the {cell} cell', {cell:choices.get(area.id).name});
       centerNote.textContent = head
@@ -581,15 +584,27 @@
         note.append(element('h2', '', t('Unnamed trail segment')), element('p', 'kt-fine', t('USGS lists no name for this mapped hiking segment. A mapped line is not proof of access.')));
         unnamed.bindPopup(note, {maxWidth:240});
       }
-      for (const trail of result.trails) {
-        const line = L.polyline(trail.paths.map(flip), {...lineStyle(false), bubblingMouseEvents:false}).addTo(layerGroup);
-        line.bindTooltip(document.createTextNode(trail.name), {sticky:true});
-        line.bindPopup(() => trailPopup(trail), {maxWidth:260});
-        line.on('click', () => {
+      // A 4 px line is a hard target, more so by touch. Each named trail gets an invisible, wider
+      // twin underneath every drawn line, so a near miss still selects the trail it was aimed at.
+      const reach = global.matchMedia?.('(pointer: coarse)').matches ? 26 : 18;
+      const drawn = result.trails.map(trail => {
+        const latlngs = trail.paths.map(flip);
+        const halo = L.polyline(latlngs, {color:'#6a2fa0', opacity:0, weight:reach, bubblingMouseEvents:false}).addTo(layerGroup);
+        halos.push(halo);
+        return {trail, latlngs, halo};
+      });
+      for (const {trail, latlngs, halo} of drawn) {
+        const line = L.polyline(latlngs, {...lineStyle(false), bubblingMouseEvents:false}).addTo(layerGroup);
+        const mark = () => {
           if (activeLine && activeLine !== line) activeLine.setStyle(lineStyle(false));
           activeLine = line;
           line.setStyle(lineStyle(true));
-        });
+        };
+        line.bindTooltip(document.createTextNode(trail.name), {sticky:true});
+        halo.bindTooltip(document.createTextNode(trail.name), {sticky:true});
+        line.bindPopup(() => trailPopup(trail), {maxWidth:260});
+        line.on('click', mark);
+        halo.on('click', event => { mark(); line.openPopup(event.latlng); });
         lines.set(trail, line);
       }
       lastResult = result;

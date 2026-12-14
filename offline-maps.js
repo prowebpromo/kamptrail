@@ -122,7 +122,7 @@
     st.saving = true;
     try {
     if (!window.KampTrailSafety || await window.KampTrailSafety.request() !== true) return;
-    if (!navigator.onLine) { window.showToast?.(t("Connect to the internet to save a map area."), 'error'); return; }
+    if ((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)) { window.showToast?.(t("Connect to the internet to save a map area."), 'error'); return; }
     const b = st.map.getBounds();
     const pl = plan(b, st.map.getZoom());
     if (st.map.getZoom() < 8) { window.showToast?.(t("Zoom in to the area you will camp in (zoom 8 or closer), then save."), 'error'); return; }
@@ -169,7 +169,9 @@
       const wrap = L.DomUtil.create('div', 'kt-off leaflet-bar');
       const btn = el('button', t("Offline"), 'kt-off-toggle'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'kt-off-panel'); btn.title = t("Save maps for offline use");
       const panel = el('div', null, 'kt-off-panel'); panel.id = 'kt-off-panel'; panel.hidden = true; panel.setAttribute('role', 'region'); panel.setAttribute('aria-label', t("Offline maps"));
-      panel.append(el('strong', t("Offline maps")), el('p', t("Save the USGS Topo map for the area on screen. Check which map tiles, listings and stops are stored on this device before travel."), 'kt-fine'));
+      const close = el('button', t("Close"), 'kt-off-close'); close.type = 'button'; close.setAttribute('aria-label', t("Close offline maps"));
+      const head = el('div', null, 'kt-off-head'); head.append(el('strong', t("Offline maps")), close);
+      panel.append(head, el('p', t("Save the USGS Topo map for the area on screen. Check which map tiles, listings and stops are stored on this device before travel."), 'kt-fine'));
       const save = el('button', t("Save this area"), 'kt-off-save'); save.type = 'button';
       const prog = document.createElement('progress'); prog.className = 'kt-off-progress'; prog.setAttribute('aria-label',t('Saving map tiles')); prog.hidden = true;
       const cancel = el('button', t("Stop"), 'kt-off-cancel'); cancel.type = 'button'; cancel.hidden = true;
@@ -180,6 +182,9 @@
       panel.append(save, prog, cancel, status, check, checklist, del, el('p', t("Offline, choose Topo in the layers menu. Areas you did not save stay blank. Forecasts, land lookups, and directions need signal."), 'kt-fine'));
       save.onclick = saveArea; del.onclick = clearAll;
       btn.onclick = () => { panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', String(!panel.hidden)); if (!panel.hidden) render(); };
+      const shut = () => { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus({preventScroll:true}); };
+      close.onclick = shut;
+      wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); shut(); } });
       wrap.append(btn, panel);
       L.DomEvent.disableClickPropagation(wrap); L.DomEvent.disableScrollPropagation(wrap);
       st.panel = panel; st.button = btn;
@@ -187,11 +192,11 @@
     };
     c.addTo(map);
     const nudge = () => {
-      if (!navigator.onLine && areas().length && window.KampTrailLayers?.getBase?.() !== 'Topo') window.showToast?.(t("You are offline. Choose Topo in the layers menu to see your saved map areas."), 'info', 9000);
+      if ((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false) && areas().length && window.KampTrailLayers?.getBase?.() !== 'Topo') window.showToast?.(t("You are offline. Choose Topo in the layers menu to see your saved map areas."), 'info', 9000);
     };
     addEventListener('offline', nudge); nudge();
   }
-  const api = {version: '2.59.1', init, plan, cacheName, TOPO, readiness, readinessLines};
+  const api = {version: '2.59.2', init, plan, cacheName, TOPO, readiness, readinessLines};
   if (typeof window !== 'undefined') window.KampTrailOffline = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();

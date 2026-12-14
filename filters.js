@@ -58,7 +58,7 @@
     Object.assign(state.filters,f);sync();apply('profile');return true;
   }
   window.KampTrailFilters={
-    version:'2.59.1',
+    version:'2.59.2',
     init(map){
       const p=document.createElement('dialog');p.id='kt-filter-panel';p.style.cssText='display:none;position:absolute;left:12px;width:300px;border-radius:10px;box-shadow:0 4px 20px #0003';
       p.setAttribute('aria-label',t("Campsite filters"));
@@ -154,7 +154,7 @@
       const show=document.createElement('button');show.type='button';show.id='kt-filter-show';show.className='btn primary';show.onclick=close;const footer=document.createElement('div');footer.className='kt-filter-footer';footer.append(show);p.append(footer);
       const resultCount=()=>{show.textContent=window.KampTrailData?.getLoadStatus?.().overview?t('View map to choose an area'):t('Show {count} results',{count:window.KampTrailData?.getVisibleCampsites?.().length||0});};window.addEventListener('kamptrail:dataupdated',resultCount);resultCount();
       const body=p.querySelector('.filter-body');
-      for(const note of [...body.querySelectorAll('p.filter-note')]){if(note.getAttribute('role')||/status|error/.test(note.id))continue;const info=document.createElement('details');info.className='kt-filter-info';const summary=document.createElement('summary');summary.textContent=t('About these filters');note.before(info);info.append(summary,note);}
+      for(const note of [...body.querySelectorAll('p.filter-note')]){if(note.getAttribute('role')||/status|error/.test(note.id))continue;const before=note.previousElementSibling;if(before?.classList.contains('kt-filter-info')){before.append(note);continue;}const info=document.createElement('details');info.className='kt-filter-info';const summary=document.createElement('summary');summary.textContent=t('About these filters');note.before(info);info.append(summary,note);}
       // Group existing controls without rebuilding them or changing their listeners and values.
       const nodes=[...body.children];let group=null;
       for(const node of nodes){

@@ -346,3 +346,27 @@ test('an unavailable trailhead source does not turn a partial search into a clai
   await expect(panel.locator('.kt-trail-area-heads')).toContainText('list may be incomplete');
   await expect(panel.locator('.kt-trailhead-select')).toBeHidden();
 });
+
+test('a click a few pixels off a trail line still selects that trail', async ({page, context}) => {
+  const {toggle} = await openFixture(page, context);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await expect(panel.locator('.kt-trail-area-trails h3')).toHaveText('Named trails in the searched area: 1');
+  // Keep the panel off the line under test.
+  await panel.locator('summary').click();
+  // Zoom in so the short fixture trail is longer than the campground markers sitting on it.
+  await page.evaluate(() => map.setView([37.725, -119.575], 16, {animate: false}));
+  // The fixture trail runs east to west. Pick a spot along it where 6 px south is bare map,
+  // not a fixture campground marker. That is a clear miss of the 4 px line itself.
+  const point = await page.evaluate(() => {
+    const box = document.getElementById('map').getBoundingClientRect();
+    for (let lng = -119.576; lng <= -119.574; lng += 0.0001) {
+      const at = map.latLngToContainerPoint([37.725, lng]), x = box.left + at.x, y = box.top + at.y;
+      if (document.elementFromPoint(x, y + 6)?.tagName === 'CANVAS') return {x, y};
+    }
+    return null;
+  });
+  expect(point).not.toBeNull();
+  await page.mouse.click(point.x, point.y + 6);
+  await expect(page.locator('.leaflet-popup .kt-trail-area-popup h2')).toHaveText('Mapped Ridge Trail');
+});

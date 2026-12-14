@@ -129,8 +129,8 @@ footer{background:#fff;border-top:1px solid var(--c-border);padding:7px 16px;fon
 .kt-rest-icon span{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;background:#574323;color:#fff;border:2px solid #fff;font:700 13px system-ui,sans-serif;box-shadow:0 1px 4px #0008}
 .kt-rest-popup{max-width:300px;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}.kt-rest-popup h2{font-size:15px;margin:0 0 6px}.kt-rest-popup p{font-size:12px;line-height:1.45}
 .leaflet-container:has(.kt-rest-popup) .kt-rest-control{display:none}
-.leaflet-container:has(.kt-rest-popup) .leaflet-top.leaflet-right,
-.leaflet-container:has(.kt-environment-popup) .leaflet-top.leaflet-right{visibility:hidden}
+@media(max-width:960px){.leaflet-container:has(.kt-rest-popup) .leaflet-top.leaflet-right,
+.leaflet-container:has(.kt-environment-popup) .leaflet-top.leaflet-right{visibility:hidden}}
 @media(max-width:760px){.kt-services-control{max-height:45vh}.kt-route-tabs{gap:.35rem}.kt-service-category-controls{gap:.3rem .65rem}}
 
 /* Scoped permission evidence and report management dialog. */
@@ -202,7 +202,7 @@ footer{background:#fff;border-top:1px solid var(--c-border);padding:7px 16px;fon
 .kt-ridb-amenities {margin-top:8px;}
 .kt-site-popup{overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;}
 .kt-site-popup:focus-visible{outline:2px solid #287d45;outline-offset:2px;}
-.leaflet-container:has(.kt-site-popup) .leaflet-top.leaflet-right{visibility:hidden;}
+@media(max-width:960px){.leaflet-container:has(.kt-site-popup) .leaflet-top.leaflet-right{visibility:hidden}}
 .kt-ridb-amenities summary {cursor:pointer;font-weight:600;}
 .kt-ridb-amenities[open] {max-height:280px;overflow:auto;overflow-wrap:anywhere;}
 .kt-ridb-amenities ul {padding-left:18px;}
@@ -211,12 +211,12 @@ footer{background:#fff;border-top:1px solid var(--c-border);padding:7px 16px;fon
 .kt-camping-care {overflow-wrap:anywhere;}
 .kt-camping-care summary {min-height:44px;padding:8px 0;cursor:pointer;font-weight:600;}
 .kt-camping-care li {margin:8px 0;font-size:14px;}
-.leaflet-container:has(.kt-spot-popup) .leaflet-top.leaflet-right{visibility:hidden;}
+@media(max-width:960px){.leaflet-container:has(.kt-spot-popup) .leaflet-top.leaflet-right{visibility:hidden}}
 
 .kt-clearance-control{width:min(280px,calc(100vw - 3.5rem));max-height:26vh;overflow:auto;background:#fff;color:#152b1d;padding:.65rem;border-radius:.6rem;box-shadow:0 2px 10px #0003;font:13px/1.4 system-ui,sans-serif}
 .kt-clearance-control[hidden]{display:none!important}.kt-clearance-control p{margin:.4rem 0;overflow-wrap:anywhere}.kt-clearance-control label{display:block}.kt-clearance-control select{display:block;max-width:100%;width:100%}.kt-clearance-control button{min-height:36px;margin-top:.35rem}
 .kt-clearance-popup{max-width:300px;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}.kt-clearance-popup h2{font-size:15px;margin:0 0 6px}.kt-clearance-popup p,.kt-clearance-popup dl{font-size:12px;line-height:1.45}.kt-clearance-popup dd{margin-left:1rem}
-.leaflet-container:has(.kt-clearance-popup) .kt-clearance-control{display:none}.leaflet-container:has(.kt-clearance-popup) .leaflet-top.leaflet-right{visibility:hidden}
+.leaflet-container:has(.kt-clearance-popup) .kt-clearance-control{display:none}@media(max-width:960px){.leaflet-container:has(.kt-clearance-popup) .leaflet-top.leaflet-right{visibility:hidden}}
 /* Language choice stays available at narrow widths and with enlarged text. */
 .kt-language {display:grid;gap:3px;max-width:15rem;font-size:12px;color:inherit}
 .kt-language select {font:inherit;min-height:36px;max-width:100%;border:1px solid #73947b;border-radius:5px;background:#fff;color:#10281f;padding:5px}
@@ -233,7 +233,7 @@ footer{background:#fff;border-top:1px solid var(--c-border);padding:7px 16px;fon
 
 .kt-review-video{margin:14px 0;padding:12px;border:1px solid var(--c-border);border-radius:8px}.kt-review-video h5{font-size:15px;margin:0 0 8px}.kt-review-video .btn{display:block;margin-top:12px}.kt-video-player{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;margin-top:12px}
 
-.kt-off-readiness{margin:0;padding-left:17px;display:grid;gap:7px;overflow-wrap:anywhere}.kt-off-panel{max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain}
+.kt-off-readiness{margin:0;padding-left:17px;display:grid;gap:7px;overflow-wrap:anywhere}
 .kt-coverage{margin:8px 0;padding-top:6px;border-top:1px solid rgba(0,0,0,.12)}.kt-coverage p{margin:4px 0}.kt-signal-list{margin:4px 0;padding-left:18px;font-size:12px}
 
 /* Forest Service site-record statements: separate from Recreation.gov campsite records, same popup bounds. */
@@ -545,7 +545,7 @@ body{height:auto;min-height:100%;padding:18px 16px 0;background:#eaf0e7}
 :is(.kt-trails-body,.kt-ohv-body)>*{margin:8px 0}
 .kt-trail-rating{display:block;font-size:11px;color:#4a5553}
 :is(.kt-trails-actions,.kt-ohv-actions){display:flex;flex-wrap:wrap;gap:8px}
-.leaflet-container:has(.kt-trail-popup, .kt-search-pin-popup) .leaflet-top.leaflet-right{visibility:hidden}
+@media(max-width:960px){.leaflet-container:has(.kt-trail-popup, .kt-search-pin-popup) .leaflet-top.leaflet-right{visibility:hidden}}
 /* Keep the trail details inside their white control and leave the layer picker clear. */
 #map .leaflet-top.leaflet-right>:is(.kt-trails-control,.kt-ohv-control){flex:0 0 auto}
 #map .leaflet-top.leaflet-right:has(>:is(.kt-trails-control,.kt-ohv-control)){height:calc(100% - 20px)}
@@ -565,7 +565,6 @@ html{overflow-x:hidden}
   #app{max-width:1600px;grid-template-rows:auto auto auto auto auto minmax(560px,min(920px,80dvh)) auto}
   #app main{height:clamp(560px,80dvh,920px)}
 }
-#kt-expand-map{white-space:nowrap}
 body.kt-map-full{overflow:hidden}
 html:has(body.kt-map-full){overflow:hidden;scrollbar-gutter:auto}
 body.kt-map-full #app{position:fixed;inset:0;z-index:1000;max-width:none;width:auto;height:100dvh;margin:0;border:0;border-radius:0;display:flex!important;flex-direction:column}
@@ -592,3 +591,12 @@ body.kt-map-full .search-bar{padding-top:8px;padding-bottom:8px}
 .kt-search-pin-popup button{min-height:36px;border:1px solid #a7bcab;border-radius:5px;background:#fff;color:#224e36;font:inherit;cursor:pointer;padding:0 10px}
 #search-results button:focus-visible{background:#eaf3e8}
 #search-results .kt-search-hint{padding:6px 8px;margin:0;font-size:12px;color:#52674e}
+
+/* 2.59.2 */
+#map.kt-popup-hides-controls .leaflet-top{visibility:hidden}
+body.kt-map-guard #map{pointer-events:none}
+.kt-off-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kt-off-panel .kt-off-close{min-height:32px;min-width:44px;padding:2px 9px}
+#results .kt-sort-note{margin:6px 0 0;padding:0 16px}
+#results button.kt-saved-stop{background:#e3efdf;border-color:#7da287;font-weight:600}
+#results button.kt-saved-stop::before{content:"\2713\00a0"}
