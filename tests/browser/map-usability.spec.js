@@ -141,17 +141,6 @@ test('immediately closing the Almont campground popup still restores the map',as
     return [point.x,point.y];
   });
   // Exercise a real marker and the close button in one turn, before the animation ends.
-  page.on('console',m=>{if(m.text().includes('DIAG'))console.log(m.text())});
-  await page.evaluate(()=>{
-    const base=map.project(map.getCenter());
-    const log=msg=>console.log('DIAG',msg,'movement',map.project(map.getCenter()).distanceTo(base),'zoom',map.getZoom(),'moving',map._panAnim?._inProgress,'popup',map._popup?.isOpen?.(),Math.round(performance.now()));
-    map.on('popupopen zoomstart zoomend movestart moveend popupclose autopanstart dragstart',e=>log(e.type));
-    for (const name of ['panTo','panBy','stop','setView']) {
-      const fn=map[name];
-      map[name]=function(...args){log(name+' '+JSON.stringify(args));return fn.apply(this,args)};
-    }
-    [50,250,500,850,1500].forEach(n=>setTimeout(()=>log('timer '+n),n));
-  });
   const early=await marker.evaluate(el=>{
     el.click();
     const moving=!!map._panAnim?._inProgress;
