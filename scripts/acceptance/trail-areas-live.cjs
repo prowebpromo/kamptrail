@@ -27,8 +27,8 @@ function category(value) {
 const activate = (locator, touch) => touch ? locator.tap() : locator.click();
 
 async function openArea(page, url, area, stalePreference = false) {
-  await page.addInitScript(({lat, lng, layerName, stalePreference}) => {
-    localStorage.setItem('kt_last_position', JSON.stringify({lat, lng, zoom: 12}));
+  await page.addInitScript(({lat, lng, zoom, layerName, stalePreference}) => {
+    localStorage.setItem('kt_last_position', JSON.stringify({lat, lng, zoom: zoom || 12}));
     if (stalePreference) localStorage.setItem('kt_layers_v1', JSON.stringify({overlays: {[layerName]: true}}));
   }, {...area, layerName, stalePreference});
   await page.goto(url, {waitUntil: 'domcontentloaded'});
