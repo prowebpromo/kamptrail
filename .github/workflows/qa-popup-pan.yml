@@ -1,0 +1,22 @@
+name: Read-only popup regressions on CI
+on:
+  push:
+    branches: [verify/map-pan-events-2591]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      CHROMIUM_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build:search
+      - run: npx playwright test tests/browser/map-usability.spec.js tests/browser/trails.spec.js --grep "Almont|layer picker with|closing a popup" --reporter=list
