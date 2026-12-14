@@ -79,7 +79,7 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('kt-map-full')&&!document.querySelector('dialog[open]')&&!map._popup?.isOpen?.()&&document.getElementById('search-results').hidden&&!e.defaultPrevented&&!/^(SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||'')&&!document.activeElement?.closest?.('#kt-filter-panel,#kt-trip-drawer'))setExpanded(false);});
   }
 
-  // Opening a popup can slide the map to fit it. Closing it slides the map back, unless you moved or zoomed in between.
+  // Restore the original view on close unless the visitor moved or zoomed in between.
   let popupPan=null;
   map.on('autopanstart',()=>{
     const pan=popupPan={center:popupPan?.center||map.getCenter(),zoom:map.getZoom()};
@@ -89,14 +89,15 @@
   map.on('popupclose',()=>{
     const pan=popupPan;
     if(!pan)return;
-    const restore=()=>setTimeout(()=>{
+    // Wait for Leaflet to detach the popup, then finish before the next user action.
+    // A quick close can interrupt the automatic pan before its first moveend.
+    queueMicrotask(()=>{
       if(popupPan!==pan||map._popup?.isOpen?.())return;
       popupPan=null;
-      if(!pan.to||map.getZoom()!==pan.zoom||map._animatingZoom||map._panAnim?._inProgress)return;
-      if(map.latLngToContainerPoint(pan.to).distanceTo(map.latLngToContainerPoint(map.getCenter()))<3)map.panTo(pan.center,{animate:true,duration:.25});
-    },0);
-    // A fast close can arrive before Leaflet finishes sliding the popup into view.
-    if(pan.to)restore();else map.once('moveend',restore);
+      if(map.getZoom()!==pan.zoom||map._animatingZoom)return;
+      if(pan.to&&(map._panAnim?._inProgress||map.latLngToContainerPoint(pan.to).distanceTo(map.latLngToContainerPoint(map.getCenter()))>=3))return;
+      map.panTo(pan.center,{animate:false});
+    });
   });
 
   // A single, replaceable location marker. Permission failure never blocks the app.
