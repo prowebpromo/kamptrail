@@ -1,4 +1,4 @@
-name: Read-only popup regressions on CI
+name: Read-only browser checks against PR build
 on:
   push:
     branches: [verify/map-pan-events-2591]
@@ -9,6 +9,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
+      KT_ORIGIN: http://127.0.0.1:8765
+      KT_EXPECT_SHA: 8b00779a60a535c620bc5eb8f25fb9690c4fa359
+      KT_PREVIEW: 1
+      KT_OUT: live-chrome.json
       CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -17,7 +21,33 @@ jobs:
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 8b00779a60a535c620bc5eb8f25fb9690c4fa359
+          path: preview
+          persist-credentials: false
       - run: npm ci
-      - run: node --test tests/data-loader.test.js
-      - run: npm run build:search
-      - run: npx playwright test tests/browser/map-usability.spec.js tests/browser/trails.spec.js --grep "Almont|layer picker with|closing a popup|map legends|typing before|sideways scroll|newer search" --reporter=list
+      - name: Build the precise PR head
+        working-directory: preview
+        run: |
+          test "$(git rev-parse HEAD)" = "$KT_EXPECT_SHA"
+          npm ci
+          KAMPTRAIL_PUBLIC_URL=https://kamptrail.com/ npm run build
+          KAMPTRAIL_SERVE_DIR="$PWD/dist/kamptrail" node scripts/serve.js > "$RUNNER_TEMP/server.log" 2>&1 &
+          sleep 2
+          curl -fsS "$KT_ORIGIN/" | grep 'name="kamptrail-version"'
+      - name: Chrome against the PR build
+        run: node scripts/acceptance/map-usability-live.cjs
+      - name: Firefox against the PR build
+        if: always()
+        run: |
+          npx playwright install firefox
+          node scripts/acceptance/check-gunnison-ff.cjs
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: test-map-readback
+          path: |
+            live-*.json
+            live-*.png
+          retention-days: 7
