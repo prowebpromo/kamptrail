@@ -12,6 +12,37 @@ test.beforeEach(async({context})=>{
   await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
 });
 
+test('typing before the map finishes loading still offers the town without another keystroke',async({page})=>{
+  let release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  await page.route(/\/app\.js(?:\?|$)/,async route=>{await gate;await route.continue();});
+  const loading=page.waitForRequest(/\/app\.js(?:\?|$)/);
+  await page.goto('/#explore',{waitUntil:'domcontentloaded'});
+  await loading;
+  try{await page.locator('#destination').fill('gunni');}finally{release();}
+  await expect(page.locator('#search-results').getByRole('button',{name:'Gunnison, CO · City'})).toBeVisible();
+});
+
+test('a slow campsite index cannot move the map away from a newer search',async({page})=>{
+  await ready(page);
+  let release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  const index='**/data/campsites/search-index.json';
+  await page.route(index,async route=>{await gate;await route.continue();});
+  const loading=page.waitForRequest(index);
+  const box=page.locator('#destination');
+  await box.fill('Albany, NY');await box.press('Enter');
+  await loading;
+  try{
+    await box.fill('gunni');
+    await page.locator('#search-results').getByRole('button',{name:'Gunnison, CO · City'}).click();
+  }finally{release();}
+  await page.waitForFunction(()=>window.KampTrailSearchRegions instanceof Map);
+  await expect(box).toHaveValue('Gunnison, CO');
+  await expect(page.locator('#map .kt-search-pin-label')).toHaveText('Gunnison, CO');
+  await expect(page.locator('#search-results')).toBeHidden();
+});
+
 test('typing shows matching places before Search is pressed, and choosing one drops a pin at that place',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await ready(page);
@@ -98,6 +129,26 @@ test('map legends close, reopen and remember the choice',async({page})=>{
   await land.getByRole('button',{name:'Hide Public land key'}).click();
   await expect(land.getByText('Forest Service')).toBeHidden();
   await expect(land.getByRole('button',{name:'Show Public land key'})).toBeVisible();
+});
+
+test('immediately closing the Almont campground popup still restores the map',async({page})=>{
+  await ready(page,{lat:38.653771,lng:-106.858045,zoom:16});
+  const marker=page.locator('#map .custom-marker[title="Almont Campground - Gunnison RD"]');
+  await expect(marker).toBeVisible();
+  const before=await page.evaluate(()=>{
+    map.panBy([0,Math.round(map.getSize().y/2)-100],{animate:false});
+    const point=map.project(map.getCenter());
+    return [point.x,point.y];
+  });
+  // Exercise a real marker and the close button in one turn, before the animation ends.
+  const early=await marker.evaluate(el=>{
+    el.click();
+    const moving=!!map._panAnim?._inProgress;
+    document.querySelector('#map .leaflet-popup:has(.kt-site-popup) .leaflet-popup-close-button').click();
+    return moving;
+  });
+  expect(early).toBe(true);
+  await expect.poll(()=>page.evaluate(point=>map._panAnim?._inProgress?Infinity:map.project(map.getCenter()).distanceTo(L.point(point)),before)).toBeLessThan(2);
 });
 
 test('closing a popup returns the map to where it was before the popup moved it',async({page})=>{

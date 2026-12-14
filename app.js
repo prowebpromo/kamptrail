@@ -80,14 +80,24 @@
   }
 
   // Opening a popup can slide the map to fit it. Closing it slides the map back, unless you moved or zoomed in between.
-  let panFrom=null,panTo=null;
-  map.on('autopanstart',()=>{if(!panFrom)panFrom={center:map.getCenter(),zoom:map.getZoom()};panTo=null;map.once('moveend',()=>{if(panFrom)panTo=map.getCenter();});});
-  map.on('popupclose',()=>setTimeout(()=>{
-    if(map._popup&&map.hasLayer(map._popup))return;
-    const from=panFrom,to=panTo;panFrom=panTo=null;
-    if(!from||!to||map.getZoom()!==from.zoom||map._animatingZoom||map._panAnim?._inProgress)return;
-    if(map.latLngToContainerPoint(to).distanceTo(map.latLngToContainerPoint(map.getCenter()))<3)map.panTo(from.center,{animate:true,duration:.25});
-  },0));
+  let popupPan=null;
+  map.on('autopanstart',()=>{
+    const pan=popupPan={center:popupPan?.center||map.getCenter(),zoom:map.getZoom()};
+    map.once('moveend',()=>{pan.to=map.getCenter();});
+  });
+  map.on('dragstart zoomstart',()=>{popupPan=null;});
+  map.on('popupclose',()=>{
+    const pan=popupPan;
+    if(!pan)return;
+    const restore=()=>setTimeout(()=>{
+      if(popupPan!==pan||map._popup?.isOpen?.())return;
+      popupPan=null;
+      if(!pan.to||map.getZoom()!==pan.zoom||map._animatingZoom||map._panAnim?._inProgress)return;
+      if(map.latLngToContainerPoint(pan.to).distanceTo(map.latLngToContainerPoint(map.getCenter()))<3)map.panTo(pan.center,{animate:true,duration:.25});
+    },0);
+    // A fast close can arrive before Leaflet finishes sliding the popup into view.
+    if(pan.to)restore();else map.once('moveend',restore);
+  });
 
   // A single, replaceable location marker. Permission failure never blocks the app.
   let locationLayer;
@@ -140,7 +150,7 @@
     if (map.getZoom() < KampTrailData.DETAIL_ZOOM) map.setView([(b.s+b.n)/2,(b.w+b.e)/2], KampTrailData.DETAIL_ZOOM);
     KampTrailData.loadStates([code]).then(status=>{if(status.failedStates.some(s=>s.state===code))showToast(t("Listings for this area are unavailable. Saved areas and stops still work. Reconnect and retry."),'error');}).catch(() => showToast(t("Some listings could not load. Use Retry in the campsite list."), 'error'));
     stateSelect.value = code;
-    document.getElementById('search-results').hidden = true;
+    dismissSearch();
   }
   stateSelect.onchange = () => { if (stateSelect.value) jumpState(stateSelect.value); };
 
@@ -284,12 +294,21 @@
   const searchResults = document.getElementById('search-results');
   function addChoice(label, action) {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = label;
-    button.onclick = async () => {searchResults.hidden=true;try{await action();}catch{showToast(t("The selected location could not load. Please try again."), 'error');}};
+    button.onclick = async () => {
+      if(searchResults.hidden||!searchResults.contains(button))return;
+      dismissSearch();
+      try{await action();}catch{showToast(t("The selected location could not load. Please try again."), 'error');}
+    };
     searchResults.append(button);choices.push({label,action,button});
   }
-  let searching = false, choices=[];
+  let choices=[],typeTimer=0,searchRun=0;
   const destination = document.getElementById('destination');
-  const showResults = open => {searchResults.hidden=!open;};
+  // A new query, selection or dismissal supersedes pending suggestions and index lookups.
+  function dismissSearch(){
+    clearTimeout(typeTimer);
+    searchResults.hidden=true;
+    return ++searchRun;
+  }
   // One pin marks the last place searched, so the spot stays findable after zooming or panning.
   let searchPin=null;
   function dropPin(lat,lng,label){
@@ -337,20 +356,22 @@
     found.cities.forEach(p => addChoice(t("{name}, {state} · City", {name:p.name,state:p.state}), () => {destination.value=`${p.name}, ${p.state}`;map.setView([p.lat,p.lng],10);dropPin(p.lat,p.lng,`${p.name}, ${p.state}`);KampTrailData.refresh();}));
   }
   // Suggestions while typing use the city list and listings already on this device. Nothing typed is sent anywhere.
-  let typeTimer=0,typed=0;
-  destination.addEventListener('input',()=>{
-    clearTimeout(typeTimer);const run=++typed;
+  function suggest(){
+    const run=dismissSearch();
     typeTimer=setTimeout(async()=>{
       const query=destination.value.trim();
-      if(query.length<2||/^-?\d/.test(query)){showResults(false);return;}
+      if(query.length<2||/^-?\d/.test(query))return;
       await placeLoad;
-      if(run!==typed||destination.value.trim()!==query)return;
+      if(run!==searchRun||destination.value.trim()!==query)return;
       listMatches(findMatches(query,true));
       const hint=document.createElement('p');hint.className='kt-search-hint';
       hint.textContent=choices.length?t("Choose a match, or press Search to also look up campsite names."):t("No city or state matches yet. Press Search to also look up campsite names, or enter latitude, longitude.");
-      searchResults.append(hint);showResults(true);
+      searchResults.append(hint);searchResults.hidden=false;
     },140);
-  });
+  }
+  destination.addEventListener('input',suggest);
+  // A first-time visitor may already have typed while the map scripts were loading.
+  if(document.activeElement===destination&&destination.value.trim())suggest();
   // Arrow keys move between the box and its matches. Enter on a match opens it.
   destination.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!searchResults.hidden&&choices.length){e.preventDefault();choices[0].button.focus();}});
   searchResults.addEventListener('keydown',e=>{
@@ -361,21 +382,19 @@
   });
   document.getElementById('search-form').onsubmit = async e => {
     e.preventDefault();
-    if (searching) return;
-    clearTimeout(typeTimer);typed++;
+    const run=dismissSearch();
     const query = destination.value.trim();
-    if (!query) {showResults(false);return;}
+    if (!query) return;
     window.KampTrailBeta?.search();
     const coords = query.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
     if (coords) {
       const lat = +coords[1],lng = +coords[2];
       if (Math.abs(lat) > 85 || Math.abs(lng) > 180) return showToast(t("Enter valid latitude, longitude coordinates."), 'error');
-      map.setView([lat,lng],11); dropPin(lat,lng,`${lat}, ${lng}`); showResults(false); return;
+      map.setView([lat,lng],11); dropPin(lat,lng,`${lat}, ${lng}`); return;
     }
     if(navigator.onLine===false)showToast(t('You are offline. Search can use only names previously saved on this device. Coordinates still work.'));
-    searching = true;
     await Promise.all([placeLoad,ensureSiteIndex()]);
-    searching = false;
+    if(run!==searchRun||destination.value.trim()!==query)return;
     const found=findMatches(query,false),key=found.key,campsiteMatches=found.sites,cityMatches=found.cities;
     listMatches(found);
     if (!searchResults.childNodes.length) {
@@ -386,11 +405,11 @@
     const exactCities=cityMatches.filter(p=>normalize(p.name+' '+p.state)===key||normalize(p.name+' '+(stateNames[p.state]||''))===key);
     const exactSites=campsiteMatches.filter(p=>normalize(p.name)===key);
     const unique=choices.length===1?choices[0]:exactCities.length===1&&!exactSites.length?choices.find(c=>c.label===t('{name}, {state} · City',{name:exactCities[0].name,state:exactCities[0].state})):exactSites.length===1&&!cityMatches.length?choices.find(c=>c.label===t('{name} · Campsite',{name:exactSites[0].name})):null;
-    if(unique){showResults(false);await unique.action();showToast(t('Opened {name}',{name:unique.label}));}
-    else {showResults(true);if(choices.length>1)showToast(t('Several places match. Choose a result.'));}
+    if(unique){await unique.action();showToast(t('Opened {name}',{name:unique.label}));}
+    else {searchResults.hidden=false;if(choices.length>1)showToast(t('Several places match. Choose a result.'));}
   };
-  document.addEventListener('keydown', e => {if(e.key === 'Escape') showResults(false);});
-  document.addEventListener('click', e => {if (!e.target.closest('.search-bar')) showResults(false);});
+  document.addEventListener('keydown', e => {if(e.key === 'Escape') dismissSearch();});
+  document.addEventListener('click', e => {if (!e.target.closest('.search-bar')) dismissSearch();});
 
   // Initialize controls before requesting data. Slow sources cannot disable tools.
   KampTrailFilters.init(map);
