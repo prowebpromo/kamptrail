@@ -1,6 +1,6 @@
 'use strict';
 const {firefox} = require('playwright');
-const {toggleLayer} = require('./trail-areas-live.cjs');
+
 const fs = require('node:fs'), assert = require('node:assert/strict');
 const out = {origin:process.env.KT_ORIGIN, source:process.env.KT_EXPECT_SHA, checkedAt:new Date().toISOString(), browser:'Firefox', width:960, height:844, errors:[], limited:false};
 (async () => {
@@ -25,7 +25,11 @@ const out = {origin:process.env.KT_ORIGIN, source:process.env.KT_EXPECT_SHA, che
   out.sidewaysScroll=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
   await page.locator('#map').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
   const toggle=page.getByRole('checkbox',{name:'Trail-first discovery',exact:true,includeHidden:true});
-  await toggleLayer(page,toggle,false);
+  const picker=page.getByRole('button',{name:'Map layers',exact:true});
+  if(await picker.getAttribute('aria-expanded')!=='true')await picker.click();
+  await toggle.check();
+  if(await page.locator('.leaflet-control-layers-expanded').count())await toggle.press('Escape');
+  await page.locator('.leaflet-control-layers-expanded').waitFor({state:'hidden',timeout:5000});
   const panel=page.locator('.kt-trail-areas'), cells=panel.locator('.kt-trail-area-choice');
   await cells.first().waitFor({timeout:75000}).catch(async err=>{console.log('Trail status',await panel.innerText());throw err;});
   const read=()=>cells.evaluateAll(nodes=>nodes.map(n=>n.dataset.areaId));
@@ -35,6 +39,7 @@ const out = {origin:process.env.KT_ORIGIN, source:process.env.KT_EXPECT_SHA, che
   out.repeated=await read();
   out.count=await panel.locator('.kt-trail-area-trails h3').innerText();
   await cells.first().click();
+  await panel.locator('.kt-trail-area-cost').waitFor();
   await panel.locator('.kt-trail-area-cost').selectOption('free');
   await panel.locator('.kt-trail-area-radius').click({trial:true});
   await panel.locator('.kt-trail-area-type').click({trial:true});
@@ -45,6 +50,7 @@ const out = {origin:process.env.KT_ORIGIN, source:process.env.KT_EXPECT_SHA, che
   out.trail=await trail.innerText();
   await trail.click();
   await page.locator('.kt-trail-area-popup h2').waitFor();
+  await page.locator('.kt-trail-area-popup').scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>!map._panAnim?._inProgress && !map._animatingZoom);
   await page.screenshot({path:'live-popup.png'});
   const hit=sel=>page.locator(sel).evaluate(el=>{const b=el.getBoundingClientRect(),top=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return {reachable:el.contains(top),cover:top?.className}});
