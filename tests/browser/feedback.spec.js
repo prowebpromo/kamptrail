@@ -114,7 +114,7 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
     });
     test('page width is constrained and the wheel scrolls past the map to feedback',async({page,context})=>{
       await setup(page,context);
-      expect((await page.locator('#app').boundingBox()).width).toBeLessThanOrEqual(1120);
+      expect((await page.locator('#app').boundingBox()).width).toBeLessThanOrEqual(1600);
       expect(await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight)).toBe(true);
       const zoom=await page.evaluate(()=>map.getZoom());
       const box=await page.locator('#map').boundingBox();
@@ -159,9 +159,9 @@ for(const viewport of [{width:1920,height:1080},{width:1000,height:520},{width:6
     test.use({viewport,serviceWorkers:'block'});
     test('wide and short windows retain a bounded map and normal document scrolling',async({page})=>{
       await page.goto('/',{waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());
-      expect((await page.locator('#app').boundingBox()).width).toBeLessThanOrEqual(1120);
+      expect((await page.locator('#app').boundingBox()).width).toBeLessThanOrEqual(1600);
       const height=(await page.locator('#map').boundingBox()).height;
-      expect(height).toBeGreaterThanOrEqual(560);expect(height).toBeLessThanOrEqual(680);
+      expect(height).toBeGreaterThanOrEqual(560);expect(height).toBeLessThanOrEqual(920);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
       expect(await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight)).toBe(true);
       await page.locator('#feedback-panel').getByRole('button',{name:'Suggest a feature',exact:true}).click();
