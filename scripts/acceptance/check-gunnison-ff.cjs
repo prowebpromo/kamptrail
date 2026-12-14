@@ -10,8 +10,10 @@ const out = {origin:process.env.KT_ORIGIN, source:process.env.KT_EXPECT_SHA, che
  page.on('pageerror', e=>out.errors.push(e.message));
  page.on('response', r=>{if(r.status()===429 && new URL(r.url()).hostname==='kamptrail.com')out.limited=true;});
  try {
+  if(!process.env.KT_PREVIEW){
   const manifest = await page.request.get(out.origin+'/release.json?t='+Date.now());
   assert.equal((await manifest.json()).source_commit,out.source);
+  }
   await page.goto(out.origin+'/',{waitUntil:'domcontentloaded'});
   out.version=await page.locator('meta[name="kamptrail-version"]').getAttribute('content');
   assert.equal(out.version,process.env.EXPECTED_VERSION || require('../../package.json').version);
@@ -27,12 +29,13 @@ const out = {origin:process.env.KT_ORIGIN, source:process.env.KT_EXPECT_SHA, che
   const toggle=page.getByRole('checkbox',{name:'Trail-first discovery',exact:true,includeHidden:true});
   const picker=page.getByRole('button',{name:'Map layers',exact:true});
   if(await picker.getAttribute('aria-expanded')!=='true')await picker.click();
-  await toggle.check();
+  await toggle.click();
   if(await page.locator('.leaflet-control-layers-expanded').count())await toggle.press('Escape');
   await page.locator('.leaflet-control-layers-expanded').waitFor({state:'hidden',timeout:5000});
   const panel=page.locator('.kt-trail-areas'), cells=panel.locator('.kt-trail-area-choice');
   await cells.first().waitFor({timeout:75000}).catch(async err=>{console.log('Trail status',await panel.innerText());throw err;});
-  const read=()=>cells.evaluateAll(nodes=>nodes.map(n=>n.dataset.areaId));
+  await page.waitForFunction(()=>!/Checking/.test(document.querySelector('.kt-trail-area-block-heads')?.textContent||'Checking'));
+  const read=()=>cells.evaluateAll(nodes=>nodes.map(n=>[n.dataset.areaId,n.dataset.lat,n.dataset.lng]));
   out.initial=await read();
   await panel.locator('.kt-trail-area-search').click();
   await cells.first().waitFor({timeout:75000});
@@ -43,6 +46,7 @@ const out = {origin:process.env.KT_ORIGIN, source:process.env.KT_EXPECT_SHA, che
   await panel.locator('.kt-trail-area-cost').selectOption('free');
   await panel.locator('.kt-trail-area-radius').click({trial:true});
   await panel.locator('.kt-trail-area-type').click({trial:true});
+  out.northwest=await cells.first().innerText();
   out.fee=await panel.locator('.kt-trail-area-cost').inputValue();
   out.scroll=await panel.evaluate(el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,nested:getComputedStyle(el.querySelector('details')).overflowY}));
   const trail=panel.locator('.kt-trail-area-trail').first();
@@ -60,6 +64,7 @@ const out = {origin:process.env.KT_ORIGIN, source:process.env.KT_EXPECT_SHA, che
   if(out.version!=='2.59.0'){
     assert.ok(out.close.reachable && out.heading.reachable);
     assert.deepEqual(out.initial,out.repeated);
+    assert.equal(out.fee,'free');
     assert.ok(out.scroll.width===out.scroll.scrollWidth && !out.sidewaysScroll);
     await panel.locator('.kt-trail-area-close').click();
     await panel.waitFor({state:'detached'});

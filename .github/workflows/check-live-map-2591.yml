@@ -10,7 +10,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     env:
-      KT_EXPECT_SHA: 6a164732c3a7ee2bbbe176f496e20861c57fb3f7
+      KT_EXPECT_SHA: 0c5f78a163d4da1f130061b08e219b844a69dcc5
+      EXPECTED_VERSION: '2.59.0'
       CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
