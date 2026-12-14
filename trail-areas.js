@@ -345,9 +345,11 @@
         return;
       }
       const inCell = cellHeads(selected).length;
+      const incomplete = headsState === 'partial' || headsCut;
       headsNote.textContent = headsState === 'loading' ? t('Checking Forest Service and BLM trailheads…')
         : headsState === 'failed' ? t('Trailhead data unavailable. Drive times go to the cell center.')
         : inCell ? t('Trailheads listed in this cell: {count}. Drive times go to the one nearest each campground.', {count:inCell})
+        : incomplete ? t('No trailheads returned for this cell. The list may be incomplete. Drive times go to the cell center.')
         : t('No trailheads listed in this cell by the Forest Service or BLM. Drive times go to the cell center.');
     }
     function appendCamps() {
@@ -483,7 +485,14 @@
       choose(area, item);
       reveal(campSection);
     }
-    headPicker.select.onchange = () => selectHead(headPicker.select.value === '' ? null : heads[Number(headPicker.select.value)]);
+    headPicker.select.onchange = () => {
+      const head = headPicker.select.value === '' ? null : heads[Number(headPicker.select.value)];
+      selectHead(head);
+      if (!head) return;
+      // A previously selected trail may have zoomed well away from this point.
+      const right = map.getSize().x - box.offsetWidth > 200 ? box.offsetWidth + 36 : 30;
+      map.panInside([head.lat, head.lng], {paddingTopLeft:[36,48], paddingBottomRight:[right,60], animate:false});
+    };
 
     function choose(area, head = null) {
       if (closed) return;
@@ -599,7 +608,7 @@
       const milesWide = global.KampTrailRoutes?.miles ? Math.round(global.KampTrailRoutes.miles([west, south], [east, south])) : null;
       const milesTall = global.KampTrailRoutes?.miles ? Math.round(global.KampTrailRoutes.miles([west, south], [west, north])) : null;
       status.textContent = (sorted.some(a => a.segmentCount)
-        ? t('Trails are drawn in purple. Select a line or a name below for details. Select a cell to find campgrounds near it.')
+        ? t('Select a purple trail for details. Choose a TH marker to find camps near that trailhead, or select a cell to browse the area.')
         : t('No mapped hiking segments in these cells. USGS coverage varies by area.'))
         + (milesWide ? ' ' + t('Searched area: the four outlined cells, about {wide} by {tall} miles.', {wide:milesWide, tall:milesTall}) : '');
       loadHeads(result);
