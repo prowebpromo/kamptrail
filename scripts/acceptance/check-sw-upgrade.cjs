@@ -12,7 +12,17 @@ async function main(){
  page.on('pageerror',e=>result.errors.push(e.message));
  page.on('framenavigated',f=>{if(f===page.mainFrame())result.navigations++;});
  const status=()=>page.evaluate(async()=>({version:document.querySelector('meta[name="kamptrail-version"]')?.content,shell:window.KampTrailShell?.version,worker:!!navigator.serviceWorker.controller,caches:(await caches.keys()).filter(k=>/kt-v[0-9]+$/.test(k))}));
- const waitForVersion=async (v,cache)=>page.waitForFunction(async ([version,suffix])=>window.KampTrailShell?.version===version && navigator.serviceWorker.controller && (await caches.keys()).some(k=>k.endsWith(suffix)),[v,cache],{timeout:95000});
+ context.on('serviceworker',w=>console.log('WORKER_SCRIPT',w.url()));
+ context.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)console.log('LOCAL_HTTP',r.status(),r.url())});
+ const waitForVersion=async(v,suffix)=>{
+   for(let i=0;i<165;i++){
+     const check=await status().catch(()=>null);
+     if(i%20===0)console.log('CACHE_STATUS',JSON.stringify(check));
+     if(check?.version===v && check.shell===v && check.worker && check.caches.some(k=>k.endsWith(suffix)))return;
+     await new Promise(r=>setTimeout(r,570));
+   }
+   throw Error('Did not receive worker control from '+suffix);
+ };
  try{
    await page.goto(origin,{waitUntil:'domcontentloaded'});
    await waitForVersion('2.58.0','kt-v108');
@@ -20,6 +30,7 @@ async function main(){
    await waitForVersion('2.58.0','kt-v108');
    result.old=await status();
    assert.equal(result.old.version,'2.58.0');
+   assert.ok(result.old.worker && result.old.caches.some(k=>k.endsWith('kt-v108')));
    console.log('BEFORE '+JSON.stringify(result.old));
    fs.symlinkSync(path.resolve('preview/dist/kamptrail'),'incoming','dir');
    fs.renameSync('incoming','active-site');
@@ -27,6 +38,7 @@ async function main(){
    await waitForVersion('2.59.1','kt-v110');
    await page.waitForTimeout(1600);
    result.current=await status();
+   assert.ok(result.current.worker && result.current.caches.some(k=>k.endsWith('kt-v110')));
    assert.ok(!result.current.caches.some(k=>k.endsWith('kt-v108')));
    await page.locator('#explore').scrollIntoViewIfNeeded();
    await page.waitForFunction(()=>window.KampTrailLayers && window.map);
