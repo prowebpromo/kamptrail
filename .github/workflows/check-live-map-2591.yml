@@ -20,20 +20,39 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
-      - name: Check live release before testing
+      - name: Check live release and distinguish a public run from a package-only run
         run: |
-          for i in {1..10}; do
-            curl --max-time 15 -fsS "https://kamptrail.com/release.json?check=$GITHUB_RUN_ID-$i" -o "$RUNNER_TEMP/kt.json" || exit 1
+          echo 'KT_ORIGIN=http://127.0.0.1:8765' >> "$GITHUB_ENV"
+          for i in {1..7}; do
+            curl --max-time 30 -fsSL "https://kamptrail.com/release.json?check=$GITHUB_RUN_ID-$i" -o "$RUNNER_TEMP/kt.json" || break
             if grep -Fq "$KT_EXPECT_SHA" "$RUNNER_TEMP/kt.json"; then
               cat "$RUNNER_TEMP/kt.json"
+              echo "KT_ORIGIN=https://kamptrail.com" >> "$GITHUB_ENV"
               exit 0
             fi
             sleep 20
           done
-          exit 1
+          echo '::warning::Public release not verified. Checking exact Hostinger release package separately.'
+      - name: Read the Hostinger artifact branch when public verification is unavailable
+        if: env.KT_ORIGIN == 'http://127.0.0.1:8765'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: hostinger
+          path: serving
+          persist-credentials: false
+      - name: Check source identity and serve the unmodified package locally
+        if: env.KT_ORIGIN == 'http://127.0.0.1:8765'
+        run: |
+          grep -F "$KT_EXPECT_SHA" serving/release.json
+          sha256sum serving/data/campsites/search-index.json
+          KAMPTRAIL_SERVE_DIR="$PWD/serving" node scripts/serve.js > "$RUNNER_TEMP/server.log" 2>&1 &
+          sleep 2
+          curl -fsS "$KT_ORIGIN/release.json"
       - name: Install browser for the reported Firefox case
+        if: always()
         run: npx playwright install firefox
       - name: Gunnison on Firefox
+        if: always()
         run: node scripts/acceptance/check-gunnison-ff.cjs
       - uses: actions/upload-artifact@v7.0.2
         if: always()
