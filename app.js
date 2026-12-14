@@ -123,7 +123,7 @@
         const other=blocks.find(o=>o!==b);
         const fitsAcross=b.side==='left'?right+across<=(other?other.left-gap:view.right-gap):left+across>=(other?other.right+gap:view.left+gap);
         const fitsDown=box.bottom+dy+down<=view.bottom-gap;
-        if(fitsAcross&&(Math.abs(across)<=down||!fitsDown))dx+=across;else if(fitsDown)dy+=down;else{mapBox.classList.add('kt-popup-hides-controls');return;}
+        if(fitsAcross&&(Math.abs(across)<=down||!fitsDown))dx+=across;else if(fitsDown)dy+=down;else{mapBox.classList.add('kt-popup-hides-controls');break;}
       }
       dx=Math.round(dx);dy=Math.round(dy);
       if(dx||dy){map.fire('autopanstart');map.panBy([-dx,-dy],{animate:true,duration:.2});}
