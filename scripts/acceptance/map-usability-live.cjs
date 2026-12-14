@@ -18,8 +18,8 @@ async function run(browser, size) {
   await require('./pace.cjs')(page);
   const errors = [];
   const http = [];
-  page.on('response', r => { const u = new URL(r.url()); if (u.hostname === 'kamptrail.com' && r.status() >= 400) http.push([u.pathname,r.status()]); });
-  page.on('console', msg => {if(msg.type()==='error') console.log('Browser',msg.text().slice(0,135));});
+  page.on('response', r => { const u = new URL(r.url()); if (u.origin===origin && r.status()>=400) http.push([u.pathname,r.status()]); });
+  page.on('console', msg => {if(msg.type()==='error') console.log('Browser',msg.text().slice(0,135),msg.location().url?.split('?')[0].slice(0,140));});
   page.on('pageerror', error => errors.push(error.message));
   const act = locator => size.touch ? locator.tap() : locator.click();
   const row = {size: size.name, viewport: [size.width, size.height]};
@@ -62,6 +62,18 @@ async function run(browser, size) {
   row.expandedMapBox = await page.locator('#map').evaluate(el => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
   row.expandedSearchVisible = await page.locator('#destination').isVisible();
 
+  if(!size.touch){
+    await act(page.locator('#results-toggle'));
+    await page.waitForFunction(()=>map.getSize().x===innerWidth);
+    row.mapWithoutList=await page.locator('#map').evaluate(el=>[el.clientWidth,el.clientHeight]);
+    await act(page.locator('#results-toggle'));
+    await page.waitForFunction(()=>map.getSize().x<innerWidth);
+    await page.evaluate(()=>KampTrailLayers.showLand());
+    await act(page.locator('#map .kt-land-legend .kt-legend-close'));
+    row.publicKeyHidden=await page.locator('#map .kt-land-legend').evaluate(el=>el.classList.contains('kt-legend-collapsed'));
+    assert.equal(row.publicKeyHidden,true);
+    await toggleLayer(page,page.getByRole('checkbox',{name:'Public land (BLM, USFS, NPS)',exact:true,includeHidden:true}),false);
+  }
   // Trail-first discovery from the town view, with the real USGS, Forest Service and BLM services.
   const toggle = page.getByRole('checkbox', {name: 'Trail-first discovery', exact: true, includeHidden: true});
   await toggleLayer(page, toggle, size.touch);
@@ -77,6 +89,47 @@ async function run(browser, size) {
     zoom: await page.evaluate(() => map.getZoom()),
     detailsOverflow: await panel.locator('details').evaluate(node => getComputedStyle(node).overflowY)
   };
+  if(!size.touch){
+    await settle();
+    const visible=await page.locator('#map .kt-trailhead-icon').evaluateAll(markers=>markers.findIndex(el=>{
+      const b=el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));
+    }));
+    assert.ok(visible>=0);
+    await page.locator('#map .kt-trailhead-icon').nth(visible).click();
+    row.trail.markerName=await page.locator('.kt-trail-area-popup h2').innerText();
+    await page.locator('.kt-head-camps').click();
+    row.trail.fromMarker=await panel.locator('.kt-trail-area-nearby h3').innerText();
+    assert.ok(row.trail.fromMarker.includes(row.trail.markerName));
+    await page.waitForFunction(()=>/Campgrounds within|No matching campgrounds/.test(document.querySelector('.kt-trail-camp-status')?.textContent||''));
+    row.trail.campsFromMarker=await panel.locator('.kt-trail-camp-status').innerText();
+    await panel.getByRole('button',{name:'All four cells',exact:true}).click();
+    await settle();
+    const clickPoint=await page.evaluate(()=>{
+      const origin=document.querySelector('#map').getBoundingClientRect();
+      let pair=null;
+      map.eachLayer(line=>{
+        if(pair||!(line instanceof L.Polyline)||line.options.color!=='#6a2fa0'||line.options.weight!==4)return;
+        for(const latlng of line.getLatLngs().flat(3)){
+          const {x,y}=map.latLngToContainerPoint(latlng);
+          const vx=x+origin.x,vy=y+origin.y;
+          if(document.elementFromPoint(vx,vy)?.tagName==='CANVAS'){
+            pair=[vx,vy];break;
+          }
+        }
+      });
+      return pair;
+    });
+    assert.ok(clickPoint);
+    await page.mouse.click(...clickPoint);
+    const title=page.locator('.leaflet-popup .kt-trail-area-popup h2');
+    await title.waitFor({timeout:15000});
+    row.trail.mapLine=await title.innerText();
+    assert.ok((await panel.locator('.kt-trail-area-trail').allInnerTexts()).includes(row.trail.mapLine));
+    await page.locator('.leaflet-popup-close-button').click();
+    await panel.waitFor({state:'visible'});
+    console.log("POINTER "+JSON.stringify([row.mapWithoutList,row.publicKeyHidden,row.trail.mapLine,row.trail.fromMarker]));
+  }
   const first = panel.locator('.kt-trail-area-trail').first();
   row.trail.firstTrail = await first.innerText();
   await page.screenshot({path:'live-'+size.name+'-map.png'});
