@@ -1,0 +1,69 @@
+'use strict';
+const {firefox} = require('playwright');
+const {toggleLayer} = require('./trail-areas-live.cjs');
+const fs = require('node:fs'), assert = require('node:assert/strict');
+const out = {source:process.env.KT_EXPECT_SHA, checkedAt:new Date().toISOString(), browser:'Firefox', width:960, height:844, errors:[], limited:false};
+(async () => {
+ const browser=await firefox.launch();
+ const page=await browser.newPage({viewport:{width:out.width,height:out.height},serviceWorkers:'block'});
+ page.setDefaultTimeout(45000);
+ page.on('pageerror', e=>out.errors.push(e.message));
+ page.on('response', r=>{if(r.status()===429 && new URL(r.url()).hostname==='kamptrail.com')out.limited=true;});
+ try {
+  await page.goto('https://kamptrail.com/',{waitUntil:'domcontentloaded'});
+  out.version=await page.locator('meta[name="kamptrail-version"]').getAttribute('content');
+  assert.equal(out.version,require('../../package.json').version);
+  await page.locator('#explore').scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>window.KampTrailLayers?.closableLegend && window.map);
+  await page.locator('#destination').fill('gunni');
+  await page.getByRole('button',{name:'Gunnison, CO · City'}).click();
+  await page.waitForFunction(()=>map.getZoom()===10 && !map._animatingZoom && !map._panAnim?._inProgress);
+  out.pin=await page.locator('.kt-search-pin-label').innerText();
+  assert.equal(out.pin,'Gunnison, CO');
+  out.sidewaysScroll=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+  await page.locator('#map').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  const toggle=page.getByRole('checkbox',{name:'Trail-first discovery',exact:true,includeHidden:true});
+  await toggleLayer(page,toggle,false);
+  const panel=page.locator('.kt-trail-areas'), cells=panel.locator('.kt-trail-area-choice');
+  await cells.first().waitFor({timeout:75000});
+  const read=()=>cells.evaluateAll(nodes=>nodes.map(n=>n.dataset.areaId));
+  out.initial=await read();
+  await panel.locator('.kt-trail-area-search').click();
+  await cells.first().waitFor({timeout:75000});
+  out.repeated=await read();
+  out.count=await panel.locator('.kt-trail-area-trails h3').innerText();
+  await cells.first().click();
+  await panel.locator('.kt-trail-area-cost').selectOption('free');
+  await panel.locator('.kt-trail-area-radius').click({trial:true});
+  await panel.locator('.kt-trail-area-type').click({trial:true});
+  out.fee=await panel.locator('.kt-trail-area-cost').inputValue();
+  out.scroll=await panel.evaluate(el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,nested:getComputedStyle(el.querySelector('details')).overflowY}));
+  const trail=panel.locator('.kt-trail-area-trail').first();
+  if(!await trail.count())await cells.last().click();
+  out.trail=await trail.innerText();
+  await trail.click();
+  await page.locator('.kt-trail-area-popup h2').waitFor();
+  await page.waitForFunction(()=>!map._panAnim?._inProgress && !map._animatingZoom);
+  await page.screenshot({path:'live-popup.png'});
+  const hit=sel=>page.locator(sel).evaluate(el=>{const b=el.getBoundingClientRect(),top=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return {reachable:el.contains(top),cover:top?.className}});
+  out.heading=await hit('.kt-trail-area-popup h2');
+  out.close=await hit('.leaflet-popup-close-button');
+  if(out.close.reachable)await page.locator('.leaflet-popup-close-button').click();
+  if(out.version!=='2.59.0'){
+    assert.ok(out.close.reachable && out.heading.reachable);
+    assert.deepEqual(out.initial,out.repeated);
+    assert.ok(out.scroll.width===out.scroll.scrollWidth && !out.sidewaysScroll);
+    await panel.locator('.kt-trail-area-close').click();
+    await panel.waitFor({state:'detached'});
+    assert.equal(await toggle.isChecked(),false);
+    assert.deepEqual(out.errors,[]);
+  }
+  assert.ok(!out.limited);
+  out.completed=true;
+ } finally {
+  await page.screenshot({path:'live-end.png'}).catch(()=>{});
+  console.log('GUNNISON '+JSON.stringify(out));
+  fs.writeFileSync('live-firefox.json',JSON.stringify(out,null,2));
+  await browser.close();
+ }
+})().catch(e=>{console.error(e);process.exitCode=1;});

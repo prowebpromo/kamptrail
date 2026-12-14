@@ -1,0 +1,45 @@
+name: Read-only public KampTrail map acceptance
+on:
+  push:
+    branches: [verify/map-usability-2591]
+permissions:
+  contents: read
+jobs:
+  public-map:
+    if: github.ref == 'refs/heads/verify/map-usability-2591'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env:
+      KT_EXPECT_SHA: 6a164732c3a7ee2bbbe176f496e20861c57fb3f7
+      CHROMIUM_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Check live release before testing
+        run: |
+          for i in {1..10}; do
+            curl --max-time 15 -fsS "https://kamptrail.com/release.json?check=$GITHUB_RUN_ID-$i" -o "$RUNNER_TEMP/kt.json" || exit 1
+            if grep -Fq "$KT_EXPECT_SHA" "$RUNNER_TEMP/kt.json"; then
+              cat "$RUNNER_TEMP/kt.json"
+              exit 0
+            fi
+            sleep 20
+          done
+          exit 1
+      - name: Install browser for the reported Firefox case
+        run: npx playwright install firefox
+      - name: Gunnison on Firefox
+        run: node scripts/acceptance/check-gunnison-ff.cjs
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: public-map-readback
+          path: |
+            live-*.json
+            live-*.png
+          retention-days: 7
