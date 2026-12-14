@@ -2,7 +2,7 @@
 const {firefox} = require('playwright');
 const {toggleLayer} = require('./trail-areas-live.cjs');
 const fs = require('node:fs'), assert = require('node:assert/strict');
-const out = {source:process.env.KT_EXPECT_SHA, checkedAt:new Date().toISOString(), browser:'Firefox', width:960, height:844, errors:[], limited:false};
+const out = {origin:process.env.KT_ORIGIN, source:process.env.KT_EXPECT_SHA, checkedAt:new Date().toISOString(), browser:'Firefox', width:960, height:844, errors:[], limited:false};
 (async () => {
  const browser=await firefox.launch();
  const page=await browser.newPage({viewport:{width:out.width,height:out.height},serviceWorkers:'block'});
@@ -10,9 +10,11 @@ const out = {source:process.env.KT_EXPECT_SHA, checkedAt:new Date().toISOString(
  page.on('pageerror', e=>out.errors.push(e.message));
  page.on('response', r=>{if(r.status()===429 && new URL(r.url()).hostname==='kamptrail.com')out.limited=true;});
  try {
-  await page.goto('https://kamptrail.com/',{waitUntil:'domcontentloaded'});
+  const manifest = await page.request.get(out.origin+'/release.json?t='+Date.now());
+  assert.equal((await manifest.json()).source_commit,out.source);
+  await page.goto(out.origin+'/',{waitUntil:'domcontentloaded'});
   out.version=await page.locator('meta[name="kamptrail-version"]').getAttribute('content');
-  assert.equal(out.version,require('../../package.json').version);
+  assert.equal(out.version,process.env.EXPECTED_VERSION || require('../../package.json').version);
   await page.locator('#explore').scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>window.KampTrailLayers?.closableLegend && window.map);
   await page.locator('#destination').fill('gunni');
@@ -25,7 +27,7 @@ const out = {source:process.env.KT_EXPECT_SHA, checkedAt:new Date().toISOString(
   const toggle=page.getByRole('checkbox',{name:'Trail-first discovery',exact:true,includeHidden:true});
   await toggleLayer(page,toggle,false);
   const panel=page.locator('.kt-trail-areas'), cells=panel.locator('.kt-trail-area-choice');
-  await cells.first().waitFor({timeout:75000});
+  await cells.first().waitFor({timeout:75000}).catch(async err=>{console.log('Trail status',await panel.innerText());throw err;});
   const read=()=>cells.evaluateAll(nodes=>nodes.map(n=>n.dataset.areaId));
   out.initial=await read();
   await panel.locator('.kt-trail-area-search').click();
