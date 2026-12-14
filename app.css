@@ -545,7 +545,7 @@ body{height:auto;min-height:100%;padding:18px 16px 0;background:#eaf0e7}
 :is(.kt-trails-body,.kt-ohv-body)>*{margin:8px 0}
 .kt-trail-rating{display:block;font-size:11px;color:#4a5553}
 :is(.kt-trails-actions,.kt-ohv-actions){display:flex;flex-wrap:wrap;gap:8px}
-.leaflet-container:has(.kt-trail-popup) .leaflet-top.leaflet-right{visibility:hidden}
+.leaflet-container:has(.kt-trail-popup, .kt-search-pin-popup) .leaflet-top.leaflet-right{visibility:hidden}
 /* Keep the trail details inside their white control and leave the layer picker clear. */
 #map .leaflet-top.leaflet-right>:is(.kt-trails-control,.kt-ohv-control){flex:0 0 auto}
 #map .leaflet-top.leaflet-right:has(>:is(.kt-trails-control,.kt-ohv-control)){height:calc(100% - 20px)}

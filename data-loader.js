@@ -609,7 +609,16 @@
       const marker=L.marker([lat,lng],{icon,title:p.name}).bindPopup(popup(site),popupOptions());
       // Keep live controls intact while open, then render any deferred evidence
       // from the latest record before this marker is opened again.
-      marker.on('popupclose',()=>{const current=api.getCampsiteById(id);if(current)marker.setPopupContent(popup(current));});
+      // Leaflet still has the closing popup on the map. Refresh its content now
+      // for immediate reopen, but don't let this update start a second pan.
+      marker.on('popupclose',event=>{
+        const current=api.getCampsiteById(id);
+        if(!current)return;
+        const options=event.popup?.options,autoPan=options?.autoPan;
+        if(options)options.autoPan=false;
+        try{marker.setPopupContent(popup(current));}
+        finally{if(options)options.autoPan=autoPan;}
+      });
       marker.kamptrailId=id;state.markers.set(id,marker);additions.push(marker);
     }
     // Adding markers re-clusters nearby ones, which would close an open popup and lose what the camper
@@ -702,7 +711,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.59.0',
+    version:'2.59.1',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
