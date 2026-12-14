@@ -4,7 +4,8 @@ const {bindCampsiteFixture} = require('./helpers/campsite-fixture');
 const {category, openArea, toggleLayer} = require('../../scripts/acceptance/trail-areas-live.cjs');
 
 test.use({serviceWorkers: 'block'});
-const center = {lng: -119.575, lat: 37.725};
+// Zoom 13 keeps the map view inside the base 0.05-degree cells at the test viewport.
+const center = {lng: -119.575, lat: 37.725, zoom: 13};
 const agency = 'Example public agency';
 const point = (id, name, fee, type, lng, lat) => ({
   type: 'Feature', properties: {id, name, fee_status: fee, type}, geometry: {type: 'Point', coordinates: [lng, lat]}
@@ -109,7 +110,7 @@ test('trail areas count named trails against the hiking days wanted, time a driv
   await toggleLayer(page, toggle, false);
   const panel = page.locator('.kt-trail-areas');
   const summary = panel.locator('.kt-trail-summary');
-  await expect(summary).toContainText('Named trails across these cells: 1');
+  await expect(summary).toContainText('Different named trails in this search: 1');
   await expect(summary).toContainText('fewer than 5 hiking days');
   await panel.locator('.kt-trail-days').selectOption('2');
   await expect(summary).toContainText('fewer than 2 hiking days');
@@ -152,7 +153,7 @@ test('trail areas time the drive to the nearest Forest Service trailhead in the 
   await toggleLayer(page, toggle, false);
   const panel = page.locator('.kt-trail-areas');
   await panel.locator('.kt-trail-area-choice').filter({hasText: agency}).click();
-  await expect(panel.locator('.kt-trail-area-heads')).toContainText('Forest Service trailheads in this cell: 2');
+  await expect(panel.locator('.kt-trail-area-heads')).toContainText('Trailheads listed in this cell: 2');
   const second = panel.locator('.kt-trail-area-nearby li').nth(1);
   await second.getByRole('button', {name: 'Check drive time'}).click();
   await expect(second.locator('.kt-trail-area-drive')).toContainText('To Valley Loop trailhead: 25 min drive. 30 min or less.');
@@ -183,4 +184,52 @@ test('trail areas estimate climbing for the longest named trails from sampled US
   await expect(row.locator('.kt-trail-climb-detail')).toContainText(/Climb about [\d,]+ ft, descent about 0 ft/);
   await expect(panel.locator('.kt-trail-climb-status')).toContainText('not a difficulty rating');
   expect(requests).toBe(1);
+});
+
+test('trail areas draw named trails, list them, mark listed trailheads and close without leaving a bar on the map', async ({page, context}) => {
+  const head = (id, name, lng, lat) => ({type: 'Feature', properties: {objectid: id, site_name: name}, geometry: {type: 'Point', coordinates: [lng, lat]}});
+  await page.route('https://apps.fs.usda.gov/**', route => route.fulfill({json: {type: 'FeatureCollection', features: [head(2, 'VALLEY LOOP', -119.572, 37.727)]}}));
+  await page.route('https://gis.blm.gov/**', route => {
+    expect(new URL(route.request().url()).searchParams.get('where')).toBe("FET_SUBTYPE='Trail Head'");
+    return route.fulfill({json: {type: 'FeatureCollection', features: [
+      {type: 'Feature', properties: {OBJECTID: 7, FET_NAME: ' Base Area ', FET_SUBTYPE: 'Trail Head'}, geometry: {type: 'Point', coordinates: [-119.571, 37.728]}},
+      {type: 'Feature', properties: {OBJECTID: 8, FET_NAME: 'Side Gate', FET_SUBTYPE: 'Access Point'}, geometry: {type: 'Point', coordinates: [-119.571, 37.729]}}
+    ]}});
+  });
+  const {toggle} = await openFixture(page, context);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await expect(panel.locator('.kt-trail-area-trails h3')).toHaveText('Named trails in the searched area: 1');
+  await expect(panel.locator('.kt-trail-area-block-heads')).toContainText('Trailheads listed in the searched area: 2');
+  await expect(page.locator('#map .kt-trailhead-icon')).toHaveCount(2);
+  // One scroll area: the panel scrolls, the disclosure inside it does not.
+  expect(await panel.locator('details').evaluate(node => getComputedStyle(node).overflowY)).toBe('visible');
+  // Cells are outlines only, so trails and the map stay readable.
+  expect(await page.evaluate(() => {
+    let fills = [];
+    map.eachLayer(layer => { if (layer instanceof L.Rectangle) fills.push(layer.options.fillOpacity); });
+    return fills;
+  })).toEqual([0, 0, 0, 0]);
+  await panel.locator('.kt-trail-area-trail').click();
+  const popup = page.locator('.leaflet-popup .kt-trail-area-popup');
+  await expect(popup.locator('h2')).toHaveText('Mapped Ridge Trail');
+  await expect(popup).toContainText('mapped mi inside the searched area');
+  await expect(popup).toContainText(agency);
+  await page.evaluate(() => map.closePopup());
+  await panel.locator('.kt-trail-area-choice').filter({hasText: agency}).click();
+  await expect(panel.locator('.kt-trail-area-trails h3')).toContainText(/Named trails in the \w+ cell: 1/);
+  await panel.getByRole('button', {name: 'Close trail-first discovery'}).click();
+  await expect(panel).toHaveCount(0);
+  await expect(page.locator('#map .kt-trailhead-icon')).toHaveCount(0);
+  await expect(toggle).not.toBeChecked();
+});
+
+test('a trail search from a zoomed-out town view moves in and covers a wider block instead of stopping', async ({page, context}) => {
+  const {toggle} = await openFixture(page, context);
+  await page.evaluate(() => map.setView([37.725, -119.575], 8, {animate: false}));
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await expect(panel.locator('.kt-trail-area-choice')).toHaveCount(4);
+  await expect(panel.locator('.kt-trail-area-status')).toContainText('Searched area: the four outlined cells');
+  expect(await page.evaluate(() => map.getZoom())).toBeGreaterThanOrEqual(10);
 });

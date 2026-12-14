@@ -152,3 +152,31 @@ test('rejects an oversized or non-text trail name', async () => {
   bad.properties.name = 'x'.repeat(201);
   await assert.rejects(loadAreas(center, source([{objectIds: [1]}, collection([bad])])), /invalid trail name/);
 });
+
+test('wider searches use larger cells centered on the map, and return named and unnamed paths for drawing', async () => {
+  const named = line(1, [[-106.99, 38.51], [-106.95, 38.51]]);
+  named.properties.name = 'Ridge Loop';
+  const data = [{objectIds: [1, 2]}, collection([named, line(2, [[-106.93, 38.52], [-106.92, 38.52]])])];
+  const mock = source(data);
+  const summary = await loadAreas([-106.93, 38.545], {...mock, size: 4});
+  assert.equal(mock.calls[0].get('geometry'), '-107.2,38.4,-106.8,38.8');
+  assert.deepEqual(summary.bounds, [-107.2, 38.4, -106.8, 38.8]);
+  assert.equal(summary.size, 4);
+  assert.deepEqual(summary.areas.map(a => a.bounds), [
+    [-107.2, 38.4, -107, 38.6], [-107, 38.4, -106.8, 38.6], [-107.2, 38.6, -107, 38.8], [-107, 38.6, -106.8, 38.8]
+  ]);
+  assert.equal(new Set(summary.areas.map(a => a.id)).size, 4);
+  assert.equal(summary.namedTrails, 1);
+  assert.equal(summary.trails.length, 1);
+  assert.deepEqual(summary.trails[0].publishers, ['Agency A']);
+  assert.equal(summary.trails[0].paths.length, 1);
+  assert.equal(summary.unnamedPaths.length, 1);
+  await assert.rejects(() => loadAreas([-106.93, 38.545], {...source([]), size: 3}), /Unsupported trail search size/);
+});
+
+test('the default search keeps the base cells and reports its block', async () => {
+  const summary = await loadAreas(center, source([{objectIds: []}]));
+  assert.equal(summary.size, 1);
+  assert.deepEqual(summary.bounds, [0, 0, 0.1, 0.1]);
+  assert.deepEqual(summary.unnamedPaths, []);
+});
