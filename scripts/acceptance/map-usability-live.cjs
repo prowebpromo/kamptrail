@@ -1,14 +1,15 @@
-/* Live, read-only acceptance for release 2.59.0 against a deployed site and the real public sources. */
+/* Read-only acceptance for the checked-out release against the real public sources. */
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const {chromium} = require('playwright');
+const {version} = require('../../package.json');
 const {toggleLayer} = require('./trail-areas-live.cjs');
 
 const origin = process.env.KT_ORIGIN || 'https://kamptrail.com';
 const expectSha = process.env.KT_EXPECT_SHA || '';
-const out = path.resolve(__dirname, '../..', process.env.KT_OUT || 'docs/acceptance/map-usability-2.59.0-live.json');
+const out = path.resolve(__dirname, '../..', process.env.KT_OUT || `docs/acceptance/map-usability-${version}-live.json`);
 const sizes = [{name: 'desktop', width: 1728, height: 1000, touch: false}, {name: 'phone', width: 390, height: 844, touch: true}];
 
 async function run(browser, size) {
@@ -80,7 +81,26 @@ async function run(browser, size) {
   await popup.waitFor({timeout: 15000});
   row.trail.popup = (await popup.innerText()).split('\n').slice(0, 3);
   assert.equal(row.trail.popup[0], row.trail.firstTrail);
-  await page.evaluate(() => map.closePopup());
+  // Text in the DOM can be hidden behind a panel. Check real pointer access as well.
+  await popup.locator('h2').click({trial:true});
+  await act(page.locator('.leaflet-popup-close-button'));
+  await panel.waitFor({state:'visible'});
+  const northwest = panel.locator('.kt-trail-area-choice').first();
+  await act(northwest);
+  const fee = panel.locator('.kt-trail-area-cost');
+  await fee.selectOption('free');
+  await panel.locator('.kt-trail-area-type').click({trial:true});
+  await panel.locator('.kt-trail-area-radius').click({trial:true});
+  assert.equal(await fee.inputValue(), 'free');
+  assert.ok(await panel.evaluate(el => el.scrollWidth <= el.clientWidth));
+  await fee.selectOption('all');
+  await act(panel.getByRole('button', {name:'All four cells', exact:true}));
+  const picker = panel.locator('.kt-trailhead-select');
+  assert.ok(row.trail.trailheadMarkers > 0, 'No agency trailheads returned at Gunnison');
+  await picker.selectOption({index:1});
+  row.trail.selectedHead = await picker.locator('option:checked').innerText();
+  row.trail.origin = await panel.locator('.kt-trail-area-nearby h3').innerText();
+  assert.ok(row.trail.origin.includes(row.trail.selectedHead.split(' · ')[0]));
   const busiest = panel.locator('.kt-trail-area-choice').nth(3);
   await busiest.scrollIntoViewIfNeeded();
   await act(busiest);
@@ -96,15 +116,17 @@ async function run(browser, size) {
   await page.waitForFunction(() => !document.querySelector('.kt-trail-areas'));
   row.trail.closedLeavesNothing = await page.evaluate(() => !document.querySelector('.kt-trail-areas') && !document.querySelector('.kt-trailhead-icon'));
   row.pageErrors = errors;
-  assert.equal(row.version, '2.59.0');
+  assert.equal(row.version, version);
   assert.equal(row.sidewaysScroll, false);
+  assert.ok(row.feeKeyHidden && row.expandedSearchVisible);
+  assert.ok(row.trail.closedLeavesNothing);
   assert.deepEqual(errors, []);
   await context.close();
   return row;
 }
 
 (async () => {
-  const browser = await chromium.launch({args: ['--no-sandbox']});
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox']});
   const result = {origin, checkedAt: new Date().toISOString(), runs: []};
   try {
     const page = await browser.newPage();
