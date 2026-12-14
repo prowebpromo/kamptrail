@@ -99,7 +99,7 @@
           article.append(button(t("Report review"),()=>report(r.id)));list.append(article);
         }
         more.hidden=!out.next_before;more.dataset.before=out.next_before||'';
-      }catch{if(view===st.view){if(!monthly.hasChildNodes?.())monthly.append(el('p',{class:'kt-fine'},t('Visit-month summaries are unavailable until reviews reload.')));if(!before){scores.textContent=t("Seasonal sub-ratings are unavailable.");siteValues.textContent=t("Visit sub-rating averages are unavailable.");}summary.replaceChildren(document.createTextNode(navigator.onLine?t("Reviews could not be loaded."):t("Reviews and photos need an internet connection.")),button(t("Retry"),()=>load(before)));}}
+      }catch{if(view===st.view){if(!monthly.hasChildNodes?.())monthly.append(el('p',{class:'kt-fine'},t('Visit-month summaries are unavailable until reviews reload.')));if(!before){scores.textContent=t("Seasonal sub-ratings are unavailable.");siteValues.textContent=t("Visit sub-rating averages are unavailable.");}summary.replaceChildren(document.createTextNode(!(globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)?t("Reviews could not be loaded."):t("Reviews and photos need an internet connection.")),button(t("Retry"),()=>load(before)));}}
       finally{more.disabled=false;}
     }
     await load();
@@ -151,5 +151,5 @@
     const f=el('form'),code=el('input',{name:'code',required:true,pattern:'[a-f0-9]{64}',autocomplete:'off',spellcheck:false});f.append(field(t("Restore a private management code"),code),el('button',{type:'submit',class:'btn'},t("Open my review")));f.onsubmit=e=>{e.preventDefault();manage(code.value.trim());};body.append(f);
   }
   function report(id,photo){const body=shell(photo?t("Report a photo"):t("Report a review")),f=el('form');const reason=el('textarea',{name:'reason',required:true,minlength:10,maxlength:1000,rows:4});f.append(field(t("What is the problem?"),reason,t("Examples: private information, harassment, copied content, or a misleading campsite claim. A moderator will review the report.")));const msg=message(''),send=el('button',{class:'btn',type:'submit'},t("Send report"));f.append(msg,send);body.append(f);f.onsubmit=async e=>{e.preventDefault();send.disabled=true;const data=new FormData(f);data.set('action','report');data.set('review_id',id);if(photo)data.set('photo_id',photo);try{const out=await request(data);body.replaceChildren(message(t(out.message)),button(t("Close"),()=>st.dialog.close()));}catch(err){msg.textContent=err.message;send.disabled=false;}};}
-  window.KampTrailCommunity={version:'2.59.1',open,mine};
+  window.KampTrailCommunity={version:'2.59.2',open,mine};
 })();

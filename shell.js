@@ -1,5 +1,5 @@
 /* Initial shell and offline status; independent of map startup. */
-(function(){'use strict';const VERSION='2.59.1';const t=(k,p)=>window.KampTrailI18n?.t(k,p)??k;
+(function(){'use strict';const VERSION='2.59.2';const t=(k,p)=>window.KampTrailI18n?.t(k,p)??k;
   // Localize initial shell labels before live counts and statuses are rendered.
   window.KampTrailI18n?.apply();
   let toastTimer;
@@ -12,13 +12,44 @@
     if (duration > 0) toastTimer = setTimeout(() => el.classList.remove('show'), duration);
   };
   window.setLoading = on => { document.getElementById('loading').hidden = !on; };
-  function updateOnline() {
-    document.getElementById('status-dot').style.color = navigator.onLine ? '#287d45' : '#b06719';
-    document.getElementById('status-text').textContent = navigator.onLine ? t("Online") : t("Offline: viewed listings, saved stops and saved Topo maps work");
+  // The browser's offline flag can be wrong behind some proxies, VPNs and hosted browsers.
+  // When it reports offline, one small same-origin request decides. If that request fails,
+  // every offline path behaves as before. A browser that reports online is never probed.
+  const netSource = document.currentScript?.src || location.href;
+  const net = {flagWrong:false, probe:null, checkedAt:0};
+  function probeNetwork() {
+    if (net.probe) return net.probe;
+    net.checkedAt = Date.now();
+    net.probe = (async () => {
+      let reached = false;
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 5000);
+      // HEAD bypasses the service worker, which answers GET requests only, so a saved copy cannot pass for a connection.
+      try { await fetch(new URL('release.json?net=' + Date.now(), netSource), {method:'HEAD', cache:'no-store', credentials:'omit', signal:stop.signal}); reached = true; } catch (_) {}
+      clearTimeout(timer);
+      net.probe = null;
+      const wrong = reached && navigator.onLine === false;
+      if (wrong !== net.flagWrong) { net.flagWrong = wrong; updateOnline(); window.dispatchEvent(new Event('kamptrail:connectivity')); }
+      return !wrong && navigator.onLine === false;
+    })();
+    return net.probe;
   }
-  addEventListener('online', updateOnline);
-  addEventListener('offline', updateOnline);
+  window.KampTrailNet = {
+    // True only when the browser reports offline and the last check could not reach this site.
+    offline() {
+      if (navigator.onLine !== false) return false;
+      if (Date.now() - net.checkedAt > 15000) probeNetwork();
+      return !net.flagWrong;
+    }
+  };
+  function updateOnline() {
+    const offline = navigator.onLine === false && !net.flagWrong;
+    document.getElementById('status-dot').style.color = offline ? '#b06719' : '#287d45';
+    document.getElementById('status-text').textContent = offline ? t("Offline: viewed listings, saved stops and saved Topo maps work") : t("Online");
+  }
+  addEventListener('online', () => { net.flagWrong = false; updateOnline(); });
+  addEventListener('offline', () => { net.flagWrong = false; updateOnline(); probeNetwork(); });
   updateOnline();
+  if (navigator.onLine === false) probeNetwork();
 
   if ('serviceWorker' in navigator) {
     let refreshing = false;

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.59.1' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.59.1')) {
+  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.59.2' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.59.2')) {
     showToast(t("Updating KampTrail. This page will reload automatically when the update is ready."),'info',0);
     document.getElementById('result-summary').textContent=t("Updating the saved app…");
     return;
@@ -66,18 +66,75 @@
     for(const b of expandButtons)b.textContent=t(on?"Exit expanded map":"Expand map");
     // Content behind the expanded map leaves the tab order until the map is restored.
     for(const node of document.querySelectorAll('body>.kt-home-section,body>.kt-site-feedback,body>.kt-legal-nav')){if(on){if(!node.inert){node.inert=true;node.dataset.ktInertByMap='1';}}else if(node.dataset.ktInertByMap){node.inert=false;delete node.dataset.ktInertByMap;}}
-    if(!on){document.getElementById('explore')?.scrollIntoView({block:'start'});expandTool?.focus({preventScroll:true});}
+    if(!on){document.getElementById('explore')?.scrollIntoView({block:'start'});expandTool.focus({preventScroll:true});}
     resize();setTimeout(resize,60);
   }
-  const expandTool=document.getElementById('kt-expand-map');
-  if(expandTool){
-    expandButtons.push(expandTool);
-    const expandControl=L.control({position:'topleft'});
-    expandControl.onAdd=()=>{const box=L.DomUtil.create('div','kt-expand-control leaflet-control'),b=document.createElement('button');b.type='button';b.textContent=t("Expand map");box.append(b);expandButtons.push(b);L.DomEvent.disableClickPropagation(box);return box;};
-    expandControl.addTo(map);
-    for(const b of expandButtons)b.addEventListener('click',()=>setExpanded(!document.body.classList.contains('kt-map-full')));
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('kt-map-full')&&!document.querySelector('dialog[open]')&&!map._popup?.isOpen?.()&&document.getElementById('search-results').hidden&&!e.defaultPrevented&&!/^(SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||'')&&!document.activeElement?.closest?.('#kt-filter-panel,#kt-trip-drawer'))setExpanded(false);});
-  }
+  // One control, on the map where a full-view button is expected.
+  const expandTool=document.createElement('button');expandTool.type='button';expandTool.id='kt-expand-map';expandTool.textContent=t("Expand map");
+  expandButtons.push(expandTool);
+  const expandControl=L.control({position:'topleft'});
+  expandControl.onAdd=()=>{const box=L.DomUtil.create('div','kt-expand-control leaflet-control');box.append(expandTool);L.DomEvent.disableClickPropagation(box);return box;};
+  expandControl.addTo(map);
+  expandTool.addEventListener('click',()=>setExpanded(!document.body.classList.contains('kt-map-full')));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('kt-map-full')&&!document.querySelector('dialog[open]')&&!map._popup?.isOpen?.()&&document.getElementById('search-results').hidden&&!e.defaultPrevented&&!/^(SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||'')&&!document.activeElement?.closest?.('#kt-filter-panel,#kt-trip-drawer'))setExpanded(false);});
+
+  // Corner controls sit above popups. A popup that opens underneath a visible corner slides clear.
+  // If it cannot fit beside or below them, the top controls hide until it closes. Screens up to
+  // 960 px wide still hide the right corner for every popup, as before.
+  const mapBox=document.getElementById('map');
+  map.on('popupclose',()=>mapBox.classList.remove('kt-popup-hides-controls'));
+  map.on('popupopen',e=>{
+    mapBox.classList.remove('kt-popup-hides-controls');
+    const popup=e.popup,node=popup.getElement()?.querySelector('.leaflet-popup-content-wrapper');
+    if(!node)return;
+    // The slide applies while the map is where an automatic pan left it. Once the visitor
+    // moves or zooms the map, the popup stays where they put it.
+    let anchor=null,automatic=!!map._panAnim?._inProgress,queued=0,watch=null;
+    const onAuto=()=>{automatic=true;};
+    const onMoved=()=>{if(automatic||!anchor){automatic=false;anchor=map.getCenter();settle();}};
+    const stop=()=>{clearTimeout(queued);watch?.disconnect();map.off('autopanstart',onAuto);map.off('moveend',onMoved);};
+    const clear=()=>{
+      if(!popup.isOpen()){stop();return;}
+      if(map._panAnim?._inProgress||map._animatingZoom)return;
+      if(!anchor)anchor=map.getCenter();
+      if(map.latLngToContainerPoint(anchor).distanceTo(map.latLngToContainerPoint(map.getCenter()))>=3){stop();return;}
+      const view=mapBox.getBoundingClientRect(),box=node.getBoundingClientRect(),gap=8;
+      const blocks=[...mapBox.querySelectorAll('.leaflet-top.leaflet-left,.leaflet-top.leaflet-right')].map(corner=>{
+        if(getComputedStyle(corner).visibility==='hidden')return null;
+        const parts=[...corner.children].filter(c=>c.offsetParent&&getComputedStyle(c).visibility!=='hidden').map(c=>c.getBoundingClientRect());
+        return parts.length?{left:Math.min(...parts.map(r=>r.left)),right:Math.max(...parts.map(r=>r.right)),bottom:Math.max(...parts.map(r=>r.bottom)),side:corner.classList.contains('leaflet-left')?'left':'right'}:null;
+      }).filter(Boolean);
+      let dx=0,dy=0;
+      // A popup that fills in after opening grows upward without telling Leaflet, and can end up
+      // above the map's top edge, under the search bar and tools. The search bar can also stay
+      // pinned over the top of the map after scrolling. Either way the popup slides back down.
+      const bar=document.getElementById('explore'),pinned=bar&&/sticky|fixed/.test(getComputedStyle(bar).position)?bar.getBoundingClientRect().bottom:0;
+      const ceiling=Math.max(view.top,pinned)+gap,floor=Math.min(view.bottom,innerHeight)-gap;
+      if(box.top<ceiling){
+        const down=ceiling-box.top;
+        if(box.bottom+down<=floor||pinned<=view.top)dy+=down;
+        else scrollBy({top:-Math.min(pinned-view.top,down),behavior:'instant'});
+      }
+      for(const b of blocks){
+        const left=box.left+dx,right=box.right+dx,top=box.top+dy;
+        if(top>=b.bottom||right<=b.left||left>=b.right)continue;
+        // Slide sideways when the popup still fits between the corners, otherwise down.
+        const across=b.side==='left'?b.right+gap-left:b.left-gap-right,down=b.bottom+gap-top;
+        const other=blocks.find(o=>o!==b);
+        const fitsAcross=b.side==='left'?right+across<=(other?other.left-gap:view.right-gap):left+across>=(other?other.right+gap:view.left+gap);
+        const fitsDown=box.bottom+dy+down<=view.bottom-gap;
+        if(fitsAcross&&(Math.abs(across)<=down||!fitsDown))dx+=across;else if(fitsDown)dy+=down;else{mapBox.classList.add('kt-popup-hides-controls');return;}
+      }
+      dx=Math.round(dx);dy=Math.round(dy);
+      if(dx||dy){map.fire('autopanstart');map.panBy([-dx,-dy],{animate:true,duration:.2});}
+    };
+    // Popups that fill in after opening (land manager, forecast) grow upward, so the check repeats on resize.
+    const settle=()=>{clearTimeout(queued);queued=setTimeout(clear,60);};
+    map.on('autopanstart',onAuto);map.on('moveend',onMoved);
+    if(typeof ResizeObserver==='function'){watch=new ResizeObserver(settle);watch.observe(node);}
+    popup.once('remove',stop);
+    settle();
+  });
 
   // Restore the original view on close unless the visitor moved or zoomed in between.
   let popupPan=null;
@@ -110,7 +167,7 @@
       near.classList.remove('active'); near.setAttribute('aria-pressed', 'false');
       return;
     }
-    if(navigator.onLine===false)showToast(t("You're offline. Listings not saved on this device may be unavailable. Saved areas and stops still work."));
+    if((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false))showToast(t("You're offline. Listings not saved on this device may be unavailable. Saved areas and stops still work."));
     if (!navigator.geolocation) return showToast(t("Your browser does not support location. Search a city or choose a state."), 'error');
     near.disabled = true;
     navigator.geolocation.getCurrentPosition(pos => {
@@ -145,7 +202,7 @@
   function jumpState(code) {
     const b = KampTrailData.getStateBounds()[code];
     if (!b) return;
-    if(navigator.onLine===false)showToast(t("You're offline. Listings not saved on this device may be unavailable. Saved areas and stops still work."));
+    if((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false))showToast(t("You're offline. Listings not saved on this device may be unavailable. Saved areas and stops still work."));
     map.fitBounds([[b.s,b.w],[b.n,b.e]], {padding:[16,16],maxZoom:8});
     // Listings show from the detail zoom. Large states open at their center instead of a view that only shows totals.
     if (map.getZoom() < KampTrailData.DETAIL_ZOOM) map.setView([(b.s+b.n)/2,(b.w+b.e)/2], KampTrailData.DETAIL_ZOOM);
@@ -156,6 +213,7 @@
   stateSelect.onchange = () => { if (stateSelect.value) jumpState(stateSelect.value); };
 
   function renderResults() {
+    const savedIds = new Set((window.KampTrailTrip?.getStops?.() || []).map(stop => String(stop.id)));
     const status = KampTrailData.getLoadStatus();
     const sites = KampTrailData.getVisibleCampsites();
     const summary = document.getElementById('result-summary');
@@ -208,7 +266,7 @@
       return map.distance(center,[y,x]) - map.distance(center,[v,u]);
     });
     const active = window.kamptrailFilters || {};
-    const order=document.createElement('p');order.className='kt-fine';order.textContent=t('Sorted by straight-line distance from map center.');fragment.append(order);
+    const order=document.createElement('p');order.className='kt-fine kt-sort-note';order.textContent=t('Sorted by straight-line distance from map center.');fragment.append(order);
     sorted.slice(0,100).forEach(site => {
       const p = site.properties;
       const card = document.createElement('article'); card.className = 'site-card';
@@ -219,7 +277,8 @@
       details.textContent = `${cost} · ${p.record_override?.scope==='management_area'?t('Management area'):p.type === 'established' ? t("Campground") : ({dispersed:t('Dispersed'),backcountry:t('Backcountry'),parking:t('Overnight parking'),lodging:t('Lookout, cabin or other lodging')}[p.type] || p.type || t("Type unknown"))} · ${p.state || (window.KampTrailSearchRegions?.get(String(p.id))?.length?t('Map area: {state}',{state:window.KampTrailSearchRegions.get(String(p.id)).join(', ')}):t("State not reported"))}${(rigLen > 0 || (active.hookups || []).length) && !DataQuality.matchingSites(p, rigLen, active.hookups || [], false) ? t(" · RV fit not documented") : ''}`;
       const actions = document.createElement('div'); actions.className = 'site-actions';
       const view = document.createElement('button'); view.textContent = t("View on map"); view.onclick = () => { KampTrailData.focusCampsite(p.id); if (innerWidth < 761) setList(false); };
-      const trip = document.createElement('button'); trip.textContent = t("Save stop"); trip.onclick = () => KampTrailTrip.addStop(p.id);
+      const saved = savedIds.has(String(p.id));
+      const trip = document.createElement('button'); trip.textContent = saved ? t("Saved") : t("Save stop"); if (saved) { trip.className = 'kt-saved-stop'; trip.setAttribute('aria-label', t("Saved. Open saved stops")); } trip.onclick = () => KampTrailTrip.addStop(p.id);
       actions.append(view, trip); card.append(heading,details);if(p.record_override?.state_applied){const provenance=document.createElement('a');provenance.href=p.record_override.source_url;provenance.target='_blank';provenance.rel='noopener noreferrer';provenance.className='kt-fine';provenance.textContent=t('State correction source')+' · '+p.record_override.checked_at;card.append(provenance);}if(p.record_override?.note){const context=document.createElement('p');context.className='kt-fine';context.textContent=t(p.record_override.note);card.append(context);}if(DataQuality.elevationInfo(site)||DataQuality.elevationRange(active).active){const elevation=document.createElement('p');elevation.className='kt-fine';elevation.textContent=DataQuality.elevationText(site,active.elevationUnit||'ft');card.append(elevation);}if(window.KampTrailForecast?.active(active)){const weather=document.createElement('p');weather.className='kt-fine kt-forecast-evidence';weather.textContent=window.KampTrailForecast.describe(site,active);card.append(weather);}const evidence=window.KampTrailDiscovery?.summary(p);if(evidence){const note=document.createElement('p');note.className='kt-fine';note.textContent=t("{0}/5 · {1} published {2} · latest visit {3}", {"0":((evidence.rating_sum/evidence.rating_count).toFixed(1)),"1":(evidence.rating_count),"2":(evidence.rating_count===1?t('review'):t('reviews')),"3":(window.KampTrailDiscovery.visitLabel?.(evidence.latest_visit)??evidence.latest_visit)});card.append(note);const match=window.KampTrailDiscovery.matchNote(p,active);if(match){const n=document.createElement('p');n.className='kt-fine';n.textContent=match;card.append(n);}}card.append(actions); fragment.append(card);
     });
     if(window.KampTrailForecast?.active(active)){const info=KampTrailData.getForecastStatus(),note=document.createElement('p');note.className='kt-fine';note.textContent=t("{0} listings matching other filters here have unknown or incomplete current forecasts and are excluded. {1}", {"0":(info.unknown.toLocaleString((typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.locale())),"1":(window.KampTrailForecast.statusText())});fragment.append(note);const retry=document.createElement('button');retry.className='btn';retry.textContent=t("Retry forecast samples");retry.disabled=info.loading;retry.onclick=()=>KampTrailData.refreshForecast();fragment.append(retry);}
@@ -253,6 +312,7 @@
     list.replaceChildren(fragment);
   }
   addEventListener('kamptrail:dataupdated', renderResults);
+  addEventListener('kamptrail:tripchanged', renderResults);
   map.on('moveend', renderResults);
 
   // Search local cities, loaded campsite names, states, and literal coordinates.
@@ -293,11 +353,15 @@
   }
   const normalize = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const searchResults = document.getElementById('search-results');
+  // Choosing a match removes the list and can scroll the page, which puts the map under the finger.
+  // A second quick tap would then zoom or move the map. The map ignores pointer input for a moment.
+  let guardTimer=0;
+  function guardMap(){document.body.classList.add('kt-map-guard');clearTimeout(guardTimer);guardTimer=setTimeout(()=>document.body.classList.remove('kt-map-guard'),700);}
   function addChoice(label, action) {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = label;
     button.onclick = async () => {
       if(searchResults.hidden||!searchResults.contains(button))return;
-      dismissSearch();
+      dismissSearch();guardMap();
       try{await action();}catch{showToast(t("The selected location could not load. Please try again."), 'error');}
     };
     searchResults.append(button);choices.push({label,action,button});
@@ -315,7 +379,7 @@
   function dropPin(lat,lng,label){
     // Bring the map into view when a search is run from higher up the page.
     const mapBox=document.getElementById('map').getBoundingClientRect();
-    if(innerHeight-mapBox.top<300&&!document.body.classList.contains('kt-map-full'))document.getElementById('explore').scrollIntoView({block:'start'});
+    if(innerHeight-mapBox.top<300&&!document.body.classList.contains('kt-map-full')){document.getElementById('explore').scrollIntoView({block:'start'});guardMap();}
     searchPin?.remove();
     searchPin=L.marker([lat,lng],{icon:L.divIcon({className:'kt-search-pin',html:'<span></span>',iconSize:[30,38],iconAnchor:[15,36]}),title:t("Searched location: {name}",{name:label}),alt:t("Searched location: {name}",{name:label}),zIndexOffset:900}).addTo(map);
     searchPin.bindTooltip(label,{permanent:true,direction:'top',offset:[0,-36],className:'kt-search-pin-label'});
@@ -393,7 +457,7 @@
       if (Math.abs(lat) > 85 || Math.abs(lng) > 180) return showToast(t("Enter valid latitude, longitude coordinates."), 'error');
       map.setView([lat,lng],11); dropPin(lat,lng,`${lat}, ${lng}`); return;
     }
-    if(navigator.onLine===false)showToast(t('You are offline. Search can use only names previously saved on this device. Coordinates still work.'));
+    if((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false))showToast(t('You are offline. Search can use only names previously saved on this device. Coordinates still work.'));
     await Promise.all([placeLoad,ensureSiteIndex()]);
     if(run!==searchRun||destination.value.trim()!==query)return;
     const found=findMatches(query,false),key=found.key,campsiteMatches=found.sites,cityMatches=found.cities;

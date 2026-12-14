@@ -142,11 +142,11 @@
     }
     async function redraw(force=false){
       const current=++view;if(control)control.hidden=!active();if(!active())return;
-      if(global.navigator.onLine===false){layer.clearLayers();status.textContent=t("Offline: reconnect to load official rest-area locations. Current opening and overnight permission are unknown.");return;}
+      if((global.KampTrailNet?global.KampTrailNet.offline():global.navigator.onLine===false)){layer.clearLayers();status.textContent=t("Offline: reconnect to load official rest-area locations. Current opening and overnight permission are unknown.");return;}
       if(map.getZoom()<6){layer.clearLayers();status.textContent=t("Zoom to level 6 or closer. Official rest-area coverage: {0}. Overnight permission is unknown.",{"0":regionNames(data?.regions||Object.keys(REGIONS))});return;}
       status.textContent=t("Loading official rest-area locations…");
       try{
-        const d=await load(force);if(current!==view||!active()||global.navigator.onLine===false)return;
+        const d=await load(force);if(current!==view||!active()||(global.KampTrailNet?global.KampTrailNet.offline():global.navigator.onLine===false))return;
         const b=map.getBounds(),bounds={south:b.getSouth(),west:b.getWest(),north:b.getNorth(),east:b.getEast()},rows=d.rows.filter(x=>within(x.r.coordinates,bounds));
         status.textContent=t("{0} official rest-area location{1} in this view. Coverage: {2}; other states are not covered. Overnight permission and current opening are unknown.",{"0":rows.length,"1":rows.length===1?'':'s',"2":regionNames(d.regions)})+(d.missing.length?' '+t("Unavailable now: {0}.",{"0":regionNames(d.missing)})+' '+t("Select Retry official rest areas to load them."):'');
         // Hold marker replacement while any popup is open, as with campsite discovery.
@@ -161,6 +161,6 @@
     layer.loadOvernightRecords = load;
     return layer;
   }
-  const api={version:'2.59.1',requestTimeoutMs:20000,REGIONS,validateIndex,validate,validatePolicies,resolvePolicy,policyFor,policyDescription,place,feature,describe,within,detail,init};
+  const api={version:'2.59.2',requestTimeoutMs:20000,REGIONS,validateIndex,validate,validatePolicies,resolvePolicy,policyFor,policyDescription,place,feature,describe,within,detail,init};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else global.KampTrailRestAreas=api;
 })(typeof window!=='undefined'?window:globalThis);
