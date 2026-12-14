@@ -18,7 +18,7 @@ const camps = [
 const trail = {type: 'Feature', id: 11, properties: {objectid: 11, name: 'Mapped Ridge Trail', sourceoriginator: agency, trailtype: 'Terra Trail', hikerpedestrian: 'Y'},
   geometry: {type: 'LineString', coordinates: [[-119.576, 37.725], [-119.574, 37.725]]}};
 
-async function openFixture(page, context, failed = false) {
+async function openFixture(page, context, failed = false, features = camps) {
   const requests = [];
   page.on('request', req => {
     const group = category(req.url());
@@ -37,8 +37,8 @@ async function openFixture(page, context, failed = false) {
     }
     return route.fulfill({status: 400, body: 'Unexpected USGS query'});
   });
-  await bindCampsiteFixture(page, {states: ['CA'], features: camps});
-  await page.route('**/data/campsites/*_merged.geojson', route => route.fulfill({contentType: 'application/json', body: JSON.stringify({type: 'FeatureCollection', features: camps})}));
+  await bindCampsiteFixture(page, {states: ['CA'], features});
+  await page.route('**/data/campsites/*_merged.geojson', route => route.fulfill({contentType: 'application/json', body: JSON.stringify({type: 'FeatureCollection', features})}));
   const toggle = await openArea(page, '/', center, true);
   return {requests, toggle};
 }
@@ -158,7 +158,7 @@ test('trail areas time the drive to the nearest Forest Service trailhead in the 
   await second.getByRole('button', {name: 'Check drive time'}).click();
   await expect(second.locator('.kt-trail-area-drive')).toContainText('To Valley Loop trailhead: 25 min drive. 30 min or less.');
   expect(routed).toHaveLength(1);
-  expect(JSON.stringify(routed[0])).toContain('-119.572');
+  expect(routed[0].points).toEqual([[-119.573, 37.726], [-119.572, 37.727]]);
 });
 
 test('trail areas estimate climbing for the longest named trails from sampled USGS terrain', async ({page, context}) => {
@@ -232,4 +232,98 @@ test('a trail search from a zoomed-out town view moves in and covers a wider blo
   await expect(panel.locator('.kt-trail-area-choice')).toHaveCount(4);
   await expect(panel.locator('.kt-trail-area-status')).toContainText('Searched area: the four outlined cells');
   expect(await page.evaluate(() => map.getZoom())).toBeGreaterThanOrEqual(10);
+});
+
+for (const width of [960, 390]) {
+  test('trail popups can be read and closed at ' + width + 'px without another panel intercepting the click', async ({page, context}) => {
+    await page.setViewportSize({width, height:844});
+    const {toggle} = await openFixture(page, context);
+    await toggleLayer(page, toggle, false);
+    const panel = page.locator('.kt-trail-areas');
+    await panel.locator('.kt-trail-area-trail').click();
+    const popup = page.locator('.leaflet-popup');
+    await expect(popup.locator('h2')).toHaveText('Mapped Ridge Trail');
+    await popup.locator('h2').click({trial:true, timeout:4000});
+    await popup.locator('.leaflet-popup-close-button').click({timeout:4000});
+    await expect(panel).toBeVisible();
+    await panel.locator('.kt-trail-area-choice').filter({hasText:agency}).click();
+    await panel.locator('.kt-trail-area-cost').selectOption('free');
+    await panel.locator('.kt-trail-area-type').selectOption('dispersed');
+    await expect(panel.locator('.kt-trail-area-camp-name')).toHaveText(['Mapped Dispersed Site']);
+    await panel.locator('.kt-trail-area-radius').click({trial:true, timeout:4000});
+    expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await panel.locator('.kt-trail-area-close').click();
+    await expect(panel).toHaveCount(0);
+  });
+}
+
+test('Gunnison search stays put on repeat and follows a new map view after panning', async ({page, context}) => {
+  await page.setViewportSize({width:1728,height:1000});
+  const {toggle} = await openFixture(page, context);
+  await page.locator('#kt-expand-map').click();
+  await page.locator('#destination').fill('gunni');
+  await page.getByRole('button', {name:'Gunnison, CO · City'}).click();
+  await page.waitForFunction(() => map.getZoom() === 10 && !map._animatingZoom && !map._panAnim?._inProgress);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  const cells = panel.locator('.kt-trail-area-choice');
+  const read = async () => {
+    await expect(cells).toHaveCount(4);
+    return cells.evaluateAll(nodes => nodes.map(n => n.dataset.areaId));
+  };
+  const initial = await read();
+  await panel.locator('.kt-trail-area-search').click();
+  expect(await read()).toEqual(initial);
+  await page.evaluate(() => map.panBy([600,0], {animate:false}));
+  await panel.locator('.kt-trail-area-search').click();
+  expect(await read()).not.toEqual(initial);
+});
+
+test('trailhead marker and chooser center the radius on a listed point and route from camp to that point', async ({page, context}) => {
+  const routed = [];
+  await page.route('**/api/route.php', route => {
+    const {points} = route.request().postDataJSON();
+    routed.push(points);
+    return route.fulfill({json:{route:{
+      calculated_at:new Date().toISOString(), distance:2600, duration:600,
+      geometry:{type:'LineString', coordinates:points}, legs:[{distance:2600, duration:600}], leg_ends:[1]
+    }}});
+  });
+  const head = (id, name, lng, lat) => ({type:'Feature', properties:{OBJECTID:id, FET_NAME:name, FET_SUBTYPE:'Trail Head'},
+    geometry:{type:'Point', coordinates:[lng, lat]}});
+  await page.route('https://gis.blm.gov/**', route => route.fulfill({json:{features:[
+    head(8, 'Ridge West', -119.590, 37.710), head(9, 'Valley East', -119.572, 37.727)
+  ]}}));
+  await page.route('https://apps.fs.usda.gov/**', route => route.fulfill({json:{features:[]}}));
+  const edge = point('osm:node:4', 'West Edge Camp', 'free', 'dispersed', -119.614, 37.706);
+  const {toggle} = await openFixture(page, context, false, [...camps, edge]);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  const cell = panel.locator('.kt-trail-area-choice').filter({hasText:agency});
+  await expect(cell).toContainText('Listed trailheads: 2');
+  await cell.click();
+  await panel.locator('.kt-trail-area-radius').selectOption('2');
+  const names = panel.locator('.kt-trail-area-camp-name');
+  await expect(names).toHaveCount(2);
+  await panel.locator('summary').click();
+  await page.locator('#map .kt-trailhead-icon[title="Trailhead: Ridge West"]').click();
+  await page.getByRole('button',{name:'Find camps here'}).click();
+  await expect(panel.locator('.kt-trail-area-nearby h3')).toContainText('Ridge West');
+  await expect(names).toContainText(['West Edge Camp']);
+  const camp = panel.locator('.kt-trail-area-camps li').filter({hasText:'Mapped Dispersed Site'});
+  await camp.getByText('Check drive time').click();
+  await expect(camp.locator('.kt-trail-area-drive')).toContainText('Ridge West');
+  await panel.locator('.kt-trailhead-select').selectOption({label:'Valley East · BLM'});
+  await expect(names).toHaveCount(2);
+  await expect(panel.locator('.kt-trail-area-nearby h3')).toContainText('Valley East');
+  await camp.getByText('Check drive time').click();
+  await expect(camp.locator('.kt-trail-area-drive')).toContainText('Valley East');
+  expect(routed).toEqual([
+    [[-119.573,37.726],[-119.590,37.710]],
+    [[-119.573,37.726],[-119.572,37.727]]
+  ]);
+  expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await panel.getByText('All four cells').click();
+  await expect(panel.locator('.kt-trail-area-nearby')).toBeHidden();
+  await expect(panel.locator('.kt-trail-area-trails h3')).toContainText('searched area');
 });

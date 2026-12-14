@@ -10,7 +10,8 @@
 }
 /* One scroll area: the panel itself. The map corner limits its height. */
 .kt-trail-areas { position: relative; overflow: auto; overscroll-behavior: contain; }
-.kt-trail-areas summary { cursor: pointer; font-weight: 700; padding: 9px 84px 9px 12px; color: #205138; }
+.kt-trail-areas { scroll-padding-top: 50px; overflow-wrap: anywhere; }
+.kt-trail-areas summary { position: sticky; top: 0; z-index: 1; background: white; cursor: pointer; font-weight: 700; padding: 9px 84px 9px 12px; color: #205138; }
 .kt-trail-area-body { padding: 0 10px 10px; }
 .kt-trail-areas p, .kt-trail-areas h3 { margin: 6px 0; }
 .kt-trail-areas h3 { font-size: 14px; }
@@ -34,9 +35,19 @@
 .kt-trail-area-filters label { font-size: 12px; font-weight: 600; }
 .kt-trail-area-filters select { display: block; width: 100%; margin-top: 3px; padding: 3px; }
 .kt-trail-area-camps { margin: 0; padding: 0; list-style: none; }
-.kt-trail-area-camps li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid #e8ede8; }
+.kt-trail-area-camps li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid #e8ede8; }
 .kt-trail-area-camp-name { overflow-wrap: anywhere; }
 .kt-trail-area-camps li span { flex-shrink: 0; }
+.kt-trail-area-camps .kt-trail-area-drive { flex-basis: 100%; min-width: 0; }
+.kt-trail-area-drive:empty { display: none; }
+.kt-trail-jumps:not([hidden]) { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.kt-trailhead-select { display: block; box-sizing: border-box; width: 100%; margin: 4px 0; }
+.kt-trail-areas .kt-trail-jumps button, .kt-head-camps { background: #205138; color: white; border: 0; border-radius: 5px; min-height: 40px; padding: 6px 9px; cursor: pointer; }
+.kt-trailhead-icon.kt-chosen-head span { background: #13533b; outline: 3px solid #13533b; }
+.kt-trail-areas details[open] .kt-trail-short, .kt-trail-areas details:not([open]) .kt-trail-title { display: none; }
+.kt-trail-areas:has(details:not([open])) { width: fit-content; }
+.kt-trail-areas details:not([open]) summary { padding-right: 84px; }
+#map:has(.kt-trail-area-popup) .leaflet-control-container > :is(.leaflet-top,.leaflet-bottom) > :not(.leaflet-control-attribution) { visibility: hidden; }
 .kt-trail-area-more { margin-top: 5px; }
 #map .leaflet-top.leaflet-right:has(>.kt-trail-areas) { height: calc(100% - 20px); }
 #map .leaflet-top.leaflet-right>.kt-trail-areas { flex: 0 1 auto; overflow: auto; overscroll-behavior: contain; }
@@ -60,7 +71,7 @@
 .kt-trail-climb-list li { padding: 5px 0; border-bottom: 1px solid #e8eee9; }
 .kt-trail-climb-detail { display: block; font-size: .85em; }
 
-.kt-trail-areas .kt-trail-area-close { position: absolute; top: 4px; right: 6px; min-height: 30px; padding: 3px 10px; font-weight: 600; }
+.kt-trail-areas .kt-trail-area-close { position: sticky; float: right; top: 4px; margin-right: 6px; z-index: 2; min-height: 30px; padding: 3px 10px; font-weight: 600; }
 .kt-trail-area-intro { font-size: 12px; margin-top: 0; }
 .kt-trail-area-trails { margin: .5rem 0; padding-top: 4px; border-top: 1px solid #d3ded4; }
 .kt-trail-area-trail-list { margin: 0; padding: 0; list-style: none; border: 1px solid #e1e8e1; border-radius: 5px; }
