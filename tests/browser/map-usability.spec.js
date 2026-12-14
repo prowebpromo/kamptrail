@@ -121,3 +121,11 @@ test('closing a popup returns the map to where it was before the popup moved it'
   const after=await state();
   expect(after[1]).toBeCloseTo(moved[1],4);expect(after[0]).toBeCloseTo(moved[0],4);
 });
+
+test('a page opened at phone width and then widened keeps map tiles clipped, with no sideways scroll',async({page})=>{
+  await page.setViewportSize({width:360,height:844});
+  await ready(page);
+  await page.setViewportSize({width:1440,height:844});
+  expect(await page.locator('#map').evaluate(el=>getComputedStyle(el).position)).not.toBe('static');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
