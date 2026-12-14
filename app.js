@@ -63,18 +63,20 @@
   const expandButtons=[];
   function setExpanded(on){
     document.body.classList.toggle('kt-map-full',on);
-    for(const b of expandButtons){b.textContent=t(on?"Exit expanded map":"Expand map");b.setAttribute('aria-pressed',String(on));}
-    if(!on)document.getElementById('explore')?.scrollIntoView({block:'start'});
+    for(const b of expandButtons)b.textContent=t(on?"Exit expanded map":"Expand map");
+    // Content behind the expanded map leaves the tab order until the map is restored.
+    for(const node of document.querySelectorAll('body>.kt-home-section,body>.kt-site-feedback,body>.kt-legal-nav')){if(on){if(!node.inert){node.inert=true;node.dataset.ktInertByMap='1';}}else if(node.dataset.ktInertByMap){node.inert=false;delete node.dataset.ktInertByMap;}}
+    if(!on){document.getElementById('explore')?.scrollIntoView({block:'start'});expandTool?.focus({preventScroll:true});}
     resize();setTimeout(resize,60);
   }
   const expandTool=document.getElementById('kt-expand-map');
   if(expandTool){
     expandButtons.push(expandTool);
     const expandControl=L.control({position:'topleft'});
-    expandControl.onAdd=()=>{const box=L.DomUtil.create('div','kt-expand-control leaflet-control'),b=document.createElement('button');b.type='button';b.textContent=t("Expand map");b.setAttribute('aria-pressed','false');box.append(b);expandButtons.push(b);L.DomEvent.disableClickPropagation(box);return box;};
+    expandControl.onAdd=()=>{const box=L.DomUtil.create('div','kt-expand-control leaflet-control'),b=document.createElement('button');b.type='button';b.textContent=t("Expand map");box.append(b);expandButtons.push(b);L.DomEvent.disableClickPropagation(box);return box;};
     expandControl.addTo(map);
     for(const b of expandButtons)b.addEventListener('click',()=>setExpanded(!document.body.classList.contains('kt-map-full')));
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('kt-map-full')&&!document.querySelector('dialog[open]')&&!map._popup?.isOpen?.()&&document.getElementById('search-results').hidden&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||''))setExpanded(false);});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('kt-map-full')&&!document.querySelector('dialog[open]')&&!map._popup?.isOpen?.()&&document.getElementById('search-results').hidden&&!e.defaultPrevented&&!/^(SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||'')&&!document.activeElement?.closest?.('#kt-filter-panel,#kt-trip-drawer'))setExpanded(false);});
   }
 
   // Opening a popup can slide the map to fit it. Closing it slides the map back, unless you moved or zoomed in between.
@@ -83,7 +85,7 @@
   map.on('popupclose',()=>setTimeout(()=>{
     if(map._popup&&map.hasLayer(map._popup))return;
     const from=panFrom,to=panTo;panFrom=panTo=null;
-    if(!from||!to||map.getZoom()!==from.zoom)return;
+    if(!from||!to||map.getZoom()!==from.zoom||map._animatingZoom||map._panAnim?._inProgress)return;
     if(map.latLngToContainerPoint(to).distanceTo(map.latLngToContainerPoint(map.getCenter()))<3)map.panTo(from.center,{animate:true,duration:.25});
   },0));
 

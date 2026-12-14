@@ -25,7 +25,7 @@ Source: two rounds of written feedback from one beta tester (received by the own
 
 ## Limits
 - Trailheads come from two agency layers. Other agencies' trailheads, and any the two layers omit, are not shown. The panel says so.
-- Forest Service results are capped at 50 per search and BLM results at 50.
+- Forest Service results are capped at 50 per search and BLM results at 50. When a source hits its cap the panel says the list is incomplete.
 - USGS trail names are source text. Miles are the mapped part inside the searched area, not hike length. No difficulty is assigned.
 - Suggestions while typing cover cities, states and listings already loaded. The 8.8 MB national campsite name index still loads only when Search is pressed.
 - Spanish and French strings for this release were written without native review.
@@ -38,3 +38,6 @@ Source: two rounds of written feedback from one beta tester (received by the own
 - tests/browser/map-usability.spec.js (new): suggestions and pin, wide and expanded map with no sideways scroll, legends, popup position restore.
 
 Version 2.59.0, service worker cache `kt-v109`.
+
+## Independent review
+A reviewer that did not write the change read the diff. Fixed from its findings before merge: the taller map rule lost to an older, more specific rule, Escape did not leave the expanded map from the search box, content behind the expanded map stayed in the tab order, capped trailhead lists were not flagged on screen, a trailhead marker error could leave the panel stuck on "Checking", the popup restore could cancel a move already in progress, and focus was lost when the trail panel closed. No injection path was found.

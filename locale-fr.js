@@ -2,6 +2,7 @@
 (function (global) {
   'use strict';
   global.KampTrailI18nFr = {version:'2.59.0', messages:{
+  "A source returned only its first 50, so this list is incomplete. Zoom in and search a smaller area for the rest.": "Une source n’a renvoyé que ses 50 premiers résultats, la liste est donc incomplète. Zoomez et recherchez une zone plus petite pour voir le reste.",
   "A bigger map and clearer trail discovery": "Une carte plus grande et des sentiers plus clairs",
   "The map now uses wide screens and can expand to fill the window. Search suggests places as you type and pins the place you searched. Map legends can be closed. Closing a campsite popup returns the map to where it was. Trail-first discovery now draws named trails you can select, lists them, marks Forest Service and BLM trailheads, and covers the map area you search.": "La carte exploite désormais les grands écrans et peut s’agrandir pour remplir la fenêtre. La recherche propose des lieux pendant la saisie et place un repère sur le lieu recherché. Les légendes de la carte peuvent être fermées. Fermer la fiche d’un camping ramène la carte là où elle était. Explorer par sentier trace maintenant les sentiers nommés, que vous pouvez sélectionner, les liste, indique les départs de sentier du Service forestier et du BLM, et couvre la zone de carte recherchée.",
   "Expand map": "Agrandir la carte",

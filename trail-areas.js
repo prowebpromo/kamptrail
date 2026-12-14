@@ -44,7 +44,7 @@
     disclosure.open = true;
     const summary = element('summary', '', t('Trail-first discovery'));
     // Closing turns the layer off, so no bar is left on the map. It comes back from the map layers button.
-    const closePanel = button(t('Close'), () => map.removeLayer(layerGroup), 'kt-trail-area-close');
+    const closePanel = button(t('Close'), () => { map.removeLayer(layerGroup); document.querySelector('#map .leaflet-control-layers-toggle')?.focus({preventScroll:true}); }, 'kt-trail-area-close');
     closePanel.setAttribute('aria-label', t('Close trail-first discovery'));
     const body = element('div', 'kt-trail-area-body');
     const intro = element('p', 'kt-fine kt-trail-area-intro', t('Shows mapped hiking trails, listed trailheads and campgrounds for the area in the middle of the map. To check another area, move the map and search again.'));
@@ -183,6 +183,7 @@
     const driveTimes = new Map();
     let heads = [];
     let headsState = 'none';
+    let headsCut = false;
     let headsReady = Promise.resolve();
     let headRequest = null;
     const inside = (bounds, item) => item.lng >= bounds[0] && item.lng < bounds[2] && item.lat >= bounds[1] && item.lat < bounds[3];
@@ -194,6 +195,7 @@
       campRequest?.abort();
       headRequest?.abort();
       heads = [];
+      headsCut = false;
       headsState = 'none';
       headsReady = Promise.resolve();
       headsNote.textContent = '';
@@ -290,6 +292,7 @@
         : headsState === 'failed' ? t('Trailhead data unavailable right now.')
         : count ? t('Trailheads listed in the searched area: {count}. They are the TH markers on the map. Sources: Forest Service and BLM. Other trailheads may exist.', {count})
           + (headsState === 'partial' ? ' ' + t('One of the two trailhead sources did not answer.') : '')
+          + (headsCut ? ' ' + t('A source returned only its first 50, so this list is incomplete. Zoom in and search a smaller area for the rest.') : '')
         : headsState === 'partial' ? t('No trailheads returned. One of the two trailhead sources did not answer.')
         : headsState === 'ready' ? t('No trailheads listed here by the Forest Service or BLM. Trailheads can still exist. Check the Topo map and the land manager.') : '';
       if (!selected) { headsNote.textContent = ''; return; }
@@ -388,12 +391,13 @@
       const api = global.KampTrailAreaCamps;
       headsReady = (async () => {
         const answers = await Promise.allSettled([
-          api.trailheads(result.bounds, {signal:request.signal}).then(list => list.map(item => ({...item, agency:t('Forest Service')}))),
-          api.blmTrailheads(result.bounds, {signal:request.signal}).then(list => list.map(item => ({...item, agency:'BLM'})))
+          api.trailheads(result.bounds, {signal:request.signal}).then(list => Object.assign(list.map(item => ({...item, agency:t('Forest Service')})), {truncated:!!list.truncated})),
+          api.blmTrailheads(result.bounds, {signal:request.signal}).then(list => Object.assign(list.map(item => ({...item, agency:'BLM'})), {truncated:!!list.truncated}))
         ]);
         if (request.signal.aborted || closed || lastResult !== result) return;
         const good = answers.filter(answer => answer.status === 'fulfilled');
         heads = good.flatMap(answer => answer.value);
+        headsCut = good.some(answer => answer.value.truncated);
         headsState = !good.length ? 'failed' : good.length < answers.length ? 'partial' : 'ready';
         for (const item of heads) {
           const marker = L.marker([item.lat, item.lng], {
@@ -410,7 +414,11 @@
           marker.bindPopup(node, {maxWidth:260});
         }
         updateHeadNotes();
-      })();
+      })().catch(() => {
+        if (request.signal.aborted || closed || lastResult !== result) return;
+        headsState = 'failed';
+        updateHeadNotes();
+      });
     }
     for (const field of [radius, cost, type]) field.select.onchange = loadCamps;
 
