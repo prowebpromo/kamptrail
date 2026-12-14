@@ -1,4 +1,4 @@
-/* Compare mapped hiking segments first, then look for camps around a cell center. */
+/* Compare mapped trails, then find camps near a listed trailhead or cell center. */
 (function (global) {
   'use strict';
 
@@ -42,7 +42,8 @@
     const box = element('div', 'kt-trail-areas');
     const disclosure = element('details');
     disclosure.open = true;
-    const summary = element('summary', '', t('Trail-first discovery'));
+    const summary = element('summary');
+    summary.append(element('span', 'kt-trail-title', t('Trail-first discovery')), element('span', 'kt-trail-short', t('Trails')));
     // Closing turns the layer off, so no bar is left on the map. It comes back from the map layers button.
     const closePanel = button(t('Close'), () => { map.removeLayer(layerGroup); document.querySelector('#map .leaflet-control-layers-toggle')?.focus({preventScroll:true}); }, 'kt-trail-area-close');
     closePanel.setAttribute('aria-label', t('Close trail-first discovery'));
@@ -87,7 +88,29 @@
     const trailList = element('ol', 'kt-trail-area-trail-list');
     const blockHeads = element('p', 'kt-trail-area-block-heads');
     blockHeads.setAttribute('role', 'status');
-    trailSection.append(trailHeading, trailNote, trailList, blockHeads);
+    trailSection.append(trailHeading, trailNote, trailList);
+    const headPicker = selectField(t('Find camps near a trailhead'), 'kt-trailhead-select', [], '');
+    headPicker.label.hidden = true;
+    // Scroll this control alone. Scrolling the whole document would move the map out of view.
+    function reveal(section) {
+      disclosure.open = true;
+      const heading = section.querySelector('h3');
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+      box.scrollTop += section.getBoundingClientRect().top - summary.getBoundingClientRect().bottom - 6;
+    }
+    const jumpCamps = button(t('Nearby campgrounds'), () => reveal(campSection));
+    const changeOrigin = button(t('Change search point'), () => {
+      box.scrollTop += grid.getBoundingClientRect().top - summary.getBoundingClientRect().bottom - 6;
+      const target = headPicker.label.hidden ? grid.querySelector('[aria-pressed=true]') : headPicker.select;
+      target?.focus({preventScroll:true});
+      if (!headPicker.label.hidden) box.scrollTop += headPicker.label.getBoundingClientRect().top - summary.getBoundingClientRect().bottom - 6;
+    });
+    const jumpTrails = button(t('Named trails'), () => reveal(trailSection));
+    const reset = button(t('All four cells'), () => choose(null));
+    const shortcuts = element('div', 'kt-trail-jumps');
+    shortcuts.append(jumpTrails, jumpCamps, reset);
+    shortcuts.hidden = true;
 
     const climb = element('section', 'kt-trail-area-climb');
     climb.hidden = true;
@@ -159,10 +182,10 @@
     const more = button(t('Show more campgrounds'), () => appendCamps(), 'kt-trail-area-more');
     const retry = button(t('Retry campground search'), loadCamps);
     more.hidden = retry.hidden = true;
-    campSection.append(campHeading, centerNote, headsNote, filters, campStatus, camps, more, retry);
-    body.append(intro, search, status, places, days.label, summary2, grid, trailSection, climb, rating, sourceLine, campSection);
+    campSection.append(campHeading, centerNote, headsNote, changeOrigin, filters, campStatus, camps, more, retry);
+    body.append(intro, search, status, places, days.label, summary2, grid, shortcuts, blockHeads, headPicker.label, trailSection, climb, rating, sourceLine, campSection);
     disclosure.append(summary, body);
-    box.append(disclosure, closePanel);
+    box.append(closePanel, disclosure);
     L.DomEvent.disableClickPropagation(box);
     L.DomEvent.disableScrollPropagation(box);
     const control = L.control({position:'topright'});
@@ -174,6 +197,9 @@
     const lines = new Map();
     let activeLine = null;
     let selected = null;
+    let selectedHead = null;
+    let fittedSearch = null;
+    const headMarkers = new Map();
     let areaRequest;
     let campRequest;
     let matches = [];
@@ -200,7 +226,10 @@
       headsReady = Promise.resolve();
       headsNote.textContent = '';
       blockHeads.textContent = '';
-      selected = null;
+      selected = selectedHead = null;
+      headMarkers.clear();
+      headPicker.label.hidden = shortcuts.hidden = true;
+      headPicker.select.replaceChildren();
       matches = [];
       shown = 0;
       campSection.hidden = true;
@@ -228,10 +257,11 @@
       if (!lastResult) return;
       const wanted = Number(days.select.value);
       const total = lastResult.namedTrails;
-      summary2.textContent = (total >= wanted
-        ? t('Different named trails in this search: {count}. That covers {days} hiking days at one trail a day.', {count:total, days:wanted})
-        : t('Different named trails in this search: {count}. That is fewer than {days} hiking days. Unnamed segments may still hold more hikes.', {count:total, days:wanted}))
-        + ' ' + t('A trail that crosses cells is counted in each cell, so the cell counts can add up to more.');
+      summary2.textContent = t('Different named trails in this search: {count}.', {count:total})
+        + ' ' + t('Each cell counts the trail names that cross it. The total counts each name once. A trail can cross a cell without a trailhead there.')
+        + ' ' + (total < wanted
+          ? t('At one name per day, this is fewer than {days} hiking days. Check access and route length.', {days:wanted})
+          : t('Planning {days} days? Check access and route length before counting a name as a hike.', {days:wanted}));
       for (const [id, choice] of choices) {
         const area = lastResult.areas.find(item => item.id === id);
         choice.trails.textContent = area.namedTrails === 1 ? t('1 named trail') : t('{count} named trails', {count:area.namedTrails});
@@ -288,6 +318,20 @@
     }
     function updateHeadNotes() {
       const count = heads.length;
+      const available = headsState === 'ready' || headsState === 'partial';
+      for (const area of lastResult.areas) {
+        const label = choices.get(area.id).node.querySelector('.kt-trail-head-count');
+        label.textContent = available ? t('Listed trailheads: {count}', {count:cellHeads(area).length}) : '';
+      }
+      // List the points actually inside the selected cell, independent of crossing trail lines.
+      const options = selected ? cellHeads(selected) : heads;
+      headPicker.label.hidden = !available || !options.length;
+      headPicker.select.replaceChildren(new Option(selected ? t('Use cell center') : t('Choose a trailhead'), ''));
+      for (const item of options) {
+        const opt = new Option(item.name + ' · ' + item.agency, String(heads.indexOf(item)));
+        opt.selected = item === selectedHead;
+        headPicker.select.append(opt);
+      }
       blockHeads.textContent = headsState === 'loading' ? t('Checking Forest Service and BLM trailheads…')
         : headsState === 'failed' ? t('Trailhead data unavailable right now.')
         : count ? t('Trailheads listed in the searched area: {count}. They are the TH markers on the map. Sources: Forest Service and BLM. Other trailheads may exist.', {count})
@@ -296,6 +340,10 @@
         : headsState === 'partial' ? t('No trailheads returned. One of the two trailhead sources did not answer.')
         : headsState === 'ready' ? t('No trailheads listed here by the Forest Service or BLM. Trailheads can still exist. Check the Topo map and the land manager.') : '';
       if (!selected) { headsNote.textContent = ''; return; }
+      if (selectedHead) {
+        headsNote.textContent = t('Listed by {agency}. Confirm which trails you can reach here with the land manager.', {agency:selectedHead.agency});
+        return;
+      }
       const inCell = cellHeads(selected).length;
       headsNote.textContent = headsState === 'loading' ? t('Checking Forest Service and BLM trailheads…')
         : headsState === 'failed' ? t('Trailhead data unavailable. Drive times go to the cell center.')
@@ -317,7 +365,8 @@
         item.append(link, element('span', '', t('{miles} mi', {miles:camp.miles.toFixed(1)})));
         const drive = element('span', 'kt-trail-area-drive');
         drive.setAttribute('role', 'status');
-        const key = selected.id + '|' + camp.id;
+        const origin = selectedHead;
+        const key = JSON.stringify([selected.id, origin?.lng, origin?.lat, camp.id]);
         const show = (minutes, head) => {
           drive.dataset.band = minutes <= 30 ? 'near' : minutes <= 45 ? 'ok' : 'far';
           const band = minutes <= 30 ? t('{minutes} min drive. 30 min or less.', {minutes})
@@ -330,19 +379,19 @@
           const area = selected;
           try {
             await headsReady;
-            if (closed || selected !== area) return;
+            if (closed || selected !== area || selectedHead !== origin) return;
             // Route to the trailhead nearest this campground in a straight line. Fall back to the cell center.
-            const head = cellHeads(area).reduce((best, h) => {
+            const head = origin || cellHeads(area).reduce((best, h) => {
               const miles = global.KampTrailRoutes.miles([camp.lng, camp.lat], [h.lng, h.lat]);
               return !best || miles < best.miles ? {...h, miles} : best;
             }, null);
             const target = head ? [head.lng, head.lat] : area.center;
             // A campground at the target needs no route, and the router rejects identical points.
             const same = camp.lng === target[0] && camp.lat === target[1];
-            const route = same ? {duration: 0} : await global.KampTrailRoutes.calculate([target, [camp.lng, camp.lat]]);
+            const route = same ? {duration: 0} : await global.KampTrailRoutes.calculate([[camp.lng, camp.lat], target]);
             const minutes = Math.max(1, Math.round(route.duration / 60));
             driveTimes.set(key, {minutes, head:head?.name || ''});
-            if (!closed && selected === area) { show(minutes, head?.name || ''); check.remove(); }
+            if (!closed && selected === area && selectedHead === origin) { show(minutes, head?.name || ''); check.remove(); }
           } catch (error) {
             drive.textContent = error?.message || t('Drive time unavailable.');
             check.disabled = false;
@@ -366,7 +415,8 @@
       retry.hidden = more.hidden = true;
       campStatus.textContent = t('Finding nearby campgrounds…');
       try {
-        const result = await global.KampTrailAreaCamps.nearby(selected.center, miles, {
+        const center = selectedHead ? [selectedHead.lng, selectedHead.lat] : selected.center;
+        const result = await global.KampTrailAreaCamps.nearby(center, miles, {
           cost:cost.select.value, type:type.select.value
         }, {signal:request.signal});
         if (request.signal.aborted || closed) return;
@@ -396,7 +446,7 @@
         ]);
         if (request.signal.aborted || closed || lastResult !== result) return;
         const good = answers.filter(answer => answer.status === 'fulfilled');
-        heads = good.flatMap(answer => answer.value);
+        heads = good.flatMap(answer => answer.value).sort((a,b) => a.name.localeCompare(b.name));
         headsCut = good.some(answer => answer.value.truncated);
         headsState = !good.length ? 'failed' : good.length < answers.length ? 'partial' : 'ready';
         for (const item of heads) {
@@ -411,7 +461,12 @@
             element('p', '', pointLabel([item.lng, item.lat])),
             element('p', 'kt-fine', t('Names are shown as the agency entered them. Confirm parking, access and closures with the land manager.'))
           );
+          node.append(button(t('Find camps here'), () => {
+            map.closePopup();
+            selectHead(item);
+          }, 'kt-head-camps'));
           marker.bindPopup(node, {maxWidth:260});
+          headMarkers.set(item, marker);
         }
         updateHeadNotes();
       })().catch(() => {
@@ -422,20 +477,45 @@
     }
     for (const field of [radius, cost, type]) field.select.onchange = loadCamps;
 
-    function choose(area) {
-      if (closed || selected?.id === area.id) return;
+    function selectHead(item) {
+      const area = item ? lastResult.areas.find(a => inside(a.bounds, item)) : selected;
+      if (!area) return;
+      choose(area, item);
+      reveal(campSection);
+    }
+    headPicker.select.onchange = () => selectHead(headPicker.select.value === '' ? null : heads[Number(headPicker.select.value)]);
+
+    function choose(area, head = null) {
+      if (closed) return;
       selected = area;
+      selectedHead = head;
+      for (const [item, marker] of headMarkers) {
+        marker.getElement()?.classList.toggle('kt-chosen-head', item === head);
+        marker.setZIndexOffset(item === head ? 1000 : 500);
+      }
+      shortcuts.hidden = !area;
       for (const [id, choice] of choices) {
-        const active = id === area.id;
+        const active = id === area?.id;
         choice.node.setAttribute('aria-pressed', String(active));
         shapes.get(id).setStyle({
           color:active ? '#13533b' : '#466952', weight:active ? 4 : 2, dashArray:active ? null : '5 4'
         });
       }
+      if (!area) {
+        campRequest?.abort();
+        campSection.hidden = climb.hidden = true;
+        climbRun++;
+        renderTrails();
+        updateHeadNotes();
+        box.scrollTop = 0;
+        return;
+      }
       shapes.get(area.id).bringToFront();
       for (const line of lines.values()) line.bringToFront();
-      campHeading.textContent = t('Campgrounds near the {cell} cell', {cell:choices.get(area.id).name});
-      centerNote.textContent = t('Straight-line miles from cell center ({point}). Drive times are car routes to a listed trailhead in the cell when there is one, otherwise to the cell center.', {point:pointLabel(area.center)});
+      campHeading.textContent = head ? t('Campgrounds near {name}', {name:head.name}) : t('Campgrounds near the {cell} cell', {cell:choices.get(area.id).name});
+      centerNote.textContent = head
+        ? t('Distances are straight-line miles from this trailhead ({point}). Drive times go from each campground to this trailhead.', {point:pointLabel([head.lng, head.lat])})
+        : t('Straight-line miles from cell center ({point}). Drive times are car routes to a listed trailhead in the cell when there is one, otherwise to the cell center.', {point:pointLabel(area.center)});
       campSection.hidden = false;
       climbRun++;
       climbList.replaceChildren();
@@ -445,6 +525,11 @@
       renderTrails();
       updateHeadNotes();
       loadCamps();
+      if (!head) {
+        disclosure.open = true;
+        jumpTrails.focus({preventScroll:true});
+        box.scrollTop += shortcuts.getBoundingClientRect().top - summary.getBoundingClientRect().bottom - 6;
+      }
     }
     function render(result) {
       // Match card positions to the geographic grid, so a selection is easy to find on the map.
@@ -465,6 +550,7 @@
           element('span', 'kt-trail-segments', area.segmentCount === 1 ? t('1 mapped segment')
             : t('{count} mapped segments', {count:area.segmentCount})),
           element('span', 'kt-trail-named'),
+          element('span', 'kt-trail-head-count'),
           element('span', 'kt-trail-miles', t('{miles} mapped mi', {miles:area.miles.toFixed(1)})),
           element('span', 'kt-trail-agencies', t('Publishers: {agencies}', {agencies}))
         );
@@ -530,11 +616,15 @@
       // A town search lands zoomed out. Move in far enough to draw trails before searching.
       if (map.getZoom() < 10) map.setView(map.getCenter(), 11, {animate:false});
       const center = map.wrapLatLng(map.getCenter());
-      const point = [center.lng, center.lat];
+      // fitBounds offsets the center to leave space for the panel. Repeating a search
+      // on that exact view must not shift the grid or change the original search size.
+      const repeat = fittedSearch && map.getZoom() === fittedSearch.zoom &&
+        map.project(center).distanceTo(map.project(fittedSearch.center)) < 2;
+      const point = repeat ? fittedSearch.point : [center.lng, center.lat];
       const view = map.getBounds();
       const span = Math.min(view.getEast() - view.getWest(), (view.getNorth() - view.getSouth()) * 1.3);
       // Cover the map view: the smallest block that roughly fills it, up to 0.4 degrees a side.
-      let size = span <= 0.25 ? 1 : span <= 0.5 ? 2 : 4;
+      let size = repeat ? fittedSearch.size : span <= 0.25 ? 1 : span <= 0.5 ? 2 : 4;
       const request = new AbortController();
       areaRequest = request;
       status.textContent = t('Checking USGS hiking segments…');
@@ -551,7 +641,10 @@
             status.textContent = t('Many trails here. Searching a smaller area…');
           }
         }
-        if (!request.signal.aborted && !closed) render(result);
+        if (!request.signal.aborted && !closed) {
+          render(result);
+          fittedSearch = {point, size, zoom:map.getZoom(), center:map.wrapLatLng(map.getCenter())};
+        }
       } catch (error) {
         if (request.signal.aborted || closed) return;
         clearResults();
