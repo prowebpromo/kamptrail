@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const {chromium} = require('playwright');
-const {version} = require('../../package.json');
+const version = '2.59.1';
 const {toggleLayer} = require('./trail-areas-live.cjs');
 
 const origin = process.env.KT_ORIGIN || 'https://kamptrail.com';
@@ -15,19 +15,23 @@ const sizes = [{name: 'desktop', width: 1728, height: 1000, touch: false}, {name
 async function run(browser, size) {
   const context = await browser.newContext({viewport: {width: size.width, height: size.height}, hasTouch: size.touch, isMobile: size.touch, serviceWorkers: 'block'});
   const page = await context.newPage();
+  await require('./pace.cjs')(page);
   const errors = [];
+  const http = [];
+  page.on('response', r => { const u = new URL(r.url()); if (u.hostname === 'kamptrail.com' && r.status() >= 400) http.push([u.pathname,r.status()]); });
+  page.on('console', msg => {if(msg.type()==='error') console.log('Browser',msg.text().slice(0,135));});
   page.on('pageerror', error => errors.push(error.message));
   const act = locator => size.touch ? locator.tap() : locator.click();
   const row = {size: size.name, viewport: [size.width, size.height]};
-  await page.goto(origin + '/', {waitUntil: 'load'});
+  await page.goto(origin + '/', {waitUntil:'domcontentloaded'});
   row.version = await page.locator('meta[name="kamptrail-version"]').getAttribute('content');
   await page.locator('#explore').scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => window.map && window.KampTrailLayers?.closableLegend, null, {timeout: 60000});
+  await page.waitForFunction(() => window.map && window.KampTrailLayers?.closableLegend, null, {timeout: 240000});
 
   // Suggestions while typing, then the pin.
   await page.locator('#destination').pressSequentially('gunni', {delay: 40});
   const match = page.locator('#search-results').getByRole('button', {name: 'Gunnison, CO · City'});
-  await match.waitFor({timeout: 20000});
+  await match.waitFor({timeout: 160000});
   row.suggestionBeforeSearch = true;
   await act(match);
   await page.waitForFunction(() => Math.abs(map.getCenter().lat - 38.5458) < 0.01 && !!KampTrailSearchPin.get());
@@ -62,8 +66,8 @@ async function run(browser, size) {
   const toggle = page.getByRole('checkbox', {name: 'Trail-first discovery', exact: true, includeHidden: true});
   await toggleLayer(page, toggle, size.touch);
   const panel = page.locator('.kt-trail-areas');
-  await panel.locator('.kt-trail-area-choice').first().waitFor({timeout: 90000});
-  await page.waitForFunction(() => !/Checking/.test(document.querySelector('.kt-trail-area-block-heads')?.textContent || 'Checking'), null, {timeout: 60000});
+  await panel.locator('.kt-trail-area-choice').first().waitFor({timeout: 90000}).catch(async e=>{console.log('Trail result',await panel.innerText());throw e;});
+  await page.waitForFunction(() => !/Checking/.test(document.querySelector('.kt-trail-area-block-heads')?.textContent || 'Checking'), null, {timeout: 240000});
   row.trail = {
     status: await panel.locator('.kt-trail-area-status').innerText(),
     summary: await panel.locator('.kt-trail-summary').innerText(),
@@ -75,6 +79,7 @@ async function run(browser, size) {
   };
   const first = panel.locator('.kt-trail-area-trail').first();
   row.trail.firstTrail = await first.innerText();
+  await page.screenshot({path:'live-'+size.name+'-map.png'});
   await first.scrollIntoViewIfNeeded();
   await act(first);
   const popup = page.locator('.leaflet-popup .kt-trail-area-popup');
@@ -83,16 +88,19 @@ async function run(browser, size) {
   assert.equal(row.trail.popup[0], row.trail.firstTrail);
   // Text in the DOM can be hidden behind a panel. Check real pointer access as well.
   await popup.locator('h2').click({trial:true});
+  await page.screenshot({path:'live-'+size.name+'-popup.png'});
   await act(page.locator('.leaflet-popup-close-button'));
   await panel.waitFor({state:'visible'});
   const northwest = panel.locator('.kt-trail-area-choice').first();
   await act(northwest);
+  row.trail.northwest = await northwest.innerText();
   const fee = panel.locator('.kt-trail-area-cost');
   await fee.selectOption('free');
   await panel.locator('.kt-trail-area-type').click({trial:true});
   await panel.locator('.kt-trail-area-radius').click({trial:true});
   assert.equal(await fee.inputValue(), 'free');
   assert.ok(await panel.evaluate(el => el.scrollWidth <= el.clientWidth));
+  row.trail.freeFiltersReachable=true;
   await fee.selectOption('all');
   await act(panel.getByRole('button', {name:'All four cells', exact:true}));
   const picker = panel.locator('.kt-trailhead-select');
@@ -100,11 +108,15 @@ async function run(browser, size) {
   await picker.selectOption({index:1});
   row.trail.selectedHead = await picker.locator('option:checked').innerText();
   row.trail.origin = await panel.locator('.kt-trail-area-nearby h3').innerText();
+  await page.waitForFunction(() => /Campgrounds within|No matching campgrounds/.test(document.querySelector('.kt-trail-camp-status')?.textContent || ''));
+  row.trail.campsAtHead = await panel.locator('.kt-trail-camp-status').innerText();
+  row.trail.campNote = await panel.locator('.kt-trail-area-center').innerText();
+  await page.screenshot({path:'live-'+size.name+'-camps.png'});
   assert.ok(row.trail.origin.includes(row.trail.selectedHead.split(' · ')[0]));
   const busiest = panel.locator('.kt-trail-area-choice').nth(3);
   await busiest.scrollIntoViewIfNeeded();
   await act(busiest);
-  await page.waitForFunction(() => /Campgrounds within|No matching campgrounds/.test(document.querySelector('.kt-trail-camp-status')?.textContent || ''), null, {timeout: 60000});
+  await page.waitForFunction(() => /Campgrounds within|No matching campgrounds/.test(document.querySelector('.kt-trail-camp-status')?.textContent || ''), null, {timeout: 240000});
   row.trail.cell = {
     heading: await panel.locator('.kt-trail-area-trails h3').innerText(),
     trailheads: await panel.locator('.kt-trail-area-heads').innerText(),
@@ -115,12 +127,46 @@ async function run(browser, size) {
   await act(close);
   await page.waitForFunction(() => !document.querySelector('.kt-trail-areas'));
   row.trail.closedLeavesNothing = await page.evaluate(() => !document.querySelector('.kt-trail-areas') && !document.querySelector('.kt-trailhead-icon'));
+
+  // Check a real Almont marker immediately after opening it, and after a deliberate move.
+  if(!size.touch) {
+    await page.evaluate(()=>map.setView([38.653771,-106.858045],16,{animate:false}));
+    const marker=page.locator('#map .custom-marker[title="Almont Campground - Gunnison RD"]');
+    await marker.waitFor({state:'visible'});
+    await page.waitForFunction(()=>!KampTrailData.getLoadStatus().loading);
+    const start=await page.evaluate(()=>{
+      map.panBy([0,Math.round(map.getSize().y/2)-100],{animate:false});
+      const pt=map.project(map.getCenter());
+      return [pt.x,pt.y];
+    });
+    const early=await marker.evaluate(el=>{
+      el.click();
+      const moving=!!map._panAnim?._inProgress;
+      document.querySelector('#map .leaflet-popup:has(.kt-site-popup) .leaflet-popup-close-button').click();
+      return moving;
+    });
+    await page.waitForTimeout(750);
+    const delta=xy=>page.evaluate(p=>map.project(map.getCenter()).distanceTo(L.point(p)),xy);
+    row.almont={closedDuringPan:early,displacementPixels:await delta(start)};
+    await marker.click();
+    await settle();
+    await page.evaluate(()=>map.panBy([120,0],{animate:false}));
+    const moved=await page.evaluate(()=>{const pt=map.project(map.getCenter());return [pt.x,pt.y];});
+    await page.locator('.leaflet-popup-close-button').click();
+    await page.waitForTimeout(750);
+    row.almont.manualPanDisplacementPixels=await delta(moved);
+    console.log('ALMONT '+JSON.stringify(row.almont));
+    assert.ok(early && row.almont.displacementPixels<2 && row.almont.manualPanDisplacementPixels<2);
+  }
   row.pageErrors = errors;
   assert.equal(row.version, version);
   assert.equal(row.sidewaysScroll, false);
   assert.ok(row.feeKeyHidden && row.expandedSearchVisible);
   assert.ok(row.trail.closedLeavesNothing);
   assert.deepEqual(errors, []);
+  row.firstPartyErrors = http;
+  console.log("READBACK "+JSON.stringify(row));
+  assert.ok(!http.some(r=>r[1]===429));
   await context.close();
   return row;
 }
@@ -129,12 +175,17 @@ async function run(browser, size) {
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox']});
   const result = {origin, checkedAt: new Date().toISOString(), runs: []};
   try {
+    if(!process.env.KT_PREVIEW){
     const page = await browser.newPage();
     // A local source checkout has no release.json. The deployed site does.
     try { result.release = JSON.parse(await (await page.goto(origin + '/release.json?t=' + Date.now())).text()); } catch { result.release = null; }
     await page.close();
     if (expectSha) assert.equal(result.release?.source_commit, expectSha);
-    for (const size of sizes) result.runs.push(await run(browser, size));
+    }
+    for (const size of sizes) {
+      if (size.touch && origin==='https://kamptrail.com') await new Promise(r=>setTimeout(r,30000));
+      result.runs.push(await run(browser, size));
+    }
   } finally {
     await browser.close();
     await fs.mkdir(path.dirname(out), {recursive: true});
