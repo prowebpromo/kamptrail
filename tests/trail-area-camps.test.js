@@ -88,3 +88,29 @@ test('trailheads keep valid Forest Service points inside the cell, dedupe, and r
   await assert.rejects(trailheads(bounds, {fetcher: async () => ({ok: false})}));
   await assert.rejects(trailheads([1, 2], {fetcher: reply({features: []})}));
 });
+
+test('BLM trailheads keep only Trail Head points inside the area, trim names, dedupe, and reject bad responses', async () => {
+  const {blmTrailheads} = require('../trail-area-camps.js');
+  const bounds = [-107, 38.4, -106.8, 38.6];
+  const point = (id, name, subtype, lng, lat) => ({type: 'Feature', properties: {OBJECTID: id, FET_NAME: name, FET_SUBTYPE: subtype},
+    geometry: {type: 'Point', coordinates: [lng, lat]}});
+  let asked;
+  const reply = payload => async url => { asked = new URL(url); return {ok: true, text: async () => JSON.stringify(payload)}; };
+  const heads = await blmTrailheads(bounds, {fetcher: reply({features: [
+    point(1, ' Hartman Rocks Base Area ', 'Trail Head', -106.94, 38.5),
+    point(1, 'Hartman Rocks Base Area', 'Trail Head', -106.94, 38.5),
+    point(2, 'Top of Kill Hill', 'Access Point', -106.95, 38.5),
+    point(3, 'Outside', 'Trail Head', -105, 38.5),
+    point(4, '', 'Trail Head', -106.9, 38.5)
+  ]})});
+  assert.deepEqual([...heads], [{id: 'blm:1', name: 'Hartman Rocks Base Area', lng: -106.94, lat: 38.5}]);
+  assert.equal(heads.truncated, undefined);
+  const cut = await blmTrailheads(bounds, {fetcher: reply({exceededTransferLimit: true, features: [point(9, 'Gate', 'Trail Head', -106.9, 38.5)]})});
+  assert.equal(cut.truncated, true);
+  assert.equal(asked.hostname, 'gis.blm.gov');
+  assert.equal(asked.searchParams.get('where'), "FET_SUBTYPE='Trail Head'");
+  assert.equal(asked.searchParams.get('geometry'), bounds.join(','));
+  await assert.rejects(blmTrailheads(bounds, {fetcher: reply({error: {code: 500}})}));
+  await assert.rejects(blmTrailheads(bounds, {fetcher: async () => ({ok: false})}));
+  await assert.rejects(blmTrailheads([1, 2], {fetcher: reply({features: []})}));
+});

@@ -8,8 +8,9 @@
   box-shadow: 0 2px 8px #182f2626;
   font: 13px/1.4 system-ui, sans-serif;
 }
-.kt-trail-areas details { max-height: min(66vh, 620px); overflow: auto; overscroll-behavior: contain; }
-.kt-trail-areas summary { cursor: pointer; font-weight: 700; padding: 9px 12px; color: #205138; }
+/* One scroll area: the panel itself. The map corner limits its height. */
+.kt-trail-areas { position: relative; overflow: auto; overscroll-behavior: contain; }
+.kt-trail-areas summary { cursor: pointer; font-weight: 700; padding: 9px 84px 9px 12px; color: #205138; }
 .kt-trail-area-body { padding: 0 10px 10px; }
 .kt-trail-areas p, .kt-trail-areas h3 { margin: 6px 0; }
 .kt-trail-areas h3 { font-size: 14px; }
@@ -42,7 +43,6 @@
 #map .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded)>.kt-trail-areas { display: none; }
 @media (max-width:760px) {
   .kt-trail-areas { width: min(278px, calc(100vw - 60px)); }
-  .kt-trail-areas details { max-height: min(48vh, 440px); }
   .kt-trail-areas button, .kt-trail-areas select, .kt-trail-areas summary { min-height: 40px; box-sizing: border-box; }
   .kt-trail-area-camps li { min-height: 34px; }
 }
@@ -59,3 +59,19 @@
 .kt-trail-climb-list { margin: .25rem 0 0; padding: 0; list-style: none; }
 .kt-trail-climb-list li { padding: 5px 0; border-bottom: 1px solid #e8eee9; }
 .kt-trail-climb-detail { display: block; font-size: .85em; }
+
+.kt-trail-areas .kt-trail-area-close { position: absolute; top: 4px; right: 6px; min-height: 30px; padding: 3px 10px; font-weight: 600; }
+.kt-trail-area-intro { font-size: 12px; margin-top: 0; }
+.kt-trail-area-trails { margin: .5rem 0; padding-top: 4px; border-top: 1px solid #d3ded4; }
+.kt-trail-area-trail-list { margin: 0; padding: 0; list-style: none; border: 1px solid #e1e8e1; border-radius: 5px; }
+.kt-trail-area-trail-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 3px 6px; border-bottom: 1px solid #e8ede8; }
+.kt-trail-area-trail-list li:last-child { border-bottom: 0; }
+.kt-trail-areas .kt-trail-area-trail { border: 0; padding: 4px 2px; text-align: left; text-decoration: underline; color: #4b2079; overflow-wrap: anywhere; min-height: 32px; }
+.kt-trail-area-trail-list li span { flex-shrink: 0; font-size: 12px; }
+.kt-trail-area-block-heads { font-size: 12px; }
+.kt-trailhead-icon { background: none; border: 0; }
+.kt-trailhead-icon span { display: block; width: 30px; height: 22px; border-radius: 5px; background: #7a4a00; color: #fff; border: 2px solid #fff; box-shadow: 0 1px 5px #0007; font: 700 11px/18px system-ui, sans-serif; text-align: center; box-sizing: border-box; }
+.kt-trail-area-popup { max-width: 260px; overflow-wrap: anywhere; }
+.kt-trail-area-popup h2 { font-size: 15px; margin: 0 0 6px; }
+.kt-trail-area-popup p { margin: 4px 0; font-size: 12px; line-height: 1.45; }
+#map .leaflet-top.leaflet-right:has(>.kt-trail-areas)>:is(.kt-off,.leaflet-control-layers) { flex-shrink: 0; }
