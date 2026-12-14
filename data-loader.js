@@ -609,13 +609,16 @@
       const marker=L.marker([lat,lng],{icon,title:p.name}).bindPopup(popup(site),popupOptions());
       // Keep live controls intact while open, then render any deferred evidence
       // from the latest record before this marker is opened again.
-      // Leaflet fires popupclose before detaching the overlay. Updating its content
-      // synchronously here starts another automatic pan for a closing popup.
-      marker.on('popupclose',()=>queueMicrotask(()=>{
-        if(marker.isPopupOpen?.())return;
+      // Leaflet still has the closing popup on the map. Refresh its content now
+      // for immediate reopen, but don't let this update start a second pan.
+      marker.on('popupclose',event=>{
         const current=api.getCampsiteById(id);
-        if(current)marker.setPopupContent(popup(current));
-      }));
+        if(!current)return;
+        const options=event.popup?.options,autoPan=options?.autoPan;
+        if(options)options.autoPan=false;
+        try{marker.setPopupContent(popup(current));}
+        finally{if(options)options.autoPan=autoPan;}
+      });
       marker.kamptrailId=id;state.markers.set(id,marker);additions.push(marker);
     }
     // Adding markers re-clusters nearby ones, which would close an open popup and lose what the camper
