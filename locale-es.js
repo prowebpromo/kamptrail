@@ -1,5 +1,6 @@
 /* Optional Spanish UI catalogue. */
 (function(global){'use strict';global.KampTrailI18nEs={version:'2.59.0',messages:{
+  "A source returned only its first 50, so this list is incomplete. Zoom in and search a smaller area for the rest.": "Una fuente devolvió solo sus primeros 50, así que esta lista está incompleta. Acerca el mapa y busca una zona más pequeña para ver el resto.",
   "A bigger map and clearer trail discovery": "Un mapa más grande y senderos más claros",
   "The map now uses wide screens and can expand to fill the window. Search suggests places as you type and pins the place you searched. Map legends can be closed. Closing a campsite popup returns the map to where it was. Trail-first discovery now draws named trails you can select, lists them, marks Forest Service and BLM trailheads, and covers the map area you search.": "El mapa ahora aprovecha las pantallas anchas y puede ampliarse para llenar la ventana. La búsqueda sugiere lugares mientras escribes y marca el lugar buscado. Las leyendas del mapa se pueden cerrar. Al cerrar la ficha de un campamento, el mapa vuelve a donde estaba. Explorar por senderos ahora dibuja senderos con nombre que puedes elegir, los lista, marca inicios de sendero del Servicio Forestal y del BLM, y cubre la zona del mapa que buscas.",
   "Expand map": "Ampliar mapa",

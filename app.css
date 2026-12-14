@@ -563,7 +563,7 @@ body{height:auto;min-height:100%;padding:18px 16px 0;background:#eaf0e7}
 html{overflow-x:hidden}
 @media(min-width:761px){
   #app{max-width:1600px;grid-template-rows:auto auto auto auto auto minmax(560px,min(920px,80dvh)) auto}
-  .kt-workspace main{height:80dvh;max-height:920px}
+  #app main{height:clamp(560px,80dvh,920px)}
 }
 #kt-expand-map{white-space:nowrap}
 body.kt-map-full{overflow:hidden}

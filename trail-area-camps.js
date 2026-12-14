@@ -92,6 +92,8 @@
       seen.add(id);
       heads.push({id, name, lng, lat});
     }
+    // The service cut the list at its record limit. Callers say so on screen.
+    if (payload.exceededTransferLimit === true || payload.properties?.exceededTransferLimit === true || payload.features.length >= MAX_TRAILHEADS) heads.truncated = true;
     return heads;
   }
 
@@ -125,6 +127,8 @@
       seen.add(id);
       heads.push({id: 'blm:' + id, name, lng, lat});
     }
+    // The service cut the list at its record limit. Callers say so on screen.
+    if (payload.exceededTransferLimit === true || payload.properties?.exceededTransferLimit === true || payload.features.length >= MAX_TRAILHEADS) heads.truncated = true;
     return heads;
   }
 

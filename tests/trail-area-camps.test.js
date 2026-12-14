@@ -103,7 +103,10 @@ test('BLM trailheads keep only Trail Head points inside the area, trim names, de
     point(3, 'Outside', 'Trail Head', -105, 38.5),
     point(4, '', 'Trail Head', -106.9, 38.5)
   ]})});
-  assert.deepEqual(heads, [{id: 'blm:1', name: 'Hartman Rocks Base Area', lng: -106.94, lat: 38.5}]);
+  assert.deepEqual([...heads], [{id: 'blm:1', name: 'Hartman Rocks Base Area', lng: -106.94, lat: 38.5}]);
+  assert.equal(heads.truncated, undefined);
+  const cut = await blmTrailheads(bounds, {fetcher: reply({exceededTransferLimit: true, features: [point(9, 'Gate', 'Trail Head', -106.9, 38.5)]})});
+  assert.equal(cut.truncated, true);
   assert.equal(asked.hostname, 'gis.blm.gov');
   assert.equal(asked.searchParams.get('where'), "FET_SUBTYPE='Trail Head'");
   assert.equal(asked.searchParams.get('geometry'), bounds.join(','));

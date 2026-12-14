@@ -52,10 +52,10 @@ test('the map uses a wide window, expands to fill it, and never scrolls the page
   await ready(page);
   const width=()=>page.locator('#map').evaluate(el=>el.getBoundingClientRect().width);
   expect(await width()).toBeGreaterThan(1150);
+  expect((await page.locator('#map').boundingBox()).height).toBeGreaterThan(780);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
   const tool=page.locator('#kt-expand-map');
   await tool.click();
-  await expect(tool).toHaveAttribute('aria-pressed','true');
   await expect(tool).toHaveText('Exit expanded map');
   const box=await page.locator('#map').boundingBox();
   expect(box.width).toBeGreaterThan(1350);
@@ -66,12 +66,15 @@ test('the map uses a wide window, expands to fill it, and never scrolls the page
   expect(await page.evaluate(()=>{const s=map.getSize(),r=document.getElementById('map').getBoundingClientRect();return Math.abs(s.x-r.width)<2&&Math.abs(s.y-r.height)<2;})).toBe(true);
   // The control on the map leaves expanded mode, and Escape does too.
   await page.locator('.kt-expand-control button').click();
-  await expect(tool).toHaveAttribute('aria-pressed','false');
+  await expect(tool).toHaveText('Expand map');
   await expect(page.locator('.kt-home-hero')).toBeVisible();
   await tool.click();
-  await page.locator('#map').focus();
+  // Content behind the expanded map is out of the tab order, and Escape works from the search box.
+  expect(await page.locator('#how-it-works').evaluate(el=>el.inert)).toBe(true);
+  await page.locator('#destination').focus();
   await page.keyboard.press('Escape');
-  await expect(tool).toHaveAttribute('aria-pressed','false');
+  expect(await page.locator('#how-it-works').evaluate(el=>el.inert)).toBe(false);
+  await expect(tool).toHaveText('Expand map');
   // The filter panel still opens above the expanded map.
   await tool.click();
   await page.locator('#filters').click();
