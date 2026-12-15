@@ -57,20 +57,35 @@
       Object.assign(applied, {rigLength, hookups, rigIncludeUnknown: filters.rigIncludeUnknown === true});
       if (filters.rigSize && filters.rigSize !== 'all') applied.rigSize = filters.rigSize;
     }
+    const DQ = root.DataQuality;
     const features = candidates.map(item => item.feature);
-    const matched = new Set(root.DataQuality.applyFilters(features, applied));
+    const matched = new Set(DQ.applyFilters(features, applied));
     const sites = candidates.filter(item => matched.has(item.feature)).map(({feature, miles}) => {
       const {id, name, fee_status: cost, type} = feature.properties;
       const [lng, lat] = feature.geometry.coordinates;
       const site = {id, name, miles, lng, lat, cost, type};
-      // Sites whose own record lists the length. An undocumented length never counts as a fit.
-      if (rigLength) site.fitSites = root.DataQuality.matchingSites(feature.properties, rigLength, hookups, false);
+      if (rigLength) {
+        // Sites whose own record lists the length. An undocumented length never counts as a fit.
+        site.fitSites = DQ.matchingSites(feature.properties, rigLength, hookups, false);
+        // A campground with shorter documented sites and others with no length is not the same as one with no lengths.
+        const gaps = DQ.siteLengthGaps(feature.properties, rigLength);
+        site.shorterSites = gaps.shorter;
+        site.unknownSites = gaps.unknown;
+      }
       return site;
     }).sort((a, b) => a.miles - b.miles || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
-    // Listings left out only because no RV length is documented. Callers say so on screen.
-    // Kept off the enumerable list so the result still compares as a plain array of sites.
-    Object.defineProperty(sites, 'undocumented', {value: rigLength && !applied.rigIncludeUnknown
-      ? root.DataQuality.applyFilters(features, {...applied, rigIncludeUnknown: true}).length - sites.length : 0});
+    // Counts for on-screen notes. Kept off the enumerable list so the result still compares as a plain array of sites.
+    const note = (name, value) => Object.defineProperty(sites, name, {value});
+    // Listings left out only because a site length is missing, and how many of those also list shorter sites.
+    const left = rigLength && !applied.rigIncludeUnknown
+      ? DQ.applyFilters(features, {...applied, rigIncludeUnknown: true}).filter(feature => !matched.has(feature)) : [];
+    note('undocumented', left.length);
+    note('undocumentedWithShorter', left.filter(feature => DQ.siteLengthGaps(feature.properties, rigLength).shorter > 0).length);
+    // Rig type and site length come from different sources. Callers explain an empty overlap and offer length alone.
+    const typed = rigLength && applied.rigSize;
+    note('lengthOnly', typed ? DQ.applyFilters(features, {...applied, rigSize: 'all'}).length : 0);
+    note('typedWithLength', typed ? index.sites.reduce((n, row) => n + (Array.isArray(row.m?.r) && row.m.r.length &&
+      Array.isArray(row.m.g) && row.m.g.some(sig => sig[0] > 0) ? 1 : 0), 0) : 0);
     return sites;
   }
 

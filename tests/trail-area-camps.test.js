@@ -117,33 +117,61 @@ test('BLM trailheads keep only Trail Head points inside the area, trim names, de
 
 test('rig fit keeps only campgrounds whose own site records list the length, and reports the undocumented ones', async () => {
   // Site signatures are [length ft, hookup bits, site count]. Length 0 means the record lists no length.
+  const g = sigs => ({m: {t: 'established', f: 'paid', g: sigs}});
   const index = catalogue([
-    row('fits', ...center, 'established', 'paid', {m: {t: 'established', f: 'paid', g: [[40, 1, 3], [20, 0, 9]]}}),
-    row('one fits', ...center, 'established', 'paid', {m: {t: 'established', f: 'paid', g: [[30, 0, 1]]}}),
-    row('too short', ...center, 'established', 'paid', {m: {t: 'established', f: 'paid', g: [[20, 0, 9]]}}),
-    row('length blank', ...center, 'established', 'paid', {m: {t: 'established', f: 'paid', g: [[0, 0, 4]]}}),
+    row('fits', ...center, 'established', 'paid', g([[40, 1, 3], [20, 0, 9]])),
+    row('one fits', ...center, 'established', 'paid', g([[30, 0, 1]])),
+    row('too short', ...center, 'established', 'paid', g([[20, 0, 9]])),
+    row('length blank', ...center, 'established', 'paid', g([[0, 0, 4]])),
+    row('shorter and blank', ...center, 'established', 'paid', g([[20, 0, 5], [0, 0, 3]])),
     row('no site details', ...center, 'dispersed', 'free')
   ]);
   const plain = await nearby(center, 5, {}, index);
-  assert.equal(plain.length, 5);
-  assert.equal(plain.undocumented, 0);
+  assert.equal(plain.length, 6);
+  assert.deepEqual([plain.undocumented, plain.undocumentedWithShorter, plain.lengthOnly, plain.typedWithLength], [0, 0, 0, 0]);
   assert.ok(plain.every(site => !('fitSites' in site)));
 
   const strict = await nearby(center, 5, {rigLength: 30}, index);
   assert.deepEqual(strict.map(site => [site.id, site.fitSites]), [['fits', 3], ['one fits', 1]]);
-  assert.equal(strict.undocumented, 2);
+  // Three are left out for a missing length. One of them also lists shorter sites, which is a different case.
+  assert.deepEqual([strict.undocumented, strict.undocumentedWithShorter], [3, 1]);
 
-  // Included listings are returned but never counted as a fit.
+  // Included listings are returned but never counted as a fit, and each says why it has no fit.
   const loose = await nearby(center, 5, {rigLength: 30, rigIncludeUnknown: true}, index);
-  assert.deepEqual(loose.map(site => [site.id, site.fitSites]),
-    [['fits', 3], ['length blank', 0], ['no site details', 0], ['one fits', 1]]);
+  assert.deepEqual(loose.map(site => [site.id, site.fitSites, site.shorterSites, site.unknownSites]), [
+    ['fits', 3, 9, 0], ['length blank', 0, 0, 4], ['no site details', 0, 0, 0], ['one fits', 1, 0, 0], ['shorter and blank', 0, 5, 3]]);
   assert.equal(loose.undocumented, 0);
+  // A campground whose every documented site is shorter never appears, with or without unknown lengths included.
+  assert.ok(!loose.some(site => site.id === 'too short'));
 
   // Length and hookup must be on the same site. Listings with no site details cannot prove a hookup.
   const hooked = await nearby(center, 5, {rigLength: 30, hookups: ['electric'], rigIncludeUnknown: true}, index);
   assert.deepEqual(hooked.map(site => [site.id, site.fitSites]), [['fits', 3]]);
   // Hookups alone, with no rig length, do not narrow this list.
-  assert.equal((await nearby(center, 5, {hookups: ['electric']}, index)).length, 5);
+  assert.equal((await nearby(center, 5, {hookups: ['electric']}, index)).length, 6);
   // Fee and type still apply with rig fit on.
   assert.deepEqual((await nearby(center, 5, {rigLength: 30, rigIncludeUnknown: true, type: 'dispersed'}, index)).map(site => site.id), ['no site details']);
+});
+
+test('rig type and site length are never combined by inference, and the length-only count is reported', async () => {
+  // Rig types (m.r) come from map tags and site lengths (m.g) from reservation records. No listing here has both.
+  const index = catalogue([
+    row('long sites', ...center, 'established', 'paid', {m: {t: 'established', f: 'paid', g: [[40, 0, 2]]}}),
+    row('trailer tagged', ...center, 'established', 'paid', {m: {t: 'established', f: 'paid', r: ['trailer']}}),
+    row('untagged', ...center, 'established', 'paid')
+  ]);
+  const both = await nearby(center, 5, {rigLength: 30, rigSize: 'trailer'}, index);
+  assert.deepEqual(both.map(site => site.id), []);
+  assert.deepEqual([both.typedWithLength, both.lengthOnly, both.undocumented], [0, 1, 1]);
+  // Unknown lengths included: the trailer-tagged listing appears, labeled as no fit. The long-site listing does not gain a trailer claim.
+  const loose = await nearby(center, 5, {rigLength: 30, rigSize: 'trailer', rigIncludeUnknown: true}, index);
+  assert.deepEqual(loose.map(site => [site.id, site.fitSites]), [['trailer tagged', 0]]);
+  // The length-only search is the caller dropping rig type. It returns length matches and nothing about trailers.
+  const lengthOnly = await nearby(center, 5, {rigLength: 30, rigSize: 'all'}, index);
+  assert.deepEqual(lengthOnly.map(site => [site.id, site.fitSites]), [['long sites', 2]]);
+  assert.deepEqual([lengthOnly.typedWithLength, lengthOnly.lengthOnly], [0, 0]);
+  // When a catalogue does report both on one listing, the overlap is counted, not assumed to be zero.
+  const overlap = catalogue([row('both', ...center, 'established', 'paid', {m: {t: 'established', f: 'paid', g: [[40, 0, 2]], r: ['trailer']}})]);
+  const found = await nearby(center, 5, {rigLength: 30, rigSize: 'trailer'}, overlap);
+  assert.deepEqual([found.map(site => site.id), found.typedWithLength], [['both'], 1]);
 });
