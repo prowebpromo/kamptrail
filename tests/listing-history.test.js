@@ -96,9 +96,15 @@ test('a BLM primitive campsite that leaves the catalogue is never archived witho
   for(const bad of [{version:2,removed:[entry]},{version:1,removed:[{...entry,reason:''}]},{version:1,removed:[{...entry,id:'ridb:1'}]},{version:1,removed:[{...entry,id:point.toUpperCase()}]},{version:1}]){
     fs.writeFileSync(file,JSON.stringify(bad));assert.throws(()=>reviewedRemovals(root),/Invalid reviewed removal/);
   }
-  // A review date is a real calendar date.
-  for(const value of ['pending','TBD','','2026-13-01','2026-02-30','2025-02-29','12/20/2026','2026-12-20T00:00:00Z','20261220',' 2026-12-20',null,20261220]){
+  // A review date is a real calendar date. The Python parser reads the same list and must agree on every value.
+  const dates=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../scripts/tests/fixtures/review-dates.json'),'utf8')),{reviewDate}=require('../scripts/build-listing-history.js');
+  for(const value of dates.rejected){
+    assert.equal(reviewDate(value),false,String(value));
     fs.writeFileSync(file,JSON.stringify({version:1,removed:[{...entry,reviewed_at:value}]}));assert.throws(()=>reviewedRemovals(root),/Invalid reviewed removal/,String(value));
+  }
+  for(const value of dates.accepted){
+    assert.equal(reviewDate(value),true,value);
+    fs.writeFileSync(file,JSON.stringify({version:1,removed:[{...entry,reviewed_at:value}]}));assert.deepEqual([...reviewedRemovals(root)],[point]);
   }
   // Whatever the repository's own file holds, it must parse, and no id it clears may still be published.
   const cleared=reviewedRemovals(path.resolve(__dirname,'..')),live=new Set(JSON.parse(fs.readFileSync(path.resolve(__dirname,'../data/campsites/search-index.json'),'utf8')).sites.map(row=>row.id));

@@ -106,3 +106,22 @@ Codex found four more defects and one count to correct. Each defect has a test.
 Count corrected: the 17 four-wheel-drive descriptions are 15 that require it and 2 that recommend it.
 
 Tests added: `tests/browser/access-routing.spec.js` at 1280x937 and 390x844 for a full record and a compact record, plus ordinary and four-wheel-drive stops, offline restoration and route discovery. `tests/data-loader.test.js` fixture cases. `tests/listing-history.test.js` and `scripts/tests/test_blm_sites.py` removal fixtures and date checks.
+
+## Independent review, round 3 (head ec99ff1)
+Codex confirmed the four round 2 fixes and found one more routing defect, plus two smaller corrections.
+
+Blocking: a restriction that arrives later. A stop saved from an older copy has no access wording. The visitor calculates a road route and opens route discovery. The current record then loads, with BLM's wording, at the same id and the same coordinates. The warning appeared, but the old route line stayed on the map and a detour still sent the restricted coordinates, because route validity was keyed on ids and coordinates only.
+
+- Driving eligibility is now part of route validity in both places.
+  - `trip-planner.js`: the trip revision key carries each stop's eligibility, so a change raises the revision and fires `kamptrail:tripchanged`. The saved road route is keyed on points and eligibility, so it stops being current. The route line is removed, and View road route, Find campsites along route, terrain and clearance turn off. A request already in flight is discarded when its eligibility no longer matches.
+  - `routes.js`: the trip key carries eligibility, so open campsite and service discovery see the trip as changed. When a stop is no longer one a car can reach, the open campsite results are withdrawn with "Your stops changed. Calculate the new route before using these results." Every current endpoint is rechecked before a detour request is made.
+- An ordinary edit to the trip behaves as before: results stay and each action is refused.
+- Saved stops are untouched. After the visitor removes the restricted stop, routing works again.
+
+Smaller corrections
+- The Remove step in `access-routing.spec.js` called a method that does not exist. It now clicks the stop's own Remove button and asserts that routing recovers.
+- The two review-date parsers disagreed on year 0000. Both now accept a real calendar date written YYYY-MM-DD in the years 2000 to 2999, and both test suites read one shared list, `scripts/tests/fixtures/review-dates.json`, so they cannot drift apart.
+
+Tests: `tests/browser/access-routing.spec.js` adds the delayed restriction at 1280x937 and 390x844, through the real data loader with the state file held back. It asserts the same ids and coordinates before and after, a higher trip revision, the route line removed, discovery withdrawn, zero further routing requests, the stop still saved, and a successful route after the visitor removes it. Both cases fail on ec99ff1.
+
+The catalogue is unchanged in this round.
