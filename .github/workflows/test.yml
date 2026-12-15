@@ -30,8 +30,9 @@ jobs:
           --health-interval=10s
           --health-timeout=5s
           --health-retries=10
-    # Full browser coverage takes about 20 minutes; allow setup and packaging too.
-    timeout-minutes: 35
+    # Full browser coverage takes about 23 minutes on a typical runner and about 32 on a slow one
+    # (measured 2026-12-14, 398 cases). Setup and unit tests add about 6. Allow for the slow case.
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v7.0.1
         with:
