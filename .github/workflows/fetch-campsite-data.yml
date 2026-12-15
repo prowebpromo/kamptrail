@@ -414,7 +414,6 @@ jobs:
         run: |
           node scripts/record_health.js record usfs US fresh
           node scripts/record_health.js record blm US fresh
-          node scripts/record_health.js record blm_sites US fresh
       - name: Commit only to the selected branch
         id: commit
         run: |

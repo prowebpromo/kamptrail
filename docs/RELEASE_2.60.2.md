@@ -43,10 +43,12 @@ With state files read in reverse, 6 non-BLM rows differ in coordinate precision 
 - Version 2.60.0 to 2.60.2. 2.60.1 changed no app file and carried no version stamp. Service worker cache `kt-v112` to `kt-v113`. Release note in `updates.html`, with Spanish and French, no native review.
 
 ## What a visitor sees
-A BLM point reads "Cost: Free (source reported)" with BLM's own subtype wording quoted, "Type: dispersed", its coordinates, and "No amenity source for this listing". The layer gives no site length, so Fit my rig never calls one a fit. It counts them, and labels them when included.
+A BLM point reads "Cost: Free (source reported)" with BLM's own subtype wording quoted, "Type: dispersed" and its coordinates. The layer has no field for site length, amenities, season or stay limit, so none of those fields is set. Fit my rig never calls a point a fit. It counts them, and labels them when included.
+
+444 of the 1,386 captured points carry a BLM description. The listing quotes it as written and attributed. Some descriptions mention access limits, amenities, prices or seasons. That text is not parsed into amenity, fee or season fields, and the popup says so. An earlier draft of this note and of the release note said BLM supplies no amenity or seasonal information. That was wrong and is corrected in both.
 
 ## Limits
-- GlobalID stability is still unverified. Two captures on 2026-12-15 returned the same 1,386 ids and identical bytes. That shows nothing about change over weeks. The weekly job now refreshes the file, and a changed GlobalID would appear as a lost id and stop the refresh at the continuity check.
+- GlobalID stability is still unverified. Two captures on 2026-12-15 returned the same 1,386 ids and identical bytes. That shows nothing about change over weeks. A changed GlobalID now stops the fetch and keeps the saved capture until an owner review. See round 1, item 2.
 - "No Fee" is BLM's class for the point. It was not checked against field office pages.
 - Points that duplicate an existing OpenStreetMap or Recreation.gov listing show as two listings until the identity ledger links them.
 - 673 points carry a BLM page link. The rest link to the general BLM camping page.
@@ -58,3 +60,27 @@ A BLM point reads "Cost: Free (source reported)" with BLM's own subtype wording 
 - `tests/data-quality.test.js`: type and fee only from the complete subtype text.
 - `tests/trail-area-camps.test.js`: the Gunnison acceptance against the published index, and rig fit never calling a BLM point a fit.
 - `tests/listing-history.test.js`, `tests/health.test.js`: the new scope and source.
+
+## Independent review, round 1 (head 52ae8b6)
+Codex found four defects and two corrections. Each defect has a test.
+
+1. Access restrictions hidden. 108 published points carry access wording in their own BLM description: 43 river access only, 20 walk-in, 14 boating visitors only, 11 hiking visitors only, 3 hiking or boating visitors, 17 naming four-wheel drive (14 "accessible only by 4WD", 3 "4X4 is highly recommended"). The popup showed "Access not verified" and a Directions link.
+   - The normalizer now records `access_restriction` for a `blm-site:` record from its own `DESCRIPTION`: the kinds, the text as written, the source, field, record id and import date. It is never set for another source.
+   - The popup shows "Access, in BLM's words:" with the quoted text and attribution directly under the name, above every action. The "Access not verified" line is not shown for these.
+   - Where BLM describes arrival by river or on foot, no driving route is offered. The link reads "Map point (no driving route)" and opens the point, not directions. Where BLM names four-wheel drive, the link reads "Directions (BLM names 4WD)" with a note that directions do not check the road or the vehicle.
+   - The same rule applies to saved stops: the per-stop link, the saved-stop popup and a notice on the whole-trip route naming the stops a driving route does not reach.
+   - Trail-first discovery offers no "Check drive time" for those sites. The index row carries the kinds as `m.x` for this.
+   - Every other BLM description is quoted too, attributed, with a line that KampTrail does not use it in filters.
+2. A changed GlobalID could retire a listing for good. An archived id is never reactivated, so a changed GlobalID, a deleted row or a temporary quarantine each retired a live listing while continuity passed.
+   - The fetcher now refuses to replace the saved capture when any captured id is no longer a valid record, and keeps the saved data. This covers a deleted row, a changed GlobalID and a row that is newly quarantined for subtype, name or coordinates.
+   - The history builder refuses to archive a `blm-site:` id that left the catalogue. This is the backstop for a point that is newly held by the agency builder.
+   - Both accept an id only when `data/sources/blm-sites-reviewed-removals.json` lists it with a reason, a reviewer and a date. The file does not exist today, so nothing can be retired without an owner review.
+   - In the weekly job a stopped fetch is recorded as failed and the saved points stay published. In the reviewed agency refresh it stops the run before any commit.
+3. Unsupported booking claim. The 11 reservable points said "Reservable on Recreation.gov". BLM's record names no provider. They now read "BLM lists this site as reservable. Its record does not name where to book. Ask the BLM field office." Other sources keep their wording.
+4. Duplicate GlobalID. A valid row and a row that would be quarantined could share a GlobalID. Uniqueness is now checked across every row with a readable id before any row is set aside, in either input order.
+
+Corrections: the blanket statement about amenities and seasons, above. The reviewed agency refresh recorded BLM point freshness twice. It now records it once, after the fetch, where the history builder needs it.
+
+Not changed: the non-BLM ordering differences, left for the duplicate-resolution workstream.
+
+Tests added: `tests/data-loader.test.js` renders the popup for every published BLM point and checks wording, attribution, position above the actions, the link kind and the reservable text, with the counts 43, 20, 14 and 11. `tests/data-quality.test.js` covers the wording patterns and the link choice. `tests/trail-area-camps.test.js` and `tests/browser/trail-areas.spec.js` cover the Trail-first list. `scripts/tests/test_blm_sites.py` covers a deleted row, a changed GlobalID, three kinds of new quarantine, the review file and GlobalID repeats across quarantined rows. `tests/listing-history.test.js` covers the archive stop.

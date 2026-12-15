@@ -324,7 +324,7 @@ test('a BLM primitive campsite is dispersed and free or paid only on its own com
   assert.equal(site.type,'dispersed');assert.equal(site.camping_classification,'campsite');
   assert.deepEqual(site.type_evidence,{kind:'structured_classification',source:'Bureau of Land Management',source_record_id:id,field:'FET_SUBTYPE',value:NO_FEE,retrieved_at:'2026-12-15'});
   assert.equal(site.fee_status,'free');assert.equal(site.cost,0);assert.equal(site.fee_text,NO_FEE);
-  // The layer has no amenity, rig or site-length data, and none appears.
+  // The layer has no amenity, rig or site-length field, so none is set from it.
   assert.deepEqual(site.amenities,[]);assert.deepEqual(site.rig_friendly,[]);assert.equal(quality.matchingSites(site,25,[],true),0);
   const paid=quality.normalizeFeature(point(record({fee_status:'paid',cost:null,fee_text:'Campsite - Primitive - Non Reservable - Fee',
     type_evidence:{kind:'structured_classification',field:'FET_SUBTYPE',value:'Campsite - Primitive - Non Reservable - Fee'}}))).properties;
@@ -336,4 +336,28 @@ test('a BLM primitive campsite is dispersed and free or paid only on its own com
     assert.ok(!other||other.properties.type==='other',JSON.stringify(changes));
     assert.ok(!other||other.properties.type_evidence===null||other.properties.type_evidence.field!=='FET_SUBTYPE',JSON.stringify(changes));
   }
+});
+
+test('the outbound map link is a driving route only when the listing\'s own record does not describe arrival another way',()=>{
+  const river={access_restriction:{kinds:['river'],vehicle:'not_by_vehicle',text:'River access only'}};
+  const rough={access_restriction:{kinds:['four_wheel_drive'],vehicle:'four_wheel_drive',text:'Primitive Campsite accessible only by 4WD High Clearance Vehicle'}};
+  assert.deepEqual(quality.routingAction({},38.5,-107),{kind:'directions',href:'https://www.google.com/maps/dir/?api=1&destination=38.5,-107',access:null});
+  assert.deepEqual(quality.routingAction(river,38.5,-107),{kind:'map_point',href:'https://www.google.com/maps/search/?api=1&query=38.5,-107',access:river.access_restriction});
+  assert.deepEqual(quality.routingAction(rough,38.5,-107),{kind:'directions_four_wheel_drive',href:'https://www.google.com/maps/dir/?api=1&destination=38.5,-107',access:rough.access_restriction});
+  // An empty or malformed value is not a restriction.
+  for(const p of [{access_restriction:null},{access_restriction:{kinds:[]}},{access_restriction:{kinds:'river'}},null])assert.equal(quality.routingAction(p,1,2).kind,'directions');
+  // Kinds come only from a BLM point's own description, and mixed wording is treated as not by vehicle.
+  const point=(text,extra={})=>quality.normalizeFeature({type:'Feature',geometry:{type:'Point',coordinates:[-107,38.5]},properties:{id:'blm-site:fadba210-33dd-4727-a096-85ee809999e2',name:'Camp',
+    source:'Bureau of Land Management',camping_activity:'BLM primitive campsite',fee_status:'free',fee_text:'Campsite - Primitive - Non Reservable - No Fee',fee_checked:'2026-12-15',
+    type_evidence:{field:'FET_SUBTYPE',value:'Campsite - Primitive - Non Reservable - No Fee'},source_description:text,...extra}}).properties;
+  const kinds=text=>quality.accessRestriction(point(text))?.kinds||null;
+  assert.deepEqual(kinds('Designated River Access Only Campsite, Max Participants 25'),['river']);
+  assert.deepEqual(kinds('River Accessible Only'),['river']);assert.deepEqual(kinds('Designated River Only Access Campsite, Max Participants 15'),['river']);
+  assert.deepEqual(kinds('Campsite designated for boating visitors only.'),['boat']);assert.deepEqual(kinds('Campsite designated for hiking visitors only.'),['hike']);
+  assert.deepEqual(kinds('Campsite designated for hiking or boating visitors.'),['hike_or_boat']);assert.deepEqual(kinds('Walk in, tent only'),['walk_in']);
+  assert.deepEqual(kinds('Primitive Campsite accessible only by 4WD High Clearance Vehicle'),['four_wheel_drive']);
+  assert.deepEqual(kinds('Indiviudal site 21. Includes fire ring and picnic table. $15 per night. 4X4 is highly recommended for this site.'),['four_wheel_drive']);
+  assert.equal(quality.accessRestriction(point('Walk in. 4WD road to the trailhead.')).vehicle,'not_by_vehicle');
+  for(const text of ['Dispersed camping','RV back in','RV pull through','Large camp on river left with shade.','Designated River Access Campsite, Max Participants 15','',null])assert.equal(kinds(text),null,String(text));
+  assert.equal(quality.accessRestriction(point('Walk in, tent only',{source:'openstreetmap'})),null);
 });

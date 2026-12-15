@@ -10,6 +10,32 @@
   // by an explicit identity ledger, never by name and distance.
   const ownPointIdentity = p => typeof p?.id === 'string' && p.id.startsWith('blm-site:');
   const BLM_PRIMITIVE_SUBTYPE = /^Campsite - Primitive - (?:Non Reservable|Reservable) - (?:No Fee|Fee)$/;
+  // Access wording BLM wrote in a primitive campsite point's own DESCRIPTION. The words are matched only to
+  // decide how the wording is presented and whether a driving route is offered. The text itself is shown as written.
+  const BLM_ACCESS_WORDING = [
+    ['river', /\briver[ -]+(?:access(?:ible)?[ -]+only|only[ -]+access|accessible[ -]+only)\b/i],
+    ['boat', /\bboating visitors only\b/i],
+    ['hike', /\bhiking visitors only\b/i],
+    ['hike_or_boat', /\bhiking or boating visitors\b/i],
+    ['walk_in', /\bwalk[ -]?in\b/i],
+    ['four_wheel_drive', /\b(?:4WD|4x4|four[ -]wheel[ -]drive)\b/i]
+  ];
+  function ownAccessWording(raw, retrieved) {
+    if (!ownPointIdentity(raw) || raw.source !== 'Bureau of Land Management' || typeof raw.source_description !== 'string') return null;
+    const text = raw.source_description.replace(/\s+/g, ' ').trim().slice(0, 255);
+    const kinds = BLM_ACCESS_WORDING.filter(([, pattern]) => pattern.test(text)).map(([kind]) => kind);
+    if (!kinds.length) return null;
+    // Any wording other than four-wheel drive describes arrival without a vehicle.
+    return {kinds, vehicle: kinds.every(kind => kind === 'four_wheel_drive') ? 'four_wheel_drive' : 'not_by_vehicle', text,
+      source: 'Bureau of Land Management', field: 'DESCRIPTION', source_record_id: raw.id, retrieved_at: retrieved};
+  }
+  const accessRestriction = p => p?.access_restriction && Array.isArray(p.access_restriction.kinds) && p.access_restriction.kinds.length ? p.access_restriction : null;
+  // The outbound map link for a listing. A site BLM says is not reached by vehicle gets the map point, never a driving route.
+  function routingAction(p, lat, lng) {
+    const access = accessRestriction(p), point = lat + ',' + lng;
+    if (access?.vehicle === 'not_by_vehicle') return {kind: 'map_point', href: 'https://www.google.com/maps/search/?api=1&query=' + point, access};
+    return {kind: access ? 'directions_four_wheel_drive' : 'directions', href: 'https://www.google.com/maps/dir/?api=1&destination=' + point, access};
+  }
   const normalizeName = value => String(value || '').trim().toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const recordOverrides=global.KampTrailRecordOverrides || (typeof module!=='undefined'&&module.exports?require('./record-overrides.js'):{records:{}});
   function getLatLng(feature) {
@@ -441,7 +467,9 @@
         p.type = 'dispersed';
         p.type_evidence = {kind:'structured_classification', source:raw.source, source_record_id:p.id, field:'FET_SUBTYPE', value:subtype, retrieved_at:evidenceDate(raw.fee_checked)};
       } else p.type = 'other';
-    }
+      const wording = ownAccessWording(raw, evidenceDate(raw.fee_checked));
+      if (wording) p.access_restriction = wording; else delete p.access_restriction;
+    } else delete p.access_restriction;
     // Existing admission and own confirmed overnight camping do not determine the campsite type.
     const held = HELD_PUBLISHED_LABELS.get(p.id), novemberReview = NOVEMBER_REVIEWED_LABELS.get(p.id);
     const reviewed = raw.source === 'recreation.gov' && raw.id === p.id ? (novemberReview || OWNER_REVIEWED_LABELS.get(p.id)) : null;
@@ -1133,6 +1161,6 @@
     const runFailed = !!h.run && !c.fresh && (c.failed || 0) > 0;
     return {degraded: runFailed || rows.some(r => r.status === 'failing' || r.status === 'stale'), runFailed, lastRun: h.run ? day(h.run.started) : null, runCounts: c, rows, issues};
   }
-  global.DataQuality={siteLengthGaps,lengthFeetLabel,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.60.2',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,sitesFitting,matchingSites,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={accessRestriction,routingAction,siteLengthGaps,lengthFeetLabel,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.60.2',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,sitesFitting,matchingSites,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -30,6 +30,8 @@ function listingRow(feature, quality = DataQuality, states = []) {
   if(typeof p.open_status==='string'&&p.open_status.trim()&&p.open_status.trim().toLowerCase()!=='none')m.o=p.open_status.trim().toLowerCase().slice(0,80);
   if(p.rating!==null)m.q=p.rating;
   if(p.rv_sigs?.length)m.g=p.rv_sigs;
+  // x: access wording kinds from the listing's own agency record (2.60.2). Lists use it to withhold drive times.
+  const access=quality.accessRestriction?quality.accessRestriction(p):null;if(access)m.x=access.kinds;
   const elevation=quality.elevationInfo(feature);if(elevation)m.e=elevation;
   return {id:p.id,legacy_ids:(p.legacy_ids||[]).filter(id=>id!==p.id),name:p.name,states,lat,lng,m};
 }

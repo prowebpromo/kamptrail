@@ -89,7 +89,7 @@ class BlmPrimitiveCampsites(unittest.TestCase):
             'source_record_id': 'fadba210-33dd-4727-a096-85ee809999e2', 'source_url': 'https://www.blm.gov/camping',
             'retrieved_at': '2026-12-15', 'source_updated_at': None, 'text': NO_FEE,
             'sha256': hashlib.sha256(NO_FEE.encode()).hexdigest()}])
-        # The layer has no season, stay limit, amenity or rig data, so none is set.
+        # The layer has no field for season, stay limit, amenities or rig fit, so none is set. Description text is kept as written.
         self.assertEqual((p['amenities'], p['rig_friendly']), ([], []))
         self.assertFalse({'stay_limit', 'season', 'rv_sigs', 'facility_id'} & set(p))
         # The typed LAT/LONG is within a metre of the drawn point.
@@ -199,6 +199,18 @@ class BlmPrimitiveCampsites(unittest.TestCase):
         # Braces and letter case do not make a different record.
         with self.assertRaisesRegex(RuntimeError, 'repeated GlobalID'):
             sites.build(rows([source(1, guid(1)), source(2, guid(1).strip('{}'))]), '2026-12-15')
+        # A valid row and a row that would be quarantined cannot share a GlobalID, in either order.
+        for bad in (dict(FET_SUBTYPE='Campground'), dict(FET_NAME=''), dict(geometry=None), dict(geometry={'x': 0, 'y': 0})):
+            pair = [source(1, guid(1)), source(2, guid(1), **bad)]
+            for ordered in (pair, pair[::-1]):
+                with self.assertRaisesRegex(RuntimeError, 'repeated GlobalID', msg=str(bad)):
+                    sites.build(rows(ordered), '2026-12-15')
+        # Two rows that would both be quarantined still may not share one.
+        with self.assertRaisesRegex(RuntimeError, 'repeated GlobalID'):
+            sites.build(rows([source(1, guid(1), FET_NAME=''), source(2, guid(1), geometry=None)]), '2026-12-15')
+        # Rows with no readable id are each quarantined. They are not treated as sharing an id.
+        _, quarantined = sites.build(rows([source(1, None), source(2, None), source(3, 'x'), source(4, '{' + '0' * 8 + '-0000-0000-0000-' + '0' * 12 + '}')]), '2026-12-15')
+        self.assertEqual([q['reason'] for q in quarantined], ['missing_source_record_id'] * 4)
 
     def test_pagination_requires_complete_unique_bounded_pages(self):
         many = [source(n, guid(n)) for n in range(1, 2302)]
@@ -247,9 +259,54 @@ class BlmPrimitiveCampsites(unittest.TestCase):
                 sites.main(Service(ten, counts=[10, 9]), out)
             self.assertEqual(out.read_bytes(), before)
             self.assertEqual([p.name for p in Path(folder).iterdir()], ['blm-sites.json'])
-            # Seven of ten is at the 70 percent floor and is accepted.
-            sites.main(Service(ten[:7]), out)
-            self.assertEqual(len(json.loads(out.read_text())['features']), 7)
+            # New rows are accepted when every captured id is still there.
+            sites.main(Service(ten + [source(12, guid(12))]), out)
+            self.assertEqual(len(json.loads(out.read_text())['features']), 11)
+            # A saved capture that cannot be read cannot be compared, so it is not replaced.
+            out.write_text('{broken')
+            with self.assertRaises(ValueError):
+                sites.main(Service(ten), out)
+            self.assertEqual(out.read_text(), '{broken')
+
+    def test_a_captured_point_that_disappears_stops_the_refresh_until_it_is_reviewed(self):
+        # A retired listing id is never reactivated, so a changed GlobalID or a passing fault must not retire one.
+        with tempfile.TemporaryDirectory() as folder, patch('builtins.print'), patch.object(sites.fee_text, 'retrieval_date', return_value='2026-12-15'):
+            out, removals = Path(folder) / 'blm-sites.json', Path(folder) / 'removals.json'
+            ten = [source(n, guid(n)) for n in range(1, 11)]
+            sites.main(Service(ten), out, removals)
+            before = out.read_bytes()
+            gone = 'blm-site:00000003-0000-4000-8000-000000000000'
+            cases = {
+                'the row is deleted': ten[:2] + ten[3:],
+                'its GlobalID changes': ten[:2] + [source(3, guid(99))] + ten[3:],
+                'it is quarantined for its subtype': ten[:2] + [source(3, guid(3), FET_SUBTYPE='Campground')] + ten[3:],
+                'it is quarantined for its coordinates': ten[:2] + [source(3, guid(3), geometry=None)] + ten[3:],
+                'it is quarantined for its name': ten[:2] + [source(3, guid(3), FET_NAME=' ')] + ten[3:],
+            }
+            for label, features in cases.items():
+                with self.assertRaisesRegex(RuntimeError, '1 captured BLM primitive campsites are missing or no longer valid: ' + gone, msg=label):
+                    sites.main(Service(features), out, removals)
+                self.assertEqual(out.read_bytes(), before, label)
+            # The original row coming back is an ordinary refresh.
+            sites.main(Service(ten), out, removals)
+            self.assertEqual(out.read_bytes(), before)
+            # Only a complete review entry for that id lets it leave.
+            entry = {'id': gone, 'reason': 'BLM removed the site', 'reviewed_by': 'owner', 'reviewed_at': '2026-12-20'}
+            for bad in ({'version': 2, 'removed': [entry]}, {'version': 1, 'removed': [{**entry, 'reason': ' '}]}, {'version': 1, 'removed': [{**entry, 'id': 'blm-site:3'}]},
+                        {'version': 1, 'removed': [{k: v for k, v in entry.items() if k != 'reviewed_by'}]}, {'version': 1, 'removed': {}}, {'version': 1, 'removed': [{**entry, 'id': 'ridb:1'}]}):
+                removals.write_text(json.dumps(bad))
+                with self.assertRaisesRegex(RuntimeError, 'Invalid reviewed removal'):
+                    sites.main(Service(cases['the row is deleted']), out, removals)
+            removals.write_text(json.dumps({'version': 1, 'removed': [{**entry, 'id': 'blm-site:00000004-0000-4000-8000-000000000000'}]}))
+            with self.assertRaisesRegex(RuntimeError, 'missing or no longer valid: ' + gone):
+                sites.main(Service(cases['the row is deleted']), out, removals)
+            self.assertEqual(out.read_bytes(), before)
+            removals.write_text(json.dumps({'version': 1, 'removed': [entry]}))
+            sites.main(Service(cases['the row is deleted']), out, removals)
+            self.assertEqual(len(json.loads(out.read_text())['features']), 9)
+
+    def test_no_reviewed_removal_is_on_file_for_the_committed_capture(self):
+        self.assertEqual(sites.reviewed_removals(), set())
 
     def test_the_committed_capture_matches_what_the_fetcher_writes(self):
         saved = json.loads(sites.OUT.read_text())
