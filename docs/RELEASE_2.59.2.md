@@ -38,3 +38,13 @@ Source: an outside audit of 2.59.1 on a hosted Chromium browser at 1280 by 937 (
 - `tests/browser/trail-areas.spec.js`: a click 6 px off a trail line opens that trail.
 
 Version 2.59.2, service worker cache `kt-v111`.
+
+## Independent review, round 1 (head 13b8482)
+Codex reviewed the pull request and returned four findings. Each has a fix and a regression test. Each test was run against the reviewed source and failed there, then passed on the fix.
+
+| Finding | Cause | Fix | Test |
+| --- | --- | --- | --- |
+| Rapid taps across map controls trigger Leaflet's double-tap zoom, even after the search guard expires | Leaflet counts any two quick taps inside the map box as a double tap, including taps on controls. `disableClickPropagation` does not stop this. | Double-tap zoom now ignores a pair when either tap landed on a control, popup or marker. Two taps on the map still zoom. | `quick taps on two map controls do not zoom the map, after the search guard has expired` |
+| Active layers do not follow `kamptrail:connectivity` | Features listened only to the browser's `online` and `offline` events, so a layer drawn while a wrong offline flag was being checked kept its offline state, and later changes raised no event at all. | The event now carries `detail.offline` and fires whenever the app's judgment changes with no browser event. Rest areas, fire weather, environment layers, forecast, clearances, carrier coverage, route search, route elevation, permissions, offline maps and the identity loader listen to it. While the browser reports offline, the connection is rechecked every 15 s, so a drop after a wrong flag and a recovery after a real outage are both noticed. | `an open layer follows connectivity changes that raise no browser event, in both directions` |
+| Automatic popup repositioning continues after manual movement, including delayed `spot-info.js` lookups | A drag during the opening slide was read as the end of that slide, and Leaflet's own pan stayed armed. | The popup is anchored when it opens. A drag, a zoom, or any move away from that anchor ends positioning for that popup and sets its `autoPan` off. | `after the visitor moves the map, a late lookup does not reposition the open popup`, `a drag that interrupts the opening slide also ends automatic popup positioning` |
+| Invisible hit areas and cell rectangles take clicks meant for visible lines, including unnamed segments | Unnamed segments were drawn before the hit areas, and selecting a cell raised the cell above them. | Draw and raise order is now cell outlines, hit areas, unnamed segments, named lines. | `a visible unnamed segment wins the click over a named trail hit area and over a selected cell` |

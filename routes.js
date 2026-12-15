@@ -102,9 +102,9 @@
     }
     const sync=()=>{for(const [id,box]of boxes)box.checked=api.getCategories().includes(id);if(selected)search();};global.addEventListener?.('kamptrail:servicescategories',sync);
     const changed=()=>{if(selected&&!validContext()){++run;controller?.abort();stale();}};global.addEventListener?.('kamptrail:tripchanged',changed);
-    const offline=()=>{if(selected)search();};global.addEventListener?.('offline',offline);global.addEventListener?.('online',offline);
+    const offline=()=>{if(selected)search();};global.addEventListener?.('offline',offline);global.addEventListener?.('online',offline);global.addEventListener?.('kamptrail:connectivity',offline);
     let timer;radius.onchange=()=>search();restricted.onchange=()=>search();sort.onchange=()=>search();terms.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>search(),200);};
-    st.dialog.addEventListener('close',()=>{selected=false;++run;controller?.abort();clearTimeout(timer);global.removeEventListener?.('kamptrail:servicescategories',sync);global.removeEventListener?.('kamptrail:tripchanged',changed);global.removeEventListener?.('offline',offline);global.removeEventListener?.('online',offline);},{once:true});
+    st.dialog.addEventListener('close',()=>{selected=false;++run;controller?.abort();clearTimeout(timer);global.removeEventListener?.('kamptrail:servicescategories',sync);global.removeEventListener?.('kamptrail:tripchanged',changed);global.removeEventListener?.('offline',offline);global.removeEventListener?.('online',offline);global.removeEventListener?.('kamptrail:connectivity',offline);},{once:true});
     return{activate(){selected=true;search();},deactivate(){selected=false;++run;controller?.abort();}};
   }
   async function open(route,sites,callbacks={}){

@@ -45,11 +45,13 @@
     }
     state.expiryTimer = setTimeout(() => expirePublic(view), Math.max(0, Math.min(...deadlines) - now));
   }
-  window.addEventListener('offline', () => {
+  const wentOffline = () => {
     if (!state.dialog?.open) return;
     if (state.publicView) expirePublic(state.publicView, true);
     else if (!state.offlineNotice) {state.offlineNotice = notice(t("Offline. Your draft remains here; reconnect before sending. Nothing will be submitted automatically.")); state.body.append(state.offlineNotice);}
-  });
+  };
+  window.addEventListener('offline', wentOffline);
+  window.addEventListener('kamptrail:connectivity', event => { if (event.detail?.offline) wentOffline(); });
   function resumePublic() {
     if (state.dialog?.open && state.publicView) {
       if (!(globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)) state.publicView.refresh();

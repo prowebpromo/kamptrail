@@ -280,6 +280,7 @@
     st.group.on('add', enable); st.group.on('remove', disable);
     global.addEventListener('offline', () => st.enabled && refresh());
     global.addEventListener('online', () => st.enabled && refresh());
+    global.addEventListener('kamptrail:connectivity', () => st.enabled && refresh());
     document.addEventListener('visibilitychange', () => { if (!document.hidden && st.enabled) refresh(); });
     return { [LABEL]: st.group };
   }

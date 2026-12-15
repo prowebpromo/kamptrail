@@ -407,8 +407,10 @@
     map.on('overlayadd overlayremove',e=>{if(e.layer===layer)redraw();});
     let timer;map.on('moveend',()=>{global.clearTimeout(timer);timer=global.setTimeout(()=>redraw(),180);});
     global.addEventListener?.('kamptrail:rigprofilechanged',()=>{if(active())redraw();});
-    global.addEventListener?.('online',()=>{if(active())redraw(true);});
-    global.addEventListener?.('offline',()=>{store.markPilotSaved();if(active())redraw();});
+    const cameOnline=()=>{if(active())redraw(true);},wentOffline=()=>{store.markPilotSaved();if(active())redraw();};
+    global.addEventListener?.('online',cameOnline);
+    global.addEventListener?.('offline',wentOffline);
+    global.addEventListener?.('kamptrail:connectivity',e=>(e.detail?.offline?wentOffline:cameOnline)());
     return layer;
   }
   const api={version:VERSION,SCHEMA,MANIFEST,MIN_ZOOM,MAX_VIEW_TILES,MAX_VIEW_BYTES,MAX_TILE_BYTES,ATTRIBUTION,COPYRIGHT_URL,LICENSE_URL,parseHeight,parseHundredths,rigHundredths,state,compare,

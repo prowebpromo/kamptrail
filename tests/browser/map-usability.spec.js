@@ -300,3 +300,134 @@ test('the rest-area note names the 13 covered states, not a Texas pilot',async({
   expect(await about.evaluate(el=>el.textContent)).toContain('587 locations from 13 state transportation agencies');
   expect(await about.evaluate(el=>el.textContent)).not.toContain('begins with TxDOT');
 });
+
+// Independent review of 2.59.2, four findings.
+test('quick taps on two map controls do not zoom the map, after the search guard has expired',async({browser})=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block'});
+  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+  const page=await context.newPage();
+  await page.addInitScript(()=>localStorage.setItem('kt_last_position',JSON.stringify({lat:38.5458,lng:-106.9253,zoom:10})));
+  await page.goto('/',{waitUntil:'domcontentloaded'});
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  await page.locator('#destination').tap();
+  await page.waitForFunction(()=>window.map&&window.KampTrailSearchPin&&document.querySelector('#map .kt-off-toggle'));
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  // No search guard is active: nothing was searched, and the class is absent.
+  expect(await page.evaluate(()=>document.body.classList.contains('kt-map-guard'))).toBe(false);
+  expect(await page.evaluate(()=>map.doubleClickZoom.enabled())).toBe(true);
+  const zoom=()=>page.evaluate(()=>map.getZoom());
+  const start=await zoom();
+  const center=async locator=>{const b=await locator.boundingBox();return [b.x+b.width/2,b.y+b.height/2];};
+  // Two different controls, 80 ms apart: the Offline button, then the layers button.
+  const a=await center(page.locator('#map .kt-off-toggle')),b=await center(page.locator('#map .leaflet-control-layers-toggle'));
+  await page.touchscreen.tap(a[0],a[1]);await page.waitForTimeout(80);await page.touchscreen.tap(b[0],b[1]);
+  await page.waitForTimeout(700);
+  expect(await zoom()).toBe(start);
+  // The same control twice.
+  await page.keyboard.press('Escape');
+  const c=await center(page.locator('#map .kt-expand-control button'));
+  await page.touchscreen.tap(c[0],c[1]);await page.waitForTimeout(80);await page.touchscreen.tap(c[0],c[1]);
+  await page.waitForTimeout(700);
+  expect(await zoom()).toBe(start);
+  // Two quick taps on the map itself still zoom in.
+  await page.evaluate(()=>{document.body.classList.remove('kt-map-full');map.invalidateSize();});
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  const m=await page.locator('#map').boundingBox(),x=m.x+m.width/2,y=m.y+m.height*0.75;
+  expect(await page.evaluate(([x,y])=>document.elementFromPoint(x,y).closest('.leaflet-control-container,.leaflet-marker-icon,.leaflet-popup'),[x,y])).toBeNull();
+  await page.waitForTimeout(700);
+  await page.touchscreen.tap(x,y);await page.waitForTimeout(80);await page.touchscreen.tap(x,y);
+  await expect.poll(zoom).toBe(start+1);
+  await context.close();
+});
+
+test('an open layer follows connectivity changes that raise no browser event, in both directions',async({page,context})=>{
+  test.setTimeout(150000);
+  await page.addInitScript(()=>{window.__fakeOffline=false;Object.defineProperty(Navigator.prototype,'onLine',{configurable:true,get:()=>!window.__fakeOffline});});
+  await page.setViewportSize({width:1280,height:937});
+  await ready(page,{lat:46.9,lng:-110.5,zoom:8});
+  const events=()=>page.evaluate(()=>window.__net||[]);
+  await page.evaluate(()=>{window.__net=[];addEventListener('kamptrail:connectivity',e=>__net.push(e.detail.offline));});
+  await page.evaluate(()=>{const box=[...document.querySelectorAll('.leaflet-control-layers-overlays label')].find(l=>/Official rest areas/.test(l.textContent)).querySelector('input');box.click();});
+  const status=page.locator('.kt-rest-control [role=status]');
+  await expect(status).toContainText(/official rest-area location/);
+  // 1. The browser flips to offline while the site still answers. The layer first shows its
+  //    offline state, then recovers on the app's own check with no online event from the browser.
+  await page.evaluate(()=>{window.__fakeOffline=true;dispatchEvent(new Event('offline'));});
+  await expect(status).toContainText(/official rest-area location/,{timeout:15000});
+  expect(await events()).toEqual([false]);
+  await expect(page.locator('#status-text')).toHaveText('Online');
+  // 2. The connection really drops. No browser event fires, because the flag never changes.
+  //    Requests to this site now fail, which is what the app's own check sees.
+  await context.route('**/release.json*',route=>route.abort());
+  await context.route('**/data/rest-areas/**',route=>route.abort());
+  await expect(status).toContainText('Offline',{timeout:40000});
+  await expect(page.locator('#status-text')).toContainText('Offline');
+  expect(await events()).toEqual([false,true]);
+  // 3. It returns, again with no browser event.
+  await context.unroute('**/release.json*');
+  await context.unroute('**/data/rest-areas/**');
+  await expect(status).toContainText(/official rest-area location/,{timeout:40000});
+  await expect(page.locator('#status-text')).toHaveText('Online');
+  expect(await events()).toEqual([false,true,false]);
+});
+
+test('after the visitor moves the map, a late lookup does not reposition the open popup',async({page,context})=>{
+  await page.setViewportSize({width:1280,height:937});
+  // Hold the land and forecast lookups, then release them after the visitor has moved the map.
+  let release;const held=new Promise(resolve=>{release=resolve;});
+  await context.route(/^https:\/\/(gis\.blm\.gov|api\.weather\.gov|[^/]*nationalmap\.gov|[^/]*usgs\.gov)\//,async route=>{await held;await route.fulfill({contentType:'image/png',body:pixel});});
+  await ready(page,{lat:38.5458,lng:-106.9253,zoom:11});
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  await page.evaluate(()=>{const s=map.getSize();map.fire('contextmenu',{latlng:map.containerPointToLatLng([s.x/2,60])});});
+  const popup=page.locator('.leaflet-popup .kt-spot-popup');
+  await expect(popup).toBeVisible();
+  await page.waitForFunction(()=>!map._panAnim?._inProgress);
+  await page.waitForTimeout(300);
+  const height=()=>page.locator('.leaflet-popup-content-wrapper').evaluate(el=>el.getBoundingClientRect().height);
+  const before=await height();
+  // The visitor drags the map sideways. The popup stays near the top edge, where a growing popup would be slid back down.
+  const box=await page.locator('#map').boundingBox();
+  await page.mouse.move(box.x+box.width*0.3,box.y+box.height*0.8);await page.mouse.down();
+  await page.mouse.move(box.x+box.width*0.3+160,box.y+box.height*0.8,{steps:6});await page.mouse.up();
+  await page.waitForFunction(()=>!map._panAnim?._inProgress);
+  await page.waitForTimeout(400);
+  const placed=await page.evaluate(()=>{const p=map.project(map.getCenter());return [Math.round(p.x),Math.round(p.y)];});
+  const moves=()=>page.evaluate(()=>window.__moves);
+  await page.evaluate(()=>{window.__moves=0;map.on('movestart',()=>__moves++);});
+  // Late answers arrive and the visitor also asks for the forecast, so the popup changes size.
+  release();
+  await popup.getByRole('button',{name:'Forecast + elevation'}).evaluate(button=>button.click());
+  await expect.poll(height,{timeout:15000}).not.toBe(before);
+  // A lookup that asks Leaflet to lay the popup out again must not pan the map either.
+  await page.evaluate(()=>map._popup.update());
+  await page.waitForTimeout(1200);
+  expect(await moves()).toBe(0);
+  expect(await page.evaluate(()=>{const p=map.project(map.getCenter());return [Math.round(p.x),Math.round(p.y)];})).toEqual(placed);
+  expect(await page.evaluate(()=>map._popup.options.autoPan)).toBe(false);
+});
+
+test('a drag that interrupts the opening slide also ends automatic popup positioning',async({page,context})=>{
+  await page.setViewportSize({width:1280,height:937});
+  let release;const held=new Promise(resolve=>{release=resolve;});
+  await context.route(/^https:\/\/(gis\.blm\.gov|api\.weather\.gov|[^/]*nationalmap\.gov|[^/]*usgs\.gov)\//,async route=>{await held;await route.fulfill({contentType:'image/png',body:pixel});});
+  await ready(page,{lat:38.5458,lng:-106.9253,zoom:11});
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  const box=await page.locator('#map').boundingBox();
+  // Open at the top edge, which starts an automatic slide, and drag before it finishes.
+  await page.evaluate(()=>{const s=map.getSize();map.fire('contextmenu',{latlng:map.containerPointToLatLng([s.x/2,60])});});
+  await page.mouse.move(box.x+box.width*0.3,box.y+box.height*0.8);await page.mouse.down();
+  await page.mouse.move(box.x+box.width*0.3+160,box.y+box.height*0.8,{steps:4});await page.mouse.up();
+  const popup=page.locator('.leaflet-popup .kt-spot-popup');
+  await expect(popup).toBeVisible();
+  await page.waitForFunction(()=>!map._panAnim?._inProgress);
+  await page.waitForTimeout(400);
+  const height=()=>page.locator('.leaflet-popup-content-wrapper').evaluate(el=>el.getBoundingClientRect().height);
+  const before=await height();
+  await page.evaluate(()=>{window.__moves=0;map.on('movestart',()=>__moves++);});
+  release();
+  await popup.getByRole('button',{name:'Forecast + elevation'}).evaluate(button=>button.click());
+  await expect.poll(height,{timeout:15000}).not.toBe(before);
+  await page.evaluate(()=>map._popup.update());
+  await page.waitForTimeout(1200);
+  expect(await page.evaluate(()=>window.__moves)).toBe(0);
+});
