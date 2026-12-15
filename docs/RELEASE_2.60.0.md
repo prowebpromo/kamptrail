@@ -23,8 +23,20 @@ First release of the 2.60 plan (`docs/PLAN_2.60.0.md`, workstream C). App code o
 ## Limits
 - Site lengths exist only for Recreation.gov campgrounds. Most free and dispersed listings have none, so with rig fit on and unknown lengths excluded, a dispersed search usually returns nothing and the count of undocumented listings instead.
 - A fit means at least one site record lists the length. It does not check availability, access road or turning room.
-- Lengths from a profile set to meters display in meters, rounded to one decimal.
+- Lengths display in the saved profile's length unit. Meters show to the millimeter.
 
 ## Tests
 - `tests/trail-area-camps.test.js`: fit, unknown excluded, unknown included and labeled, hookup on the same site, hookups without length, fee and type with rig fit.
 - `tests/browser/trail-areas.spec.js`: no rig control without a length. With a saved 30 ft profile: on by default, one campground with "2 sites list 30 ft or more", "2 more here have no documented RV length.", Include them labeled, fee and type still apply, rig fit off, and a 45 ft length set in Filters taking over without reopening the panel.
+
+## Independent review, round 1 (head 94054fe)
+Codex found four defects. Each has a test that fails on 94054fe.
+
+1. Saved-profile length precision. A profile stores whole millimetres, so 22 ft is stored as 6,706 mm, which is 22.0013 ft. Compared in feet, it missed a site listed at exactly 22 ft. The same happened at 26, 32 and 36 ft. `DataQuality.matchingSites`, the one place a rig length meets a site length, now compares whole millimetres on both sides. A 10,669 mm rig still fails a 35 ft (10,668 mm) site. This also corrects the main Filters list, the route planner and the map popup, which share that function. `DataQuality.lengthFeetLabel` shows such a length as 22 ft, and keeps a true fraction such as 35.003 ft. The map popup uses it too.
+2. Rig type with rig length. Rig types come from OpenStreetMap tags and site lengths from Recreation.gov records. In the catalogue at this commit, 1,228 listings have a site length, 6,320 have a rig type and 0 have both, so the two together cannot match a documented length. The panel now says so, using a count computed from the loaded index and not a fixed claim, and gives the number of listings that match by length alone. An optional "Search by site length only" checkbox, off by default, drops the rig type for that search. Its note states that rig type is not checked and that a listed length does not show the rig type is allowed. Nothing is inferred in either direction.
+3. Display units. Changing the profile's length unit redraws the rig label, every row and the notes. The visitor's own choices on the panel stay as set. Metre lengths show to the millimetre (9.144 m).
+4. Shorter sites plus unknown lengths. A campground with documented shorter sites and other sites with no length now reads "No site lists {length} or more. Sites listing less: {n}. Sites with no length listed: {n}." It is no longer labeled "RV length not documented". The left-out note counts the two cases separately. `nearby` returns `shorterSites`, `unknownSites`, `undocumentedWithShorter`, `lengthOnly` and `typedWithLength`.
+
+Not changed, and outside this PR: the main Filters list gives no explanation when a rig type and a rig length are both set. It has the same zero overlap. That list is pre-existing behavior and belongs in its own change.
+
+Tests added: `tests/rig-profile.test.js` (22, 26, 30, 32, 36 and 40 ft against exact, shorter and longer sites, strict 10,669 mm, labels), `tests/trail-area-camps.test.js` (gaps, counts, no inference between rig type and length), `tests/browser/trail-areas.spec.js` (exact 22 ft, rig type note and length-only search, unit change redraw, mixed wording).

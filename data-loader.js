@@ -434,7 +434,7 @@
     else parts.push(t("{0} sites listed, none list RV or trailer use", {"0":(p.site_count)}));
     if(p.rv_max_length)parts.push(t("longest reported {0} ft", {"0":(p.rv_max_length)}));
     const hooks=(window.kamptrailFilters?.hookups)||[];
-    if(rig>0||hooks.length){const n=DataQuality.matchingSites(p,rig,hooks,false);parts.push(t("{0} {1} {2} on the same site", {"0":(n),"1":(n===1?t("site lists"):t("sites list")),"2":([rig>0?t('{0} ft or more',{'0':rig}):'',hooks.length?t('{types} hookups',{types:hooks.map(value=>uiLabel('hookup',value)).join(' + ')}):''].filter(Boolean).join(t(" with ")))}));}
+    if(rig>0||hooks.length){const n=DataQuality.matchingSites(p,rig,hooks,false);parts.push(t("{0} {1} {2} on the same site", {"0":(n),"1":(n===1?t("site lists"):t("sites list")),"2":([rig>0?t('{0} ft or more',{'0':DataQuality.lengthFeetLabel(rig)}):'',hooks.length?t('{types} hookups',{types:hooks.map(value=>uiLabel('hookup',value)).join(' + ')}):''].filter(Boolean).join(t(" with ")))}));}
     const h=p.hookups||{},hk=[['electric','electric'],['water','water'],['sewer','sewer']].filter(([k])=>h[k]>0).map(([k,l])=>t("{0} at {1}", {"0":(uiLabel('hookup',l)),"1":(h[k])}));
     return `<div><strong>${t("RV sites (Recreation.gov):")}</strong> ${esc(parts.join(' · '))}</div>${hk.length?`<div><strong>${t("Hookups reported:")}</strong> ${esc(hk.join(', '))}${t(' sites')}</div>`:''}`;
   }
