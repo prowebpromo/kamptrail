@@ -58,3 +58,15 @@ Codex confirmed the four round 1 fixes and found one regression they introduced.
 
 ## CI time limit
 The regression job limit rose from 35 to 50 minutes in `.github/workflows/test.yml`. Two of four runs on this branch were cancelled at 35 minutes with no failed test (360 and 369 browser cases passed). Per-test times in those runs were about 1.4 times the passing runs across unrelated specs, and local timing of the same tests on old and new code matched, so the cause is runner speed and a suite that has grown past the old estimate. No test was removed or shortened.
+
+## Independent review, round 3
+Codex approved head 933b384 and approved raising `jobs.release.timeout-minutes` from 35 to 50 in `publish-hostinger.yml`. That one-line change is 4213f2d. CI on 4213f2d passed: 849 Node tests, 25 Python tests, 398 browser cases (run 49453420607, 32.6 minutes), both catalogue jobs, lhci and live-guides.
+
+## Live acceptance (2026-12-15)
+- The owner approved the merge on 2026-12-15. PR #237 was squash-merged at 4213f2d as 23f94f879742e89172ca6da5d940134a8b1f6fe7.
+- Publish run 49557861141 passed, gate and release. `https://kamptrail.com/release.json` shows `source_commit` 23f94f8. The live service worker cache is `kt-v111`.
+- Runner: `scripts/acceptance/map-usability-live.cjs` with `KT_EXPECT_SHA` set to the merge commit, against https://kamptrail.com with the real USGS, Forest Service and BLM services. Output: `docs/acceptance/map-usability-2.59.2-live-2026-12-15.json`. Headless Chromium, service workers blocked. The check is a point-in-time check.
+- Passed at desktop 1728x1000 and phone 390x844 with touch: version 2.59.2, search suggestion and pin at Gunnison, no sideways scroll, legend close, popup view restore, expanded map, Trail-first discovery with 7 agency trailhead markers, trailhead picker, cell campgrounds, clean close, no page errors.
+- New checks for this release, both sizes: one Expand control, `KampTrailNet.offline()` false, the 13-state rest-area note, and the trail popup with its Close button inside the map.
+- The runner changed after merge. The rest-area note sits in a closed disclosure, so the check reads text content. The popup position is read on drawn frames, because a single read taken straight after Playwright's trial click returned a position on the phone size that a per-frame sampler never saw drawn (4 runs).
+- Not tested: Firefox, Safari, Vivaldi, a physical phone.

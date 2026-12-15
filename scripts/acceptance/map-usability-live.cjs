@@ -33,6 +33,10 @@ async function run(browser, size) {
   await page.waitForFunction(() => Math.abs(map.getCenter().lat - 38.5458) < 0.01 && !!KampTrailSearchPin.get());
   row.pin = await page.evaluate(() => ({...KampTrailSearchPin.get(), zoom: map.getZoom(), label: document.querySelector('.kt-search-pin-label')?.textContent}));
   row.sidewaysScroll = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+  // 2.59.2: one Expand control, a truthful connection state, and the 13-state rest-area note (it sits in a closed disclosure).
+  row.expandButtons = await page.locator('#kt-expand-map').count();
+  row.offline = await page.evaluate(() => window.KampTrailNet.offline());
+  row.restAreaNote = /587 locations from 13 state/.test(await page.locator('body').evaluate(el => el.textContent));
   row.mapBox = await page.locator('#map').evaluate(el => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
 
   // Legends close.
@@ -83,6 +87,13 @@ async function run(browser, size) {
   assert.equal(row.trail.popup[0], row.trail.firstTrail);
   // Text in the DOM can be hidden behind a panel. Check real pointer access as well.
   await popup.locator('h2').click({trial:true});
+  // 2.59.2: the popup and its Close button sit inside the map. Read on drawn frames: a single
+  // read taken straight after Playwright's trial click can return a position that is never drawn.
+  await settle();
+  const boxes = () => { const box = q => { const r = document.querySelector(q).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); }; return {map: box('#map'), popup: box('.leaflet-popup-content-wrapper'), close: box('.leaflet-popup-close-button')}; };
+  row.trail.popupBox = await page.evaluate(`new Promise(done => { const read = ${boxes}; let last = '', same = 0; (function frame() { const now = JSON.stringify(read()); same = now === last ? same + 1 : 0; last = now; same >= 20 ? done(read()) : requestAnimationFrame(frame); })(); })`);
+  { const {map: m, popup: w, close: c} = row.trail.popupBox; row.trail.popupInsideMap = w[1] >= m[1] && c[1] >= m[1] && c[0] >= m[0] && c[2] <= m[2]; }
+  assert.ok(row.trail.popupInsideMap, 'Trail popup or its Close button is outside the map: ' + JSON.stringify(row.trail.popupBox));
   await act(page.locator('.leaflet-popup-close-button'));
   await panel.waitFor({state:'visible'});
   const northwest = panel.locator('.kt-trail-area-choice').first();
@@ -118,6 +129,9 @@ async function run(browser, size) {
   row.pageErrors = errors;
   assert.equal(row.version, version);
   assert.equal(row.sidewaysScroll, false);
+  assert.equal(row.expandButtons, 1);
+  assert.equal(row.offline, false);
+  assert.ok(row.restAreaNote, 'Rest-area note is not the 13-state text');
   assert.ok(row.feeKeyHidden && row.expandedSearchVisible);
   assert.ok(row.trail.closedLeavesNothing);
   assert.deepEqual(errors, []);
