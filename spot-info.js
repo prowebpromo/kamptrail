@@ -31,7 +31,7 @@
   };
   const key = (kind, lat, lng, digits = 4) => `${kind}:${lat.toFixed(digits)},${lng.toFixed(digits)}`;
   async function getJSON(url, timeout = 12000) {
-    if(global.navigator?.onLine===false)throw new Error('Offline');
+    if((global.KampTrailNet?global.KampTrailNet.offline():global.navigator?.onLine===false))throw new Error('Offline');
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeout);
     try {
@@ -154,5 +154,5 @@
     }
     target.replaceChildren(box);relayout(target);
   }
-  global.KampTrailSpot = {version: '2.59.1', relayout, landManager, forecast, describeLand, renderLand, renderForecast, renderFeeEvidence, openCampingCare, AGENCIES, SMA_URL: SMA};
+  global.KampTrailSpot = {version: '2.59.2', relayout, landManager, forecast, describeLand, renderLand, renderForecast, renderFeeEvidence, openCampingCare, AGENCIES, SMA_URL: SMA};
 })(typeof window !== 'undefined' ? window : globalThis);

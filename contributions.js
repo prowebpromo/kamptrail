@@ -58,7 +58,7 @@
     f.append(msg, send);
     f.onsubmit = async e => {
       e.preventDefault();
-      if(navigator.onLine===false){msg.className='kt-report-msg is-error';msg.textContent=t("You are offline. Send this when you have signal, or ");msg.append(fallbackLink(target),'.');return;}
+      if((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)){msg.className='kt-report-msg is-error';msg.textContent=t("You are offline. Send this when you have signal, or ");msg.append(fallbackLink(target),'.');return;}
       const data = new FormData(f);
       const body = {kind: target.kind, details: data.get('details'), source: data.get('source'), contact_email: data.get('contact_email'), website: data.get('website'), firsthand: data.get('firsthand') === 'on', elapsed_ms: Date.now() - st.openedAt};
       if (isNew) Object.assign(body, {campsite_name: data.get('campsite_name'), lat: +target.lat.toFixed(6), lng: +target.lng.toFixed(6), problems: ['new']});
@@ -76,7 +76,7 @@
       msg.className = 'kt-report-msg is-error';
       if (res && res.status === 422 && out.fields) { msg.textContent = Object.values(out.fields).map(value=>t(value)).join(' '); return; }
       if (res && res.status === 429) { msg.textContent = (out.message?t(out.message):null) || t("Too many reports from this connection. Try again later."); return; }
-      msg.textContent = navigator.onLine ? t("Reports are unavailable right now. Try again later, or ") : t("You are offline. Send this when you have signal, or ");
+      msg.textContent = !(globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false) ? t("Reports are unavailable right now. Try again later, or ") : t("You are offline. Send this when you have signal, or ");
       msg.append(fallbackLink(target), '.');
     };
     return f;
@@ -116,5 +116,5 @@
     if (!d.open) d.showModal();
     d.querySelector(target.kind === 'new_place' ? '[name="campsite_name"]' : '[name="problems"]')?.focus();
   }
-  window.KampTrailContrib = {version: '2.59.1', open, showReports, reports, rememberReport: remember};
+  window.KampTrailContrib = {version: '2.59.2', open, showReports, reports, rememberReport: remember};
 })();
