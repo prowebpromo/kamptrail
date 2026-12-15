@@ -79,7 +79,7 @@ jobs:
           --health-timeout=5s
           --health-retries=10
     # Match regression coverage while allowing setup, packaging and publication.
-    timeout-minutes: 35
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v7.0.1
         with:

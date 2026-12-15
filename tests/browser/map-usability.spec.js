@@ -85,7 +85,9 @@ test('the map uses a wide window, expands to fill it, and never scrolls the page
   expect(await width()).toBeGreaterThan(1150);
   expect((await page.locator('#map').boundingBox()).height).toBeGreaterThan(780);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
-  const tool=page.locator('#kt-expand-map');
+  // One Expand map control, on the map.
+  await expect(page.locator('button',{hasText:/^Expand map$/})).toHaveCount(1);
+  const tool=page.locator('#map .kt-expand-control #kt-expand-map');
   await tool.click();
   await expect(tool).toHaveText('Exit expanded map');
   const box=await page.locator('#map').boundingBox();
@@ -96,7 +98,7 @@ test('the map uses a wide window, expands to fill it, and never scrolls the page
   await expect(page.locator('.kt-home-hero')).toBeHidden();
   expect(await page.evaluate(()=>{const s=map.getSize(),r=document.getElementById('map').getBoundingClientRect();return Math.abs(s.x-r.width)<2&&Math.abs(s.y-r.height)<2;})).toBe(true);
   // The control on the map leaves expanded mode, and Escape does too.
-  await page.locator('.kt-expand-control button').click();
+  await tool.click();
   await expect(tool).toHaveText('Expand map');
   await expect(page.locator('.kt-home-hero')).toBeVisible();
   await tool.click();
@@ -182,4 +184,306 @@ test('a page opened at phone width and then widened keeps map tiles clipped, wit
   await page.setViewportSize({width:1440,height:844});
   expect(await page.locator('#map').evaluate(el=>getComputedStyle(el).position)).not.toBe('static');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+// Release 2.59.2
+test('a browser that wrongly reports offline is treated as online, and a real outage still reads offline',async({page,context})=>{
+  // The flag alone says offline while this site still answers.
+  await page.addInitScript(()=>{window.__fakeOffline=true;Object.defineProperty(Navigator.prototype,'onLine',{configurable:true,get:()=>!window.__fakeOffline});});
+  await ready(page);
+  expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+  await expect(page.locator('#status-text')).toHaveText('Online');
+  await expect.poll(()=>page.evaluate(()=>KampTrailNet.offline())).toBe(false);
+  // A real outage: the flag says offline and the check cannot reach the site.
+  await context.setOffline(true);
+  await page.evaluate(()=>dispatchEvent(new Event('offline')));
+  await expect(page.locator('#status-text')).toContainText('Offline');
+  await expect.poll(()=>page.evaluate(()=>KampTrailNet.offline())).toBe(true);
+  // Reconnecting clears it without a reload.
+  await context.setOffline(false);
+  await page.evaluate(()=>{window.__fakeOffline=false;dispatchEvent(new Event('online'));});
+  await expect(page.locator('#status-text')).toHaveText('Online');
+  expect(await page.evaluate(()=>KampTrailNet.offline())).toBe(false);
+});
+
+for(const size of [{width:1280,height:937},{width:390,height:844}]){
+  test(`popups open clear of the map controls at ${size.width} px`,async({page})=>{
+    await page.setViewportSize(size);
+    await ready(page,{lat:38.5458,lng:-106.9253,zoom:11});
+    await page.locator('#map').scrollIntoViewIfNeeded();
+    for(const corner of ['left','right']){
+      await page.evaluate(corner=>{const s=map.getSize();map.fire('contextmenu',{latlng:map.containerPointToLatLng(corner==='left'?[30,40]:[s.x-30,40])});},corner);
+      const popup=page.locator('.leaflet-popup .kt-spot-popup');
+      await expect(popup).toBeVisible();
+      // The popup grows as its lookups answer. Wait for the slide to finish, then measure.
+      await expect.poll(()=>page.evaluate(()=>{
+        const box=document.querySelector('.leaflet-popup-content-wrapper').getBoundingClientRect();
+        return [...document.querySelectorAll('#map .leaflet-top>*')].filter(c=>c.offsetParent&&getComputedStyle(c).visibility!=='hidden').filter(c=>{const k=c.getBoundingClientRect();return !(k.right<=box.left||k.left>=box.right||k.bottom<=box.top||k.top>=box.bottom);}).length;
+      }),{timeout:8000}).toBe(0);
+      // The close button receives a real click.
+      await page.locator('.leaflet-popup-close-button').click();
+      await expect(popup).toHaveCount(0);
+    }
+    if(size.width>960){
+      // Wide screens keep the layer and Offline controls on screen while a popup is open.
+      await page.evaluate(()=>{const s=map.getSize();map.fire('contextmenu',{latlng:map.containerPointToLatLng([s.x/2,s.y/2])});});
+      await expect(page.locator('.leaflet-popup .kt-spot-popup')).toBeVisible();
+      await expect(page.locator('#map .leaflet-control-layers-toggle')).toBeVisible();
+      await expect(page.locator('#map .kt-off-toggle')).toBeVisible();
+    }
+  });
+}
+
+test('the Offline panel has one scroll area and a Close button',async({page})=>{
+  await page.setViewportSize({width:1280,height:937});
+  await ready(page);
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  const toggle=page.locator('#map .kt-off-toggle');
+  await toggle.click();
+  const panel=page.locator('#kt-off-panel');
+  await expect(panel).toBeVisible();
+  expect(await panel.evaluate(el=>getComputedStyle(el).overflowY)).toBe('visible');
+  await panel.getByRole('button',{name:'Close offline maps'}).click();
+  await expect(panel).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded','false');
+  await toggle.click();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+});
+
+test('filter notes share one disclosure, the sort note is inset, and a saved stop reads Saved',async({page})=>{
+  await page.setViewportSize({width:1280,height:937});
+  await ready(page);
+  await page.locator('#filters').click();
+  // No two "About these filters" disclosures sit back to back.
+  expect(await page.evaluate(()=>[...document.querySelectorAll('#kt-filter-panel details.kt-filter-info')].filter(d=>d.nextElementSibling?.classList.contains('kt-filter-info')).length)).toBe(0);
+  await page.keyboard.press('Escape');
+  const note=page.locator('#results .kt-sort-note');
+  await expect(note).toContainText('Sorted by straight-line distance');
+  expect(parseFloat(await note.evaluate(el=>getComputedStyle(el).paddingLeft))).toBeGreaterThanOrEqual(12);
+  const save=page.locator('#results .site-actions button',{hasText:'Save stop'}).first();
+  const card=save.locator('xpath=ancestor::*[.//h3][1]');
+  const name=await card.locator('h3').innerText();
+  await save.click();
+  await expect(page.locator('#trip')).toContainText('(1)');
+  const again=page.locator('#results h3',{hasText:name}).first().locator('xpath=ancestor::*[.//button][1]');
+  await expect(again.getByRole('button',{name:'Saved. Open saved stops'})).toHaveText('Saved');
+});
+
+test('a second quick tap on a search match does not zoom or move the map on a phone',async({browser})=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block'});
+  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+  const page=await context.newPage();
+  await page.goto('/',{waitUntil:'domcontentloaded'});
+  await page.locator('#destination').scrollIntoViewIfNeeded();
+  await page.locator('#destination').tap();
+  await page.waitForFunction(()=>window.map&&window.KampTrailSearchPin);
+  await page.locator('#destination').pressSequentially('gunni',{delay:20});
+  const match=page.locator('#search-results').getByRole('button',{name:'Gunnison, CO · City'});
+  await match.waitFor();
+  const box=await match.boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2;
+  await page.touchscreen.tap(x,y);
+  await page.waitForTimeout(120);
+  await page.touchscreen.tap(x,y);
+  await page.waitForTimeout(1500);
+  const state=await page.evaluate(()=>{const pin=KampTrailSearchPin.get();return {zoom:map.getZoom(),off:Math.round(map.latLngToContainerPoint(pin).distanceTo(map.latLngToContainerPoint(map.getCenter())))};});
+  expect(state).toEqual({zoom:10,off:0});
+  // The guard lifts, so the map accepts input again.
+  await expect.poll(()=>page.evaluate(()=>document.body.classList.contains('kt-map-guard'))).toBe(false);
+  await context.close();
+});
+
+test('the rest-area note names the 13 covered states, not a Texas pilot',async({page})=>{
+  await page.goto('/',{waitUntil:'domcontentloaded'});
+  const about=page.locator('dialog:has(#data-title)');
+  expect(await about.evaluate(el=>el.textContent)).toContain('587 locations from 13 state transportation agencies');
+  expect(await about.evaluate(el=>el.textContent)).not.toContain('begins with TxDOT');
+});
+
+// Independent review of 2.59.2, four findings.
+test('quick taps on two map controls do not zoom the map, after the search guard has expired',async({browser})=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block'});
+  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+  const page=await context.newPage();
+  await page.addInitScript(()=>localStorage.setItem('kt_last_position',JSON.stringify({lat:38.5458,lng:-106.9253,zoom:10})));
+  await page.goto('/',{waitUntil:'domcontentloaded'});
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  await page.locator('#destination').tap();
+  await page.waitForFunction(()=>window.map&&window.KampTrailSearchPin&&document.querySelector('#map .kt-off-toggle'));
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  // No search guard is active: nothing was searched, and the class is absent.
+  expect(await page.evaluate(()=>document.body.classList.contains('kt-map-guard'))).toBe(false);
+  expect(await page.evaluate(()=>map.doubleClickZoom.enabled())).toBe(true);
+  const zoom=()=>page.evaluate(()=>map.getZoom());
+  const start=await zoom();
+  const center=async locator=>{const b=await locator.boundingBox();return [b.x+b.width/2,b.y+b.height/2];};
+  // Two different controls, 80 ms apart: the Offline button, then the layers button.
+  const a=await center(page.locator('#map .kt-off-toggle')),b=await center(page.locator('#map .leaflet-control-layers-toggle'));
+  await page.touchscreen.tap(a[0],a[1]);await page.waitForTimeout(80);await page.touchscreen.tap(b[0],b[1]);
+  await page.waitForTimeout(700);
+  expect(await zoom()).toBe(start);
+  // The same control twice.
+  await page.keyboard.press('Escape');
+  const c=await center(page.locator('#map .kt-expand-control button'));
+  await page.touchscreen.tap(c[0],c[1]);await page.waitForTimeout(80);await page.touchscreen.tap(c[0],c[1]);
+  await page.waitForTimeout(700);
+  expect(await zoom()).toBe(start);
+  // Two quick taps on the map itself still zoom in.
+  await page.evaluate(()=>{document.body.classList.remove('kt-map-full');map.invalidateSize();});
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  const m=await page.locator('#map').boundingBox(),x=m.x+m.width/2,y=m.y+m.height*0.75;
+  expect(await page.evaluate(([x,y])=>document.elementFromPoint(x,y).closest('.leaflet-control-container,.leaflet-marker-icon,.leaflet-popup'),[x,y])).toBeNull();
+  await page.waitForTimeout(700);
+  await page.touchscreen.tap(x,y);await page.waitForTimeout(80);await page.touchscreen.tap(x,y);
+  await expect.poll(zoom).toBe(start+1);
+  await context.close();
+});
+
+test('an open layer follows connectivity changes that raise no browser event, in both directions',async({page,context})=>{
+  test.setTimeout(150000);
+  await page.addInitScript(()=>{window.__fakeOffline=false;Object.defineProperty(Navigator.prototype,'onLine',{configurable:true,get:()=>!window.__fakeOffline});});
+  await page.setViewportSize({width:1280,height:937});
+  await ready(page,{lat:46.9,lng:-110.5,zoom:8});
+  const events=()=>page.evaluate(()=>window.__net||[]);
+  await page.evaluate(()=>{window.__net=[];addEventListener('kamptrail:connectivity',e=>__net.push(e.detail.offline));});
+  await page.evaluate(()=>{const box=[...document.querySelectorAll('.leaflet-control-layers-overlays label')].find(l=>/Official rest areas/.test(l.textContent)).querySelector('input');box.click();});
+  const status=page.locator('.kt-rest-control [role=status]');
+  await expect(status).toContainText(/official rest-area location/);
+  // 1. The browser flips to offline while the site still answers. The layer first shows its
+  //    offline state, then recovers on the app's own check with no online event from the browser.
+  await page.evaluate(()=>{window.__fakeOffline=true;dispatchEvent(new Event('offline'));});
+  await expect(status).toContainText(/official rest-area location/,{timeout:15000});
+  expect(await events()).toEqual([false]);
+  await expect(page.locator('#status-text')).toHaveText('Online');
+  // 2. The connection really drops. No browser event fires, because the flag never changes.
+  //    Requests to this site now fail, which is what the app's own check sees.
+  await context.route('**/release.json*',route=>route.abort());
+  await context.route('**/data/rest-areas/**',route=>route.abort());
+  await expect(status).toContainText('Offline',{timeout:40000});
+  await expect(page.locator('#status-text')).toContainText('Offline');
+  expect(await events()).toEqual([false,true]);
+  // 3. It returns, again with no browser event.
+  await context.unroute('**/release.json*');
+  await context.unroute('**/data/rest-areas/**');
+  await expect(status).toContainText(/official rest-area location/,{timeout:40000});
+  await expect(page.locator('#status-text')).toHaveText('Online');
+  expect(await events()).toEqual([false,true,false]);
+});
+
+test('after the visitor moves the map, a late lookup does not reposition the open popup',async({page,context})=>{
+  await page.setViewportSize({width:1280,height:937});
+  // Hold the land and forecast lookups, then release them after the visitor has moved the map.
+  let release;const held=new Promise(resolve=>{release=resolve;});
+  await context.route(/^https:\/\/(gis\.blm\.gov|api\.weather\.gov|[^/]*nationalmap\.gov|[^/]*usgs\.gov)\//,async route=>{await held;await route.fulfill({contentType:'image/png',body:pixel});});
+  await ready(page,{lat:38.5458,lng:-106.9253,zoom:11});
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  await page.evaluate(()=>{const s=map.getSize();map.fire('contextmenu',{latlng:map.containerPointToLatLng([s.x/2,60])});});
+  const popup=page.locator('.leaflet-popup .kt-spot-popup');
+  await expect(popup).toBeVisible();
+  await page.waitForFunction(()=>!map._panAnim?._inProgress);
+  await page.waitForTimeout(300);
+  const height=()=>page.locator('.leaflet-popup-content-wrapper').evaluate(el=>el.getBoundingClientRect().height);
+  const before=await height();
+  // The visitor drags the map sideways. The popup stays near the top edge, where a growing popup would be slid back down.
+  const box=await page.locator('#map').boundingBox();
+  await page.mouse.move(box.x+box.width*0.3,box.y+box.height*0.8);await page.mouse.down();
+  await page.mouse.move(box.x+box.width*0.3+160,box.y+box.height*0.8,{steps:6});await page.mouse.up();
+  await page.waitForFunction(()=>!map._panAnim?._inProgress);
+  await page.waitForTimeout(400);
+  const placed=await page.evaluate(()=>{const p=map.project(map.getCenter());return [Math.round(p.x),Math.round(p.y)];});
+  const moves=()=>page.evaluate(()=>window.__moves);
+  await page.evaluate(()=>{window.__moves=0;map.on('movestart',()=>__moves++);});
+  // Late answers arrive and the visitor also asks for the forecast, so the popup changes size.
+  release();
+  await popup.getByRole('button',{name:'Forecast + elevation'}).evaluate(button=>button.click());
+  await expect.poll(height,{timeout:15000}).not.toBe(before);
+  // A lookup that asks Leaflet to lay the popup out again must not pan the map either.
+  await page.evaluate(()=>map._popup.update());
+  await page.waitForTimeout(1200);
+  expect(await moves()).toBe(0);
+  expect(await page.evaluate(()=>{const p=map.project(map.getCenter());return [Math.round(p.x),Math.round(p.y)];})).toEqual(placed);
+  expect(await page.evaluate(()=>map._popup.options.autoPan)).toBe(false);
+});
+
+test('a drag that interrupts the opening slide also ends automatic popup positioning',async({page,context})=>{
+  await page.setViewportSize({width:1280,height:937});
+  let release;const held=new Promise(resolve=>{release=resolve;});
+  await context.route(/^https:\/\/(gis\.blm\.gov|api\.weather\.gov|[^/]*nationalmap\.gov|[^/]*usgs\.gov)\//,async route=>{await held;await route.fulfill({contentType:'image/png',body:pixel});});
+  await ready(page,{lat:38.5458,lng:-106.9253,zoom:11});
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  const box=await page.locator('#map').boundingBox();
+  // Open at the top edge, which starts an automatic slide, and drag before it finishes.
+  await page.evaluate(()=>{const s=map.getSize();map.fire('contextmenu',{latlng:map.containerPointToLatLng([s.x/2,60])});});
+  await page.mouse.move(box.x+box.width*0.3,box.y+box.height*0.8);await page.mouse.down();
+  await page.mouse.move(box.x+box.width*0.3+160,box.y+box.height*0.8,{steps:4});await page.mouse.up();
+  const popup=page.locator('.leaflet-popup .kt-spot-popup');
+  await expect(popup).toBeVisible();
+  await page.waitForFunction(()=>!map._panAnim?._inProgress);
+  await page.waitForTimeout(400);
+  const height=()=>page.locator('.leaflet-popup-content-wrapper').evaluate(el=>el.getBoundingClientRect().height);
+  const before=await height();
+  await page.evaluate(()=>{window.__moves=0;map.on('movestart',()=>__moves++);});
+  release();
+  await popup.getByRole('button',{name:'Forecast + elevation'}).evaluate(button=>button.click());
+  await expect.poll(height,{timeout:15000}).not.toBe(before);
+  await page.evaluate(()=>map._popup.update());
+  await page.waitForTimeout(1200);
+  expect(await page.evaluate(()=>window.__moves)).toBe(0);
+});
+
+test('a reused popup pans into view again after an earlier opening was moved by hand',async({page})=>{
+  await page.setViewportSize({width:1280,height:937});
+  await ready(page,{lat:38.5458,lng:-106.9253,zoom:11});
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  // One marker with a bound popup, the way trailhead and campsite markers hold theirs.
+  await page.evaluate(()=>{
+    const s=map.getSize();
+    window.__marker=L.marker(map.containerPointToLatLng([s.x/2,s.y/2])).addTo(map).bindPopup('<div style="width:220px;height:260px">Reused popup</div>');
+    window.__pinned=L.marker(map.containerPointToLatLng([s.x/2+200,s.y/2])).addTo(map).bindPopup('<div style="width:120px;height:60px">Pinned</div>',{autoPan:false});
+  });
+  const settled=()=>page.waitForFunction(()=>!map._panAnim?._inProgress&&!map._animatingZoom);
+  const inside=()=>page.evaluate(()=>{
+    const m=document.getElementById('map').getBoundingClientRect(),c=document.querySelector('.leaflet-popup-close-button').getBoundingClientRect();
+    const top=document.elementFromPoint(c.left+c.width/2,c.top+c.height/2);
+    return c.top>=m.top&&c.bottom<=m.bottom&&c.left>=m.left&&c.right<=m.right&&!!top?.closest('.leaflet-popup-close-button');
+  });
+  await page.evaluate(()=>__marker.openPopup());
+  await expect(page.locator('.leaflet-popup')).toBeVisible();
+  await settled();
+  expect(await page.evaluate(()=>__marker.getPopup().options.autoPan)).toBe(true);
+  // The visitor drags the map while it is open, which ends automatic positioning for this opening.
+  const box=await page.locator('#map').boundingBox();
+  await page.mouse.move(box.x+box.width*0.25,box.y+box.height*0.85);await page.mouse.down();
+  await page.mouse.move(box.x+box.width*0.25+90,box.y+box.height*0.85,{steps:5});await page.mouse.up();
+  await settled();
+  expect(await page.evaluate(()=>__marker.getPopup().options.autoPan)).toBe(false);
+  await page.evaluate(()=>map.closePopup());
+  await expect(page.locator('.leaflet-popup')).toHaveCount(0);
+  // Closing gives the popup its own setting back.
+  expect(await page.evaluate(()=>__marker.getPopup().options.autoPan)).toBe(true);
+  // Move the marker to the top edge, where the popup cannot fit without a pan, and reopen the same popup.
+  await page.evaluate(()=>{const s=map.getSize(),at=map.latLngToContainerPoint(__marker.getLatLng());map.panBy([at.x-s.x/2,at.y-30],{animate:false});});
+  await settled();
+  await page.evaluate(()=>__marker.openPopup());
+  await expect(page.locator('.leaflet-popup')).toBeVisible();
+  await settled();
+  await expect.poll(inside).toBe(true);
+  await page.locator('.leaflet-popup-close-button').click();
+  await expect(page.locator('.leaflet-popup')).toHaveCount(0);
+  // The same after a zoom during an opening.
+  await page.evaluate(()=>__marker.openPopup());
+  await settled();
+  await page.evaluate(()=>map.setZoom(map.getZoom()+1,{animate:false}));
+  await page.evaluate(()=>map.closePopup());
+  expect(await page.evaluate(()=>__marker.getPopup().options.autoPan)).toBe(true);
+  // A popup that was created with panning off keeps it off through the same cycle.
+  await page.evaluate(()=>__pinned.openPopup());
+  await expect(page.locator('.leaflet-popup')).toBeVisible();
+  const again=await page.locator('#map').boundingBox();
+  await page.mouse.move(again.x+again.width*0.25,again.y+again.height*0.85);await page.mouse.down();
+  await page.mouse.move(again.x+again.width*0.25+60,again.y+again.height*0.85,{steps:4});await page.mouse.up();
+  await page.evaluate(()=>map.closePopup());
+  await expect(page.locator('.leaflet-popup')).toHaveCount(0);
+  expect(await page.evaluate(()=>__pinned.getPopup().options.autoPan)).toBe(false);
 });

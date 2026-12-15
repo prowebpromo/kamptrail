@@ -35,7 +35,7 @@
   function retryDelay(r){const h=r.headers?.get?.('Retry-After');if(h==null||h==='')return 2100;const ms=/^\d+$/.test(h.trim())?Number(h)*1000:Date.parse(h)-Date.now();return Number.isFinite(ms)?Math.max(ms,0):2100;}
   const retryAfterMs=()=>Math.max(0,st.retryUntil-Date.now());
   async function fetchContext(kind,coords,signal){
-    if(!navigator.onLine)throw new Error('Offline');
+    if((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false))throw new Error('Offline');
     if(retryAfterMs()>0)throw new Error('Rate limited');
     if(signal.aborted)throw new Error('Cancelled');
     const delay=Math.max(0,2100-(Date.now()-st.lastRequest));if(delay)await new Promise(resolve=>setTimeout(resolve,delay));if(signal.aborted)throw new Error('Cancelled');st.lastRequest=Date.now();
@@ -66,14 +66,14 @@
   async function refresh(kind){
     if(!st.enabled.has(kind))return;
     const seq=++st.sequence[kind];st.controllers[kind]?.abort();clearTimeout(st.timers[kind]);st.groups[kind].clearLayers();
-    if(!navigator.onLine){status(kind,t("Offline: live context is hidden. Reconnect and refresh."));return;}
+    if((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)){status(kind,t("Offline: live context is hidden. Reconnect and refresh."));return;}
     const b=bounds();if(st.map.getZoom()<MIN_ZOOM||!validBounds(b)){status(kind,t("Zoom to level {0} or closer into an area smaller than 10° to load this layer.", {"0":(MIN_ZOOM)}));return;}
     status(kind,t("Loading official source…"));const controller=new AbortController();st.controllers[kind]=controller;const timeout=setTimeout(()=>controller.abort(),45000);
     try{
-      const d=await request(kind,b,controller.signal);if(seq!==st.sequence[kind]||!st.enabled.has(kind)||!navigator.onLine)return;draw(kind,d);
+      const d=await request(kind,b,controller.signal);if(seq!==st.sequence[kind]||!st.enabled.has(kind)||(globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false))return;draw(kind,d);
       status(kind,t("{0}{1} {2} returned. Retrieved {3}. {4}", {"0":(kind==='smoke'?t("Observation day ")+d.source.observation_date+' (UTC). ':''),"1":(d.data.features.length),"2":(kind==='fire'?t("reported perimeters"):t("satellite plumes")),"3":(stamp(d.retrieved_at)),"4":(kind==='fire'?t("Not every fire has a mapped perimeter."):t("No plume does not mean clean air."))}));
       st.timers[kind]=setTimeout(()=>refresh(kind),5*60*1000);
-    }catch{if(seq!==st.sequence[kind]||!st.enabled.has(kind))return;status(kind,navigator.onLine?t("Source unavailable or incomplete. No shapes are shown. Refresh or zoom closer."):t("Offline: live context is hidden. Reconnect and refresh."));}
+    }catch{if(seq!==st.sequence[kind]||!st.enabled.has(kind))return;status(kind,!(globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)?t("Source unavailable or incomplete. No shapes are shown. Refresh or zoom closer."):t("Offline: live context is hidden. Reconnect and refresh."));}
     finally{clearTimeout(timeout);}
   }
   function panel(){const c=L.control({position:'bottomleft'});c.onAdd=()=>{
@@ -89,8 +89,10 @@
       group.on('remove',()=>{st.enabled.delete(kind);st.sequence[kind]++;st.controllers[kind]?.abort();clearTimeout(st.timers[kind]);group.clearLayers();status(kind,t("Not enabled."));syncPanel();});
     }
     map.on('moveend',()=>st.enabled.forEach(kind=>{if(st.reading.has(kind))return;clearTimeout(st.timers[kind]);st.timers[kind]=setTimeout(()=>refresh(kind),600);}));
-    global.addEventListener('offline',()=>{st.enabled.forEach(refresh);if(st.point&&st.dialog?.open)renderAlertsOffline();});
-    global.addEventListener('online',()=>{st.enabled.forEach(refresh);if(st.point&&st.dialog?.open)loadAlerts();});
+    const wentOffline=()=>{st.enabled.forEach(refresh);if(st.point&&st.dialog?.open)renderAlertsOffline();},cameOnline=()=>{st.enabled.forEach(refresh);if(st.point&&st.dialog?.open)loadAlerts();};
+    global.addEventListener('offline',wentOffline);
+    global.addEventListener('online',cameOnline);
+    global.addEventListener('kamptrail:connectivity',e=>(e.detail?.offline?wentOffline:cameOnline)());
     document.addEventListener('visibilitychange',()=>{if(!document.hidden){st.enabled.forEach(refresh);if(st.point&&st.dialog?.open)loadAlerts();}});
     return overlays;
   }
@@ -102,17 +104,17 @@
     if(!features.length)st.alertBody.append(node('p',t("No active NWS alerts returned for this coordinate. This does not establish safe weather, fire conditions, road access, or camping permission.")));
     for(const f of features){const p=f.properties,article=node('article',null,'kt-alert');article.append(node('p',t('Original source text (publisher language)'),'kt-fine'));article.append(node('h3',text(p.event)),node('p',text(p.headline)),node('p',t("Severity: {0} · expires {1}", {"0":(text(p.severity)||t("Not reported")),"1":(stamp(p.expires))})),node('p',t("Issued {0} · effective {1}{2}", {"0":(stamp(p.sent)),"1":(stamp(p.effective)),"2":(p.onset?t(" \u00b7 onset ")+stamp(p.onset):'')})));if(p.areaDesc)article.append(node('p',text(p.areaDesc)));for(const [label,key]of [[t("Details"),'description'],[t("Instructions"),'instruction']])if(text(p[key])){const details=node('details');details.append(node('summary',label),node('p',p[key]));article.append(details);}st.alertBody.append(article);}
     st.alertBody.append(sourceLink('alerts'));
-    const next=features.flatMap(f=>[Date.parse(f.properties.expires),Date.parse(f.properties.ends)]).filter(t=>t>Date.now());if(next.length)st.expiry=setTimeout(()=>{if(st.dialog.open&&navigator.onLine)renderAlerts(d);},Math.min(...next)-Date.now()+10);
+    const next=features.flatMap(f=>[Date.parse(f.properties.expires),Date.parse(f.properties.ends)]).filter(t=>t>Date.now());if(next.length)st.expiry=setTimeout(()=>{if(st.dialog.open&&!(globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false))renderAlerts(d);},Math.min(...next)-Date.now()+10);
   }
   async function loadAlerts(){
-    const seq=++st.pointSequence;st.pointController?.abort();if(!navigator.onLine){renderAlertsOffline();return;}
+    const seq=++st.pointSequence;st.pointController?.abort();if((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)){renderAlertsOffline();return;}
     st.alertBody.replaceChildren(node('p',t("Checking active NWS alerts for this coordinate…")));const controller=new AbortController();st.pointController=controller;const timeout=setTimeout(()=>controller.abort(),45000);
-    try{const d=await request('alerts',st.point,controller.signal);if(seq!==st.pointSequence||!st.dialog.open||!navigator.onLine)return;renderAlerts(d);}catch{if(seq===st.pointSequence&&st.dialog.open)st.alertBody.replaceChildren(node('p',t("NWS alerts could not be checked. Refresh when connected or check the official source directly.")),sourceLink('alerts'));}finally{clearTimeout(timeout);}
+    try{const d=await request('alerts',st.point,controller.signal);if(seq!==st.pointSequence||!st.dialog.open||(globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false))return;renderAlerts(d);}catch{if(seq===st.pointSequence&&st.dialog.open)st.alertBody.replaceChildren(node('p',t("NWS alerts could not be checked. Refresh when connected or check the official source directly.")),sourceLink('alerts'));}finally{clearTimeout(timeout);}
   }
   function openAlerts(lat,lng){
     if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)return;
     if(!st.dialog){const dialog=node('dialog');dialog.id='kt-environment-alerts';dialog.setAttribute('aria-labelledby','kt-environment-title');const head=node('div',null,'kt-environment-heading'),title=node('h2',t("Weather alerts"));title.id='kt-environment-title';const close=node('button',t("Close"),'btn');close.type='button';close.setAttribute('aria-label',t("Close weather alerts"));close.onclick=()=>dialog.close();head.append(title,close);dialog.append(head);st.alertLocation=node('p');dialog.append(st.alertLocation,node('p',t("NWS alerts apply at this coordinate. This is an on-demand check, not a push notification or evacuation service. Confirm restrictions with the land manager."),'kt-fine'));st.alertBody=node('div');st.alertBody.setAttribute('role','status');st.alertBody.setAttribute('aria-live','polite');dialog.append(st.alertBody);const refresh=node('button',t("Refresh weather alerts"),'btn');refresh.type='button';refresh.onclick=loadAlerts;const nearby=node('button',t("Fire and smoke nearby"),'btn');nearby.type='button';nearby.onclick=()=>{dialog.close();showNear(...st.point);};dialog.append(refresh,nearby);dialog.addEventListener('close',()=>{st.pointSequence++;st.pointController?.abort();clearInterval(st.interval);clearTimeout(st.expiry);});document.body.append(dialog);st.dialog=dialog;}
     st.point=[lat,lng];st.alertLocation.textContent=t("Coordinate {0}, {1}", {"0":(lat.toFixed(4)),"1":(lng.toFixed(4))});if(!st.dialog.open)st.dialog.showModal();loadAlerts();clearInterval(st.interval);st.interval=setInterval(()=>{if(st.dialog.open)loadAlerts();},60000);
   }
-  global.KampTrailEnvironment={version:'2.59.1',init,showNear,openAlerts,refresh,validate,validBounds,validGeometry,activeAlerts,query,request,retryAfterMs};
+  global.KampTrailEnvironment={version:'2.59.2',init,showNear,openAlerts,refresh,validate,validBounds,validGeometry,activeAlerts,query,request,retryAfterMs};
 })(typeof window!=='undefined'?window:globalThis);
