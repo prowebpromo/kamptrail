@@ -47,7 +47,7 @@
 .kt-trail-areas details[open] .kt-trail-short, .kt-trail-areas details:not([open]) .kt-trail-title { display: none; }
 .kt-trail-areas:has(details:not([open])) { width: fit-content; }
 .kt-trail-areas details:not([open]) summary { padding-right: 84px; }
-#map:has(.kt-trail-area-popup) .leaflet-control-container > :is(.leaflet-top,.leaflet-bottom) > :not(.leaflet-control-attribution) { visibility: hidden; }
+@media (max-width:960px) { #map:has(.kt-trail-area-popup) .leaflet-control-container > :is(.leaflet-top,.leaflet-bottom) > :not(.leaflet-control-attribution) { visibility: hidden; } }
 .kt-trail-area-more { margin-top: 5px; }
 #map .leaflet-top.leaflet-right:has(>.kt-trail-areas) { height: calc(100% - 20px); }
 #map .leaflet-top.leaflet-right>.kt-trail-areas { flex: 0 1 auto; overflow: auto; overscroll-behavior: contain; }

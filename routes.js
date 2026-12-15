@@ -39,8 +39,8 @@
     if(location.hostname==='prowebpromo.github.io')throw new Error(t("Road routing runs at kamptrail.com. Export your saved stops as GPX here, then import them at the current address."));
     if(!Array.isArray(points)||points.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)||Math.abs(p[0])>180||Math.abs(p[1])>85)||points.length<2||points.length>26||new Set(points.map(p=>p.join(','))).size<2)throw new Error(t("Choose at least two different locations, with at most 25 saved stops."));
     const saved=await cached(points),age=saved?Date.now()-Date.parse(saved.calculated_at):Infinity;
-    if(saved&&(!navigator.onLine||(!refresh&&age<86400000)))return{...saved,from_cache:true,offline:!navigator.onLine};
-    if(!navigator.onLine)throw new Error(t("This road route has not been saved on this device. Reconnect to calculate it."));
+    if(saved&&((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)||(!refresh&&age<86400000)))return{...saved,from_cache:true,offline:(globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)};
+    if((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false))throw new Error(t("This road route has not been saved on this device. Reconnect to calculate it."));
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
     try{const r=await fetch('api/route.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({points}),signal:controller.signal}),d=await r.json().catch(()=>({}));if(!r.ok)throw new Error((d.message?t(d.message):null)||t("Road routing is unavailable. Try again later."));if(!validRoute(d.route))throw new Error(t("The routing service returned incomplete road geometry."));await remember(points,d.route);return d.route;}catch(e){if(saved)return{...saved,from_cache:true,source_unavailable:true};if(e.name==='AbortError')throw new Error(t("Road routing timed out. Try again or use external directions."));throw e;}finally{clearTimeout(timer);}
   }
@@ -102,9 +102,9 @@
     }
     const sync=()=>{for(const [id,box]of boxes)box.checked=api.getCategories().includes(id);if(selected)search();};global.addEventListener?.('kamptrail:servicescategories',sync);
     const changed=()=>{if(selected&&!validContext()){++run;controller?.abort();stale();}};global.addEventListener?.('kamptrail:tripchanged',changed);
-    const offline=()=>{if(selected)search();};global.addEventListener?.('offline',offline);global.addEventListener?.('online',offline);
+    const offline=()=>{if(selected)search();};global.addEventListener?.('offline',offline);global.addEventListener?.('online',offline);global.addEventListener?.('kamptrail:connectivity',offline);
     let timer;radius.onchange=()=>search();restricted.onchange=()=>search();sort.onchange=()=>search();terms.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>search(),200);};
-    st.dialog.addEventListener('close',()=>{selected=false;++run;controller?.abort();clearTimeout(timer);global.removeEventListener?.('kamptrail:servicescategories',sync);global.removeEventListener?.('kamptrail:tripchanged',changed);global.removeEventListener?.('offline',offline);global.removeEventListener?.('online',offline);},{once:true});
+    st.dialog.addEventListener('close',()=>{selected=false;++run;controller?.abort();clearTimeout(timer);global.removeEventListener?.('kamptrail:servicescategories',sync);global.removeEventListener?.('kamptrail:tripchanged',changed);global.removeEventListener?.('offline',offline);global.removeEventListener?.('online',offline);global.removeEventListener?.('kamptrail:connectivity',offline);},{once:true});
     return{activate(){selected=true;search();},deactivate(){selected=false;++run;controller?.abort();}};
   }
   async function open(route,sites,callbacks={}){
@@ -157,5 +157,5 @@
     global.addEventListener?.('kamptrail:discoveryupdated',search);st.dialog.addEventListener('close',()=>global.removeEventListener?.('kamptrail:discoveryupdated',search),{once:true});if(global.KampTrailDiscovery?.active(filters))global.KampTrailDiscovery.load();
     radius.onchange=search;use.onchange=search;sort.onchange=search;let timer;terms.oninput=()=>{clearTimeout(timer);timer=setTimeout(search,200);};await load();
   }
-  global.KampTrailRoutes={version:'2.59.1',calculate,open,validRoute,indexFeature,find,serviceOrder,corridor,simplify,segmentDistance,miles,key,MAX_STOPS};
+  global.KampTrailRoutes={version:'2.59.2',calculate,open,validRoute,indexFeature,find,serviceOrder,corridor,simplify,segmentDistance,miles,key,MAX_STOPS};
 })(typeof window!=='undefined'?window:globalThis);

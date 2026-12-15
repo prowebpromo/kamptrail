@@ -346,3 +346,79 @@ test('an unavailable trailhead source does not turn a partial search into a clai
   await expect(panel.locator('.kt-trail-area-heads')).toContainText('list may be incomplete');
   await expect(panel.locator('.kt-trailhead-select')).toBeHidden();
 });
+
+test('a click a few pixels off a trail line still selects that trail', async ({page, context}) => {
+  const {toggle} = await openFixture(page, context);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await expect(panel.locator('.kt-trail-area-trails h3')).toHaveText('Named trails in the searched area: 1');
+  // Keep the panel off the line under test.
+  await panel.locator('summary').click();
+  // Zoom in so the short fixture trail is longer than the campground markers sitting on it.
+  await page.evaluate(() => map.setView([37.725, -119.575], 16, {animate: false}));
+  // The fixture trail runs east to west. Pick a spot along it where 6 px south is bare map,
+  // not a fixture campground marker. That is a clear miss of the 4 px line itself.
+  const point = await page.evaluate(() => {
+    const box = document.getElementById('map').getBoundingClientRect();
+    for (let lng = -119.576; lng <= -119.574; lng += 0.0001) {
+      const at = map.latLngToContainerPoint([37.725, lng]), x = box.left + at.x, y = box.top + at.y;
+      if (document.elementFromPoint(x, y + 6)?.tagName === 'CANVAS') return {x, y};
+    }
+    return null;
+  });
+  expect(point).not.toBeNull();
+  await page.mouse.click(point.x, point.y + 6);
+  await expect(page.locator('.leaflet-popup .kt-trail-area-popup h2')).toHaveText('Mapped Ridge Trail');
+});
+
+test('a visible unnamed segment wins the click over a named trail hit area and over a selected cell', async ({page, context}) => {
+  // An unnamed segment runs 5 px-scale south of the named fixture trail, inside its hit area.
+  const unnamed = {type: 'Feature', id: 12, properties: {objectid: 12, name: '', sourceoriginator: agency, trailtype: 'Terra Trail', hikerpedestrian: 'Y'},
+    geometry: {type: 'LineString', coordinates: [[-119.576, 37.72494], [-119.574, 37.72494]]}};
+  const {toggle} = await openFixture(page, context);
+  // Registered after the fixture's own handler, so this one answers the trail query.
+  await page.route('https://partnerships.nationalmap.gov/**', route => {
+    const url = new URL(route.request().url());
+    if (url.searchParams.get('returnIdsOnly') === 'true') return route.fulfill({json: {objectIds: [11, 12]}});
+    return route.fulfill({json: {type: 'FeatureCollection', features: [trail, unnamed]}});
+  });
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await expect(panel.locator('.kt-trail-area-trails h3')).toHaveText('Named trails in the searched area: 1');
+  await page.evaluate(() => map.setView([37.725, -119.575], 17, {animate: false}));
+  const spot = () => page.evaluate(() => {
+    const box = document.getElementById('map').getBoundingClientRect();
+    for (let lng = -119.5759; lng <= -119.5741; lng += 0.00005) {
+      const at = map.latLngToContainerPoint([37.72494, lng]), x = box.left + at.x, y = box.top + at.y;
+      if (document.elementFromPoint(x, y)?.tagName === 'CANVAS') return {x, y, gap: Math.abs(at.y - map.latLngToContainerPoint([37.725, lng]).y)};
+    }
+    return null;
+  });
+  const point = await spot();
+  expect(point).not.toBeNull();
+  // The unnamed line sits inside the named trail's hit area, and off its drawn 4 px line.
+  expect(point.gap).toBeGreaterThan(3);
+  expect(point.gap).toBeLessThan(9);
+  await panel.locator('summary').click();
+  await page.mouse.click(point.x, point.y);
+  const heading = page.locator('.leaflet-popup .kt-trail-area-popup h2');
+  await expect(heading).toHaveText('Unnamed trail segment');
+  await page.evaluate(() => map.closePopup());
+  await expect(page.locator('.leaflet-popup')).toHaveCount(0);
+  // The named line itself still opens the named trail.
+  await page.mouse.click(point.x, point.y - point.gap);
+  await expect(heading).toHaveText('Mapped Ridge Trail');
+  await page.evaluate(() => map.closePopup());
+  await expect(page.locator('.leaflet-popup')).toHaveCount(0);
+  // With a cell selected, both visible lines still win over the cell outline area.
+  await panel.locator('summary').click();
+  await panel.locator('.kt-trail-area-choice').filter({hasText: agency}).click();
+  await expect(panel.locator('.kt-trail-area-choice[aria-pressed=true]')).toHaveCount(1);
+  const chosen = await panel.locator('.kt-trail-area-choice[aria-pressed=true]').getAttribute('data-area-id');
+  await panel.locator('summary').click();
+  await page.evaluate(() => map.setView([37.725, -119.575], 17, {animate: false}));
+  const again = await spot();
+  await page.mouse.click(again.x, again.y);
+  await expect(heading).toHaveText('Unnamed trail segment');
+  expect(await panel.locator('.kt-trail-area-choice[aria-pressed=true]').getAttribute('data-area-id')).toBe(chosen);
+});

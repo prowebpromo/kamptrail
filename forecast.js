@@ -51,7 +51,7 @@
   function create(env){
     const q=env.DataQuality,shards=new Map(),pending=new Map(),failures=new Set(),wanted=new Set(),queue=[];
     let manifest=null,indexTask=null,catalogue=null,anchor=null,expiryTimer=null,workers=0,epoch=0,lastAttempt=-Infinity,error='',loadingIndex=false;
-    const mono=()=>env.performance.now(),online=()=>env.navigator?.onLine!==false;
+    const mono=()=>env.performance.now(),online=()=>!(env.KampTrailNet?env.KampTrailNet.offline():env.navigator?.onLine===false);
     const effectiveNow=()=>anchor&&online()?anchor.server+Math.max(0,mono()-anchor.mono):NaN;
     function emit(){if(env.dispatchEvent&&env.CustomEvent)env.dispatchEvent(new env.CustomEvent('kamptrail:forecastupdated'));}
     function fresh(){return !!manifest&&number(effectiveNow())&&effectiveNow()<utc(manifest.expires_at);}
@@ -101,11 +101,12 @@
     function invalidate(reason=t("Forecast needs a fresh server clock check.")) {epoch++;anchor=null;manifest=null;shards.clear();failures.clear();lastAttempt=-Infinity;error=reason;env.clearTimeout(expiryTimer);emit();}
     env.addEventListener?.('offline',()=>invalidate(t("Offline: forecast samples cannot match.")));
     env.addEventListener?.('online',()=>invalidate());
+    env.addEventListener?.('kamptrail:connectivity',e=>e.detail?.offline?invalidate(t("Offline: forecast samples cannot match.")):invalidate());
     env.addEventListener?.('pageshow',e=>{if(e.persisted)invalidate();});
     env.document?.addEventListener('visibilitychange',()=>{if(env.document.visibilityState==='visible')invalidate();});
     // One minute checks also drop samples that leave a rolling window; no network is done per marker.
     env.setInterval?.(()=>{if(manifest&&wanted.size)emit();},60000);
-    return{version:'2.59.1',ensureStates,get,matches,effectiveNow,status,statusText,describe,invalidate,range,active,toC,fromC,validManifest,validState,sampleWindow,utc};
+    return{version:'2.59.2',ensureStates,get,matches,effectiveNow,status,statusText,describe,invalidate,range,active,toC,fromC,validManifest,validState,sampleWindow,utc};
   }
   if(typeof module!=='undefined'&&module.exports)module.exports={create,range,active,toC,fromC,utc,validManifest,validState,sampleWindow};
   else global.KampTrailForecast=create(global);

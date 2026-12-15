@@ -57,7 +57,7 @@
     const bounds=viewBounds();if(bounds[2]>180||bounds[2]-bounds[0]>3||bounds[3]-bounds[1]>3){status(t("Zoom into a smaller area to load road designations."));return;}
     status(t("Loading Forest Service roads and district coverage…"));
     const saved=await savedView(bounds);if(seq!==st.sequence)return;
-    if(!navigator.onLine){if(saved){renderRoads(saved);context(saved,true);status(t("{0} saved road segments. Offline: check current maps and closures when connected.", {"0":(saved.roads.features.length)}));}else status(t("Road data for this view is not saved offline. Reconnect to load it."));return;}
+    if((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)){if(saved){renderRoads(saved);context(saved,true);status(t("{0} saved road segments. Offline: check current maps and closures when connected.", {"0":(saved.roads.features.length)}));}else status(t("Road data for this view is not saved offline. Reconnect to load it."));return;}
     try{
       const signal=st.abort.signal,timeout=setTimeout(()=>st.abort?.abort(),15000);
       let results;try{results=await Promise.allSettled([
@@ -81,5 +81,5 @@
     const retry=node('button',t("Retry road data"),'btn');retry.type='button';retry.onclick=refresh;body.append(retry);st.coverage=node('div',null,'kt-mvum-coverage');body.append(st.coverage);details.append(body);box.append(details);L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);st.box=box;return box;};return c;}
   function init(map){st.map=map;st.renderer=L.svg();try{const n=Number(localStorage.getItem('kt_mvum_opacity'));if(n>=.2&&n<=1)st.opacity=n;}catch{}st.group=L.layerGroup();st.group.on('add',()=>{st.enabled=true;st.control=control().addTo(map);refresh();});st.group.on('remove',()=>{st.enabled=false;st.sequence++;st.abort?.abort();clearTimeout(st.timer);st.control?.remove();});map.on('moveend',()=>{if(st.enabled&&!st.reading){clearTimeout(st.timer);st.timer=setTimeout(refresh,500);}});return st.group;}
   function showNear(lat,lng){if(!st.map||!st.group)return;st.map.closePopup();st.map.setView([lat,lng],Math.max(12,st.map.getZoom()));clearTimeout(st.timer);if(!st.map.hasLayer(st.group))st.group.addTo(st.map);else refresh();st.box?.querySelector('details')?.setAttribute('open','');}
-  global.KampTrailMVUM={version:'2.59.1',init,showNear,refresh,designation,reported,normalizeUnits,validRoad,safeLink,forestLink,query,SERVICE};
+  global.KampTrailMVUM={version:'2.59.2',init,showNear,refresh,designation,reported,normalizeUnits,validRoad,safeLink,forestLink,query,SERVICE};
 })(typeof window!=='undefined'?window:globalThis);
