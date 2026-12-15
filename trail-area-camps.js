@@ -49,14 +49,46 @@
       }
     }
 
-    // Use the same normalized properties and predicates as the map's cost and type selectors.
-    const matched = new Set(root.DataQuality.applyFilters(candidates.map(item => item.feature),
-      {cost: filters.cost, type: filters.type}));
-    return candidates.filter(item => matched.has(item.feature)).map(({feature, miles}) => {
+    // Use the same normalized properties and predicates as the map's cost, type and rig selectors.
+    const rigLength = +filters.rigLength > 0 ? +filters.rigLength : 0;
+    const hookups = Array.isArray(filters.hookups) ? filters.hookups : [];
+    const applied = {cost: filters.cost, type: filters.type};
+    if (rigLength) {
+      Object.assign(applied, {rigLength, hookups, rigIncludeUnknown: filters.rigIncludeUnknown === true});
+      if (filters.rigSize && filters.rigSize !== 'all') applied.rigSize = filters.rigSize;
+    }
+    const DQ = root.DataQuality;
+    const features = candidates.map(item => item.feature);
+    const matched = new Set(DQ.applyFilters(features, applied));
+    const sites = candidates.filter(item => matched.has(item.feature)).map(({feature, miles}) => {
       const {id, name, fee_status: cost, type} = feature.properties;
       const [lng, lat] = feature.geometry.coordinates;
-      return {id, name, miles, lng, lat, cost, type};
+      const site = {id, name, miles, lng, lat, cost, type};
+      if (rigLength) {
+        // Sites whose own record lists the length. An undocumented length never counts as a fit.
+        site.fitSites = DQ.matchingSites(feature.properties, rigLength, hookups, false);
+        // A campground with shorter documented sites and others with no length is not the same as one with no lengths.
+        // Counted among the sites that report every required hookup.
+        const gaps = DQ.siteLengthGaps(feature.properties, rigLength, hookups);
+        site.shorterSites = gaps.shorter;
+        site.unknownSites = gaps.unknown;
+      }
+      return site;
     }).sort((a, b) => a.miles - b.miles || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+    // Counts for on-screen notes. Kept off the enumerable list so the result still compares as a plain array of sites.
+    const note = (name, value) => Object.defineProperty(sites, name, {value});
+    // Listings left out only because a site length is missing, and how many of those also list shorter sites.
+    const left = rigLength && !applied.rigIncludeUnknown
+      ? DQ.applyFilters(features, {...applied, rigIncludeUnknown: true}).filter(feature => !matched.has(feature)) : [];
+    note('undocumented', left.length);
+    note('undocumentedWithShorter', left.filter(feature => DQ.siteLengthGaps(feature.properties, rigLength, hookups).shorter > 0).length);
+    // Rig type and site length come from different sources. Callers explain an empty overlap and offer length alone.
+    const typed = rigLength && applied.rigSize;
+    // The preview counts documented matches only, so it reads the same whether or not unknown lengths are included.
+    note('lengthOnly', typed ? DQ.applyFilters(features, {...applied, rigSize: 'all', rigIncludeUnknown: false}).length : 0);
+    note('typedWithLength', typed ? index.sites.reduce((n, row) => n + (Array.isArray(row.m?.r) && row.m.r.length &&
+      Array.isArray(row.m.g) && row.m.g.some(sig => sig[0] > 0) ? 1 : 0), 0) : 0);
+    return sites;
   }
 
   const TRAILHEAD_URL = 'https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0/query';

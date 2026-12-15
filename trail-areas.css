@@ -34,11 +34,19 @@
 .kt-trail-area-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kt-trail-area-filters label { font-size: 12px; font-weight: 600; }
 .kt-trail-area-filters select { display: block; width: 100%; margin-top: 3px; padding: 3px; }
+.kt-trail-area-rig-box { display: grid; gap: 4px; margin-top: 6px; }
+.kt-trail-area-check { display: flex; gap: 6px; align-items: flex-start; min-height: 24px; font-size: 12px; font-weight: 600; }
+.kt-trail-area-check input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; }
+.kt-trail-area-rig-also, .kt-trail-area-rig-type-note, .kt-trail-area-rig-tip p { margin: 0; font-size: 12px; }
+.kt-trail-area-rig-tip { display: grid; gap: 4px; margin-top: 6px; padding: 6px; border: 1px solid #d3ded4; border-radius: 6px; }
+.kt-trail-area-fit { display: block; font-size: 12px; }
 .kt-trail-area-camps { margin: 0; padding: 0; list-style: none; }
 .kt-trail-area-camps li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid #e8ede8; }
 .kt-trail-area-camp-name { overflow-wrap: anywhere; }
 .kt-trail-area-camps li span { flex-shrink: 0; }
 .kt-trail-area-camps .kt-trail-area-drive { flex-basis: 100%; min-width: 0; }
+/* Fit wording can be a full sentence. It takes its own line and wraps inside the panel. */
+.kt-trail-area-camps li .kt-trail-area-fit { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; }
 .kt-trail-area-drive:empty { display: none; }
 .kt-trail-jumps:not([hidden]) { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .kt-trailhead-select { display: block; box-sizing: border-box; width: 100%; margin: 4px 0; }

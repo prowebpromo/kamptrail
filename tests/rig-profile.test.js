@@ -12,3 +12,26 @@ test('storage unavailable permits session-only save/export, and failed delete pr
 test('export contains only profile data and caller mutations cannot change stored values',()=>{const s=P.createStore(storage()),p=profile();s.save(p);p.name='Mutation';s.get().rig.heightMm=999;const exp=JSON.parse(s.export());assert.equal(exp.name,'Tow rig');assert.equal(exp.rig.heightMm,3900);assert.equal(/token|coordinate|itinerary|route/i.test(s.export()),false);});
 test('profile keeps travel dimensions separate and uses the identical same-site predicate for map and route',()=>{const context={DataQuality:DQ,URL,Set,Map,Math,Number,Date,Array,AbortController,setTimeout,clearTimeout};vm.createContext(context);vm.runInContext(fs.readFileSync('routes.js','utf8'),context);const R=context.KampTrailRoutes;const rows=[['short',[[35,1,1]]],['fits',[[36,1,1]]],['split',[[40,0,1],[30,1,1]]],['unknown',[[0,1,1]]]].map(([id,g],i)=>({id,name:id,lng:-105,lat:40.1+i*.1,states:['CO'],m:{f:'free',t:'established',g}}));const route={distance:111000,duration:7200,geometry:{type:'LineString',coordinates:[[-105,40],[-105,41]]},legs:[{distance:111000,duration:7200}],leg_ends:[1]};let f=P.toFilters(profile());assert.deepEqual(DQ.applyFilters(rows.map(R.indexFeature),f).map(x=>x.properties.id),['fits']);assert.deepEqual(Array.from(R.find(rows,route,1,f),x=>x.row.id),['fits']);const p=profile();p.rig.travelLengthMm=90000;p.rig.heightMm=9999;p.rig.weightKg=199999;assert.deepEqual(P.toFilters(p),f);p.campsite.includeUnknownLength=true;f=P.toFilters(p);assert.deepEqual(Array.from(R.find(rows,route,1,f),x=>x.row.id),['fits','unknown']);});
 test('central filter API applies exact profile values, preserves unrelated filters, and emits origin',()=>{const events=[],disk=storage();const context={DataQuality:DQ,document:{getElementById:()=>null},localStorage:disk,CustomEvent:class{constructor(type,opts){this.type=type;this.detail=opts.detail;}},KampTrailRigProfile:P,dispatchEvent:e=>events.push(e),KampTrailData:{updateFilters:()=>{}}};context.window=context;vm.createContext(context);vm.runInContext(fs.readFileSync('filters.js','utf8'),context);const F=context.KampTrailFilters;assert.equal(F.setElevationFilters({elevationMin:100,elevationMax:200,elevationUnit:'m'}),true);assert.equal(F.applyProfile(profile()),true);assert.equal(F.getFilters().rigLength,10669/304.8);assert.equal(F.getFilters().elevationMin,100);assert.equal(JSON.parse(disk.data.get('kt_filters_mvp')).rigLength,10669/304.8);assert.equal(events.at(-1).detail.origin,'profile');const before=JSON.stringify(F.getFilters());assert.equal(F.applyProfile({...profile(),schemaVersion:99}),false);assert.equal(JSON.stringify(F.getFilters()),before);F.reset();assert.equal(events.at(-1).detail.origin,'reset');assert.equal(F.getFilters().rigLength,0);});
+
+test('a profile length entered in whole feet matches a site listed at exactly that length',()=>{
+  // toCanonical stores whole millimetres. 22 ft is 6,705.6 mm and is stored as 6,706 mm, which is 22.0013 ft.
+  for(const feet of [22,26,30,32,36,40]){
+    const p=profile();p.displayUnits.length='ft';p.campsite.hookups=[];p.rig.campsiteFitLengthMm=P.toCanonical(String(feet),'campsiteFitLengthMm','ft');
+    const f=P.toFilters(p),site=n=>({type:'Feature',properties:{id:String(n),fee_status:'free',rv_sigs:[[n,0,2]]}});
+    assert.deepEqual(DQ.applyFilters([feet-1,feet,feet+1].map(site),f).map(x=>x.properties.id),[String(feet),String(feet+1)],feet+' ft');
+    assert.equal(DQ.matchingSites(site(feet).properties,f.rigLength,[],false),2,feet+' ft exact');
+    assert.equal(DQ.matchingSites(site(feet-1).properties,f.rigLength,[],false),0,feet+' ft undersized');
+    assert.equal(DQ.lengthFeetLabel(f.rigLength),feet);
+    assert.deepEqual(DQ.siteLengthGaps({rv_sigs:[[feet,0,1],[feet-1,0,4],[0,0,7]]},f.rigLength),{shorter:4,unknown:7});
+  }
+  // Metric stays strict: 10,669 mm is longer than a 35 ft (10,668 mm) site, and its label keeps the fraction.
+  const f=P.toFilters(profile());
+  assert.equal(f.rigLength,10669/304.8);
+  assert.equal(DQ.matchingSites({rv_sigs:[[35,0,1]]},f.rigLength,[],false),0);
+  assert.equal(DQ.matchingSites({rv_sigs:[[36,0,1]]},f.rigLength,[],false),1);
+  assert.equal(DQ.lengthFeetLabel(f.rigLength),35.003);
+  // Lengths typed in feet in Filters are unchanged, including fractions.
+  assert.equal(DQ.matchingSites({rv_sigs:[[22,0,1]]},22.5,[],false),0);
+  assert.equal(DQ.matchingSites({rv_sigs:[[23,0,1]]},22.5,[],false),1);
+  assert.equal(DQ.lengthFeetLabel(22.5),22.5);
+});
