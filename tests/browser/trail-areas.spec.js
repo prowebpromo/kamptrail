@@ -18,7 +18,7 @@ const camps = [
 const trail = {type: 'Feature', id: 11, properties: {objectid: 11, name: 'Mapped Ridge Trail', sourceoriginator: agency, trailtype: 'Terra Trail', hikerpedestrian: 'Y'},
   geometry: {type: 'LineString', coordinates: [[-119.576, 37.725], [-119.574, 37.725]]}};
 
-async function openFixture(page, context, failed = false, features = camps) {
+async function openFixture(page, context, failed = false, features = camps, search = null) {
   const requests = [];
   page.on('request', req => {
     const group = category(req.url());
@@ -37,7 +37,7 @@ async function openFixture(page, context, failed = false, features = camps) {
     }
     return route.fulfill({status: 400, body: 'Unexpected USGS query'});
   });
-  await bindCampsiteFixture(page, {states: ['CA'], features});
+  await bindCampsiteFixture(page, {states: ['CA'], features, search});
   await page.route('**/data/campsites/*_merged.geojson', route => route.fulfill({contentType: 'application/json', body: JSON.stringify({type: 'FeatureCollection', features})}));
   const toggle = await openArea(page, '/', center, true);
   return {requests, toggle};
@@ -421,4 +421,67 @@ test('a visible unnamed segment wins the click over a named trail hit area and o
   await page.mouse.click(again.x, again.y);
   await expect(heading).toHaveText('Unnamed trail segment');
   expect(await panel.locator('.kt-trail-area-choice[aria-pressed=true]').getAttribute('data-area-id')).toBe(chosen);
+});
+
+// Site signatures in the index are [length ft, hookup bits, site count]. Length 0 means none is listed.
+const rigCamps = [
+  point('ridb:1', 'Long Sites Campground', 'paid', 'established', -119.575, 37.725),
+  point('ridb:2', 'Blank Length Campground', 'paid', 'established', -119.574, 37.7255),
+  point('osm:node:2', 'Mapped Dispersed Site', 'free', 'dispersed', -119.573, 37.726)
+];
+const rigSearch = {version: 1, filter_version: 1, sites: rigCamps.map((f, i) => ({id: f.properties.id, name: f.properties.name, legacy_ids: [], states: ['CA'],
+  lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], m: {f: f.properties.fee_status, t: f.properties.type, ...(i === 0 ? {g: [[40, 0, 2], [20, 0, 5]]} : i === 1 ? {g: [[0, 0, 3]]} : {})}}))};
+const rigProfile = lengthMm => ({format: 'kamptrail-rig-profile', schemaVersion: 1, id: '50c56c9d-7bbc-4d5e-8d4b-84049e903313', name: 'Test rig',
+  createdAt: '2026-10-30T12:00:00.000Z', updatedAt: '2026-10-30T12:00:00.000Z', displayUnits: {length: 'ft', weight: 'lb'},
+  rig: {category: 'all', travelLengthMm: null, campsiteFitLengthMm: lengthMm, heightMm: null, widthMm: null, weightKg: null},
+  campsite: {cost: 'all', type: 'all', amenities: [], hookups: [], includeUnknownLength: false}});
+
+test('with no rig length saved or filtered, Trail-first discovery shows no rig control and lists every camp', async ({page, context}) => {
+  const {toggle} = await openFixture(page, context, false, rigCamps, rigSearch);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await panel.locator('.kt-trail-area-choice').filter({hasText: agency}).click();
+  await expect(panel.locator('.kt-trail-area-camp-name')).toHaveCount(3);
+  await expect(panel.locator('.kt-trail-area-rig-box')).toBeHidden();
+  await expect(panel.locator('.kt-trail-area-fit')).toHaveCount(0);
+  await expect(panel.locator('.kt-trail-area-rig-tip')).toBeHidden();
+});
+
+test('a saved rig length filters Trail-first camps by default, counts the undocumented ones and labels them when included', async ({page, context}) => {
+  await page.addInitScript(profile => localStorage.setItem('kt_rig_profile_v1', JSON.stringify(profile)), rigProfile(9144));
+  const {toggle} = await openFixture(page, context, false, rigCamps, rigSearch);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await panel.locator('.kt-trail-area-choice').filter({hasText: agency}).click();
+  const names = panel.locator('.kt-trail-area-camp-name'), fit = panel.locator('.kt-trail-area-rig'), unknown = panel.locator('.kt-trail-area-rig-unknown');
+  // On by default because a length is saved. Only the campground whose own sites list 30 ft or more stays.
+  await expect(panel.getByLabel('Fit my rig (30 ft site length)')).toBeChecked();
+  await expect(names).toHaveText(['Long Sites Campground']);
+  await expect(panel.locator('.kt-trail-area-fit')).toHaveText(['2 sites list 30 ft or more']);
+  await expect(panel.locator('.kt-trail-camp-status')).toHaveText('Campgrounds within 5 mi: 1');
+  await expect(unknown).not.toBeChecked();
+  const tip = panel.locator('.kt-trail-area-rig-tip');
+  await expect(tip.locator('p')).toHaveText('2 more here have no documented RV length.');
+  // Including them shows them labeled. An undocumented length is never shown as a fit.
+  await tip.getByRole('button', {name: 'Include them, labeled'}).click();
+  await expect(names).toHaveText(['Long Sites Campground', 'Blank Length Campground', 'Mapped Dispersed Site']);
+  await expect(panel.locator('.kt-trail-area-fit')).toHaveText(['2 sites list 30 ft or more', 'RV length not documented', 'RV length not documented']);
+  await expect(unknown).toBeChecked();
+  await expect(tip).toBeHidden();
+  // The fee and type selectors still apply.
+  await panel.locator('.kt-trail-area-type').selectOption('dispersed');
+  await expect(names).toHaveText(['Mapped Dispersed Site']);
+  await panel.locator('.kt-trail-area-type').selectOption('all');
+  // Turning rig fit off returns the plain list with no fit wording.
+  await fit.uncheck();
+  await expect(names).toHaveCount(3);
+  await expect(panel.locator('.kt-trail-area-fit')).toHaveCount(0);
+  await expect(unknown).toBeHidden();
+  // A longer length set in Filters takes over without reopening the panel, and switches rig fit back on.
+  await page.evaluate(() => KampTrailFilters.applyProfile({...KampTrailRigProfile.getProfile(), rig: {...KampTrailRigProfile.getProfile().rig, campsiteFitLengthMm: 13716}}));
+  await expect(panel.getByLabel('Fit my rig (45 ft site length)')).toBeChecked();
+  await expect(names).toHaveCount(0);
+  await expect(panel.locator('.kt-trail-camp-status')).toHaveText('No matching campgrounds within 5 mi.');
+  await expect(tip.locator('p')).toHaveText('2 more here have no documented RV length.');
+  expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 });
