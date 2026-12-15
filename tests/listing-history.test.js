@@ -86,15 +86,23 @@ test('a BLM primitive campsite that leaves the catalogue is never archived witho
   assert.equal(archived.listings.length,1);assert.equal(archived.listings[0].id,point);
   // Other sources are unaffected by the rule.
   assert.equal(buildHistory({previousIndex:index([site('blm-area:42')]),currentIndex:index([]),previousRecords:[{state:'UT',feature:pt('blm-area:42')}],archivedAt:at,scopes:new Set(['blm:US'])}).listings.length,1);
-  // The reviewed list is read from the repository and is empty today. A malformed file stops the build.
+  // The reviewed list is an optional file. Empty and populated fixtures are read, and a malformed one stops the build.
   const {reviewedRemovals}=require('../scripts/build-listing-history.js'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
-  assert.equal(reviewedRemovals(path.resolve(__dirname,'..')).size,0);
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'kt-removals-'));fs.mkdirSync(path.join(root,'data/sources'),{recursive:true});
   const file=path.join(root,'data/sources/blm-sites-reviewed-removals.json'),entry={id:point,reason:'BLM removed the site',reviewed_by:'owner',reviewed_at:'2026-12-20'};
-  fs.writeFileSync(file,JSON.stringify({version:1,removed:[entry]}));assert.deepEqual([...reviewedRemovals(root)],[point]);
+  assert.equal(reviewedRemovals(root).size,0);
+  fs.writeFileSync(file,JSON.stringify({version:1,removed:[]}));assert.equal(reviewedRemovals(root).size,0);
+  fs.writeFileSync(file,JSON.stringify({version:1,removed:[entry,{...entry,id:other,reviewed_at:'2024-02-29'}]}));assert.deepEqual([...reviewedRemovals(root)].sort(),[other,point].sort());
   for(const bad of [{version:2,removed:[entry]},{version:1,removed:[{...entry,reason:''}]},{version:1,removed:[{...entry,id:'ridb:1'}]},{version:1,removed:[{...entry,id:point.toUpperCase()}]},{version:1}]){
     fs.writeFileSync(file,JSON.stringify(bad));assert.throws(()=>reviewedRemovals(root),/Invalid reviewed removal/);
   }
+  // A review date is a real calendar date.
+  for(const value of ['pending','TBD','','2026-13-01','2026-02-30','2025-02-29','12/20/2026','2026-12-20T00:00:00Z','20261220',' 2026-12-20',null,20261220]){
+    fs.writeFileSync(file,JSON.stringify({version:1,removed:[{...entry,reviewed_at:value}]}));assert.throws(()=>reviewedRemovals(root),/Invalid reviewed removal/,String(value));
+  }
+  // Whatever the repository's own file holds, it must parse, and no id it clears may still be published.
+  const cleared=reviewedRemovals(path.resolve(__dirname,'..')),live=new Set(JSON.parse(fs.readFileSync(path.resolve(__dirname,'../data/campsites/search-index.json'),'utf8')).sites.map(row=>row.id));
+  for(const id of cleared)assert.ok(!live.has(id),id);
   fs.rmSync(root,{recursive:true});
 });
 

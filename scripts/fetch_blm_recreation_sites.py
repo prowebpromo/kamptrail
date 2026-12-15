@@ -21,6 +21,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -260,6 +261,17 @@ def build(rows, retrieved):
     return features, quarantined
 
 
+def review_date(value):
+    """True for a real calendar date written YYYY-MM-DD. Words such as "pending" are not a review date."""
+    if not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
 def reviewed_removals(path=None):
     """Ids an owner review has cleared to leave the capture. Anything else that disappears stops the refresh."""
     path = path or REMOVALS
@@ -273,7 +285,8 @@ def reviewed_removals(path=None):
     for row in rows:
         if (not isinstance(row, dict) or not isinstance(row.get('id'), str) or not row['id'].startswith('blm-site:')
                 or global_id(row['id'][len('blm-site:'):]) != row['id'][len('blm-site:'):]
-                or not all(isinstance(row.get(k), str) and row[k].strip() for k in ('reason', 'reviewed_by', 'reviewed_at'))):
+                or not all(isinstance(row.get(k), str) and row[k].strip() for k in ('reason', 'reviewed_by', 'reviewed_at'))
+                or not review_date(row['reviewed_at'])):
             raise RuntimeError('Invalid reviewed removal entry')
         ids.add(row['id'])
     return ids

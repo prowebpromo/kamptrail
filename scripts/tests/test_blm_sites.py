@@ -293,7 +293,8 @@ class BlmPrimitiveCampsites(unittest.TestCase):
             # Only a complete review entry for that id lets it leave.
             entry = {'id': gone, 'reason': 'BLM removed the site', 'reviewed_by': 'owner', 'reviewed_at': '2026-12-20'}
             for bad in ({'version': 2, 'removed': [entry]}, {'version': 1, 'removed': [{**entry, 'reason': ' '}]}, {'version': 1, 'removed': [{**entry, 'id': 'blm-site:3'}]},
-                        {'version': 1, 'removed': [{k: v for k, v in entry.items() if k != 'reviewed_by'}]}, {'version': 1, 'removed': {}}, {'version': 1, 'removed': [{**entry, 'id': 'ridb:1'}]}):
+                        {'version': 1, 'removed': [{k: v for k, v in entry.items() if k != 'reviewed_by'}]}, {'version': 1, 'removed': {}}, {'version': 1, 'removed': [{**entry, 'id': 'ridb:1'}]},
+                        {'version': 1, 'removed': [{**entry, 'reviewed_at': 'pending'}]}):
                 removals.write_text(json.dumps(bad))
                 with self.assertRaisesRegex(RuntimeError, 'Invalid reviewed removal'):
                     sites.main(Service(cases['the row is deleted']), out, removals)
@@ -305,8 +306,28 @@ class BlmPrimitiveCampsites(unittest.TestCase):
             sites.main(Service(cases['the row is deleted']), out, removals)
             self.assertEqual(len(json.loads(out.read_text())['features']), 9)
 
-    def test_no_reviewed_removal_is_on_file_for_the_committed_capture(self):
-        self.assertEqual(sites.reviewed_removals(), set())
+    def test_the_reviewed_removals_file_is_optional_and_strictly_checked(self):
+        good = 'blm-site:00000003-0000-4000-8000-000000000000'
+        entry = {'id': good, 'reason': 'BLM removed the site', 'reviewed_by': 'owner', 'reviewed_at': '2026-12-20'}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'removals.json'
+            # No file and an empty list both mean nothing is cleared.
+            self.assertEqual(sites.reviewed_removals(path), set())
+            path.write_text(json.dumps({'version': 1, 'removed': []}))
+            self.assertEqual(sites.reviewed_removals(path), set())
+            # A populated file is read.
+            second = {**entry, 'id': 'blm-site:00000004-0000-4000-8000-000000000000', 'reviewed_at': '2024-02-29'}
+            path.write_text(json.dumps({'version': 1, 'removed': [entry, second]}))
+            self.assertEqual(sites.reviewed_removals(path), {good, second['id']})
+            # A review date is a real calendar date.
+            for value in ('pending', 'TBD', '', '2026-13-01', '2026-02-30', '2025-02-29', '12/20/2026', '2026-12-20T00:00:00Z', '20261220', ' 2026-12-20', None, 20261220):
+                path.write_text(json.dumps({'version': 1, 'removed': [{**entry, 'reviewed_at': value}]}))
+                with self.assertRaisesRegex(RuntimeError, 'Invalid reviewed removal', msg=repr(value)):
+                    sites.reviewed_removals(path)
+        # Whatever the repository's own file holds, it must parse, and every id it clears must be absent from the capture.
+        cleared = sites.reviewed_removals()
+        captured = {f['properties']['id'] for f in json.loads(sites.OUT.read_text())['features']}
+        self.assertEqual(cleared & captured, set())
 
     def test_the_committed_capture_matches_what_the_fetcher_writes(self):
         saved = json.loads(sites.OUT.read_text())

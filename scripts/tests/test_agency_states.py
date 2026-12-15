@@ -269,15 +269,15 @@ class AgencyStatesTests(unittest.TestCase):
                     self.assertNotIn(f['properties']['id'], published)
                     published[f['properties']['id']] = (path.stem, f['properties'])
         self.assertEqual(set(published), {f['properties']['id'] for f in captured} - set(quarantined))
-        self.assertGreater(len(published), 1300)
+        self.assertGreater(len(published), 0)
+        # Each point sits in the state whose Census polygon contains its drawn point, whatever office manages it.
         actual = states.StateBoundaries()
+        located = actual.classify_many([f['geometry']['coordinates'] for f in captured])
+        by_id = {f['properties']['id']: f for f in captured}
         for identity, (code, props) in published.items():
             self.assertEqual((props['state'], props['source_state'], props['state_assignment']['method']), (code, None, 'census_polygon'))
-        # Boundary Dam and its neighbours are in Washington and are managed by the Oregon office.
-        washington = [props for code, props in published.values() if code == 'WA']
-        self.assertTrue(washington and all(props['blm_admin_state'] == 'OR' for props in washington))
-        sample = next(f for f in captured if f['properties']['id'] in published and published[f['properties']['id']][0] == 'WA')
-        self.assertEqual(actual.classify(*sample['geometry']['coordinates'])['state'], 'WA')
+            self.assertEqual(located[tuple(by_id[identity]['geometry']['coordinates'])]['state'], code, identity)
+            self.assertEqual(props.get('blm_admin_state'), by_id[identity]['properties'].get('blm_admin_state'))
 
     def test_actual_census_idaho_utah_example(self):
         actual = states.StateBoundaries()

@@ -476,7 +476,7 @@
           }
         }, 'kt-trail-area-drive-check');
         // No car route is offered to a campsite BLM describes as reached by river or on foot.
-        const noVehicle = Array.isArray(camp.access) && camp.access.some(kind => kind !== 'four_wheel_drive');
+        const noVehicle = !global.DataQuality.drivable({access_kinds:camp.access});
         if (noVehicle) drive.textContent = t('BLM describes arrival by river or on foot. No drive time is offered. Open the listing for BLM’s wording.');
         else if (driveTimes.has(key)) show(driveTimes.get(key).minutes, driveTimes.get(key).head); else item.append(check);
         if (!noVehicle && Array.isArray(camp.access)) item.append(element('span', 'kt-trail-area-fit', t('BLM names four-wheel drive for this site. Open the listing for BLM’s wording.')));

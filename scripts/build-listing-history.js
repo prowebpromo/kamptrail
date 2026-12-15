@@ -40,13 +40,15 @@ function evidence(rows,id){
   if(!dates.length)dates.push({source_record_id:id,retrieved_at:null,updated_at:null});
   return {source_dates:dates,source_urls:urls};
 }
+// A real calendar date written YYYY-MM-DD. Words such as "pending" are not a review date.
+const reviewDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
 // Ids an owner review has cleared to leave the BLM primitive campsite capture.
 function reviewedRemovals(root){
   const file=path.join(root,'data/sources/blm-sites-reviewed-removals.json');
   if(!fs.existsSync(file))return new Set();
   const data=JSON.parse(fs.readFileSync(file,'utf8'));
   if(data?.version!==1||!Array.isArray(data.removed))throw Error('Invalid reviewed removals file');
-  for(const row of data.removed)if(!row||typeof row.id!=='string'||!/^blm-site:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(row.id)||!['reason','reviewed_by','reviewed_at'].every(key=>typeof row[key]==='string'&&row[key].trim()))throw Error('Invalid reviewed removal entry');
+  for(const row of data.removed)if(!row||typeof row.id!=='string'||!/^blm-site:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(row.id)||!['reason','reviewed_by','reviewed_at'].every(key=>typeof row[key]==='string'&&row[key].trim())||!reviewDate(row.reviewed_at))throw Error('Invalid reviewed removal entry');
   return new Set(data.removed.map(row=>row.id));
 }
 function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listings:[]},previousRecords=[],currentRecords=[],scopes=new Set(),archivedAt,reviewedRemovals:cleared=new Set()}){
