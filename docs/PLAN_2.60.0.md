@@ -88,13 +88,33 @@ One PR per release. Merge on green CI at the head SHA. Verify live on desktop an
 | 2.60.4 | Apply Tier 1 merges | ridb:232156 hosts usfs:33452. Moves equal the ledger. 0 load order differences |
 | 2.60.5 | Approved Tier 2 pairs | Stevens Creek and One Mile one card each |
 
-## 6. Owner decisions needed
+## 6. Owner decisions (decided 2026-12-14)
 
-1. One listing per BLM primitive campsite, or hold for grouping? Recommend one per point, since a group has no own record.
-2. Label "Campsite - Primitive" Dispersed? Recommend yes, as the RIDB import already does.
-3. USFS CAMPING AREA rows: now, one-forest pilot, or defer? Recommend a pilot. Most are off the public portal.
-4. Approve the merge ledger and Tier 1 automatic merges? Recommend yes, with Tier 2 pair by pair.
-5. Fit my rig on by default? Recommend on when a length exists.
+The owner accepted every recommendation on December 14, 2026.
+
+| # | Question | Decision |
+|---|---|---|
+| 1 | One listing per BLM primitive campsite, or hold for grouping? | One listing per point. A group has no record of its own. |
+| 2 | Label "Campsite - Primitive" as Dispersed? | Yes, as the RIDB import already does. |
+| 3 | USFS CAMPING AREA rows: now, a one-forest pilot, or defer? | One-forest pilot. Most rows are off the public portal. |
+| 4 | Approve the merge ledger and Tier 1 automatic merges? | Yes. Tier 2 pairs are approved one pair at a time. |
+| 5 | Fit my rig on by default in Trail-first discovery? | On when a saved rig length exists. |
+
+On the same day the owner delegated the two remaining decisions to Claude ("use your judgement"). AGENTS.md reserves owner decisions for the owner, so this delegation is recorded here and covers these two items only.
+
+| # | Question | Decision |
+|---|---|---|
+| 6 | Which forest hosts the USFS CAMPING AREA pilot? | Grand Mesa, Uncompahgre and Gunnison National Forests. The audit and the beta tester both worked the Gunnison area, so results can be checked against known ground. If that forest has fewer than 10 usable rows, the pilot moves to the Colorado forest with the most. |
+| 7 | Tier 2 duplicate pairs | Claude decides each pair by the rule below and logs every decision, with its evidence, in data/campsites/identity-merges.json and the review queue file. |
+
+Tier 2 rule. Merge a pair only when all of these hold:
+1. The names match after removing case, "campground" and a ranger-district suffix such as " - Gunnison RD".
+2. The points are within 1 km.
+3. The managing agency or operator on both records is the same or compatible, and neither record names a different one.
+4. No third listing with the same normalized name sits within 5 km. If one does, the pair is ambiguous.
+5. The records do not contradict each other on type (for example campground against dispersed) or on a stated fee.
+
+Anything that fails a test stays separate and is listed in the queue as "not merged" with the reason. A merge never rewrites an id. The absorbed id keeps resolving to the host, and absorbed values stay attributed as member evidence. Any pair can be reversed by removing its ledger row.
 
 ## 7. Unknowns
 

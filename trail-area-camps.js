@@ -49,14 +49,29 @@
       }
     }
 
-    // Use the same normalized properties and predicates as the map's cost and type selectors.
-    const matched = new Set(root.DataQuality.applyFilters(candidates.map(item => item.feature),
-      {cost: filters.cost, type: filters.type}));
-    return candidates.filter(item => matched.has(item.feature)).map(({feature, miles}) => {
+    // Use the same normalized properties and predicates as the map's cost, type and rig selectors.
+    const rigLength = +filters.rigLength > 0 ? +filters.rigLength : 0;
+    const hookups = Array.isArray(filters.hookups) ? filters.hookups : [];
+    const applied = {cost: filters.cost, type: filters.type};
+    if (rigLength) {
+      Object.assign(applied, {rigLength, hookups, rigIncludeUnknown: filters.rigIncludeUnknown === true});
+      if (filters.rigSize && filters.rigSize !== 'all') applied.rigSize = filters.rigSize;
+    }
+    const features = candidates.map(item => item.feature);
+    const matched = new Set(root.DataQuality.applyFilters(features, applied));
+    const sites = candidates.filter(item => matched.has(item.feature)).map(({feature, miles}) => {
       const {id, name, fee_status: cost, type} = feature.properties;
       const [lng, lat] = feature.geometry.coordinates;
-      return {id, name, miles, lng, lat, cost, type};
+      const site = {id, name, miles, lng, lat, cost, type};
+      // Sites whose own record lists the length. An undocumented length never counts as a fit.
+      if (rigLength) site.fitSites = root.DataQuality.matchingSites(feature.properties, rigLength, hookups, false);
+      return site;
     }).sort((a, b) => a.miles - b.miles || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+    // Listings left out only because no RV length is documented. Callers say so on screen.
+    // Kept off the enumerable list so the result still compares as a plain array of sites.
+    Object.defineProperty(sites, 'undocumented', {value: rigLength && !applied.rigIncludeUnknown
+      ? root.DataQuality.applyFilters(features, {...applied, rigIncludeUnknown: true}).length - sites.length : 0});
+    return sites;
   }
 
   const TRAILHEAD_URL = 'https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0/query';

@@ -1,0 +1,30 @@
+# Release 2.60.0: rig fit in Trail-first discovery
+
+First release of the 2.60 plan (`docs/PLAN_2.60.0.md`, workstream C). App code only. No listing, id, fee, type or provenance value changes. No data file changes.
+
+## What changed
+- `trail-area-camps.js` `nearby` accepts `rigLength`, `rigIncludeUnknown`, `hookups` and `rigSize` and applies them through `DataQuality.applyFilters`, the same predicate the map and list use. With a rig length it returns `fitSites` per listing from `DataQuality.matchingSites` with unknown lengths excluded, and a non-enumerable `undocumented` count of listings left out only because no RV length is documented.
+- `trail-areas.js` adds a "Fit my rig ({length} site length)" checkbox (`kt-trail-area-rig`) and an "Include listings with no documented RV length" checkbox under the Radius, Fee and Camping type selectors.
+- The length comes from the Filters panel when a rig length is set there. Otherwise it comes from the saved rig profile, linked or not. With no length from either, the controls are hidden and the list is unchanged from 2.59.2.
+- Owner decision 5: rig fit is on by default when a length exists. Unchecking it holds until the length, hookups or rig type changes.
+- Each row reads "{n} sites list {length} or more" or "RV length not documented". When listings are left out, the panel says how many and offers "Include them, labeled".
+- Hookups and rig type from the same source are applied with the length, and the panel names them ("Also required from your rig settings: ..."). Hookups without a rig length do not narrow this list.
+- The panel follows `kamptrail:rigprofilechanged` and `kamptrail:filterschanged`, and removes both listeners on close.
+- The two checkboxes are local to the panel. They do not write to Filters or to the rig profile.
+- Spanish and French strings added. No native review.
+- Version stamps 2.59.2 to 2.60.0. Service worker cache `kt-v111` to `kt-v112`. Release note added to `updates.html`.
+- `docs/PLAN_2.60.0.md` section 6 now records the owner's decisions of 2026-12-14.
+
+## Rules kept
+- An undocumented length is excluded unless included, then labeled. It never counts as a fit.
+- Length and every selected hookup must be reported on the same site record.
+- A listing is judged only from its own record. Nothing is inferred from nearby listings.
+
+## Limits
+- Site lengths exist only for Recreation.gov campgrounds. Most free and dispersed listings have none, so with rig fit on and unknown lengths excluded, a dispersed search usually returns nothing and the count of undocumented listings instead.
+- A fit means at least one site record lists the length. It does not check availability, access road or turning room.
+- Lengths from a profile set to meters display in meters, rounded to one decimal.
+
+## Tests
+- `tests/trail-area-camps.test.js`: fit, unknown excluded, unknown included and labeled, hookup on the same site, hookups without length, fee and type with rig fit.
+- `tests/browser/trail-areas.spec.js`: no rig control without a length. With a saved 30 ft profile: on by default, one campground with "2 sites list 30 ft or more", "2 more here have no documented RV length.", Include them labeled, fee and type still apply, rig fit off, and a 45 ft length set in Filters taking over without reopening the panel.

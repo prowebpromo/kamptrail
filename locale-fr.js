@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.59.2', messages:{
+  global.KampTrailI18nFr = {version:'2.60.0', messages:{
   "Fewer false offline messages and easier trail selection": "Moins de faux messages hors ligne et des sentiers plus faciles à sélectionner",
   "KampTrail now checks the connection itself when a browser reports offline, so live features keep working behind some VPNs and proxies. Map buttons stay visible on larger screens while a popup is open, and popups slide clear of them. Trail lines are easier to select by mouse or touch. The Offline panel has one scroll bar and a Close button.": "KampTrail vérifie désormais lui-même la connexion lorsqu’un navigateur se déclare hors ligne, afin que les fonctions en direct continuent de fonctionner derrière certains VPN et proxys. Les boutons de la carte restent visibles sur les grands écrans lorsqu’une fiche est ouverte, et les fiches s’en écartent. Les tracés de sentier sont plus faciles à sélectionner à la souris ou au toucher. Le panneau Hors ligne n’a plus qu’une barre de défilement et dispose d’un bouton Fermer.",
   "Close offline maps": "Fermer les cartes hors ligne",
@@ -118,6 +118,17 @@
   "Radius": "Rayon",
   "Fee": "Tarif",
   "Camping type": "Type de camping",
+  "Trail-first discovery can match campgrounds to your rig length": "Explorer par sentier peut filtrer les campings selon la longueur de votre véhicule",
+  "When a rig length is saved in My rig or set in Filters, Trail-first discovery lists only campgrounds whose own site records report that length or more. It counts the listings left out because no RV length is documented, and you can include them, labeled. An undocumented length is never shown as a fit. Confirm the exact site with the operator.": "Lorsqu'une longueur de véhicule est enregistrée dans Mon véhicule ou définie dans Filtres, Explorer par sentier n'affiche que les campings dont les fiches d'emplacements indiquent cette longueur ou plus. La liste compte les fiches écartées faute de longueur documentée, et vous pouvez les inclure, avec mention. Une longueur non documentée n'est jamais présentée comme adaptée. Confirmez l'emplacement exact auprès de l'exploitant.",
+  "Fit my rig ({length} site length)": "Adapté à mon véhicule (emplacement de {length})",
+  "{length} ft": "{length} pi",
+  "{length} m": "{length} m",
+  "Also required from your rig settings: {list}.": "Également exigé selon les réglages de votre véhicule : {list}.",
+  "{count} site lists {length} or more": "{count} emplacement indique {length} ou plus",
+  "{count} sites list {length} or more": "{count} emplacements indiquent {length} ou plus",
+  "RV length not documented": "Longueur de véhicule récréatif non documentée",
+  "{count} more here has no documented RV length.": "{count} autre ici n'a pas de longueur de véhicule documentée.",
+  "{count} more here have no documented RV length.": "{count} autres ici n'ont pas de longueur de véhicule documentée.",
   "All camping": "Tous les types",
   "Show more campgrounds": "Afficher plus de campings",
   "Retry campground search": "Relancer la recherche de campings",

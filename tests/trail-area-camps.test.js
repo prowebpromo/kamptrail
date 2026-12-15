@@ -114,3 +114,36 @@ test('BLM trailheads keep only Trail Head points inside the area, trim names, de
   await assert.rejects(blmTrailheads(bounds, {fetcher: async () => ({ok: false})}));
   await assert.rejects(blmTrailheads([1, 2], {fetcher: reply({features: []})}));
 });
+
+test('rig fit keeps only campgrounds whose own site records list the length, and reports the undocumented ones', async () => {
+  // Site signatures are [length ft, hookup bits, site count]. Length 0 means the record lists no length.
+  const index = catalogue([
+    row('fits', ...center, 'established', 'paid', {m: {t: 'established', f: 'paid', g: [[40, 1, 3], [20, 0, 9]]}}),
+    row('one fits', ...center, 'established', 'paid', {m: {t: 'established', f: 'paid', g: [[30, 0, 1]]}}),
+    row('too short', ...center, 'established', 'paid', {m: {t: 'established', f: 'paid', g: [[20, 0, 9]]}}),
+    row('length blank', ...center, 'established', 'paid', {m: {t: 'established', f: 'paid', g: [[0, 0, 4]]}}),
+    row('no site details', ...center, 'dispersed', 'free')
+  ]);
+  const plain = await nearby(center, 5, {}, index);
+  assert.equal(plain.length, 5);
+  assert.equal(plain.undocumented, 0);
+  assert.ok(plain.every(site => !('fitSites' in site)));
+
+  const strict = await nearby(center, 5, {rigLength: 30}, index);
+  assert.deepEqual(strict.map(site => [site.id, site.fitSites]), [['fits', 3], ['one fits', 1]]);
+  assert.equal(strict.undocumented, 2);
+
+  // Included listings are returned but never counted as a fit.
+  const loose = await nearby(center, 5, {rigLength: 30, rigIncludeUnknown: true}, index);
+  assert.deepEqual(loose.map(site => [site.id, site.fitSites]),
+    [['fits', 3], ['length blank', 0], ['no site details', 0], ['one fits', 1]]);
+  assert.equal(loose.undocumented, 0);
+
+  // Length and hookup must be on the same site. Listings with no site details cannot prove a hookup.
+  const hooked = await nearby(center, 5, {rigLength: 30, hookups: ['electric'], rigIncludeUnknown: true}, index);
+  assert.deepEqual(hooked.map(site => [site.id, site.fitSites]), [['fits', 3]]);
+  // Hookups alone, with no rig length, do not narrow this list.
+  assert.equal((await nearby(center, 5, {hookups: ['electric']}, index)).length, 5);
+  // Fee and type still apply with rig fit on.
+  assert.deepEqual((await nearby(center, 5, {rigLength: 30, rigIncludeUnknown: true, type: 'dispersed'}, index)).map(site => site.id), ['no site details']);
+});

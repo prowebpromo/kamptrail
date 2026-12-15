@@ -177,12 +177,61 @@
     ], existing.type === 'dispersed' ? 'dispersed' : 'all');
     const filters = element('div', 'kt-trail-area-filters');
     filters.append(radius.label, cost.label, type.label);
+    // Rig fit uses the length in the Filters panel, or the saved rig profile when no filter length is set.
+    const rigBox = element('div', 'kt-trail-area-rig-box');
+    const check = (text, className) => {
+      const label = element('label', 'kt-trail-area-check'), input = element('input', className), words = element('span', '', text);
+      input.type = 'checkbox';
+      label.append(input, words);
+      return {label, input, words};
+    };
+    const rigFit = check('', 'kt-trail-area-rig');
+    const rigUnknown = check(t('Include listings with no documented RV length'), 'kt-trail-area-rig-unknown');
+    const rigAlso = element('p', 'kt-trail-area-rig-also');
+    rigBox.append(rigFit.label, rigUnknown.label, rigAlso);
+    rigBox.hidden = true;
+    let rig = null, rigLengthText = '';
+    function rigSource() {
+      const set = global.KampTrailFilters?.getFilters?.();
+      let unit = 'ft';
+      let from = set && +set.rigLength > 0 ? set : null;
+      if (!from) {
+        const profile = global.KampTrailRigProfile?.getProfile?.();
+        from = profile ? global.KampTrailRigProfile.toFilters(profile) : null;
+        if (from && profile.displayUnits?.length === 'm') unit = 'm';
+      }
+      if (!from || !(+from.rigLength > 0)) return null;
+      const feet = +from.rigLength, shown = +(unit === 'm' ? feet * 0.3048 : feet).toFixed(1);
+      return {rigLength:feet, rigIncludeUnknown:from.rigIncludeUnknown === true, rigSize:from.rigSize || 'all',
+        hookups:Array.isArray(from.hookups) ? [...from.hookups] : [], text:t(unit === 'm' ? '{length} m' : '{length} ft', {length:shown})};
+    }
+    // Returns true when the length, hookups or rig type changed. On by default once a length exists.
+    function syncRig() {
+      const next = rigSource(), key = value => value ? JSON.stringify([value.rigLength, value.rigSize, value.hookups]) : '';
+      const changed = key(next) !== key(rig);
+      if (changed && next) { rigFit.input.checked = true; rigUnknown.input.checked = next.rigIncludeUnknown; }
+      rig = next;
+      rigBox.hidden = !rig;
+      if (!rig) return changed;
+      rigLengthText = rig.text;
+      rigFit.words.textContent = t('Fit my rig ({length} site length)', {length:rig.text});
+      rigUnknown.label.hidden = !rigFit.input.checked;
+      const also = rig.hookups.map(name => t({electric:'Electric', water:'Water', sewer:'Sewer'}[name] || name));
+      if (rig.rigSize !== 'all') also.push(t({tent:'Tents', trailer:'Trailers and caravans'}[rig.rigSize] || rig.rigSize));
+      rigAlso.textContent = rigFit.input.checked && also.length ? t('Also required from your rig settings: {list}.', {list:also.join(', ')}) : '';
+      rigAlso.hidden = !rigAlso.textContent;
+      return changed;
+    }
+    const rigTip = element('div', 'kt-trail-area-rig-tip');
+    const rigTipText = element('p');
+    rigTip.append(rigTipText, button(t('Include them, labeled'), () => { rigUnknown.input.checked = true; loadCamps(); }));
+    rigTip.hidden = true;
     const campStatus = statusNode('kt-trail-camp-status');
     const camps = element('ol', 'kt-trail-area-camps');
     const more = button(t('Show more campgrounds'), () => appendCamps(), 'kt-trail-area-more');
     const retry = button(t('Retry campground search'), loadCamps);
     more.hidden = retry.hidden = true;
-    campSection.append(campHeading, centerNote, headsNote, changeOrigin, filters, campStatus, camps, more, retry);
+    campSection.append(campHeading, centerNote, headsNote, changeOrigin, filters, rigBox, campStatus, camps, rigTip, more, retry);
     body.append(intro, search, status, places, days.label, summary2, grid, shortcuts, blockHeads, headPicker.label, trailSection, climb, rating, sourceLine, campSection);
     disclosure.append(summary, body);
     box.append(closePanel, disclosure);
@@ -369,6 +418,9 @@
               link.href === location.href && global.KampTrailData.focusCampsite(camp.id)) event.preventDefault();
         };
         item.append(link, element('span', '', t('{miles} mi', {miles:camp.miles.toFixed(1)})));
+        if (Number.isFinite(camp.fitSites)) item.append(element('span', 'kt-trail-area-fit', camp.fitSites > 0
+          ? t(camp.fitSites === 1 ? '{count} site lists {length} or more' : '{count} sites list {length} or more', {count:camp.fitSites, length:rigLengthText})
+          : t('RV length not documented')));
         const drive = element('span', 'kt-trail-area-drive');
         drive.setAttribute('role', 'status');
         const origin = selectedHead;
@@ -418,18 +470,24 @@
       matches = [];
       shown = 0;
       camps.replaceChildren();
-      retry.hidden = more.hidden = true;
+      retry.hidden = more.hidden = rigTip.hidden = true;
+      syncRig();
+      const fit = rig && rigFit.input.checked ? {rigLength:rig.rigLength, rigIncludeUnknown:rigUnknown.input.checked, rigSize:rig.rigSize, hookups:rig.hookups} : {};
       campStatus.textContent = t('Finding nearby campgrounds…');
       try {
         const center = selectedHead ? [selectedHead.lng, selectedHead.lat] : selected.center;
         const result = await global.KampTrailAreaCamps.nearby(center, miles, {
-          cost:cost.select.value, type:type.select.value
+          cost:cost.select.value, type:type.select.value, ...fit
         }, {signal:request.signal});
         if (request.signal.aborted || closed) return;
         matches = result;
         campStatus.textContent = matches.length
           ? t('Campgrounds within {radius} mi: {count}', {radius:miles, count:matches.length})
           : t('No matching campgrounds within {radius} mi.', {radius:miles});
+        if (result.undocumented > 0) {
+          rigTipText.textContent = t(result.undocumented === 1 ? '{count} more here has no documented RV length.' : '{count} more here have no documented RV length.', {count:result.undocumented});
+          rigTip.hidden = false;
+        }
         appendCamps();
       } catch (error) {
         if (request.signal.aborted || closed) return;
@@ -482,6 +540,11 @@
       });
     }
     for (const field of [radius, cost, type]) field.select.onchange = loadCamps;
+    rigFit.input.onchange = rigUnknown.input.onchange = loadCamps;
+    // A new rig length in Filters or My rig shows up here without reopening the panel.
+    const rigChanged = () => { if (!closed && syncRig() && selected) loadCamps(); };
+    for (const name of ['kamptrail:rigprofilechanged', 'kamptrail:filterschanged']) global.addEventListener(name, rigChanged);
+    syncRig();
 
     function selectHead(item) {
       const area = item ? lastResult.areas.find(a => inside(a.bounds, item)) : selected;
@@ -687,6 +750,7 @@
     refresh();
     return () => {
       closed = true;
+      for (const name of ['kamptrail:rigprofilechanged', 'kamptrail:filterschanged']) global.removeEventListener(name, rigChanged);
       areaRequest?.abort();
       clearResults();
       control.remove();
