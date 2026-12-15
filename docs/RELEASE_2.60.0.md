@@ -50,3 +50,22 @@ Codex found four more defects. Each has a test that fails on 4bf6ffb.
 4. Smallest length. Filters accepts 0.001 ft, which is 0.3 mm and rounded to 0 mm, the value that means no length was asked. Every site then counted as a fit, including undocumented ones. Any positive length is now at least 1 mm.
 
 The main Filters list explanation for rig type with rig length stays out of this PR, as a separate follow-up.
+
+## Independent review, round 3
+Codex approved head 22bea1c. The owner authorized the merge at that exact head on 2026-12-15.
+
+## Live acceptance (2026-12-15)
+- PR #239 was squash-merged at 22bea1c as 5ff6603bb0896d8f073b8279dbb811759ba1744d, after confirming the head was unchanged and all five checks were green.
+- Publish run 49611404942, attempt 1, failed and deployed nothing. One browser case failed by one pixel: "after the visitor moves the map, a late lookup does not reposition the open popup" in `tests/browser/map-usability.spec.js`. It read the map position while drag inertia was still settling. 404 other cases passed. Production stayed on 2.59.2.
+- Attempt 2 of the same run passed and deployed. `https://kamptrail.com/release.json` shows `source_commit` 5ff6603. The live page reports 2.60.0 and service worker cache `kt-v112`.
+- The test now records the position only after it has held for 30 drawn frames. It passed 12 of 12 local runs. The assertion itself is unchanged.
+- New runner: `scripts/acceptance/rig-fit-live.cjs`, against https://kamptrail.com with the deployed catalogue and the real USGS service, in Yosemite Valley with a 25 mile radius. Output: `docs/acceptance/rig-fit-2.60.0-live-2026-12-15.json`. Headless Chromium, service workers blocked. Point-in-time check.
+- Passed at desktop 1728x1000 and phone 390x844 with touch:
+  - No rig length: no rig control, 87 campgrounds.
+  - Saved 30 ft rig: on by default, 8 campgrounds including Lower Pines ("28 sites list 30 ft or more"), "78 more here have no documented RV length." Including them gives 86 rows with the same 8 fits, the rest labeled, no sideways overflow.
+  - Saved 22 ft rig (stored as 6,706 mm): label reads 22 ft, every row is a documented fit.
+  - Trailer rig type with 30 ft: no rows, the explanation, and "8 listings here match by site length alone." The length-only search returns the same 8 campgrounds with its note.
+  - Same length in metres: label and rows read 9.144 m.
+  - No page errors.
+- `scripts/acceptance/map-usability-live.cjs` also passed on both sizes against 5ff6603. Output: `docs/acceptance/map-usability-2.60.0-live-2026-12-15.json`.
+- Not tested: Firefox, Safari, Vivaldi, a physical phone.
