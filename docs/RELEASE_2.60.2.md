@@ -64,11 +64,11 @@ A BLM point reads "Cost: Free (source reported)" with BLM's own subtype wording 
 ## Independent review, round 1 (head 52ae8b6)
 Codex found four defects and two corrections. Each defect has a test.
 
-1. Access restrictions hidden. 108 published points carry access wording in their own BLM description: 43 river access only, 20 walk-in, 14 boating visitors only, 11 hiking visitors only, 3 hiking or boating visitors, 17 naming four-wheel drive (14 "accessible only by 4WD", 3 "4X4 is highly recommended"). The popup showed "Access not verified" and a Directions link.
+1. Access restrictions hidden. 108 published points carry access wording in their own BLM description: 43 river access only, 20 walk-in, 14 boating visitors only, 11 hiking visitors only, 3 hiking or boating visitors, 17 naming four-wheel drive (15 "accessible only by 4WD High Clearance Vehicle", 2 "4X4 is highly recommended"). The popup showed "Access not verified" and a Directions link.
    - The normalizer now records `access_restriction` for a `blm-site:` record from its own `DESCRIPTION`: the kinds, the text as written, the source, field, record id and import date. It is never set for another source.
    - The popup shows "Access, in BLM's words:" with the quoted text and attribution directly under the name, above every action. The "Access not verified" line is not shown for these.
    - Where BLM describes arrival by river or on foot, no driving route is offered. The link reads "Map point (no driving route)" and opens the point, not directions. Where BLM names four-wheel drive, the link reads "Directions (BLM names 4WD)" with a note that directions do not check the road or the vehicle.
-   - The same rule applies to saved stops: the per-stop link, the saved-stop popup and a notice on the whole-trip route naming the stops a driving route does not reach.
+   - The same rule applies to saved stops: the per-stop link and the saved-stop popup. Round 2 found the whole-trip route still built a driving link. See round 2.
    - Trail-first discovery offers no "Check drive time" for those sites. The index row carries the kinds as `m.x` for this.
    - Every other BLM description is quoted too, attributed, with a line that KampTrail does not use it in filters.
 2. A changed GlobalID could retire a listing for good. An archived id is never reactivated, so a changed GlobalID, a deleted row or a temporary quarantine each retired a live listing while continuity passed.
@@ -84,3 +84,25 @@ Corrections: the blanket statement about amenities and seasons, above. The revie
 Not changed: the non-BLM ordering differences, left for the duplicate-resolution workstream.
 
 Tests added: `tests/data-loader.test.js` renders the popup for every published BLM point and checks wording, attribution, position above the actions, the link kind and the reservable text, with the counts 43, 20, 14 and 11. `tests/data-quality.test.js` covers the wording patterns and the link choice. `tests/trail-area-camps.test.js` and `tests/browser/trail-areas.spec.js` cover the Trail-first list. `scripts/tests/test_blm_sites.py` covers a deleted row, a changed GlobalID, three kinds of new quarantine, the review file and GlobalID repeats across quarantined rows. `tests/listing-history.test.js` covers the archive stop.
+
+## Independent review, round 2 (head 076b6df)
+Codex found four more defects and one count to correct. Each defect has a test.
+
+1. Whole-trip directions bypassed the restriction. With Dolores River Camp 6 saved, the whole-trip panel warned and then built a Google Maps driving link, and "Calculate road route" sent the campsite's coordinates to the router.
+   - When any saved stop is reached by river or on foot, no whole-trip link is built and nothing is sent to the road router, fresh or from the saved cache.
+   - The trip panel says why before anything is pressed: it names the stop, says the saved stops are unchanged, and suggests using a road-access point the visitor has verified, such as a boat launch or trailhead, in place of that stop. The campsite stays saved. Nothing is removed for the visitor.
+   - A road route worked out before the stop's access wording was known is not shown or reused, so "View road route", "Find campsites along route", terrain and clearance stay off.
+2. Route discovery bypassed it. "Estimate driving detour" sent a river-only campsite's coordinates, because the compact index record carries only the kinds and `routingAction` read only the full record.
+   - One check now serves every routing action: `DataQuality.accessRestriction` and `DataQuality.drivable` read the full record's `access_restriction` and the compact record's `access_kinds` alike. An unrecognized kind is treated as not reached by vehicle.
+   - It is used by the popup link, saved-stop links, the whole-trip link, the road route, the detour and the Trail-first drive time.
+   - Route discovery shows BLM's access note on the card and offers no detour for a site reached by river or on foot. "Add after stop" still works. The route is then refused as in item 1.
+3. Tests fixed to today's catalogue. A valid twelfth reservable point failed the popup test, which required exactly 11.
+   - Tests that read the live catalogue now check each record on its own terms and fix no totals: the popup test, the Trail-first test (expected rows come from the capture itself), the identity test and the agency state test.
+   - The counts moved to fixtures with their own records: one case per access wording, two reservable points.
+4. Approved removals could not pass verification. Both test suites required the real removals file to stay empty, and both parsers accepted "pending" as a review date.
+   - The tests now use temporary fixtures, empty and populated. The repository's own file only has to parse, and no id it clears may still be captured or published. I ran both suites with a populated real file and they passed.
+   - `reviewed_at` must be a real calendar date written YYYY-MM-DD in both parsers. "pending", "TBD", 2026-02-30 and other forms are rejected.
+
+Count corrected: the 17 four-wheel-drive descriptions are 15 that require it and 2 that recommend it.
+
+Tests added: `tests/browser/access-routing.spec.js` at 1280x937 and 390x844 for a full record and a compact record, plus ordinary and four-wheel-drive stops, offline restoration and route discovery. `tests/data-loader.test.js` fixture cases. `tests/listing-history.test.js` and `scripts/tests/test_blm_sites.py` removal fixtures and date checks.

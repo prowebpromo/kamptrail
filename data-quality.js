@@ -29,7 +29,21 @@
     return {kinds, vehicle: kinds.every(kind => kind === 'four_wheel_drive') ? 'four_wheel_drive' : 'not_by_vehicle', text,
       source: 'Bureau of Land Management', field: 'DESCRIPTION', source_record_id: raw.id, retrieved_at: retrieved};
   }
-  const accessRestriction = p => p?.access_restriction && Array.isArray(p.access_restriction.kinds) && p.access_restriction.kinds.length ? p.access_restriction : null;
+  const ACCESS_KINDS = new Set(BLM_ACCESS_WORDING.map(([kind]) => kind));
+  const vehicleFor = kinds => kinds.every(kind => kind === 'four_wheel_drive') ? 'four_wheel_drive' : 'not_by_vehicle';
+  // One reading of a listing's access wording for every routing action. A full record carries the wording
+  // itself (access_restriction). A compact index record and a stop saved from one carry only the kinds
+  // (access_kinds). Both give the same answer. An unrecognized kind is treated as not reached by vehicle.
+  function accessRestriction(p) {
+    const full = p?.access_restriction;
+    if (full && Array.isArray(full.kinds) && full.kinds.length) return {...full, vehicle: vehicleFor(full.kinds)};
+    const kinds = Array.isArray(p?.access_kinds) ? p.access_kinds.filter(kind => typeof kind === 'string' && kind) : [];
+    if (!kinds.length) return null;
+    return {kinds, vehicle: kinds.every(kind => ACCESS_KINDS.has(kind)) ? vehicleFor(kinds) : 'not_by_vehicle', text: null, source: 'Bureau of Land Management', field: 'DESCRIPTION'};
+  }
+  // False when the listing's own record describes arrival by river or on foot. No driving route, detour,
+  // drive time or driving directions may be requested or offered for it.
+  const drivable = p => accessRestriction(p)?.vehicle !== 'not_by_vehicle';
   // The outbound map link for a listing. A site BLM says is not reached by vehicle gets the map point, never a driving route.
   function routingAction(p, lat, lng) {
     const access = accessRestriction(p), point = lat + ',' + lng;
@@ -1161,6 +1175,6 @@
     const runFailed = !!h.run && !c.fresh && (c.failed || 0) > 0;
     return {degraded: runFailed || rows.some(r => r.status === 'failing' || r.status === 'stale'), runFailed, lastRun: h.run ? day(h.run.started) : null, runCounts: c, rows, issues};
   }
-  global.DataQuality={accessRestriction,routingAction,siteLengthGaps,lengthFeetLabel,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.60.2',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,sitesFitting,matchingSites,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={accessRestriction,drivable,routingAction,siteLengthGaps,lengthFeetLabel,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.60.2',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,sitesFitting,matchingSites,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

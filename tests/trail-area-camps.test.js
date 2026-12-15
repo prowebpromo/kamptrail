@@ -236,21 +236,24 @@ test('the smallest accepted rig length is still a length, and never turns undocu
 });
 
 // 2.60.2: BLM primitive campsite points in the published catalogue.
-test('the published catalogue lists the BLM primitive campsites near Gunnison as free dispersed camping', async () => {
-  const published = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../data/campsites/search-index.json'), 'utf8'));
-  const index = {loadIndex: async () => published};
-  const gunnison = [-106.943, 38.465];
-  const dispersed = await nearby(gunnison, 25, {type: 'dispersed'}, index);
-  const points = dispersed.filter(site => site.id.startsWith('blm-site:'));
-  assert.ok(points.length >= 60, 'BLM points within 25 mi: ' + points.length);
-  assert.ok(points.every(site => site.cost === 'free' && site.type === 'dispersed'));
-  const hartman = points.filter(site => /^Hartman Dispersed Campsite \d+$/.test(site.name));
-  assert.ok(hartman.length >= 35, 'Hartman Rocks points: ' + hartman.length);
-  // Each numbered site is its own listing at its own point.
-  assert.equal(new Set(hartman.map(site => site.name)).size, hartman.length);
-  assert.equal(new Set(hartman.map(site => site.lng + ',' + site.lat)).size, hartman.length);
-  assert.deepEqual((await nearby(gunnison, 25, {type: 'dispersed', cost: 'free'}, index)).filter(site => site.id.startsWith('blm-site:')).length, points.length);
-  assert.equal((await nearby(gunnison, 25, {type: 'dispersed', cost: 'paid'}, index)).filter(site => site.id.startsWith('blm-site:')).length, 0);
+test('every published BLM primitive campsite appears in Trail-first results with its own fee class, and rig fit never calls one a fit', async () => {
+  // No totals are fixed: the catalogue changes with each BLM refresh. The expected rows come from the capture itself.
+  const fs = require('node:fs'), path = require('node:path'), read = name => JSON.parse(fs.readFileSync(path.join(__dirname, '..', name), 'utf8'));
+  const published = read('data/campsites/search-index.json'), index = {loadIndex: async () => published};
+  const held = new Set(read('data/sources/agency-quarantine.json').records.map(row => row.id));
+  const miles = globalThis.KampTrailRoutes.miles, gunnison = [-106.943, 38.465];
+  const expected = read('data/sources/blm-sites.json').features.filter(f => !held.has(f.properties.id) && miles(gunnison, f.geometry.coordinates) <= 25);
+  const points = (await nearby(gunnison, 25, {type: 'dispersed'}, index)).filter(site => site.id.startsWith('blm-site:'));
+  assert.deepEqual(points.map(site => site.id).sort(), expected.map(f => f.properties.id).sort());
+  const source = new Map(expected.map(f => [f.properties.id, f]));
+  for (const site of points) {
+    const own = source.get(site.id);
+    assert.deepEqual([site.cost, site.type, site.name, site.lng, site.lat], [own.properties.fee_status, 'dispersed', own.properties.name, ...own.geometry.coordinates], site.id);
+  }
+  for (const cost of ['free', 'paid']) {
+    assert.deepEqual((await nearby(gunnison, 25, {type: 'dispersed', cost}, index)).filter(site => site.id.startsWith('blm-site:')).map(site => site.id).sort(),
+      expected.filter(f => f.properties.fee_status === cost).map(f => f.properties.id).sort());
+  }
   // The layer gives no site length, so rig fit never calls one a fit. They are counted, and labeled when included.
   const strict = await nearby(gunnison, 25, {type: 'dispersed', rigLength: 25}, index);
   assert.equal(strict.filter(site => site.id.startsWith('blm-site:')).length, 0);
@@ -271,5 +274,5 @@ test('access wording kinds from a listing\'s own record reach the Trail-first li
   // The published catalogue carries the kinds only on BLM points whose own description states them.
   const published = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../data/campsites/search-index.json'), 'utf8'));
   const marked = published.sites.filter(site => site.m.x);
-  assert.ok(marked.length > 100 && marked.every(site => site.id.startsWith('blm-site:') && Array.isArray(site.m.x) && site.m.x.length));
+  assert.ok(marked.every(site => site.id.startsWith('blm-site:') && Array.isArray(site.m.x) && site.m.x.length));
 });
