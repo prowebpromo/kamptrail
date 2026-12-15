@@ -143,5 +143,5 @@
     });
     mounts.set(win,api);sync();return api;
   }
-  return Object.freeze({version:'2.60.0',mount,DEFAULT_RELEASE,MEASUREMENT_ID,QUEUE,COOKIE_PREFIX});
+  return Object.freeze({version:'2.60.2',mount,DEFAULT_RELEASE,MEASUREMENT_ID,QUEUE,COOKIE_PREFIX});
 });

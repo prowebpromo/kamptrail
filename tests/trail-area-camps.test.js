@@ -234,3 +234,27 @@ test('the smallest accepted rig length is still a length, and never turns undocu
   // Zero and negative lengths still mean no length was asked.
   assert.equal(DQ.matchingSites({rv_sigs: [[0, 0, 4]]}, 0, [], false), 4);
 });
+
+// 2.60.2: BLM primitive campsite points in the published catalogue.
+test('the published catalogue lists the BLM primitive campsites near Gunnison as free dispersed camping', async () => {
+  const published = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../data/campsites/search-index.json'), 'utf8'));
+  const index = {loadIndex: async () => published};
+  const gunnison = [-106.943, 38.465];
+  const dispersed = await nearby(gunnison, 25, {type: 'dispersed'}, index);
+  const points = dispersed.filter(site => site.id.startsWith('blm-site:'));
+  assert.ok(points.length >= 60, 'BLM points within 25 mi: ' + points.length);
+  assert.ok(points.every(site => site.cost === 'free' && site.type === 'dispersed'));
+  const hartman = points.filter(site => /^Hartman Dispersed Campsite \d+$/.test(site.name));
+  assert.ok(hartman.length >= 35, 'Hartman Rocks points: ' + hartman.length);
+  // Each numbered site is its own listing at its own point.
+  assert.equal(new Set(hartman.map(site => site.name)).size, hartman.length);
+  assert.equal(new Set(hartman.map(site => site.lng + ',' + site.lat)).size, hartman.length);
+  assert.deepEqual((await nearby(gunnison, 25, {type: 'dispersed', cost: 'free'}, index)).filter(site => site.id.startsWith('blm-site:')).length, points.length);
+  assert.equal((await nearby(gunnison, 25, {type: 'dispersed', cost: 'paid'}, index)).filter(site => site.id.startsWith('blm-site:')).length, 0);
+  // The layer gives no site length, so rig fit never calls one a fit. They are counted, and labeled when included.
+  const strict = await nearby(gunnison, 25, {type: 'dispersed', rigLength: 25}, index);
+  assert.equal(strict.filter(site => site.id.startsWith('blm-site:')).length, 0);
+  assert.ok(strict.undocumented >= points.length);
+  const included = await nearby(gunnison, 25, {type: 'dispersed', rigLength: 25, rigIncludeUnknown: true}, index);
+  assert.ok(included.filter(site => site.id.startsWith('blm-site:')).every(site => site.fitSites === 0));
+});

@@ -147,7 +147,9 @@ function publishedHosts(directory) {
   return hosts;
 }
 
-function buildFromDirectory(directory) {
+// options.order reorders the sorted state files and options.features reorders each state's records.
+// Both exist so tests can prove the published rows do not depend on read order. Builds use neither.
+function buildFromDirectory(directory, options = {}) {
   const historyPath=path.join(directory,'withdrawn.json');
   const history=fs.existsSync(historyPath)?History.validateHistory(JSON.parse(fs.readFileSync(historyPath,'utf8'))):{version:1,listings:[]};
   const files = fs.readdirSync(directory).filter(name => /^[A-Z]{2}_merged\.geojson$/.test(name)).sort();
@@ -165,7 +167,7 @@ function buildFromDirectory(directory) {
     sourceHashes['data/campsites/'+name.replaceAll('\\','/')]=crypto.createHash('sha256').update(raw).digest('hex');
     return JSON.parse(raw.toString('utf8'));
   };
-  const result=buildSearchIndex(files.map(name => {
+  const result=buildSearchIndex((options.order ? options.order([...files]) : files).map(name => {
     const state = name.slice(0,2);
     const geojson = readSource(name);
     const agencyFile = path.join(directory, 'agency', `${state}.geojson`);
@@ -173,6 +175,7 @@ function buildFromDirectory(directory) {
       const agency = readSource('agency/'+`${state}.geojson`);
       if (agency?.type === 'FeatureCollection' && Array.isArray(agency.features)) geojson.features = [...geojson.features, ...agency.features];
     }
+    if (options.features) geojson.features = options.features([...geojson.features]);
     return {state, geojson};
   }),DataQuality,siteDetails,readElevationSnapshots(directory),publishedIds(directory),publishedHosts(directory),amenitySidecars,history);
   result.source_sha256=sourceHashes;

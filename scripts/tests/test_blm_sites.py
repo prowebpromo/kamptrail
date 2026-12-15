@@ -174,9 +174,31 @@ class BlmPrimitiveCampsites(unittest.TestCase):
                                 3: 'https://www.blm.gov/camping', 4: 'https://www.blm.gov/camping'})
         self.assertEqual(features[0]['properties']['fee_evidence_records'][0]['source_url'], features[0]['properties']['source_url'])
 
+    def test_only_a_well_formed_non_empty_guid_identifies_a_record(self):
+        good = 'FADBA210-33DD-4727-A096-85EE809999E2'
+        for value in ('{' + good + '}', good, good.lower(), '{' + good.lower() + '}'):
+            self.assertEqual(sites.global_id(value), good.lower(), value)
+        nil = '00000000-0000-0000-0000-000000000000'
+        for value in ('{' + good, good + '}', ' {' + good + '}', '{' + good + '} ', '{' + good + '}\n', '{{' + good + '}}', good + good,
+                      good[:-1], good + '0', good.replace('-', ''), good.replace('A', 'G'), '{' + nil + '}', nil, '', '{}', None, 12, 1.5, True,
+                      ['{' + good + '}'], b'{FADBA210-33DD-4727-A096-85EE809999E2}'):
+            self.assertIsNone(sites.global_id(value), repr(value))
+        # A damaged id quarantines the row. A damaged original id is dropped and the row is kept.
+        features, quarantined = sites.build(rows([
+            source(1, '{' + good), source(2, '{' + nil + '}'), source(3, ' {' + good + '}'),
+            source(4, guid(4), Original_GlobalID='{' + nil + '}'), source(5, guid(5), Original_GlobalID=good + '}'),
+            source(6, guid(6), Original_GlobalID='{' + good + '}', geometry={'x': -110.5, 'y': 40.0})]), '2026-12-15')
+        self.assertEqual([(q['object_id'], q['reason'], q['source_record_id']) for q in quarantined],
+                         [(1, 'missing_source_record_id', None), (2, 'missing_source_record_id', None), (3, 'missing_source_record_id', None)])
+        originals = {f['properties']['blm_object_id']: f['properties']['blm_original_global_id'] for f in features}
+        self.assertEqual(originals, {4: None, 5: None, 6: good.lower()})
+
     def test_a_repeated_global_id_stops_the_import(self):
         with self.assertRaisesRegex(RuntimeError, 'repeated GlobalID'):
             sites.build(rows([source(1, guid(1)), source(2, guid(1).lower())]), '2026-12-15')
+        # Braces and letter case do not make a different record.
+        with self.assertRaisesRegex(RuntimeError, 'repeated GlobalID'):
+            sites.build(rows([source(1, guid(1)), source(2, guid(1).strip('{}'))]), '2026-12-15')
 
     def test_pagination_requires_complete_unique_bounded_pages(self):
         many = [source(n, guid(n)) for n in range(1, 2302)]

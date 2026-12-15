@@ -9,6 +9,8 @@ on:
       - 'data/agency/**'
       - 'data/sources/usfs.json'
       - 'data/sources/blm.json'
+      - 'data/sources/blm-sites.json'
+      - 'scripts/build_agency_states.py'
       - 'data-quality.js'
       - 'data-loader.js'
       - 'record-overrides.js'

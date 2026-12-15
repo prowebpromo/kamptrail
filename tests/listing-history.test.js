@@ -59,6 +59,12 @@ test('BLM management-area identities require the successful national BLM source 
   const args={previousIndex:index([site('blm-area:42')]),currentIndex:index([]),previousRecords:[{state:'UT',feature:pt('blm-area:42')}],archivedAt:at};
   assert.throws(()=>buildHistory({...args,scopes:new Set(['blm:UT'])}),/not successful/);
   assert.equal(buildHistory({...args,scopes:new Set(['blm:US'])}).listings[0].id,'blm-area:42');
+  // A BLM primitive campsite point is archived only after its own fetcher succeeded, not the other BLM fetch.
+  const point='blm-site:fadba210-33dd-4727-a096-85ee809999e2';
+  const own={previousIndex:index([site(point)]),currentIndex:index([]),previousRecords:[{state:'CO',feature:pt(point)}],archivedAt:at};
+  assert.throws(()=>buildHistory({...own,scopes:new Set(['blm:US'])}),/not successful/);
+  assert.throws(()=>buildHistory({...own,scopes:new Set(['blm_sites:CO'])}),/not successful/);
+  assert.equal(buildHistory({...own,scopes:new Set(['blm_sites:US'])}).listings[0].id,point);
 });
 
 test('reappearing source remains historical until a verified decision and prior entries never change',()=>{

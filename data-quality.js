@@ -3,6 +3,13 @@
   'use strict';
   const t=(key,params={})=>global.KampTrailI18n?.t(key,params)??String(key).replace(/\{([a-zA-Z0-9_]+)\}/g,(token,name)=>Object.hasOwn(params,name)?String(params[name]):token);
   const validNumber = n => typeof n === 'number' && Number.isFinite(n);
+  // BLM publishes each primitive campsite as its own point with its own GlobalID, and many share a name
+  // ("River Camp", "Hartman Dispersed Campsite 8" beside "9"). Joining them by equal name within 300 m
+  // merged separate campsites, and which one survived depended on load order. Each such point is one
+  // listing: it never joins another record and no record joins it. A verified duplicate is linked only
+  // by an explicit identity ledger, never by name and distance.
+  const ownPointIdentity = p => typeof p?.id === 'string' && p.id.startsWith('blm-site:');
+  const BLM_PRIMITIVE_SUBTYPE = /^Campsite - Primitive - (?:Non Reservable|Reservable) - (?:No Fee|Fee)$/;
   const normalizeName = value => String(value || '').trim().toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const recordOverrides=global.KampTrailRecordOverrides || (typeof module!=='undefined'&&module.exports?require('./record-overrides.js'):{records:{}});
   function getLatLng(feature) {
@@ -427,6 +434,14 @@
       p.type_evidence = {kind:'agency_layer_membership',source:raw.source,source_record_id:'blm-facility:'+fid,
         field:'BLM layer 8 camping_activity',value:raw.camping_activity,retrieved_at:null};
     }
+    // A BLM primitive campsite point is dispersed only on its own complete FET_SUBTYPE text. Any other text is not a type.
+    if (ownPointIdentity(raw)) {
+      const subtype = raw.type_evidence?.field === 'FET_SUBTYPE' ? raw.type_evidence.value : null;
+      if (raw.source === 'Bureau of Land Management' && BLM_PRIMITIVE_SUBTYPE.test(subtype || '') && raw.fee_text === subtype) {
+        p.type = 'dispersed';
+        p.type_evidence = {kind:'structured_classification', source:raw.source, source_record_id:p.id, field:'FET_SUBTYPE', value:subtype, retrieved_at:evidenceDate(raw.fee_checked)};
+      } else p.type = 'other';
+    }
     // Existing admission and own confirmed overnight camping do not determine the campsite type.
     const held = HELD_PUBLISHED_LABELS.get(p.id), novemberReview = NOVEMBER_REVIEWED_LABELS.get(p.id);
     const reviewed = raw.source === 'recreation.gov' && raw.id === p.id ? (novemberReview || OWNER_REVIEWED_LABELS.get(p.id)) : null;
@@ -670,11 +685,13 @@
       let found=ids.get(p.id);
       // A record that was an alias of a published listing rejoins that listing when it still matches.
       const previousHost=options.previousHosts?.get(p.id);
-      if (!found) {
+      // A source point with its own identity is one listing. It is never joined by name and distance.
+      if (!found && !ownPointIdentity(p)) {
         let first=null;
         for (let x=cx-3; x<=cx+3 && !found; x++) for(let y=cy-1; y<=cy+1 && !found; y++) {
           for (const other of grid.get(`${x},${y}`) || []) {
             const op=other.properties;
+            if (ownPointIdentity(op)) continue;
             if (p.facility_id && op.facility_id && String(p.facility_id)!==String(op.facility_id)) continue;
             if (ownerOnly && ownerOf(op.id)!==ownerOf(p.id)) continue;
             if (normalizeName(op.name) === normalizeName(p.name) && distanceMeters(ll,getLatLng(other))<=radius) {
@@ -1116,6 +1133,6 @@
     const runFailed = !!h.run && !c.fresh && (c.failed || 0) > 0;
     return {degraded: runFailed || rows.some(r => r.status === 'failing' || r.status === 'stale'), runFailed, lastRun: h.run ? day(h.run.started) : null, runCounts: c, rows, issues};
   }
-  global.DataQuality={siteLengthGaps,lengthFeetLabel,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.60.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,sitesFitting,matchingSites,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={siteLengthGaps,lengthFeetLabel,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.60.2',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,sitesFitting,matchingSites,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);
