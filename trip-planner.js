@@ -85,10 +85,13 @@
   }
   const latLng = site => [site.geometry.coordinates[1], site.geometry.coordinates[0]];
   const pt = ([lat,lng]) => `${+lat.toFixed(6)},${+lng.toFixed(6)}`;
-  function directions(site) {
+  // A saved BLM campsite that BLM describes as reached by river or on foot gets its map point, not a driving route.
+  function routing(site) {
     const [lng,lat]=site.geometry.coordinates;
-    return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+    return window.DataQuality?.routingAction ? window.DataQuality.routingAction(site.properties,lat,lng) : {kind:'directions',href:`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`};
   }
+  function directions(site) { return routing(site).href; }
+  const routingLabel=(site,plain)=>routing(site).kind==='map_point'?t("Map point (no driving route)"):routing(site).kind==='directions_four_wheel_drive'?t("Directions (BLM names 4WD)"):plain;
   function miles(a, b) {
     const rad = v => v * Math.PI / 180, dLat = rad(b[0]-a[0]), dLon = rad(b[1]-a[1]);
     const h = Math.sin(dLat/2)**2 + Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLon/2)**2;
@@ -157,8 +160,10 @@
       const title=document.createElement('strong');title.textContent=nameOf(site);
       const note=document.createElement('p');note.textContent=stop.note ? stop.note : (site.properties.type==='service'?t("Saved service location. Confirm current access and opening with the operator."):t("Saved location. Confirm current campsite access with the operator."));
       const evidence=document.createElement('p');if(site.properties.type==='service')evidence.textContent=typeof site.properties.service_evidence==='string'?site.properties.service_evidence.slice(0,4000):t("Dated service evidence unavailable. Opening, RV access and overnight permission are unverified.");
-      const link=document.createElement('a');link.href=directions(site);link.target='_blank';link.rel='noopener noreferrer';link.textContent=t("Directions in Google Maps");
-      popup.append(title,note);if(site.properties.type==='service')popup.append(evidence);if(typeof site.properties.rest_area_evidence==='string'){const rest=document.createElement('p');rest.textContent=t("Saved dated source context, not a current permission decision: ")+site.properties.rest_area_evidence.slice(0,4000);popup.append(rest);if(window.KampTrailRestAreas?.detail(site.properties.rest_area_source_url)){const source=document.createElement('a');source.href=site.properties.rest_area_source_url;source.target='_blank';source.rel='noopener noreferrer';source.textContent=t("TxDOT source");popup.append(source);}}popup.append(link,button(t("Overnight permission"),()=>window.KampTrailPermissions?.open({kind:site.properties.type==='service'?'service':['spot','imported'].includes(site.properties.type)||String(site.properties.id||stop.id).startsWith('gpx:')?'spot':'campsite',id:String(site.properties.id||stop.id),name:nameOf(site),coordinates:[lng,lat]})));
+      const link=document.createElement('a');link.href=directions(site);link.target='_blank';link.rel='noopener noreferrer';link.textContent=routingLabel(site,t("Directions in Google Maps"));
+      popup.append(title,note);
+      if(routing(site).access){const words=document.createElement('p');words.className='kt-access-restriction';words.textContent=t("Access, in BLM’s words:")+' “'+routing(site).access.text+'”';popup.append(words);}
+if(site.properties.type==='service')popup.append(evidence);if(typeof site.properties.rest_area_evidence==='string'){const rest=document.createElement('p');rest.textContent=t("Saved dated source context, not a current permission decision: ")+site.properties.rest_area_evidence.slice(0,4000);popup.append(rest);if(window.KampTrailRestAreas?.detail(site.properties.rest_area_source_url)){const source=document.createElement('a');source.href=site.properties.rest_area_source_url;source.target='_blank';source.rel='noopener noreferrer';source.textContent=t("TxDOT source");popup.append(source);}}popup.append(link,button(t("Overnight permission"),()=>window.KampTrailPermissions?.open({kind:site.properties.type==='service'?'service':['spot','imported'].includes(site.properties.type)||String(site.properties.id||stop.id).startsWith('gpx:')?'spot':'campsite',id:String(site.properties.id||stop.id),name:nameOf(site),coordinates:[lng,lat]})));
       st.savedMarker=L.marker([lat,lng],{title:nameOf(site)}).addTo(st.map).bindPopup(popup).openPopup();
     }
   }
@@ -246,6 +251,9 @@
     if(!legs.length){box.hidden=true;return;}
     const p=document.createElement('p');p.textContent=legs.length>1?t("Google Maps accepts a limited number of stops per route, so this trip opens as {0} legs. Each leg starts where the last one ended.", {"0":(legs.length)}):t("Opens the trip in Google Maps. Check the route suits your rig.");
     box.append(p);
+    // The whole-trip route is a driving route. Say which stops BLM describes as reached another way.
+    const offRoad=st.stops.map(getSite).filter(Boolean).filter(site=>routing(site).kind==='map_point').map(nameOf);
+    if(offRoad.length){const warn=document.createElement('p');warn.className='kt-access-restriction';warn.textContent=t("BLM describes arrival by river or on foot at: {names}. A driving route does not reach these stops.", {names:offRoad.join(', ')});box.append(warn);}
     legs.forEach((leg,i)=>{const a=document.createElement('a');a.className='btn';a.href=leg.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=legs.length>1?t("Leg {0}: stops {1} to {2}", {"0":(i+1),"1":(leg.from),"2":(leg.to)}):t("Open route in Google Maps");box.append(a);});
     box.hidden=false;
   }
@@ -284,7 +292,7 @@
       const actions=document.createElement('div');actions.className='kt-saved-actions';
       if(site) {
         const view=button(t("View on map"),()=>viewStop(stop));view.classList.add('kt-trip-zoom');
-        const link=document.createElement('a');link.className='btn';link.href=directions(site);link.target='_blank';link.rel='noopener noreferrer';link.textContent=t("Directions");link.setAttribute('aria-label',t("Directions to {name} in Google Maps", {name:nameOf(site)}));
+        const link=document.createElement('a');link.className='btn';link.href=directions(site);link.target='_blank';link.rel='noopener noreferrer';link.textContent=routingLabel(site,t("Directions"));link.setAttribute('aria-label',routing(site).kind==='map_point'?t("Map point for {name} in Google Maps. No driving route.", {name:nameOf(site)}):t("Directions to {name} in Google Maps", {name:nameOf(site)}));
         actions.append(view,link);
       }
       const label=site?nameOf(site):t("saved stop {0}", {"0":(stop.id)});

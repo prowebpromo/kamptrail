@@ -258,3 +258,18 @@ test('the published catalogue lists the BLM primitive campsites near Gunnison as
   const included = await nearby(gunnison, 25, {type: 'dispersed', rigLength: 25, rigIncludeUnknown: true}, index);
   assert.ok(included.filter(site => site.id.startsWith('blm-site:')).every(site => site.fitSites === 0));
 });
+
+test('access wording kinds from a listing\'s own record reach the Trail-first list, and only those', async () => {
+  const index = catalogue([
+    row('river camp', ...center, 'dispersed', 'free', {m: {t: 'dispersed', f: 'free', x: ['river']}}),
+    row('rough road camp', ...center, 'dispersed', 'free', {m: {t: 'dispersed', f: 'free', x: ['four_wheel_drive']}}),
+    row('plain camp', ...center, 'dispersed', 'free'),
+    row('malformed', ...center, 'dispersed', 'free', {m: {t: 'dispersed', f: 'free', x: 'river'}})
+  ]);
+  const sites = await nearby(center, 5, {}, index);
+  assert.deepEqual(sites.map(site => [site.id, site.access]), [['malformed', undefined], ['plain camp', undefined], ['river camp', ['river']], ['rough road camp', ['four_wheel_drive']]]);
+  // The published catalogue carries the kinds only on BLM points whose own description states them.
+  const published = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../data/campsites/search-index.json'), 'utf8'));
+  const marked = published.sites.filter(site => site.m.x);
+  assert.ok(marked.length > 100 && marked.every(site => site.id.startsWith('blm-site:') && Array.isArray(site.m.x) && site.m.x.length));
+});

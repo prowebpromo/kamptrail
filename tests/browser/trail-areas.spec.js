@@ -603,3 +603,23 @@ test('the smallest rig length Filters accepts does not turn listings with no doc
   await expect(panel.locator('.kt-trail-area-fit')).toHaveText(['7 sites list 0.001 ft or more', '4 sites list 0.001 ft or more']);
   await expect(panel.locator('.kt-trail-area-rig-tip p')).toHaveText('2 more here have no documented RV length.');
 });
+
+// 2.60.2 independent review: no drive time to a campsite BLM describes as reached by river or on foot.
+test('Trail-first discovery offers no drive time to a river-access campsite and names four-wheel drive where BLM does', async ({page, context}) => {
+  const access = [point('blm-site:00000001-0000-4000-8000-000000000000', 'River Camp', 'free', 'dispersed', -119.575, 37.725),
+    point('blm-site:00000002-0000-4000-8000-000000000000', 'Rough Road Camp', 'free', 'dispersed', -119.574, 37.7255),
+    point('osm:node:2', 'Mapped Dispersed Site', 'free', 'dispersed', -119.573, 37.726)];
+  const {toggle} = await openFixture(page, context, false, access, indexOf(access, [{x: ['river']}, {x: ['four_wheel_drive']}]));
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await panel.locator('.kt-trail-area-choice').filter({hasText: agency}).click();
+  const rows = panel.locator('.kt-trail-area-camps li');
+  await expect(panel.locator('.kt-trail-area-camp-name')).toHaveText(['River Camp', 'Rough Road Camp', 'Mapped Dispersed Site']);
+  await expect(rows.nth(0).getByRole('button', {name: 'Check drive time'})).toHaveCount(0);
+  await expect(rows.nth(0).locator('.kt-trail-area-drive')).toHaveText('BLM describes arrival by river or on foot. No drive time is offered. Open the listing for BLM’s wording.');
+  await expect(rows.nth(1).getByRole('button', {name: 'Check drive time'})).toHaveCount(1);
+  await expect(rows.nth(1)).toContainText('BLM names four-wheel drive for this site.');
+  await expect(rows.nth(2).getByRole('button', {name: 'Check drive time'})).toHaveCount(1);
+  await expect(rows.nth(2)).not.toContainText('BLM');
+  expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+});

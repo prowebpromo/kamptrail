@@ -477,3 +477,57 @@ test('a held published label states that the camping type remains unverified',()
   assert.match(html,/Its camping type is unverified/);
   assert.doesNotMatch(html,/Camping and this camping type are described/);
 });
+
+// 2.60.2 independent review, round 1: BLM primitive campsite popups.
+test('a BLM point shows BLM access wording before any routing action and never offers a driving route to a site reached by river or on foot',()=>{
+  const fs=require('node:fs'),path=require('node:path'),DQ=require('../data-quality.js');
+  const {api}=harness(async()=>response({}));
+  const held=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'../data/sources/agency-quarantine.json'),'utf8')).records.map(row=>row.id));
+  const published=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/sources/blm-sites.json'),'utf8')).features.filter(f=>!held.has(f.properties.id));
+  const counts={},reservable=[];let plain=0,described=0;
+  for(const raw of published){
+    const site=DQ.normalizeFeature(structuredClone(raw),{state:'CO'}),p=site.properties,html=api.popupHTML(site);
+    const actions=html.indexOf('class="kt-popup-actions"');assert.ok(actions>0);
+    const [lng,lat]=site.geometry.coordinates,drive=`maps/dir/?api=1&amp;destination=${lat},${lng}`,pointLink=`maps/search/?api=1&amp;query=${lat},${lng}`;
+    const access=DQ.accessRestriction(p);
+    if(p.reservable)reservable.push(html);
+    if(!access){
+      plain++;
+      assert.ok(html.includes(drive)&&html.includes('data-kt-routing="directions"'),p.id);
+      assert.doesNotMatch(html,/kt-access-restriction/);
+      // Any BLM description is shown as BLM wrote it, attributed, even when it names no restriction.
+      if(p.source_description){described++;assert.ok(html.includes('BLM description')&&html.indexOf('kt-source-description')<actions,p.id);}
+      continue;
+    }
+    for(const kind of access.kinds)counts[kind]=(counts[kind]||0)+1;
+    // The wording is BLM's own text from this record, attributed and dated, above the actions.
+    assert.equal(access.text,raw.properties.source_description.replace(/\s+/g,' ').trim());
+    assert.deepEqual([access.source,access.field,access.source_record_id,access.retrieved_at],['Bureau of Land Management','DESCRIPTION',p.id,p.fee_checked]);
+    const shown=html.indexOf('class="kt-access-restriction"');
+    assert.ok(shown>0&&shown<actions,p.id);
+    assert.ok(html.slice(shown,actions).includes('Access, in BLM’s words:')&&html.slice(shown,actions).includes('Bureau of Land Management, imported '+p.fee_checked),p.id);
+    assert.doesNotMatch(html,/Access not verified/,p.id);
+    if(access.vehicle==='not_by_vehicle'){
+      assert.ok(!html.includes('maps/dir/'),'A driving route is offered to '+p.id);
+      assert.ok(html.includes(pointLink)&&html.includes('data-kt-routing="map_point"')&&html.includes('Map point (no driving route)'),p.id);
+      assert.match(html,/no driving directions are offered/);
+    }else{
+      assert.deepEqual(access.kinds,['four_wheel_drive']);
+      assert.ok(html.includes(drive)&&html.includes('data-kt-routing="directions_four_wheel_drive"')&&html.includes('Directions (BLM names 4WD)'),p.id);
+      assert.match(html,/BLM names four-wheel drive for this site/);
+    }
+  }
+  // The published points by wording, as counted in review.
+  assert.deepEqual([counts.river,counts.walk_in,counts.boat,counts.hike],[43,20,14,11]);
+  assert.ok(counts.four_wheel_drive>=15&&counts.hike_or_boat===3);
+  assert.ok(plain>1200&&described>200);
+  // BLM's record names no booking provider, so none is claimed.
+  assert.equal(reservable.length,11);
+  for(const html of reservable){assert.doesNotMatch(html,/Recreation\.gov/);assert.match(html,/BLM lists this site as reservable\. Its record does not name where to book\./);}
+  // Other sources keep their wording and their directions.
+  const other=api.popupHTML(feature({id:'ridb:1',reservable:true,source_description:'River access only'}));
+  assert.match(other,/Reservable on Recreation\.gov/);assert.ok(other.includes('maps/dir/'));assert.doesNotMatch(other,/kt-access-restriction/);
+  // A record that only looks like a BLM point by its text gets no access wording.
+  const copy=DQ.normalizeFeature({type:'Feature',geometry:{type:'Point',coordinates:[-110,40]},properties:{id:'osm:node:5',name:'Camp',tourism:'camp_site',source:'openstreetmap',source_description:'Walk in, tent only'}});
+  assert.equal(DQ.accessRestriction(copy?.properties),null);
+});

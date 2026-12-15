@@ -40,7 +40,16 @@ function evidence(rows,id){
   if(!dates.length)dates.push({source_record_id:id,retrieved_at:null,updated_at:null});
   return {source_dates:dates,source_urls:urls};
 }
-function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listings:[]},previousRecords=[],currentRecords=[],scopes=new Set(),archivedAt}){
+// Ids an owner review has cleared to leave the BLM primitive campsite capture.
+function reviewedRemovals(root){
+  const file=path.join(root,'data/sources/blm-sites-reviewed-removals.json');
+  if(!fs.existsSync(file))return new Set();
+  const data=JSON.parse(fs.readFileSync(file,'utf8'));
+  if(data?.version!==1||!Array.isArray(data.removed))throw Error('Invalid reviewed removals file');
+  for(const row of data.removed)if(!row||typeof row.id!=='string'||!/^blm-site:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(row.id)||!['reason','reviewed_by','reviewed_at'].every(key=>typeof row[key]==='string'&&row[key].trim()))throw Error('Invalid reviewed removal entry');
+  return new Set(data.removed.map(row=>row.id));
+}
+function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listings:[]},previousRecords=[],currentRecords=[],scopes=new Set(),archivedAt,reviewedRemovals:cleared=new Set()}){
   History.validateHistory(priorHistory);
   if(!Array.isArray(previousIndex?.sites)||!Array.isArray(currentIndex?.sites))throw Error('Invalid history build index');
   const result={version:1,listings:structuredClone(priorHistory.listings)},reserved=History.historyMap(priorHistory);
@@ -53,6 +62,9 @@ function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listin
   for(const site of previousIndex.sites){
     if(reserved.has(site.id)||currentCanonicals.has(site.id))continue;
     const source=sourceOf(site.id),old=ownRecords(previousRecords,site.id),now=ownRecords(currentRecords,site.id);
+    // An archived id is never reactivated. A BLM point's GlobalID can change, and a point can be held for a
+    // passing fault, so one that leaves the catalogue is archived only after a review names it.
+    if(source==='blm_sites'&&!cleared.has(site.id))throw Error('BLM primitive campsite left the catalogue without a review; nothing archived: '+site.id);
     if(!source||!old.length)throw Error('Missing original own source evidence for '+site.id);
     const states=[...new Set(old.map(row=>row.state).filter(Boolean))];
     const needed=['usfs','blm','blm_sites'].includes(source)?[`${source}:US`]:states.map(state=>`${source}:${state}`);
@@ -104,7 +116,7 @@ function buildFromCheckout({root,baselineRoot=root,baseRef,previousIndexPath,out
   const health=JSON.parse(fs.readFileSync(path.join(root,'data/health.json'),'utf8'));
   const result=buildHistory({previousIndex:previous,currentIndex:current,priorHistory:prior,
     previousRecords:readRecords(names,name=>git('show',`${baseRef}:${name}`)),currentRecords:readRecords(currentNames,name=>fs.readFileSync(path.join(root,name),'utf8')),
-    scopes:successfulScopes(health),archivedAt});
+    scopes:successfulScopes(health),archivedAt,reviewedRemovals:reviewedRemovals(root)});
   fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output+'.tmp',History.serializeHistory(result));fs.renameSync(output+'.tmp',output);
   return result;
 }
@@ -116,4 +128,4 @@ if(require.main===module){
     const result=buildFromCheckout(opts);console.log(`Historical listings: ${result.listings.length}; reserved identities: ${History.reservedIds(result).size}.`);
   }catch(error){console.error('Listing history build failed: '+error.message);process.exitCode=1;}
 }
-module.exports={buildHistory,buildFromCheckout,successfulScopes,readRecords,recordId};
+module.exports={buildHistory,buildFromCheckout,successfulScopes,readRecords,recordId,reviewedRemovals};
