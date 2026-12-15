@@ -981,7 +981,8 @@
   // Lengths compare in whole millimetres, the unit a saved rig profile stores. A profile entered as
   // 22 ft is stored as 6,706 mm (22 ft is 6,705.6 mm). Compared in feet, that is 22.0013 ft and
   // would miss a site listed at exactly 22 ft. A metric 10,669 mm rig still fails a 35 ft (10,668 mm) site.
-  const lengthMm = feet => feet > 0 ? Math.round(feet * 304.8) : 0;
+  // Any positive length is at least 1 mm. Filters accepts 0.001 ft, which must not round to "no length asked".
+  const lengthMm = feet => feet > 0 ? Math.max(1, Math.round(feet * 304.8)) : 0;
   // Count campsites where length and every selected hookup are reported on the same site.
   function matchingSites(p, length = 0, hookups = [], includeUnknownLength = false) {
     if (!p || !Array.isArray(p.rv_sigs)) return 0;
@@ -996,10 +997,12 @@
     const tenth = Math.round(feet * 10) / 10;
     return lengthMm(tenth) === lengthMm(feet) ? tenth : Number((+feet).toFixed(3));
   }
-  // Why a listing has no fitting site: how many of its sites list a shorter length, and how many list none.
-  function siteLengthGaps(p, length = 0) {
-    const need = lengthMm(length), gaps = {shorter: 0, unknown: 0};
-    for (const [len, , count] of Array.isArray(p?.rv_sigs) ? p.rv_sigs : []) {
+  // Why a listing has no fitting site: among the sites reporting every selected hookup, how many
+  // list a shorter length and how many list none. Sites without the hookups could not fit either way.
+  function siteLengthGaps(p, length = 0, hookups = []) {
+    const need = lengthMm(length), mask = hookupMask(hookups), gaps = {shorter: 0, unknown: 0};
+    for (const [len, bits, count] of Array.isArray(p?.rv_sigs) ? p.rv_sigs : []) {
+      if ((bits & mask) !== mask) continue;
       if (len === 0) gaps.unknown += count;
       else if (need && lengthMm(len) < need) gaps.shorter += count;
     }

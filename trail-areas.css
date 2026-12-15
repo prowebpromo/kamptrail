@@ -45,6 +45,8 @@
 .kt-trail-area-camp-name { overflow-wrap: anywhere; }
 .kt-trail-area-camps li span { flex-shrink: 0; }
 .kt-trail-area-camps .kt-trail-area-drive { flex-basis: 100%; min-width: 0; }
+/* Fit wording can be a full sentence. It takes its own line and wraps inside the panel. */
+.kt-trail-area-camps li .kt-trail-area-fit { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; }
 .kt-trail-area-drive:empty { display: none; }
 .kt-trail-jumps:not([hidden]) { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .kt-trailhead-select { display: block; box-sizing: border-box; width: 100%; margin: 4px 0; }

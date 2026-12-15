@@ -40,3 +40,13 @@ Codex found four defects. Each has a test that fails on 94054fe.
 Not changed, and outside this PR: the main Filters list gives no explanation when a rig type and a rig length are both set. It has the same zero overlap. That list is pre-existing behavior and belongs in its own change.
 
 Tests added: `tests/rig-profile.test.js` (22, 26, 30, 32, 36 and 40 ft against exact, shorter and longer sites, strict 10,669 mm, labels), `tests/trail-area-camps.test.js` (gaps, counts, no inference between rig type and length), `tests/browser/trail-areas.spec.js` (exact 22 ft, rig type note and length-only search, unit change redraw, mixed wording).
+
+## Independent review, round 2 (head 4bf6ffb)
+Codex found four more defects. Each has a test that fails on 4bf6ffb.
+
+1. Length-only preview. The count of listings that match by site length alone was computed with the unknown-length toggle applied, so it grew when unknown lengths were included. It now always uses `rigIncludeUnknown:false` and counts documented matches only. Test: two Yosemite campgrounds (Lower Pines, Bridalveil Creek) report 2 with the toggle off and on.
+2. Length gaps and hookups. `DataQuality.siteLengthGaps` now takes the required hookups and counts only sites that report all of them. Hellgate Campground (`ridb:249999`) has two electric sites, both with no length, and its 20, 25 and 28 ft sites have no hookups. With electric required it used to read "Sites listing less: 7". It now reads "No site with Electric lists a length. Sites with Electric and no length listed: 2." Fit rows name the hookup too: "4 sites with Electric list 30 ft or more".
+3. Wrapping. `.kt-trail-area-camps li .kt-trail-area-fit` is `flex:1 1 100%`, `min-width:0`, `overflow-wrap:anywhere`, so the longer sentences wrap inside the row.
+4. Smallest length. Filters accepts 0.001 ft, which is 0.3 mm and rounded to 0 mm, the value that means no length was asked. Every site then counted as a fit, including undocumented ones. Any positive length is now at least 1 mm.
+
+The main Filters list explanation for rig type with rig length stays out of this PR, as a separate follow-up.

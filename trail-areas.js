@@ -425,11 +425,22 @@
               link.href === location.href && global.KampTrailData.focusCampsite(camp.id)) event.preventDefault();
         };
         item.append(link, element('span', '', t('{miles} mi', {miles:camp.miles.toFixed(1)})));
-        if (Number.isFinite(camp.fitSites)) item.append(element('span', 'kt-trail-area-fit', camp.fitSites > 0
-          ? t(camp.fitSites === 1 ? '{count} site lists {length} or more' : '{count} sites list {length} or more', {count:camp.fitSites, length:camp.lengthText})
-          // Shorter documented sites plus sites with no length is a different case from no lengths at all.
-          : camp.shorterSites > 0 ? t('No site lists {length} or more. Sites listing less: {shorter}. Sites with no length listed: {unknown}.', {length:camp.lengthText, shorter:camp.shorterSites, unknown:camp.unknownSites})
-          : t('RV length not documented')));
+        if (Number.isFinite(camp.fitSites)) {
+          const length = camp.lengthText, hookups = camp.hookupText;
+          // Counts cover the sites reporting every required hookup. Shorter documented sites plus
+          // sites with no length is a different case from no lengths at all.
+          item.append(element('span', 'kt-trail-area-fit', camp.fitSites > 0
+            ? (hookups
+              ? t(camp.fitSites === 1 ? '{count} site with {hookups} lists {length} or more' : '{count} sites with {hookups} list {length} or more', {count:camp.fitSites, hookups, length})
+              : t(camp.fitSites === 1 ? '{count} site lists {length} or more' : '{count} sites list {length} or more', {count:camp.fitSites, length}))
+            : camp.shorterSites > 0
+              ? (hookups
+                ? t('No site with {hookups} lists {length} or more. Sites with {hookups} listing less: {shorter}. With no length listed: {unknown}.', {hookups, length, shorter:camp.shorterSites, unknown:camp.unknownSites})
+                : t('No site lists {length} or more. Sites listing less: {shorter}. Sites with no length listed: {unknown}.', {length, shorter:camp.shorterSites, unknown:camp.unknownSites}))
+            : hookups && camp.unknownSites > 0
+              ? t('No site with {hookups} lists a length. Sites with {hookups} and no length listed: {unknown}.', {hookups, unknown:camp.unknownSites})
+            : t('RV length not documented')));
+        }
         const drive = element('span', 'kt-trail-area-drive');
         drive.setAttribute('role', 'status');
         const origin = selectedHead;
@@ -484,6 +495,7 @@
       const typed = rig && rigFit.input.checked && rig.rigSize !== 'all', lengthOnly = typed && rigLengthOnly.input.checked;
       const fit = rig && rigFit.input.checked ? {rigLength:rig.rigLength, rigIncludeUnknown:rigUnknown.input.checked, rigSize:lengthOnly ? 'all' : rig.rigSize, hookups:rig.hookups} : {};
       const lengthText = rigLengthText, typeName = typed ? rigTypeName(rig.rigSize) : '';
+      const hookupText = fit.hookups?.length ? fit.hookups.map(name => t({electric:'Electric', water:'Water', sewer:'Sewer'}[name] || name)).join(' + ') : '';
       campStatus.textContent = t('Finding nearby campgrounds…');
       try {
         const center = selectedHead ? [selectedHead.lng, selectedHead.lat] : selected.center;
@@ -492,7 +504,7 @@
         }, {signal:request.signal});
         if (request.signal.aborted || closed) return;
         matches = result;
-        for (const camp of matches) camp.lengthText = lengthText;
+        for (const camp of matches) { camp.lengthText = lengthText; camp.hookupText = hookupText; }
         if (typed) {
           // Nothing here infers that a listing with a site length takes trailers, or the reverse.
           rigTypeNote.textContent = lengthOnly

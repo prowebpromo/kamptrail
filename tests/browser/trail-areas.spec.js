@@ -433,10 +433,10 @@ const rigCamps = [
   point('osm:node:2', 'Mapped Dispersed Site', 'free', 'dispersed', -119.573, 37.726)
 ];
 const rigSearch = indexOf(rigCamps, [{g: [[40, 0, 2], [20, 0, 5]]}, {g: [[0, 0, 3]]}, {g: [[20, 0, 4], [0, 0, 3]]}]);
-const rigProfile = (lengthMm, category = 'all', unit = 'ft') => ({format: 'kamptrail-rig-profile', schemaVersion: 1, id: '50c56c9d-7bbc-4d5e-8d4b-84049e903313', name: 'Test rig',
+const rigProfile = (lengthMm, category = 'all', unit = 'ft', hookups = []) => ({format: 'kamptrail-rig-profile', schemaVersion: 1, id: '50c56c9d-7bbc-4d5e-8d4b-84049e903313', name: 'Test rig',
   createdAt: '2026-10-30T12:00:00.000Z', updatedAt: '2026-10-30T12:00:00.000Z', displayUnits: {length: unit, weight: 'lb'},
   rig: {category, travelLengthMm: null, campsiteFitLengthMm: lengthMm, heightMm: null, widthMm: null, weightKg: null},
-  campsite: {cost: 'all', type: 'all', amenities: [], hookups: [], includeUnknownLength: false}});
+  campsite: {cost: 'all', type: 'all', amenities: [], hookups, includeUnknownLength: false}});
 const saveRig = (page, profile) => page.addInitScript(value => localStorage.setItem('kt_rig_profile_v1', JSON.stringify(value)), profile);
 const mixedText = 'No site lists 30 ft or more. Sites listing less: 4. Sites with no length listed: 3.';
 const leftOut = '2 more here have no documented RV length. 1 more here lists only shorter sites and sites with no length.';
@@ -477,6 +477,10 @@ test('a saved rig length filters Trail-first camps by default, counts the undocu
   await expect(panel.locator('.kt-trail-area-fit')).toHaveText(['2 sites list 30 ft or more', 'RV length not documented', mixedText, 'RV length not documented']);
   await expect(unknown).toBeChecked();
   await expect(tip).toBeHidden();
+  // The long sentence takes its own line and wraps inside the row.
+  const long = panel.locator('.kt-trail-area-fit').nth(2);
+  expect(await long.evaluate(el => { const style = getComputedStyle(el); return [style.flexGrow, style.flexShrink, style.flexBasis, style.minWidth, style.overflowWrap]; })).toEqual(['1', '1', '100%', '0px', 'anywhere']);
+  expect(await long.evaluate(el => { const row = el.closest('li'), a = el.getBoundingClientRect(), b = row.getBoundingClientRect(); return a.left >= b.left - 1 && a.right <= b.right + 1 && row.scrollWidth <= row.clientWidth; })).toBe(true);
   // The fee and type selectors still apply.
   await panel.locator('.kt-trail-area-type').selectOption('dispersed');
   await expect(names).toHaveText(['Mapped Dispersed Site']);
@@ -535,6 +539,8 @@ test('rig type with a rig length explains why nothing matches and offers a lengt
   await panel.locator('.kt-trail-area-rig-unknown').check();
   await expect(names).toHaveText(['Trailer Tagged Campground']);
   await expect(panel.locator('.kt-trail-area-fit')).toHaveText(['RV length not documented']);
+  // The length-only preview counts documented matches, so including unknown lengths does not change it.
+  await expect(note).toContainText('1 listing here matches by site length alone.');
   expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 });
 
@@ -558,4 +564,42 @@ test('changing the rig profile display unit redraws the rig label and every resu
   await expect(panel.locator('.kt-trail-area-fit')).toHaveText(['2 sites list 9.144 m or more', 'RV length not documented',
     'No site lists 9.144 m or more. Sites listing less: 4. Sites with no length listed: 3.', 'RV length not documented']);
   await expect(panel).not.toContainText('30 ft');
+});
+
+// Independent review of 2.60.0, round 2.
+test('with a required hookup, the fit wording counts only sites reporting that hookup (Hellgate Campground)', async ({page, context}) => {
+  // Hellgate's two electric sites list no length. Its shorter sites have no hookups and are not the reason.
+  const sigs = [[0,0,1],[0,1,2],[20,0,3],[25,0,3],[28,0,1],[30,0,6],[32,0,5],[33,0,3],[35,0,8],[37,0,2],[38,0,1],[40,0,11],[41,0,1],[45,0,2],[46,0,1],[47,0,1],[49,0,1],[50,0,3],[55,0,2],[60,0,3],[80,0,2],[85,0,3],[95,0,1],[100,0,1],[104,0,1],[110,0,1],[115,0,1],[120,0,1]];
+  const camp = [point('ridb:249999', 'Hellgate Campground', 'unknown', 'established', -119.575, 37.725),
+    point('ridb:5', 'Powered Sites Campground', 'paid', 'established', -119.574, 37.7255)];
+  await saveRig(page, rigProfile(9144, 'all', 'ft', ['electric']));
+  const {toggle} = await openFixture(page, context, false, camp, indexOf(camp, [{g: sigs}, {g: [[35, 1, 4], [20, 1, 2], [45, 0, 9]]}]));
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await panel.locator('.kt-trail-area-choice').filter({hasText: agency}).click();
+  await expect(panel.locator('.kt-trail-area-rig-also')).toHaveText('Also required from your rig settings: Electric.');
+  await expect(panel.locator('.kt-trail-area-camp-name')).toHaveText(['Powered Sites Campground']);
+  await expect(panel.locator('.kt-trail-area-fit')).toHaveText(['4 sites with Electric list 30 ft or more']);
+  await expect(panel.locator('.kt-trail-area-rig-tip p')).toHaveText('1 more here has no documented RV length.');
+  await panel.locator('.kt-trail-area-rig-unknown').check();
+  await expect(panel.locator('.kt-trail-area-camp-name')).toHaveText(['Hellgate Campground', 'Powered Sites Campground']);
+  await expect(panel.locator('.kt-trail-area-fit')).toHaveText(['No site with Electric lists a length. Sites with Electric and no length listed: 2.', '4 sites with Electric list 30 ft or more']);
+  await expect(panel).not.toContainText('Sites listing less: 7');
+});
+
+test('the smallest rig length Filters accepts does not turn listings with no documented length into fits', async ({page, context}) => {
+  const {toggle} = await openFixture(page, context, false, rigCamps, rigSearch);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await panel.locator('.kt-trail-area-choice').filter({hasText: agency}).click();
+  await expect(panel.locator('.kt-trail-area-camp-name')).toHaveCount(4);
+  await page.locator('#filters').click();
+  await page.locator('#f-length').fill('0.001');
+  await page.locator('#f-length').press('Tab');
+  expect(await page.evaluate(() => KampTrailFilters.getFilters().rigLength)).toBe(0.001);
+  await expect(panel.getByLabel('Fit my rig (0.001 ft site length)')).toBeChecked();
+  // Only campgrounds with a listed site length remain. The two without one are counted, not shown as fits.
+  await expect(panel.locator('.kt-trail-area-camp-name')).toHaveText(['Long Sites Campground', 'Mixed Lengths Campground']);
+  await expect(panel.locator('.kt-trail-area-fit')).toHaveText(['7 sites list 0.001 ft or more', '4 sites list 0.001 ft or more']);
+  await expect(panel.locator('.kt-trail-area-rig-tip p')).toHaveText('2 more here have no documented RV length.');
 });
