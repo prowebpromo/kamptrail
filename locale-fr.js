@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.60.0', messages:{
+  global.KampTrailI18nFr = {version:'2.60.2', messages:{
   "Fewer false offline messages and easier trail selection": "Moins de faux messages hors ligne et des sentiers plus faciles à sélectionner",
   "KampTrail now checks the connection itself when a browser reports offline, so live features keep working behind some VPNs and proxies. Map buttons stay visible on larger screens while a popup is open, and popups slide clear of them. Trail lines are easier to select by mouse or touch. The Offline panel has one scroll bar and a Close button.": "KampTrail vérifie désormais lui-même la connexion lorsqu’un navigateur se déclare hors ligne, afin que les fonctions en direct continuent de fonctionner derrière certains VPN et proxys. Les boutons de la carte restent visibles sur les grands écrans lorsqu’une fiche est ouverte, et les fiches s’en écartent. Les tracés de sentier sont plus faciles à sélectionner à la souris ou au toucher. Le panneau Hors ligne n’a plus qu’une barre de défilement et dispose d’un bouton Fermer.",
   "Close offline maps": "Fermer les cartes hors ligne",
@@ -118,6 +118,8 @@
   "Radius": "Rayon",
   "Fee": "Tarif",
   "Camping type": "Type de camping",
+  "1,376 BLM primitive campsites added": "1 376 campings primitifs du BLM ajoutés",
+  "KampTrail now lists the primitive campsites that the Bureau of Land Management publishes as individual points, including the numbered dispersed sites at Hartman Rocks near Gunnison, Colorado. Each one shows the fee class BLM gives it, free or paid, with BLM's own wording. BLM does not publish a site length, amenities or a season for these points. Confirm access and rules with the BLM field office before you go.": "KampTrail répertorie désormais les campings primitifs que le Bureau of Land Management (BLM) publie sous forme de points individuels, dont les emplacements dispersés numérotés de Hartman Rocks, près de Gunnison, au Colorado. Chacun affiche la catégorie tarifaire que lui attribue le BLM, gratuit ou payant, avec le libellé du BLM. Le BLM ne publie ni longueur d'emplacement, ni équipements, ni saison pour ces points. Confirmez l'accès et les règles auprès du bureau local du BLM avant de partir.",
   "{count} site with {hookups} lists {length} or more": "{count} emplacement avec {hookups} indique {length} ou plus",
   "{count} sites with {hookups} list {length} or more": "{count} emplacements avec {hookups} indiquent {length} ou plus",
   "No site with {hookups} lists {length} or more. Sites with {hookups} listing less: {shorter}. With no length listed: {unknown}.": "Aucun emplacement avec {hookups} n'indique {length} ou plus. Emplacements avec {hookups} indiquant moins : {shorter}. Sans longueur indiquée : {unknown}.",

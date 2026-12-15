@@ -187,6 +187,8 @@ jobs:
           else echo 'USFS refresh failed; saved records kept.' >> "$GITHUB_STEP_SUMMARY"; node scripts/record_health.js record usfs US failed; fi
           if python scripts/fetch_blm_recreation.py; then node scripts/record_health.js record blm US fresh
           else echo 'BLM refresh failed; saved records kept.' >> "$GITHUB_STEP_SUMMARY"; node scripts/record_health.js record blm US failed; fi
+          if python scripts/fetch_blm_recreation_sites.py; then node scripts/record_health.js record blm_sites US fresh
+          else echo 'BLM primitive campsite refresh failed; saved records kept.' >> "$GITHUB_STEP_SUMMARY"; node scripts/record_health.js record blm_sites US failed; fi
           python scripts/build_agency_states.py
       - name: Collect current facility IDs for site details and amenity joins
         id: facility_index
@@ -375,6 +377,8 @@ jobs:
           node scripts/record_health.js record usfs US fresh
           python scripts/fetch_blm_recreation.py
           node scripts/record_health.js record blm US fresh
+          python scripts/fetch_blm_recreation_sites.py
+          node scripts/record_health.js record blm_sites US fresh
           python scripts/build_agency_states.py
           node scripts/build-search-index.js
           node scripts/build-listing-history.js --base-ref "$(cat "$RUNNER_TEMP/history-baseline-ref")" --previous-index "$RUNNER_TEMP/previous-search-index.json"
@@ -393,7 +397,7 @@ jobs:
               raise SystemExit(f'Reviewed census differs: expected {expected}, received {actual}; nothing committed')
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
               summary.write('Agency refresh census: `' + json.dumps(actual, sort_keys=True) + '`\n\n')
-              for name in ('usfs', 'blm'):
+              for name in ('usfs', 'blm', 'blm-sites'):
                   p = Path('data/sources') / (name + '.json')
                   summary.write(f'{name} SHA-256: `{hashlib.sha256(p.read_bytes()).hexdigest()}`\n\n')
           PY
@@ -410,6 +414,7 @@ jobs:
         run: |
           node scripts/record_health.js record usfs US fresh
           node scripts/record_health.js record blm US fresh
+          node scripts/record_health.js record blm_sites US fresh
       - name: Commit only to the selected branch
         id: commit
         run: |
@@ -418,7 +423,7 @@ jobs:
           [[ "$(git rev-parse FETCH_HEAD)" == "$(git rev-parse HEAD)" ]] || { echo 'Selected branch moved; start a fresh reviewed import'; exit 1; }
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data/sources/usfs-fee-checks.json data/sources/usfs.json data/sources/blm.json data/sources/agency-quarantine.json data/campsites/agency data/campsites/search-index.json data/campsites/identity-hosts.json data/health.json
+          git add data/sources/usfs-fee-checks.json data/sources/usfs.json data/sources/blm.json data/sources/blm-sites.json data/sources/agency-quarantine.json data/campsites/agency data/campsites/search-index.json data/campsites/identity-hosts.json data/health.json
           git add data/campsites/withdrawn.json data/campsites/index.json data/campsites/coordinate-index.json
           if ! git diff --staged --quiet; then
             git commit -m 'Refresh complete official agency camping evidence and search snapshots'

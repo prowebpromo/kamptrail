@@ -232,6 +232,53 @@ class AgencyStatesTests(unittest.TestCase):
         self.assertEqual(states.StateBoundaries(destination).classify(-111.53306, 42.09611)['state'], 'ID')
 
     @unittest.skipUnless((states.REFERENCE / 'manifest.json').exists(), 'official reference not downloaded')
+    def test_a_record_with_two_positions_is_held_and_the_managing_office_is_not_the_state(self):
+        # A BLM point carries its managing office, not its state. Its drawn point decides the state.
+        point = feature('blm-site:1', -111.53306, 42.09611)
+        point['properties'].update({'blm_admin_state': 'UT', 'source': 'Bureau of Land Management'})
+        held = feature('blm-site:2', -111.6, 42.5)
+        held['properties'].update({'blm_admin_state': 'ID', 'source': 'Bureau of Land Management',
+                                   'coordinate_conflict': {'attribute_lat': 42.6, 'attribute_lng': -111.6, 'offset_m': 11000}})
+        # A held record that is also outside every state keeps the geographic reason.
+        nowhere = feature('blm-site:3', 109.2, 32.4)
+        nowhere['properties']['coordinate_conflict'] = {'attribute_lat': 1.0, 'attribute_lng': 2.0, 'offset_m': 9}
+        source = self.root / 'blm-sites.json'
+        source.write_text(json.dumps({'type': 'FeatureCollection', 'source': 'fixture', 'retrieved': '2026-12-15', 'features': [point, held, nowhere]}))
+        out = self.root / 'output'
+        self.assertEqual(states.build([source], out, boundaries=self.boundaries), {'ID': 1})
+        published = json.loads((out / 'ID.geojson').read_text())['features']
+        self.assertEqual([f['properties']['id'] for f in published], ['blm-site:1'])
+        props = published[0]['properties']
+        self.assertEqual((props['state'], props['source_state'], props['blm_admin_state'], props['state_assignment']['status']), ('ID', None, 'UT', 'assigned'))
+        report = json.loads((self.root / 'output-quarantine.json').read_text())
+        self.assertEqual(report['reasons'], {'coordinate_conflict': 1, 'outside_supported_states': 1})
+        by_id = {row['id']: row for row in report['records']}
+        self.assertEqual((by_id['blm-site:2']['reason'], by_id['blm-site:2']['coordinates'], by_id['blm-site:2']['candidates']), ('coordinate_conflict', [-111.6, 42.5], ['ID']))
+        self.assertEqual(by_id['blm-site:3']['reason'], 'outside_supported_states')
+        self.assertFalse(any('blm-site:2' in p.read_text() for p in out.iterdir()))
+
+    def test_the_committed_agency_files_hold_every_eligible_blm_point_in_its_geographic_state(self):
+        captured = json.loads((states.ROOT / 'data/sources/blm-sites.json').read_text())['features']
+        quarantined = {row['id']: row['reason'] for row in json.loads((states.ROOT / 'data/sources/agency-quarantine.json').read_text())['records']}
+        conflicts = {f['properties']['id'] for f in captured if 'coordinate_conflict' in f['properties']}
+        self.assertEqual({i for i, reason in quarantined.items() if reason == 'coordinate_conflict'}, conflicts)
+        published = {}
+        for path in sorted((states.ROOT / 'data/campsites/agency').glob('??.geojson')):
+            for f in json.loads(path.read_text())['features']:
+                if f['properties']['id'].startswith('blm-site:'):
+                    self.assertNotIn(f['properties']['id'], published)
+                    published[f['properties']['id']] = (path.stem, f['properties'])
+        self.assertEqual(set(published), {f['properties']['id'] for f in captured} - set(quarantined))
+        self.assertGreater(len(published), 1300)
+        actual = states.StateBoundaries()
+        for identity, (code, props) in published.items():
+            self.assertEqual((props['state'], props['source_state'], props['state_assignment']['method']), (code, None, 'census_polygon'))
+        # Boundary Dam and its neighbours are in Washington and are managed by the Oregon office.
+        washington = [props for code, props in published.values() if code == 'WA']
+        self.assertTrue(washington and all(props['blm_admin_state'] == 'OR' for props in washington))
+        sample = next(f for f in captured if f['properties']['id'] in published and published[f['properties']['id']][0] == 'WA')
+        self.assertEqual(actual.classify(*sample['geometry']['coordinates'])['state'], 'WA')
+
     def test_actual_census_idaho_utah_example(self):
         actual = states.StateBoundaries()
         self.assertEqual(actual.classify(-111.53306, 42.09611)['state'], 'ID')

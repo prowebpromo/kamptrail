@@ -4,7 +4,8 @@
 const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
 const History=require('../listing-history');
 const DQ=require('../data-quality');
-const sourceOf=id=>id.startsWith('osm:')?'osm':id.startsWith('ridb:')?'ridb':id.startsWith('usfs:')?'usfs':/^blm(?:-area)?:/.test(id)?'blm':null;
+// BLM primitive campsite points are refreshed by their own fetcher, so they have their own health scope.
+const sourceOf=id=>id.startsWith('osm:')?'osm':id.startsWith('ridb:')?'ridb':id.startsWith('usfs:')?'usfs':id.startsWith('blm-site:')?'blm_sites':/^blm(?:-area)?:/.test(id)?'blm':null;
 function recordId(feature){
   const p=feature?.properties||{};
   if(p.facility_id!=null)return `ridb:${p.facility_id}`;
@@ -54,7 +55,7 @@ function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listin
     const source=sourceOf(site.id),old=ownRecords(previousRecords,site.id),now=ownRecords(currentRecords,site.id);
     if(!source||!old.length)throw Error('Missing original own source evidence for '+site.id);
     const states=[...new Set(old.map(row=>row.state).filter(Boolean))];
-    const needed=['usfs','blm'].includes(source)?[`${source}:US`]:states.map(state=>`${source}:${state}`);
+    const needed=['usfs','blm','blm_sites'].includes(source)?[`${source}:US`]:states.map(state=>`${source}:${state}`);
     if(!needed.length||needed.some(scope=>!scopes.has(scope)))throw Error('Source refresh not successful for lost listing '+site.id);
     if(now.some(row=>{
       const normalized=DQ.normalizeFeature(row.feature,{state:row.state});

@@ -46,7 +46,9 @@ SUBTYPES = {
     'Campsite - Primitive - Non Reservable - Fee': ('paid', False),
     'Campsite - Primitive - Reservable - Fee': ('paid', True),
 }
-GLOBAL_ID = re.compile(r'\{?([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})\}?')
+# A GUID with both braces or with neither. One brace alone is a damaged value.
+GLOBAL_ID = re.compile(r'(?:\{([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})\}|([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}))')
+NIL_GUID = '00000000-0000-0000-0000-000000000000'
 STATE = re.compile(r'[A-Z]{2}')
 
 
@@ -119,9 +121,19 @@ def fetch_rows(opener=urllib.request.urlopen):
 
 
 def global_id(value):
-    """Lowercase GUID without braces, or None when the value is not a GUID."""
-    match = GLOBAL_ID.fullmatch(value.strip()) if isinstance(value, str) else None
-    return match.group(1).lower() if match else None
+    """Lowercase GUID without braces, or None when the value cannot identify a record.
+
+    Rejected: anything that is not text, text with other characters around the GUID, a GUID with
+    only one brace, and the all-zero GUID, which databases use as an empty value and which
+    every unfilled row would share.
+    """
+    if not isinstance(value, str):
+        return None
+    match = GLOBAL_ID.fullmatch(value)
+    if not match:
+        return None
+    key = (match.group(1) or match.group(2)).lower()
+    return None if key == NIL_GUID else key
 
 
 def point(row):

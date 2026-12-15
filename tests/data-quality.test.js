@@ -310,3 +310,30 @@ test('fee evidence strips private fields, rejects unsafe links and deduplicates 
  const a={source:'Source',source_field:'fee',source_record_id:'1',text:'No fee.',source_url:'javascript:alert(1)',retrieved_at:'2026-10-28',source_updated_at:'not a date',sha256:'invalid',password:'must never copy'};
  const r=quality.mergeFeeEvidence([a],[{...a,retrieved_at:'2026-10-29',source_url:'https://user:pass@example.com/'}]);assert.equal(r.length,1);assert.equal(r[0].retrieved_at,'2026-10-29');assert.equal(r[0].source_url,null);assert.equal(r[0].source_updated_at,null);assert.equal(r[0].sha256,null);assert.equal(Object.hasOwn(r[0],'password'),false);assert.equal(quality.mergeFeeEvidence([{...a,text:'x'.repeat(65537)}]).length,0);
 });
+
+// 2.60.2: BLM primitive campsite points.
+test('a BLM primitive campsite is dispersed and free or paid only on its own complete subtype text',()=>{
+  const NO_FEE='Campsite - Primitive - Non Reservable - No Fee',id='blm-site:fadba210-33dd-4727-a096-85ee809999e2';
+  const record=(changes={})=>({id,name:'Hartman Dispersed Campsite 8',type:'dispersed',type_evidence:{kind:'structured_classification',field:'FET_SUBTYPE',value:NO_FEE},
+    source:'Bureau of Land Management',sources:['Bureau of Land Management'],source_url:'https://www.blm.gov/camping',camping_activity:'BLM primitive campsite',
+    fee_status:'free',cost:0,fee_text:NO_FEE,fee_source:'Bureau of Land Management',fee_source_field:'FET_SUBTYPE',fee_checked:'2026-12-15',
+    fee_evidence_records:[{source:'Bureau of Land Management',source_field:'FET_SUBTYPE',source_record_id:id.slice(9),source_url:'https://www.blm.gov/camping',retrieved_at:'2026-12-15',source_updated_at:null,text:NO_FEE,sha256:'79a932f87dcc7448ad109b9a6293bcc0f0af8cbcd07f5d46978d0d0baca36a55'}],
+    schema_version:3,field_provenance:{cost:'BLM FET_SUBTYPE',type:'BLM FET_SUBTYPE'},amenities:[],rig_friendly:[],...changes});
+  const site=quality.normalizeFeature(point(record(),[-106.981828,38.493033])).properties;
+  assert.equal(site.id,id);assert.deepEqual(site.legacy_ids,[id]);
+  assert.equal(site.type,'dispersed');assert.equal(site.camping_classification,'campsite');
+  assert.deepEqual(site.type_evidence,{kind:'structured_classification',source:'Bureau of Land Management',source_record_id:id,field:'FET_SUBTYPE',value:NO_FEE,retrieved_at:'2026-12-15'});
+  assert.equal(site.fee_status,'free');assert.equal(site.cost,0);assert.equal(site.fee_text,NO_FEE);
+  // The layer has no amenity, rig or site-length data, and none appears.
+  assert.deepEqual(site.amenities,[]);assert.deepEqual(site.rig_friendly,[]);assert.equal(quality.matchingSites(site,25,[],true),0);
+  const paid=quality.normalizeFeature(point(record({fee_status:'paid',cost:null,fee_text:'Campsite - Primitive - Non Reservable - Fee',
+    type_evidence:{kind:'structured_classification',field:'FET_SUBTYPE',value:'Campsite - Primitive - Non Reservable - Fee'}}))).properties;
+  assert.equal(paid.type,'dispersed');assert.equal(paid.fee_status,'paid');assert.equal(paid.cost,null);
+  // Without its own matching subtype text the point is not labeled dispersed.
+  for(const changes of [{type_evidence:null},{type_evidence:{kind:'structured_classification',field:'FET_SUBTYPE',value:'Campground'}},
+    {type_evidence:{kind:'structured_classification',field:'FET_NAME',value:NO_FEE}},{fee_text:'Campsite - Primitive - Non Reservable - Fee'},{source:'openstreetmap'}]){
+    const other=quality.normalizeFeature(point(record(changes)));
+    assert.ok(!other||other.properties.type==='other',JSON.stringify(changes));
+    assert.ok(!other||other.properties.type_evidence===null||other.properties.type_evidence.field!=='FET_SUBTYPE',JSON.stringify(changes));
+  }
+});

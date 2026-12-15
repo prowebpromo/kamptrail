@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.60.0',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.60.2',messages:{
   "Fewer false offline messages and easier trail selection": "Menos avisos falsos de sin conexión y senderos más fáciles de elegir",
   "KampTrail now checks the connection itself when a browser reports offline, so live features keep working behind some VPNs and proxies. Map buttons stay visible on larger screens while a popup is open, and popups slide clear of them. Trail lines are easier to select by mouse or touch. The Offline panel has one scroll bar and a Close button.": "KampTrail ahora comprueba la conexión por su cuenta cuando el navegador indica que no hay conexión, así las funciones en vivo siguen funcionando detrás de algunas VPN y proxies. Los botones del mapa siguen visibles en pantallas grandes mientras hay una ficha abierta, y las fichas se apartan de ellos. Las líneas de sendero son más fáciles de elegir con ratón o al tocar. El panel Sin conexión tiene una sola barra de desplazamiento y un botón Cerrar.",
   "Close offline maps": "Cerrar mapas sin conexión",
@@ -116,6 +116,8 @@
   "Radius": "Radio",
   "Fee": "Tarifa",
   "Camping type": "Tipo de acampada",
+  "1,376 BLM primitive campsites added": "1.376 campamentos primitivos del BLM añadidos",
+  "KampTrail now lists the primitive campsites that the Bureau of Land Management publishes as individual points, including the numbered dispersed sites at Hartman Rocks near Gunnison, Colorado. Each one shows the fee class BLM gives it, free or paid, with BLM's own wording. BLM does not publish a site length, amenities or a season for these points. Confirm access and rules with the BLM field office before you go.": "KampTrail ahora incluye los campamentos primitivos que la Oficina de Administración de Tierras (BLM) publica como puntos individuales, incluidos los sitios dispersos numerados de Hartman Rocks, cerca de Gunnison, Colorado. Cada uno muestra la clase de tarifa que le asigna el BLM, gratuito o de pago, con el texto del propio BLM. El BLM no publica la longitud de la parcela, los servicios ni la temporada de estos puntos. Confirma el acceso y las normas con la oficina local del BLM antes de ir.",
   "{count} site with {hookups} lists {length} or more": "{count} parcela con {hookups} indica {length} o más",
   "{count} sites with {hookups} list {length} or more": "{count} parcelas con {hookups} indican {length} o más",
   "No site with {hookups} lists {length} or more. Sites with {hookups} listing less: {shorter}. With no length listed: {unknown}.": "Ninguna parcela con {hookups} indica {length} o más. Parcelas con {hookups} que indican menos: {shorter}. Sin longitud indicada: {unknown}.",
