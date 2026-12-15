@@ -55,3 +55,6 @@ Codex confirmed the four round 1 fixes and found one regression they introduced.
 | Finding | Cause | Fix | Test |
 | --- | --- | --- | --- |
 | Reopening the same popup after a drag or zoom can leave its close button outside the map | Ending positioning set `popup.options.autoPan` to false for good. Leaflet reuses a marker's bound popup, so the next opening no longer panned into view. | The setting the popup opened with is captured at open and restored when the popup is removed. A popup created with panning off, such as the search pin, stays off. | `a reused popup pans into view again after an earlier opening was moved by hand`. It failed on 418c167 and passes on the fix. |
+
+## CI time limit
+The regression job limit rose from 35 to 50 minutes in `.github/workflows/test.yml`. Two of four runs on this branch were cancelled at 35 minutes with no failed test (360 and 369 browser cases passed). Per-test times in those runs were about 1.4 times the passing runs across unrelated specs, and local timing of the same tests on old and new code matched, so the cause is runner speed and a suite that has grown past the old estimate. No test was removed or shortened.
