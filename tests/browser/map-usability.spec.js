@@ -431,3 +431,59 @@ test('a drag that interrupts the opening slide also ends automatic popup positio
   await page.waitForTimeout(1200);
   expect(await page.evaluate(()=>window.__moves)).toBe(0);
 });
+
+test('a reused popup pans into view again after an earlier opening was moved by hand',async({page})=>{
+  await page.setViewportSize({width:1280,height:937});
+  await ready(page,{lat:38.5458,lng:-106.9253,zoom:11});
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  // One marker with a bound popup, the way trailhead and campsite markers hold theirs.
+  await page.evaluate(()=>{
+    const s=map.getSize();
+    window.__marker=L.marker(map.containerPointToLatLng([s.x/2,s.y/2])).addTo(map).bindPopup('<div style="width:220px;height:260px">Reused popup</div>');
+    window.__pinned=L.marker(map.containerPointToLatLng([s.x/2+200,s.y/2])).addTo(map).bindPopup('<div style="width:120px;height:60px">Pinned</div>',{autoPan:false});
+  });
+  const settled=()=>page.waitForFunction(()=>!map._panAnim?._inProgress&&!map._animatingZoom);
+  const inside=()=>page.evaluate(()=>{
+    const m=document.getElementById('map').getBoundingClientRect(),c=document.querySelector('.leaflet-popup-close-button').getBoundingClientRect();
+    const top=document.elementFromPoint(c.left+c.width/2,c.top+c.height/2);
+    return c.top>=m.top&&c.bottom<=m.bottom&&c.left>=m.left&&c.right<=m.right&&!!top?.closest('.leaflet-popup-close-button');
+  });
+  await page.evaluate(()=>__marker.openPopup());
+  await expect(page.locator('.leaflet-popup')).toBeVisible();
+  await settled();
+  expect(await page.evaluate(()=>__marker.getPopup().options.autoPan)).toBe(true);
+  // The visitor drags the map while it is open, which ends automatic positioning for this opening.
+  const box=await page.locator('#map').boundingBox();
+  await page.mouse.move(box.x+box.width*0.25,box.y+box.height*0.85);await page.mouse.down();
+  await page.mouse.move(box.x+box.width*0.25+90,box.y+box.height*0.85,{steps:5});await page.mouse.up();
+  await settled();
+  expect(await page.evaluate(()=>__marker.getPopup().options.autoPan)).toBe(false);
+  await page.evaluate(()=>map.closePopup());
+  await expect(page.locator('.leaflet-popup')).toHaveCount(0);
+  // Closing gives the popup its own setting back.
+  expect(await page.evaluate(()=>__marker.getPopup().options.autoPan)).toBe(true);
+  // Move the marker to the top edge, where the popup cannot fit without a pan, and reopen the same popup.
+  await page.evaluate(()=>{const s=map.getSize(),at=map.latLngToContainerPoint(__marker.getLatLng());map.panBy([at.x-s.x/2,at.y-30],{animate:false});});
+  await settled();
+  await page.evaluate(()=>__marker.openPopup());
+  await expect(page.locator('.leaflet-popup')).toBeVisible();
+  await settled();
+  await expect.poll(inside).toBe(true);
+  await page.locator('.leaflet-popup-close-button').click();
+  await expect(page.locator('.leaflet-popup')).toHaveCount(0);
+  // The same after a zoom during an opening.
+  await page.evaluate(()=>__marker.openPopup());
+  await settled();
+  await page.evaluate(()=>map.setZoom(map.getZoom()+1,{animate:false}));
+  await page.evaluate(()=>map.closePopup());
+  expect(await page.evaluate(()=>__marker.getPopup().options.autoPan)).toBe(true);
+  // A popup that was created with panning off keeps it off through the same cycle.
+  await page.evaluate(()=>__pinned.openPopup());
+  await expect(page.locator('.leaflet-popup')).toBeVisible();
+  const again=await page.locator('#map').boundingBox();
+  await page.mouse.move(again.x+again.width*0.25,again.y+again.height*0.85);await page.mouse.down();
+  await page.mouse.move(again.x+again.width*0.25+60,again.y+again.height*0.85,{steps:4});await page.mouse.up();
+  await page.evaluate(()=>map.closePopup());
+  await expect(page.locator('.leaflet-popup')).toHaveCount(0);
+  expect(await page.evaluate(()=>__pinned.getPopup().options.autoPan)).toBe(false);
+});

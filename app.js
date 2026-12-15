@@ -112,6 +112,10 @@
     // The visitor took over. Nothing repositions this popup again: not this check, and not
     // Leaflet's own pan when a late lookup (land manager, forecast) changes the popup's size.
     function manual(){popup.options.autoPan=false;stop();}
+    // Bound popups are reused. The setting the popup opened with comes back when it closes, so the
+    // next opening pans into view again. A popup that opened with panning off, such as the search pin, stays off.
+    const autoPanWas=popup.options.autoPan;
+    popup.once('remove',()=>{popup.options.autoPan=autoPanWas;});
     const clear=()=>{
       if(!popup.isOpen()){stop();return;}
       if(map._panAnim?._inProgress||map._animatingZoom)return;
