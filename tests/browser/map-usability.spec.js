@@ -390,8 +390,9 @@ test('after the visitor moves the map, a late lookup does not reposition the ope
   await page.mouse.move(box.x+box.width*0.3,box.y+box.height*0.8);await page.mouse.down();
   await page.mouse.move(box.x+box.width*0.3+160,box.y+box.height*0.8,{steps:6});await page.mouse.up();
   await page.waitForFunction(()=>!map._panAnim?._inProgress);
-  await page.waitForTimeout(400);
-  const placed=await page.evaluate(()=>{const p=map.project(map.getCenter());return [Math.round(p.x),Math.round(p.y)];});
+  // Drag inertia can still be finishing its last pixel. Record the position only once it has held
+  // for 30 drawn frames, so the comparison below measures repositioning and nothing else.
+  const placed=await page.evaluate(()=>new Promise(done=>{const at=()=>{const p=map.project(map.getCenter());return Math.round(p.x)+','+Math.round(p.y);};let last=at(),same=0;(function frame(){const now=at();same=now===last&&!map._panAnim?._inProgress?same+1:0;last=now;same>=30?done(now.split(',').map(Number)):requestAnimationFrame(frame);})();}));
   const moves=()=>page.evaluate(()=>window.__moves);
   await page.evaluate(()=>{window.__moves=0;map.on('movestart',()=>__moves++);});
   // Late answers arrive and the visitor also asks for the forecast, so the popup changes size.
