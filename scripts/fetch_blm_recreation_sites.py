@@ -262,8 +262,12 @@ def build(rows, retrieved):
 
 
 def review_date(value):
-    """True for a real calendar date written YYYY-MM-DD. Words such as "pending" are not a review date."""
-    if not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+    """True for a real calendar date written YYYY-MM-DD, in the years 2000 to 2999.
+
+    Words such as "pending" are not a review date. The year range is the same in
+    scripts/build-listing-history.js, so both parsers accept and reject the same values.
+    """
+    if not isinstance(value, str) or not re.fullmatch(r'2[0-9]{3}-[0-9]{2}-[0-9]{2}', value):
         return False
     try:
         date.fromisoformat(value)

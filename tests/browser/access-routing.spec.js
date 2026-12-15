@@ -1,6 +1,6 @@
 // 2.60.2 independent review, round 2: no driving route, detour or whole-trip link may include a
 // campsite its own record describes as reached by river or on foot.
-const {boundSearchFixture}=require('./helpers/campsite-fixture');
+const {boundSearchFixture,bindCampsiteFixture}=require('./helpers/campsite-fixture');
 const {test,expect}=require('@playwright/test');
 test.setTimeout(30000);
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=','base64');
@@ -55,8 +55,16 @@ for(const size of [{width:1280,height:937},{width:390,height:844}])for(const [la
     const own=page.locator('.kt-saved-stop').nth(1).locator('.kt-saved-actions a');
     await expect(own).toHaveText('Map point (no driving route)');
     expect(await own.getAttribute('href')).toBe('https://www.google.com/maps/search/?api=1&query=40.4,-104.6');
-    // Removing it, the visitor's own choice, restores routing for the rest.
-    await page.evaluate(()=>KampTrailTrip.removeStop?.('Dolores River Camp 6'));
+    // Removing it with the stop's own Remove button, the visitor's choice, restores routing for the rest.
+    await page.getByRole('button',{name:'Remove Dolores River Camp 6',exact:true}).click();
+    expect(await page.evaluate(()=>KampTrailTrip.getStops().map(x=>x.id))).toEqual(['Start','End']);
+    await expect(page.locator('#kt-trip-route-status')).toHaveText('Calculate a road route to draw roads and search along the trip.');
+    await page.getByRole('button',{name:'Calculate road route',exact:true}).click();
+    await expect(page.locator('#kt-trip-summary')).toContainText('2 hr 0 min driving');
+    expect(s.calls).toEqual([[[-105,40],[-104,41]]]);
+    await expect(page.locator('path.kt-road-route')).toHaveCount(1);
+    await page.getByRole('button',{name:'Directions for the whole trip',exact:true}).click();
+    await expect(page.locator('#kt-trip-legs a')).toHaveCount(1);
     expect(s.errors).toEqual([]);
   });
 }
@@ -145,3 +153,74 @@ test('route discovery offers no driving detour through a river-access campsite, 
   expect(await page.evaluate(()=>KampTrailTrip.getStops().length)).toBe(3);
   expect(s.errors).toEqual([]);
 });
+
+// Round 3: a restriction that arrives later changes neither the stop's id nor its coordinates.
+const CAMP_ID='blm-site:0000000a-0000-4000-8000-000000000000',NO_FEE='Campsite - Primitive - Non Reservable - No Fee';
+// The stop as an older copy saved it, before the record carried BLM's access wording.
+const OLDER_COPY={type:'Feature',geometry:{type:'Point',coordinates:[-104.6,40.4]},properties:{id:CAMP_ID,name:'Dolores River Camp 6',type:'dispersed',fee_status:'free'}};
+// The record the data loader delivers afterwards, at the same point.
+const CURRENT_RECORD={type:'Feature',geometry:{type:'Point',coordinates:[-104.6,40.4]},properties:{id:CAMP_ID,name:'Dolores River Camp 6',type:'dispersed',type_evidence:{kind:'structured_classification',field:'FET_SUBTYPE',value:NO_FEE},
+  source:'Bureau of Land Management',sources:['Bureau of Land Management'],source_url:'https://www.blm.gov/camping',camping_activity:'BLM primitive campsite',fee_status:'free',cost:0,fee_text:NO_FEE,fee_source:'Bureau of Land Management',
+  fee_source_field:'FET_SUBTYPE',fee_checked:'2026-12-15',schema_version:3,amenities:[],rig_friendly:[],state:'CO',source_description:'Dolores River Campsites River Access Only'}};
+for(const size of [{width:1280,height:937},{width:390,height:844}]){
+  test(`a restriction that arrives later ends the old road route and its discovery, with no further routing request (${size.width}x${size.height})`,async({page,context})=>{
+    await page.setViewportSize(size);
+    const calls=[],errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+    await context.route('**/api/route.php',r=>{const points=r.request().postDataJSON().points;calls.push(points);return r.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,route:route(points)})});});
+    const plain={id:'osm:node:71',name:'Plain roadside camp',legacy_ids:[],states:['CO'],lng:-104.8,lat:40.2,m:{f:'free',t:'dispersed'}};
+    const search={version:1,filter_version:1,sites:[plain,{id:CAMP_ID,name:'Dolores River Camp 6',legacy_ids:[],states:['CO'],lng:-104.6,lat:40.4,m:{f:'free',t:'dispersed',x:['river']}}]};
+    await bindCampsiteFixture(page,{states:['CO'],features:[CURRENT_RECORD],search});
+    // The state file is held back, as on a slow connection, and released after the route and discovery are on screen.
+    let release;const held=new Promise(resolve=>{release=resolve;});
+    await page.route('**/data/campsites/*_merged.geojson',async r=>{await held;await r.fulfill({contentType:'application/json',body:JSON.stringify({type:'FeatureCollection',features:[CURRENT_RECORD]})});});
+    await page.addInitScript(saved=>{if(sessionStorage.getItem('kt_seeded'))return;sessionStorage.setItem('kt_seeded','1');localStorage.setItem('kt_last_position',JSON.stringify({lat:30,lng:-90,zoom:4}));
+      localStorage.setItem('kt_trip',JSON.stringify(saved.map(feature=>({id:feature.properties.id,feature,note:'',arrive:'',depart:''}))));},[START,OLDER_COPY,END]);
+    await page.goto('/',{waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());
+    await page.waitForFunction(()=>window.KampTrailRoutes&&window.KampTrailData&&window.KampTrailTrip?.getStops().length===3);
+    // The older copy has no access wording, so the trip routes as an ordinary one.
+    expect(await page.evaluate(id=>[KampTrailData.getCampsiteById(id)==null,DataQuality.drivable(KampTrailTrip.getStops()[1].feature.properties)],CAMP_ID)).toEqual([true,true]);
+    await openStops(page);
+    await page.getByRole('button',{name:'Calculate road route',exact:true}).click();
+    await expect(page.locator('#kt-trip-summary')).toContainText('2 hr 0 min driving');
+    await expect(page.locator('path.kt-road-route')).toHaveCount(1);
+    expect(calls).toEqual([[[-105,40],[-104.6,40.4],[-104,41]]]);
+    await page.getByRole('button',{name:'Find campsites along route',exact:true}).click();
+    await expect(page.locator('#kt-route-discovery')).toBeVisible();
+    const card=page.locator('.kt-route-result').filter({hasText:'Plain roadside camp'});
+    await expect(card.getByRole('button',{name:'Estimate driving detour'})).toHaveCount(1);
+    const before=await page.evaluate(()=>({revision:KampTrailTrip.getRevision(),ids:KampTrailTrip.getStops().map(x=>x.id),points:KampTrailTrip.getStops().map(x=>x.feature.geometry.coordinates.join(','))}));
+    // The current record loads. Same id, same point, now with BLM's access wording.
+    page.evaluate(()=>KampTrailData.loadStates(['CO'])).catch(()=>{});
+    release();
+    await page.waitForFunction(id=>KampTrailData.getCampsiteById(id)&&!DataQuality.drivable(KampTrailTrip.getStops()[1].feature.properties),CAMP_ID);
+    const after=await page.evaluate(()=>({revision:KampTrailTrip.getRevision(),ids:KampTrailTrip.getStops().map(x=>x.id),points:KampTrailTrip.getStops().map(x=>x.feature.geometry.coordinates.join(','))}));
+    expect([after.ids,after.points]).toEqual([before.ids,before.points]);
+    expect(after.revision).toBeGreaterThan(before.revision);
+    // The old route line is gone and the open discovery no longer offers anything built on it.
+    await expect(page.locator('path.kt-road-route')).toHaveCount(0);
+    await expect(page.locator('#kt-route-discovery')).toContainText('Your stops changed. Calculate the new route before using these results.');
+    await expect(page.locator('.kt-route-result')).toHaveCount(0);
+    await expect(page.getByRole('button',{name:'Estimate driving detour'})).toHaveCount(0);
+    await page.locator('#kt-route-discovery').getByRole('button',{name:'Close',exact:true}).click();
+    // The trip panel gives the reason, keeps the stop, and sends nothing more.
+    await openStops(page).catch(()=>{});
+    await expect(page.locator('#kt-trip-drawer')).toBeVisible();
+    await expect(page.locator('#kt-trip-route-status')).toHaveText(BLOCKED);
+    await expect(page.locator('#kt-trip-summary')).not.toContainText('driving');
+    for(const name of ['View road route','Find campsites along route'])await expect(page.getByRole('button',{name,exact:true})).toBeDisabled();
+    await page.getByRole('button',{name:'Calculate road route',exact:true}).click();
+    await page.getByRole('button',{name:'Directions for the whole trip',exact:true}).click();
+    await expect(page.locator('#kt-trip-legs a')).toHaveCount(0);
+    await page.waitForTimeout(600);
+    expect(calls).toHaveLength(1);
+    expect(await page.evaluate(()=>KampTrailTrip.getStops().map(x=>x.id))).toEqual(['Start','blm-site:0000000a-0000-4000-8000-000000000000','End']);
+    // The visitor removes the restricted stop. Routing works again for the rest.
+    await page.getByRole('button',{name:'Remove Dolores River Camp 6',exact:true}).click();
+    await page.getByRole('button',{name:'Calculate road route',exact:true}).click();
+    await expect(page.locator('#kt-trip-summary')).toContainText('2 hr 0 min driving');
+    await expect(page.locator('path.kt-road-route')).toHaveCount(1);
+    expect(calls).toEqual([[[-105,40],[-104.6,40.4],[-104,41]],[[-105,40],[-104,41]]]);
+    expect(errors).toEqual([]);
+  });
+}

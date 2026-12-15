@@ -40,8 +40,9 @@ function evidence(rows,id){
   if(!dates.length)dates.push({source_record_id:id,retrieved_at:null,updated_at:null});
   return {source_dates:dates,source_urls:urls};
 }
-// A real calendar date written YYYY-MM-DD. Words such as "pending" are not a review date.
-const reviewDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
+// A real calendar date written YYYY-MM-DD, in the years 2000 to 2999. Words such as "pending" are not a review
+// date. The year range is the same in scripts/fetch_blm_recreation_sites.py, so both parsers agree on every value.
+const reviewDate=value=>typeof value==='string'&&/^2\d{3}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
 // Ids an owner review has cleared to leave the BLM primitive campsite capture.
 function reviewedRemovals(root){
   const file=path.join(root,'data/sources/blm-sites-reviewed-removals.json');
@@ -130,4 +131,4 @@ if(require.main===module){
     const result=buildFromCheckout(opts);console.log(`Historical listings: ${result.listings.length}; reserved identities: ${History.reservedIds(result).size}.`);
   }catch(error){console.error('Listing history build failed: '+error.message);process.exitCode=1;}
 }
-module.exports={buildHistory,buildFromCheckout,successfulScopes,readRecords,recordId,reviewedRemovals};
+module.exports={buildHistory,buildFromCheckout,successfulScopes,readRecords,recordId,reviewedRemovals,reviewDate};

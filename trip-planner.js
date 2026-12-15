@@ -31,7 +31,9 @@
   const isDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
   const cleanText = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
   function syncRevision() {
-    const key=JSON.stringify(st.stops.map(stop=>{const site=getSite(stop);return [stop.id,valid(site)?site.geometry.coordinates.slice(0,2):null];}));
+    // Whether a stop may be driven to is part of the trip's shape. A restriction learned later changes
+    // neither the id nor the coordinates, and must still end every route, detour and profile built before it.
+    const key=JSON.stringify(st.stops.map(stop=>{const site=getSite(stop);return [stop.id,valid(site)?site.geometry.coordinates.slice(0,2):null,valid(site)?drivable(site):null];}));
     if(key!==st.topologyKey){st.topologyKey=key;st.revision++;if(typeof window.CustomEvent==='function')window.dispatchEvent(new window.CustomEvent('kamptrail:tripchanged',{detail:{revision:st.revision}}));}
     return st.revision;
   }
@@ -187,6 +189,8 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
   // One explicit road-route request, shared with discovery and cached on this device.
   const MAX_ROUTE_STOPS=25;
   const pointsKey=points=>points.map(pt).join(';');
+  // A road route is valid for these stops, at these points, with this driving eligibility.
+  const routeKey=()=>{const sites=st.stops.map(getSite).filter(Boolean);return pointsKey(sites.map(latLng))+'|'+sites.map(site=>drivable(site)?'d':'x').join('');};
   const fmtTime=s=>{const m=Math.round(s/60),h=Math.floor(m/60);return h?t("{0} hr {1} min", {"0":(h),"1":(m%60)}):`${m} min`;};
   async function fetchDrive(){
     const sites=st.stops.map(getSite),points=sites.filter(Boolean).map(latLng);
@@ -198,10 +202,10 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     if(blocked.length){const message=blockedText(blocked);notify(message);st.el.querySelector('#kt-trip-route-status').textContent=message;return;}
     backupPrompt(true);
     if(st.driveBusy)return;st.driveBusy=true;
-    const btn=st.el.querySelector('#kt-trip-drive');btn.disabled=true;btn.textContent=t("Calculating road route…");const requestedKey=pointsKey(points),refresh=!!currentDrive();
+    const btn=st.el.querySelector('#kt-trip-drive');btn.disabled=true;btn.textContent=t("Calculating road route…");const requestedKey=routeKey(),refresh=!!currentDrive();
     try{
       const route=await KampTrailRoutes.calculate(points.map(([lat,lng])=>[lng,lat]),{refresh});
-      if(requestedKey!==pointsKey(st.stops.map(getSite).filter(Boolean).map(latLng))){info(t("Your stops changed while routing. Calculate the updated trip."));return;}
+      if(requestedKey!==routeKey()){info(t("Your stops changed while routing. Calculate the updated trip."));return;}
       st.drive={legs:route.legs.map(l=>({s:l.duration,m:l.distance/1609.344})),s:route.duration,m:route.distance/1609.344,raw:route};st.driveKey=requestedKey;st.showRoute=true;
       window.dispatchEvent(new Event('kamptrail:routechanged'));
       try{localStorage.setItem('kt_trip_route','1');}catch{}render();drawRoute();
@@ -216,9 +220,8 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
   function terrainRoute(){const drive=currentDrive();if(!drive?.raw)return;close();window.KampTrailRouteElevation?.open(drive.raw,{revision:window.KampTrailTrip.getRevision(),getRevision:()=>window.KampTrailTrip.getRevision()});}
   function discoverRoute(){const drive=currentDrive();if(!drive?.raw)return;const sites=st.stops.map(getSite);if(sites.some(s=>!s))return;close();KampTrailRoutes.open(drive.raw,sites,{insert:insertAfter});}
   function currentDrive() {
-    const points=st.stops.map(getSite).filter(Boolean).map(latLng);
-    // A route worked out before a stop's access wording was known is not shown or reused.
-    return st.drive&&st.driveKey===pointsKey(points)&&!notDrivable().length?st.drive:null;
+    // A route worked out before a stop's access wording was known is not shown or reused: the key carries eligibility.
+    return st.drive&&st.driveKey===routeKey()&&!notDrivable().length?st.drive:null;
   }
   function summary(sites) {
     const points=sites.filter(Boolean).map(latLng);let total=0;
