@@ -249,6 +249,7 @@
   }
   function scheduleIdentityRetry(){clearTimeout(identityTimer);identityTimer=setTimeout(()=>ensureIdentity(true),30000);identityTimer?.unref?.();}
   window.addEventListener?.('online',()=>ensureIdentity(true));
+  window.addEventListener?.('kamptrail:connectivity',e=>{if(!e.detail?.offline)ensureIdentity(true);});
   function identityOptions(){
     if(identity&&history)return {...identity,preferredIds:new Set([...identity.preferredIds].filter(id=>!historyIds.has(id))),previousHosts:new Map([...identity.previousHosts].filter(([id,host])=>!historyIds.has(id)&&!historyIds.has(host))),aliases:Object.fromEntries(Object.entries(identity.aliases).filter(([id])=>!historyIds.has(id)).map(([id,ids])=>[id,ids.filter(alias=>!historyIds.has(alias))]))};
     // Fallback without the published hosts: no proximity merge, so no merge the index would not

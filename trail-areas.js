@@ -196,6 +196,7 @@
     const choices = new Map();
     const lines = new Map();
     const halos = [];
+    let unnamedLine = null;
     let activeLine = null;
     let selected = null;
     let selectedHead = null;
@@ -243,6 +244,7 @@
       shapes.clear();
       lines.clear();
       halos.length = 0;
+      unnamedLine = null;
       activeLine = null;
       map.closePopup();
       layerGroup.clearLayers();
@@ -523,6 +525,7 @@
       }
       shapes.get(area.id).bringToFront();
       for (const halo of halos) halo.bringToFront();
+      unnamedLine?.bringToFront();
       for (const line of lines.values()) line.bringToFront();
       campHeading.textContent = head ? t('Campgrounds near {name}', {name:head.name}) : t('Campgrounds near the {cell} cell', {cell:choices.get(area.id).name});
       centerNote.textContent = head
@@ -578,12 +581,6 @@
         grid.append(node);
       });
       const flip = path => path.map(([lng, lat]) => [lat, lng]);
-      if (result.unnamedPaths.length) {
-        const unnamed = L.polyline(result.unnamedPaths.map(flip), {color:'#6a2fa0', weight:2, opacity:.8, dashArray:'4 5', bubblingMouseEvents:false}).addTo(layerGroup);
-        const note = element('div', 'kt-trail-area-popup');
-        note.append(element('h2', '', t('Unnamed trail segment')), element('p', 'kt-fine', t('USGS lists no name for this mapped hiking segment. A mapped line is not proof of access.')));
-        unnamed.bindPopup(note, {maxWidth:240});
-      }
       // A 4 px line is a hard target, more so by touch. Each named trail gets an invisible, wider
       // twin underneath every drawn line, so a near miss still selects the trail it was aimed at.
       const reach = global.matchMedia?.('(pointer: coarse)').matches ? 26 : 18;
@@ -593,6 +590,14 @@
         halos.push(halo);
         return {trail, latlngs, halo};
       });
+      // Draw order sets click priority: cell outlines, then the invisible hit areas, then every
+      // visible line. A visible line, named or not, always wins over a hit area or a cell.
+      if (result.unnamedPaths.length) {
+        unnamedLine = L.polyline(result.unnamedPaths.map(flip), {color:'#6a2fa0', weight:2, opacity:.8, dashArray:'4 5', bubblingMouseEvents:false}).addTo(layerGroup);
+        const note = element('div', 'kt-trail-area-popup');
+        note.append(element('h2', '', t('Unnamed trail segment')), element('p', 'kt-fine', t('USGS lists no name for this mapped hiking segment. A mapped line is not proof of access.')));
+        unnamedLine.bindPopup(note, {maxWidth:240});
+      }
       for (const {trail, latlngs, halo} of drawn) {
         const line = L.polyline(latlngs, {...lineStyle(false), bubblingMouseEvents:false}).addTo(layerGroup);
         const mark = () => {

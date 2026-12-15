@@ -194,7 +194,7 @@
     const nudge = () => {
       if ((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false) && areas().length && window.KampTrailLayers?.getBase?.() !== 'Topo') window.showToast?.(t("You are offline. Choose Topo in the layers menu to see your saved map areas."), 'info', 9000);
     };
-    addEventListener('offline', nudge); nudge();
+    addEventListener('offline', nudge); addEventListener('kamptrail:connectivity', nudge); nudge();
   }
   const api = {version: '2.59.2', init, plan, cacheName, TOPO, readiness, readinessLines};
   if (typeof window !== 'undefined') window.KampTrailOffline = api;

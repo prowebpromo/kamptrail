@@ -69,6 +69,18 @@
     if(!on){document.getElementById('explore')?.scrollIntoView({block:'start'});expandTool.focus({preventScroll:true});}
     resize();setTimeout(resize,60);
   }
+  // Leaflet turns two quick taps anywhere inside the map box into a double-tap zoom, including
+  // taps on the buttons and panels that sit over the map. Only two taps on the map itself zoom.
+  let controlTapAt=0;
+  const onControl=node=>!!node?.closest?.('.leaflet-control-container,.leaflet-popup,.leaflet-marker-icon');
+  document.getElementById('map').addEventListener('click',e=>{if(onControl(e.target))controlTapAt=Date.now();},true);
+  if(map.doubleClickZoom){
+    const zoomer=map.doubleClickZoom,was=zoomer.enabled(),zoomOnDouble=zoomer._onDoubleClick;
+    zoomer.disable();
+    zoomer._onDoubleClick=function(e){if(onControl(e.originalEvent?.target)||Date.now()-controlTapAt<600)return;zoomOnDouble.call(this,e);};
+    if(was)zoomer.enable();
+  }
+
   // One control, on the map where a full-view button is expected.
   const expandTool=document.createElement('button');expandTool.type='button';expandTool.id='kt-expand-map';expandTool.textContent=t("Expand map");
   expandButtons.push(expandTool);
@@ -89,15 +101,22 @@
     if(!node)return;
     // The slide applies while the map is where an automatic pan left it. Once the visitor
     // moves or zooms the map, the popup stays where they put it.
-    let anchor=null,automatic=!!map._panAnim?._inProgress,queued=0,watch=null;
+    let automatic=!!map._panAnim?._inProgress,anchor=automatic?null:map.getCenter(),queued=0,watch=null;
+    const off=p=>map.latLngToContainerPoint(p).distanceTo(map.latLngToContainerPoint(map.getCenter()));
     const onAuto=()=>{automatic=true;};
-    const onMoved=()=>{if(automatic||!anchor){automatic=false;anchor=map.getCenter();settle();}};
-    const stop=()=>{clearTimeout(queued);watch?.disconnect();map.off('autopanstart',onAuto);map.off('moveend',onMoved);};
+    const onMoved=()=>{
+      if(automatic||!anchor){automatic=false;anchor=map.getCenter();settle();}
+      else if(off(anchor)>=3)manual();
+    };
+    const stop=()=>{clearTimeout(queued);watch?.disconnect();map.off('autopanstart',onAuto);map.off('moveend',onMoved);map.off('dragstart zoomstart',manual);};
+    // The visitor took over. Nothing repositions this popup again: not this check, and not
+    // Leaflet's own pan when a late lookup (land manager, forecast) changes the popup's size.
+    function manual(){popup.options.autoPan=false;stop();}
     const clear=()=>{
       if(!popup.isOpen()){stop();return;}
       if(map._panAnim?._inProgress||map._animatingZoom)return;
       if(!anchor)anchor=map.getCenter();
-      if(map.latLngToContainerPoint(anchor).distanceTo(map.latLngToContainerPoint(map.getCenter()))>=3){stop();return;}
+      if(off(anchor)>=3){manual();return;}
       const view=mapBox.getBoundingClientRect(),box=node.getBoundingClientRect(),gap=8;
       const blocks=[...mapBox.querySelectorAll('.leaflet-top.leaflet-left,.leaflet-top.leaflet-right')].map(corner=>{
         if(getComputedStyle(corner).visibility==='hidden')return null;
@@ -130,7 +149,7 @@
     };
     // Popups that fill in after opening (land manager, forecast) grow upward, so the check repeats on resize.
     const settle=()=>{clearTimeout(queued);queued=setTimeout(clear,60);};
-    map.on('autopanstart',onAuto);map.on('moveend',onMoved);
+    map.on('autopanstart',onAuto);map.on('moveend',onMoved);map.on('dragstart zoomstart',manual);
     if(typeof ResizeObserver==='function'){watch=new ResizeObserver(settle);watch.observe(node);}
     popup.once('remove',stop);
     settle();

@@ -316,10 +316,13 @@
     map.on('moveend zoomend', syncViewport);
     global.addEventListener('offline', render);
     global.addEventListener('online', refresh);
+    const connectivity = event => (event.detail?.offline ? render : refresh)();
+    global.addEventListener('kamptrail:connectivity', connectivity);
     map.once('unload', () => {
       ++generation;
       global.removeEventListener('offline', render);
       global.removeEventListener('online', refresh);
+      global.removeEventListener('kamptrail:connectivity', connectivity);
     });
     refresh();
   }

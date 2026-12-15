@@ -16,7 +16,17 @@
   // When it reports offline, one small same-origin request decides. If that request fails,
   // every offline path behaves as before. A browser that reports online is never probed.
   const netSource = document.currentScript?.src || location.href;
-  const net = {flagWrong:false, probe:null, checkedAt:0};
+  const net = {flagWrong:false, probe:null, checkedAt:0, offline:navigator.onLine === false};
+  // The app's own judgment. It can change with no browser event, so features that are showing
+  // live or offline state listen for kamptrail:connectivity (detail.offline) as well as the
+  // browser's online and offline events.
+  function judge(native) {
+    const offline = navigator.onLine === false && !net.flagWrong;
+    const changed = offline !== net.offline;
+    net.offline = offline;
+    updateOnline();
+    if (changed && !native) window.dispatchEvent(new CustomEvent('kamptrail:connectivity', {detail:{offline}}));
+  }
   function probeNetwork() {
     if (net.probe) return net.probe;
     net.checkedAt = Date.now();
@@ -27,9 +37,9 @@
       try { await fetch(new URL('release.json?net=' + Date.now(), netSource), {method:'HEAD', cache:'no-store', credentials:'omit', signal:stop.signal}); reached = true; } catch (_) {}
       clearTimeout(timer);
       net.probe = null;
-      const wrong = reached && navigator.onLine === false;
-      if (wrong !== net.flagWrong) { net.flagWrong = wrong; updateOnline(); window.dispatchEvent(new Event('kamptrail:connectivity')); }
-      return !wrong && navigator.onLine === false;
+      net.flagWrong = reached && navigator.onLine === false;
+      judge(false);
+      return net.offline;
     })();
     return net.probe;
   }
@@ -41,13 +51,17 @@
       return !net.flagWrong;
     }
   };
+  // While the browser reports offline, nothing announces a later change in either direction:
+  // a wrongly flagged connection can drop, and a real outage can end. Recheck on a timer.
+  setInterval(() => { if (navigator.onLine === false && !document.hidden) probeNetwork(); }, 15000);
   function updateOnline() {
     const offline = navigator.onLine === false && !net.flagWrong;
     document.getElementById('status-dot').style.color = offline ? '#b06719' : '#287d45';
     document.getElementById('status-text').textContent = offline ? t("Offline: viewed listings, saved stops and saved Topo maps work") : t("Online");
   }
-  addEventListener('online', () => { net.flagWrong = false; updateOnline(); });
-  addEventListener('offline', () => { net.flagWrong = false; updateOnline(); probeNetwork(); });
+  // A browser event is news in itself. Features already hear it, so no second announcement is sent.
+  addEventListener('online', () => { net.flagWrong = false; judge(true); });
+  addEventListener('offline', () => { net.flagWrong = false; judge(true); probeNetwork(); });
   updateOnline();
   if (navigator.onLine === false) probeNetwork();
 

@@ -101,6 +101,7 @@
     function invalidate(reason=t("Forecast needs a fresh server clock check.")) {epoch++;anchor=null;manifest=null;shards.clear();failures.clear();lastAttempt=-Infinity;error=reason;env.clearTimeout(expiryTimer);emit();}
     env.addEventListener?.('offline',()=>invalidate(t("Offline: forecast samples cannot match.")));
     env.addEventListener?.('online',()=>invalidate());
+    env.addEventListener?.('kamptrail:connectivity',e=>e.detail?.offline?invalidate(t("Offline: forecast samples cannot match.")):invalidate());
     env.addEventListener?.('pageshow',e=>{if(e.persisted)invalidate();});
     env.document?.addEventListener('visibilitychange',()=>{if(env.document.visibilityState==='visible')invalidate();});
     // One minute checks also drop samples that leave a rolling window; no network is done per marker.

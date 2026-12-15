@@ -89,8 +89,10 @@
       group.on('remove',()=>{st.enabled.delete(kind);st.sequence[kind]++;st.controllers[kind]?.abort();clearTimeout(st.timers[kind]);group.clearLayers();status(kind,t("Not enabled."));syncPanel();});
     }
     map.on('moveend',()=>st.enabled.forEach(kind=>{if(st.reading.has(kind))return;clearTimeout(st.timers[kind]);st.timers[kind]=setTimeout(()=>refresh(kind),600);}));
-    global.addEventListener('offline',()=>{st.enabled.forEach(refresh);if(st.point&&st.dialog?.open)renderAlertsOffline();});
-    global.addEventListener('online',()=>{st.enabled.forEach(refresh);if(st.point&&st.dialog?.open)loadAlerts();});
+    const wentOffline=()=>{st.enabled.forEach(refresh);if(st.point&&st.dialog?.open)renderAlertsOffline();},cameOnline=()=>{st.enabled.forEach(refresh);if(st.point&&st.dialog?.open)loadAlerts();};
+    global.addEventListener('offline',wentOffline);
+    global.addEventListener('online',cameOnline);
+    global.addEventListener('kamptrail:connectivity',e=>(e.detail?.offline?wentOffline:cameOnline)());
     document.addEventListener('visibilitychange',()=>{if(!document.hidden){st.enabled.forEach(refresh);if(st.point&&st.dialog?.open)loadAlerts();}});
     return overlays;
   }
