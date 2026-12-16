@@ -185,11 +185,89 @@ test('the saved decisions cover the queue, and every merge decision is in the le
   }
   assert.equal(applied.size, file.decisions.filter(row => row.decision === 'merge').length);
   if (snapshot) {
-    assert.deepEqual(file.counts, {keep_separate: 349, merge: 97, pending: 727});
+    assert.deepEqual(file.counts, {keep_separate: 349, merge: 95, pending: 729});
     const stevens = file.decisions.find(row => row.first === 'osm:way:369742932' && row.second === 'ridb:234055');
     assert.deepEqual([stevens.decision, stevens.reasons], ['pending', ['no evidence beyond name and distance; an agency source is needed first']]);
     // The queue file shows each recorded decision beside its pair.
     const queue = fs.readFileSync(path.join(root, 'docs/identity/review-queue-2.60.0.csv'), 'utf8');
     assert.ok(queue.split('\n').find(line => line.startsWith('osm:way:369742932,ridb:234055,')).includes('pending: no evidence beyond name and distance'));
   }
+});
+
+// Codex's focused review of PR #247 (2026-12-16): two proposed merges are deferred, durably.
+const deferral = (first, second, extra = {}) => ({first, second, reason: 'The fee and the facility scope are not reconciled.', evidence: ['https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33452'], recorded_by: 'Codex focused review', recorded_on: '2026-12-16', ...extra});
+
+test('a deferred pair is pending whatever the rule says, in either order, and a second run changes nothing', () => {
+  for (const [first, second] of [['osm:way:335221812', 'ridb:232156'], ['ridb:232156', 'osm:way:335221812']]) {
+    const [made] = world(data => { data.holds.tier2_deferrals = [deferral(first, second, {follow_up: ['Review the fee class.']})]; });
+    assert.equal(made.decision, 'pending');
+    assert.deepEqual(made.reasons, ['deferred by review on 2026-12-16: The fee and the facility scope are not reconciled.']);
+    assert.deepEqual(made.deferral, {recorded_by: 'Codex focused review', recorded_on: '2026-12-16', evidence: ['https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33452'], follow_up: ['Review the fee class.']});
+    assert.equal(made.evidence, undefined);
+    assert.equal(made.superseded, undefined);
+  }
+  // A merge decided before the review is replaced, and what it said is kept.
+  const [before] = world();
+  assert.equal(before.decision, 'merge');
+  const [after] = world(data => { data.existing = [before]; data.holds.tier2_deferrals = [deferral('osm:way:335221812', 'ridb:232156')]; });
+  assert.equal(after.decision, 'pending');
+  assert.deepEqual(after.superseded, [{decision: 'merge', reasons: before.reasons, evidence: before.evidence, decided_by: before.decided_by, decided_on: before.decided_on, release: before.release}]);
+  const [again] = world(data => { data.existing = [after]; data.holds.tier2_deferrals = [deferral('osm:way:335221812', 'ridb:232156')]; });
+  assert.deepEqual(again, after);
+  // Without the deferral an earlier decision still stands exactly.
+  assert.deepEqual(world(data => { data.existing = [before]; }), [before]);
+});
+
+test('a deferral cannot name a pair outside the queue or undo a merge in the ledger', () => {
+  assert.throws(() => world(data => { data.holds.tier2_deferrals = [deferral('osm:way:999', 'ridb:232156')]; }), /not in the review queue: osm:way:999 and ridb:232156/);
+  assert.throws(() => world(data => { data.holds.tier2_deferrals = [deferral('usfs:33452', 'ridb:232156')]; }), /usfs:33452 and ridb:232156 are merged in the ledger; a deferral cannot undo that/);
+});
+
+test('the ledger never takes a deferred pair, even from a stale merge decision', () => {
+  const [stale] = world();
+  const ledger = {version: 1, merges: [tier1('usfs:33452', 'ridb:232156')]};
+  assert.equal(Merges.extendTier2(ledger, [stale], '2.60.5', {version: 1, holds: []}).added.length, 1);
+  for (const pair of [['osm:way:335221812', 'ridb:232156'], ['ridb:232156', 'osm:way:335221812']]) {
+    const holds = Merges.validateHolds({version: 1, holds: [], tier2_deferrals: [deferral(...pair)]});
+    const {ledger: next, added} = Merges.extendTier2(ledger, [stale], '2.60.5', holds);
+    assert.deepEqual([added, next.merges.length], [[], 1]);
+    // A ledger that already carries the pair is refused.
+    const carried = Merges.extendTier2(ledger, [stale], '2.60.5', {version: 1, holds: []}).ledger;
+    assert.throws(() => Merges.refuseHeld(carried, holds), /osm:way:335221812 and ridb:232156 are deferred by review/);
+  }
+  const bad = change => { const row = deferral('osm:way:335221812', 'ridb:232156'); change(row); return () => Merges.validateHolds({version: 1, holds: [], tier2_deferrals: [row]}); };
+  assert.throws(bad(row => { row.evidence = []; }), /No evidence for the Tier 2 deferral/);
+  assert.throws(bad(row => { row.reason = ' '; }), /Invalid Tier 2 deferral/);
+  assert.throws(bad(row => { row.recorded_on = '2026-02-30'; }), /Invalid Tier 2 deferral/);
+  assert.throws(bad(row => { row.second = row.first; }), /Invalid Tier 2 deferral/);
+  assert.throws(bad(row => { row.follow_up = 'later'; }), /Invalid Tier 2 deferral follow-up/);
+  assert.throws(() => Merges.validateHolds({version: 1, holds: [], tier2_deferrals: [deferral('osm:way:335221812', 'ridb:232156'), deferral('ridb:232156', 'osm:way:335221812')]}), /Tier 2 deferral recorded twice/);
+});
+
+test('the saved catalogue: Red Tail Rim and Twin Falls are deferred, and the group camps beside four merged parents stay their own listings', () => {
+  const holds = Merges.validateHolds(read('identity-review-holds.json')), ledger = read('identity-merges.json');
+  const file = JSON.parse(fs.readFileSync(path.join(root, 'docs/identity/tier2-decisions.json'), 'utf8'));
+  const sites = read('search-index.json').sites, rows = new Map(sites.map(row => [row.id, row])), resolves = new Map(sites.flatMap(row => [row.id, ...row.legacy_ids].map(id => [id, row.id])));
+  assert.deepEqual(holds.tier2_deferrals.map(row => [row.review_id, row.first, row.second]), [['KT087', 'osm:node:3430546635', 'usfs:71304'], ['KT072', 'osm:way:980370706', 'usfs:31682']]);
+  for (const row of holds.tier2_deferrals) {
+    assert.ok(!ledger.merges.some(entry => Merges.pairKey(entry.absorbed, entry.host) === Merges.pairKey(row.first, row.second)));
+    assert.ok(row.follow_up.length && row.evidence.filter(item => item.startsWith('https://')).length >= 3);
+    if (!snapshot) continue;
+    const decision = file.decisions.find(item => item.first === row.first && item.second === row.second);
+    assert.deepEqual([decision.decision, decision.evidence, decision.deferral.recorded_on, decision.superseded.map(item => item.decision)], ['pending', undefined, '2026-12-16', ['merge']]);
+    assert.ok(decision.reasons[0].startsWith('deferred by review on 2026-12-16: '));
+    // Both ids stay their own listings, with no member.
+    for (const id of [row.first, row.second]) assert.deepEqual([rows.has(id), rows.get(id).legacy_ids], [true, []], id);
+  }
+  if (!snapshot) return;
+  // The parent outline joins the parent host. The group camp keeps its own listing, price and booking inventory.
+  for (const [element, host, group] of [['osm:way:330968086', 'ridb:232248', 'usfs:11426'], ['osm:relation:12797522', 'ridb:233895', 'usfs:77527'], ['osm:way:1163080802', 'usfs:5626', 'usfs:5627'], ['osm:way:702606109', 'usfs:4216', 'usfs:4217']]) {
+    assert.equal(resolves.get(element), host, element);
+    assert.ok(!rows.has(element));
+    assert.equal(resolves.get(group), group, group);
+    assert.ok(!ledger.merges.some(entry => entry.tier === 2 && [entry.absorbed, entry.host].includes(group)), group);
+  }
+  // Cove Creek Group Camp's OpenStreetMap node is not joined to anything by this release.
+  assert.equal(resolves.get('osm:node:6598179957'), 'osm:node:6598179957');
+  assert.equal(sites.length, 34668);
 });

@@ -2,7 +2,9 @@
 'use strict';
 // Tier 2 decisions (2.60.5). The owner delegated each Tier 2 pair to Claude on 2026-12-14, to be decided with
 // the five tests and logged (docs/PLAN_2.60.0.md section 6). This script applies one written rule to every row
-// of the review queue and records the outcome, its reasons and its evidence. A decision is never rewritten.
+// of the review queue and records the outcome, its reasons and its evidence. A decision is never rewritten,
+// with one exception: a pair that a review defers (tier2_deferrals in identity-review-holds.json) becomes pending,
+// and the decision it replaces is kept under "superseded". A deferral cannot undo a merge already in a release.
 //
 // merge: the pair passes the five tests AND an OpenStreetMap element's own website on fs.usda.gov names the
 //   Forest Service recreation area that is the agency listing, or a member the Tier 1 ledger gave it, AND every
@@ -21,7 +23,8 @@ const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const DECIDER = 'Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)';
 const RULE = 'merge only when the pair passes the five tests, an OpenStreetMap element\'s own fs.usda.gov website names the recreation area that heads the agency listing or is its Tier 1 ledger member, '
   + 'the OpenStreetMap listing is a single record, the agency listing is headed by a Recreation.gov or Forest Service record, the two points are within 500 m, neither listing shares its exact point with a third listing, '
-  + 'neither listing is in a waiting or held Tier 1 link or under a review hold, and no BLM point is involved. A failed test keeps the pair separate. Anything else is pending.';
+  + 'neither listing is in a waiting or held Tier 1 link or under a review hold, and no BLM point is involved. A failed test keeps the pair separate. Anything else is pending. '
+  + 'A pair that a review has deferred is pending whatever the rule says.';
 
 function websiteFor(record, recid) {
   for (const key of ['website', 'contact:website', 'url']) {
@@ -41,13 +44,27 @@ function decide({queue, sites, records, tier1, ledger, holds, existing = [], tod
   const heldIds = new Set((holds?.holds || []).flatMap(row => [row.usfs_record, row.ridb_record]));
   const ledgerMember = new Map(ledger.merges.filter(row => row.tier === 1).map(row => [row.absorbed, row.host]));
   const kept = new Map(existing.map(row => [row.first + '|' + row.second, row]));
+  const deferred = Merges.deferredPairs(holds), released = new Set(ledger.merges.map(row => Merges.pairKey(row.absorbed, row.host)));
+  // A deferral must name a pair the queue holds. A mistyped id would otherwise defer nothing and say nothing.
+  const queued = new Set(queue.map(row => Merges.pairKey(row.first, row.second)));
+  for (const [key, row] of deferred) {
+    if (released.has(key)) throw new Error(`${row.first} and ${row.second} are merged in the ledger; a deferral cannot undo that`);
+    if (!queued.has(key)) throw new Error(`Tier 2 deferral names a pair that is not in the review queue: ${row.first} and ${row.second}`);
+  }
   const decisions = [];
   for (const row of [...queue].sort((a, b) => byText(a.first + '|' + a.second, b.first + '|' + b.second))) {
     const key = row.first + '|' + row.second;
-    if (kept.has(key)) { decisions.push(kept.get(key)); kept.delete(key); continue; }
+    const deferral = deferred.get(Merges.pairKey(row.first, row.second));
+    if (kept.has(key) && !(deferral && !kept.get(key).deferral)) { decisions.push(kept.get(key)); kept.delete(key); continue; }
+    const before = kept.get(key); kept.delete(key);
     const base = {first: row.first, second: row.second, names: [row.name_first, row.name_second], state: row.state, basis: row.basis, distance_m: row.distance_m,
       five_tests: row.rule_outcome, tests_failed: row.tests_failed, evidence_beyond_name_and_distance: row.evidence_beyond_name_and_distance};
     const done = (decision, reasons, extra = {}) => decisions.push({...base, decision, reasons, ...extra, decided_by: DECIDER, decided_on: today, release});
+    if (deferral) {
+      const superseded = before ? [...(before.superseded || []), {decision: before.decision, reasons: before.reasons, evidence: before.evidence, decided_by: before.decided_by, decided_on: before.decided_on, release: before.release}] : undefined;
+      done('pending', [`deferred by review on ${deferral.recorded_on}: ${deferral.reason}`], {deferral: {recorded_by: deferral.recorded_by, recorded_on: deferral.recorded_on, evidence: deferral.evidence, follow_up: deferral.follow_up || []}, ...(superseded ? {superseded} : {})});
+      continue;
+    }
     if (row.rule_outcome === 'not merged') { done('keep_separate', row.tests_failed.split(' ; ').map(text => 'fails test ' + text)); continue; }
     if (row.rule_outcome !== 'passes the five tests') { done('pending', ['the two listings are in a Tier 1 link that waits for review; they are decided with that link']); continue; }
     const a = rows.get(row.first), b = rows.get(row.second), reasons = [];

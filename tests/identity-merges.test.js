@@ -249,7 +249,7 @@ test('the saved ledger, index and host map agree, and each merged group is one f
     assert.ok(!rows.has('osm:way:335221812'));
     // Stevens Creek has no evidence beyond name and distance and stays two listings.
     assert.ok(rows.has('ridb:234055') && rows.has('osm:way:369742932'));
-    assert.deepEqual([ledger.merges.filter(row => row.tier === 1).length, ledger.merges.filter(row => row.tier === 2).length], [128, 97]);
+    assert.deepEqual([ledger.merges.filter(row => row.tier === 1).length, ledger.merges.filter(row => row.tier === 2).length], [128, 95]);
     // A border element lends no state: Au Train Lake stays in Michigan only.
     assert.deepEqual(rows.get('usfs:13283').states, ['MI']);
   }
