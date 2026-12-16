@@ -16,7 +16,7 @@ from collections import OrderedDict, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = [ROOT / 'data/sources/usfs.json', ROOT / 'data/sources/blm.json']
+SOURCES = [ROOT / 'data/sources/usfs.json', ROOT / 'data/sources/blm.json', ROOT / 'data/sources/blm-sites.json']
 OUT = ROOT / 'data/campsites/agency'
 REFERENCE = ROOT / 'data/reference/us-state-boundaries'
 STATES = frozenset('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split())
@@ -285,6 +285,13 @@ def build(sources=None, out=None, reference=REFERENCE, boundaries=None, quaranti
         point = geometry.get('coordinates') if isinstance(geometry, dict) and geometry.get('type') == 'Point' else None
         assignment = assignments.get(tuple(point)) if valid_point(point) else None
         assigned, rejected = assign_feature(feature, boundaries, assignment)
+        conflict = feature['properties'].get('coordinate_conflict')
+        if conflict is not None and not rejected:
+            # The source gives two positions for this record. It is held out until one is confirmed.
+            props = feature['properties']
+            assigned, rejected = None, {'id': props.get('id'), 'source': props.get('source'), 'source_state': props.get('source_state', props.get('state')),
+                                        'previous_state': props.get('state'), 'coordinates': list(point), 'reason': 'coordinate_conflict',
+                                        'candidates': [assignment['state']] if assignment and assignment.get('state') else []}
         if rejected:
             quarantine.append(rejected)
         else:

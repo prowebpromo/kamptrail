@@ -31,7 +31,9 @@
   const isDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
   const cleanText = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
   function syncRevision() {
-    const key=JSON.stringify(st.stops.map(stop=>{const site=getSite(stop);return [stop.id,valid(site)?site.geometry.coordinates.slice(0,2):null];}));
+    // Whether a stop may be driven to is part of the trip's shape. A restriction learned later changes
+    // neither the id nor the coordinates, and must still end every route, detour and profile built before it.
+    const key=JSON.stringify(st.stops.map(stop=>{const site=getSite(stop);return [stop.id,valid(site)?site.geometry.coordinates.slice(0,2):null,valid(site)?drivable(site):null];}));
     if(key!==st.topologyKey){st.topologyKey=key;st.revision++;if(typeof window.CustomEvent==='function')window.dispatchEvent(new window.CustomEvent('kamptrail:tripchanged',{detail:{revision:st.revision}}));}
     return st.revision;
   }
@@ -85,10 +87,17 @@
   }
   const latLng = site => [site.geometry.coordinates[1], site.geometry.coordinates[0]];
   const pt = ([lat,lng]) => `${+lat.toFixed(6)},${+lng.toFixed(6)}`;
-  function directions(site) {
+  // A saved BLM campsite that BLM describes as reached by river or on foot gets its map point, not a driving route.
+  function routing(site) {
     const [lng,lat]=site.geometry.coordinates;
-    return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+    return window.DataQuality?.routingAction ? window.DataQuality.routingAction(site.properties,lat,lng) : {kind:'directions',href:`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`};
   }
+  function directions(site) { return routing(site).href; }
+  // Saved stops a driving route may not include: the listing's own record describes arrival by river or on foot.
+  const drivable=site=>window.DataQuality?.drivable?window.DataQuality.drivable(site.properties):true;
+  const notDrivable=()=>st.stops.map(getSite).filter(Boolean).filter(site=>!drivable(site));
+  const blockedText=sites=>t("No driving route was made. BLM describes arrival by river or on foot at: {names}. Your saved stops are unchanged. For a driving route, use a road-access point you have verified, such as a boat launch or trailhead, in place of that stop.", {names:sites.map(nameOf).join(', ')});
+  const routingLabel=(site,plain)=>routing(site).kind==='map_point'?t("Map point (no driving route)"):routing(site).kind==='directions_four_wheel_drive'?t("Directions (BLM names 4WD)"):plain;
   function miles(a, b) {
     const rad = v => v * Math.PI / 180, dLat = rad(b[0]-a[0]), dLon = rad(b[1]-a[1]);
     const h = Math.sin(dLat/2)**2 + Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLon/2)**2;
@@ -157,8 +166,10 @@
       const title=document.createElement('strong');title.textContent=nameOf(site);
       const note=document.createElement('p');note.textContent=stop.note ? stop.note : (site.properties.type==='service'?t("Saved service location. Confirm current access and opening with the operator."):t("Saved location. Confirm current campsite access with the operator."));
       const evidence=document.createElement('p');if(site.properties.type==='service')evidence.textContent=typeof site.properties.service_evidence==='string'?site.properties.service_evidence.slice(0,4000):t("Dated service evidence unavailable. Opening, RV access and overnight permission are unverified.");
-      const link=document.createElement('a');link.href=directions(site);link.target='_blank';link.rel='noopener noreferrer';link.textContent=t("Directions in Google Maps");
-      popup.append(title,note);if(site.properties.type==='service')popup.append(evidence);if(typeof site.properties.rest_area_evidence==='string'){const rest=document.createElement('p');rest.textContent=t("Saved dated source context, not a current permission decision: ")+site.properties.rest_area_evidence.slice(0,4000);popup.append(rest);if(window.KampTrailRestAreas?.detail(site.properties.rest_area_source_url)){const source=document.createElement('a');source.href=site.properties.rest_area_source_url;source.target='_blank';source.rel='noopener noreferrer';source.textContent=t("TxDOT source");popup.append(source);}}popup.append(link,button(t("Overnight permission"),()=>window.KampTrailPermissions?.open({kind:site.properties.type==='service'?'service':['spot','imported'].includes(site.properties.type)||String(site.properties.id||stop.id).startsWith('gpx:')?'spot':'campsite',id:String(site.properties.id||stop.id),name:nameOf(site),coordinates:[lng,lat]})));
+      const link=document.createElement('a');link.href=directions(site);link.target='_blank';link.rel='noopener noreferrer';link.textContent=routingLabel(site,t("Directions in Google Maps"));
+      popup.append(title,note);
+      if(routing(site).access){const words=document.createElement('p');words.className='kt-access-restriction';words.textContent=routing(site).access.text?t("Access, in BLM’s words:")+' “'+routing(site).access.text+'”':routing(site).kind==='map_point'?t("BLM describes arrival by river or on foot. Open the listing for BLM’s wording."):t("BLM names four-wheel drive for this site. Open the listing for BLM’s wording.");popup.append(words);}
+if(site.properties.type==='service')popup.append(evidence);if(typeof site.properties.rest_area_evidence==='string'){const rest=document.createElement('p');rest.textContent=t("Saved dated source context, not a current permission decision: ")+site.properties.rest_area_evidence.slice(0,4000);popup.append(rest);if(window.KampTrailRestAreas?.detail(site.properties.rest_area_source_url)){const source=document.createElement('a');source.href=site.properties.rest_area_source_url;source.target='_blank';source.rel='noopener noreferrer';source.textContent=t("TxDOT source");popup.append(source);}}popup.append(link,button(t("Overnight permission"),()=>window.KampTrailPermissions?.open({kind:site.properties.type==='service'?'service':['spot','imported'].includes(site.properties.type)||String(site.properties.id||stop.id).startsWith('gpx:')?'spot':'campsite',id:String(site.properties.id||stop.id),name:nameOf(site),coordinates:[lng,lat]})));
       st.savedMarker=L.marker([lat,lng],{title:nameOf(site)}).addTo(st.map).bindPopup(popup).openPopup();
     }
   }
@@ -178,22 +189,32 @@
   // One explicit road-route request, shared with discovery and cached on this device.
   const MAX_ROUTE_STOPS=25;
   const pointsKey=points=>points.map(pt).join(';');
+  // A road route is valid for these stops, at these points, with this driving eligibility.
+  const routeKey=()=>{const sites=st.stops.map(getSite).filter(Boolean);return pointsKey(sites.map(latLng))+'|'+sites.map(site=>drivable(site)?'d':'x').join('');};
   const fmtTime=s=>{const m=Math.round(s/60),h=Math.floor(m/60);return h?t("{0} hr {1} min", {"0":(h),"1":(m%60)}):`${m} min`;};
   async function fetchDrive(){
     const sites=st.stops.map(getSite),points=sites.filter(Boolean).map(latLng);
     if(points.length<2){notify(t("Save at least two stops to calculate a road route."));return;}
     if(sites.some(s=>!s)){notify(t("An older stop has no coordinates. Resolve or remove it before routing."));return;}
     if(points.length>MAX_ROUTE_STOPS){notify(t("Road routing covers up to {count} stops. Split this into shorter trips.", {count:MAX_ROUTE_STOPS}));return;}
+    // No coordinates of a stop reached by river or on foot are sent to the road router, fresh or from the saved cache.
+    const blocked=notDrivable();
+    if(blocked.length){const message=blockedText(blocked);notify(message);st.el.querySelector('#kt-trip-route-status').textContent=message;return;}
     backupPrompt(true);
     if(st.driveBusy)return;st.driveBusy=true;
-    const btn=st.el.querySelector('#kt-trip-drive');btn.disabled=true;btn.textContent=t("Calculating road route…");const requestedKey=pointsKey(points),refresh=!!currentDrive();
+    const btn=st.el.querySelector('#kt-trip-drive');btn.disabled=true;btn.textContent=t("Calculating road route…");const requestedKey=routeKey(),refresh=!!currentDrive();
     try{
-      const route=await KampTrailRoutes.calculate(points.map(([lat,lng])=>[lng,lat]),{refresh});
-      if(requestedKey!==pointsKey(st.stops.map(getSite).filter(Boolean).map(latLng))){info(t("Your stops changed while routing. Calculate the updated trip."));return;}
+      // The trip can change while the saved-route lookup or the router is answering. A request that no longer
+      // matches the trip sends nothing, saves nothing and changes nothing on screen.
+      const route=await KampTrailRoutes.calculate(points.map(([lat,lng])=>[lng,lat]),{refresh,valid:()=>requestedKey===routeKey()});
+      if(requestedKey!==routeKey()){info(t("Your stops changed while routing. Calculate the updated trip."));return;}
       st.drive={legs:route.legs.map(l=>({s:l.duration,m:l.distance/1609.344})),s:route.duration,m:route.distance/1609.344,raw:route};st.driveKey=requestedKey;st.showRoute=true;
       window.dispatchEvent(new Event('kamptrail:routechanged'));
       try{localStorage.setItem('kt_trip_route','1');}catch{}render();drawRoute();
-    }catch(e){const message=e.message||t("Road routing is unavailable. External directions and saved stops still work.");notify(message);st.el.querySelector('#kt-trip-route-status').textContent=message;}
+    }catch(e){
+      // A late router error for a trip that has since changed must not replace what the panel now says, such as a named access warning.
+      if(e?.invalidated||requestedKey!==routeKey()){render();return;}
+      const message=e.message||t("Road routing is unavailable. External directions and saved stops still work.");notify(message);st.el.querySelector('#kt-trip-route-status').textContent=message;}
     finally{st.driveBusy=false;btn.disabled=false;btn.textContent=t("Calculate road route");}
   }
   function insertAfter(feature,index){
@@ -204,8 +225,8 @@
   function terrainRoute(){const drive=currentDrive();if(!drive?.raw)return;close();window.KampTrailRouteElevation?.open(drive.raw,{revision:window.KampTrailTrip.getRevision(),getRevision:()=>window.KampTrailTrip.getRevision()});}
   function discoverRoute(){const drive=currentDrive();if(!drive?.raw)return;const sites=st.stops.map(getSite);if(sites.some(s=>!s))return;close();KampTrailRoutes.open(drive.raw,sites,{insert:insertAfter});}
   function currentDrive() {
-    const points=st.stops.map(getSite).filter(Boolean).map(latLng);
-    return st.drive&&st.driveKey===pointsKey(points)?st.drive:null;
+    // A route worked out before a stop's access wording was known is not shown or reused: the key carries eligibility.
+    return st.drive&&st.driveKey===routeKey()&&!notDrivable().length?st.drive:null;
   }
   function summary(sites) {
     const points=sites.filter(Boolean).map(latLng);let total=0;
@@ -241,6 +262,9 @@
   }
   function showLegs() {
     const box=st.el.querySelector('#kt-trip-legs');box.replaceChildren();
+    // The whole-trip link is a driving route. None is built when a stop is reached by river or on foot.
+    const blocked=notDrivable();
+    if(blocked.length){const warn=document.createElement('p');warn.className='kt-access-restriction';warn.setAttribute('role','status');warn.textContent=blockedText(blocked);box.append(warn);box.hidden=false;return;}
     const points=st.stops.map(getSite).filter(Boolean).map(latLng);
     const legs=routeLegs(points);
     if(!legs.length){box.hidden=true;return;}
@@ -264,7 +288,7 @@
     st.el.querySelector('#kt-trip-route').checked=st.showRoute&&!!road;st.el.querySelector('#kt-trip-route').disabled=!road;
     st.el.querySelector('#kt-trip-discover').disabled=!road;st.el.querySelector('#kt-trip-terrain').disabled=!road;st.el.querySelector('#kt-trip-clearance').disabled=!road;st.el.querySelector('#kt-trip-view-route').disabled=!road;
     st.el.querySelector('#kt-trip-car-notice').hidden=!road;
-    st.el.querySelector('#kt-trip-route-status').textContent=road?t("{0} road route from {1}.{2}", {"0":(road.raw.from_cache?t("Saved"):t("Calculated")),"1":(road.raw.calculated_at.slice(0,10)),"2":(road.raw.offline?t(" Offline: conditions may have changed."):road.raw.source_unavailable?t(" Routing service unavailable; showing the saved route."):'')}):t("Calculate a road route to draw roads and search along the trip.");
+    st.el.querySelector('#kt-trip-route-status').textContent=road?t("{0} road route from {1}.{2}", {"0":(road.raw.from_cache?t("Saved"):t("Calculated")),"1":(road.raw.calculated_at.slice(0,10)),"2":(road.raw.offline?t(" Offline: conditions may have changed."):road.raw.source_unavailable?t(" Routing service unavailable; showing the saved route."):'')}):notDrivable().length?blockedText(notDrivable()):t("Calculate a road route to draw roads and search along the trip.");
     renderSummary();renderLegs();backupPrompt();
     const ios=/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
     st.el.querySelector('#kt-trip-ios').hidden=!ios||window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -284,7 +308,7 @@
       const actions=document.createElement('div');actions.className='kt-saved-actions';
       if(site) {
         const view=button(t("View on map"),()=>viewStop(stop));view.classList.add('kt-trip-zoom');
-        const link=document.createElement('a');link.className='btn';link.href=directions(site);link.target='_blank';link.rel='noopener noreferrer';link.textContent=t("Directions");link.setAttribute('aria-label',t("Directions to {name} in Google Maps", {name:nameOf(site)}));
+        const link=document.createElement('a');link.className='btn';link.href=directions(site);link.target='_blank';link.rel='noopener noreferrer';link.textContent=routingLabel(site,t("Directions"));link.setAttribute('aria-label',routing(site).kind==='map_point'?t("Map point for {name} in Google Maps. No driving route.", {name:nameOf(site)}):t("Directions to {name} in Google Maps", {name:nameOf(site)}));
         actions.append(view,link);
       }
       const label=site?nameOf(site):t("saved stop {0}", {"0":(stop.id)});
@@ -490,7 +514,7 @@
     if(codes.length)Promise.resolve(window.KampTrailData?.loadStates?.(codes)).then(()=>{if(captureMissingSnapshots())save();render();drawRoute();}).catch(()=>{});
   }
   window.KampTrailTrip={
-    version:'2.60.0',
+    version:'2.60.2',
     getRevision(){return syncRevision();},
     init(map) {
       if(st.el)return;

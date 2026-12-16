@@ -220,3 +220,68 @@ test('saved links resolve to the active campground without adding missing source
     }
   }
 });
+
+// 2.60.2: BLM primitive campsite points. Independent review reproduced 1,376 points becoming 1,342
+// listings in one build order and 1,341 in the other, with 55 ids changing hosts.
+test('each BLM primitive campsite point stays one listing in every input order, and nothing joins it by name',()=>{
+  const blm=(n,name,lng,lat)=>({type:'Feature',geometry:{type:'Point',coordinates:[lng,lat]},properties:{id:`blm-site:0000000${n}-0000-4000-8000-000000000000`,name,type:'dispersed',
+    source:'Bureau of Land Management',sources:['Bureau of Land Management'],camping_activity:'BLM primitive campsite',fee_status:'free',cost:0,schema_version:3,amenities:[],rig_friendly:[]}});
+  // Three points share one name in a chain: 1 to 2 and 2 to 3 are within 300 m, 1 to 3 is not. Two more share a point.
+  const points=[blm(1,'River Camp',-110.0000,40.0000),blm(2,'River Camp',-110.0025,40.0000),blm(3,'River Camp',-110.0050,40.0000),
+    blm(4,'Shoreline Camping (Dispersed)',-111.0000,41.0000),blm(5,'Shoreline Camping (Dispersed)',-111.0000,41.0000)];
+  // Other records with the same name beside them: they may join each other as before, never a BLM point.
+  const others=[pt('usfs:9','River Camp',-110.0012,40.0001),pt('ridb:8','River Camp',-110.0013,40.0000)];
+  const read=input=>DQ.cleanAndDedupeGeoJSON({features:input},{includeUnverified:true}).features
+    .map(f=>[f.properties.id,[...new Set(f.properties.legacy_ids||[])].filter(id=>id!==f.properties.id).sort(),f.geometry.coordinates.join(',')]).sort((a,b)=>a[0]<b[0]?-1:1);
+  const forward=read([...points,...others]),reversed=read([...others,...points].reverse()),mixed=read([points[2],others[0],points[0],points[4],others[1],points[1],points[3]]);
+  const ownListings=rows=>rows.filter(row=>row[0].startsWith('blm-site:'));
+  for(const rows of [forward,reversed,mixed]){
+    assert.equal(ownListings(rows).length,5);
+    assert.ok(ownListings(rows).every(row=>row[1].length===0),'A record joined a BLM point');
+    assert.ok(rows.every(row=>row[1].every(id=>!id.startsWith('blm-site:'))),'A BLM point became an alias');
+  }
+  assert.deepEqual(ownListings(reversed),ownListings(forward));
+  assert.deepEqual(ownListings(mixed),ownListings(forward));
+  // Each point keeps its own coordinates.
+  assert.deepEqual(ownListings(forward).map(row=>row[2]),['-110,40','-110.0025,40','-110.005,40','-111,41','-111,41']);
+  // The other two records still make the proximity join they made before.
+  assert.equal(forward.length,6);assert.equal(reversed.length,6);
+  // The same BLM record read from two files is still one listing.
+  assert.equal(DQ.cleanAndDedupeGeoJSON({features:[points[0],structuredClone(points[0])]},{includeUnverified:true}).features.length,1);
+  // The browser's owner-only path follows the same rule.
+  const browser={...DQ.identityOptions({version:1,index_sites:7,index_sha256:'0'.repeat(64),hosts:{}}),ownerOnly:true,includeUnverified:true};
+  assert.equal(DQ.cleanAndDedupeGeoJSON({features:[...points,...others]},browser).features.filter(f=>f.properties.id.startsWith('blm-site:')).length,5);
+});
+
+test('the published index lists every eligible BLM point once, in both build orders, and changes no earlier listing',()=>{
+  const {buildFromDirectory}=require('../scripts/build-search-index.js');
+  const eligible=new Set(),held=new Set();
+  for(const feature of JSON.parse(fs.readFileSync(path.join(root,'data/sources/blm-sites.json'),'utf8')).features)(feature.properties.coordinate_conflict?held:eligible).add(feature.properties.id);
+  const quarantined=new Set(JSON.parse(fs.readFileSync(path.join(root,'data/sources/agency-quarantine.json'),'utf8')).records.filter(row=>String(row.id).startsWith('blm-site:')).map(row=>row.id));
+  for(const id of held)assert.ok(quarantined.has(id),'A record with two positions is not held: '+id);
+  const published=index.sites.filter(site=>site.id.startsWith('blm-site:'));
+  const expected=[...eligible].filter(id=>!quarantined.has(id)).sort();
+  assert.deepEqual(published.map(site=>site.id).sort(),expected);
+  assert.ok(expected.length>0);
+  for(const site of published){
+    assert.deepEqual(site.legacy_ids,[]);assert.equal(site.m.t,'dispersed');assert.ok(['free','paid'].includes(site.m.f));assert.equal(site.states.length,1);
+  }
+  assert.ok(index.sites.every(site=>site.legacy_ids.every(id=>!id.startsWith('blm-site:'))),'A BLM point is an alias of another listing');
+  assert.ok(Object.keys(index.redirects||{}).every(id=>!id.startsWith('blm-site:')));
+  // Rebuilding from the same files gives the committed rows.
+  const forward=buildFromDirectory(dir);
+  assert.equal(JSON.stringify(forward.sites),JSON.stringify(index.sites));
+  const own=result=>JSON.stringify(result.sites.filter(site=>site.id.startsWith('blm-site:')));
+  const ids=result=>JSON.stringify(result.sites.map(site=>site.id).sort());
+  // Reading the state files in reverse elects the same listing ids, and every BLM row is byte-identical.
+  const reversedStates=buildFromDirectory(dir,{order:files=>files.reverse()});
+  assert.equal(ids(reversedStates),ids(forward));
+  assert.equal(own(reversedStates),own(forward));
+  // Reading every record in reverse as well still gives each BLM point its own identical row.
+  const reversedRecords=buildFromDirectory(dir,{order:files=>files.reverse(),features:list=>list.reverse()});
+  assert.equal(own(reversedRecords),own(forward));
+  assert.ok(reversedRecords.sites.every(site=>site.legacy_ids.every(id=>!id.startsWith('blm-site:'))));
+  // The BLM points change no other listing: without them, every other row is byte-identical.
+  const without=buildFromDirectory(dir,{features:list=>list.filter(feature=>!String(feature.properties?.id).startsWith('blm-site:'))});
+  assert.equal(JSON.stringify(without.sites),JSON.stringify(forward.sites.filter(site=>!site.id.startsWith('blm-site:'))));
+});

@@ -22,6 +22,7 @@ const SOURCES = {
   osm: {label: 'OpenStreetMap campsites', scope: 'state', files: s => [`data/opencampingmap/${s}.geojson`]},
   usfs: {label: 'Forest Service recreation sites', scope: 'national', files: () => ['data/sources/usfs.json']},
   blm: {label: 'BLM recreation sites', scope: 'national', files: () => ['data/sources/blm.json']},
+  blm_sites: {label: 'BLM primitive campsites', scope: 'national', files: () => ['data/sources/blm-sites.json']},
   ridb_sites: {label: 'Recreation.gov site details', scope: 'national', files: () => ['data/campsites/ridb-sites.json']},
   usfs_sites: {label: 'Forest Service site water and restroom statements', scope: 'national', files: () => ['data/campsites/usfs-site-amenities.json']},
   services_extracts: {label: 'Expanded service extracts (Geofabrik/OpenStreetMap)', scope: 'state', files: s => [`data/sources/services/${s}.json`]},

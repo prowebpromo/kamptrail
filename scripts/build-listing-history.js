@@ -4,7 +4,8 @@
 const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
 const History=require('../listing-history');
 const DQ=require('../data-quality');
-const sourceOf=id=>id.startsWith('osm:')?'osm':id.startsWith('ridb:')?'ridb':id.startsWith('usfs:')?'usfs':/^blm(?:-area)?:/.test(id)?'blm':null;
+// BLM primitive campsite points are refreshed by their own fetcher, so they have their own health scope.
+const sourceOf=id=>id.startsWith('osm:')?'osm':id.startsWith('ridb:')?'ridb':id.startsWith('usfs:')?'usfs':id.startsWith('blm-site:')?'blm_sites':/^blm(?:-area)?:/.test(id)?'blm':null;
 function recordId(feature){
   const p=feature?.properties||{};
   if(p.facility_id!=null)return `ridb:${p.facility_id}`;
@@ -39,7 +40,19 @@ function evidence(rows,id){
   if(!dates.length)dates.push({source_record_id:id,retrieved_at:null,updated_at:null});
   return {source_dates:dates,source_urls:urls};
 }
-function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listings:[]},previousRecords=[],currentRecords=[],scopes=new Set(),archivedAt}){
+// A real calendar date written YYYY-MM-DD, in the years 2000 to 2999. Words such as "pending" are not a review
+// date. The year range is the same in scripts/fetch_blm_recreation_sites.py, so both parsers agree on every value.
+const reviewDate=value=>typeof value==='string'&&/^2\d{3}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
+// Ids an owner review has cleared to leave the BLM primitive campsite capture.
+function reviewedRemovals(root){
+  const file=path.join(root,'data/sources/blm-sites-reviewed-removals.json');
+  if(!fs.existsSync(file))return new Set();
+  const data=JSON.parse(fs.readFileSync(file,'utf8'));
+  if(data?.version!==1||!Array.isArray(data.removed))throw Error('Invalid reviewed removals file');
+  for(const row of data.removed)if(!row||typeof row.id!=='string'||!/^blm-site:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(row.id)||!['reason','reviewed_by','reviewed_at'].every(key=>typeof row[key]==='string'&&row[key].trim())||!reviewDate(row.reviewed_at))throw Error('Invalid reviewed removal entry');
+  return new Set(data.removed.map(row=>row.id));
+}
+function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listings:[]},previousRecords=[],currentRecords=[],scopes=new Set(),archivedAt,reviewedRemovals:cleared=new Set()}){
   History.validateHistory(priorHistory);
   if(!Array.isArray(previousIndex?.sites)||!Array.isArray(currentIndex?.sites))throw Error('Invalid history build index');
   const result={version:1,listings:structuredClone(priorHistory.listings)},reserved=History.historyMap(priorHistory);
@@ -52,9 +65,12 @@ function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listin
   for(const site of previousIndex.sites){
     if(reserved.has(site.id)||currentCanonicals.has(site.id))continue;
     const source=sourceOf(site.id),old=ownRecords(previousRecords,site.id),now=ownRecords(currentRecords,site.id);
+    // An archived id is never reactivated. A BLM point's GlobalID can change, and a point can be held for a
+    // passing fault, so one that leaves the catalogue is archived only after a review names it.
+    if(source==='blm_sites'&&!cleared.has(site.id))throw Error('BLM primitive campsite left the catalogue without a review; nothing archived: '+site.id);
     if(!source||!old.length)throw Error('Missing original own source evidence for '+site.id);
     const states=[...new Set(old.map(row=>row.state).filter(Boolean))];
-    const needed=['usfs','blm'].includes(source)?[`${source}:US`]:states.map(state=>`${source}:${state}`);
+    const needed=['usfs','blm','blm_sites'].includes(source)?[`${source}:US`]:states.map(state=>`${source}:${state}`);
     if(!needed.length||needed.some(scope=>!scopes.has(scope)))throw Error('Source refresh not successful for lost listing '+site.id);
     if(now.some(row=>{
       const normalized=DQ.normalizeFeature(row.feature,{state:row.state});
@@ -103,7 +119,7 @@ function buildFromCheckout({root,baselineRoot=root,baseRef,previousIndexPath,out
   const health=JSON.parse(fs.readFileSync(path.join(root,'data/health.json'),'utf8'));
   const result=buildHistory({previousIndex:previous,currentIndex:current,priorHistory:prior,
     previousRecords:readRecords(names,name=>git('show',`${baseRef}:${name}`)),currentRecords:readRecords(currentNames,name=>fs.readFileSync(path.join(root,name),'utf8')),
-    scopes:successfulScopes(health),archivedAt});
+    scopes:successfulScopes(health),archivedAt,reviewedRemovals:reviewedRemovals(root)});
   fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output+'.tmp',History.serializeHistory(result));fs.renameSync(output+'.tmp',output);
   return result;
 }
@@ -115,4 +131,4 @@ if(require.main===module){
     const result=buildFromCheckout(opts);console.log(`Historical listings: ${result.listings.length}; reserved identities: ${History.reservedIds(result).size}.`);
   }catch(error){console.error('Listing history build failed: '+error.message);process.exitCode=1;}
 }
-module.exports={buildHistory,buildFromCheckout,successfulScopes,readRecords,recordId};
+module.exports={buildHistory,buildFromCheckout,successfulScopes,readRecords,recordId,reviewedRemovals,reviewDate};
