@@ -24,6 +24,8 @@ async function open(browser, size, rig) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   if (rig) await page.addInitScript(value => localStorage.setItem('kt_rig_profile_v1', JSON.stringify(value)), rig);
+  // Record the centre and radius the panel really searches from, without changing the search.
+  await page.addInitScript(() => { window.__ktNearby = []; const timer = setInterval(() => { const api = window.KampTrailAreaCamps; if (!api || api.__recorded) return; const nearby = api.nearby; api.nearby = function (center, miles, options, extra) { window.__ktNearby.push({center: [...center], miles, options: {...options}}); return nearby.call(this, center, miles, options, extra); }; api.__recorded = true; clearInterval(timer); }, 20); });
   const toggle = await openArea(page, origin + '/', area);
   await page.waitForFunction(() => window.map && window.KampTrailLayers?.closableLegend, null, {timeout: 60000});
   await toggleLayer(page, toggle, size.touch);
@@ -60,6 +62,15 @@ async function run(browser, size) {
   let s = await open(browser, size, null);
   row.version = await s.page.locator('meta[name="kamptrail-version"]').getAttribute('content');
   row.noRig = {controlHidden: await s.panel.locator('.kt-trail-area-rig-box').isHidden(), ...(await s.read())};
+  // The expected total is counted here from the served index, at the centre and radius the panel used. It is
+  // never a number carried over from an earlier release or from another centre.
+  const search = (await s.page.evaluate(() => window.__ktNearby)).at(-1);
+  assert.ok(search && search.miles === 25 && !search.options.rigLength, 'The panel search was not recorded');
+  const index = JSON.parse(await (await fetch(origin + '/data/campsites/search-index.json?t=' + Date.now())).text());
+  const miles = (a, b) => { const r = Math.PI / 180, h = Math.sin((b[1] - a[1]) * r / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin((b[0] - a[0]) * r / 2) ** 2; return 2 * 3958.7613 * Math.asin(Math.sqrt(h)); };
+  const within = index.sites.filter(site => miles(search.center, [site.lng, site.lat]) <= search.miles);
+  row.noRig.search = {center: search.center, miles: search.miles, type: search.options.type, cost: search.options.cost, counted_from_index: within.length};
+  assert.equal(row.noRig.names.length, within.length, 'The panel lists a different number of campgrounds than the index holds within the radius');
   assert.equal(row.version, version);
   assert.ok(row.noRig.controlHidden && row.noRig.names.length > 0 && row.noRig.fit.length === 0);
   assert.deepEqual(s.errors, []);

@@ -11,6 +11,7 @@ for(const size of [{name:'desktop',width:1280,height:900},{name:'phone',width:39
     // A stop saved under the old id before the merge.
     await page.addInitScript(id=>{if(sessionStorage.getItem('kt_seeded'))return;sessionStorage.setItem('kt_seeded','1');
       localStorage.setItem('kt_trip',JSON.stringify([{id,feature:{type:'Feature',geometry:{type:'Point',coordinates:[-106.758992,38.728094]},properties:{id,name:'One Mile Campground - Gunnison RD',type:'established',fee_status:'paid'}},note:'',arrive:'',depart:''}]));},USFS);
+    await page.clock.setFixedTime(new Date('2026-12-16T12:00:00Z'));
     await page.goto('/#site='+USFS,{waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());
     const popup=page.locator('.leaflet-popup .kt-site-popup');
     await popup.waitFor({timeout:60000});
@@ -24,6 +25,22 @@ for(const size of [{name:'desktop',width:1280,height:900},{name:'phone',width:39
         osmStillSeparate:all.some(f=>f.properties.id===osm),stops:window.KampTrailTrip.getStops().length,markers:document.querySelectorAll('.leaflet-popup').length};
     },[USFS,RIDB,OSM]);
     expect(state).toEqual({resolved:RIDB,members:[USFS],type:'established',ownListing:false,hostCount:1,published:RIDB,osmStillSeparate:true,stops:1,markers:1});
+    // Round 1 review, finding 2: the Forest Service record says closed (imported 2026-11-29). That stays the record's
+    // statement, with its source and date. It is not this listing's status, and no closure notice is raised from it.
+    const notice=popup.locator('.kt-member-notice[data-kt-member="'+USFS+'"]');
+    await expect(notice).toHaveCount(1);
+    await expect(notice).toContainText('A separate Forest Service record for this campground, imported 2026-11-29, says:');
+    await expect(notice).toContainText('status “closed”');
+    await expect(notice).toContainText('season “May 23 to Oct. 7 (weather dependent)”');
+    await expect(notice).toContainText('It does not set the status shown for this listing and may be out of date.');
+    await expect(notice.locator('a')).toHaveAttribute('href','https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33452');
+    await expect(popup.locator('.kt-closure-notice')).toHaveCount(0);
+    await expect(popup).not.toContainText('Status (agency):');
+    // The fee class came from that record and names it.
+    await expect(popup.locator('.kt-fee-evidence')).toContainText('US Forest Service, imported 2026-11-29');
+    const own=await page.evaluate(async id=>{const p=window.KampTrailData.getCampsiteById(id).properties;const row=(await (await fetch('data/campsites/search-index.json')).json()).sites.find(site=>site.id===id);
+      return {status:p.open_status??null,season:p.season??null,restrictions:p.restrictions??null,fee:p.fee_status,feeFrom:p.fee_source_record_id,compactStatus:row.m.o??null,compactFee:row.m.f};},RIDB);
+    expect(own).toEqual({status:null,season:null,restrictions:null,fee:'paid',feeFrom:USFS,compactStatus:null,compactFee:'paid'});
     expect(await popup.evaluate(el=>el.scrollWidth>el.clientWidth)).toBe(false);
     expect(errors).toEqual([]);
   });

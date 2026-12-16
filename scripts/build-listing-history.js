@@ -52,7 +52,13 @@ function reviewedRemovals(root){
   for(const row of data.removed)if(!row||typeof row.id!=='string'||!/^blm-site:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(row.id)||!['reason','reviewed_by','reviewed_at'].every(key=>typeof row[key]==='string'&&row[key].trim())||!reviewDate(row.reviewed_at))throw Error('Invalid reviewed removal entry');
   return new Set(data.removed.map(row=>row.id));
 }
-function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listings:[]},previousRecords=[],currentRecords=[],scopes=new Set(),archivedAt,reviewedRemovals:cleared=new Set(),declaredHosts=new Map()}){
+// Ledger hosts a person has approved for archiving while a member is still published.
+function hostRetirements(root){
+  const file=path.join(root,'data/campsites/identity-review-holds.json');
+  if(!fs.existsSync(file))return new Set();
+  return new Set((require('./build-identity-merges.js').validateHolds(JSON.parse(fs.readFileSync(file,'utf8'))).host_retirements||[]).map(row=>row.host));
+}
+function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listings:[]},previousRecords=[],currentRecords=[],scopes=new Set(),archivedAt,reviewedRemovals:cleared=new Set(),declaredHosts=new Map(),hostRetirements=new Set()}){
   History.validateHistory(priorHistory);
   if(!Array.isArray(previousIndex?.sites)||!Array.isArray(currentIndex?.sites))throw Error('Invalid history build index');
   const result={version:1,listings:structuredClone(priorHistory.listings)},reserved=History.historyMap(priorHistory);
@@ -65,8 +71,14 @@ function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listin
     if (!redirectedIds.has(host)) redirectedIds.set(host, []);
     redirectedIds.get(host).push(id);
   }
+  const publishable=id=>ownRecords(currentRecords,id).some(row=>{const normalized=DQ.normalizeFeature(row.feature,{state:row.state});return normalized&&normalized.properties.camping_classification==='campsite';});
   for(const site of previousIndex.sites){
     if(reserved.has(site.id)||currentCanonicals.has(site.id)||mergedAway(site.id))continue;
+    // A ledger host that leaves the catalogue while a declared member is still publishable is never archived
+    // on its own: archiving reserves the host and every alias for good, and the member would vanish with it.
+    // Nothing is written until a person records the retirement in data/campsites/identity-review-holds.json.
+    const activeMembers=[...declaredHosts].filter(([member,host])=>host===site.id&&publishable(member)).map(([member])=>member);
+    if(activeMembers.length&&!hostRetirements.has(site.id))throw Error('Ledger host left the catalogue while its member is still published; review before archiving: '+site.id+' (member '+activeMembers.join(', ')+')');
     const source=sourceOf(site.id),old=ownRecords(previousRecords,site.id),now=ownRecords(currentRecords,site.id);
     // An archived id is never reactivated. A BLM point's GlobalID can change, and a point can be held for a
     // passing fault, so one that leaves the catalogue is archived only after a review names it.
@@ -122,7 +134,7 @@ function buildFromCheckout({root,baselineRoot=root,baseRef,previousIndexPath,out
   const health=JSON.parse(fs.readFileSync(path.join(root,'data/health.json'),'utf8'));
   const result=buildHistory({previousIndex:previous,currentIndex:current,priorHistory:prior,
     previousRecords:readRecords(names,name=>git('show',`${baseRef}:${name}`)),currentRecords:readRecords(currentNames,name=>fs.readFileSync(path.join(root,name),'utf8')),
-    scopes:successfulScopes(health),archivedAt,reviewedRemovals:reviewedRemovals(root),declaredHosts:require('./build-search-index.js').readDeclaredHosts(path.join(root,'data/campsites'))||new Map()});
+    scopes:successfulScopes(health),archivedAt,reviewedRemovals:reviewedRemovals(root),declaredHosts:require('./build-search-index.js').readDeclaredHosts(path.join(root,'data/campsites'))||new Map(),hostRetirements:hostRetirements(root)});
   fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output+'.tmp',History.serializeHistory(result));fs.renameSync(output+'.tmp',output);
   return result;
 }
@@ -134,4 +146,4 @@ if(require.main===module){
     const result=buildFromCheckout(opts);console.log(`Historical listings: ${result.listings.length}; reserved identities: ${History.reservedIds(result).size}.`);
   }catch(error){console.error('Listing history build failed: '+error.message);process.exitCode=1;}
 }
-module.exports={buildHistory,buildFromCheckout,successfulScopes,readRecords,recordId,reviewedRemovals,reviewDate};
+module.exports={hostRetirements,buildHistory,buildFromCheckout,successfulScopes,readRecords,recordId,reviewedRemovals,reviewDate};
