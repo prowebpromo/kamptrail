@@ -13,8 +13,29 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const LEDGER = path.join(ROOT, 'data', 'campsites', 'identity-merges.json');
 const LINKS = path.join(ROOT, 'docs', 'identity', 'tier1-links.json');
+const HOLDS = path.join(ROOT, 'data', 'campsites', 'identity-review-holds.json');
 const ID = id => typeof id === 'string' && id.length > 0 && id.length <= 200 && !/[\x00-\x20\x7f]/.test(id);
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+// A real calendar date, YYYY-MM-DD, in the years 2000 to 2999. February 30 is not a date.
+const realDate = value => typeof value === 'string' && /^2\d{3}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value + 'T00:00:00Z')) && new Date(value + 'T00:00:00Z').toISOString().slice(0, 10) === value;
+// A name a person could be asked about: at least three letters, not only spaces or punctuation.
+const meaningful = value => typeof value === 'string' && value.trim() === value && (value.match(/\p{L}/gu) || []).length >= 3;
+const RELEASE = /^\d+\.\d+\.\d+$/;
+
+// Tier 1 evidence is the agency key, bound to the two listings the entry names.
+function tier1Evidence(row) {
+  const e = row.evidence;
+  if (!e || typeof e !== 'object' || Array.isArray(e)) return 'no evidence';
+  if (row.basis !== 'infra_cn') return 'unknown basis';
+  if (!/^usfs:[1-9][0-9]{0,9}$/.test(row.absorbed) || !/^ridb:[1-9][0-9]{0,11}$/.test(row.host)) return 'a Tier 1 merge joins a Forest Service listing to a Recreation.gov listing';
+  if (e.usfs_record !== row.absorbed || e.ridb_record !== row.host) return 'the evidence names other records than the entry';
+  if (typeof e.rec1stop_id !== 'string' || 'ridb:' + e.rec1stop_id !== row.host) return 'the evidence facility is not the host';
+  if (typeof e.infra_cn !== 'string' || !/^[0-9A-Za-z][0-9A-Za-z._-]{0,39}$/.test(e.infra_cn)) return 'no INFRA key';
+  if (!Number.isFinite(e.distance_m) || e.distance_m < 0 || e.distance_m > 2000) return 'no distance inside the 2,000 m guard';
+  if (!realDate(e.infra_keys_retrieved) || !realDate(e.infra_sites_retrieved)) return 'no retrieval date for the agency records';
+  return null;
+}
 
 function validate(ledger) {
   if (!ledger || ledger.version !== 1 || !Array.isArray(ledger.merges)) throw new Error('Invalid merge ledger');
@@ -23,8 +44,12 @@ function validate(ledger) {
     if (!ID(row?.absorbed) || !ID(row?.host) || row.absorbed === row.host) throw new Error('Invalid merge ledger entry');
     if (row.absorbed.startsWith('blm-site:') || row.host.startsWith('blm-site:')) throw new Error(`A BLM point is never merged: ${row.absorbed} ${row.host}`);
     if (row.tier !== 1 && row.tier !== 2) throw new Error(`Unknown tier for ${row.absorbed}`);
-    if (typeof row.approved_by !== 'string' || !row.approved_by || !/^\d{4}-\d{2}-\d{2}$/.test(row.approved_on || '')) throw new Error(`No approval recorded for ${row.absorbed}`);
-    if (!row.evidence || typeof row.evidence !== 'object') throw new Error(`No evidence recorded for ${row.absorbed}`);
+    if (!meaningful(row.approved_by) || !realDate(row.approved_on)) throw new Error(`No approval recorded for ${row.absorbed}`);
+    if (typeof row.applied_in !== 'string' || !RELEASE.test(row.applied_in)) throw new Error(`No release recorded for ${row.absorbed}`);
+    if (!row.evidence || typeof row.evidence !== 'object' || Array.isArray(row.evidence) || !Object.keys(row.evidence).length) throw new Error(`No evidence recorded for ${row.absorbed}`);
+    // Tier 2 evidence is defined with the release that first applies a Tier 2 decision. Until then none is accepted.
+    const fault = row.tier === 1 ? tier1Evidence(row) : 'Tier 2 entries are not accepted yet';
+    if (fault) throw new Error(`Evidence for ${row.absorbed}: ${fault}`);
     if (absorbed.has(row.absorbed)) throw new Error(`${row.absorbed} is absorbed twice`);
     absorbed.add(row.absorbed); hosts.add(row.host);
   }
@@ -33,16 +58,50 @@ function validate(ledger) {
   return ledger;
 }
 
+// Review holds: pairs a person has said must not merge automatically, with why. data/campsites/identity-review-holds.json.
+// host_retirements: a ledger host a person has approved for archiving while its member is still published.
+function validateHolds(file) {
+  if (!file || file.version !== 1 || !Array.isArray(file.holds) || (file.host_retirements !== undefined && !Array.isArray(file.host_retirements))) throw new Error('Invalid review holds file');
+  const seen = new Set();
+  for (const row of file.holds) {
+    if (!ID(row?.usfs_record) || !ID(row?.ridb_record) || !meaningful(row.reason) || !meaningful(row.recorded_by) || !realDate(row.recorded_on)) throw new Error('Invalid review hold');
+    if (!Array.isArray(row.evidence) || !row.evidence.length || !row.evidence.every(item => typeof item === 'string' && item.trim())) throw new Error(`No evidence for the review hold on ${row.usfs_record}`);
+    const key = row.usfs_record + '|' + row.ridb_record;
+    if (seen.has(key)) throw new Error(`Review hold recorded twice: ${key}`);
+    seen.add(key);
+  }
+  for (const row of file.host_retirements || []) {
+    if (!ID(row?.host) || !meaningful(row.reason) || !meaningful(row.approved_by) || !realDate(row.approved_on)) throw new Error('Invalid host retirement');
+  }
+  return file;
+}
+const heldPairs = holds => new Set((holds?.holds || []).map(row => row.usfs_record + '|' + row.ridb_record));
+
+// A held pair must not be in the ledger. A hold is lifted only by removing it in a reviewed change.
+function refuseHeld(ledger, holds) {
+  const held = heldPairs(holds);
+  for (const row of ledger.merges) if (held.has(row.evidence?.usfs_record + '|' + row.evidence?.ridb_record) || held.has(row.absorbed + '|' + row.host)) throw new Error(`${row.absorbed} and ${row.host} are under a review hold`);
+  return ledger;
+}
+
+// Released entries are immutable: every entry of the earlier ledger must be in the later one, byte for byte.
+function immutable(released, next) {
+  const now = new Map(validate(next).merges.map(row => [row.absorbed, JSON.stringify(row)]));
+  for (const row of validate(released).merges) if (now.get(row.absorbed) !== JSON.stringify(row)) throw new Error(`A released ledger entry was changed or removed: ${row.absorbed}`);
+  return next;
+}
+
 function declaredHosts(ledger) {
   return new Map(validate(ledger).merges.map(row => [row.absorbed, row.host]));
 }
 
 // Adds automatic links to the ledger. Existing entries are kept exactly as they are.
-function extend(ledger, links, release) {
-  const merges = [...validate(ledger).merges], taken = new Set(merges.flatMap(row => [row.absorbed, row.host]));
+function extend(ledger, links, release, holds = null) {
+  if (!RELEASE.test(release || '')) throw new Error('No release named');
+  const merges = [...validate(ledger).merges], taken = new Set(merges.flatMap(row => [row.absorbed, row.host])), held = heldPairs(holds);
   const added = [];
   for (const link of [...links.tier1].sort((a, b) => byText(a.absorbed, b.absorbed))) {
-    if (link.automatic !== true || taken.has(link.absorbed) || taken.has(link.host)) continue;
+    if (link.automatic !== true || taken.has(link.absorbed) || taken.has(link.host) || held.has(link.usfs_record + '|' + link.ridb_record)) continue;
     const entry = {absorbed: link.absorbed, host: link.host, tier: 1, basis: link.basis,
       evidence: {usfs_record: link.usfs_record, ridb_record: link.ridb_record, infra_cn: link.evidence.infra_cn, rec1stop_id: link.evidence.rec1stop_id,
         distance_m: link.evidence.distance_m, infra_keys_retrieved: links.inputs.infra_keys_retrieved, infra_sites_retrieved: links.inputs.infra_sites_retrieved},
@@ -50,19 +109,23 @@ function extend(ledger, links, release) {
     merges.push(entry); added.push(entry); taken.add(link.absorbed); taken.add(link.host);
   }
   merges.sort((a, b) => byText(a.absorbed, b.absorbed));
-  return {ledger: validate({version: 1, note: ledger.note, merges}), added};
+  return {ledger: refuseHeld(validate({version: 1, note: ledger.note, merges}), holds), added};
 }
 
 const EMPTY = {version: 1, note: 'Reviewed merges. An entry is never removed or rewritten. A BLM point is never merged.', merges: []};
 
 if (require.main === module) {
   const release = process.argv[2];
-  if (!/^\d+\.\d+\.\d+$/.test(release || '')) { console.error('Usage: build-identity-merges.js <release>'); process.exit(2); }
-  const current = fs.existsSync(LEDGER) ? JSON.parse(fs.readFileSync(LEDGER, 'utf8')) : EMPTY;
-  const {ledger, added} = extend(current, JSON.parse(fs.readFileSync(LINKS, 'utf8')), release);
+  if (!RELEASE.test(release || '')) { console.error('Usage: build-identity-merges.js <release> [released-ledger.json]'); process.exit(2); }
+  const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
+  const current = fs.existsSync(LEDGER) ? read(LEDGER) : EMPTY;
+  const holds = fs.existsSync(HOLDS) ? validateHolds(read(HOLDS)) : null;
+  const {ledger, added} = extend(current, read(LINKS), release, holds);
+  // With the ledger of the last release given, no released entry may differ.
+  if (process.argv[3]) immutable(read(process.argv[3]), ledger);
   fs.writeFileSync(LEDGER + '.tmp', JSON.stringify(ledger, null, 1) + '\n');
   fs.renameSync(LEDGER + '.tmp', LEDGER);
   console.log(`Merge ledger: ${ledger.merges.length} entries, ${added.length} added.`);
 }
 
-module.exports = {validate, declaredHosts, extend, EMPTY};
+module.exports = {validate, validateHolds, refuseHeld, immutable, declaredHosts, extend, realDate, EMPTY};

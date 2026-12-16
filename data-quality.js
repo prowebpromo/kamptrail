@@ -719,6 +719,53 @@
     const declaredHosts = new Map(Object.entries(data.merges || {}));
     return {preferredIds, previousHosts, ...(declaredHosts.size ? {declaredHosts} : {})};
   }
+  // A declared merge (2.60.4) joins two listings the reviewed ledger names. The ledger settles identity: the ids
+  // stay together and the old id keeps resolving. Whether the member may lend the host a fact is decided here,
+  // from the records as they are now, every time.
+  const DECLARED_MAX_METERS = 2000;
+  const ownPoint = f => { const c = f?.geometry?.coordinates; return Array.isArray(c) && typeof c[0] === 'number' && typeof c[1] === 'number' && Number.isFinite(c[0]) && Number.isFinite(c[1]) && Math.abs(c[1]) <= 90 && Math.abs(c[0]) <= 180 && !(c[0] === 0 && c[1] === 0) ? {lat: c[1], lon: c[0]} : null; };
+  const knownType = t => typeof t === 'string' && t && t !== 'other' && t !== 'unknown';
+  // Why the member's facts cannot be used now. Empty when they can.
+  function declaredFaults(host, member) {
+    const p = host.properties, q = member.properties, faults = [], a = ownPoint(host), b = ownPoint(member);
+    if (!a || !b) faults.push('a record has no valid point');
+    else { const d = distanceMeters(a, b); if (!(d <= DECLARED_MAX_METERS)) faults.push('the records are ' + Math.round(d) + ' m apart'); }
+    if (knownType(p.type) && knownType(q.type) && p.type !== q.type) faults.push('type ' + p.type + ' against ' + q.type);
+    const charged = v => v === 'paid';
+    if ((p.fee_status === 'free' && charged(q.fee_status)) || (charged(p.fee_status) && q.fee_status === 'free')) faults.push('fee ' + p.fee_status + ' against ' + q.fee_status);
+    if (p.fee_conflict || q.fee_conflict) faults.push('a record already carries a fee conflict');
+    return faults;
+  }
+  const STATUS_FIELDS = ['open_status', 'season', 'restrictions', 'stay_limit'];
+  const FEE_FIELDS = ['fee_status', 'cost', 'fee_text', 'fee_source', 'fee_checked', 'fee_evidence', 'fee_source_record_id', 'fee_source_field', 'fee_conflict'];
+  function mergeDeclared(host, member) {
+    const p = host.properties, q = member.properties, faults = declaredFaults(host, member);
+    // What the member says about opening, season and restrictions stays the member's, with its source and date.
+    const notice = {source_record_id: q.id, source: (q.sources || [])[0] || q.source || null, source_url: q.source_url || null, retrieved_at: q.retrieved_at || q.source_retrieved_at || null, source_updated_at: q.source_updated_at || null};
+    // "unreachable" records a failed lookup. It is not an operating status.
+    for (const key of STATUS_FIELDS) if (typeof q[key] === 'string' && q[key].trim() && !(key === 'open_status' && ['none', 'unreachable'].includes(q[key].trim().toLowerCase()))) notice[key] = q[key];
+    if (q.fee_status && q.fee_status !== 'unknown') { notice.fee_status = q.fee_status; if (q.fee_text) notice.fee_text = q.fee_text; if (q.fee_checked) notice.fee_checked = q.fee_checked; }
+    const previousNotices = p.member_notices || [];
+    if (faults.length) {
+      // Unsafe to take facts from. The ids still travel together, the member's wording is kept as a notice, and
+      // the index build stops on declared_review so a person looks before anything is published.
+      p.legacy_ids = [...new Set([...(p.legacy_ids || []), ...(q.legacy_ids || []), q.id])];
+      p.sources = [...new Set([...(p.sources || []), ...(q.sources || [])])];
+      if (p.forecastStates || q.forecastStates) p.forecastStates = [...new Set([...(p.forecastStates || []), ...(q.forecastStates || [])])];
+      (p.declared_review ||= []).push({source_record_id: q.id, reasons: faults});
+    } else {
+      const own = Object.fromEntries([...STATUS_FIELDS, ...FEE_FIELDS].map(key => [key, p[key]])), hadFee = p.fee_status !== 'unknown';
+      mergeFeatures(host, member);
+      // The host's own status, season and restrictions stand, including when it has none.
+      for (const key of STATUS_FIELDS) { if (own[key] === undefined) delete p[key]; else p[key] = own[key]; }
+      // A fee class the host already had is never replaced, not by a conditional wording either. A host with no
+      // fee class takes the member's, named as the member's.
+      if (hadFee) for (const key of FEE_FIELDS) { if (own[key] === undefined) delete p[key]; else p[key] = own[key]; }
+    }
+    p.member_notices = [...previousNotices, notice].sort((x, y) => x.source_record_id < y.source_record_id ? -1 : x.source_record_id > y.source_record_id ? 1 : 0);
+    p.declared_members = [...new Set([...(p.declared_members || []), q.id])].sort();
+    return host;
+  }
   function agencyAndUnverified(agency, other) {
     return agency.camping_evidence === 'agency_camping_activity'
       && other.camping_classification === 'unverified_camping_record';
@@ -791,8 +838,7 @@
         if (ownPointIdentity(absorbed.properties) || ownPointIdentity(host.properties)) continue;
         if ((absorbed.properties.legacy_ids || []).some(id => typeof id === 'string' && id.startsWith('blm-site:'))) continue;
         const moving = [absorbedId, ...(absorbed.properties.legacy_ids || [])];
-        mergeFeatures(host, absorbed);
-        (host.properties.declared_members ||= []).push(absorbedId);
+        mergeDeclared(host, absorbed);
         for (const id of moving) ids.set(id, host);
         gone.add(absorbed);
       }
@@ -1209,6 +1255,6 @@
     const runFailed = !!h.run && !c.fresh && (c.failed || 0) > 0;
     return {degraded: runFailed || rows.some(r => r.status === 'failing' || r.status === 'stale'), runFailed, lastRun: h.run ? day(h.run.started) : null, runCounts: c, rows, issues};
   }
-  global.DataQuality={accessRestriction,drivable,routingAction,siteLengthGaps,lengthFeetLabel,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.60.4',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,sitesFitting,matchingSites,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,siteLengthGaps,lengthFeetLabel,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.60.4',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,sitesFitting,matchingSites,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

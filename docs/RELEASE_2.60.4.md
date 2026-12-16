@@ -1,76 +1,126 @@
 # 2.60.4: apply Tier 1 merges
 
-282 Forest Service listings merge into their Recreation.gov listings, on the Forest Service's own key. Nothing else in the catalogue changes. Version 2.60.2 to 2.60.4 (2.60.3 carried no app change). Service worker cache `kt-v114`.
+170 Forest Service listings merge into their Recreation.gov listings, on the Forest Service's own key and with the agencies' names in agreement. Nothing else in the catalogue changes. Version 2.60.2 to 2.60.4 (2.60.3 carried no app change). Service worker cache `kt-v114`.
+
+This note describes the head after Codex's round 1 review of PR #245. The ledger was unpublished, so it was rebuilt from the released baseline (7741ad6). The round 1 head applied 282 merges. This head applies 170.
 
 ## Result
-- Catalogue: 34,891 to 34,609 listings.
-- 282 listings removed, each a Forest Service listing that is now a member of its Recreation.gov host.
-- 282 host rows changed. No other row changed, and no listing was added.
-- Every id published before still resolves: 37,855 ids before and after. 282 moved by a ledger merge. 0 lost, 0 moved otherwise, 0 claimed by two listings.
-- One Mile: `ridb:232156` now carries `usfs:33452`. One card where there were two. `osm:way:335221812` is still its own listing and waits for a person.
+- Catalogue: 34,891 to 34,721 listings.
+- 170 listings removed, each a Forest Service listing that is now a member of its Recreation.gov host.
+- 170 host rows changed. No other row changed, and no listing was added.
+- Every id published before still resolves: 37,855 ids before and after. 170 moved by a ledger merge. 0 lost, 0 moved otherwise, 0 claimed by two listings.
+- `search-index.json` sha256 9ba17da93170d73e761d2a5af01d6b8556107ce6949cb163a3873d15c0afad92. Evidence for this commit only.
+- One Mile: `ridb:232156` now carries `usfs:33452`. `osm:way:335221812` is still its own listing and waits for a person, so the three ids are two rows.
+- Shady Pines (`usfs:5032`) and Antelope (`ridb:232016`) stay separate. Steel Bridge (`usfs:73971`, `ridb:251909`) stays separate.
+- Spruce (`ridb:233805`), Ponderosa (`ridb:233804`), Bartoo (`ridb:233263`) and Cedar Flat (`ridb:273816`) stay separate from their Forest Service listings, under recorded review holds.
 - All 1,376 BLM points are unchanged: each its own listing, no members.
-- Browser against index, state files in default and reversed order: 34,609 listings each, 0 canonical, source id, claim, missing or extra differences.
 
-## What "automatic" means here
-The owner approved Tier 1 merges as automatic on 2026-12-14. After Codex's round 1 notes on 2.60.3, automatic is narrower than "has a key". A link is applied only when all of these hold:
-1. The two records head their own listings. A record that is a member of another listing through an earlier join is not applied.
-2. The Forest Service listing carries no member from an earlier join.
-3. No member of either listing names another agency or operator.
-4. The two listings do not differ on type, and do not differ free against paid.
-5. Every 2.60.3 guard holds: one recreation area, one INFRA site, one facility, counted over earlier joins. Each record's own coordinates within 2,000 m. One Recreation.gov facility between the two listings. No BLM point.
+## What "automatic" means
+The owner approved Tier 1 merges as automatic on 2026-12-14. A link is applied only when all of these hold:
+1. No review hold is recorded for the pair.
+2. The Forest Service maps no separate camping site carrying the recreation area's name within 5 km of the linked site.
+3. The names agree: the Forest Service recreation area against the Recreation.gov facility, and against the linked INFRA site. A site whose own two names are different places waits.
+4. The two records head their own listings, and the Forest Service listing carries no member from an earlier join.
+5. No member of either listing names another agency or operator.
+6. The two listings do not differ on type, and do not differ free against paid.
+7. Neither listing shares its exact point with a third listing.
+8. Every 2.60.3 guard holds: one recreation area, one INFRA site, one facility, counted over earlier joins. Each record's own coordinates within 2,000 m. One Recreation.gov facility between the two listings. No BLM point.
 
-| Tier 1 links, 591 proposed in 2.60.3 | Count |
+Name agreement ignores case, punctuation, a ranger-district suffix, a forest or state in parentheses, "campground", "CG", "family", "day use", plurals, spacing and common abbreviations. "Group", a number or any other word is material.
+
+| Tier 1 links from the released baseline | Count |
 |---|---|
-| Applied in this release | 282 |
-| Waiting for review | 309 |
+| Already one listing | 209 |
+| Applied in this release | 170 |
+| Waiting for review | 414 |
+| Held | 78 |
 
-Why the 309 wait (a link can have more than one reason):
-- Rests on an earlier join, because one of the two records is a member of an OpenStreetMap or other listing: 292.
+Why the 414 wait (a link can have more than one reason):
+- Rests on an earlier join: 292.
+- Forest Service and Recreation.gov names differ: 144. Many are a group campground against a family one.
+- The linked INFRA site carries another name than the recreation area: 52.
+- A listing shares its exact point with a third listing: 12. Heart Bar and Hirz Bay are two.
 - A member names another agency or operator: 23. Stony Creek is one.
-- Type differs, established against dispersed: 11.
+- The linked INFRA site has two names that are different places: 12. Frenchman (public name Big Cove) and Peace Valley (public name Silver Creek) are the two leads Codex named. Neither is merged. Neither is established as a false link.
+- Type differs: 11.
 - The Forest Service listing carries earlier members: 6.
 
-The 71 held links from 2.60.3 stay held. San Antonio, Quaking Aspen and Peterson Prairie are among them.
+## Independent review, round 1 (head 9010856)
+Codex reproduced the round 1 catalogue and held the PR for four findings and a validation gap. Each has tests that fail on 9010856. Codex's read-only reproduction script was run before and after.
 
-## How Codex's four preconditions are met
-1. Earlier joins are separated from automatic approval. None of the 291 proposals with an OpenStreetMap host is applied. Member attribution is unchanged: the host keeps its own record, and the absorbed record is a member with its own id.
-2. Host precedence. In every applied merge the Recreation.gov record is the current id of its listing and stays the host. The Forest Service id becomes a member. No legacy id is promoted. The 13 proposals that would put a legacy Recreation.gov record under a Forest Service host, and the one joining two OpenStreetMap hosts, are not applied. Barton Flats is among them.
-3. Type and fee. Type never moves between records. No applied pair differs on type, or free against paid. What does change on a host is listed under "Values a host gains" below.
-4. The queue is regenerated against the merged catalogue. `docs/identity/review-queue-2.60.0.csv` now has 1,109 pairs: 583 pass the five tests, 355 not merged, 171 covered by a waiting Tier 1 link. Decision columns are empty. Stevens Creek stays under human review.
+### 1. Shady Pines
+The key for recreation area 5032 (Shady Pines) points at INFRA site 5271.002731, which the agency calls Antelope and links to facility 232016. The same inventory maps a separate Shady Pines Campground, site 45262010602, with no facility id, 143 m away. The capture read only rows with a facility id, so that site was invisible.
+- The capture now reads every site that names a facility and every camping site with or without one. It records each linked site's internal name, public name and point, and every other camping site within 5 km.
+- The link builder holds a link when a separately mapped site carries the recreation area's name. That caught Shady Pines, and Shoreline (`usfs:5135`, `ridb:232098`).
+- `data/campsites/identity-review-holds.json` is a durable hold with its evidence. The link builder reads it on every run, and the ledger builder refuses a held pair. Shady Pines and Steel Bridge are recorded.
+- The agency rows were read again on 2026-12-16 and match Codex's account.
+- Before: `usfs:5032` absorbed into `ridb:232016`. After: held, two listings, old links unchanged.
 
-## Values a host gains
-A merged listing reads its member's values the same way the 608 Recreation.gov listings that already carried a Forest Service member do. For the 282 hosts:
-- Fee: 183 hosts had no fee class and now show the Forest Service record's: 179 paid, 3 conditional, 1 free. The fee names its source record. No host that had a fee class changed it.
-- Open status: 211 hosts gain the Forest Service record's status wording, such as closed for the season.
-- Type, name, coordinates, amenities and rig data of the host: unchanged on all 282. Member amenities and rig values stay attributed to the member.
-- 3 hosts gain a second state, from a member recorded across a state line.
+### 2. Status, season and restrictions
+The general merge filled a host's blank status from the member with no date or source. 211 hosts took a status from the November 29 capture, including "unreachable".
+- For a ledger merge the host keeps its own opening status, season, restrictions and stay limit, including when it has none. Nothing from the member enters the compact index status, the route summaries or an open filter.
+- The member's wording is kept as `member_notices` with its record id, agency, page link, retrieval date and source date when known. The popup shows it as "A separate Forest Service record for this campground, imported 2026-11-29, says:" with the wording, a statement that it does not set the listing's status and may be out of date, and a link to that record's page.
+- A host closure is never hidden or replaced. "Unreachable" is not treated as a status.
+- Before: One Mile showed "closed" as its own status. After: 0 of the 170 hosts changed status. One Mile shows no status of its own and the Forest Service notice beside it.
+- Scope: ledger merges only. The 608 earlier joins behave as before.
 
-This is the point most worth the reviewer's attention: whether a fee or a seasonal status from the Forest Service record should appear on the Recreation.gov host with attribution, as it does for earlier joins, or stay member evidence only.
+### 3. Fees and refresh safety
+- A fee class the host already has is never replaced, not by a conditional donor either. An unknown host fee takes the member's class with the member's record id, agency, wording and date. 113 hosts are filled: 112 paid, 1 conditional. No known fee changed.
+- Steel Bridge is under a review hold for individual fee review and is not merged. The popup's standing line on reservation charges still shows for every free or conditional listing.
+- Identity and eligibility are now separate. The ledger keeps the two ids together, so a published redirect is never removed. Before a member lends any fact, the build rechecks the records as they are now: both points valid, within 2,000 m, no type conflict, no free against paid conflict, no existing fee conflict. A member that fails lends nothing, and the index build stops with the reason so the last published catalogue stays until a person looks. The browser applies the same guard and takes no facts.
+- Before, in Codex's simulation: a conditional donor overwrote a known free host and a known paid host, and a donor moved hundreds of kilometres still set the host's fee and status. After: both known fees survive, and the moved donor stops the build with "the records are 312467 m apart".
+- Not rechecked at build time: operator. The Forest Service record's operator is the forest itself. The operator test stays in the link builder.
+
+### 4. Archiving a host
+- The history builder stops before writing when a ledger host has left the catalogue while a declared member is still published. It archives only when `host_retirements` in the review holds file names that host with an approver and a date.
+- When only the member disappears, the host stays and the old id still redirects to it.
+- Archived ids are never reactivated, as before.
+- Before, in Codex's simulation: the host and its alias were archived and the pair had zero active rows even after both records returned. After: the history pass stops, nothing is archived, continuity reports the host lost and the member moved, and the pair is whole when the host returns.
+
+### Owner instruction during the corrections (2026-12-16)
+Spruce (`ridb:233805`) and Ponderosa (`ridb:233804`) at Lake Isabel are published by Recreation.gov at one coordinate, 1.5 to 1.6 km from their two distinct Forest Service points. Merging would have removed those points and sent both campgrounds to the same place. Bartoo (`ridb:233263`) and Cedar Flat (`ridb:273816`) are held pending review.
+- All four pairs are recorded as review holds with their coordinates. None was in the rebuilt ledger: the name test already kept them out. The round 1 ledger had applied all four.
+- A general guard follows from Spruce and Ponderosa: a link waits when either listing shares its exact point with a third listing. It moved four more pairs out of the ledger, Heart Bar and Hirz Bay among them.
+- No coordinate from Gemini's research was applied, and nothing here asserts a bridge or road condition.
+
+### Ledger validation
+`validate()` now requires an approver with at least three letters, a real calendar date, a release number, and for Tier 1 the evidence bound to the entry: the two record ids equal the absorbed and host ids, the facility equals the host, a key, a distance inside the guard and two retrieval dates. Tier 2 entries are refused until 2.60.5 defines their evidence. `immutable()` checks that every released entry is still present byte for byte, and the ledger builder takes the released ledger as an optional second argument. All five of Codex's negative inputs are rejected.
+
+### Tests moved off the snapshot
+Expectations that name particular listings (One Mile, Shady Pines, Stevens Creek, the 170 count) now run only when the catalogue matches `tests/fixtures/identity-snapshot.json`. Fixture tests carry the invariants. The redirect path has its own test.
 
 ## How it works
-- `data/campsites/identity-merges.json` is the ledger: absorbed listing, host, tier, evidence, approver, date, release. An entry is never removed or rewritten. `scripts/build-identity-merges.js <release>` adds the links that `docs/identity/tier1-links.json` marks automatic. It refuses a BLM point, a duplicate, a chain, and an entry without evidence or approval.
-- `data-quality.js`, `cleanAndDedupeGeoJSON`: after name and distance matching, each ledger pair is joined when both listings are present as the head of their own listing. The host is the one the ledger names. A record with a declared host neither joins nor is joined by name, so a later source record with a similar name cannot pull a merged listing apart. The same code runs in the index build and in the browser.
-- `scripts/build-search-index.js` reads the ledger on every build, so the weekly data refresh keeps the merges. It stops if a ledger pair is published as two listings or under the wrong host.
-- `data/campsites/identity-hosts.json` carries `merges`, limited to pairs the index applied. The browser validates each against the host map before use.
-- `scripts/check-id-continuity.js` takes the ledger as a fifth argument and reports ledger moves apart from any other move. Any other move still fails.
-- `scripts/build-listing-history.js` does not archive a listing that the ledger merged into its host.
-- `scripts/build-identity-links.js` marks each Tier 1 link `automatic` or lists `not_automatic_reasons`.
+- `data/campsites/identity-merges.json` is the ledger: absorbed listing, host, tier, evidence, approver, date, release. `scripts/build-identity-merges.js <release> [released-ledger.json]` adds the links that `docs/identity/tier1-links.json` marks automatic.
+- `data/campsites/identity-review-holds.json` holds review holds and approved host retirements.
+- `data-quality.js`: after name and distance matching, each ledger pair is joined when both listings are present as the head of their own listing. `mergeDeclared` decides what the member may lend. A record with a declared host neither joins nor is joined by name. The same code runs in the index build and in the browser.
+- `scripts/build-search-index.js` reads the ledger on every build. It stops if a ledger pair is published as two listings, under the wrong host, or with a member that failed the eligibility recheck.
+- `data/campsites/identity-hosts.json` carries `merges`, limited to pairs the index applied.
+- `scripts/check-id-continuity.js` takes the ledger as a fifth argument and reports ledger moves apart from any other move.
 
 Adding ledger entries is a reviewed step run by hand. The weekly workflow does not run the ledger builder or the link builder.
 
 ## Tests
-- `tests/identity-merges.test.js`, 10 cases: One Mile in either read order with real records, type never moving, skipped merges, a declared record staying with its host against a same-name neighbor in four orders, BLM points, ledger validation, append-only ledger, host map validation, continuity, history, and the saved ledger against the saved index and host map with one Recreation.gov facility per merged group.
-- `tests/browser/identity-merges.spec.js`, desktop and phone: the former link `#site=usfs:33452` opens the ONE MILE listing, a stop saved under the old id is kept, and the OpenStreetMap listing stays separate.
-- Local: 887 Node tests, 533 Python tests, the browser identity check in both orders.
+- `tests/identity-merges.test.js`, 16 cases. `tests/identity-links.test.js`, 15 cases, including the shared-point case. `scripts/tests/test_usfs_infra_keys.py`, 10 cases.
+- `tests/browser/identity-merges.spec.js`, desktop and phone, fixed date, local catalogue files: the former link `#site=usfs:33452` opens ONE MILE, a stop saved under the old id is kept, the OpenStreetMap listing stays separate, the Forest Service notice shows with its date and link, no closure notice is raised from it, and the compact index row carries no status.
+- Fail on 9010856, pass here: 10 Node cases and 5 Python cases.
+- Local: 895 Node tests, 535 Python tests, the browser identity check in default and reversed order with 0 differences.
 
-## Limits
-- No merged pair was checked against an agency page by a person. The basis is the two agency fields.
-- 2,000 m is a guard, not proof. The largest applied distance is in the ledger for each entry.
-- The index builder's order dependence for non-BLM rows, known since 2.60.2, is unchanged. The merges themselves do not depend on order.
-- Not tested: Firefox, Safari, Vivaldi, a physical phone.
+## Review queue
+Regenerated against the merged catalogue: 1,132 pairs. 603 pass the five tests, 348 not merged, 181 covered by a waiting Tier 1 link, 5 with a Tier 1 hold on the same pair. Decision columns are empty. Stevens Creek stays under human review.
 
 ## For production acceptance after approval
-- Yosemite and Gunnison counts change because merged listings sit there. Four merged listings are within 25 miles of the Yosemite acceptance point and one near Gunnison (One Mile). The recorded 2.60.2 totals of 87 and 63 are not the expected values after this release. BLM points near Gunnison stay at 63.
+- Yosemite, at the centre the Trail-first panel really uses (37.775, -119.575), 25 miles, counted from the built index: 83 campgrounds with no rig length. 8 fits at 30 ft and at 22 ft, with 74 more that have no documented RV length. 82 with unknown lengths included. The 2.60.2 sample of 87 held both sides of four pairs (Cherry Valley, Saddlebag, Dry Gulch, Dirt Flat).
+- `scripts/acceptance/rig-fit-live.cjs` now records the centre and radius the panel searches from and counts its expected total from the served index at that centre. It carries no total from an earlier release.
+- Gunnison, direct distance at 38.465, -106.943, 25 miles: 111 to 110 listings, 63 BLM points both times.
+
+## Limits
+- No merged pair was checked against an agency page by a person. The basis is the agency key, the agency names and the guards.
+- The name test is conservative by design. It sends real duplicates with differing names to review.
+- The eligibility recheck does not cover operator, as noted above.
+- The index builder's order dependence for non-BLM rows, known since 2.60.2, is unchanged. The merges do not depend on order.
+- Member notices show the import date. A field date is shown only when the source record carries one, and the Forest Service capture carries none today.
+- Spanish and French strings have no native review.
+- Not tested: Firefox, Safari, Vivaldi, a physical phone.
 
 ## Test hardening carried in this PR
-The 2.60.3 deploy (run 49808208113) failed once on `tests/browser/trails.spec.js:69`: the layer list closed between opening it and the click on "Hiking trails near campground", and the click waited 45 seconds on a hidden checkbox. The same commit passed the full suite in the Test workflow, and the rerun deployed. The helper now reopens the list and retries until the box is checked, and never clicks a box that is already checked. No app code changed for this.
+The 2.60.3 deploy (run 49808208113) failed once on `tests/browser/trails.spec.js:69`: the layer list closed between opening it and the click on "Hiking trails near campground". The same commit passed the full suite in the Test workflow, and the rerun deployed. The helper now reopens the list and retries until the box is checked, and never clicks a box that is already checked. No app code changed for this.

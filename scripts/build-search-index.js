@@ -71,6 +71,10 @@ function buildSearchIndex(collections, quality = DataQuality, siteDetails = null
   // Members of unclassified hosts stay withheld across state files.
   const withheldMembers = quality.withheldMembers ? new Set(collections.flatMap(({state, geojson}) => [...quality.withheldMembers(geojson.features.map(raw=>History.filterActiveFeature(raw,history)).filter(Boolean), {state, ...(siteDetails ? {siteDetails} : {}), ...(amenitySidecars.ridb ? {amenityDetails:amenitySidecars.ridb} : {})})])) : null;
   const cleaned = quality.cleanAndDedupeGeoJSON({type:'FeatureCollection', features:input}, {...agencyIdentity, ...(preferredIds ? {preferredIds} : {}), ...(previousHosts ? {previousHosts} : {}), ...(siteDetails ? {siteDetails} : {}), ...(amenitySidecars.ridb ? {amenityDetails:amenitySidecars.ridb} : {}), ...(withheldMembers ? {withheldMembers} : {}), ...(declaredHosts?.size ? {declaredHosts} : {})});
+  // A declared member that can no longer lend facts safely (moved, or now in conflict) stops the build. The last
+  // published catalogue stays until a person has looked. The browser applies the same guard and takes no facts.
+  const unsafe = cleaned.features.filter(feature => feature.properties.declared_review?.length);
+  if (unsafe.length) throw new Error('Declared merge needs review before publication: ' + unsafe.slice(0, 5).map(feature => feature.properties.declared_review.map(row => `${row.source_record_id} into ${feature.properties.id} (${row.reasons.join('; ')})`).join(', ')).join(' | '));
   const sites = cleaned.features.map(feature => {
     quality.attachElevation(feature,elevationSnapshots);
     attachAmenities(feature);

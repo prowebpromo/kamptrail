@@ -5,7 +5,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const {buildLinks, buildFromRepository, normalizedName, agencyOf, recidInWebsite, csv, COLUMNS} = require('../scripts/build-identity-links.js');
+const {buildLinks, buildFromRepository, normalizedName, sameName, nameContains, agencyOf, recidInWebsite, csv, COLUMNS} = require('../scripts/build-identity-links.js');
+const snapshot = require('./fixtures/identity-snapshot.json').search_index_sha256;
 const root = path.resolve(__dirname, '..');
 const sha256 = text => crypto.createHash('sha256').update(text).digest('hex');
 
@@ -220,6 +221,67 @@ test('a Forest Service link is agency evidence only on the agency host', () => {
   assert.deepEqual(ids('https://www.fs.usda.gov/recarea/gmug/recarea/33452'), ['33452']);
 });
 
+// Codex round 1 on PR #245, finding 1. Shady Pines: the recreation area's key points at the Antelope site, and the
+// agency maps a separate Shady Pines site with no facility id 143 m away.
+const shadyPines = () => ({
+  sites: [site('usfs:5032', 'Shady Pines Campground', 44.336436, -116.188793), site('ridb:232016', 'Antelope (Boise National Forest, ID)', 44.3352778, -116.185)],
+  records: new Map([record('usfs:5032', 44.336436, -116.188793, {name: 'Shady Pines Campground'}), record('ridb:232016', 44.3352778, -116.185, {name: 'Antelope (Boise National Forest, ID)'})]),
+  infra: {keys: {5032: '5271.002731'}, sites: {'5271.002731': {rec1stop_id: '232016', site_name: 'ANTELOPE CAMPGROUND', public_site_name: 'Antelope (Boise National Forest, ID)', type: 'CAMPGROUND', lat: 44.33622, lng: -116.18847}},
+    nearby_camping_sites: {'5271.002731': [{site_cn: '45262010602', rec1stop_id: '', site_name: 'SHADY PINES CAMPGROUND', public_site_name: 'Shady Pines Campground', type: 'CAMPGROUND', lat: 44.3375, lng: -116.18857, distance_m: 143},
+      {site_cn: '5581.002731', rec1stop_id: '', site_name: 'CARTWRIGHT RIDGE CAMPGROUND', public_site_name: 'Cartwright Ridge Campground', type: 'CAMPGROUND', lat: 44.33397, lng: -116.19156, distance_m: 351}]}}
+});
+test('Shady Pines: a separately mapped site with the recreation area name holds the link, in either order', () => {
+  for (const reverse of [false, true]) {
+    const data = shadyPines();
+    if (reverse) { data.sites.reverse(); data.records = new Map([...data.records].reverse()); data.infra.nearby_camping_sites['5271.002731'].reverse(); }
+    const result = buildLinks(data);
+    assert.deepEqual(result.tier1, []);
+    assert.deepEqual(result.held.map(row => [row.usfs_record, row.ridb_record, row.reasons]), [['usfs:5032', 'ridb:232016',
+      ['the Forest Service maps a separate site named for this recreation area: INFRA 45262010602 "Shady Pines Campground", 143 m from the linked site, no Recreation.gov facility']]]);
+    assert.deepEqual(result.held[0].evidence.infra_site_name_internal, 'ANTELOPE CAMPGROUND');
+  }
+  // Without the neighbouring site the link is still not automatic: the names do not agree.
+  const alone = shadyPines();
+  delete alone.infra.nearby_camping_sites;
+  const [link] = buildLinks(alone).tier1;
+  assert.equal(link.automatic, false);
+  assert.deepEqual(link.not_automatic_reasons, ['names differ: Forest Service "Shady Pines Campground" against Recreation.gov "Antelope (Boise National Forest, ID)"',
+    'the linked INFRA site is named "ANTELOPE CAMPGROUND" and "Antelope (Boise National Forest, ID)", not "Shady Pines Campground"']);
+  // A recorded review hold keeps the pair held whatever the agency rows say later.
+  const cleared = shadyPines();
+  delete cleared.infra.nearby_camping_sites;
+  for (const key of ['site_name', 'public_site_name']) cleared.infra.sites['5271.002731'][key] = 'Shady Pines Campground';
+  cleared.sites[1].name = 'SHADY PINES'; cleared.records.get('ridb:232016').properties.name = 'SHADY PINES';
+  assert.equal(buildLinks(cleared).tier1[0].automatic, true, 'fixture: without the hold this pair would be automatic');
+  const held = buildLinks({...cleared, reviewHolds: [{usfs_record: 'usfs:5032', ridb_record: 'ridb:232016', reason: 'Two sites share the key.', recorded_on: '2026-12-16'}]});
+  assert.deepEqual([held.tier1, held.held[0].reasons], [[], ['review hold recorded 2026-12-16: Two sites share the key.']]);
+});
+
+test('an ordinary abbreviation, plural, spacing or district suffix is the same name; another word is not', () => {
+  for (const [a, b] of [['One Mile Campground - Gunnison RD', 'ONE MILE'], ['FRENCHMAN FAMILY CG.', 'Frenchman Campground'], ['Antelope (Boise National Forest, ID)', 'ANTELOPE CAMPGROUND'],
+    ['Printer Boy', 'PRINTERBOY'], ['Lower Twin Lakes', 'LOWER TWIN LAKE CAMPGROUND'], ['Big Mtn Cg', 'Big Mountain Campground'], ["Miner's Camp", 'MINERS CAMPGROUND'],
+    ['Lake Harriet Campground/Day Use', 'Lake Harriet Campground'], ['Cold Springs Campground (Group ONLY)', 'COLD SPRINGS GROUP CAMPGROUND']]) assert.ok(sameName(a, b), a + ' | ' + b);
+  for (const [a, b] of [['Shady Pines Campground', 'ANTELOPE CAMPGROUND'], ['Hard Rock Group Campground', 'HARD ROCK CAMPGROUND'], ['Big Cove Campground', 'FRENCHMAN FAMILY CG.'],
+    ['Silver Creek Campground', 'PEACE VALLEY GROUP CAMPGROUND'], ['Cedar Flat Group Camps', 'FERGUSON GROUP CG'], ['Camp 3', 'Camp 4'], ['', 'Campground'], ['Upper Pines', 'Lower Pines']]) assert.ok(!sameName(a, b), a + ' | ' + b);
+  assert.ok(nameContains('PRINTERBOY', 'Printerboy Group Campground') && !nameContains('FRENCHMAN FAMILY CG.', 'Big Cove Campground'));
+  // One Mile stays automatic with the agency's real spellings.
+  const data = oneMile();
+  data.infra.sites['9391.001191'] = {rec1stop_id: '232156', site_name: 'ONE MILE', public_site_name: 'One Mile Campground', type: 'CAMPGROUND', lat: 38.7272, lng: -106.7592};
+  assert.equal(buildLinks(data).tier1[0].automatic, true);
+  // Two campgrounds published at one Recreation.gov coordinate (Spruce and Ponderosa at Lake Isabel): merging would
+  // send both to the same point and drop the Forest Service's distinct points, so the link waits for a person.
+  const twins = oneMile();
+  twins.sites.push(site('ridb:999', 'OTHER GROUP', 38.7272222, -106.7591667));
+  for (const order of [twins.sites, [...twins.sites].reverse()]) {
+    const [waiting] = buildLinks({...twins, sites: order}).tier1;
+    assert.deepEqual([waiting.automatic, waiting.not_automatic_reasons], [false, ['ridb:232156 shares its exact point with ridb:999']]);
+  }
+  // A site whose public name is a different place waits for a person, even when the internal name agrees (Frenchman).
+  data.infra.sites['9391.001191'].public_site_name = 'Big Cove Campground';
+  const [link] = buildLinks(data).tier1;
+  assert.deepEqual([link.automatic, link.not_automatic_reasons], [false, ['the linked INFRA site has two names: "ONE MILE" and "Big Cove Campground"']]);
+});
+
 test('names, agencies, websites and spreadsheet cells', () => {
   assert.equal(normalizedName('One Mile Campground - Gunnison RD'), 'one mile');
   assert.equal(normalizedName('ONE MILE'), 'one mile');
@@ -243,13 +305,29 @@ test('the saved links and queue match the saved catalogue', () => {
   const linksText = fs.readFileSync(path.join(root, 'docs/identity/tier1-links.json'), 'utf8'), links = JSON.parse(linksText);
   const queueText = fs.readFileSync(path.join(root, 'docs/identity/review-queue-2.60.0.csv'), 'utf8');
   const indexText = fs.readFileSync(path.join(root, 'data/campsites/search-index.json'), 'utf8'), index = JSON.parse(indexText);
-  // One Mile was a Tier 1 link in 2.60.3. The ledger applied it in 2.60.4, so the two records are one listing
-  // and the link is no longer proposed.
-  assert.equal(links.tier1.find(row => row.usfs_record === 'usfs:33452'), undefined);
-  assert.deepEqual(index.sites.find(row => row.id === 'ridb:232156').legacy_ids, ['usfs:33452']);
   assert.ok(!linksText.includes('blm-site:') && !queueText.includes('blm-site:'));
-  // The OpenStreetMap element and Stevens Creek still wait for a person.
-  for (const pair of ['osm:way:335221812,ridb:232156,', 'osm:way:369742932,ridb:234055,']) assert.ok(queueText.includes('\n' + pair), pair);
+  // Expectations that name particular listings hold for the recorded catalogue snapshot only.
+  if (sha256(indexText) === snapshot) {
+    // One Mile was a Tier 1 link in 2.60.3. The ledger applied it in 2.60.4, so the link is no longer proposed.
+    assert.equal(links.tier1.find(row => row.usfs_record === 'usfs:33452'), undefined);
+    assert.deepEqual(index.sites.find(row => row.id === 'ridb:232156').legacy_ids, ['usfs:33452']);
+    // The OpenStreetMap element and Stevens Creek still wait for a person.
+    for (const pair of ['osm:way:335221812,ridb:232156,', 'osm:way:369742932,ridb:234055,']) assert.ok(queueText.includes('\n' + pair), pair);
+    // Shady Pines and Steel Bridge stay held through regeneration, with their reasons.
+    const shady = links.held.find(row => row.usfs_record === 'usfs:5032'), steel = links.held.find(row => row.usfs_record === 'usfs:73971');
+    assert.equal(shady.ridb_record, 'ridb:232016');
+    assert.ok(shady.reasons.some(text => /^review hold recorded 2026-12-16/.test(text)) && shady.reasons.some(text => /INFRA 45262010602 "Shady Pines Campground", 143 m from the linked site, no Recreation\.gov facility/.test(text)));
+    assert.ok(steel.reasons.some(text => /^review hold recorded 2026-12-16: Individual fee review/.test(text)));
+    // The four pairs the owner named on 2026-12-16 are held by recorded review holds.
+    for (const [usfsId, ridbId] of [['usfs:12795', 'ridb:233805'], ['usfs:12776', 'ridb:233804'], ['usfs:6773', 'ridb:233263'], ['usfs:20274', 'ridb:273816']]) {
+      const row = links.held.find(held => held.usfs_record === usfsId);
+      assert.equal(row.ridb_record, ridbId);
+      assert.ok(row.reasons.some(text => /^review hold recorded 2026-12-16/.test(text)), usfsId);
+      assert.ok(index.sites.some(site => site.id === usfsId) && index.sites.some(site => site.id === ridbId), usfsId + ' and ' + ridbId + ' stay separate listings');
+    }
+    // The two review leads wait for a person and are not merged.
+    for (const id of ['usfs:11192', 'usfs:5046']) { const lead = links.tier1.find(row => row.usfs_record === id); assert.equal(lead.automatic, false); assert.ok(lead.not_automatic_reasons.some(text => /^the linked INFRA site has two names/.test(text))); }
+  }
   // Nothing left to propose is automatic: every automatic link is in the ledger.
   assert.ok(links.tier1.every(row => row.automatic === false && row.not_automatic_reasons.length));
   // Each link names two different listings, once.

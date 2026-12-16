@@ -19,7 +19,11 @@ const usfs = (id, name, lat, lng, extra = {}) => ({type: 'Feature', geometry: {t
 const real = id => { for (const file of ['CO_merged.geojson', 'agency/CO.geojson']) { const found = read(file).features.find(f => f.properties.id === id); if (found) return structuredClone(found); } throw new Error('fixture record missing: ' + id); };
 const dedupe = (features, declared) => DQ.cleanAndDedupeGeoJSON({type: 'FeatureCollection', features}, {includeUnverified: true, ...(declared ? {declaredHosts: new Map(declared)} : {})}).features;
 const shape = features => features.map(f => [f.properties.id, [...(f.properties.legacy_ids || [])].filter(id => id !== f.properties.id).sort()]).sort();
-const entry = (absorbed, host, extra = {}) => ({absorbed, host, tier: 1, basis: 'infra_cn', evidence: {infra_cn: '9391.001191'}, approved_by: 'Owner decision', approved_on: '2026-12-14', applied_in: '2.60.4', ...extra});
+const entry = (absorbed, host, extra = {}) => ({absorbed, host, tier: 1, basis: 'infra_cn',
+  evidence: {usfs_record: absorbed, ridb_record: host, infra_cn: '9391.001191', rec1stop_id: String(host).slice(5), distance_m: 98, infra_keys_retrieved: '2026-12-15', infra_sites_retrieved: '2026-12-15'},
+  approved_by: 'Owner decision', approved_on: '2026-12-14', applied_in: '2.60.4', ...extra});
+// Expectations that name particular listings hold for one catalogue snapshot. A refreshed catalogue skips them.
+const snapshot = require('./fixtures/identity-snapshot.json').search_index_sha256 === require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(dir, 'search-index.json'))).digest('hex');
 
 test('One Mile: the declared merge joins the two agency records in either order', () => {
   const pair = () => [real('ridb:232156'), real('usfs:33452')];
@@ -84,14 +88,70 @@ test('a BLM point is never merged, by the ledger or by the join', () => {
   assert.ok(!index.sites.some(s => s.legacy_ids.some(id => id.startsWith('blm-site:'))));
 });
 
-test('the ledger refuses duplicates, chains and entries without approval or evidence', () => {
+test('the ledger refuses duplicates, chains and entries without approval, release or bound evidence', () => {
   const ok = {version: 1, merges: [entry('usfs:2', 'ridb:1')]};
   assert.deepEqual([...Merges.declaredHosts(ok)], [['usfs:2', 'ridb:1']]);
-  for (const bad of [{version: 2, merges: []}, {version: 1, merges: [entry('usfs:2', 'usfs:2')]}, {version: 1, merges: [entry('usfs:2', 'ridb:1'), entry('usfs:2', 'ridb:9')]},
-    {version: 1, merges: [entry('usfs:2', 'ridb:1'), entry('ridb:1', 'ridb:9')]}, {version: 1, merges: [entry('usfs:2', 'ridb:1', {approved_by: ''})]},
-    {version: 1, merges: [entry('usfs:2', 'ridb:1', {approved_on: 'pending'})]}, {version: 1, merges: [entry('usfs:2', 'ridb:1', {evidence: null})]}, {version: 1, merges: [entry('usfs:2', 'ridb:1', {tier: 3})]}]) {
-    assert.throws(() => Merges.validate(bad));
+  const evidence = change => ({evidence: {...entry('usfs:2', 'ridb:1').evidence, ...change}});
+  const bad = {
+    'wrong version': {version: 2, merges: []},
+    'self merge': {version: 1, merges: [entry('usfs:2', 'usfs:2')]},
+    'absorbed twice': {version: 1, merges: [entry('usfs:2', 'ridb:1'), entry('usfs:2', 'ridb:9')]},
+    'chain': {version: 1, merges: [entry('usfs:2', 'ridb:1'), entry('ridb:1', 'ridb:9')]},
+    'empty approver': {version: 1, merges: [entry('usfs:2', 'ridb:1', {approved_by: ''})]},
+    'whitespace approver': {version: 1, merges: [entry('usfs:2', 'ridb:1', {approved_by: '   '})]},
+    'punctuation approver': {version: 1, merges: [entry('usfs:2', 'ridb:1', {approved_by: '--'})]},
+    'word for a date': {version: 1, merges: [entry('usfs:2', 'ridb:1', {approved_on: 'pending'})]},
+    'February 30': {version: 1, merges: [entry('usfs:2', 'ridb:1', {approved_on: '2026-02-30'})]},
+    'no release': {version: 1, merges: [entry('usfs:2', 'ridb:1', {applied_in: undefined})]},
+    'release not a version': {version: 1, merges: [entry('usfs:2', 'ridb:1', {applied_in: 'next'})]},
+    'null evidence': {version: 1, merges: [entry('usfs:2', 'ridb:1', {evidence: null})]},
+    'empty evidence': {version: 1, merges: [entry('usfs:2', 'ridb:1', {evidence: {}})]},
+    'unknown tier': {version: 1, merges: [entry('usfs:2', 'ridb:1', {tier: 3})]},
+    'tier 2 before its evidence is defined': {version: 1, merges: [entry('usfs:2', 'ridb:1', {tier: 2})]},
+    'host not the evidence facility': {version: 1, merges: [{...entry('usfs:2', 'ridb:1'), host: 'ridb:234055'}]},
+    'evidence names another recreation area': {version: 1, merges: [entry('usfs:2', 'ridb:1', evidence({usfs_record: 'usfs:3'}))]},
+    'evidence facility differs': {version: 1, merges: [entry('usfs:2', 'ridb:1', evidence({rec1stop_id: '9'}))]},
+    'no key': {version: 1, merges: [entry('usfs:2', 'ridb:1', evidence({infra_cn: ''}))]},
+    'beyond the guard': {version: 1, merges: [entry('usfs:2', 'ridb:1', evidence({distance_m: 2001}))]},
+    'no distance': {version: 1, merges: [entry('usfs:2', 'ridb:1', evidence({distance_m: null}))]},
+    'no retrieval date': {version: 1, merges: [entry('usfs:2', 'ridb:1', evidence({infra_keys_retrieved: '2026-13-01'}))]},
+    'osm absorbed in tier 1': {version: 1, merges: [entry('osm:node:2', 'ridb:1')]},
+    'unknown basis': {version: 1, merges: [entry('usfs:2', 'ridb:1', {basis: 'name'})]}
+  };
+  for (const [label, ledger] of Object.entries(bad)) assert.throws(() => Merges.validate(ledger), undefined, label);
+});
+
+test('a released ledger entry cannot be changed or removed', () => {
+  const released = {version: 1, merges: [entry('usfs:2', 'ridb:1')]};
+  const grown = {version: 1, merges: [entry('usfs:2', 'ridb:1'), entry('usfs:5', 'ridb:4')]};
+  assert.equal(Merges.immutable(released, grown), grown);
+  assert.throws(() => Merges.immutable(released, {version: 1, merges: [entry('usfs:5', 'ridb:4')]}), /changed or removed: usfs:2/);
+  assert.throws(() => Merges.immutable(released, {version: 1, merges: [entry('usfs:2', 'ridb:1', {approved_on: '2026-12-15'})]}), /changed or removed: usfs:2/);
+  const moved = entry('usfs:2', 'ridb:7');
+  assert.throws(() => Merges.immutable(released, {version: 1, merges: [moved]}), /changed or removed: usfs:2/);
+});
+
+test('review holds are durable: a held pair never enters the ledger, however the links are rebuilt', () => {
+  const holds = Merges.validateHolds({version: 1, holds: [{usfs_record: 'usfs:5', ridb_record: 'ridb:50', reason: 'Two sites share the key', evidence: ['INFRA 1.1 and 1.2'], recorded_by: 'Reviewer', recorded_on: '2026-12-16'}], host_retirements: []});
+  const link = (absorbed, host) => ({tier: 1, basis: 'infra_cn', usfs_record: absorbed, ridb_record: host, host, absorbed, automatic: true, evidence: {infra_cn: '1.1', rec1stop_id: host.slice(5), distance_m: 10}});
+  const links = {inputs: {infra_keys_retrieved: '2026-12-15', infra_sites_retrieved: '2026-12-15'}, tier1: [link('usfs:5', 'ridb:50'), link('usfs:6', 'ridb:60')]};
+  for (const order of [links.tier1, [...links.tier1].reverse()]) {
+    const result = Merges.extend(Merges.EMPTY, {...links, tier1: order}, '2.60.4', holds);
+    assert.deepEqual(result.ledger.merges.map(row => row.absorbed), ['usfs:6']);
+    // A second run adds nothing and never brings the held pair back.
+    assert.deepEqual(Merges.extend(result.ledger, {...links, tier1: order}, '2.60.5', holds).added, []);
   }
+  assert.throws(() => Merges.refuseHeld({version: 1, merges: [entry('usfs:5', 'ridb:50')]}, holds), /under a review hold/);
+  for (const bad of [{version: 1}, {version: 1, holds: [{usfs_record: 'usfs:5', ridb_record: 'ridb:50', reason: '  ', evidence: ['x'], recorded_by: 'Reviewer', recorded_on: '2026-12-16'}]},
+    {version: 1, holds: [{usfs_record: 'usfs:5', ridb_record: 'ridb:50', reason: 'Because', evidence: [], recorded_by: 'Reviewer', recorded_on: '2026-12-16'}]},
+    {version: 1, holds: [{usfs_record: 'usfs:5', ridb_record: 'ridb:50', reason: 'Because', evidence: ['x'], recorded_by: 'Reviewer', recorded_on: '2026-02-30'}]},
+    {version: 1, holds: [], host_retirements: [{host: 'ridb:1', reason: 'Closed for good', approved_by: '', approved_on: '2026-12-16'}]}]) assert.throws(() => Merges.validateHolds(bad));
+  // The saved file is valid and holds the two pairs the round 1 review named. Neither is in the ledger or merged.
+  const saved = Merges.validateHolds(read('identity-review-holds.json')), ledger = read('identity-merges.json');
+  const held = saved.holds.map(row => row.usfs_record + '|' + row.ridb_record);
+  for (const pair of ['usfs:5032|ridb:232016', 'usfs:73971|ridb:251909', 'usfs:12795|ridb:233805', 'usfs:12776|ridb:233804', 'usfs:6773|ridb:233263', 'usfs:20274|ridb:273816']) assert.ok(held.includes(pair), pair);
+  Merges.refuseHeld(ledger, saved);
+  if (snapshot) { const ids = new Set(read('search-index.json').sites.map(site => site.id)); for (const id of ['usfs:5032', 'ridb:232016', 'usfs:73971', 'ridb:251909']) assert.ok(ids.has(id), id + ' stays its own listing'); }
 });
 
 test('only automatic links enter the ledger, and an existing entry is never rewritten', () => {
@@ -147,7 +207,7 @@ test('history: a listing merged by the ledger is not archived', () => {
 test('the saved ledger, index and host map agree, and each merged group is one facility', () => {
   const ledger = Merges.validate(read('identity-merges.json')), index = read('search-index.json'), hosts = read('identity-hosts.json');
   const rows = new Map(index.sites.map(site => [site.id, site]));
-  assert.ok(ledger.merges.length >= 282);
+  assert.ok(ledger.merges.length >= 1);
   for (const row of ledger.merges) {
     assert.equal(row.tier, 1);
     assert.match(row.absorbed, /^usfs:[1-9][0-9]*$/); assert.match(row.host, /^ridb:[1-9][0-9]*$/);
@@ -166,8 +226,133 @@ test('the saved ledger, index and host map agree, and each merged group is one f
     assert.ok(!members.some(id => id.startsWith('blm-site:')));
   }
   assert.deepEqual([...readDeclaredHosts(dir)].length, ledger.merges.length);
-  const one = rows.get('ridb:232156');
-  assert.deepEqual([one.legacy_ids, one.name, one.m.t], [['usfs:33452'], 'ONE MILE', 'established']);
-  // The OpenStreetMap element and Stevens Creek are untouched: they wait for a person.
-  assert.ok(rows.has('osm:way:335221812') && rows.has('ridb:234055') && rows.has('osm:way:369742932'));
+  if (snapshot) {
+    const one = rows.get('ridb:232156');
+    assert.deepEqual([one.legacy_ids, one.name, one.m.t, one.m.o], [['usfs:33452'], 'ONE MILE', 'established', undefined]);
+    // The OpenStreetMap element and Stevens Creek are untouched: they wait for a person.
+    assert.ok(rows.has('osm:way:335221812') && rows.has('ridb:234055') && rows.has('osm:way:369742932'));
+    // No merged host took an open status from its member: the compact row keeps the host's own, or none.
+    assert.equal(ledger.merges.length, 170);
+  }
+  // The old link resolves through the host map exactly as the browser reads it, apart from the listing rows.
+  const options = DQ.identityOptions(hosts);
+  for (const row of ledger.merges) if (hosts.merges[row.absorbed]) assert.equal(options.previousHosts.get(row.absorbed), row.host);
+});
+
+// ---- Codex round 1 on PR #245. Each case below failed on head 9010856.
+const {buildSearchIndex} = require('../scripts/build-search-index.js');
+const ONE = ['ridb:232156', 'usfs:33452'];
+const declaredOne = new Map([[ONE[1], ONE[0]]]);
+// The real builder on copies of the two One Mile source rows, as a refresh would run it.
+const build = (features, history = null) => buildSearchIndex([{state: 'CO', geojson: {type: 'FeatureCollection', features: structuredClone(features)}}], undefined, null, [], new Set([ONE[0]]), new Map([[ONE[1], ONE[0]]]), {}, history, declaredOne);
+const rowsOf = index => index.sites.map(site => [site.id, site.legacy_ids, site.m.f, site.m.o ?? null]);
+const hostOf = (features, declared = declaredOne) => DQ.cleanAndDedupeGeoJSON({type: 'FeatureCollection', features: structuredClone(features)}, {includeUnverified: true, declaredHosts: declared}).features;
+
+test('finding 2: opening status, season and restrictions stay with the dated member record', () => {
+  const host = real(ONE[0]), member = real(ONE[1]);
+  assert.equal(host.properties.open_status ?? null, null, 'fixture: the Recreation.gov row has no status of its own');
+  assert.deepEqual([member.properties.open_status, member.properties.retrieved_at], ['closed', '2026-11-29']);
+  for (const order of [[host, member], [member, host]]) {
+    const [merged] = hostOf(order), p = merged.properties;
+    // The host's own status stands, here none. The compact index row carries no status from the member.
+    assert.deepEqual([p.open_status ?? null, p.season ?? null, p.restrictions ?? null], [null, null, null]);
+    assert.deepEqual(p.member_notices, [{source_record_id: 'usfs:33452', source: 'US Forest Service', source_url: 'https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33452', retrieved_at: '2026-11-29', source_updated_at: null,
+      open_status: 'closed', season: 'May 23 to Oct. 7 (weather dependent)', restrictions: 'Off-Highway Vehicle use not allowed in the campground.',
+      fee_status: 'paid', fee_text: '$26 per night per camping unit; $10 per night electric fee; $10 per firewood bundle.', fee_checked: '2026-11-29'}]);
+  }
+  assert.deepEqual(rowsOf(build([host, member])), [['ridb:232156', ['usfs:33452'], 'paid', null]]);
+  assert.deepEqual(rowsOf(build([member, host])), rowsOf(build([host, member])));
+
+  // A host closure is never hidden or replaced by a member that says open, in either order.
+  const closedHost = structuredClone(host), openMember = structuredClone(member);
+  Object.assign(closedHost.properties, {open_status: 'temporarily closed', season: 'Closed for repairs'});
+  Object.assign(openMember.properties, {open_status: 'open', season: 'Year round'});
+  for (const order of [[closedHost, openMember], [openMember, closedHost]]) {
+    const p = hostOf(order)[0].properties;
+    assert.deepEqual([p.open_status, p.season], ['temporarily closed', 'Closed for repairs']);
+    assert.deepEqual([p.member_notices[0].open_status, p.member_notices[0].season], ['open', 'Year round']);
+    assert.equal(rowsOf(build(order))[0][3], 'temporarily closed');
+  }
+  // A failed lookup is not an operating status (Walupt Lake carried "unreachable").
+  const unreachable = structuredClone(member);
+  unreachable.properties.open_status = 'unreachable';
+  assert.equal('open_status' in hostOf([host, unreachable])[0].properties.member_notices[0], false);
+  // Without a declared merge nothing carries a member notice.
+  assert.ok(hostOf([host, member], new Map()).every(f => !f.properties.member_notices));
+});
+
+test('finding 3: a known host fee survives any donor, and an unknown one is filled with its source', () => {
+  const host = real(ONE[0]), member = real(ONE[1]);
+  // Unknown host fee: the member's class is taken and named as the member's, with its wording and date.
+  const filled = hostOf([host, member])[0].properties;
+  assert.deepEqual([filled.fee_status, filled.fee_source_record_id, filled.fee_source, filled.fee_checked, filled.fee_text],
+    ['paid', 'usfs:33452', 'US Forest Service', '2026-11-29', '$26 per night per camping unit; $10 per night electric fee; $10 per firewood bundle.']);
+  for (const fee of ['free', 'paid']) {
+    const known = structuredClone(host), donor = structuredClone(member);
+    Object.assign(known.properties, {schema_version: 3, fee_status: fee, fee_text: fee === 'free' ? 'Free camping' : 'Camping fee $10', cost: fee === 'free' ? 0 : 10});
+    Object.assign(donor.properties, {fee_status: 'conditional', fee_text: 'Free camping except during peak season', cost: null});
+    const alone = rowsOf(build([known]))[0][2];
+    assert.equal(alone, fee, 'fixture: the host fee is known on its own');
+    for (const order of [[known, donor], [donor, known]]) {
+      assert.deepEqual(rowsOf(build(order)), [['ridb:232156', ['usfs:33452'], fee, null]]);
+      const p = hostOf(order)[0].properties;
+      assert.deepEqual([p.fee_status, p.fee_text, p.fee_source_record_id ?? 'ridb:232156'], [fee, fee === 'free' ? 'Free camping' : 'Camping fee $10', 'ridb:232156']);
+      // The donor's wording is kept as that record's statement.
+      assert.equal(p.member_notices[0].fee_text, 'Free camping except during peak season');
+    }
+  }
+});
+
+test('finding 3: a donor that moved or now conflicts lends nothing, and the build stops for review', () => {
+  const host = real(ONE[0]), moved = real(ONE[1]);
+  moved.geometry.coordinates = [-110, 40];
+  Object.assign(moved.properties, {fee_status: 'free', fee_text: 'Free camping', open_status: 'Open', cost: 0});
+  for (const order of [[host, moved], [moved, host]]) {
+    assert.throws(() => build(order), /Declared merge needs review before publication: usfs:33452 into ridb:232156 \(the records are 312467 m apart\)/);
+    // The browser applies the same guard: the ids stay together, so the old link still resolves, and no fact is taken.
+    const features = hostOf(order);
+    assert.deepEqual(shape(features), [['ridb:232156', ['usfs:33452']]]);
+    const p = features[0].properties;
+    assert.deepEqual([p.fee_status, p.open_status ?? null, features[0].geometry.coordinates], ['unknown', null, [-106.7591667, 38.7272222]]);
+    assert.deepEqual(p.declared_review, [{source_record_id: 'usfs:33452', reasons: ['the records are 312467 m apart']}]);
+  }
+  const check2 = (change, reason) => {
+    const a = DQ.normalizeFeature(real(ONE[0]), {state: 'CO'}), b = DQ.normalizeFeature(real(ONE[1]), {state: 'CO'});
+    change(a, b);
+    assert.deepEqual(DQ.declaredFaults(a, b).map(text => text.replace(/\d+ m/, 'N m')), reason);
+  };
+  check2(() => {}, []);
+  check2((a, b) => { b.geometry.coordinates = [0, 0]; }, ['a record has no valid point']);
+  check2((a, b) => { b.geometry.coordinates = [-106.7591667, 38.7460]; }, ['the records are N m apart']);
+  check2((a, b) => { b.geometry = null; }, ['a record has no valid point']);
+  check2((a, b) => { b.properties.type = 'dispersed'; }, ['type established against dispersed']);
+  check2((a, b) => { a.properties.fee_status = 'free'; b.properties.fee_status = 'paid'; }, ['fee free against paid']);
+  check2((a, b) => { a.properties.fee_status = 'paid'; b.properties.fee_status = 'conditional'; }, []);
+});
+
+test('finding 4: a ledger host that leaves while its member is published is never archived without a review', () => {
+  const host = real(ONE[0]), member = real(ONE[1]);
+  const merged = build([host, member]), old = [host, member].map(feature => ({state: 'CO', feature}));
+  const args = {previousIndex: merged, previousRecords: old, scopes: new Set(['ridb:CO', 'usfs:US']), archivedAt: '2026-12-16T04:00:00Z', declaredHosts: declaredOne};
+  // The host disappears from a successful Recreation.gov refresh. The member is still published.
+  const withoutHost = build([member]);
+  assert.throws(() => buildHistory({...args, currentIndex: withoutHost, currentRecords: [old[1]]}), /Ledger host left the catalogue while its member is still published; review before archiving: ridb:232156 \(member usfs:33452\)/);
+  // Continuity also refuses that refresh: the host id is lost and the member moved the wrong way.
+  const report = check(merged, withoutHost, null, null, {version: 1, merges: [entry(ONE[1], ONE[0])]});
+  assert.deepEqual([report.lost.map(row => row.id), report.moved.map(row => row.id), report.merged], [['ridb:232156'], ['usfs:33452'], []]);
+  // Nothing was archived, so when the host reappears the pair is whole again.
+  assert.deepEqual(rowsOf(build([host, member])), [['ridb:232156', ['usfs:33452'], 'paid', null]]);
+  // An approved retirement lets the archive proceed. Archived ids are never reactivated afterwards.
+  const history = buildHistory({...args, currentIndex: withoutHost, currentRecords: [old[1]], hostRetirements: new Set(['ridb:232156'])});
+  assert.deepEqual(history.listings.map(row => [row.id, row.legacy_ids]), [['ridb:232156', ['usfs:33452']]]);
+  assert.deepEqual(rowsOf(build([host, member], history)), []);
+  // The other direction: only the member disappears. The host stays, and the old id still redirects to it.
+  const withoutMember = build([host]);
+  assert.deepEqual(rowsOf(withoutMember), [['ridb:232156', [], 'unknown', null]]);
+  assert.deepEqual(withoutMember.redirects, {'usfs:33452': 'ridb:232156'});
+  assert.deepEqual(buildHistory({...args, currentIndex: withoutMember, currentRecords: [old[0]]}).listings, []);
+  const after = check(merged, withoutMember, null, null, {version: 1, merges: [entry(ONE[1], ONE[0])]});
+  assert.deepEqual([after.lost, after.moved], [[], []]);
+  // The member comes back: it rejoins its host.
+  assert.deepEqual(rowsOf(build([host, member])), rowsOf(merged));
 });

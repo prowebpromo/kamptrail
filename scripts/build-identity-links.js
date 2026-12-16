@@ -35,6 +35,28 @@ function normalizedName(name) {
     .replace(/\bcamp\s*grounds?\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
+// Whether two agency names are the same campground name. Ordinary differences are ignored: case, punctuation,
+// a ranger-district suffix, a forest or state in parentheses, "campground", "CG", "family" and common
+// abbreviations. "Group", a number or any other word is material: Antelope is not Shady Pines, and a family
+// campground is not its group campground.
+const NAME_WORDS = new Map([['mtn', 'mountain'], ['mt', 'mount'], ['ck', 'creek'], ['crk', 'creek'], ['cr', 'creek'], ['lk', 'lake'], ['pt', 'point'], ['spgs', 'springs'], ['spg', 'spring'],
+  ['res', 'reservoir'], ['resv', 'reservoir'], ['fk', 'fork'], ['mdw', 'meadow'], ['mdws', 'meadows'], ['cyn', 'canyon'], ['grp', 'group'], ['st', 'saint'], ['ft', 'fort'], ['jct', 'junction'],
+  ['n', 'north'], ['s', 'south'], ['e', 'east'], ['w', 'west'], ['no', 'north'], ['so', 'south'], ['upr', 'upper'], ['lwr', 'lower'], ['&', 'and']]);
+const NAME_NOISE = new Set(['campground', 'campgrounds', 'cg', 'cgd', 'camp', 'camping', 'campsite', 'campsites', 'family', 'the', 'and', 'area', 'site', 'sites', 'recreation', 'rec', 'forest', 'national', 'nf', 'only', 'usfs']);
+function nameWords(name) {
+  const text = String(name || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\([^)]*\)/g, match => (/group/.test(match) ? ' group ' : ' '))
+    .replace(/\s+-\s+[^-]*\b(rd|ranger district)\s*$/, '').replace(/['\u2019]s\b/g, 's').replace(/['\u2019]/g, '').replace(/&/g, ' and ').replace(/\bday[\s-]*use\b/g, ' ');
+  // A plural is the same name: Twin Lake and Twin Lakes, Cold Spring and Cold Springs.
+  const singular = word => (word.length > 3 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word);
+  return text.split(/[^a-z0-9]+/).filter(Boolean).map(word => singular(NAME_WORDS.get(word) || word)).filter(word => !NAME_NOISE.has(word));
+}
+function nameKey(name) { return [...new Set(nameWords(name))].sort().join(' '); }
+// Equal as a set of words, or equal once spaces are ignored (Printer Boy and Printerboy).
+const sameName = (a, b) => { const x = nameKey(a), y = nameKey(b); return !!x && (x === y || nameWords(a).join('') === nameWords(b).join('')); };
+// One name only adds words to the other (Printerboy and Printerboy Group Campground). Used for a site's two names of its own.
+const nameContains = (a, b) => { const x = new Set(nameWords(a)), y = new Set(nameWords(b)); return x.size > 0 && y.size > 0 && ([...x].every(w => y.has(w)) || [...y].every(w => x.has(w)) || nameWords(a).join('').includes(nameWords(b).join('')) || nameWords(b).join('').includes(nameWords(a).join(''))); };
+
 // Rule test 3. A named agency is reduced to a class only when the wording is unmistakable.
 const AGENCIES = [
   ['usfs', /\b(u\.?s\.?d\.?a\.?|usfs|forest service|national forests?|national grasslands?)\b/],
@@ -74,7 +96,7 @@ function recidInWebsite(properties) {
   return [...found].sort(byText);
 }
 
-function buildLinks({sites, records, infra}) {
+function buildLinks({sites, records, infra, reviewHolds = []}) {
   const listings = [...sites].sort((a, b) => byText(a.id, b.id));
   const listingOf = new Map();
   for (const site of listings) for (const id of [site.id, ...(site.legacy_ids || [])]) listingOf.set(id, site);
@@ -89,6 +111,8 @@ function buildLinks({sites, records, infra}) {
   const elect = (a, b) => (rank(a.id) - rank(b.id) || byText(a.id, b.id)) <= 0 ? [a, b] : [b, a];
 
   // ---- Tier 1
+  const atPoint = new Map();
+  for (const site of listings) { const key = site.lat + ',' + site.lng; if (!atPoint.has(key)) atPoint.set(key, []); atPoint.get(key).push(site.id); }
   const stats = {recreation_areas_with_key: 0, key_names_no_facility: 0, recreation_area_not_listed: 0, facility_not_listed: 0, already_one_listing: 0, linked: 0, linked_automatic: 0, linked_waiting_for_review: 0, held: 0};
   // Every listed recreation area whose key reaches a listed facility is a claim, including the ones an earlier release already joined.
   const claims = [];
@@ -114,6 +138,17 @@ function buildLinks({sites, records, infra}) {
   for (const p of proposals) {
     const reasons = [], others = set => [...set].filter(id => id !== p.usfsRecord).sort(byText).join(' ');
     const from = pointOf(p.usfsRecord), to = pointOf(p.ridbRecord), distance = from && to ? meters(from, to) : null;
+    // The names the agencies give the two records and the INFRA site between them.
+    const usfsName = records.get(p.usfsRecord)?.properties?.name ?? (p.a.id === p.usfsRecord ? p.a.name : ''), ridbName = records.get(p.ridbRecord)?.properties?.name ?? (p.b.id === p.ridbRecord ? p.b.name : '');
+    const siteName = p.infraSite.site_name ?? '', publicName = p.infraSite.public_site_name ?? p.infraSite.name ?? '';
+    // A durable review hold: a person recorded why this pair must not merge automatically. It survives every rebuild.
+    for (const hold of reviewHolds) if (hold.usfs_record === p.usfsRecord && hold.ridb_record === p.ridbRecord) reasons.push(`review hold recorded ${hold.recorded_on}: ${hold.reason}`);
+    // The agency maps another camping site, with this recreation area's name, beside the linked one.
+    for (const other of infra.nearby_camping_sites?.[p.cn] || []) {
+      if ((sameName(other.site_name, usfsName) || sameName(other.public_site_name, usfsName)) && !sameName(siteName, usfsName) && !sameName(publicName, usfsName)) {
+        reasons.push(`the Forest Service maps a separate site named for this recreation area: INFRA ${other.site_cn} "${other.public_site_name || other.site_name}", ${other.distance_m} m from the linked site, ${other.rec1stop_id ? 'facility ' + other.rec1stop_id : 'no Recreation.gov facility'}`);
+      }
+    }
     if (!eligible(p.a) || !eligible(p.b)) reasons.push('a BLM point listing is never linked');
     if (perCn.get(p.cn).size > 1) reasons.push(`INFRA site ${p.cn} is also named by ${others(perCn.get(p.cn))}`);
     if (perFacility.get(p.ridbRecord).size > 1) reasons.push(`Recreation.gov facility ${p.infraSite.rec1stop_id} is also named by ${others(perFacility.get(p.ridbRecord))}`);
@@ -125,7 +160,7 @@ function buildLinks({sites, records, infra}) {
     const [host, absorbed] = elect(p.a, p.b);
     const row = {tier: 1, basis: 'infra_cn', usfs_record: p.usfsRecord, ridb_record: p.ridbRecord,
       evidence: {infra_cn: p.cn, infra_site_name: p.infraSite.name, infra_site_type: p.infraSite.type, rec1stop_id: p.infraSite.rec1stop_id,
-        distance_m: distance === null ? null : Math.round(distance), names: [p.a.name, p.b.name]},
+        distance_m: distance === null ? null : Math.round(distance), names: [p.a.name, p.b.name], usfs_name: usfsName, ridb_name: ridbName, infra_site_name_internal: siteName, infra_public_site_name: publicName},
       host: host.id, absorbed: absorbed.id, ids_that_would_move: members(absorbed).sort(byText)};
     if (reasons.length) {
       held.push({...row, tier: 'held', reasons}); stats.held++;
@@ -142,6 +177,16 @@ function buildLinks({sites, records, infra}) {
     if (p.a.id === p.usfsRecord && (p.a.legacy_ids || []).length) waits.push(`${p.a.id} carries members from an earlier join: ${[...p.a.legacy_ids].sort(byText).join(' ')}`);
     const other = [...new Set([p.a, p.b].flatMap(site => members(site).map(id => ({id, ...agencyOf(id, records.get(id)?.properties)}))).filter(r => r.agency && r.agency !== 'usfs').map(r => `${r.id}: ${r.stated}`))];
     if (other.length) waits.push(`a member names another agency or operator: ${other.sort(byText).join(' ; ')}`);
+    if (!sameName(usfsName, ridbName)) waits.push(`names differ: Forest Service "${usfsName}" against Recreation.gov "${ridbName}"`);
+    if (!sameName(usfsName, siteName) && !sameName(usfsName, publicName)) waits.push(`the linked INFRA site is named "${siteName}"${publicName && publicName !== siteName ? ` and "${publicName}"` : ''}, not "${usfsName}"`);
+    else if (siteName && publicName && !nameContains(siteName, publicName)) waits.push(`the linked INFRA site has two names: "${siteName}" and "${publicName}"`);
+    // The merged listing keeps the host's point. When another listing sits on exactly that point (two group
+    // campgrounds published at one Recreation.gov coordinate), merging would send both to the same place and
+    // drop the Forest Service's distinct points. A person decides those.
+    for (const site of [p.b, p.a]) {
+      const sharing = (atPoint.get(site.lat + ',' + site.lng) || []).filter(id => id !== p.a.id && id !== p.b.id);
+      if (sharing.length) waits.push(`${site.id} shares its exact point with ${sharing.sort(byText).join(' ')}`);
+    }
     const [ta, tb, fa, fb] = [p.a.m?.t, p.b.m?.t, p.a.m?.f, p.b.m?.f];
     if (ta && tb && ta !== 'unknown' && tb !== 'unknown' && ta !== tb) waits.push(`type ${ta} against ${tb}`);
     if (['free', 'paid'].includes(fa) && ['free', 'paid'].includes(fb) && fa !== fb) waits.push(`fee ${fa} against ${fb}`);
@@ -248,11 +293,13 @@ function readRecords(directory) {
 function buildFromRepository(root = ROOT) {
   const directory = path.join(root, 'data', 'campsites');
   const indexText = fs.readFileSync(path.join(directory, 'search-index.json'), 'utf8'), infraText = fs.readFileSync(path.join(root, 'data', 'sources', 'usfs-infra-keys.json'), 'utf8');
-  const infra = JSON.parse(infraText), result = buildLinks({sites: JSON.parse(indexText).sites, records: readRecords(directory), infra});
+  const holdsFile = path.join(directory, 'identity-review-holds.json'), holdsText = fs.existsSync(holdsFile) ? fs.readFileSync(holdsFile, 'utf8') : null;
+  const reviewHolds = holdsText ? require('./build-identity-merges.js').validateHolds(JSON.parse(holdsText)).holds : [];
+  const infra = JSON.parse(infraText), result = buildLinks({sites: JSON.parse(indexText).sites, records: readRecords(directory), infra, reviewHolds});
   const links = {version: 1,
     note: 'Proposed links only. Nothing reads this file to build the catalogue. Tier 1 links are applied in a later release through data/campsites/identity-merges.json.',
-    inputs: {search_index_sha256: sha256(indexText), usfs_infra_keys_sha256: sha256(infraText), infra_keys_retrieved: infra.source.retrieved, infra_sites_retrieved: infra.site_source.retrieved},
-    rule: {tier1: 'usfs recreation area infra_cn equals INFRA site_cn whose rec1stop_id is the Recreation.gov facility; records within 2000 m; one recreation area, one INFRA site, one facility, counted over every listed claim including earlier joins; the two records have coordinates of their own; the two listings carry one Recreation.gov facility between them; no BLM point. automatic: the two records head their own listings, the Forest Service listing has no earlier members, and no member disagrees on agency, type or fee',
+    inputs: {search_index_sha256: sha256(indexText), usfs_infra_keys_sha256: sha256(infraText), review_holds_sha256: holdsText ? sha256(holdsText) : null, infra_keys_retrieved: infra.source.retrieved, infra_sites_retrieved: infra.site_source.retrieved},
+    rule: {tier1: 'usfs recreation area infra_cn equals INFRA site_cn whose rec1stop_id is the Recreation.gov facility; records within 2000 m; one recreation area, one INFRA site, one facility, counted over every listed claim including earlier joins; the two records have coordinates of their own; the two listings carry one Recreation.gov facility between them; no BLM point. automatic: no review hold, no separately mapped site with the name of the recreation area, the Forest Service, Recreation.gov and INFRA names agree, neither listing shares its exact point with a third listing, the two records head their own listings, the Forest Service listing has no earlier members, and no member disagrees on agency, type or fee',
       host_precedence: PRECEDENCE},
     stats: result.stats, tier1: result.tier1, held: result.held};
   return {links: JSON.stringify(links, null, 1) + '\n', queue: csv(result.queue), result};
@@ -267,4 +314,4 @@ if (require.main === module) {
   console.log(JSON.stringify(result.stats, null, 1));
 }
 
-module.exports = {buildLinks, buildFromRepository, normalizedName, agencyOf, recidInWebsite, csv, meters, COLUMNS};
+module.exports = {buildLinks, buildFromRepository, normalizedName, nameKey, sameName, nameContains, agencyOf, recidInWebsite, csv, meters, COLUMNS};
