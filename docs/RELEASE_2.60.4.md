@@ -71,3 +71,6 @@ Adding ledger entries is a reviewed step run by hand. The weekly workflow does n
 
 ## For production acceptance after approval
 - Yosemite and Gunnison counts change because merged listings sit there. Four merged listings are within 25 miles of the Yosemite acceptance point and one near Gunnison (One Mile). The recorded 2.60.2 totals of 87 and 63 are not the expected values after this release. BLM points near Gunnison stay at 63.
+
+## Test hardening carried in this PR
+The 2.60.3 deploy (run 49808208113) failed once on `tests/browser/trails.spec.js:69`: the layer list closed between opening it and the click on "Hiking trails near campground", and the click waited 45 seconds on a hidden checkbox. The same commit passed the full suite in the Test workflow, and the rerun deployed. The helper now reopens the list and retries until the box is checked, and never clicks a box that is already checked. No app code changed for this.

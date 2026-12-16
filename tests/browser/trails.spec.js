@@ -46,8 +46,15 @@ async function clearLayerPicker(page) {
 async function enable(page){
   const opener=page.getByRole('button',{name:'Map layers',exact:true});
   const box=page.getByRole('checkbox',{name:'Hiking trails near campground',exact:true});
-  await activate(opener);
-  await activate(box);
+  // The layer list can close between opening it and the click (deploy run 49808208113 timed out there with the
+  // checkbox hidden). Reopen and try again until the box is checked. A box that is already checked is never clicked.
+  const checked=()=>page.getByRole('checkbox',{name:'Hiking trails near campground',exact:true,includeHidden:true}).isChecked();
+  await expect(async()=>{
+    if(await checked())return;
+    if(await opener.getAttribute('aria-expanded')!=='true')await activate(opener);
+    if(test.info().project.use.hasTouch)await box.tap({timeout:3000});else await box.click({timeout:3000});
+    expect(await checked()).toBe(true);
+  }).toPass({timeout:30000});
   await expect(page.getByRole('checkbox',{name:'Hiking trails near campground',exact:true,includeHidden:true})).toBeChecked();
   await clearLayerPicker(page);
   await expand(page);
