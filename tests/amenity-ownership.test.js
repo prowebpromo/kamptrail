@@ -102,7 +102,7 @@ test('rig fit and amenity filters match within one campsite record, never across
   const idx=buildSearchIndex([{state:'CO',geojson:{type:'FeatureCollection',features:[ridb(40),{...ridb(41),geometry:{type:'Point',coordinates:[-106,41]}}]}}],Q,{'40':{v:sigs,r:10,t:10},'41':{v:sigs,r:10,t:10}},[],null,null,{ridb:ridbPayload('40',10,{toilet:g(9)}),usfs:usfsPayload('41',[fsRecord()])});
   assert.equal(idx.amenity_version,1);
   const rows=Object.fromEntries(idx.sites.map(s=>[s.id,s]));assert.deepEqual(rows['ridb:40'].m.s,['toilet']);assert.equal(rows['ridb:40'].m.a,undefined);assert.deepEqual(rows['ridb:41'].m.a,['toilet']);
-  const rebuilt=idx.sites.map(R.indexFeature);
+  const rebuilt=idx.sites.map(row=>R.indexFeature(row,{'40':{v:sigs,r:10,t:10},'41':{v:sigs,r:10,t:10}}));
   assert.deepEqual(Q.applyFilters(rebuilt,{amenities:['toilet']}).map(f=>f.properties.id).sort(),['ridb:40','ridb:41']);
   assert.deepEqual(Q.applyFilters(rebuilt,{amenities:['toilet'],rigLength:35}).map(f=>f.properties.id),['ridb:41']);
 });

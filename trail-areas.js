@@ -191,16 +191,13 @@
     rigBox.append(rigFit.label, rigUnknown.label, rigAlso);
     rigBox.hidden = true;
     let rig = null;
-    // 2.61.0: the active filters are the one source of rig criteria, as on the map, the card and route discovery.
-    // A linked My rig profile reaches this panel through those filters, never directly.
+    // 2.61.0: the one resolved rig every surface reads (KampTrailFilters.rigCriteria): the active filters when they
+    // hold a length or hookups, otherwise the saved My rig profile.
     function rigSource() {
-      const set = global.KampTrailFilters?.getFilters?.() || {};
-      const criteria = global.DataQuality.rigCriteria(set);
-      if (!criteria.lengthFt) return null;
-      const profile = global.KampTrailRigProfile?.getProfile?.();
-      const feet = criteria.lengthFt, metric = profile?.displayUnits?.length === 'm';
-      return {...criteria, rigLength:feet, rigSize:criteria.type, travelLength:criteria.travelFt, rigIncludeUnknown:criteria.includeUnknown,
-        text:metric ? t('{length} m', {length:Number((feet * 0.3048).toFixed(3))}) : t('{length} ft', {length:global.DataQuality.lengthFeetLabel(feet)})};
+      const F = global.KampTrailFilters, criteria = F?.rigCriteria?.();
+      if (!criteria?.lengthFt) return null;
+      const feet = criteria.lengthFt;
+      return {...criteria, rigLength:feet, rigSize:criteria.type, travelLength:criteria.travelFt, rigIncludeUnknown:criteria.includeUnknown, text:F.rigLengthText(feet)};
     }
     // Returns 'criteria' when the length, hookups or rig type changed, 'label' when only the display
     // unit changed, and '' otherwise. Rig fit is on by default once a length exists.

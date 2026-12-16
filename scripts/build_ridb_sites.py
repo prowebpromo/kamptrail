@@ -33,7 +33,7 @@ The fields above are kept unchanged for one release, for pages cached before 2.6
        water and sewer -2, -1, 0, 1
        flags 1 walk-in, 2 boat-in, 4 hike-in, 8 tent-only, 16 group, 32 role unknown
        Host, payment and placeholder rows are left out and listed in the audit report.
-  vi   up to five campsite ids per class, in the same order as v
+       Campsite ids stay in the build audit report (data/sources/ridb-site-audit.json), not in the published file.
   lim  cap (reviewed feet), combined (1 when the reviewed limit includes the tow vehicle),
        warn (1 when the facility text mentions a length or turnaround limit and no reviewed entry exists)
 The payload carries a generation hash of v and lim. The search index carries the same hash.
@@ -314,10 +314,9 @@ def build(source, wanted, status=None, restrictions=None, now=None):
                 rec[k] = a[k]
         classes = sorted(a['v'].items())
         rec['v'] = [[len(ids), list(key[0]), *key[1:]] for key, ids in classes]
-        rec['vi'] = [sorted(ids, key=lambda x: (len(x), x))[:5] for _, ids in classes]
         out[fid] = rec
     for fid, info in facility_info.items():
-        out.setdefault(fid, {'t': 0, 'r': 0, 'L': 0, 'v': [], 'vi': []}).update(info)
+        out.setdefault(fid, {'t': 0, 'r': 0, 'L': 0, 'v': []}).update(info)
     for fid, rec in out.items():
         lim = restriction_entry(fid, restrictions, facility_text.get(fid, ''))
         if lim:

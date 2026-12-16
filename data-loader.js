@@ -436,8 +436,8 @@
       if(sum.group)parts.push(t("{0} group sites",{"0":sum.group}));
     }else parts.push(t("Campsite details are unavailable. Reconnect to update."));
     // The same engine and the same words as the list, Trail-first and route discovery.
-    const rig=DataQuality.rigCriteria(window.kamptrailFilters||{});
-    const fit=rig.siteActive?DataQuality.suitabilityText(DataQuality.suitability(p,rig),rig):'';
+    const F=window.KampTrailFilters,rig=F?.rigCriteria?F.rigCriteria():DataQuality.rigCriteria(window.kamptrailFilters||{});
+    const fit=rig.siteActive?DataQuality.suitabilityText(DataQuality.suitability(p,rig),rig,{lengthText:F?.rigLengthText?.(rig.lengthFt)}):'';
     const h=p.hookups||{},hk=[['electric','electric'],['water','water'],['sewer','sewer']].filter(([k])=>h[k]>0).map(([k,l])=>t("{0} at {1}", {"0":(uiLabel('hookup',l)),"1":(h[k])}));
     return `<div><strong>${t("RV sites (Recreation.gov):")}</strong> ${esc(parts.join(' · '))}</div>${fit?`<div class="kt-rig-fit"><strong>${t("For your rig:")}</strong> ${esc(fit)}</div>`:''}${hk.length?`<div><strong>${t("Hookups reported:")}</strong> ${esc(hk.join(', '))}${t(' sites')}</div>`:''}`;
   }
@@ -736,7 +736,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.60.4',
+    version:'2.61.0',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
@@ -778,6 +778,7 @@
     getCurrentFilters:()=>window.kamptrailFilters || defaults(),
     updateFilters(filters){window.kamptrailFilters={...defaults(),...filters};updateMarkers();requestForecast();},
     getAllCampsites:()=>state.allCampsites,
+    getSiteDetails:()=>state.siteDetails||null,
     // Any id ever published (canonical or legacy) finds its listing, also while only some of its states are loaded.
     // Every published id of one listing: its index id first, then its legacy ids.
     identityIds(id){const key=String(id);if(historyIds.has(key))return [key];const host=api.publishedId(key);return [...new Set([host,...(identity?.aliases[host]||[]),...(identity?.savedAliases.get(host)||[]),key])].filter(alias=>!historyIds.has(alias));},

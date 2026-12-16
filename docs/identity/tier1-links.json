@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Proposed links only. Nothing reads this file to build the catalogue. Tier 1 links are applied in a later release through data/campsites/identity-merges.json.",
  "inputs": {
-  "search_index_sha256": "b031ed2b660e612e3fa1f55651b914c6f67e0b37d867c4d2b6c07b8095574eae",
+  "search_index_sha256": "eec76e9351551dcc37ae2f972c68d9beabc97379ac0c92a87ee38e65b974e6ab",
   "usfs_infra_keys_sha256": "1398eb4ba19963b580b6b9d1c2f60844bef84a105995817d28b2c43528db841a",
   "review_holds_sha256": "76e74293224340966949ff861588c254371ea51255c14027f6c38ece8c296a2a",
   "infra_keys_retrieved": "2026-12-16",

@@ -36,9 +36,10 @@ function listingRow(feature, quality = DataQuality, states = []) {
   if(typeof p.open_status==='string'&&p.open_status.trim()&&p.open_status.trim().toLowerCase()!=='none')m.o=p.open_status.trim().toLowerCase().slice(0,80);
   if(p.rating!==null)m.q=p.rating;
   // g: the pre-2.61.0 length signature, kept for one release for pages cached before 2.61.0.
-  // v, l, k: the 2.61.0 site classes, reviewed limits and the evidence generation (docs/DESIGN_2.61.0_SUITABILITY.md).
+  // c, k: the Recreation.gov facility whose 2.61.0 site evidence this listing uses, and that evidence's generation
+  // (docs/DESIGN_2.61.0_SUITABILITY.md). The evidence itself is read from ridb-sites.json, one copy for every surface.
   if(p.rv_sigs?.length)m.g=p.rv_sigs;
-  if(Array.isArray(p.site_classes)){m.v=p.site_classes;m.g=legacySignature(p.site_classes);if(!m.g.length)delete m.g;if(p.site_limits)m.l=p.site_limits;if(p.site_evidence_gen)m.k=p.site_evidence_gen;}
+  if(Array.isArray(p.site_classes)){m.c=String(p.facility_id);m.g=legacySignature(p.site_classes);if(!m.g.length)delete m.g;if(p.site_evidence_gen)m.k=p.site_evidence_gen;}
   // x: access wording kinds from the listing's own agency record (2.60.2). Lists use it to withhold drive times.
   const access=quality.accessRestriction?quality.accessRestriction(p):null;if(access)m.x=access.kinds;
   const elevation=quality.elevationInfo(feature);if(elevation)m.e=elevation;
