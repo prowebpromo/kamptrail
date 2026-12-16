@@ -722,11 +722,14 @@
   // A declared merge (2.60.4) joins two listings the reviewed ledger names. The ledger settles identity: the ids
   // stay together and the old id keeps resolving. Whether the member may lend the host a fact is decided here,
   // from the records as they are now, every time.
-  const DECLARED_MAX_METERS = 2000;
+  // The same limits the link builder applies before a pair may enter the ledger. They are applied again on every
+  // rebuild, because a source refresh can move a record after the pair was approved.
+  const DECLARED_MAX_METERS = 500;
   const ownPoint = f => { const c = f?.geometry?.coordinates; return Array.isArray(c) && typeof c[0] === 'number' && typeof c[1] === 'number' && Number.isFinite(c[0]) && Number.isFinite(c[1]) && Math.abs(c[1]) <= 90 && Math.abs(c[0]) <= 180 && !(c[0] === 0 && c[1] === 0) ? {lat: c[1], lon: c[0]} : null; };
   const knownType = t => typeof t === 'string' && t && t !== 'other' && t !== 'unknown';
   // Why the member's facts cannot be used now. Empty when they can.
-  function declaredFaults(host, member) {
+  // sharing: ids of independent listings that sit on exactly the host's or the member's point, found by the caller.
+  function declaredFaults(host, member, sharing = []) {
     const p = host.properties, q = member.properties, faults = [], a = ownPoint(host), b = ownPoint(member);
     if (!a || !b) faults.push('a record has no valid point');
     else { const d = distanceMeters(a, b); if (!(d <= DECLARED_MAX_METERS)) faults.push('the records are ' + Math.round(d) + ' m apart'); }
@@ -734,12 +737,13 @@
     const charged = v => v === 'paid';
     if ((p.fee_status === 'free' && charged(q.fee_status)) || (charged(p.fee_status) && q.fee_status === 'free')) faults.push('fee ' + p.fee_status + ' against ' + q.fee_status);
     if (p.fee_conflict || q.fee_conflict) faults.push('a record already carries a fee conflict');
+    for (const text of sharing) faults.push(text);
     return faults;
   }
   const STATUS_FIELDS = ['open_status', 'season', 'restrictions', 'stay_limit'];
   const FEE_FIELDS = ['fee_status', 'cost', 'fee_text', 'fee_source', 'fee_checked', 'fee_evidence', 'fee_source_record_id', 'fee_source_field', 'fee_conflict'];
-  function mergeDeclared(host, member) {
-    const p = host.properties, q = member.properties, faults = declaredFaults(host, member);
+  function mergeDeclared(host, member, sharing = []) {
+    const p = host.properties, q = member.properties, faults = declaredFaults(host, member, sharing);
     // What the member says about opening, season and restrictions stays the member's, with its source and date.
     const notice = {source_record_id: q.id, source: (q.sources || [])[0] || q.source || null, source_url: q.source_url || null, retrieved_at: q.retrieved_at || q.source_retrieved_at || null, source_updated_at: q.source_updated_at || null};
     // "unreachable" records a failed lookup. It is not an operating status.
@@ -830,15 +834,32 @@
     // order. Both must be present as the head of their own listing. A listing that has not loaded, or a record
     // that sits inside another listing, is left as it is. A source point with its own identity is never joined.
     if (options.declaredHosts?.size) {
-      const gone = new Set();
+      const gone = new Set(), pairs = [];
       for (const [absorbedId, hostId] of [...options.declaredHosts].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) {
         const absorbed = ids.get(absorbedId), host = ids.get(hostId);
-        if (!absorbed || !host || absorbed === host || gone.has(absorbed) || gone.has(host)) continue;
+        if (!absorbed || !host || absorbed === host) continue;
         if (absorbed.properties.id !== absorbedId || host.properties.id !== hostId) continue;
         if (ownPointIdentity(absorbed.properties) || ownPointIdentity(host.properties)) continue;
         if ((absorbed.properties.legacy_ids || []).some(id => typeof id === 'string' && id.startsWith('blm-site:'))) continue;
+        pairs.push({absorbed, host, absorbedId, hostId});
+      }
+      // An independent listing on exactly the host's or the member's point is a reason for a person to look: the
+      // merged listing would sit on another campground. Every pair is judged against the listings as they stand
+      // before any pair is joined, so the outcome does not depend on order. The other record of the same pair
+      // is not independent, and neither is a record that is already a member of either listing.
+      const at = new Map(), key = f => { const c = f.geometry?.coordinates; return Array.isArray(c) ? c[1] + ',' + c[0] : null; };
+      for (const f of features) { const k = key(f); if (k === null) continue; if (!at.has(k)) at.set(k, []); at.get(k).push(f); }
+      for (const pair of pairs) {
+        pair.sharing = [];
+        for (const f of [pair.host, pair.absorbed]) {
+          const others = (at.get(key(f)) || []).filter(o => o !== pair.host && o !== pair.absorbed).map(o => o.properties.id).sort();
+          if (others.length) pair.sharing.push(f.properties.id + ' shares its exact point with ' + others.join(' '));
+        }
+      }
+      for (const {absorbed, host, absorbedId, sharing} of pairs) {
+        if (gone.has(absorbed) || gone.has(host)) continue;
         const moving = [absorbedId, ...(absorbed.properties.legacy_ids || [])];
-        mergeDeclared(host, absorbed);
+        mergeDeclared(host, absorbed, sharing);
         for (const id of moving) ids.set(id, host);
         gone.add(absorbed);
       }

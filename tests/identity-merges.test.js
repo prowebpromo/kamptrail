@@ -151,6 +151,9 @@ test('review holds are durable: a held pair never enters the ledger, however the
   const held = saved.holds.map(row => row.usfs_record + '|' + row.ridb_record);
   for (const pair of ['usfs:5032|ridb:232016', 'usfs:73971|ridb:251909', 'usfs:12795|ridb:233805', 'usfs:12776|ridb:233804', 'usfs:6773|ridb:233263', 'usfs:20274|ridb:273816', 'usfs:60831|ridb:232774', 'usfs:65218|ridb:232367']) assert.ok(held.includes(pair), pair);
   Merges.refuseHeld(ledger, saved);
+  // The five pairs in the four shared-point groups stay out of the ledger and stay separate listings.
+  const applied = new Set(ledger.merges.flatMap(row => [row.absorbed, row.host]));
+  for (const id of ['usfs:12601', 'ridb:231872', 'usfs:26241', 'ridb:232295', 'usfs:26279', 'ridb:232057', 'usfs:11218', 'ridb:232267', 'usfs:6425', 'ridb:232762']) assert.ok(!applied.has(id), id);
   if (snapshot) { const ids = new Set(read('search-index.json').sites.map(site => site.id)); for (const id of ['usfs:5032', 'ridb:232016', 'usfs:73971', 'ridb:251909']) assert.ok(ids.has(id), id + ' stays its own listing'); }
 });
 
@@ -356,4 +359,102 @@ test('finding 4: a ledger host that leaves while its member is published is neve
   assert.deepEqual([after.lost, after.moved], [[], []]);
   // The member comes back: it rejoins its host.
   assert.deepEqual(rowsOf(build([host, member])), rowsOf(merged));
+});
+
+// ---- Codex focused review of ac6f046: the 500 m and shared-point safeguards must hold on every rebuild, for
+// pairs already in the ledger. Cascade and Chalk Lake are two merged pairs 1.2 km apart in the real catalogue.
+const {buildFromDirectory, publish} = require('../scripts/build-search-index.js');
+const CASCADE = ['ridb:231866', 'usfs:12640'], CHALK = ['ridb:231867', 'usfs:12645'];
+const twoPairs = new Map([[CASCADE[1], CASCADE[0]], [CHALK[1], CHALK[0]]]);
+const buildTwo = features => buildSearchIndex([{state: 'CO', geojson: {type: 'FeatureCollection', features: structuredClone(features)}}], undefined, null, [], new Set([CASCADE[0], CHALK[0]]), new Map(twoPairs), {}, null, twoPairs);
+const dedupeTwo = features => DQ.cleanAndDedupeGeoJSON({type: 'FeatureCollection', features: structuredClone(features)}, {includeUnverified: true, declaredHosts: twoPairs}).features;
+const four = () => [real(CASCADE[0]), real(CASCADE[1]), real(CHALK[0]), real(CHALK[1])];
+const orders = rows => [rows, [...rows].reverse()];
+const at = (feature, [lng, lat]) => { feature.geometry.coordinates = [lng, lat]; return feature; };
+const north = (feature, metres) => at(feature, [feature.geometry.coordinates[0], feature.geometry.coordinates[1] + metres / 111194.9]);
+
+test('refresh: a ledger host that lands on another listing stops the build, in either order', () => {
+  const good = rowsOf(buildTwo(four()));
+  assert.deepEqual(good.map(row => [row[0], row[1]]), [['ridb:231866', ['usfs:12640']], ['ridb:231867', ['usfs:12645']]]);
+  assert.deepEqual(rowsOf(buildTwo(four().reverse())), good);
+  // A refresh moves the Cascade host onto the Chalk Lake host's coordinate. Ids alone would still look right.
+  const moved = four();
+  at(moved[0], moved[2].geometry.coordinates);
+  for (const rows of orders(moved)) {
+    assert.throws(() => buildTwo(rows), /Declared merge needs review before publication: .*ridb:231866 shares its exact point with ridb:231867/);
+    // The browser guard: ids stay with their hosts, so old links resolve, and no member fact is lent.
+    const features = dedupeTwo(rows), cascade = features.find(f => f.properties.id === CASCADE[0]).properties, chalk = features.find(f => f.properties.id === CHALK[0]).properties;
+    assert.deepEqual(shape(features), [['ridb:231866', ['usfs:12640']], ['ridb:231867', ['usfs:12645']]]);
+    assert.ok(cascade.declared_review[0].reasons.includes('ridb:231866 shares its exact point with ridb:231867'));
+    assert.ok(chalk.declared_review[0].reasons.includes('ridb:231867 shares its exact point with ridb:231866'));
+    for (const p of [cascade, chalk]) assert.deepEqual([p.fee_status, p.fee_source_record_id ?? null, p.open_status ?? null], ['unknown', null, null], 'the host keeps only its own facts');
+  }
+});
+
+test('refresh: a newly shared member point, or an unrelated listing placed on the host, needs review', () => {
+  // The Cascade member lands exactly on the Chalk Lake member, an unrelated record. Its host is placed 60 m away,
+  // so the distance test passes and only the shared member point is in play.
+  const memberShared = four();
+  at(memberShared[1], memberShared[3].geometry.coordinates);
+  at(memberShared[0], memberShared[3].geometry.coordinates); north(memberShared[0], 60);
+  for (const rows of orders(memberShared)) assert.throws(() => buildTwo(rows), /usfs:12640 shares its exact point with usfs:12645/);
+  // A third, unrelated campground appears exactly on the Cascade host. The pair itself has not moved.
+  const third = real('usfs:33452');
+  at(third, real(CASCADE[0]).geometry.coordinates);
+  for (const rows of orders([...four(), third])) assert.throws(() => buildTwo(rows), /usfs:12640 into ridb:231866 \(ridb:231866 shares its exact point with usfs:33452\)/);
+  // The same third campground 30 m away is no reason to stop.
+  const near = north(structuredClone(third), 30);
+  for (const rows of orders([...four(), near])) assert.equal(buildTwo(rows).sites.length, 3);
+});
+
+test('refresh: the other record of the same listing is not a third party', () => {
+  // The member sits exactly on its own host: that is the pair, not an independent listing.
+  const onHost = four();
+  at(onHost[1], onHost[0].geometry.coordinates);
+  for (const rows of orders(onHost)) assert.deepEqual(rowsOf(buildTwo(rows)).map(row => [row[0], row[1]]), [['ridb:231866', ['usfs:12640']], ['ridb:231867', ['usfs:12645']]]);
+  // The same record read from a second state file is one record, not a neighbour.
+  const twice = [...four(), real(CASCADE[0])];
+  for (const rows of orders(twice)) assert.equal(buildTwo(rows).sites.length, 2);
+  // A record that is already a member of the host listing through a name join is an alias too.
+  const alias = real(CASCADE[1]);
+  alias.properties.id = 'usfs:999001';
+  alias.properties.name = real(CASCADE[0]).properties.name;
+  at(alias, real(CASCADE[0]).geometry.coordinates);
+  const joined = dedupeTwo([...four(), alias]);
+  const host = joined.find(f => f.properties.id === CASCADE[0]);
+  assert.ok(host.properties.legacy_ids.includes('usfs:999001'), 'fixture: the same-name record joins the host by name');
+  assert.equal(host.properties.declared_review, undefined, 'an alias of the host on the host point raised a review');
+  assert.deepEqual(host.properties.declared_members, ['usfs:12640']);
+});
+
+test('refresh: 500 m is accepted and just over needs review, in either order', () => {
+  const separation = rows => Math.round(DQ.declaredFaults(DQ.normalizeFeature(structuredClone(rows[0]), {state: 'CO'}), DQ.normalizeFeature(structuredClone(rows[1]), {state: 'CO'})).length);
+  const placed = metres => { const rows = four(); at(rows[1], rows[0].geometry.coordinates); north(rows[1], metres); return rows; };
+  for (const rows of orders(placed(499))) assert.equal(buildTwo(rows).sites.length, 2);
+  assert.equal(separation(placed(499)), 0);
+  for (const rows of orders(placed(502))) assert.throws(() => buildTwo(rows), /usfs:12640 into ridb:231866 \(the records are 50[0-9] m apart\)/);
+  // Codex's two single-change cases: +0.0085 degrees of latitude on the host alone (about 945 m) is now refused.
+  const shifted = four();
+  at(shifted[0], [shifted[0].geometry.coordinates[0], shifted[0].geometry.coordinates[1] + 0.0085]);
+  for (const rows of orders(shifted)) assert.throws(() => buildTwo(rows), /usfs:12640 into ridb:231866 \(the records are \d{3,4} m apart\)/);
+  // No pair in the saved ledger is near the limit by accident: every one is inside it today.
+  for (const row of Merges.validate(read('identity-merges.json')).merges) assert.ok(row.evidence.distance_m <= 500);
+  assert.throws(() => Merges.validate({version: 1, merges: [entry('usfs:2', 'ridb:1', {evidence: {...entry('usfs:2', 'ridb:1').evidence, distance_m: 501}})]}), /500 m automatic limit/);
+});
+
+test('refresh: the ordinary rebuild rejects a moved host and leaves the published files untouched', {timeout: 240000}, () => {
+  if (!snapshot) return;
+  const files = ['search-index.json', 'identity-hosts.json', 'index.json', 'coordinate-index.json', 'withdrawn.json', 'identity-merges.json'];
+  const digest = () => files.map(name => require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(dir, name))).digest('hex'));
+  const before = digest(), index = read('search-index.json'), chalk = index.sites.find(site => site.id === CHALK[0]);
+  let changed = 0;
+  // The normal rebuild path on the whole catalogue, with one host coordinate changed in memory. No new ledger.
+  const features = rows => { for (const f of rows) if (f.properties.id === CASCADE[0]) { changed++; f.geometry.coordinates = [chalk.lng, chalk.lat]; } return rows; };
+  assert.throws(() => publish(dir, {features}), /Declared merge needs review before publication: .*shares its exact point with/);
+  assert.ok(changed >= 1);
+  assert.deepEqual(digest(), before, 'a rejected refresh changed a published file');
+  assert.deepEqual(fs.readdirSync(dir).filter(name => name.endsWith('.tmp')), []);
+  // The same path with nothing moved is exactly the saved catalogue.
+  const again = buildFromDirectory(dir);
+  assert.equal(JSON.stringify(again) + '\n', fs.readFileSync(path.join(dir, 'search-index.json'), 'utf8'));
 });
