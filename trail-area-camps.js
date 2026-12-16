@@ -25,7 +25,7 @@
   const fitRank = site => site.fit ? (FIT_RANK[site.fit] ?? 2) : 0;
 
   async function nearby(center, radiusMiles, filters = {}, {
-    signal, loadIndex = () => root.KampTrailData.loadSearchIndex()
+    signal, loadIndex = () => root.KampTrailData.loadSearchIndex(), siteDetails = root.KampTrailData?.getSiteDetails?.()
   } = {}) {
     if (!Array.isArray(center) || center.length !== 2 || !validLocation(...center) ||
         !Number.isFinite(radiusMiles) || radiusMiles <= 0) {
@@ -48,7 +48,7 @@
       if (!campingTypes.has(row.m.t) || Math.abs(row.lat - center[1]) > latSpan) continue;
       const miles = routes.miles(center, [row.lng, row.lat]);
       if (miles <= radiusMiles) {
-        const feature = routes.indexFeature(row);
+        const feature = routes.indexFeature(row, siteDetails);
         candidates.push({feature, miles});
       }
     }
@@ -70,7 +70,7 @@
         const result = DQ.suitability(feature.properties, rig);
         site.fit = result.state;
         site.fitSites = result.qualifying;
-        site.fitText = DQ.suitabilityText(result, rig);
+        site.fitText = DQ.suitabilityText(result, rig, {lengthText: root.KampTrailFilters?.rigLengthText?.(rig.lengthFt)});
       }
       return site;
     }).sort((a, b) => fitRank(a) - fitRank(b) || a.miles - b.miles || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
@@ -81,7 +81,7 @@
       ? DQ.applyFilters(features, {...applied, rigIncludeUnknown: true}).filter(feature => !matched.has(feature)) : [];
     note('undocumented', left.length);
     note('alternatives', rig.siteActive ? DQ.suitabilityAlternatives(features, applied).map(feature => ({id: feature.properties.id, name: feature.properties.name,
-      text: DQ.suitabilityText(DQ.suitability(feature.properties, rig), rig)})) : []);
+      text: DQ.suitabilityText(DQ.suitability(feature.properties, rig), rig, {lengthText: root.KampTrailFilters?.rigLengthText?.(rig.lengthFt)})})) : []);
     return sites;
   }
 

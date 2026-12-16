@@ -9,8 +9,15 @@ const center = [-109.5, 38.5];
 function row(id, lng, lat, type, fee, extra = {}) {
   return {id, name: id, lng, lat, states: ['UT'], m: {t: type, f: fee}, ...extra};
 }
+// 2.61.0: a row with m.v stands for a row naming its facility (m.c) plus that facility's evidence in ridb-sites.json.
 function catalogue(sites) {
-  return {loadIndex: async () => ({version: 1, filter_version: 1, sites})};
+  const siteDetails = {}, rows = sites.map((row, i) => {
+    if (!Array.isArray(row.m?.v)) return row;
+    const {v, ...m} = row.m, c = String(9000 + i);
+    siteDetails[c] = {t: 1, r: 1, L: 0, v};
+    return {...row, m: {...m, c}};
+  });
+  return {loadIndex: async () => ({version: 1, filter_version: 1, sites: rows}), siteDetails};
 }
 
 test('area campground results use published fee and type independently, including when they disagree with names', async () => {

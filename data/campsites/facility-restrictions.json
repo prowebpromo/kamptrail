@@ -1,0 +1,63 @@
+{
+ "version": 1,
+ "note": "Reviewed campground vehicle limits for the suitability engine (2.61.0). A number enters only through a reviewed entry here, never from prose by code. cap_ft is the campground's own limit in feet. combined is true when the limit includes the tow vehicle. Each entry names its source and reviewer. Facilities not in the catalogue are kept so a later import gets the reviewed limit.",
+ "facilities": {
+  "232817": {
+   "name": "Mammoth Pool Campground (Sierra National Forest, CA)",
+   "cap_ft": 30,
+   "combined": false,
+   "kind": "length_cap",
+   "quote": "Agency limit 30 ft.",
+   "url": "https://www.fs.usda.gov/r05/sierra/recreation/mammoth-pool-campground",
+   "recorded_by": "Codex post-PR #247 RV checks, 2026-12-16",
+   "recorded_on": "2026-12-16"
+  },
+  "233720": {
+   "name": "Riverside Campground (Pike and San Isabel National Forests, CO)",
+   "cap_ft": 30,
+   "combined": false,
+   "kind": "length_cap",
+   "quote": "Agency cap 30 ft. RV and trailer facility cap of 30 ft beside visitor site maxima of 40 to 90 ft.",
+   "url": "https://www.fs.usda.gov/r02/psicc/recreation/riverside-campground",
+   "recorded_by": "Codex post-PR #247 validation addendum, 2026-12-16",
+   "recorded_on": "2026-12-16"
+  },
+  "232158": {
+   "name": "Bogan Flats Campground (White River National Forest, CO)",
+   "cap_ft": 40,
+   "combined": false,
+   "kind": "length_cap",
+   "quote": "Agency has a 40 ft RV maximum.",
+   "url": "https://www.fs.usda.gov/r02/whiteriver/recreation/bogan-flats-campground",
+   "recorded_by": "Codex post-PR #247 RV checks, 2026-12-16",
+   "recorded_on": "2026-12-16"
+  },
+  "231931": {
+   "name": "Soldier Creek Campground (UT)",
+   "combined": true,
+   "kind": "combined_length",
+   "quote": "Vehicle limit includes tow vehicle.",
+   "url": "https://www.recreation.gov/camping/campgrounds/231931",
+   "recorded_by": "Codex post-PR #247 validation addendum, 2026-12-16",
+   "recorded_on": "2026-12-16"
+  },
+  "232230": {
+   "name": "Granite Flat Campground (UT)",
+   "combined": true,
+   "kind": "combined_length",
+   "quote": "Facility says vehicle length includes tow vehicle.",
+   "url": "https://www.recreation.gov/camping/campgrounds/232230",
+   "recorded_by": "Codex post-PR #247 RV checks, 2026-12-16",
+   "recorded_on": "2026-12-16"
+  },
+  "231933": {
+   "name": "Wolf Creek Campground (UT)",
+   "combined": true,
+   "kind": "combined_length",
+   "quote": "Facility page says vehicle length includes tow vehicle.",
+   "url": "https://www.recreation.gov/camping/campgrounds/231933",
+   "recorded_by": "Codex post-PR #247 RV checks, 2026-12-16",
+   "recorded_on": "2026-12-16"
+  }
+ }
+}

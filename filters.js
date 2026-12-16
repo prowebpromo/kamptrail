@@ -58,8 +58,22 @@
     const f=window.KampTrailRigProfile?.toFilters(profile);if(!f)return false;
     Object.assign(state.filters,f);sync();apply('profile');return true;
   }
+  // 2.61.0: the one resolved rig for every fit line. The active filters when they hold a length or hookups,
+  // otherwise the saved My rig profile. Only the map's own filtering requires the filters.
+  function rigCriteria(){
+    const DQ=window.DataQuality,fromFilters=DQ.rigCriteria(state.filters);
+    if(fromFilters.siteActive)return Object.assign(fromFilters,{source:'filters'});
+    const profile=window.KampTrailRigProfile?.getProfile?.(),f=profile&&window.KampTrailRigProfile.toFilters(profile);
+    const fromProfile=f?DQ.rigCriteria(f):null;
+    return fromProfile?.siteActive?Object.assign(fromProfile,{source:'profile'}):Object.assign(fromFilters,{source:'none'});
+  }
+  function rigLengthText(feet){
+    if(!(feet>0))return '';
+    const metric=window.KampTrailRigProfile?.getProfile?.()?.displayUnits?.length==='m';
+    return metric?t('{length} m',{length:Number((feet*0.3048).toFixed(3))}):t('{length} ft',{length:window.DataQuality.lengthFeetLabel(feet)});
+  }
   window.KampTrailFilters={
-    version:'2.60.4',
+    version:'2.61.0',rigCriteria,rigLengthText,
     init(map){
       const p=document.createElement('dialog');p.id='kt-filter-panel';p.style.cssText='display:none;position:absolute;left:12px;width:300px;border-radius:10px;box-shadow:0 4px 20px #0003';
       p.setAttribute('aria-label',t("Campsite filters"));

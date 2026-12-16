@@ -1188,7 +1188,10 @@
     const lengthFt = Number.isFinite(len) && len > 0 && len <= 80 ? len : 0;
     const travelFt = Number.isFinite(travel) && travel > 0 && travel <= 200 ? travel : 0;
     const hookups = Array.isArray(f?.hookups) ? HOOKUP_NAMES.filter(h => f.hookups.includes(h)) : [];
-    return {type, lengthFt, travelFt, hookups, includeUnknown: f?.rigIncludeUnknown === true, siteActive: lengthFt > 0 || hookups.length > 0};
+    const out = {type, lengthFt, travelFt, hookups, includeUnknown: f?.rigIncludeUnknown === true, siteActive: lengthFt > 0 || hookups.length > 0};
+    // Cached for the per-site loop. Not enumerable, so the criteria still compare as plain data.
+    Object.defineProperty(out, 'needMm', {value: lengthMm(lengthFt)});
+    return out;
   }
   // The limit for the rig's own equipment: -1 not named, 0 named with no length, >0 feet. "Any" and tent read
   // the longest RV-type entry. A motorhome reads its own entry and then generic RV. Every other type reads only its own.
@@ -1201,7 +1204,7 @@
     const [, eq, veh, drv, e, w, s, flags] = cls;
     if (!eq.some(x => x >= 0)) return null;
     if (flags & ACCESS_FLAGS) { notes.add('access'); return 'no'; }
-    const need = lengthMm(c.lengthFt), own = ownLimit(eq, c.type);
+    const need = c.needMm ?? lengthMm(c.lengthFt), own = ownLimit(eq, c.type);
     let no = false, conflict = false, unknown = false, alternative = false;
     const caveats = [];
     if (need) {
@@ -1278,22 +1281,23 @@
   };
   function rigTypeLabel(type) { const name = t(RIG_TYPE_NAMES[RIG_TYPES.includes(type) ? type : 'all']); return name[0].toUpperCase() + name.slice(1); }
   // One wording for every surface.
-  function suitabilityText(r, c) {
-    const length = c.lengthFt ? lengthFeetLabel(c.lengthFt) : 0, n = r.qualifying;
+  // opts.lengthText shows the rig length in the visitor's display unit ("35 ft", "10.668 m"). Default: feet.
+  function suitabilityText(r, c, opts = {}) {
+    const length = c.lengthFt ? (opts.lengthText || t('{length} ft', {length: lengthFeetLabel(c.lengthFt)})) : '', n = r.qualifying;
     const hookups = c.hookups.map(h => t({electric: 'electric', water: 'water', sewer: 'sewer'}[h])).join(' + ');
     const typeName = c.type === 'all' || c.type === 'tent' ? '' : t(RIG_TYPE_NAMES[c.type]);
     let text;
     if (r.state === 'fits' || r.state === 'caveat') {
       text = length
-        ? (typeName ? t(n === 1 ? '{n} site lists {length} ft or more for a {type}' : '{n} sites list {length} ft or more for a {type}', {n, length, type: typeName})
-          : t(n === 1 ? '{n} site lists {length} ft or more' : '{n} sites list {length} ft or more', {n, length}))
+        ? (typeName ? t(n === 1 ? '{n} site lists {length} or more for a {type}' : '{n} sites list {length} or more for a {type}', {n, length, type: typeName})
+          : t(n === 1 ? '{n} site lists {length} or more' : '{n} sites list {length} or more', {n, length}))
         : t(n === 1 ? '{n} site lists {hookups}' : '{n} sites list {hookups}', {n, hookups});
       if (length && hookups) text += ' ' + t('with {hookups}, on the same site', {hookups});
       text += '.';
-    } else if (r.state === 'alternative') text = t('Lists {length} ft for other equipment. {type} limits unknown.', {length, type: typeName ? typeName[0].toUpperCase() + typeName.slice(1) : t('Rig')});
+    } else if (r.state === 'alternative') text = t('Lists {length} for other equipment. {type} limits unknown.', {length, type: typeName ? typeName[0].toUpperCase() + typeName.slice(1) : t('Rig')});
     else if (r.state === 'conflict') text = t('Sources disagree for this rig. Confirm with the campground.');
     else if (r.state === 'unknown') text = typeName ? t('No documented {type} length or hookups for this search.', {type: typeName}) : t('No documented length or hookups for this search.');
-    else if (r.state === 'no') text = length ? (typeName ? t('No site lists {length} ft or more for a {type}.', {length, type: typeName}) : t('No site lists {length} ft or more.', {length})) : t('No site lists {hookups}.', {hookups});
+    else if (r.state === 'no') text = length ? (typeName ? t('No site lists {length} or more for a {type}.', {length, type: typeName}) : t('No site lists {length} or more.', {length})) : t('No site lists {hookups}.', {hookups});
     else if (r.state === 'unavailable') text = t('Campsite details are unavailable. Reconnect to update.');
     else text = t('No campsite details from Recreation.gov.');
     const notes = r.notes.filter(k => SUITABILITY_NOTES[k]).map(k => t(SUITABILITY_NOTES[k]));
@@ -1369,6 +1373,7 @@
   function applyFilters(sites, filters = {}, options = {}) {
     const elevation=elevationRange(filters);
     const forecast=global.KampTrailForecast,forecastActive=filters.forecastMinC!=null||filters.forecastMaxC!=null,forecastNow=forecast?.effectiveNow();
+    const rig = rigCriteria(filters);
     return sites.filter(site => {
       const p=site.properties;
       if (['overnight-parking','rest-areas','dump-stations'].includes(filters.entryLayer)) return false;
@@ -1379,12 +1384,16 @@
       if (filters.cost && filters.cost !== 'all' && p.fee_status !== filters.cost) return false;
       if (filters.type && filters.type !== 'all' && p.type !== filters.type) return false;
       // Rig type, length and hookups: one engine (2.61.0). A type alone needs the equipment named; tent keeps its OSM meaning.
-      const rig = rigCriteria(filters);
       // A rig value from before 2.61.0 that is not a type (the OSM 'rv' category, or anything unrecognized) keeps its
       // old meaning: the listing's own OpenStreetMap rig tags. It never widens to "any".
       if (filters.rigSize && filters.rigSize !== 'all' && !RIG_TYPES.includes(filters.rigSize) && !rigMatches(p, filters.rigSize)) return false;
       if (rig.type === 'tent' && !rigMatches(p, 'tent')) return false;
-      if (rig.siteActive) { const r = suitability(p, rig); if (options.alternatives ? r.state !== 'alternative' : !suitabilityIncluded(r, rig)) return false; }
+      if (rig.siteActive) {
+        // Fast path, same answer: a listing with no site classes is "no_data" or "unavailable", which only the
+        // include-unknown choice lists and which is never an alternative.
+        if (!Array.isArray(p.site_classes)) { if (options.alternatives || !rig.includeUnknown) return false; }
+        else { const r = suitability(p, rig); if (options.alternatives ? r.state !== 'alternative' : !suitabilityIncluded(r, rig)) return false; }
+      }
       else if (options.alternatives) return false;
       else if (rig.type !== 'all' && rig.type !== 'tent' && !typeNamed(p, rig.type)) return false;
       // No UI sets this. The bundled value is an unattributed surface label (paved, gravel, dirt), never visitor approach difficulty.
@@ -1422,6 +1431,6 @@
     const runFailed = !!h.run && !c.fresh && (c.failed || 0) > 0;
     return {degraded: runFailed || rows.some(r => r.status === 'failing' || r.status === 'stale'), runFailed, lastRun: h.run ? day(h.run.started) : null, runCounts: c, rows, issues};
   }
-  global.DataQuality={mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.60.4',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.61.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

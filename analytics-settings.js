@@ -1,7 +1,7 @@
 /* Optional beta measurement activates only in an independently verified release. */
 (function(win){
   'use strict';
-  const VERSION='2.60.4';
+  const VERSION='2.61.0';
   // The v3 key marks the disclosure that added page views and the referring
   // site. A choice saved under the older, narrower disclosure is not reused.
   const STORAGE_KEY='kt_optional_analytics_choice_v3',RETIRED_KEYS=['kt_optional_analytics_choice_v2'];
