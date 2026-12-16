@@ -71,7 +71,7 @@ const CASES=[['MN',['usfs:26736']],['ID',['usfs:5901']],['UT',['usfs:9461']],['N
 
 test('the published host map is derived from the committed index and validates',()=>{
   const data=JSON.parse(fs.readFileSync(path.join(dir,'identity-hosts.json'),'utf8'));
-  assert.deepEqual(data,identityHosts(indexText),'identity-hosts.json is current with search-index.json');
+  assert.deepEqual(data,identityHosts(indexText,require('../scripts/build-search-index.js').readDeclaredHosts(dir)),'identity-hosts.json is current with search-index.json and the merge ledger');
   assert.equal(data.index_sha256,crypto.createHash('sha256').update(indexText).digest('hex'));
   assert.ok(DQ.validIdentityHosts(data));
   for(const bad of [{...data,version:2},{...data,hosts:[]},{...data,hosts:{'a':['a']}},{...data,hosts:{'a':['b'],'c':['b']}},{...data,hosts:{'a':['b'],'b':['c']}}])assert.equal(DQ.validIdentityHosts(bad),false);

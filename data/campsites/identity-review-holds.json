@@ -1,0 +1,140 @@
+{
+ "version": 1,
+ "note": "Pairs that must not merge automatically, with the evidence. A hold is lifted only by a reviewed change to this file. host_retirements lists ledger hosts a person has approved for archiving while a member is still published.",
+ "holds": [
+  {
+   "usfs_record": "usfs:5032",
+   "ridb_record": "ridb:232016",
+   "names": [
+    "Shady Pines Campground",
+    "Antelope (Boise National Forest, ID)"
+   ],
+   "reason": "The key for the Shady Pines recreation area points at the Antelope INFRA site, and the Forest Service maps a separate Shady Pines Campground site with no Recreation.gov facility 143 m away. Whether they are one facility is unresolved.",
+   "evidence": [
+    "Recreation Opportunities recareaid 5032 (Shady Pines) carries infra_cn 5271.002731",
+    "Recreation Sites site_cn 5271.002731: site_name ANTELOPE CAMPGROUND, public_site_name Antelope (Boise National Forest, ID), rec1stop_id 232016",
+    "Recreation Sites site_cn 45262010602: site_name SHADY PINES CAMPGROUND, public_site_name Shady Pines Campground, no rec1stop_id, 143 m from site 5271.002731",
+    "https://www.fs.usda.gov/r04/boise/recreation/shady-pines-campground",
+    "https://www.recreation.gov/camping/campgrounds/232016",
+    "Found by Codex in independent review of PR #245, round 1. Layer rows read again by Claude on 2026-12-16."
+   ],
+   "recorded_by": "Claude, on Codex round 1 review of PR #245",
+   "recorded_on": "2026-12-16"
+  },
+  {
+   "usfs_record": "usfs:73971",
+   "ridb_record": "ridb:251909",
+   "names": [
+    "Steel Bridge Campground",
+    "STEEL BRIDGE CAMPGROUND"
+   ],
+   "reason": "Individual fee review. The Forest Service record would give the Recreation.gov listing a free class, and the agency page distinguishes a recreation fee from a reservation charge. A reservation charge must stay visible.",
+   "evidence": [
+    "Forest Service record usfs:73971 states a free fee class and an April 1 to November 1 season in the 2026-11-29 capture",
+    "https://www.fs.usda.gov/r08/gwj/recreation/steel-bridge-campground",
+    "Raised by Codex in independent review of PR #245, round 1, finding 3"
+   ],
+   "recorded_by": "Claude, on Codex round 1 review of PR #245",
+   "recorded_on": "2026-12-16"
+  },
+  {
+   "usfs_record": "usfs:12795",
+   "ridb_record": "ridb:233805",
+   "names": [
+    "Spruce Group Campground",
+    "SPRUCE GROUP - LAKE ISABEL"
+   ],
+   "reason": "The merge would remove the distinct Forest Service point and leave Spruce and Ponderosa both directing visitors to one Recreation.gov coordinate. Held unless distinct locations can be preserved.",
+   "evidence": [
+    "Forest Service point 37.980438, -105.076534. Recreation.gov point 37.9677778, -105.0672222, 1,627 m away",
+    "Recreation.gov facilities 233805 (Spruce Group) and 233804 (Ponderosa Group) are published at the same coordinate",
+    "Owner instruction relayed 2026-12-16, with a focused Codex follow-up to come"
+   ],
+   "recorded_by": "Claude, on the owner's instruction of 2026-12-16",
+   "recorded_on": "2026-12-16"
+  },
+  {
+   "usfs_record": "usfs:12776",
+   "ridb_record": "ridb:233804",
+   "names": [
+    "Ponderosa Group Campground",
+    "PONDEROSA GROUP - LAKE ISABEL"
+   ],
+   "reason": "The merge would remove the distinct Forest Service point and leave Ponderosa and Spruce both directing visitors to one Recreation.gov coordinate. Held unless distinct locations can be preserved.",
+   "evidence": [
+    "Forest Service point 37.980448, -105.073889. Recreation.gov point 37.9677778, -105.0672222, 1,525 m away",
+    "Recreation.gov facilities 233804 (Ponderosa Group) and 233805 (Spruce Group) are published at the same coordinate",
+    "Owner instruction relayed 2026-12-16, with a focused Codex follow-up to come"
+   ],
+   "recorded_by": "Claude, on the owner's instruction of 2026-12-16",
+   "recorded_on": "2026-12-16"
+  },
+  {
+   "usfs_record": "usfs:6773",
+   "ridb_record": "ridb:233263",
+   "names": [
+    "Bartoo Island Group Site/Campgrounds",
+    "BARTOO ISLAND BOAT-IN CAMPGROUND"
+   ],
+   "reason": "Held pending review on the owner's instruction.",
+   "evidence": [
+    "Forest Service point 48.543955, -116.878952. Recreation.gov point 48.5511111, -116.8655556, 1,267 m away",
+    "Linked INFRA site is named BARTOO ISLAND SITES",
+    "Owner instruction relayed 2026-12-16, with a focused Codex follow-up to come"
+   ],
+   "recorded_by": "Claude, on the owner's instruction of 2026-12-16",
+   "recorded_on": "2026-12-16"
+  },
+  {
+   "usfs_record": "usfs:20274",
+   "ridb_record": "ridb:273816",
+   "names": [
+    "Cedar Flat Group Camps",
+    "CEDAR FLAT GROUP CAMPGROUND"
+   ],
+   "reason": "Held pending review on the owner's instruction. The key for Cedar Flat points at an INFRA site the Forest Service calls Ferguson Group Camp.",
+   "evidence": [
+    "Recreation Sites site_cn 283668010602: site_name FERGUSON GROUP CG, public_site_name Ferguson Group Camp, rec1stop_id 273816",
+    "Owner instruction relayed 2026-12-16, with a focused Codex follow-up to come"
+   ],
+   "recorded_by": "Claude, on the owner's instruction of 2026-12-16",
+   "recorded_on": "2026-12-16"
+  },
+  {
+   "usfs_record": "usfs:60831",
+   "ridb_record": "ridb:232774",
+   "names": [
+    "Rattin Campground",
+    "RATTIN"
+   ],
+   "reason": "The facilities match, but the merge would keep the Recreation.gov point and drop the Forest Service point that sits by the campsites. Held until the loss of the better point is addressed.",
+   "evidence": [
+    "Codex measured the retained Recreation.gov point at 1,847 to 1,998 m from six visitor sites, against 60 to 95 m from the Forest Service point",
+    "Stored points are 1,909 m apart",
+    "Recreation.gov states both that the south bridge reopened and that it is out. Bridge status is unresolved and is not asserted here",
+    "https://www.fs.usda.gov/r01/custergallatin/recreation/rattin-campground",
+    "https://www.recreation.gov/camping/campgrounds/232774"
+   ],
+   "recorded_by": "Claude, on Codex's addendum to round 1 of PR #245",
+   "recorded_on": "2026-12-16"
+  },
+  {
+   "usfs_record": "usfs:65218",
+   "ridb_record": "ridb:232367",
+   "names": [
+    "Crags Campground",
+    "CRAGS CAMPGROUND"
+   ],
+   "reason": "The facilities match, but the merge would keep the Recreation.gov point and drop the Forest Service point that sits nearer the campsites. Held until the loss of the better point is addressed.",
+   "evidence": [
+    "Codex measured the retained Recreation.gov point at 1,337 to 1,590 m from 22 family and group sites, against 407 to 534 m from the Forest Service point",
+    "Stored points are 1,861 m apart",
+    "https://www.fs.usda.gov/r04/humboldt-toiyabe/recreation/crags-campground",
+    "https://www.recreation.gov/camping/campgrounds/232367"
+   ],
+   "recorded_by": "Claude, on Codex's addendum to round 1 of PR #245",
+   "recorded_on": "2026-12-16"
+  }
+ ],
+ "host_retirements": []
+}

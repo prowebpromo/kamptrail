@@ -3,7 +3,8 @@
 // Every listing id ever published (canonical or legacy) must keep resolving to the same listing.
 // Compares a previous search index with a new one. Fails on any id that no longer resolves, or that
 // now resolves to a different canonical listing, unless data/campsites/withdrawn.json lists it with
-// that same host. Usage: node scripts/check-id-continuity.js <previous-index.json> <new-index.json> [withdrawn.json]
+// that same host, or the reviewed merge ledger names the move: the id's old listing was absorbed by its new one.
+// Usage: node scripts/check-id-continuity.js <previous-index.json> <new-index.json> [withdrawn.json] [previous-withdrawn.json] [identity-merges.json]
 const fs = require('fs');
 const History = require('../listing-history');
 
@@ -36,11 +37,13 @@ function withdrawnMap(withdrawn) {
   return new Map([...History.historyMap(withdrawn)].map(([id,row])=>[id,row.id]));
 }
 
-function check(previous, next, withdrawn, previousWithdrawn = null) {
+function check(previous, next, withdrawn, previousWithdrawn = null, merges = null) {
   const before = hostMap(previous), after = hostMap(next), retired = withdrawnMap(withdrawn);
-  const lost = [], moved = [];
+  const lost = [], moved = [], merged = [];
+  // A whole listing absorbed by the listing the ledger names. Every id it held must arrive at that host.
+  const declared = merges ? require('./build-identity-merges.js').declaredHosts(merges) : new Map();
   for (const [id, host] of before) {
-    if (after.has(id)) { if (after.get(id) !== host) moved.push({id, from: host, to: after.get(id)}); }
+    if (after.has(id)) { if (after.get(id) !== host) (declared.get(host) === after.get(id) ? merged : moved).push({id, from: host, to: after.get(id)}); }
     else if (retired.get(id) !== host) lost.push({id, host});
   }
   // An id claimed by two listings cannot resolve to one place. Fail in either index.
@@ -53,17 +56,18 @@ function check(previous, next, withdrawn, previousWithdrawn = null) {
       else if(JSON.stringify(current.get(id))!==JSON.stringify(row))conflicts.push({index:'history/previous',id,hosts:[row.id]});
     }
   }
-  return {previous_ids: before.size, next_ids: after.size, lost, moved, conflicts};
+  return {previous_ids: before.size, next_ids: after.size, lost, moved, merged, conflicts};
 }
 
 if (require.main === module) {
-  const [prevPath, nextPath, withdrawnPath, previousWithdrawnPath] = process.argv.slice(2);
+  const [prevPath, nextPath, withdrawnPath, previousWithdrawnPath, mergesPath] = process.argv.slice(2);
   if (!prevPath || !nextPath) { console.error('Usage: check-id-continuity.js <previous-index> <new-index> [withdrawn.json]'); process.exit(2); }
   const read = p => JSON.parse(fs.readFileSync(p, 'utf8'));
   const withdrawn = withdrawnPath && fs.existsSync(withdrawnPath) ? read(withdrawnPath) : null;
   const previousWithdrawn=previousWithdrawnPath&&fs.existsSync(previousWithdrawnPath)?read(previousWithdrawnPath):null;
-  const result = check(read(prevPath), read(nextPath), withdrawn, previousWithdrawn);
-  console.log(`Previous published ids: ${result.previous_ids}. New: ${result.next_ids}. No longer resolving: ${result.lost.length}. Moved to another listing: ${result.moved.length}. Claimed by more than one listing: ${result.conflicts.length}.`);
+  const merges=mergesPath&&fs.existsSync(mergesPath)?read(mergesPath):null;
+  const result = check(read(prevPath), read(nextPath), withdrawn, previousWithdrawn, merges);
+  console.log(`Previous published ids: ${result.previous_ids}. New: ${result.next_ids}. No longer resolving: ${result.lost.length}. Moved to another listing: ${result.moved.length}. Moved by a ledger merge: ${result.merged.length}. Claimed by more than one listing: ${result.conflicts.length}.`);
   for (const x of result.conflicts.slice(0, 50)) console.log(`  conflict (${x.index}) ${x.id} claimed by ${x.hosts.join(', ')}`);
   for (const x of result.lost.slice(0, 50)) console.log(`  lost  ${x.id} (was ${x.host})`);
   for (const x of result.moved.slice(0, 50)) console.log(`  moved ${x.id} ${x.from} -> ${x.to}`);
