@@ -6,8 +6,9 @@ https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts/MapServer
   layer 4  Campsite - Primitive   (FET_SUBTYPE, FET_NAME, UNIT_NAME, ADM_UNIT_CD, GlobalID)
 
 Every value comes from the point's own record. Camping, type and fee come from its own
-FET_SUBTYPE. Nothing is taken from a nearby record. Season, stay limit and rig fit are not
-in this layer and are not set.
+FET_SUBTYPE. Nothing is taken from a nearby record. The layer has no field for season, stay
+limit, amenities or site length, so none is set. Some DESCRIPTION text mentions access limits,
+amenities, prices or seasons. It is stored as written in source_description and is not parsed here.
 
 Writes data/sources/blm-sites.json. A failed, changing or shrunken fetch raises before writing.
 This file is a source capture only. Nothing reads it into the published catalogue yet.
@@ -20,6 +21,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -30,6 +32,7 @@ SERVICE = 'https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recs_pts
 LAYER = 4
 SOURCE_LAYER = 'BLM_Natl_Recs_pts/MapServer/4'
 OUT = ROOT / 'data' / 'sources' / 'blm-sites.json'
+REMOVALS = ROOT / 'data' / 'sources' / 'blm-sites-reviewed-removals.json'
 SOURCE = 'Bureau of Land Management'
 DEFAULT_URL = 'https://www.blm.gov/camping'
 PAGE_SIZE = 1000
@@ -46,7 +49,9 @@ SUBTYPES = {
     'Campsite - Primitive - Non Reservable - Fee': ('paid', False),
     'Campsite - Primitive - Reservable - Fee': ('paid', True),
 }
-GLOBAL_ID = re.compile(r'\{?([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})\}?')
+# A GUID with both braces or with neither. One brace alone is a damaged value.
+GLOBAL_ID = re.compile(r'(?:\{([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})\}|([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}))')
+NIL_GUID = '00000000-0000-0000-0000-000000000000'
 STATE = re.compile(r'[A-Z]{2}')
 
 
@@ -119,9 +124,19 @@ def fetch_rows(opener=urllib.request.urlopen):
 
 
 def global_id(value):
-    """Lowercase GUID without braces, or None when the value is not a GUID."""
-    match = GLOBAL_ID.fullmatch(value.strip()) if isinstance(value, str) else None
-    return match.group(1).lower() if match else None
+    """Lowercase GUID without braces, or None when the value cannot identify a record.
+
+    Rejected: anything that is not text, text with other characters around the GUID, a GUID with
+    only one brace, and the all-zero GUID, which databases use as an empty value and which
+    every unfilled row would share.
+    """
+    if not isinstance(value, str):
+        return None
+    match = GLOBAL_ID.fullmatch(value)
+    if not match:
+        return None
+    key = (match.group(1) or match.group(2)).lower()
+    return None if key == NIL_GUID else key
 
 
 def point(row):
@@ -224,37 +239,93 @@ def to_feature(row, retrieved):
 
 def build(rows, retrieved):
     """Features sorted by id, and the rows that were rejected. Repeated identities are an error."""
-    features, quarantined, seen = [], [], set()
+    # A GlobalID identifies one row. Check every row that carries a readable id before any row is
+    # set aside, so a repeat is caught even when one of the two rows would be quarantined.
+    seen = set()
+    for row in rows:
+        key = global_id(row.get('GlobalID'))
+        if key is None:
+            continue
+        if key in seen:
+            raise RuntimeError('BLM returned a repeated GlobalID; saved data kept')
+        seen.add(key)
+    features, quarantined = [], []
     for row in rows:
         reason = rejection(row)
         if reason:
             quarantined.append(quarantined_record(row, reason))
             continue
-        feature = to_feature(row, retrieved)
-        if feature['properties']['id'] in seen:
-            raise RuntimeError('BLM returned a repeated GlobalID; saved data kept')
-        seen.add(feature['properties']['id'])
-        features.append(feature)
+        features.append(to_feature(row, retrieved))
     features.sort(key=lambda f: f['properties']['id'])
     quarantined.sort(key=lambda q: (q['object_id'] is None, q['object_id'] or 0))
     return features, quarantined
 
 
-def main(opener=urllib.request.urlopen, out=None):
+def review_date(value):
+    """True for a real calendar date written YYYY-MM-DD, in the years 2000 to 2999.
+
+    Words such as "pending" are not a review date. The year range is the same in
+    scripts/build-listing-history.js, so both parsers accept and reject the same values.
+    """
+    if not isinstance(value, str) or not re.fullmatch(r'2[0-9]{3}-[0-9]{2}-[0-9]{2}', value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
+def reviewed_removals(path=None):
+    """Ids an owner review has cleared to leave the capture. Anything else that disappears stops the refresh."""
+    path = path or REMOVALS
+    if not path.exists():
+        return set()
+    data = json.loads(path.read_text())
+    rows = data.get('removed') if isinstance(data, dict) and data.get('version') == 1 else None
+    if not isinstance(rows, list):
+        raise RuntimeError('Invalid reviewed removals file')
+    ids = set()
+    for row in rows:
+        if (not isinstance(row, dict) or not isinstance(row.get('id'), str) or not row['id'].startswith('blm-site:')
+                or global_id(row['id'][len('blm-site:'):]) != row['id'][len('blm-site:'):]
+                or not all(isinstance(row.get(k), str) and row[k].strip() for k in ('reason', 'reviewed_by', 'reviewed_at'))
+                or not review_date(row['reviewed_at'])):
+            raise RuntimeError('Invalid reviewed removal entry')
+        ids.add(row['id'])
+    return ids
+
+
+def missing_ids(previous, features, removals):
+    """Ids in the saved capture that the new capture no longer holds as records, and that no review cleared.
+
+    A changed GlobalID, a row that is now quarantined and a deleted row all look the same here. Each
+    would retire a published listing for good, because a retired id is never reactivated. None may
+    pass without a review.
+    """
+    current = {f['properties']['id'] for f in features}
+    return sorted(i for i in previous if i not in current and i not in removals)
+
+
+def main(opener=urllib.request.urlopen, out=None, removals=None):
     out = out or OUT
     retrieved = fee_text.retrieval_date()
     rows = fetch_rows(opener)
     features, quarantined = build(rows, retrieved)
     if not features:
         raise RuntimeError('BLM returned no publishable primitive campsites; saved data kept')
-    previous = 0
+    previous = []
     if out.exists():
-        try:
-            previous = len(json.loads(out.read_text()).get('features', []))
-        except ValueError:
-            previous = 0
-    if previous and len(features) < previous * 0.7:
-        raise RuntimeError(f'BLM returned {len(features)} primitive campsites, down from {previous}. Saved data kept.')
+        # An unreadable saved capture cannot be compared, so it cannot be replaced either.
+        saved = json.loads(out.read_text())
+        previous = [f['properties']['id'] for f in saved.get('features', [])]
+    if previous and len(features) < len(previous) * 0.7:
+        raise RuntimeError(f'BLM returned {len(features)} primitive campsites, down from {len(previous)}. Saved data kept.')
+    gone = missing_ids(previous, features, reviewed_removals(removals))
+    if gone:
+        raise RuntimeError(f'{len(gone)} captured BLM primitive campsites are missing or no longer valid: '
+                           f'{", ".join(gone[:5])}{" and more" if len(gone) > 5 else ""}. Saved data kept. '
+                           'Review each one and list it in data/sources/blm-sites-reviewed-removals.json before the next refresh.')
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix('.json.tmp')
     tmp.write_text(json.dumps({'type': 'FeatureCollection', 'source': 'BLM National Recreation Sites points',

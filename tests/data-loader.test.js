@@ -477,3 +477,96 @@ test('a held published label states that the camping type remains unverified',()
   assert.match(html,/Its camping type is unverified/);
   assert.doesNotMatch(html,/Camping and this camping type are described/);
 });
+
+// 2.60.2 independent review, round 1: BLM primitive campsite popups.
+test('a BLM point shows BLM access wording before any routing action and never offers a driving route to a site reached by river or on foot',()=>{
+  const fs=require('node:fs'),path=require('node:path'),DQ=require('../data-quality.js');
+  const {api}=harness(async()=>response({}));
+  const held=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'../data/sources/agency-quarantine.json'),'utf8')).records.map(row=>row.id));
+  const published=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/sources/blm-sites.json'),'utf8')).features.filter(f=>!held.has(f.properties.id));
+  const counts={},reservable=[];let plain=0,described=0;
+  for(const raw of published){
+    const site=DQ.normalizeFeature(structuredClone(raw),{state:'CO'}),p=site.properties,html=api.popupHTML(site);
+    const actions=html.indexOf('class="kt-popup-actions"');assert.ok(actions>0);
+    const [lng,lat]=site.geometry.coordinates,drive=`maps/dir/?api=1&amp;destination=${lat},${lng}`,pointLink=`maps/search/?api=1&amp;query=${lat},${lng}`;
+    const access=DQ.accessRestriction(p);
+    if(p.reservable)reservable.push(html);
+    if(!access){
+      plain++;
+      assert.ok(html.includes(drive)&&html.includes('data-kt-routing="directions"'),p.id);
+      assert.doesNotMatch(html,/kt-access-restriction/);
+      // Any BLM description is shown as BLM wrote it, attributed, even when it names no restriction.
+      if(p.source_description){described++;assert.ok(html.includes('BLM description')&&html.indexOf('kt-source-description')<actions,p.id);}
+      continue;
+    }
+    for(const kind of access.kinds)counts[kind]=(counts[kind]||0)+1;
+    // The wording is BLM's own text from this record, attributed and dated, above the actions.
+    assert.equal(access.text,raw.properties.source_description.replace(/\s+/g,' ').trim());
+    assert.deepEqual([access.source,access.field,access.source_record_id,access.retrieved_at],['Bureau of Land Management','DESCRIPTION',p.id,p.fee_checked]);
+    const shown=html.indexOf('class="kt-access-restriction"');
+    assert.ok(shown>0&&shown<actions,p.id);
+    assert.ok(html.slice(shown,actions).includes('Access, in BLM’s words:')&&html.slice(shown,actions).includes('Bureau of Land Management, imported '+p.fee_checked),p.id);
+    assert.doesNotMatch(html,/Access not verified/,p.id);
+    if(access.vehicle==='not_by_vehicle'){
+      assert.ok(!html.includes('maps/dir/'),'A driving route is offered to '+p.id);
+      assert.ok(html.includes(pointLink)&&html.includes('data-kt-routing="map_point"')&&html.includes('Map point (no driving route)'),p.id);
+      assert.match(html,/no driving directions are offered/);
+    }else{
+      assert.deepEqual(access.kinds,['four_wheel_drive']);
+      assert.ok(html.includes(drive)&&html.includes('data-kt-routing="directions_four_wheel_drive"')&&html.includes('Directions (BLM names 4WD)'),p.id);
+      assert.match(html,/BLM names four-wheel drive for this site/);
+    }
+  }
+  // No totals are fixed here: the catalogue changes with every BLM refresh. Each record above was checked on its own.
+  assert.ok(published.length>0&&plain+Object.keys(counts).length>0&&described>=0);
+  // BLM's record names no booking provider, so none is claimed, however many reservable points BLM lists.
+  for(const html of reservable){assert.doesNotMatch(html,/Recreation\.gov/);assert.match(html,/BLM lists this site as reservable\. Its record does not name where to book\./);}
+  // Other sources keep their wording and their directions.
+  const other=api.popupHTML(feature({id:'ridb:1',reservable:true,source_description:'River access only'}));
+  assert.match(other,/Reservable on Recreation\.gov/);assert.ok(other.includes('maps/dir/'));assert.doesNotMatch(other,/kt-access-restriction/);
+  // A record that only looks like a BLM point by its text gets no access wording.
+  const copy=DQ.normalizeFeature({type:'Feature',geometry:{type:'Point',coordinates:[-110,40]},properties:{id:'osm:node:5',name:'Camp',tourism:'camp_site',source:'openstreetmap',source_description:'Walk in, tent only'}});
+  assert.equal(DQ.accessRestriction(copy?.properties),null);
+});
+
+test('fixed BLM access cases: each wording gets its kind, its attributed text and the right map link',()=>{
+  const DQ=require('../data-quality.js');
+  const {api}=harness(async()=>response({}));
+  const NO_FEE='Campsite - Primitive - Non Reservable - No Fee';
+  const record=(n,description,extra={})=>DQ.normalizeFeature({type:'Feature',geometry:{type:'Point',coordinates:[-108.5-n/100,38.5]},properties:{id:`blm-site:0000000${n}-0000-4000-8000-000000000000`,name:'Fixture camp '+n,
+    type:'dispersed',type_evidence:{kind:'structured_classification',field:'FET_SUBTYPE',value:NO_FEE},source:'Bureau of Land Management',sources:['Bureau of Land Management'],source_url:'https://www.blm.gov/camping',
+    camping_activity:'BLM primitive campsite',fee_status:'free',cost:0,fee_text:NO_FEE,fee_source:'Bureau of Land Management',fee_source_field:'FET_SUBTYPE',fee_checked:'2026-12-15',schema_version:3,amenities:[],rig_friendly:[],
+    source_description:description,...extra}},{state:'CO'});
+  const cases=[
+    ['Dolores River Campsites River Access Only',['river'],'map_point'],
+    ['Walk in, tent only',['walk_in'],'map_point'],
+    ['Campsite designated for boating visitors only.',['boat'],'map_point'],
+    ['Campsite designated for hiking visitors only.',['hike'],'map_point'],
+    ['Campsite designated for hiking or boating visitors.',['hike_or_boat'],'map_point'],
+    ['Primitive Campsite accessible only by 4WD High Clearance Vehicle',['four_wheel_drive'],'directions_four_wheel_drive'],
+    ['Indiviudal site 21. Includes fire ring and picnic table. $15 per night. 4X4 is highly recommended for this site.',['four_wheel_drive'],'directions_four_wheel_drive'],
+    ['Dispersed camping',null,'directions'],['RV pull through',null,'directions'],[null,null,'directions']
+  ];
+  const kinds={};
+  cases.forEach(([description,expected,link],n)=>{
+    const site=record(n+1,description),p=site.properties,html=api.popupHTML(site),access=DQ.accessRestriction(p);
+    assert.deepEqual(access?.kinds||null,expected,String(description));
+    assert.equal(DQ.drivable(p),link!=='map_point');
+    assert.ok(html.includes(`data-kt-routing="${link}"`),String(description));
+    assert.equal(html.includes('maps/dir/'),link!=='map_point');
+    if(expected){for(const kind of expected)kinds[kind]=(kinds[kind]||0)+1;assert.ok(html.includes('“'+description.replace(/&/g,'&amp;')+'”')&&html.indexOf('kt-access-restriction')<html.indexOf('kt-popup-actions'));assert.doesNotMatch(html,/Access not verified/);}
+    else if(description)assert.ok(html.includes('BLM description')&&html.includes('“'+description+'”'));
+  });
+  assert.deepEqual(kinds,{river:1,walk_in:1,boat:1,hike:1,hike_or_boat:1,four_wheel_drive:2});
+  // Reservable wording: two fixture points, and a twelfth or a hundredth would read the same.
+  const booked=[record(1,'Dispersed camping',{reservable:true}),record(2,null,{reservable:true})].map(site=>api.popupHTML(site));
+  assert.equal(booked.length,2);
+  for(const html of booked){assert.doesNotMatch(html,/Recreation\.gov/);assert.match(html,/BLM lists this site as reservable\. Its record does not name where to book\./);}
+  assert.doesNotMatch(api.popupHTML(record(3,'Dispersed camping')),/BLM lists this site as reservable|Reservable on/);
+  // A compact record and a stop saved from one carry only the kinds. The same check gives the same answer.
+  assert.equal(DQ.drivable({access_kinds:['river']}),false);assert.equal(DQ.drivable({access_kinds:['four_wheel_drive']}),true);
+  assert.equal(DQ.drivable({access_kinds:['four_wheel_drive','walk_in']}),false);assert.equal(DQ.drivable({access_kinds:['something new']}),false);
+  assert.equal(DQ.drivable({access_kinds:[]}),true);assert.equal(DQ.drivable({}),true);assert.equal(DQ.drivable(null),true);
+  assert.deepEqual(DQ.routingAction({access_kinds:['river']},38.5,-107).kind,'map_point');
+  assert.deepEqual(DQ.routingAction({access_kinds:['four_wheel_drive']},38.5,-107).kind,'directions_four_wheel_drive');
+});

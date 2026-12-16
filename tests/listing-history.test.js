@@ -59,6 +59,57 @@ test('BLM management-area identities require the successful national BLM source 
   const args={previousIndex:index([site('blm-area:42')]),currentIndex:index([]),previousRecords:[{state:'UT',feature:pt('blm-area:42')}],archivedAt:at};
   assert.throws(()=>buildHistory({...args,scopes:new Set(['blm:UT'])}),/not successful/);
   assert.equal(buildHistory({...args,scopes:new Set(['blm:US'])}).listings[0].id,'blm-area:42');
+  // A BLM primitive campsite point is archived only after its own fetcher succeeded, not the other BLM fetch.
+  const point='blm-site:fadba210-33dd-4727-a096-85ee809999e2';
+  const own={previousIndex:index([site(point)]),currentIndex:index([]),previousRecords:[{state:'CO',feature:pt(point)}],archivedAt:at};
+  const cleared=new Set([point]);
+  assert.throws(()=>buildHistory({...own,scopes:new Set(['blm:US']),reviewedRemovals:cleared}),/not successful/);
+  assert.throws(()=>buildHistory({...own,scopes:new Set(['blm_sites:CO']),reviewedRemovals:cleared}),/not successful/);
+  assert.equal(buildHistory({...own,scopes:new Set(['blm_sites:US']),reviewedRemovals:cleared}).listings[0].id,point);
+});
+
+test('a BLM primitive campsite that leaves the catalogue is never archived without a review',()=>{
+  // An archived id is not reactivated. A changed GlobalID or a temporary hold must not retire a listing.
+  const point='blm-site:fadba210-33dd-4727-a096-85ee809999e2',other='blm-site:b1e7ffce-ed77-437d-af7d-f2dd2dd1046e';
+  const scopes=new Set(['blm_sites:US']);
+  const args={previousIndex:index([site(point)]),currentIndex:index([]),previousRecords:[{state:'CO',feature:pt(point)}],archivedAt:at,scopes};
+  // Gone from the source, with a fresh successful fetch: still stopped.
+  assert.throws(()=>buildHistory(args),/left the catalogue without a review; nothing archived: blm-site:fadba210/);
+  // Its GlobalID changed: the same place returns under a new id. The old id is not archived.
+  assert.throws(()=>buildHistory({...args,currentIndex:index([site(other)]),currentRecords:[{state:'CO',feature:pt(other)}]}),/without a review/);
+  // Clearing a different id does not clear this one.
+  assert.throws(()=>buildHistory({...args,reviewedRemovals:new Set([other])}),/without a review/);
+  // Still present: nothing to archive, with or without a review.
+  assert.equal(buildHistory({...args,currentIndex:index([site(point)]),currentRecords:[{state:'CO',feature:pt(point)}]}).listings.length,0);
+  // Reviewed: archived as any other lost listing.
+  const archived=buildHistory({...args,reviewedRemovals:new Set([point])});
+  assert.equal(archived.listings.length,1);assert.equal(archived.listings[0].id,point);
+  // Other sources are unaffected by the rule.
+  assert.equal(buildHistory({previousIndex:index([site('blm-area:42')]),currentIndex:index([]),previousRecords:[{state:'UT',feature:pt('blm-area:42')}],archivedAt:at,scopes:new Set(['blm:US'])}).listings.length,1);
+  // The reviewed list is an optional file. Empty and populated fixtures are read, and a malformed one stops the build.
+  const {reviewedRemovals}=require('../scripts/build-listing-history.js'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'kt-removals-'));fs.mkdirSync(path.join(root,'data/sources'),{recursive:true});
+  const file=path.join(root,'data/sources/blm-sites-reviewed-removals.json'),entry={id:point,reason:'BLM removed the site',reviewed_by:'owner',reviewed_at:'2026-12-20'};
+  assert.equal(reviewedRemovals(root).size,0);
+  fs.writeFileSync(file,JSON.stringify({version:1,removed:[]}));assert.equal(reviewedRemovals(root).size,0);
+  fs.writeFileSync(file,JSON.stringify({version:1,removed:[entry,{...entry,id:other,reviewed_at:'2024-02-29'}]}));assert.deepEqual([...reviewedRemovals(root)].sort(),[other,point].sort());
+  for(const bad of [{version:2,removed:[entry]},{version:1,removed:[{...entry,reason:''}]},{version:1,removed:[{...entry,id:'ridb:1'}]},{version:1,removed:[{...entry,id:point.toUpperCase()}]},{version:1}]){
+    fs.writeFileSync(file,JSON.stringify(bad));assert.throws(()=>reviewedRemovals(root),/Invalid reviewed removal/);
+  }
+  // A review date is a real calendar date. The Python parser reads the same list and must agree on every value.
+  const dates=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../scripts/tests/fixtures/review-dates.json'),'utf8')),{reviewDate}=require('../scripts/build-listing-history.js');
+  for(const value of dates.rejected){
+    assert.equal(reviewDate(value),false,String(value));
+    fs.writeFileSync(file,JSON.stringify({version:1,removed:[{...entry,reviewed_at:value}]}));assert.throws(()=>reviewedRemovals(root),/Invalid reviewed removal/,String(value));
+  }
+  for(const value of dates.accepted){
+    assert.equal(reviewDate(value),true,value);
+    fs.writeFileSync(file,JSON.stringify({version:1,removed:[{...entry,reviewed_at:value}]}));assert.deepEqual([...reviewedRemovals(root)],[point]);
+  }
+  // Whatever the repository's own file holds, it must parse, and no id it clears may still be published.
+  const cleared=reviewedRemovals(path.resolve(__dirname,'..')),live=new Set(JSON.parse(fs.readFileSync(path.resolve(__dirname,'../data/campsites/search-index.json'),'utf8')).sites.map(row=>row.id));
+  for(const id of cleared)assert.ok(!live.has(id),id);
+  fs.rmSync(root,{recursive:true});
 });
 
 test('reappearing source remains historical until a verified decision and prior entries never change',()=>{

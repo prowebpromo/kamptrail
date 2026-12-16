@@ -234,3 +234,45 @@ test('the smallest accepted rig length is still a length, and never turns undocu
   // Zero and negative lengths still mean no length was asked.
   assert.equal(DQ.matchingSites({rv_sigs: [[0, 0, 4]]}, 0, [], false), 4);
 });
+
+// 2.60.2: BLM primitive campsite points in the published catalogue.
+test('every published BLM primitive campsite appears in Trail-first results with its own fee class, and rig fit never calls one a fit', async () => {
+  // No totals are fixed: the catalogue changes with each BLM refresh. The expected rows come from the capture itself.
+  const fs = require('node:fs'), path = require('node:path'), read = name => JSON.parse(fs.readFileSync(path.join(__dirname, '..', name), 'utf8'));
+  const published = read('data/campsites/search-index.json'), index = {loadIndex: async () => published};
+  const held = new Set(read('data/sources/agency-quarantine.json').records.map(row => row.id));
+  const miles = globalThis.KampTrailRoutes.miles, gunnison = [-106.943, 38.465];
+  const expected = read('data/sources/blm-sites.json').features.filter(f => !held.has(f.properties.id) && miles(gunnison, f.geometry.coordinates) <= 25);
+  const points = (await nearby(gunnison, 25, {type: 'dispersed'}, index)).filter(site => site.id.startsWith('blm-site:'));
+  assert.deepEqual(points.map(site => site.id).sort(), expected.map(f => f.properties.id).sort());
+  const source = new Map(expected.map(f => [f.properties.id, f]));
+  for (const site of points) {
+    const own = source.get(site.id);
+    assert.deepEqual([site.cost, site.type, site.name, site.lng, site.lat], [own.properties.fee_status, 'dispersed', own.properties.name, ...own.geometry.coordinates], site.id);
+  }
+  for (const cost of ['free', 'paid']) {
+    assert.deepEqual((await nearby(gunnison, 25, {type: 'dispersed', cost}, index)).filter(site => site.id.startsWith('blm-site:')).map(site => site.id).sort(),
+      expected.filter(f => f.properties.fee_status === cost).map(f => f.properties.id).sort());
+  }
+  // The layer gives no site length, so rig fit never calls one a fit. They are counted, and labeled when included.
+  const strict = await nearby(gunnison, 25, {type: 'dispersed', rigLength: 25}, index);
+  assert.equal(strict.filter(site => site.id.startsWith('blm-site:')).length, 0);
+  assert.ok(strict.undocumented >= points.length);
+  const included = await nearby(gunnison, 25, {type: 'dispersed', rigLength: 25, rigIncludeUnknown: true}, index);
+  assert.ok(included.filter(site => site.id.startsWith('blm-site:')).every(site => site.fitSites === 0));
+});
+
+test('access wording kinds from a listing\'s own record reach the Trail-first list, and only those', async () => {
+  const index = catalogue([
+    row('river camp', ...center, 'dispersed', 'free', {m: {t: 'dispersed', f: 'free', x: ['river']}}),
+    row('rough road camp', ...center, 'dispersed', 'free', {m: {t: 'dispersed', f: 'free', x: ['four_wheel_drive']}}),
+    row('plain camp', ...center, 'dispersed', 'free'),
+    row('malformed', ...center, 'dispersed', 'free', {m: {t: 'dispersed', f: 'free', x: 'river'}})
+  ]);
+  const sites = await nearby(center, 5, {}, index);
+  assert.deepEqual(sites.map(site => [site.id, site.access]), [['malformed', undefined], ['plain camp', undefined], ['river camp', ['river']], ['rough road camp', ['four_wheel_drive']]]);
+  // The published catalogue carries the kinds only on BLM points whose own description states them.
+  const published = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../data/campsites/search-index.json'), 'utf8'));
+  const marked = published.sites.filter(site => site.m.x);
+  assert.ok(marked.every(site => site.id.startsWith('blm-site:') && Array.isArray(site.m.x) && site.m.x.length));
+});
