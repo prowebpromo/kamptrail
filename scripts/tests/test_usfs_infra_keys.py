@@ -83,8 +83,6 @@ class InfraKeys(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             infra.build([{'recareaid': 'x', 'infra_cn': '1.1'}], {1})
         with self.assertRaises(RuntimeError):
-            infra.build_sites([site(1, '1.1', '5')['attributes'], site(2, '1.1', '6')['attributes']], {'1.1'})
-        with self.assertRaises(RuntimeError):
             infra.build_sites([site(1, '1.1', 'abc')['attributes']], {'1.1'})
 
     def test_failed_capture_keeps_the_saved_file(self):
@@ -97,12 +95,57 @@ class InfraKeys(unittest.TestCase):
                 infra.main(opener=Service([opportunity(1, '33452', '1.1'), opportunity(1, '33452', '1.1')], []), out=out, source=source)
             self.assertEqual(out.read_text(encoding='utf-8'), 'saved')
 
+    # Codex round 1, finding 2.
+    def test_capture_with_no_facility_match_keeps_the_saved_file(self):
+        missing_cn = site(10, None, '232156')
+        for sites in ([], [site(10, '8.8', '5')], [missing_cn], [site(10, '9391.001191', '232156'), missing_cn], [site(10, '9391.001191', None)]):
+            with tempfile.TemporaryDirectory() as directory:
+                source, out = self.saved(directory, [33452]), Path(directory) / 'keys.json'
+                out.write_bytes(b'saved capture')
+                with self.assertRaises(RuntimeError):
+                    infra.main(opener=Service([opportunity(1, '33452', '9391.001191')], sites), out=out, source=source)
+                self.assertEqual(out.read_bytes(), b'saved capture')
+                self.assertEqual(sorted(p.name for p in Path(directory).iterdir()), ['keys.json', 'usfs.json'])
+
+    def test_valid_match_among_unrelated_rows(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, out = self.saved(directory, [33452]), Path(directory) / 'keys.json'
+            out.write_bytes(b'saved capture')
+            document = infra.main(opener=Service([opportunity(1, '33452', '9391.001191')], [site(9, '8.8', '5'), site(10, '9391.001191', '232156'), site(11, '7.7', '6')]),
+                                  out=out, source=source, today=date(2026, 12, 15))
+            self.assertEqual(document['sites'], {'9391.001191': {'rec1stop_id': '232156', 'name': 'One Mile Campground', 'type': 'CAMPGROUND'}})
+            self.assertEqual(document['conflicting_sites'], {})
+            self.assertEqual(json.loads(out.read_text(encoding='utf-8')), document)
+            self.assertEqual(sorted(p.name for p in Path(directory).iterdir()), ['keys.json', 'usfs.json'])
+
+    def test_conflicting_site_rows_are_set_aside_in_either_order(self):
+        a, b = site(1, '1.1', '5', name='A')['attributes'], site(2, '1.1', '5', name='B')['attributes']
+        other = site(3, '2.2', '9')['attributes']
+        results = [infra.build_sites(rows, {'1.1', '2.2'}) for rows in ([a, b, other], [other, b, a])]
+        self.assertEqual(results[0], results[1])
+        sites, conflicting = results[0]
+        self.assertEqual(list(sites), ['2.2'])
+        self.assertEqual([row['name'] for row in conflicting['1.1']], ['A', 'B'])
+        # Two facilities, or two types, for one site are conflicts too. An exact repeat is not.
+        for second in (site(2, '1.1', '6')['attributes'], {**a, 'site_type': 'GROUP CAMPGROUND'}):
+            for rows in ([a, second], [second, a]):
+                self.assertEqual(infra.build_sites(rows, {'1.1'})[0], {})
+        self.assertEqual(infra.build_sites([a, dict(a)], {'1.1'}), ({'1.1': {'rec1stop_id': '5', 'name': 'A', 'type': 'CAMPGROUND'}}, {}))
+        # A capture whose only match is conflicting has no validated match, so the saved file stays.
+        with tempfile.TemporaryDirectory() as directory:
+            source, out = self.saved(directory, [33452]), Path(directory) / 'keys.json'
+            out.write_bytes(b'saved capture')
+            with self.assertRaises(RuntimeError):
+                infra.main(opener=Service([opportunity(1, '33452', '1.1')], [site(1, '1.1', '5', name='A'), site(2, '1.1', '5', name='B')]), out=out, source=source)
+            self.assertEqual(out.read_bytes(), b'saved capture')
+
     def test_saved_capture(self):
         document = json.loads(infra.OUT.read_text(encoding='utf-8'))
         self.assertEqual(document['keys']['33452'], '9391.001191')
         self.assertEqual(document['sites']['9391.001191']['rec1stop_id'], '232156')
         self.assertFalse(set(document['keys']) & set(document['unusable']))
         self.assertTrue(set(document['sites']) <= set(document['keys'].values()))
+        self.assertFalse(set(document['sites']) & set(document['conflicting_sites']))
 
 
 if __name__ == '__main__':
