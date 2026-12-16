@@ -91,7 +91,7 @@ Adding ledger entries stays a reviewed step run by hand.
 ## Tests
 - `tests/tier2-decisions.test.js`, 12 cases, four of them for the deferrals (a deferred pair pending in either order with the earlier decision kept, a deferral that names no queued pair or a merged pair stopping the script, the ledger refusing a deferred pair even from a stale decision, and the saved catalogue with the four group camps separate), and: the One Mile decision, name and distance alone never merging, each safeguard, decisions never rewritten, queue order, Tier 2 ledger evidence and its negative cases, One Mile as one listing in four read orders with the host's own facts and states, a moved element stopping the build, the 500 m boundary and message, publishing all or nothing, and the saved decisions against the saved ledger.
 - `tests/identity-merges.test.js` and `tests/identity-links.test.js` cover both tiers in the saved ledger.
-- `tests/browser/identity-merges.spec.js`, desktop and phone: the former links for both One Mile members open ONE MILE, with one Forest Service notice.
+- `tests/browser/identity-merges.spec.js`, desktop and phone: the former links for both One Mile members open ONE MILE, with one Forest Service notice. A stop saved under the One Mile element opens the merged card. The deferred records, the four group camps and both Stevens Creek records resolve to themselves, and Twin Falls and Stevens Creek each open their own card.
 - Local: 912 Node tests, 535 Python tests.
 
 ## Limits
