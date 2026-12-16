@@ -1,0 +1,228 @@
+#!/usr/bin/env node
+'use strict';
+// Finds listings that are the same place and writes them down for review. It changes no listing.
+//
+// Tier 1 links rest on the Forest Service's own records: a recreation area's infra_cn equals the
+// site_cn of an INFRA site, and that site names a Recreation.gov facility in rec1stop_id.
+// Tier 2 candidates are pairs a person must decide: the same name within 1 km, or an OpenStreetMap
+// element whose own website names a Forest Service recreation area. A similar name and a nearby
+// point prove nothing, so each candidate row states the evidence it has and the tests it fails.
+//
+// One BLM point is one listing. A blm-site record is never linked and never a candidate.
+// docs/PLAN_2.60.0.md sections 3 and 6.
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+
+const ROOT = path.resolve(__dirname, '..');
+const TIER1_MAX_METERS = 2000, TIER2_MAX_METERS = 1000, THIRD_PARTY_METERS = 5000;
+const PRECEDENCE = ['ridb', 'usfs', 'blm-area', 'blm-facility', 'osm'];
+const prefix = id => String(id).split(':')[0];
+const rank = id => { const at = PRECEDENCE.indexOf(prefix(id)); return at < 0 ? PRECEDENCE.length : at; };
+const ownPoint = id => prefix(id) === 'blm-site';
+const sha256 = text => crypto.createHash('sha256').update(text).digest('hex');
+const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+function meters(a, b) {
+  const r = Math.PI / 180, h = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2;
+  return 2 * 6371008.8 * Math.asin(Math.sqrt(h));
+}
+
+// Rule test 1: case, the word "campground" and a ranger-district suffix are ignored. Nothing else is.
+function normalizedName(name) {
+  return String(name || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .replace(/\s+-\s+[^-]*\b(rd|ranger district)\s*$/, '')
+    .replace(/\bcamp\s*grounds?\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+// Rule test 3. A named agency is reduced to a class only when the wording is unmistakable.
+const AGENCIES = [
+  ['usfs', /\b(u\.?s\.?d\.?a\.?|usfs|forest service|national forests?|national grasslands?)\b/],
+  ['nps', /\b(nps|national parks? service|national park|national monument|national recreation area|national seashore|national lakeshore)\b/],
+  ['blm', /\b(blm|bureau of land management)\b/],
+  ['usace', /\b(usace|army corps|corps of engineers)\b/],
+  ['usfws', /\b(usfws|fish (and|&) wildlife service|national wildlife refuge)\b/],
+  ['bor', /\b(bureau of reclamation|usbr)\b/]
+];
+function agencyOf(recordId, properties) {
+  const kind = prefix(recordId);
+  if (kind === 'usfs') return {agency: 'usfs', stated: 'US Forest Service record'};
+  if (kind === 'blm-area' || kind === 'blm-facility' || kind === 'blm-site') return {agency: 'blm', stated: 'Bureau of Land Management record'};
+  const operator = String(properties?.operator || '').trim();
+  if (!operator) return {agency: null, stated: ''};
+  const text = operator.toLowerCase(), found = AGENCIES.filter(([, pattern]) => pattern.test(text)).map(([name]) => name);
+  // An operator naming two agencies, or none of the known ones, is compared as its own text.
+  return {agency: found.length === 1 ? found[0] : 'other:' + text.replace(/[^a-z0-9]+/g, ' ').trim(), stated: operator};
+}
+
+function recidInWebsite(properties) {
+  const found = new Set();
+  for (const key of ['website', 'contact:website', 'url']) {
+    const value = String(properties?.[key] || '');
+    if (!/(^|[/.])fs\.usda\.gov\//i.test(value)) continue;
+    for (const match of value.matchAll(/[?&]recid=([1-9][0-9]{0,9})\b/gi)) found.add(match[1]);
+    for (const match of value.matchAll(/\/recarea\/[^?#]*?\/([1-9][0-9]{3,9})\/?(?:[?#]|$)/gi)) found.add(match[1]);
+  }
+  return [...found].sort(byText);
+}
+
+function buildLinks({sites, records, infra}) {
+  const listings = [...sites].sort((a, b) => byText(a.id, b.id));
+  const listingOf = new Map();
+  for (const site of listings) for (const id of [site.id, ...(site.legacy_ids || [])]) listingOf.set(id, site);
+  const members = site => [site.id, ...(site.legacy_ids || [])];
+  const pointOf = (recordId, site) => {
+    const c = records.get(recordId)?.geometry?.coordinates;
+    return Array.isArray(c) && Number.isFinite(c[0]) && Number.isFinite(c[1]) ? {lat: c[1], lng: c[0]} : {lat: site.lat, lng: site.lng};
+  };
+  const eligible = site => !members(site).some(ownPoint);
+  const elect = (a, b) => (rank(a.id) - rank(b.id) || byText(a.id, b.id)) <= 0 ? [a, b] : [b, a];
+
+  // ---- Tier 1
+  const stats = {recreation_areas_with_key: 0, key_names_no_facility: 0, recreation_area_not_listed: 0, facility_not_listed: 0, already_one_listing: 0, linked: 0, held: 0};
+  const proposals = [], held = [];
+  for (const rid of Object.keys(infra.keys).sort(byText)) {
+    stats.recreation_areas_with_key++;
+    const cn = infra.keys[rid], infraSite = infra.sites[cn];
+    if (!infraSite) { stats.key_names_no_facility++; continue; }
+    const usfsRecord = 'usfs:' + rid, ridbRecord = 'ridb:' + infraSite.rec1stop_id;
+    const a = listingOf.get(usfsRecord), b = listingOf.get(ridbRecord);
+    if (!a) { stats.recreation_area_not_listed++; continue; }
+    if (!b) { stats.facility_not_listed++; continue; }
+    if (a === b) { stats.already_one_listing++; continue; }
+    proposals.push({usfsRecord, ridbRecord, cn, infraSite, a, b, distance: meters(pointOf(usfsRecord, a), pointOf(ridbRecord, b))});
+  }
+  const count = (key) => { const seen = new Map(); for (const p of proposals) seen.set(key(p), (seen.get(key(p)) || 0) + 1); return seen; };
+  const perCn = count(p => p.cn), perFacility = count(p => p.ridbRecord), perListing = new Map();
+  for (const p of proposals) for (const id of [p.a.id, p.b.id]) perListing.set(id, (perListing.get(id) || 0) + 1);
+  const tier1 = [], tier1Partner = new Map();
+  for (const p of proposals) {
+    const reasons = [];
+    if (!eligible(p.a) || !eligible(p.b)) reasons.push('a BLM point listing is never linked');
+    if (perCn.get(p.cn) > 1) reasons.push(`INFRA site ${p.cn} is named by ${perCn.get(p.cn)} listed recreation areas`);
+    if (perFacility.get(p.ridbRecord) > 1) reasons.push(`Recreation.gov facility ${p.infraSite.rec1stop_id} is named by ${perFacility.get(p.ridbRecord)} listed recreation areas`);
+    if (perListing.get(p.a.id) > 1 || perListing.get(p.b.id) > 1) reasons.push('one of the listings is in more than one proposed link');
+    const facilities = new Set([...members(p.a), ...members(p.b)].filter(id => prefix(id) === 'ridb'));
+    if (facilities.size > 1) reasons.push(`the two listings carry ${facilities.size} different Recreation.gov facilities: ${[...facilities].sort(byText).join(' ')}`);
+    if (!(p.distance <= TIER1_MAX_METERS)) reasons.push(`the two records are ${Math.round(p.distance)} m apart, over the ${TIER1_MAX_METERS} m guard`);
+    const [host, absorbed] = elect(p.a, p.b);
+    const row = {tier: 1, basis: 'infra_cn', usfs_record: p.usfsRecord, ridb_record: p.ridbRecord,
+      evidence: {infra_cn: p.cn, infra_site_name: p.infraSite.name, infra_site_type: p.infraSite.type, rec1stop_id: p.infraSite.rec1stop_id,
+        distance_m: Math.round(p.distance), names: [p.a.name, p.b.name]},
+      host: host.id, absorbed: absorbed.id, ids_that_would_move: members(absorbed).sort(byText)};
+    if (reasons.length) { held.push({...row, tier: 'held', reasons}); stats.held++; continue; }
+    tier1.push(row); stats.linked++;
+    tier1Partner.set(p.a.id, p.b.id); tier1Partner.set(p.b.id, p.a.id);
+  }
+
+  // ---- Tier 2 candidates
+  const candidates = new Map();
+  const propose = (x, y, basis, detail) => {
+    if (x === y || !eligible(x) || !eligible(y)) return;
+    const [first, second] = byText(x.id, y.id) <= 0 ? [x, y] : [y, x], key = first.id + '|' + second.id;
+    const row = candidates.get(key) || {first, second, bases: new Set(), details: []};
+    row.bases.add(basis); if (detail) row.details.push(detail);
+    candidates.set(key, row);
+  };
+  const named = new Map();
+  for (const site of listings) {
+    if (!eligible(site)) continue;
+    const name = normalizedName(site.name);
+    if (!name) continue;
+    if (!named.has(name)) named.set(name, []);
+    named.get(name).push(site);
+  }
+  for (const group of named.values()) for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) {
+    if (meters(group[i], group[j]) <= TIER2_MAX_METERS) propose(group[i], group[j], 'same_name_within_1km');
+  }
+  for (const site of listings) for (const id of members(site)) {
+    if (prefix(id) !== 'osm') continue;
+    for (const recid of recidInWebsite(records.get(id)?.properties)) {
+      const target = listingOf.get('usfs:' + recid);
+      if (target && target !== site) propose(site, target, 'osm_website_names_recreation_area', `${id} website names recid ${recid}`);
+    }
+  }
+  const agencies = site => members(site).map(id => ({id, ...agencyOf(id, records.get(id)?.properties)})).filter(row => row.agency);
+  const queue = [];
+  for (const key of [...candidates.keys()].sort(byText)) {
+    const {first, second, bases, details} = candidates.get(key);
+    const distance = meters(first, second), name = normalizedName(first.name), sameName = !!name && name === normalizedName(second.name);
+    const agencyA = agencies(first), agencyB = agencies(second);
+    const classesA = new Set(agencyA.map(r => r.agency)), classesB = new Set(agencyB.map(r => r.agency));
+    const conflict = classesA.size > 1 || classesB.size > 1 || (classesA.size && classesB.size && ![...classesA].some(c => classesB.has(c)));
+    const partnerIds = new Set([first.id, second.id, tier1Partner.get(first.id), tier1Partner.get(second.id)].filter(Boolean));
+    const third = sameName ? named.get(name).filter(site => !partnerIds.has(site.id) && (meters(site, first) <= THIRD_PARTY_METERS || meters(site, second) <= THIRD_PARTY_METERS)).map(site => site.id).sort(byText) : [];
+    const typeA = first.m?.t, typeB = second.m?.t, feeA = first.m?.f, feeB = second.m?.f;
+    const typeConflict = !!typeA && !!typeB && typeA !== 'unknown' && typeB !== 'unknown' && typeA !== typeB;
+    const feeConflict = ['free', 'paid'].includes(feeA) && ['free', 'paid'].includes(feeB) && feeA !== feeB;
+    const failed = [];
+    if (!sameName) failed.push('1 names differ');
+    if (!(distance <= TIER2_MAX_METERS)) failed.push(`2 ${Math.round(distance)} m apart`);
+    if (conflict) failed.push('3 the records name different agencies or operators');
+    if (third.length) failed.push(`4 another listing with this name within 5 km: ${third.join(' ')}`);
+    if (typeConflict) failed.push(`5 type ${typeA} against ${typeB}`);
+    if (feeConflict) failed.push(`5 fee ${feeA} against ${feeB}`);
+    const independent = [];
+    if (bases.has('osm_website_names_recreation_area')) independent.push(...details);
+    const shared = [...classesA].filter(c => classesB.has(c) && !c.startsWith('other:'));
+    if (shared.length && !conflict) independent.push('both name ' + shared.join(' and '));
+    const linkedByTier1 = tier1Partner.get(first.id) === second.id;
+    queue.push({first: first.id, second: second.id, name_first: first.name, name_second: second.name, state: [...new Set([...(first.states || []), ...(second.states || [])])].sort(byText).join(' '),
+      basis: [...bases].sort(byText).join(' + '), distance_m: Math.round(distance),
+      agency_first: agencyA.map(r => `${r.id}: ${r.stated}`).join(' ; '), agency_second: agencyB.map(r => `${r.id}: ${r.stated}`).join(' ; '),
+      type_first: typeA || '', type_second: typeB || '', fee_first: feeA || '', fee_second: feeB || '',
+      tests_failed: failed.join(' ; '),
+      evidence_beyond_name_and_distance: independent.length ? independent.join(' ; ') : 'none',
+      tier1_link: linkedByTier1 ? 'yes' : '', tier1_partner_of_either: [tier1Partner.get(first.id), tier1Partner.get(second.id)].filter(id => id && id !== first.id && id !== second.id).sort(byText).join(' '),
+      rule_outcome: linkedByTier1 ? 'covered by a Tier 1 link' : failed.length ? 'not merged' : 'passes the five tests',
+      decision: '', decided_by: '', decided_on: ''});
+  }
+  const outcomes = {};
+  for (const row of queue) outcomes[row.rule_outcome] = (outcomes[row.rule_outcome] || 0) + 1;
+  return {tier1, held, queue, stats: {tier1: stats, tier2: {candidates: queue.length, outcomes,
+    with_evidence_beyond_name_and_distance: queue.filter(row => row.evidence_beyond_name_and_distance !== 'none').length}}};
+}
+
+const COLUMNS = ['first', 'second', 'name_first', 'name_second', 'state', 'basis', 'distance_m', 'agency_first', 'agency_second', 'type_first', 'type_second',
+  'fee_first', 'fee_second', 'tests_failed', 'evidence_beyond_name_and_distance', 'tier1_link', 'tier1_partner_of_either', 'rule_outcome', 'decision', 'decided_by', 'decided_on'];
+function csv(rows) {
+  // A leading =, +, - or @ is prefixed so a spreadsheet does not read a source name as a formula.
+  const cell = value => { let text = String(value ?? ''); if (/^[=+\-@\t\r]/.test(text)) text = "'" + text; return /[",\n\r]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text; };
+  return [COLUMNS.join(','), ...rows.map(row => COLUMNS.map(column => cell(row[column])).join(','))].join('\n') + '\n';
+}
+
+function readRecords(directory) {
+  const records = new Map();
+  const files = fs.readdirSync(directory).filter(name => /^[A-Z]{2}_merged\.geojson$/.test(name)).sort().map(name => path.join(directory, name));
+  const agency = path.join(directory, 'agency');
+  if (fs.existsSync(agency)) files.push(...fs.readdirSync(agency).filter(name => /^[A-Z]{2}\.geojson$/.test(name)).sort().map(name => path.join(agency, name)));
+  for (const file of files) for (const feature of JSON.parse(fs.readFileSync(file, 'utf8')).features || []) {
+    const id = feature?.properties?.id;
+    if (typeof id === 'string' && !records.has(id)) records.set(id, feature);
+  }
+  return records;
+}
+
+function buildFromRepository(root = ROOT) {
+  const directory = path.join(root, 'data', 'campsites');
+  const indexText = fs.readFileSync(path.join(directory, 'search-index.json'), 'utf8'), infraText = fs.readFileSync(path.join(root, 'data', 'sources', 'usfs-infra-keys.json'), 'utf8');
+  const infra = JSON.parse(infraText), result = buildLinks({sites: JSON.parse(indexText).sites, records: readRecords(directory), infra});
+  const links = {version: 1,
+    note: 'Proposed links only. Nothing reads this file to build the catalogue. Tier 1 links are applied in a later release through data/campsites/identity-merges.json.',
+    inputs: {search_index_sha256: sha256(indexText), usfs_infra_keys_sha256: sha256(infraText), infra_keys_retrieved: infra.source.retrieved, infra_sites_retrieved: infra.site_source.retrieved},
+    rule: {tier1: 'usfs recreation area infra_cn equals INFRA site_cn whose rec1stop_id is the Recreation.gov facility; records within 2000 m; one recreation area, one INFRA site, one facility; the two listings carry one Recreation.gov facility between them; no BLM point',
+      host_precedence: PRECEDENCE},
+    stats: result.stats, tier1: result.tier1, held: result.held};
+  return {links: JSON.stringify(links, null, 1) + '\n', queue: csv(result.queue), result};
+}
+
+if (require.main === module) {
+  const out = path.join(ROOT, 'docs', 'identity');
+  const {links, queue, result} = buildFromRepository();
+  fs.mkdirSync(out, {recursive: true});
+  fs.writeFileSync(path.join(out, 'tier1-links.json'), links);
+  fs.writeFileSync(path.join(out, 'review-queue-2.60.0.csv'), queue);
+  console.log(JSON.stringify(result.stats, null, 1));
+}
+
+module.exports = {buildLinks, buildFromRepository, normalizedName, agencyOf, recidInWebsite, csv, meters, COLUMNS};

@@ -1,0 +1,168 @@
+'use strict';
+// 2.60.3: the identity link builder proposes links and a review queue. It changes no listing.
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const {buildLinks, buildFromRepository, normalizedName, agencyOf, recidInWebsite, csv, COLUMNS} = require('../scripts/build-identity-links.js');
+const root = path.resolve(__dirname, '..');
+const sha256 = text => crypto.createHash('sha256').update(text).digest('hex');
+
+const site = (id, name, lat, lng, extra = {}) => ({id, legacy_ids: [], name, states: ['CO'], lat, lng, m: {f: 'unknown', t: 'established'}, ...extra});
+const record = (id, lat, lng, properties = {}) => [id, {type: 'Feature', geometry: {type: 'Point', coordinates: [lng, lat]}, properties: {id, ...properties}}];
+// One Mile, as published on 2026-12-15: three listings for one Forest Service campground.
+const oneMile = () => ({
+  sites: [site('ridb:232156', 'ONE MILE', 38.7272222, -106.7591667), site('usfs:33452', 'One Mile Campground - Gunnison RD', 38.728094, -106.758992, {m: {f: 'paid', t: 'established'}}),
+    site('osm:way:335221812', 'One Mile Campground', 38.7286671, -106.7573112)],
+  records: new Map([record('ridb:232156', 38.7272222, -106.7591667, {facility_id: '232156'}), record('usfs:33452', 38.728094, -106.758992),
+    record('osm:way:335221812', 38.7286671, -106.7573112, {operator: 'United States Forest Service', website: 'https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33452'})]),
+  infra: {keys: {33452: '9391.001191'}, sites: {'9391.001191': {rec1stop_id: '232156', name: 'One Mile Campground', type: 'CAMPGROUND'}}}
+});
+
+test('One Mile: the Forest Service key links the recreation area to its Recreation.gov facility', () => {
+  const result = buildLinks(oneMile());
+  assert.equal(result.tier1.length, 1);
+  const link = result.tier1[0];
+  assert.deepEqual([link.usfs_record, link.ridb_record, link.host, link.absorbed, link.ids_that_would_move], ['usfs:33452', 'ridb:232156', 'ridb:232156', 'usfs:33452', ['usfs:33452']]);
+  assert.deepEqual([link.evidence.infra_cn, link.evidence.rec1stop_id, link.evidence.distance_m], ['9391.001191', '232156', 98]);
+  assert.deepEqual(result.held, []);
+  // The OpenStreetMap element is a candidate for review, never an automatic link.
+  const rows = Object.fromEntries(result.queue.map(row => [row.first + '|' + row.second, row]));
+  assert.equal(rows['ridb:232156|usfs:33452'].rule_outcome, 'covered by a Tier 1 link');
+  const osm = rows['osm:way:335221812|usfs:33452'];
+  assert.equal(osm.basis, 'osm_website_names_recreation_area + same_name_within_1km');
+  assert.equal(osm.evidence_beyond_name_and_distance, 'osm:way:335221812 website names recid 33452 ; both name usfs');
+  // The Tier 1 partner is not a rival third listing.
+  assert.equal(osm.tests_failed, '');
+  assert.equal(rows['osm:way:335221812|ridb:232156'].evidence_beyond_name_and_distance, 'none');
+  assert.ok(result.queue.every(row => row.decision === '' && row.decided_by === ''));
+});
+
+test('a name and a nearby point alone never make a Tier 1 link', () => {
+  const data = oneMile();
+  data.infra = {keys: {}, sites: {}};
+  const result = buildLinks(data);
+  assert.deepEqual(result.tier1, []);
+  assert.equal(result.queue.length, 3);
+  data.infra = {keys: {33452: '9391.001191'}, sites: {}};
+  assert.deepEqual(buildLinks(data).tier1, []);
+  data.infra = {keys: {33452: '9391.001191'}, sites: {'9391.001192': {rec1stop_id: '232156', name: '', type: ''}}};
+  assert.deepEqual(buildLinks(data).tier1, []);
+});
+
+test('guards hold a link for review', () => {
+  let data = oneMile();
+  data.records.set(...record('ridb:232156', 38.75, -106.7591667));
+  let result = buildLinks(data);
+  assert.deepEqual(result.tier1, []);
+  assert.match(result.held[0].reasons.join(), /apart, over the 2000 m guard/);
+
+  data = oneMile();
+  data.sites.push(site('usfs:99999', 'One Mile Group Site', 38.7281, -106.7590));
+  data.records.set(...record('usfs:99999', 38.7281, -106.7590));
+  data.infra.keys[99999] = '9391.001191';
+  result = buildLinks(data);
+  assert.deepEqual(result.tier1, []);
+  assert.equal(result.held.length, 2);
+  assert.match(result.held[0].reasons.join(), /INFRA site 9391\.001191 is named by 2 listed recreation areas/);
+
+  data = oneMile();
+  data.sites[1].legacy_ids = ['ridb:777'];
+  result = buildLinks(data);
+  assert.deepEqual(result.tier1, []);
+  assert.match(result.held[0].reasons.join(), /2 different Recreation\.gov facilities: ridb:232156 ridb:777/);
+});
+
+test('records already in one listing are counted, not linked again', () => {
+  const data = oneMile();
+  data.sites = [site('ridb:232156', 'ONE MILE', 38.7272222, -106.7591667, {legacy_ids: ['usfs:33452']})];
+  const result = buildLinks(data);
+  assert.deepEqual([result.tier1.length, result.stats.tier1.already_one_listing], [0, 1]);
+});
+
+test('a BLM point is never linked and never a candidate', () => {
+  const data = oneMile();
+  data.sites.push(site('blm-site:fadba210-33dd-4727-a096-85ee809999e2', 'One Mile Campground', 38.7281, -106.7590, {m: {f: 'free', t: 'dispersed'}}),
+    site('blm-site:b1e7ffce-ed77-437d-af7d-f2dd2dd1046e', 'One Mile Campground', 38.7282, -106.7590, {m: {f: 'free', t: 'dispersed'}}));
+  const result = buildLinks(data);
+  assert.ok(!JSON.stringify(result).includes('blm-site:'));
+  assert.equal(result.tier1.length, 1);
+  // The BLM points are not rival third listings either: the queue is unchanged by them.
+  assert.deepEqual(result.queue, buildLinks(oneMile()).queue);
+  // A listing that hosts a BLM point is held out of Tier 1.
+  const hosted = oneMile();
+  hosted.sites[1].legacy_ids = ['blm-site:fadba210-33dd-4727-a096-85ee809999e2'];
+  assert.deepEqual(buildLinks(hosted).tier1, []);
+  assert.match(buildLinks(hosted).held[0].reasons.join(), /BLM point listing is never linked/);
+});
+
+test('the five tests are reported on each candidate', () => {
+  const pair = (a, b, recordsA = {}, recordsB = {}) => buildLinks({sites: [a, b], records: new Map([record(a.id, a.lat, a.lng, recordsA), record(b.id, b.lat, b.lng, recordsB)]), infra: {keys: {}, sites: {}}}).queue;
+  let [row] = pair(site('osm:node:1', 'Pine Flat Campground', 40, -105), site('osm:node:2', 'Pine Flat', 40.001, -105), {operator: 'USFS'}, {operator: 'Bureau of Land Management'});
+  assert.equal(row.tests_failed, '3 the records name different agencies or operators');
+  assert.equal(row.rule_outcome, 'not merged');
+  [row] = pair(site('osm:node:1', 'Pine Flat', 40, -105, {m: {f: 'free', t: 'dispersed'}}), site('osm:node:2', 'Pine Flat', 40.001, -105, {m: {f: 'paid', t: 'established'}}));
+  assert.equal(row.tests_failed, '5 type dispersed against established ; 5 fee free against paid');
+  [row] = pair(site('osm:node:1', 'Pine Flat', 40, -105, {m: {f: 'unknown', t: 'established'}}), site('osm:node:2', 'Pine Flat', 40.001, -105, {m: {f: 'paid', t: 'established'}}));
+  assert.deepEqual([row.tests_failed, row.rule_outcome, row.evidence_beyond_name_and_distance], ['', 'passes the five tests', 'none']);
+  assert.deepEqual(pair(site('osm:node:1', 'Pine Flat', 40, -105), site('osm:node:2', 'Pine Flat', 40.0091, -105)), []);
+  const three = buildLinks({sites: [site('osm:node:1', 'Pine Flat', 40, -105), site('osm:node:2', 'Pine Flat', 40.001, -105), site('osm:node:3', 'Pine Flat Campground', 40.03, -105)], records: new Map(), infra: {keys: {}, sites: {}}}).queue;
+  assert.equal(three.length, 1);
+  assert.equal(three[0].tests_failed, '4 another listing with this name within 5 km: osm:node:3');
+  // A website naming the recreation area makes a candidate even when the names differ. It fails test 1.
+  const web = buildLinks({sites: [site('osm:node:1', 'Lower Camp', 40, -105), site('usfs:5', 'Pine Flat Campground', 40.001, -105)],
+    records: new Map([record('osm:node:1', 40, -105, {website: 'https://www.fs.usda.gov/recarea/x/recarea/?recid=5'})]), infra: {keys: {}, sites: {}}}).queue;
+  assert.deepEqual([web.length, web[0].basis, web[0].tests_failed], [1, 'osm_website_names_recreation_area', '1 names differ']);
+});
+
+test('the result does not depend on read order', () => {
+  const data = oneMile();
+  data.sites.push(site('osm:node:9', 'Pine Flat', 40, -105), site('osm:node:8', 'Pine Flat Campground', 40.001, -105), site('usfs:7', 'Aspen Campground - Paonia RD', 39, -107), site('ridb:70', 'ASPEN', 39.0005, -107));
+  data.infra.keys[7] = '1.5'; data.infra.sites['1.5'] = {rec1stop_id: '70', name: 'Aspen', type: 'CAMPGROUND'};
+  const forward = JSON.stringify(buildLinks(data));
+  const reversed = {sites: [...data.sites].reverse(), records: new Map([...data.records].reverse()), infra: {keys: Object.fromEntries(Object.entries(data.infra.keys).reverse()), sites: Object.fromEntries(Object.entries(data.infra.sites).reverse())}};
+  assert.equal(JSON.stringify(buildLinks(reversed)), forward);
+  assert.equal(JSON.parse(forward).tier1.length, 2);
+});
+
+test('names, agencies, websites and spreadsheet cells', () => {
+  assert.equal(normalizedName('One Mile Campground - Gunnison RD'), 'one mile');
+  assert.equal(normalizedName('ONE MILE'), 'one mile');
+  assert.equal(normalizedName('Twin Lakes - East Campground'), 'twin lakes east');
+  assert.equal(normalizedName('Campground'), '');
+  assert.notEqual(normalizedName('One Mile Group Campground'), normalizedName('One Mile Campground'));
+  assert.equal(agencyOf('osm:node:1', {operator: 'National Parks Service'}).agency, 'nps');
+  assert.equal(agencyOf('osm:node:1', {operator: 'KOA'}).agency, 'other:koa');
+  assert.equal(agencyOf('osm:node:1', {}).agency, null);
+  assert.equal(agencyOf('ridb:1', {}).agency, null);
+  assert.equal(agencyOf('usfs:1', {operator: 'Grand Mesa'}).agency, 'usfs');
+  assert.deepEqual(recidInWebsite({website: 'https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33452'}), ['33452']);
+  assert.deepEqual(recidInWebsite({website: 'https://example.com/?recid=33452'}), []);
+  assert.deepEqual(recidInWebsite({website: 'https://notfs.usda.gov.example.com/?recid=33452'}), []);
+  const text = csv([{first: '=1+1', second: 'a,b', name_first: 'say "hi"', name_second: '@x'}]);
+  assert.equal(text.split('\n')[0], COLUMNS.join(','));
+  assert.ok(text.split('\n')[1].startsWith('\'=1+1,"a,b","say ""hi""",\'@x,'));
+});
+
+test('the saved links and queue match the saved catalogue', () => {
+  const linksText = fs.readFileSync(path.join(root, 'docs/identity/tier1-links.json'), 'utf8'), links = JSON.parse(linksText);
+  const queueText = fs.readFileSync(path.join(root, 'docs/identity/review-queue-2.60.0.csv'), 'utf8');
+  const indexText = fs.readFileSync(path.join(root, 'data/campsites/search-index.json'), 'utf8'), index = JSON.parse(indexText);
+  const one = links.tier1.find(row => row.usfs_record === 'usfs:33452');
+  assert.deepEqual([one.ridb_record, one.host, one.absorbed, one.evidence.infra_cn], ['ridb:232156', 'ridb:232156', 'usfs:33452', '9391.001191']);
+  assert.ok(!linksText.includes('blm-site:') && !queueText.includes('blm-site:'));
+  for (const pair of ['osm:way:335221812,ridb:232156,', 'osm:way:335221812,usfs:33452,', 'osm:way:369742932,ridb:234055,']) assert.ok(queueText.includes('\n' + pair), pair);
+  // Each link names two different listings, once.
+  const used = links.tier1.flatMap(row => [row.host, row.absorbed]);
+  assert.equal(new Set(used).size, used.length);
+  // A refresh of the catalogue or of the keys makes the saved files a dated snapshot. Until then they must be exactly what the builder writes.
+  const infraText = fs.readFileSync(path.join(root, 'data/sources/usfs-infra-keys.json'), 'utf8');
+  if (links.inputs.search_index_sha256 === sha256(indexText) && links.inputs.usfs_infra_keys_sha256 === sha256(infraText)) {
+    const fresh = buildFromRepository(root);
+    assert.equal(fresh.links, linksText);
+    assert.equal(fresh.queue, queueText);
+    const listed = new Set(index.sites.map(row => row.id));
+    for (const id of used) assert.ok(listed.has(id), id);
+  }
+});
