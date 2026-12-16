@@ -1,0 +1,199 @@
+{
+  "origin": "https://kamptrail.com",
+  "checkedAt": "2026-12-16T19:18:02.019Z",
+  "router": "intercepted in the browser; no request reached the routing service",
+  "runs": [
+    {
+      "size": "desktop",
+      "viewport": [
+        1728,
+        1000
+      ],
+      "version": "2.60.4",
+      "hartman": {
+        "lines": [
+          "Hartman Dispersed Campsite 8",
+          "Cost: Free (source reported)",
+          "Bureau of Land Management, imported 2026-12-15: “Campsite - Primitive - Non Reservable - No Fee”",
+          "This is the camping fee only. Entrance fees, passes, permits, or reservation charges may still apply.",
+          "Type: dispersed",
+          "GPS: 38.49303, -106.98183"
+        ],
+        "routing": "directions",
+        "label": "Directions",
+        "overflow": false
+      },
+      "gunnison": {
+        "blm_points": 63,
+        "free": 63,
+        "hartman": 40,
+        "separate_points": 63,
+        "rig_fit": {
+          "strict_blm": 0,
+          "undocumented": 63,
+          "included_blm": 63,
+          "included_called_fit": 0
+        }
+      },
+      "trail_first": {
+        "status": "Campgrounds within 5 mi: 48",
+        "hartman_rows": 40,
+        "rows": 48,
+        "overflow": false
+      },
+      "river": {
+        "lines": [
+          "Dolores River Camp 6",
+          "Access, in BLM’s words: “Dolores River Campsites River Access Only” (Bureau of Land Management, imported 2026-12-15)",
+          "BLM describes arrival by river or on foot, so no driving directions are offered. The map link shows the point only. Confirm access with the BLM field office."
+        ],
+        "routing": "map_point",
+        "label": "Map point (no driving route)",
+        "href": "https://www.google.com/maps/search/?api=1&query=38.48118,-108.880527",
+        "overflow": false
+      },
+      "restricted_trip": {
+        "status": "No driving route was made. BLM describes arrival by river or on foot at: Dolores River Camp 6. Your saved stops are unchanged. For a driving route, use a road-access point you have verified, such as a boat launch or trailhead, in place of that stop.",
+        "router_requests": 0,
+        "whole_trip_links": 0,
+        "route_lines": 0,
+        "stops": [
+          "Dolores River Camp 6",
+          "Hartman Dispersed Campsite 8",
+          "Hartman Dispersed Campsite 9"
+        ]
+      },
+      "after_removal": {
+        "router_requests": 1,
+        "sent": [
+          [
+            -106.981828,
+            38.493033
+          ],
+          [
+            -106.982076,
+            38.492584
+          ]
+        ],
+        "whole_trip_links": 1,
+        "route_lines": 1
+      },
+      "four_wheel_drive": {
+        "lines": [
+          "Buckhorn Draw site 20",
+          "Access, in BLM’s words: “Indiviudal site 20. Includes fire ring and picnic table. $15 per night. 4X4 is highly recommended for this site.” (Bureau of Land Management, imported 2026-12-15)",
+          "BLM names four-wheel drive for this site. Directions do not check the road or your vehicle. Confirm access with the BLM field office."
+        ],
+        "routing": "directions_four_wheel_drive",
+        "label": "Directions (BLM names 4WD)",
+        "overflow": false
+      },
+      "pageErrors": []
+    },
+    {
+      "size": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "version": "2.60.4",
+      "hartman": {
+        "lines": [
+          "Hartman Dispersed Campsite 8",
+          "Cost: Free (source reported)",
+          "Bureau of Land Management, imported 2026-12-15: “Campsite - Primitive - Non Reservable - No Fee”",
+          "This is the camping fee only. Entrance fees, passes, permits, or reservation charges may still apply.",
+          "Type: dispersed",
+          "GPS: 38.49303, -106.98183"
+        ],
+        "routing": "directions",
+        "label": "Directions",
+        "overflow": false
+      },
+      "gunnison": {
+        "blm_points": 63,
+        "free": 63,
+        "hartman": 40,
+        "separate_points": 63,
+        "rig_fit": {
+          "strict_blm": 0,
+          "undocumented": 63,
+          "included_blm": 63,
+          "included_called_fit": 0
+        }
+      },
+      "trail_first": {
+        "status": "Campgrounds within 5 mi: 48",
+        "hartman_rows": 40,
+        "rows": 48,
+        "overflow": false
+      },
+      "river": {
+        "lines": [
+          "Dolores River Camp 6",
+          "Access, in BLM’s words: “Dolores River Campsites River Access Only” (Bureau of Land Management, imported 2026-12-15)",
+          "BLM describes arrival by river or on foot, so no driving directions are offered. The map link shows the point only. Confirm access with the BLM field office."
+        ],
+        "routing": "map_point",
+        "label": "Map point (no driving route)",
+        "href": "https://www.google.com/maps/search/?api=1&query=38.48118,-108.880527",
+        "overflow": false
+      },
+      "restricted_trip": {
+        "status": "No driving route was made. BLM describes arrival by river or on foot at: Dolores River Camp 6. Your saved stops are unchanged. For a driving route, use a road-access point you have verified, such as a boat launch or trailhead, in place of that stop.",
+        "router_requests": 0,
+        "whole_trip_links": 0,
+        "route_lines": 0,
+        "stops": [
+          "Dolores River Camp 6",
+          "Hartman Dispersed Campsite 8",
+          "Hartman Dispersed Campsite 9"
+        ]
+      },
+      "after_removal": {
+        "router_requests": 1,
+        "sent": [
+          [
+            -106.981828,
+            38.493033
+          ],
+          [
+            -106.982076,
+            38.492584
+          ]
+        ],
+        "whole_trip_links": 1,
+        "route_lines": 1
+      },
+      "four_wheel_drive": {
+        "lines": [
+          "Buckhorn Draw site 20",
+          "Access, in BLM’s words: “Indiviudal site 20. Includes fire ring and picnic table. $15 per night. 4X4 is highly recommended for this site.” (Bureau of Land Management, imported 2026-12-15)",
+          "BLM names four-wheel drive for this site. Directions do not check the road or your vehicle. Confirm access with the BLM field office."
+        ],
+        "routing": "directions_four_wheel_drive",
+        "label": "Directions (BLM names 4WD)",
+        "overflow": false
+      },
+      "pageErrors": []
+    }
+  ],
+  "release": {
+    "source_commit": "b66a0aa19f93d48d6bf778c2affbe9535fa94ebd"
+  },
+  "catalogue": {
+    "sha256": "b031ed2b660e612e3fa1f55651b914c6f67e0b37d867c4d2b6c07b8095574eae",
+    "matches_repository": true,
+    "listings": 34763,
+    "blm_points": 1376,
+    "blm_aliases": 0,
+    "fee": {
+      "free": 1277,
+      "paid": 99
+    },
+    "not_dispersed": 0,
+    "with_access_wording": 108,
+    "captured": 1386,
+    "held": 10
+  }
+}
