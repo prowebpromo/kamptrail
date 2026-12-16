@@ -65,7 +65,7 @@ test('guards hold a link for review', () => {
   result = buildLinks(data);
   assert.deepEqual(result.tier1, []);
   assert.equal(result.held.length, 2);
-  assert.match(result.held[0].reasons.join(), /INFRA site 9391\.001191 is named by 2 listed recreation areas/);
+  assert.match(result.held.find(row => row.usfs_record === 'usfs:33452').reasons.join(), /INFRA site 9391\.001191 is also named by usfs:99999/);
 
   data = oneMile();
   data.sites[1].legacy_ids = ['ridb:777'];
@@ -120,10 +120,104 @@ test('the result does not depend on read order', () => {
   const data = oneMile();
   data.sites.push(site('osm:node:9', 'Pine Flat', 40, -105), site('osm:node:8', 'Pine Flat Campground', 40.001, -105), site('usfs:7', 'Aspen Campground - Paonia RD', 39, -107), site('ridb:70', 'ASPEN', 39.0005, -107));
   data.infra.keys[7] = '1.5'; data.infra.sites['1.5'] = {rec1stop_id: '70', name: 'Aspen', type: 'CAMPGROUND'};
+  data.records.set(...record('usfs:7', 39, -107)); data.records.set(...record('ridb:70', 39.0005, -107));
   const forward = JSON.stringify(buildLinks(data));
   const reversed = {sites: [...data.sites].reverse(), records: new Map([...data.records].reverse()), infra: {keys: Object.fromEntries(Object.entries(data.infra.keys).reverse()), sites: Object.fromEntries(Object.entries(data.infra.sites).reverse())}};
   assert.equal(JSON.stringify(buildLinks(reversed)), forward);
   assert.equal(JSON.parse(forward).tier1.length, 2);
+});
+
+// Codex round 1, finding 1. San Antonio: usfs:83135 is already a member of ridb:233390, and usfs:75816 names the same INFRA site.
+test('a rival claim is counted even when the first claimant is already joined', () => {
+  const base = order => {
+    const sites = [site('ridb:233390', 'SAN ANTONIO CAMPGROUND', 35.886, -106.647, {legacy_ids: ['usfs:83135']}), site('usfs:75816', 'San Antonio Group Campground', 35.8862, -106.6473)];
+    const keys = [['83135', '5022.002531'], ['75816', '5022.002531']];
+    return {sites: order ? sites : [...sites].reverse(), records: new Map([record('ridb:233390', 35.886, -106.647), record('usfs:83135', 35.8861, -106.647), record('usfs:75816', 35.8862, -106.6473)]),
+      infra: {keys: Object.fromEntries(order ? keys : [...keys].reverse()), sites: {'5022.002531': {rec1stop_id: '233390', name: 'San Antonio', type: 'CAMPGROUND'}}}};
+  };
+  for (const order of [true, false]) {
+    const result = buildLinks(base(order));
+    assert.deepEqual(result.tier1, []);
+    assert.equal(result.stats.tier1.already_one_listing, 1);
+    assert.deepEqual(result.held.map(row => [row.usfs_record, row.absorbed, row.reasons]), [['usfs:75816', 'usfs:75816',
+      ['INFRA site 5022.002531 is also named by usfs:83135', 'Recreation.gov facility 233390 is also named by usfs:83135']]]);
+    // Two different INFRA sites that name one facility are rivals too.
+    const two = base(order);
+    two.infra.keys['75816'] = '5022.999';
+    two.infra.sites['5022.999'] = {rec1stop_id: '233390', name: 'San Antonio Group', type: 'GROUP CAMPGROUND'};
+    const second = buildLinks(two);
+    assert.deepEqual(second.tier1, []);
+    assert.deepEqual(second.held.map(row => row.reasons), [['Recreation.gov facility 233390 is also named by usfs:83135']]);
+    assert.equal(second.stats.tier1.already_one_listing, 1);
+  }
+  assert.equal(JSON.stringify(buildLinks(base(true))), JSON.stringify(buildLinks(base(false))));
+  // The earlier join is untouched, and a single claimant still links.
+  assert.equal(buildLinks(oneMile()).tier1.length, 1);
+});
+
+// Finding 3. The distance guard reads the two linked records' own points, never the host's.
+test('a record without coordinates of its own is held, and a host position never stands in', () => {
+  const hosted = (usfsPoint, ridbPoint = [40.001, -105]) => {
+    const records = new Map([record('osm:way:10', 40, -105), record('ridb:2', ...ridbPoint)]);
+    if (usfsPoint) records.set('usfs:1', usfsPoint);
+    return buildLinks({sites: [site('osm:way:10', 'Pine Flat Campground', 40, -105, {legacy_ids: ['usfs:1']}), site('ridb:2', 'PINE FLAT', 40.001, -105)], records,
+      infra: {keys: {1: '7.1'}, sites: {'7.1': {rec1stop_id: '2', name: 'Pine Flat', type: 'CAMPGROUND'}}}});
+  };
+  const point = (lat, lng) => ({type: 'Feature', geometry: {type: 'Point', coordinates: [lng, lat]}, properties: {id: 'usfs:1'}});
+  for (const missing of [null, {type: 'Feature', geometry: null, properties: {id: 'usfs:1'}}, {type: 'Feature', geometry: {type: 'Point', coordinates: ['-105', '40']}, properties: {}},
+    {type: 'Feature', geometry: {type: 'Point', coordinates: [-105, 140]}, properties: {}}, {type: 'Feature', geometry: {type: 'Point', coordinates: [0, 0]}, properties: {}}, point(NaN, -105)]) {
+    const result = hosted(missing);
+    assert.deepEqual(result.tier1, []);
+    assert.equal(result.held[0].evidence.distance_m, null);
+    assert.deepEqual(result.held[0].reasons, ['usfs:1 has no coordinates of its own, so the distance guard cannot be applied']);
+  }
+  // The member's real point is 3.3 km away under a host that sits 111 m away.
+  const far = hosted(point(40.03, -105));
+  assert.deepEqual(far.tier1, []);
+  assert.match(far.held[0].reasons.join(), /^the two records are 3225 m apart, over the 2000 m guard$/);
+  const near = hosted(point(40.0005, -105));
+  assert.deepEqual([near.tier1.length, near.tier1[0].evidence.distance_m, near.held.length], [1, 56, 0]);
+  assert.match(hosted(point(40.0005, -105), [undefined, undefined]).held[0].reasons.join(), /ridb:2 has no coordinates of its own/);
+});
+
+// Finding 4. Quaking Aspen and Peterson Prairie: a held Tier 1 pair that also passes the five tests.
+test('the review queue shows a Tier 1 hold on the same pair, in either order', () => {
+  const build = (osmId) => buildLinks({
+    sites: [site(osmId, 'Quaking Aspen Campground', 36.12, -118.547, {legacy_ids: ['usfs:79812']}), site('ridb:232827', 'QUAKING ASPEN', 36.1205, -118.547), site('usfs:79813', 'Quaking Aspen Cabin', 36.2, -118.547)],
+    records: new Map([record('usfs:79812', 36.12, -118.547), record('ridb:232827', 36.1205, -118.547), record('usfs:79813', 36.2, -118.547)]),
+    infra: {keys: {79812: '1.1', 79813: '1.2'}, sites: {'1.1': {rec1stop_id: '232827', name: 'Quaking Aspen', type: 'CAMPGROUND'}, '1.2': {rec1stop_id: '232827', name: 'Quaking Aspen Cabin', type: 'LOOKOUT/CABIN'}}}});
+  // osm:node sorts before ridb. zzz: sorts after it. The flag follows the pair, not its order.
+  for (const id of ['osm:node:6872498677', 'zzz:1']) {
+    const result = build(id);
+    assert.deepEqual(result.tier1, []);
+    assert.equal(result.held.length, 2);
+    const row = result.queue.find(candidate => [candidate.first, candidate.second].includes(id) && [candidate.first, candidate.second].includes('ridb:232827'));
+    assert.equal(row.tier1_hold, 'yes');
+    assert.match(row.tier1_hold_reasons, /Recreation\.gov facility 232827 is also named by usfs:79813/);
+    assert.equal(row.tier1_hold_with_another_listing, 'ridb:232827 with usfs:79813');
+    // The five-test result is reported as before, and nothing is decided.
+    assert.deepEqual([row.rule_outcome, row.tests_failed, row.decision, row.tier1_link], ['passes the five tests', '', '', '']);
+    assert.equal(result.stats.tier2.with_tier1_hold_on_the_pair, 1);
+  }
+  const clean = buildLinks(oneMile()).queue;
+  assert.ok(clean.every(row => row.tier1_hold === '' && row.tier1_hold_reasons === '' && row.tier1_hold_with_another_listing === ''));
+});
+
+test('a Forest Service link is agency evidence only on the agency host', () => {
+  const ids = website => recidInWebsite({website});
+  assert.deepEqual(ids('https://example.com/www.fs.usda.gov/recarea/x/recarea/?recid=33452'), []);
+  assert.deepEqual(ids('https://example.com/?next=https://www.fs.usda.gov/recarea/x/recarea/?recid=33452'), []);
+  assert.deepEqual(ids('https://www.fs.usda.gov.example.com/recarea/x/recarea/?recid=33452'), []);
+  assert.deepEqual(ids('https://www.fs.usda.gov@example.com/recarea/?recid=33452'), []);
+  assert.deepEqual(ids('ftp://www.fs.usda.gov/recarea/?recid=33452'), []);
+  assert.deepEqual(ids('https://www.fs.usda.gov/recarea/hmnf/recreation/recarea/?recid=18840='), []);
+  assert.deepEqual(ids('https://www.fs.usda.gov/activity/arp/recreation/camping-cabins/?recid=28024&actid=29'), []);
+  assert.deepEqual(ids('https://www.fs.usda.gov/recarea/x/recarea/?recid=033452'), []);
+  assert.deepEqual(ids('not a url'), []);
+  assert.deepEqual(ids('www.fs.usda.gov/recarea/gmug/recarea/?recid=33452'), ['33452']);
+  assert.deepEqual(ids('http://fs.usda.gov/recarea/gmug/recarea/?RecID=33452'), ['33452']);
+  assert.deepEqual(ids('https://www.fs.usda.gov/recarea/gmfl/recarea/?recid=64911;https://usfs-public.app.box.com/s/abc'), ['64911']);
+  assert.deepEqual(ids('https://www.fs.usda.gov/recarea/gmug/recarea/33452'), ['33452']);
 });
 
 test('names, agencies, websites and spreadsheet cells', () => {

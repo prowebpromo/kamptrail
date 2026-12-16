@@ -3,12 +3,12 @@
  "note": "Proposed links only. Nothing reads this file to build the catalogue. Tier 1 links are applied in a later release through data/campsites/identity-merges.json.",
  "inputs": {
   "search_index_sha256": "a27dfda60e4bf17ef1a5b185ade04a95f52cab45abdfb0a25c99a8a11077a6c8",
-  "usfs_infra_keys_sha256": "943ad7ff5453858ed0f3147e535b24aa9a43e6d1edb867cee556050c2bf87395",
+  "usfs_infra_keys_sha256": "6697e9b70980f373dd871d1bdd740b8607c848c31e72277a30c2ba2d5fdb2b1b",
   "infra_keys_retrieved": "2026-12-15",
   "infra_sites_retrieved": "2026-12-15"
  },
  "rule": {
-  "tier1": "usfs recreation area infra_cn equals INFRA site_cn whose rec1stop_id is the Recreation.gov facility; records within 2000 m; one recreation area, one INFRA site, one facility; the two listings carry one Recreation.gov facility between them; no BLM point",
+  "tier1": "usfs recreation area infra_cn equals INFRA site_cn whose rec1stop_id is the Recreation.gov facility; records within 2000 m; one recreation area, one INFRA site, one facility, counted over every listed claim including earlier joins; the two records have coordinates of their own; the two listings carry one Recreation.gov facility between them; no BLM point",
   "host_precedence": [
    "ridb",
    "usfs",
@@ -24,17 +24,18 @@
    "recreation_area_not_listed": 7,
    "facility_not_listed": 1238,
    "already_one_listing": 209,
-   "linked": 592,
-   "held": 70
+   "linked": 591,
+   "held": 71
   },
   "tier2": {
-   "candidates": 1284,
+   "candidates": 1283,
    "outcomes": {
-    "not merged": 350,
+    "not merged": 349,
     "passes the five tests": 658,
     "covered by a Tier 1 link": 276
    },
-   "with_evidence_beyond_name_and_distance": 592
+   "with_evidence_beyond_name_and_distance": 591,
+   "with_tier1_hold_on_the_pair": 4
   }
  },
  "tier1": [
@@ -12490,28 +12491,6 @@
   {
    "tier": 1,
    "basis": "infra_cn",
-   "usfs_record": "usfs:75816",
-   "ridb_record": "ridb:233390",
-   "evidence": {
-    "infra_cn": "5022.002531",
-    "infra_site_name": "San Antonio",
-    "infra_site_type": "CAMPGROUND",
-    "rec1stop_id": "233390",
-    "distance_m": 35,
-    "names": [
-     "San Antonio Group Campground",
-     "SAN ANTONIO CAMPGROUND"
-    ]
-   },
-   "host": "ridb:233390",
-   "absorbed": "usfs:75816",
-   "ids_that_would_move": [
-    "usfs:75816"
-   ]
-  },
-  {
-   "tier": 1,
-   "basis": "infra_cn",
    "usfs_record": "usfs:75908",
    "ridb_record": "ridb:231893",
    "evidence": {
@@ -13434,7 +13413,7 @@
     "usfs:12220"
    ],
    "reasons": [
-    "Recreation.gov facility 234257 is named by 2 listed recreation areas",
+    "Recreation.gov facility 234257 is also named by usfs:12221",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -13461,7 +13440,7 @@
     "usfs:12221"
    ],
    "reasons": [
-    "Recreation.gov facility 234257 is named by 2 listed recreation areas",
+    "Recreation.gov facility 234257 is also named by usfs:12220",
     "one of the listings is in more than one proposed link",
     "the two records are 161508 m apart, over the 2000 m guard"
    ]
@@ -13489,7 +13468,7 @@
     "usfs:12951"
    ],
    "reasons": [
-    "Recreation.gov facility 233883 is named by 2 listed recreation areas",
+    "Recreation.gov facility 233883 is also named by usfs:12952",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -13516,7 +13495,7 @@
     "usfs:12952"
    ],
    "reasons": [
-    "Recreation.gov facility 233883 is named by 2 listed recreation areas",
+    "Recreation.gov facility 233883 is also named by usfs:12951",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -13644,7 +13623,7 @@
     "usfs:16500"
    ],
    "reasons": [
-    "Recreation.gov facility 231831 is named by 2 listed recreation areas",
+    "Recreation.gov facility 231831 is also named by usfs:16624",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -13671,7 +13650,7 @@
     "usfs:16624"
    ],
    "reasons": [
-    "Recreation.gov facility 231831 is named by 2 listed recreation areas",
+    "Recreation.gov facility 231831 is also named by usfs:16500",
     "one of the listings is in more than one proposed link",
     "the two records are 15057 m apart, over the 2000 m guard"
    ]
@@ -13748,7 +13727,7 @@
     "usfs:20318"
    ],
    "reasons": [
-    "Recreation.gov facility 234663 is named by 2 listed recreation areas",
+    "Recreation.gov facility 234663 is also named by usfs:20398",
     "one of the listings is in more than one proposed link",
     "the two records are 47221 m apart, over the 2000 m guard"
    ]
@@ -13776,7 +13755,7 @@
     "usfs:20398"
    ],
    "reasons": [
-    "Recreation.gov facility 234663 is named by 2 listed recreation areas",
+    "Recreation.gov facility 234663 is also named by usfs:20318",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -13803,8 +13782,8 @@
     "usfs:20678"
    ],
    "reasons": [
-    "INFRA site 5289.003721 is named by 2 listed recreation areas",
-    "Recreation.gov facility 232052 is named by 2 listed recreation areas",
+    "INFRA site 5289.003721 is also named by usfs:20680",
+    "Recreation.gov facility 232052 is also named by usfs:20680",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -13831,8 +13810,8 @@
     "usfs:20680"
    ],
    "reasons": [
-    "INFRA site 5289.003721 is named by 2 listed recreation areas",
-    "Recreation.gov facility 232052 is named by 2 listed recreation areas",
+    "INFRA site 5289.003721 is also named by usfs:20678",
+    "Recreation.gov facility 232052 is also named by usfs:20678",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -13858,7 +13837,7 @@
     "usfs:26231"
    ],
    "reasons": [
-    "Recreation.gov facility 231964 is named by 2 listed recreation areas",
+    "Recreation.gov facility 231964 is also named by usfs:26259",
     "one of the listings is in more than one proposed link",
     "the two records are 91962 m apart, over the 2000 m guard"
    ]
@@ -13885,7 +13864,7 @@
     "usfs:26259"
    ],
    "reasons": [
-    "Recreation.gov facility 231964 is named by 2 listed recreation areas",
+    "Recreation.gov facility 231964 is also named by usfs:26231",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -13989,7 +13968,7 @@
     "usfs:28626"
    ],
    "reasons": [
-    "Recreation.gov facility 233941 is named by 2 listed recreation areas",
+    "Recreation.gov facility 233941 is also named by usfs:36715",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -14016,7 +13995,7 @@
     "usfs:29522"
    ],
    "reasons": [
-    "Recreation.gov facility 273348 is named by 2 listed recreation areas",
+    "Recreation.gov facility 273348 is also named by usfs:29524",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -14042,7 +14021,7 @@
     "usfs:29524"
    ],
    "reasons": [
-    "Recreation.gov facility 273348 is named by 2 listed recreation areas",
+    "Recreation.gov facility 273348 is also named by usfs:29522",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -14118,8 +14097,8 @@
     "usfs:31210"
    ],
    "reasons": [
-    "INFRA site 5716010274 is named by 2 listed recreation areas",
-    "Recreation.gov facility 232852 is named by 2 listed recreation areas",
+    "INFRA site 5716010274 is also named by usfs:31366",
+    "Recreation.gov facility 232852 is also named by usfs:31366",
     "one of the listings is in more than one proposed link",
     "the two records are 6554 m apart, over the 2000 m guard"
    ]
@@ -14146,8 +14125,8 @@
     "usfs:31366"
    ],
    "reasons": [
-    "INFRA site 5716010274 is named by 2 listed recreation areas",
-    "Recreation.gov facility 232852 is named by 2 listed recreation areas",
+    "INFRA site 5716010274 is also named by usfs:31210",
+    "Recreation.gov facility 232852 is also named by usfs:31210",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -14174,7 +14153,7 @@
     "ridb:232895"
    ],
    "reasons": [
-    "Recreation.gov facility 232895 is named by 2 listed recreation areas",
+    "Recreation.gov facility 232895 is also named by usfs:32106",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -14201,7 +14180,7 @@
     "ridb:232895"
    ],
    "reasons": [
-    "Recreation.gov facility 232895 is named by 2 listed recreation areas",
+    "Recreation.gov facility 232895 is also named by usfs:31878",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -14254,7 +14233,7 @@
     "usfs:36715"
    ],
    "reasons": [
-    "Recreation.gov facility 233941 is named by 2 listed recreation areas",
+    "Recreation.gov facility 233941 is also named by usfs:28626",
     "one of the listings is in more than one proposed link",
     "the two listings carry 2 different Recreation.gov facilities: ridb:233941 ridb:241130",
     "the two records are 61961 m apart, over the 2000 m guard"
@@ -14333,6 +14312,7 @@
     "usfs:38620"
    ],
    "reasons": [
+    "Recreation.gov facility 251448 is also named by usfs:38894",
     "the two records are 38504 m apart, over the 2000 m guard"
    ]
   },
@@ -14897,7 +14877,7 @@
     "usfs:71057"
    ],
    "reasons": [
-    "Recreation.gov facility 232121 is named by 2 listed recreation areas",
+    "Recreation.gov facility 232121 is also named by usfs:71058",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -14923,7 +14903,7 @@
     "usfs:71058"
    ],
    "reasons": [
-    "Recreation.gov facility 232121 is named by 2 listed recreation areas",
+    "Recreation.gov facility 232121 is also named by usfs:71057",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -15032,6 +15012,32 @@
   {
    "tier": "held",
    "basis": "infra_cn",
+   "usfs_record": "usfs:75816",
+   "ridb_record": "ridb:233390",
+   "evidence": {
+    "infra_cn": "5022.002531",
+    "infra_site_name": "San Antonio",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "233390",
+    "distance_m": 35,
+    "names": [
+     "San Antonio Group Campground",
+     "SAN ANTONIO CAMPGROUND"
+    ]
+   },
+   "host": "ridb:233390",
+   "absorbed": "usfs:75816",
+   "ids_that_would_move": [
+    "usfs:75816"
+   ],
+   "reasons": [
+    "INFRA site 5022.002531 is also named by usfs:83135",
+    "Recreation.gov facility 233390 is also named by usfs:83135"
+   ]
+  },
+  {
+   "tier": "held",
+   "basis": "infra_cn",
    "usfs_record": "usfs:77627",
    "ridb_record": "ridb:233285",
    "evidence": {
@@ -15127,7 +15133,7 @@
     "usfs:79812"
    ],
    "reasons": [
-    "Recreation.gov facility 232827 is named by 2 listed recreation areas",
+    "Recreation.gov facility 232827 is also named by usfs:79813",
     "one of the listings is in more than one proposed link"
    ]
   },
@@ -15153,7 +15159,7 @@
     "usfs:79813"
    ],
    "reasons": [
-    "Recreation.gov facility 232827 is named by 2 listed recreation areas",
+    "Recreation.gov facility 232827 is also named by usfs:79812",
     "one of the listings is in more than one proposed link"
    ]
   },

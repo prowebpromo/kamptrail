@@ -14392,5 +14392,6 @@
    "name": "Silver Jack Campground",
    "type": "CAMPGROUND"
   }
- }
+ },
+ "conflicting_sites": {}
 }

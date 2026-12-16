@@ -10,6 +10,7 @@ This file is evidence for scripts/build-identity-links.js. It is not published a
 Complete the query before replacing the saved capture.
 """
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -66,20 +67,30 @@ def build(rows, wanted):
 
 def build_sites(rows, wanted_cns):
     """The Recreation.gov facility each INFRA site names, for the sites a saved recreation area points at.
-    A site row naming two facilities, or a malformed facility id, stops the capture."""
-    sites = {}
+
+    Every row must carry the two fields the join needs. Rows for one site that disagree on the facility,
+    the name or the type are set aside as conflicting, whatever order they arrive in, and never matched."""
+    seen = {}
     for row in rows:
-        cn = str(row.get('site_cn') or '').strip()
+        raw_cn, raw_facility = row.get('site_cn'), row.get('rec1stop_id')
+        cn = '' if raw_cn is None else str(raw_cn).strip()
+        facility = '' if raw_facility is None else str(raw_facility).strip()
+        if not cn:
+            raise RuntimeError('An INFRA site row has no site_cn')
         if cn not in wanted_cns:
             continue
-        facility = str(row.get('rec1stop_id') or '').strip()
         if not re.fullmatch(r'[1-9][0-9]{0,11}', facility):
             raise RuntimeError(f'Unexpected rec1stop_id on INFRA site {cn}')
         name = str(row.get('public_site_name') or row.get('site_name') or '').strip()[:200]
-        entry = {'rec1stop_id': facility, 'name': name, 'type': str(row.get('site_type') or '').strip()[:80]}
-        if sites.setdefault(cn, entry)['rec1stop_id'] != facility:
-            raise RuntimeError(f'INFRA site {cn} names two Recreation.gov facilities')
-    return {cn: sites[cn] for cn in sorted(sites)}
+        seen.setdefault(cn, set()).add((facility, name, str(row.get('site_type') or '').strip()[:80]))
+    sites, conflicting = {}, {}
+    for cn in sorted(seen):
+        versions = sorted(seen[cn])
+        if len(versions) == 1:
+            sites[cn] = dict(zip(('rec1stop_id', 'name', 'type'), versions[0]))
+        else:
+            conflicting[cn] = [dict(zip(('rec1stop_id', 'name', 'type'), version)) for version in versions]
+    return sites, conflicting
 
 
 def main(opener=urllib.request.urlopen, out=OUT, source=SOURCE, today=None):
@@ -89,15 +100,25 @@ def main(opener=urllib.request.urlopen, out=OUT, source=SOURCE, today=None):
     if not keys:
         raise RuntimeError('The Forest Service returned no INFRA key for any saved recreation area')
     site_rows = usfs.fetch_complete(SITE_URL, 'rec1stop_id IS NOT NULL', SITE_FIELDS, opener)
-    sites = build_sites(site_rows, set(keys.values()))
+    sites, conflicting = build_sites(site_rows, set(keys.values()))
+    # A capture in which no key reaches a facility is a failed read, not a finding. The saved capture stays.
+    if not sites:
+        raise RuntimeError('No saved recreation area reached a Recreation.gov facility; the saved capture was kept')
     retrieved = (today or date.today()).isoformat()
     document = {'source': {'name': 'US Forest Service Recreation Opportunities (EDW)', 'query_url': usfs.URL, 'where': 'infra_cn IS NOT NULL',
                            'field': 'infra_cn', 'retrieved': retrieved, 'rows_returned': len(rows),
                            'recreation_areas_saved': len(wanted)},
                 'site_source': {'name': 'USDA Forest Service Recreation Site record (INFRA)', 'query_url': SITE_URL, 'where': 'rec1stop_id IS NOT NULL',
                                 'fields': ['site_cn', 'rec1stop_id'], 'retrieved': retrieved, 'rows_returned': len(site_rows)},
-                'keys': keys, 'unusable': unusable, 'sites': sites}
-    Path(out).write_text(json.dumps(document, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+                'keys': keys, 'unusable': unusable, 'sites': sites, 'conflicting_sites': conflicting}
+    # Written whole beside the saved file, then swapped in, so a failure at any point leaves the saved bytes.
+    out = Path(out)
+    temporary = out.with_name(out.name + '.tmp')
+    try:
+        temporary.write_text(json.dumps(document, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+        os.replace(temporary, out)
+    finally:
+        temporary.unlink(missing_ok=True)
     return document
 
 

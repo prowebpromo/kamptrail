@@ -55,13 +55,21 @@ function agencyOf(recordId, properties) {
   return {agency: found.length === 1 ? found[0] : 'other:' + text.replace(/[^a-z0-9]+/g, ' ').trim(), stated: operator};
 }
 
+// Agency evidence only when the link's own host is fs.usda.gov. The same text inside another site's path or query proves nothing.
 function recidInWebsite(properties) {
   const found = new Set();
   for (const key of ['website', 'contact:website', 'url']) {
-    const value = String(properties?.[key] || '');
-    if (!/(^|[/.])fs\.usda\.gov\//i.test(value)) continue;
-    for (const match of value.matchAll(/[?&]recid=([1-9][0-9]{0,9})\b/gi)) found.add(match[1]);
-    for (const match of value.matchAll(/\/recarea\/[^?#]*?\/([1-9][0-9]{3,9})\/?(?:[?#]|$)/gi)) found.add(match[1]);
+    // OpenStreetMap separates several values with a semicolon. Each is read as its own link.
+    for (const value of String(properties?.[key] || '').split(';').map(part => part.trim()).filter(Boolean)) {
+    let url;
+    try { url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : 'https://' + value); } catch { continue; }
+    const host = url.hostname.toLowerCase().replace(/\.$/, '');
+    if (!/^https?:$/.test(url.protocol) || url.username || url.password || !(host === 'fs.usda.gov' || host.endsWith('.fs.usda.gov'))) continue;
+    if (!/(^|\/)recarea(\/|$)/i.test(url.pathname)) continue;
+    for (const [name, id] of url.searchParams) if (name.toLowerCase() === 'recid' && /^[1-9][0-9]{0,9}$/.test(id)) found.add(id);
+    const inPath = url.pathname.match(/\/recarea\/(?:[^/]+\/)*?([1-9][0-9]{3,9})\/?$/i);
+    if (inPath) found.add(inPath[1]);
+    }
   }
   return [...found].sort(byText);
 }
@@ -71,16 +79,19 @@ function buildLinks({sites, records, infra}) {
   const listingOf = new Map();
   for (const site of listings) for (const id of [site.id, ...(site.legacy_ids || [])]) listingOf.set(id, site);
   const members = site => [site.id, ...(site.legacy_ids || [])];
-  const pointOf = (recordId, site) => {
+  // The exact record's own point, or nothing. Another listing's position is never used in its place.
+  const pointOf = recordId => {
     const c = records.get(recordId)?.geometry?.coordinates;
-    return Array.isArray(c) && Number.isFinite(c[0]) && Number.isFinite(c[1]) ? {lat: c[1], lng: c[0]} : {lat: site.lat, lng: site.lng};
+    return Array.isArray(c) && typeof c[0] === 'number' && typeof c[1] === 'number' && Number.isFinite(c[0]) && Number.isFinite(c[1])
+      && Math.abs(c[1]) <= 90 && Math.abs(c[0]) <= 180 && !(c[0] === 0 && c[1] === 0) ? {lat: c[1], lng: c[0]} : null;
   };
   const eligible = site => !members(site).some(ownPoint);
   const elect = (a, b) => (rank(a.id) - rank(b.id) || byText(a.id, b.id)) <= 0 ? [a, b] : [b, a];
 
   // ---- Tier 1
   const stats = {recreation_areas_with_key: 0, key_names_no_facility: 0, recreation_area_not_listed: 0, facility_not_listed: 0, already_one_listing: 0, linked: 0, held: 0};
-  const proposals = [], held = [];
+  // Every listed recreation area whose key reaches a listed facility is a claim, including the ones an earlier release already joined.
+  const claims = [];
   for (const rid of Object.keys(infra.keys).sort(byText)) {
     stats.recreation_areas_with_key++;
     const cn = infra.keys[rid], infraSite = infra.sites[cn];
@@ -89,28 +100,40 @@ function buildLinks({sites, records, infra}) {
     const a = listingOf.get(usfsRecord), b = listingOf.get(ridbRecord);
     if (!a) { stats.recreation_area_not_listed++; continue; }
     if (!b) { stats.facility_not_listed++; continue; }
-    if (a === b) { stats.already_one_listing++; continue; }
-    proposals.push({usfsRecord, ridbRecord, cn, infraSite, a, b, distance: meters(pointOf(usfsRecord, a), pointOf(ridbRecord, b))});
+    claims.push({usfsRecord, ridbRecord, cn, infraSite, a, b});
   }
-  const count = (key) => { const seen = new Map(); for (const p of proposals) seen.set(key(p), (seen.get(key(p)) || 0) + 1); return seen; };
-  const perCn = count(p => p.cn), perFacility = count(p => p.ridbRecord), perListing = new Map();
+  // Rival claims are counted over all claims, before the joined ones are set aside. A facility that already
+  // hosts one recreation area cannot take a second one automatically.
+  const claimants = key => { const seen = new Map(); for (const c of claims) { if (!seen.has(key(c))) seen.set(key(c), new Set()); seen.get(key(c)).add(c.usfsRecord); } return seen; };
+  const perCn = claimants(c => c.cn), perFacility = claimants(c => c.ridbRecord);
+  const proposals = claims.filter(c => c.a !== c.b);
+  stats.already_one_listing = claims.length - proposals.length;
+  const perListing = new Map();
   for (const p of proposals) for (const id of [p.a.id, p.b.id]) perListing.set(id, (perListing.get(id) || 0) + 1);
-  const tier1 = [], tier1Partner = new Map();
+  const tier1 = [], held = [], tier1Partner = new Map(), holdsByPair = new Map(), holdsByListing = new Map();
   for (const p of proposals) {
-    const reasons = [];
+    const reasons = [], others = set => [...set].filter(id => id !== p.usfsRecord).sort(byText).join(' ');
+    const from = pointOf(p.usfsRecord), to = pointOf(p.ridbRecord), distance = from && to ? meters(from, to) : null;
     if (!eligible(p.a) || !eligible(p.b)) reasons.push('a BLM point listing is never linked');
-    if (perCn.get(p.cn) > 1) reasons.push(`INFRA site ${p.cn} is named by ${perCn.get(p.cn)} listed recreation areas`);
-    if (perFacility.get(p.ridbRecord) > 1) reasons.push(`Recreation.gov facility ${p.infraSite.rec1stop_id} is named by ${perFacility.get(p.ridbRecord)} listed recreation areas`);
+    if (perCn.get(p.cn).size > 1) reasons.push(`INFRA site ${p.cn} is also named by ${others(perCn.get(p.cn))}`);
+    if (perFacility.get(p.ridbRecord).size > 1) reasons.push(`Recreation.gov facility ${p.infraSite.rec1stop_id} is also named by ${others(perFacility.get(p.ridbRecord))}`);
     if (perListing.get(p.a.id) > 1 || perListing.get(p.b.id) > 1) reasons.push('one of the listings is in more than one proposed link');
     const facilities = new Set([...members(p.a), ...members(p.b)].filter(id => prefix(id) === 'ridb'));
     if (facilities.size > 1) reasons.push(`the two listings carry ${facilities.size} different Recreation.gov facilities: ${[...facilities].sort(byText).join(' ')}`);
-    if (!(p.distance <= TIER1_MAX_METERS)) reasons.push(`the two records are ${Math.round(p.distance)} m apart, over the ${TIER1_MAX_METERS} m guard`);
+    for (const [id, point] of [[p.usfsRecord, from], [p.ridbRecord, to]]) if (!point) reasons.push(`${id} has no coordinates of its own, so the distance guard cannot be applied`);
+    if (distance !== null && !(distance <= TIER1_MAX_METERS)) reasons.push(`the two records are ${Math.round(distance)} m apart, over the ${TIER1_MAX_METERS} m guard`);
     const [host, absorbed] = elect(p.a, p.b);
     const row = {tier: 1, basis: 'infra_cn', usfs_record: p.usfsRecord, ridb_record: p.ridbRecord,
       evidence: {infra_cn: p.cn, infra_site_name: p.infraSite.name, infra_site_type: p.infraSite.type, rec1stop_id: p.infraSite.rec1stop_id,
-        distance_m: Math.round(p.distance), names: [p.a.name, p.b.name]},
+        distance_m: distance === null ? null : Math.round(distance), names: [p.a.name, p.b.name]},
       host: host.id, absorbed: absorbed.id, ids_that_would_move: members(absorbed).sort(byText)};
-    if (reasons.length) { held.push({...row, tier: 'held', reasons}); stats.held++; continue; }
+    if (reasons.length) {
+      held.push({...row, tier: 'held', reasons}); stats.held++;
+      const pair = [p.a.id, p.b.id].sort(byText).join('|');
+      holdsByPair.set(pair, [...(holdsByPair.get(pair) || []), ...reasons]);
+      for (const [id, partner] of [[p.a.id, p.b.id], [p.b.id, p.a.id]]) { if (!holdsByListing.has(id)) holdsByListing.set(id, new Set()); holdsByListing.get(id).add(partner); }
+      continue;
+    }
     tier1.push(row); stats.linked++;
     tier1Partner.set(p.a.id, p.b.id); tier1Partner.set(p.b.id, p.a.id);
   }
@@ -167,12 +190,16 @@ function buildLinks({sites, records, infra}) {
     const shared = [...classesA].filter(c => classesB.has(c) && !c.startsWith('other:'));
     if (shared.length && !conflict) independent.push('both name ' + shared.join(' and '));
     const linkedByTier1 = tier1Partner.get(first.id) === second.id;
+    // A Tier 1 hold on this same pair, in either order, is shown beside the five-test result and never changes it.
+    const holdReasons = [...new Set(holdsByPair.get(first.id + '|' + second.id) || [])];
     queue.push({first: first.id, second: second.id, name_first: first.name, name_second: second.name, state: [...new Set([...(first.states || []), ...(second.states || [])])].sort(byText).join(' '),
       basis: [...bases].sort(byText).join(' + '), distance_m: Math.round(distance),
       agency_first: agencyA.map(r => `${r.id}: ${r.stated}`).join(' ; '), agency_second: agencyB.map(r => `${r.id}: ${r.stated}`).join(' ; '),
       type_first: typeA || '', type_second: typeB || '', fee_first: feeA || '', fee_second: feeB || '',
       tests_failed: failed.join(' ; '),
       evidence_beyond_name_and_distance: independent.length ? independent.join(' ; ') : 'none',
+      tier1_hold: holdReasons.length ? 'yes' : '', tier1_hold_reasons: holdReasons.join(' ; '),
+      tier1_hold_with_another_listing: [first, second].flatMap(site => [...(holdsByListing.get(site.id) || [])].filter(id => id !== first.id && id !== second.id).map(id => `${site.id} with ${id}`)).sort(byText).join(' ; '),
       tier1_link: linkedByTier1 ? 'yes' : '', tier1_partner_of_either: [tier1Partner.get(first.id), tier1Partner.get(second.id)].filter(id => id && id !== first.id && id !== second.id).sort(byText).join(' '),
       rule_outcome: linkedByTier1 ? 'covered by a Tier 1 link' : failed.length ? 'not merged' : 'passes the five tests',
       decision: '', decided_by: '', decided_on: ''});
@@ -180,11 +207,12 @@ function buildLinks({sites, records, infra}) {
   const outcomes = {};
   for (const row of queue) outcomes[row.rule_outcome] = (outcomes[row.rule_outcome] || 0) + 1;
   return {tier1, held, queue, stats: {tier1: stats, tier2: {candidates: queue.length, outcomes,
-    with_evidence_beyond_name_and_distance: queue.filter(row => row.evidence_beyond_name_and_distance !== 'none').length}}};
+    with_evidence_beyond_name_and_distance: queue.filter(row => row.evidence_beyond_name_and_distance !== 'none').length,
+    with_tier1_hold_on_the_pair: queue.filter(row => row.tier1_hold).length}}};
 }
 
 const COLUMNS = ['first', 'second', 'name_first', 'name_second', 'state', 'basis', 'distance_m', 'agency_first', 'agency_second', 'type_first', 'type_second',
-  'fee_first', 'fee_second', 'tests_failed', 'evidence_beyond_name_and_distance', 'tier1_link', 'tier1_partner_of_either', 'rule_outcome', 'decision', 'decided_by', 'decided_on'];
+  'fee_first', 'fee_second', 'tests_failed', 'evidence_beyond_name_and_distance', 'tier1_hold', 'tier1_hold_reasons', 'tier1_hold_with_another_listing', 'tier1_link', 'tier1_partner_of_either', 'rule_outcome', 'decision', 'decided_by', 'decided_on'];
 function csv(rows) {
   // A leading =, +, - or @ is prefixed so a spreadsheet does not read a source name as a formula.
   const cell = value => { let text = String(value ?? ''); if (/^[=+\-@\t\r]/.test(text)) text = "'" + text; return /[",\n\r]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text; };
@@ -210,7 +238,7 @@ function buildFromRepository(root = ROOT) {
   const links = {version: 1,
     note: 'Proposed links only. Nothing reads this file to build the catalogue. Tier 1 links are applied in a later release through data/campsites/identity-merges.json.',
     inputs: {search_index_sha256: sha256(indexText), usfs_infra_keys_sha256: sha256(infraText), infra_keys_retrieved: infra.source.retrieved, infra_sites_retrieved: infra.site_source.retrieved},
-    rule: {tier1: 'usfs recreation area infra_cn equals INFRA site_cn whose rec1stop_id is the Recreation.gov facility; records within 2000 m; one recreation area, one INFRA site, one facility; the two listings carry one Recreation.gov facility between them; no BLM point',
+    rule: {tier1: 'usfs recreation area infra_cn equals INFRA site_cn whose rec1stop_id is the Recreation.gov facility; records within 2000 m; one recreation area, one INFRA site, one facility, counted over every listed claim including earlier joins; the two records have coordinates of their own; the two listings carry one Recreation.gov facility between them; no BLM point',
       host_precedence: PRECEDENCE},
     stats: result.stats, tier1: result.tier1, held: result.held};
   return {links: JSON.stringify(links, null, 1) + '\n', queue: csv(result.queue), result};
