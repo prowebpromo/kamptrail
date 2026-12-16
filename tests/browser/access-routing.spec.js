@@ -162,65 +162,185 @@ const OLDER_COPY={type:'Feature',geometry:{type:'Point',coordinates:[-104.6,40.4
 const CURRENT_RECORD={type:'Feature',geometry:{type:'Point',coordinates:[-104.6,40.4]},properties:{id:CAMP_ID,name:'Dolores River Camp 6',type:'dispersed',type_evidence:{kind:'structured_classification',field:'FET_SUBTYPE',value:NO_FEE},
   source:'Bureau of Land Management',sources:['Bureau of Land Management'],source_url:'https://www.blm.gov/camping',camping_activity:'BLM primitive campsite',fee_status:'free',cost:0,fee_text:NO_FEE,fee_source:'Bureau of Land Management',
   fee_source_field:'FET_SUBTYPE',fee_checked:'2026-12-15',schema_version:3,amenities:[],rig_friendly:[],state:'CO',source_description:'Dolores River Campsites River Access Only'}};
-for(const size of [{width:1280,height:937},{width:390,height:844}]){
-  test(`a restriction that arrives later ends the old road route and its discovery, with no further routing request (${size.width}x${size.height})`,async({page,context})=>{
-    await page.setViewportSize(size);
-    const calls=[],errors=[];page.on('pageerror',e=>errors.push(e.message));
-    await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
-    await context.route('**/api/route.php',r=>{const points=r.request().postDataJSON().points;calls.push(points);return r.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,route:route(points)})});});
-    const plain={id:'osm:node:71',name:'Plain roadside camp',legacy_ids:[],states:['CO'],lng:-104.8,lat:40.2,m:{f:'free',t:'dispersed'}};
-    const search={version:1,filter_version:1,sites:[plain,{id:CAMP_ID,name:'Dolores River Camp 6',legacy_ids:[],states:['CO'],lng:-104.6,lat:40.4,m:{f:'free',t:'dispersed',x:['river']}}]};
-    await bindCampsiteFixture(page,{states:['CO'],features:[CURRENT_RECORD],search});
-    // The state file is held back, as on a slow connection, and released after the route and discovery are on screen.
-    let release;const held=new Promise(resolve=>{release=resolve;});
-    await page.route('**/data/campsites/*_merged.geojson',async r=>{await held;await r.fulfill({contentType:'application/json',body:JSON.stringify({type:'FeatureCollection',features:[CURRENT_RECORD]})});});
-    await page.addInitScript(saved=>{if(sessionStorage.getItem('kt_seeded'))return;sessionStorage.setItem('kt_seeded','1');localStorage.setItem('kt_last_position',JSON.stringify({lat:30,lng:-90,zoom:4}));
-      localStorage.setItem('kt_trip',JSON.stringify(saved.map(feature=>({id:feature.properties.id,feature,note:'',arrive:'',depart:''}))));},[START,OLDER_COPY,END]);
-    await page.goto('/',{waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());
-    await page.waitForFunction(()=>window.KampTrailRoutes&&window.KampTrailData&&window.KampTrailTrip?.getStops().length===3);
-    // The older copy has no access wording, so the trip routes as an ordinary one.
-    expect(await page.evaluate(id=>[KampTrailData.getCampsiteById(id)==null,DataQuality.drivable(KampTrailTrip.getStops()[1].feature.properties)],CAMP_ID)).toEqual([true,true]);
-    await openStops(page);
-    await page.getByRole('button',{name:'Calculate road route',exact:true}).click();
-    await expect(page.locator('#kt-trip-summary')).toContainText('2 hr 0 min driving');
-    await expect(page.locator('path.kt-road-route')).toHaveCount(1);
-    expect(calls).toEqual([[[-105,40],[-104.6,40.4],[-104,41]]]);
-    await page.getByRole('button',{name:'Find campsites along route',exact:true}).click();
-    await expect(page.locator('#kt-route-discovery')).toBeVisible();
-    const card=page.locator('.kt-route-result').filter({hasText:'Plain roadside camp'});
-    await expect(card.getByRole('button',{name:'Estimate driving detour'})).toHaveCount(1);
-    const before=await page.evaluate(()=>({revision:KampTrailTrip.getRevision(),ids:KampTrailTrip.getStops().map(x=>x.id),points:KampTrailTrip.getStops().map(x=>x.feature.geometry.coordinates.join(','))}));
-    // The current record loads. Same id, same point, now with BLM's access wording.
-    page.evaluate(()=>KampTrailData.loadStates(['CO'])).catch(()=>{});
-    release();
+const SIZES=[{width:1280,height:937,touch:false},{width:390,height:844,touch:true}];
+const PLAIN={id:'osm:node:71',name:'Plain roadside camp',legacy_ids:[],states:['CO'],lng:-104.8,lat:40.2,m:{f:'free',t:'dispersed'}};
+// A trip saved from the older copy, with the current record held back until the test releases it.
+// `router` holds each routing answer until the test settles it, so an answer can arrive after the restriction.
+async function delayed(page,context,size,{holdRouter=false}={}){
+  await page.setViewportSize({width:size.width,height:size.height});
+  const calls=[],errors=[],pending=[];page.on('pageerror',e=>errors.push(e.message));
+  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+  const state={hold:holdRouter};
+  await context.route('**/api/route.php',async r=>{const points=r.request().postDataJSON().points;calls.push(points);
+    const answer=status=>status===200?r.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,route:route(points)})}):r.fulfill({status,contentType:'application/json',body:JSON.stringify({message:'Road routing is temporarily unavailable.'})});
+    if(state.hold)pending.push(answer);else await answer(200);});
+  const search={version:1,filter_version:1,sites:[PLAIN,{id:CAMP_ID,name:'Dolores River Camp 6',legacy_ids:[],states:['CO'],lng:-104.6,lat:40.4,m:{f:'free',t:'dispersed',x:['river']}}]};
+  await bindCampsiteFixture(page,{states:['CO'],features:[CURRENT_RECORD],search});
+  let releaseState;const held=new Promise(resolve=>{releaseState=resolve;});
+  await page.route('**/data/campsites/*_merged.geojson',async r=>{await held;await r.fulfill({contentType:'application/json',body:JSON.stringify({type:'FeatureCollection',features:[CURRENT_RECORD]})});});
+  await page.addInitScript(saved=>{if(sessionStorage.getItem('kt_seeded'))return;sessionStorage.setItem('kt_seeded','1');localStorage.setItem('kt_last_position',JSON.stringify({lat:30,lng:-90,zoom:4}));
+    localStorage.setItem('kt_trip',JSON.stringify(saved.map(feature=>({id:feature.properties.id,feature,note:'',arrive:'',depart:''}))));},[START,OLDER_COPY,END]);
+  await page.goto('/',{waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());
+  await page.waitForFunction(()=>window.KampTrailRoutes&&window.KampTrailData&&window.KampTrailTrip?.getStops().length===3);
+  // The older copy has no access wording, so the trip starts as an ordinary one.
+  expect(await page.evaluate(id=>[KampTrailData.getCampsiteById(id)==null,DataQuality.drivable(KampTrailTrip.getStops()[1].feature.properties)],CAMP_ID)).toEqual([true,true]);
+  const shape=()=>page.evaluate(()=>({revision:KampTrailTrip.getRevision(),ids:KampTrailTrip.getStops().map(x=>x.id),points:KampTrailTrip.getStops().map(x=>x.feature.geometry.coordinates.join(','))}));
+  // The current record loads: same id, same point, now with BLM's access wording. The named warning follows.
+  const restrict=async()=>{const before=await shape();page.evaluate(()=>KampTrailData.loadStates(['CO'])).catch(()=>{});releaseState();
     await page.waitForFunction(id=>KampTrailData.getCampsiteById(id)&&!DataQuality.drivable(KampTrailTrip.getStops()[1].feature.properties),CAMP_ID);
-    const after=await page.evaluate(()=>({revision:KampTrailTrip.getRevision(),ids:KampTrailTrip.getStops().map(x=>x.id),points:KampTrailTrip.getStops().map(x=>x.feature.geometry.coordinates.join(','))}));
-    expect([after.ids,after.points]).toEqual([before.ids,before.points]);
-    expect(after.revision).toBeGreaterThan(before.revision);
-    // The old route line is gone and the open discovery no longer offers anything built on it.
-    await expect(page.locator('path.kt-road-route')).toHaveCount(0);
-    await expect(page.locator('#kt-route-discovery')).toContainText('Your stops changed. Calculate the new route before using these results.');
-    await expect(page.locator('.kt-route-result')).toHaveCount(0);
-    await expect(page.getByRole('button',{name:'Estimate driving detour'})).toHaveCount(0);
-    await page.locator('#kt-route-discovery').getByRole('button',{name:'Close',exact:true}).click();
-    // The trip panel gives the reason, keeps the stop, and sends nothing more.
-    await openStops(page).catch(()=>{});
-    await expect(page.locator('#kt-trip-drawer')).toBeVisible();
     await expect(page.locator('#kt-trip-route-status')).toHaveText(BLOCKED);
-    await expect(page.locator('#kt-trip-summary')).not.toContainText('driving');
-    for(const name of ['View road route','Find campsites along route'])await expect(page.getByRole('button',{name,exact:true})).toBeDisabled();
-    await page.getByRole('button',{name:'Calculate road route',exact:true}).click();
-    await page.getByRole('button',{name:'Directions for the whole trip',exact:true}).click();
-    await expect(page.locator('#kt-trip-legs a')).toHaveCount(0);
-    await page.waitForTimeout(600);
-    expect(calls).toHaveLength(1);
-    expect(await page.evaluate(()=>KampTrailTrip.getStops().map(x=>x.id))).toEqual(['Start','blm-site:0000000a-0000-4000-8000-000000000000','End']);
-    // The visitor removes the restricted stop. Routing works again for the rest.
-    await page.getByRole('button',{name:'Remove Dolores River Camp 6',exact:true}).click();
-    await page.getByRole('button',{name:'Calculate road route',exact:true}).click();
-    await expect(page.locator('#kt-trip-summary')).toContainText('2 hr 0 min driving');
-    await expect(page.locator('path.kt-road-route')).toHaveCount(1);
-    expect(calls).toEqual([[[-105,40],[-104.6,40.4],[-104,41]],[[-105,40],[-104,41]]]);
-    expect(errors).toEqual([]);
+    const after=await shape();expect([after.ids,after.points]).toEqual([before.ids,before.points]);expect(after.revision).toBeGreaterThan(before.revision);};
+  // Hold the saved-route lookup, as Codex's recipe does, so the restriction can arrive while a calculation waits on it.
+  const holdCache=()=>page.evaluate(()=>{const original=Cache.prototype.match;const wait=new Promise(resolve=>{window.releaseRouteCache=resolve;});window.waitingForRouteCache=false;
+    Cache.prototype.match=async function(...args){const result=await original.apply(this,args);if(String(args[0]).includes('__saved_road_route__')){window.waitingForRouteCache=true;await wait;}return result;};});
+  const savedRoutes=()=>page.evaluate(async()=>{const out=[];for(const name of await caches.keys())if(name.endsWith(':routes-v1'))for(const request of await (await caches.open(name)).keys())out.push(decodeURIComponent(request.url.split('points=')[1]));return out;});
+  const calculate=()=>page.getByRole('button',{name:'Calculate road route',exact:true}).click();
+  const act=locator=>size.touch?locator.tap():locator.click();
+  return {calls,errors,pending,state,restrict,holdCache,savedRoutes,calculate,act};
+}
+const TRIP=[[-105,40],[-104.6,40.4],[-104,41]];
+const settled=page=>page.waitForFunction(()=>!document.querySelector('#kt-trip-drive').disabled);
+async function stillBlocked(page,t){
+  await expect(page.locator('#kt-trip-route-status')).toHaveText(BLOCKED);
+  await expect(page.locator('#kt-trip-summary')).not.toContainText('driving');
+  await expect(page.locator('path.kt-road-route')).toHaveCount(0);
+  for(const name of ['View road route','Find campsites along route'])await expect(page.getByRole('button',{name,exact:true})).toBeDisabled();
+  expect(await page.evaluate(()=>KampTrailTrip.getStops().map(x=>x.id))).toEqual(['Start','blm-site:0000000a-0000-4000-8000-000000000000','End']);
+  expect(t.errors).toEqual([]);
+}
+async function recovers(page,t,sent){
+  // The visitor removes the restricted stop with its own Remove button. Routing works again for the rest.
+  await page.getByRole('button',{name:'Remove Dolores River Camp 6',exact:true}).click();
+  await t.calculate();
+  await expect(page.locator('#kt-trip-summary')).toContainText('2 hr 0 min driving');
+  await expect(page.locator('path.kt-road-route')).toHaveCount(1);
+  expect(t.calls).toEqual([...sent,[[-105,40],[-104,41]]]);
+}
+
+for(const size of SIZES){
+  const at=`${size.width}x${size.height}`;
+  test.describe(at,()=>{
+    test.use({hasTouch:size.touch});
+
+    test('a restriction that arrives later ends the old road route and its discovery, with no further routing request',async({page,context})=>{
+      const t=await delayed(page,context,size);
+      await openStops(page);await t.calculate();
+      await expect(page.locator('#kt-trip-summary')).toContainText('2 hr 0 min driving');
+      await expect(page.locator('path.kt-road-route')).toHaveCount(1);
+      expect(t.calls).toEqual([TRIP]);
+      await page.getByRole('button',{name:'Find campsites along route',exact:true}).click();
+      await expect(page.locator('#kt-route-discovery')).toBeVisible();
+      await expect(page.locator('.kt-route-result').filter({hasText:'Plain roadside camp'}).getByRole('button',{name:'Estimate driving detour'})).toHaveCount(1);
+      await t.restrict();
+      await expect(page.locator('path.kt-road-route')).toHaveCount(0);
+      const discovery=page.locator('#kt-route-discovery'),WITHDRAWN='Your stops changed. Calculate the new route before using these results.';
+      await expect(discovery).toContainText(WITHDRAWN);
+      await expect(page.locator('.kt-route-result')).toHaveCount(0);
+      // Round 4: nothing brings the withdrawn results back while this view is open.
+      await discovery.getByLabel('Search distance on each side of route').locator('visible=true').first().selectOption('10');
+      await discovery.getByLabel('Sort route results').locator('visible=true').first().selectOption('distance');
+      await discovery.getByLabel('Filter campsite names').locator('visible=true').first().fill('Plain');
+      await page.evaluate(()=>{for(const name of ['kamptrail:forecastupdated','kamptrail:discoveryupdated','kamptrail:tripchanged'])window.dispatchEvent(new Event(name));});
+      await page.waitForTimeout(700);
+      await expect(page.locator('.kt-route-result')).toHaveCount(0);
+      await expect(page.getByRole('button',{name:'Estimate driving detour'})).toHaveCount(0);
+      await expect(page.getByRole('button',{name:'Show more campsites'})).toBeHidden();
+      await expect(discovery).toContainText(WITHDRAWN);
+      await discovery.getByRole('button',{name:'Close',exact:true}).click();
+      await openStops(page).catch(()=>{});
+      await expect(page.locator('#kt-trip-drawer')).toBeVisible();
+      await t.calculate();
+      await page.getByRole('button',{name:'Directions for the whole trip',exact:true}).click();
+      await expect(page.locator('#kt-trip-legs a')).toHaveCount(0);
+      await page.waitForTimeout(500);
+      expect(t.calls).toEqual([TRIP]);
+      await stillBlocked(page,t);
+      await recovers(page,t,[TRIP]);
+      // After recalculating, discovery opens normally again.
+      await page.getByRole('button',{name:'Find campsites along route',exact:true}).click();
+      await expect(page.locator('.kt-route-result').filter({hasText:'Plain roadside camp'}).getByRole('button',{name:'Estimate driving detour'})).toHaveCount(1);
+    });
+
+    test('a road route whose saved-route lookup finishes after the restriction sends nothing to the router',async({page,context})=>{
+      const t=await delayed(page,context,size);
+      await openStops(page);await t.holdCache();
+      await t.calculate();
+      await page.waitForFunction(()=>window.waitingForRouteCache===true);
+      expect(t.calls).toEqual([]);
+      await t.restrict();
+      await page.evaluate(()=>window.releaseRouteCache());
+      await settled(page);await page.waitForTimeout(500);
+      expect(t.calls).toEqual([]);
+      expect(await t.savedRoutes()).toEqual([]);
+      await stillBlocked(page,t);
+      await recovers(page,t,[]);
+    });
+
+    test('a detour whose saved-route lookup finishes after the restriction sends nothing to the router',async({page,context})=>{
+      const t=await delayed(page,context,size);
+      await openStops(page);await t.calculate();
+      await expect(page.locator('#kt-trip-summary')).toContainText('2 hr 0 min driving');
+      await page.getByRole('button',{name:'Find campsites along route',exact:true}).click();
+      const card=page.locator('.kt-route-result').filter({hasText:'Plain roadside camp'});
+      await expect(card).toHaveCount(1);
+      await t.holdCache();
+      await t.act(card.getByRole('button',{name:'Estimate driving detour'}));
+      await page.waitForFunction(()=>window.waitingForRouteCache===true);
+      expect(t.calls).toEqual([TRIP]);
+      await t.restrict();
+      await page.evaluate(()=>window.releaseRouteCache());
+      await page.waitForTimeout(900);
+      // The only request ever sent built the original route. Nothing carried the restricted point after the warning.
+      expect(t.calls).toEqual([TRIP]);
+      await expect(page.locator('.kt-route-result')).toHaveCount(0);
+      await expect(page.locator('#kt-route-discovery')).not.toContainText('Estimated added car driving');
+      await expect(page.locator('#kt-route-discovery')).toContainText('Your stops changed. Calculate the new route before using these results.');
+      expect((await t.savedRoutes()).filter(key=>key.includes('-104.8,40.2'))).toEqual([]);
+      await page.locator('#kt-route-discovery').getByRole('button',{name:'Close',exact:true}).click();
+      await openStops(page).catch(()=>{});
+      await stillBlocked(page,t);
+      await recovers(page,t,[TRIP]);
+    });
+
+    for(const [label,status] of [['a valid answer',200],['an HTTP 503 answer',503]]){
+      test(`${label} to a request sent before the restriction changes nothing after it`,async({page,context})=>{
+        const t=await delayed(page,context,size,{holdRouter:true});
+        await openStops(page);await t.calculate();
+        await expect.poll(()=>t.pending.length).toBe(1);
+        expect(t.calls).toEqual([TRIP]);
+        await t.restrict();
+        // The router answers only now.
+        t.state.hold=false;await t.pending[0](status);
+        await settled(page);await page.waitForTimeout(500);
+        // The named warning stays. No route is drawn, none is saved, and the router's error does not replace the warning.
+        await stillBlocked(page,t);
+        await expect(page.locator('#kt-trip-route-status')).not.toContainText('temporarily unavailable');
+        expect(await t.savedRoutes()).toEqual([]);
+        expect(t.calls).toEqual([TRIP]);
+        await recovers(page,t,[TRIP]);
+      });
+    }
+
+    test('an ordinary edit keeps discovery results visible and refuses each stale action',async({page,context})=>{
+      const t=await delayed(page,context,size);
+      await openStops(page);await t.calculate();
+      await expect(page.locator('#kt-trip-summary')).toContainText('2 hr 0 min driving');
+      await page.getByRole('button',{name:'Find campsites along route',exact:true}).click();
+      const discovery=page.locator('#kt-route-discovery'),card=page.locator('.kt-route-result').filter({hasText:'Plain roadside camp'});
+      await expect(card).toHaveCount(1);
+      await page.evaluate(()=>KampTrailTrip.addStop('Changed',{type:'Feature',geometry:{type:'Point',coordinates:[-103,42]},properties:{id:'Changed',name:'Changed'}}));
+      await page.locator('#kt-trip-close').click();
+      // Results stay, also through a corridor change and a forecast update.
+      await expect(card).toHaveCount(1);
+      await discovery.getByLabel('Search distance on each side of route').locator('visible=true').first().selectOption('10');
+      await page.evaluate(()=>window.dispatchEvent(new Event('kamptrail:forecastupdated')));
+      await expect(card).toHaveCount(1);
+      await expect(discovery).not.toContainText('Calculate the new route before using these results.');
+      await t.act(card.getByRole('button',{name:'Estimate driving detour'}));
+      await expect(card).toContainText('Your stops changed. Calculate the new route first.');
+      await page.waitForTimeout(400);
+      expect(t.calls).toEqual([TRIP]);
+      expect(t.errors).toEqual([]);
+    });
   });
 }
