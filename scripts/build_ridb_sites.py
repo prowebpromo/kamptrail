@@ -14,6 +14,7 @@ Per facility:
      hookup_bits electric=1, water=2, sewer=4. One signature describes one kind of campsite,
      so a filter for 40 ft + electric only matches a campsite that has both.
   e, w, s  sites reporting electric, water, and sewer hookups (display only)
+  ad       administrative rows withheld from every count above: [[campsite_id, name, length_ft], ...]. See ADMINISTRATIVE.
   f, c     camping fee evidence from the facility's fee text: 'free', 'paid' or 'conditional', and a nightly cost when stated
   fe       'fee_text' (reservability is never fee evidence)
   rs       1 when the facility is reservable on Recreation.gov (information only)
@@ -37,6 +38,21 @@ ROOT = Path(__file__).resolve().parents[1]
 RV_EQUIPMENT = {'rv', 'trailer', 'fifth wheel', 'rv/motorhome', 'caravan/camper van', 'pop up', 'pickup camper', 'motorhome'}
 YES = {'yes', 'y', 'water hookup', 'sewer hookup'}
 csv.field_size_limit(10_000_000)
+
+# An administrative row is not visitor inventory: a host site, a payment station. It is withheld from the site
+# total, the RV count, the longest length and the hookup counts, and kept under "ad" as raw evidence.
+#
+# Both conditions are required. Recreation.gov's export types 4,027 rows in catalogue campgrounds as MANAGEMENT,
+# and most are ordinary numbered sites that are first come, first served: 22 of 69 at Lakeview, 11 of 29 at One
+# Mile. The type alone would delete real campsites. A word in a name alone would too ("Host Loop", "Fee Site").
+# So a row is administrative only when it is typed MANAGEMENT and its own name says host or payment.
+# "Host" must close the name ("4 Host", "Camp Host", "Host Site", "Host 2"), so "Host Loop 4" is a campsite.
+ADMIN_NAME = re.compile(r"(?<![a-z])(?:hosts?(?:\s*site)?(?:\s*#?\d+)?\s*$|scan\s*(?:and|&|n)\s*pay(?![a-z])|pay\s*station(?![a-z])|fee\s*station(?![a-z])|self[\s-]*pay(?![a-z])|iron\s*ranger(?![a-z]))", re.I)
+
+
+def administrative(row):
+    return str(row.get('CampsiteType', '')).strip().upper() == 'MANAGEMENT' and bool(ADMIN_NAME.search(str(row.get('CampsiteName', ''))))
+
 
 
 def open_table(source, name):
@@ -93,7 +109,8 @@ def build(source, wanted):
     sites = {}
     for row in open_table(source, 'Campsites_API_v1.csv'):
         if row.get('FacilityID') in wanted and str(row.get('TypeOfUse', '')).strip().lower() == 'overnight':
-            sites[row['CampsiteID']] = {'f': row['FacilityID'], 'rv': False, 'len': 0, 'attr_len': 0, 'e': False, 'w': False, 's': False}
+            sites[row['CampsiteID']] = {'f': row['FacilityID'], 'rv': False, 'len': 0, 'attr_len': 0, 'e': False, 'w': False, 's': False,
+                                        'admin': administrative(row), 'name': str(row.get('CampsiteName', '')).strip()[:80]}
     for row in open_table(source, 'PermittedEquipment_API_v1.csv'):
         site = sites.get(row.get('CampsiteID'))
         if site and str(row.get('EquipmentName', '')).strip().lower() in RV_EQUIPMENT:
@@ -129,7 +146,12 @@ def build(source, wanted):
                 facility_info[fid] = info
     out = {}
     agg = defaultdict(lambda: {'t': 0, 'r': 0, 'L': 0, 'g': defaultdict(int), 'e': 0, 'w': 0, 's': 0})
-    for site in sites.values():
+    withheld = defaultdict(list)
+    for cid, site in sites.items():
+        length = site['len'] or (site['attr_len'] if site['rv'] else 0)
+        if site['admin']:
+            withheld[site['f']].append([str(cid), site['name'], length])
+            continue
         a = agg[site['f']]
         a['t'] += 1
         # A vehicle length on a site with no RV-type equipment may describe a car pad. Do not count it.
@@ -150,6 +172,8 @@ def build(source, wanted):
             if a[k]:
                 rec[k] = a[k]
         out[fid] = rec
+    for fid, rows in withheld.items():
+        out.setdefault(fid, {'t': 0, 'r': 0, 'L': 0})['ad'] = sorted(rows)
     for fid, info in facility_info.items():
         out.setdefault(fid, {'t': 0, 'r': 0, 'L': 0}).update(info)
     return out
