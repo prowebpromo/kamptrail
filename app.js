@@ -378,13 +378,29 @@
   const searchResults = document.getElementById('search-results');
   // Choosing a match removes the list and can scroll the page, which puts the map under the finger.
   // A second quick tap would then zoom or move the map. The map ignores pointer input for a moment.
-  let guardTimer=0;
-  function guardMap(){document.body.classList.add('kt-map-guard');clearTimeout(guardTimer);guardTimer=setTimeout(()=>document.body.classList.remove('kt-map-guard'),700);}
+  // The timer alone is not enough. Loading the chosen place can hold the page for longer than the guard, and the
+  // timer can then lift it before a tap that was made in time is handled. So input on the map is also judged by
+  // when it was made (the event's own time), not by when the page got to it.
+  let guardTimer=0,guardFrom=-Infinity;
+  const GUARD_MS=700;
+  function guardMap(madeAt){
+    guardFrom=Math.max(guardFrom,Number.isFinite(madeAt)?madeAt:performance.now());
+    document.body.classList.add('kt-map-guard');clearTimeout(guardTimer);guardTimer=setTimeout(()=>document.body.classList.remove('kt-map-guard'),GUARD_MS);
+  }
+  // A double-tap event carries the time it was sent, not the time of the tap, so it follows the tap's own click.
+  let heldClick=false;
+  for(const type of ['pointerdown','touchstart','mousedown','click','dblclick'])document.addEventListener(type,e=>{
+    if(!e.target?.closest?.('#map'))return;
+    const held=type==='dblclick'?heldClick:e.timeStamp-guardFrom<GUARD_MS;
+    if(type==='click')heldClick=held;
+    if(!held)return;
+    e.stopImmediatePropagation();if(e.cancelable&&type!=='touchstart'&&type!=='pointerdown')e.preventDefault();
+  },true);
   function addChoice(label, action) {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = label;
-    button.onclick = async () => {
+    button.onclick = async event => {
       if(searchResults.hidden||!searchResults.contains(button))return;
-      dismissSearch();guardMap();
+      dismissSearch();guardMap(event?.timeStamp);
       try{await action();}catch{showToast(t("The selected location could not load. Please try again."), 'error');}
     };
     searchResults.append(button);choices.push({label,action,button});
