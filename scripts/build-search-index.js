@@ -15,6 +15,12 @@ function featureIds(feature) {
   return [...new Set([p.id, ...(p.legacy_ids || [])].filter(id => id != null && id !== '').map(String))];
 }
 
+// The old [length, hookup bits, count] signature from site classes, so a page cached before 2.61.0 keeps working.
+function legacySignature(classes){
+  const out=new Map();
+  for(const [count,eq,veh,,e,w,s,flags] of classes){if(flags&32)continue;const len=Math.max(0,...eq)||(veh>0?veh:0),bits=(e>0?1:0)|(w>0?2:0)|(s>0?4:0),key=len+','+bits;out.set(key,(out.get(key)||0)+count);}
+  return [...out].map(([k,n])=>[...k.split(',').map(Number),n]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+}
 // One published row. The browser identity check builds the same row from map listings.
 function listingRow(feature, quality = DataQuality, states = []) {
   const [lng, lat] = feature.geometry.coordinates;
@@ -29,7 +35,10 @@ function listingRow(feature, quality = DataQuality, states = []) {
   if(p.road_difficulty)m.d=p.road_difficulty;
   if(typeof p.open_status==='string'&&p.open_status.trim()&&p.open_status.trim().toLowerCase()!=='none')m.o=p.open_status.trim().toLowerCase().slice(0,80);
   if(p.rating!==null)m.q=p.rating;
+  // g: the pre-2.61.0 length signature, kept for one release for pages cached before 2.61.0.
+  // v, l, k: the 2.61.0 site classes, reviewed limits and the evidence generation (docs/DESIGN_2.61.0_SUITABILITY.md).
   if(p.rv_sigs?.length)m.g=p.rv_sigs;
+  if(Array.isArray(p.site_classes)){m.v=p.site_classes;m.g=legacySignature(p.site_classes);if(!m.g.length)delete m.g;if(p.site_limits)m.l=p.site_limits;if(p.site_evidence_gen)m.k=p.site_evidence_gen;}
   // x: access wording kinds from the listing's own agency record (2.60.2). Lists use it to withhold drive times.
   const access=quality.accessRestriction?quality.accessRestriction(p):null;if(access)m.x=access.kinds;
   const elevation=quality.elevationInfo(feature);if(elevation)m.e=elevation;
@@ -179,7 +188,11 @@ function buildFromDirectory(directory, options = {}) {
     throw new Error(`Expected 50 saved state snapshots; found ${files.length}. Search index was not replaced.`);
   }
   const detailsFile=path.join(directory,'ridb-sites.json');
-  const siteDetails=fs.existsSync(detailsFile)?JSON.parse(fs.readFileSync(detailsFile,'utf8')).facilities:null;
+  const detailsData=fs.existsSync(detailsFile)?JSON.parse(fs.readFileSync(detailsFile,'utf8')):null;
+  const siteDetails=detailsData?.facilities||null;
+  // The index rows carry the generation of the site evidence they were built from.
+  DataQuality.setSiteEvidenceGeneration(null);
+  if(siteDetails&&detailsData.evidence===3&&typeof detailsData.generation==='string')for(const rec of Object.values(siteDetails))if(rec&&typeof rec==='object')rec._gen=detailsData.generation;
   const sidecar=(name,valid)=>{const file=path.join(directory,name);if(!fs.existsSync(file))return null;const data=JSON.parse(fs.readFileSync(file,'utf8'));if(!valid(data))throw new Error('Invalid amenity evidence: '+name);return data;};
   const amenitySidecars={ridb:sidecar('ridb-amenities.json',DataQuality.validRIDBAmenities),usfs:sidecar('usfs-site-amenities.json',DataQuality.validUSFSSiteAmenities)};
   // Agency records (USFS, BLM) load beside each state snapshot, so search must index them too.

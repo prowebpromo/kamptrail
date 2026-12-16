@@ -100,7 +100,11 @@ class SuitabilityEvidenceTests(unittest.TestCase):
         # Named host, payment and placeholder rows and the cached management row are not sites.
         # Site #1 and 042 are role unknown. The first-come visitor site counts.
         self.assertEqual(sorted((c[0], c[7]) for c in f['v']), [(1, 0), (2, 32)])
-        audit = build_ridb_sites.audit_rows(Export(sites, equipment).dir, {'100'}, status=status, now=NOW)
+        export = Export(sites, equipment)
+        try:
+            audit = build_ridb_sites.audit_rows(export.dir, {'100'}, status=status, now=NOW)
+        finally:
+            export.close()
         self.assertEqual(sorted((r['campsite_id'], r['role']) for r in audit), [
             ('1', 'nonvisitor'), ('2', 'nonvisitor'), ('3', 'nonvisitor'), ('4', 'nonvisitor'), ('5', 'nonvisitor'), ('6', 'unknown'), ('7', 'unknown')])
 
@@ -140,7 +144,7 @@ class SuitabilityEvidenceTests(unittest.TestCase):
     def test_old_fields_stay_for_one_release(self):
         f = self.run_export([('1', '001', 'STANDARD ELECTRIC'), ('2', 'HOST', 'MANAGEMENT')], [('1', 'RV', '40'), ('2', 'RV', '40')],
                             [('1', 'Electricity Hookup', '50')])
-        self.assertEqual((f['t'], f['r'], f['L'], f['g']), (2, 2, 40, [[40, 1, 1], [40, 0, 1]]))
+        self.assertEqual((f["t"], f["r"], f["L"], f["g"]), (2, 2, 40, [[40, 0, 1], [40, 1, 1]]))
 
     def test_generation_binds_the_evidence_and_is_stable(self):
         a = build_ridb_sites.generation({'100': {'v': [[1, eq(rv=40), 0, 0, 0, 0, 0, 0]]}})

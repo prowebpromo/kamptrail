@@ -289,20 +289,21 @@
       return map.distance(center,[y,x]) - map.distance(center,[v,u]);
     });
     const active = window.kamptrailFilters || {};
+    const rigCriteria = DataQuality.rigCriteria(active);
     const order=document.createElement('p');order.className='kt-fine kt-sort-note';order.textContent=t('Sorted by straight-line distance from map center.');fragment.append(order);
     sorted.slice(0,100).forEach(site => {
       const p = site.properties;
       const card = document.createElement('article'); card.className = 'site-card';
       const heading = document.createElement('h3'); heading.textContent = p.name;
       const details = document.createElement('p');
-      const rigLen = +((window.kamptrailFilters || {}).rigLength || 0);
       const cost = p.fee_status === 'free' ? t("Reported free") : p.fee_status === 'conditional' ? t("Free with conditions") : p.fee_status === 'paid' ? (Number.isFinite(p.cost) ? t("Reported ${amount}", {amount:p.cost}) : t("Paid · amount unknown")) : t("Fee unknown");
-      details.textContent = `${cost} · ${p.record_override?.scope==='management_area'?t('Management area'):p.type === 'established' ? t("Campground") : ({dispersed:t('Dispersed'),backcountry:t('Backcountry'),parking:t('Overnight parking'),lodging:t('Lookout, cabin or other lodging')}[p.type] || p.type || t("Type unknown"))} · ${p.state || (window.KampTrailSearchRegions?.get(String(p.id))?.length?t('Map area: {state}',{state:window.KampTrailSearchRegions.get(String(p.id)).join(', ')}):t("State not reported"))}${(rigLen > 0 || (active.hookups || []).length) && !DataQuality.matchingSites(p, rigLen, active.hookups || [], false) ? t(" · RV fit not documented") : ''}`;
+      details.textContent = `${cost} · ${p.record_override?.scope==='management_area'?t('Management area'):p.type === 'established' ? t("Campground") : ({dispersed:t('Dispersed'),backcountry:t('Backcountry'),parking:t('Overnight parking'),lodging:t('Lookout, cabin or other lodging')}[p.type] || p.type || t("Type unknown"))} · ${p.state || (window.KampTrailSearchRegions?.get(String(p.id))?.length?t('Map area: {state}',{state:window.KampTrailSearchRegions.get(String(p.id)).join(', ')}):t("State not reported"))}`;
       const actions = document.createElement('div'); actions.className = 'site-actions';
       const view = document.createElement('button'); view.textContent = t("View on map"); view.onclick = () => { KampTrailData.focusCampsite(p.id); if (innerWidth < 761) setList(false); };
       const saved = savedIds.has(String(p.id));
       const trip = document.createElement('button'); trip.textContent = saved ? t("Saved") : t("Save stop"); if (saved) { trip.className = 'kt-saved-stop'; trip.setAttribute('aria-label', t("Saved. Open saved stops")); } trip.onclick = () => KampTrailTrip.addStop(p.id);
-      actions.append(view, trip); card.append(heading,details);if(p.record_override?.state_applied){const provenance=document.createElement('a');provenance.href=p.record_override.source_url;provenance.target='_blank';provenance.rel='noopener noreferrer';provenance.className='kt-fine';provenance.textContent=t('State correction source')+' · '+p.record_override.checked_at;card.append(provenance);}if(p.record_override?.note){const context=document.createElement('p');context.className='kt-fine';context.textContent=t(p.record_override.note);card.append(context);}if(DataQuality.elevationInfo(site)||DataQuality.elevationRange(active).active){const elevation=document.createElement('p');elevation.className='kt-fine';elevation.textContent=DataQuality.elevationText(site,active.elevationUnit||'ft');card.append(elevation);}if(window.KampTrailForecast?.active(active)){const weather=document.createElement('p');weather.className='kt-fine kt-forecast-evidence';weather.textContent=window.KampTrailForecast.describe(site,active);card.append(weather);}const evidence=window.KampTrailDiscovery?.summary(p);if(evidence){const note=document.createElement('p');note.className='kt-fine';note.textContent=t("{0}/5 · {1} published {2} · latest visit {3}", {"0":((evidence.rating_sum/evidence.rating_count).toFixed(1)),"1":(evidence.rating_count),"2":(evidence.rating_count===1?t('review'):t('reviews')),"3":(window.KampTrailDiscovery.visitLabel?.(evidence.latest_visit)??evidence.latest_visit)});card.append(note);const match=window.KampTrailDiscovery.matchNote(p,active);if(match){const n=document.createElement('p');n.className='kt-fine';n.textContent=match;card.append(n);}}card.append(actions); fragment.append(card);
+      actions.append(view, trip); card.append(heading,details);
+      if(rigCriteria.siteActive){const fit=document.createElement('p');fit.className='kt-fine kt-rig-fit';const r=DataQuality.suitability(p,rigCriteria);fit.dataset.ktFit=r.state;fit.textContent=DataQuality.suitabilityText(r,rigCriteria);card.append(fit);}if(p.record_override?.state_applied){const provenance=document.createElement('a');provenance.href=p.record_override.source_url;provenance.target='_blank';provenance.rel='noopener noreferrer';provenance.className='kt-fine';provenance.textContent=t('State correction source')+' · '+p.record_override.checked_at;card.append(provenance);}if(p.record_override?.note){const context=document.createElement('p');context.className='kt-fine';context.textContent=t(p.record_override.note);card.append(context);}if(DataQuality.elevationInfo(site)||DataQuality.elevationRange(active).active){const elevation=document.createElement('p');elevation.className='kt-fine';elevation.textContent=DataQuality.elevationText(site,active.elevationUnit||'ft');card.append(elevation);}if(window.KampTrailForecast?.active(active)){const weather=document.createElement('p');weather.className='kt-fine kt-forecast-evidence';weather.textContent=window.KampTrailForecast.describe(site,active);card.append(weather);}const evidence=window.KampTrailDiscovery?.summary(p);if(evidence){const note=document.createElement('p');note.className='kt-fine';note.textContent=t("{0}/5 · {1} published {2} · latest visit {3}", {"0":((evidence.rating_sum/evidence.rating_count).toFixed(1)),"1":(evidence.rating_count),"2":(evidence.rating_count===1?t('review'):t('reviews')),"3":(window.KampTrailDiscovery.visitLabel?.(evidence.latest_visit)??evidence.latest_visit)});card.append(note);const match=window.KampTrailDiscovery.matchNote(p,active);if(match){const n=document.createElement('p');n.className='kt-fine';n.textContent=match;card.append(n);}}card.append(actions); fragment.append(card);
     });
     if(window.KampTrailForecast?.active(active)){const info=KampTrailData.getForecastStatus(),note=document.createElement('p');note.className='kt-fine';note.textContent=t("{0} listings matching other filters here have unknown or incomplete current forecasts and are excluded. {1}", {"0":(info.unknown.toLocaleString((typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.locale())),"1":(window.KampTrailForecast.statusText())});fragment.append(note);const retry=document.createElement('button');retry.className='btn';retry.textContent=t("Retry forecast samples");retry.disabled=info.loading;retry.onclick=()=>KampTrailData.refreshForecast();fragment.append(retry);}
     if(DataQuality.elevationRange(active).active){const info=KampTrailData.getElevationStatus();const note=document.createElement('p');note.className='kt-fine';note.textContent=t("{0} listings matching other filters here have unknown elevation and are excluded.{1}", {"0":(info.unknown.toLocaleString((typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.locale())),"1":(info.saved?t(" Saved static elevation evidence is in use."):'')});fragment.append(note);}
@@ -317,6 +318,25 @@
         const inc = document.createElement('button'); inc.type = 'button'; inc.textContent = t("Include them, labeled");
         inc.onclick = () => KampTrailFilters.setIncludeUnknownLength(true);
         tip.append(p1, inc); fragment.append(tip);
+      }
+    }
+    // Campgrounds that list the length only for other equipment: one collapsed group, never counted as matches.
+    if (rigCriteria.siteActive && rigCriteria.lengthFt && rigCriteria.type !== 'all' && rigCriteria.type !== 'tent') {
+      const b = map.getBounds();
+      const others = DataQuality.suitabilityAlternatives(KampTrailData.getAllCampsites(), active).filter(f => { const [lon,lat] = f.geometry.coordinates; return b.contains([lat,lon]); });
+      if (others.length) {
+        const box = document.createElement('details'); box.className = 'kt-alternatives';
+        const head = document.createElement('summary');
+        head.textContent = t(others.length === 1 ? '{n} other campground lists {length} ft for other equipment. {type} limits unknown.' : '{n} other campgrounds list {length} ft for other equipment. {type} limits unknown.',
+          {n: others.length.toLocaleString(window.KampTrailI18n?.locale() || 'en-US'), length: DataQuality.lengthFeetLabel(rigCriteria.lengthFt), type: DataQuality.rigTypeLabel(rigCriteria.type)});
+        const items = document.createElement('ul');
+        for (const f of others.slice(0, 50)) {
+          const li = document.createElement('li'), go = document.createElement('button');
+          go.type = 'button'; go.className = 'kt-linkbtn'; go.textContent = f.properties.name; go.onclick = () => { KampTrailData.focusCampsite(f.properties.id); if (innerWidth < 761) setList(false); };
+          const why = document.createElement('span'); why.className = 'kt-fine'; why.textContent = ' · ' + DataQuality.suitabilityText(DataQuality.suitability(f.properties, rigCriteria), rigCriteria);
+          li.append(go, why); items.append(li);
+        }
+        box.append(head, items); fragment.append(box);
       }
     }
     if ((active.cost === 'free' || active.cost === 'conditional') && sites.length < 15) {
