@@ -1,0 +1,5082 @@
+{
+ "version": 1,
+ "note": "Reviewed merges. An entry is never removed or rewritten. A BLM point is never merged.",
+ "merges": [
+  {
+   "absorbed": "usfs:11186",
+   "host": "ridb:232832",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:11186",
+    "ridb_record": "ridb:232832",
+    "infra_cn": "5034.004101",
+    "rec1stop_id": "232832",
+    "distance_m": 1024,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:11192",
+   "host": "ridb:232137",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:11192",
+    "ridb_record": "ridb:232137",
+    "infra_cn": "5106.004101",
+    "rec1stop_id": "232137",
+    "distance_m": 27,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:11218",
+   "host": "ridb:232267",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:11218",
+    "ridb_record": "ridb:232267",
+    "infra_cn": "5049.004101",
+    "rec1stop_id": "232267",
+    "distance_m": 262,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:11231",
+   "host": "ridb:232915",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:11231",
+    "ridb_record": "ridb:232915",
+    "infra_cn": "5070.004101",
+    "rec1stop_id": "232915",
+    "distance_m": 920,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:11233",
+   "host": "ridb:232913",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:11233",
+    "ridb_record": "ridb:232913",
+    "infra_cn": "5071.004101",
+    "rec1stop_id": "232913",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:11257",
+   "host": "ridb:232246",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:11257",
+    "ridb_record": "ridb:232246",
+    "infra_cn": "5048.003831",
+    "rec1stop_id": "232246",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:11425",
+   "host": "ridb:232248",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:11425",
+    "ridb_record": "ridb:232248",
+    "infra_cn": "5118.003831",
+    "rec1stop_id": "232248",
+    "distance_m": 237,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:11479",
+   "host": "ridb:233142",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:11479",
+    "ridb_record": "ridb:233142",
+    "infra_cn": "5040.004041",
+    "rec1stop_id": "233142",
+    "distance_m": 170,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:11524",
+   "host": "ridb:233218",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:11524",
+    "ridb_record": "ridb:233218",
+    "infra_cn": "5045.004041",
+    "rec1stop_id": "233218",
+    "distance_m": 306,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:11664",
+   "host": "ridb:233955",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:11664",
+    "ridb_record": "ridb:233955",
+    "infra_cn": "5012.002381",
+    "rec1stop_id": "233955",
+    "distance_m": 354,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:11689",
+   "host": "ridb:234488",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:11689",
+    "ridb_record": "ridb:234488",
+    "infra_cn": "5107.002381",
+    "rec1stop_id": "234488",
+    "distance_m": 81,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:11757",
+   "host": "ridb:232768",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:11757",
+    "ridb_record": "ridb:232768",
+    "infra_cn": "5058.004531",
+    "rec1stop_id": "232768",
+    "distance_m": 72,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:12108",
+   "host": "ridb:234297",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:12108",
+    "ridb_record": "ridb:234297",
+    "infra_cn": "5010.002991",
+    "rec1stop_id": "234297",
+    "distance_m": 603,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:12343",
+   "host": "ridb:273343",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:12343",
+    "ridb_record": "ridb:273343",
+    "infra_cn": "5225.007461",
+    "rec1stop_id": "273343",
+    "distance_m": 709,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:12517",
+   "host": "ridb:232086",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:12517",
+    "ridb_record": "ridb:232086",
+    "infra_cn": "5080.001621",
+    "rec1stop_id": "232086",
+    "distance_m": 82,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:12546",
+   "host": "ridb:232387",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:12546",
+    "ridb_record": "ridb:232387",
+    "infra_cn": "5069.001621",
+    "rec1stop_id": "232387",
+    "distance_m": 425,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:12601",
+   "host": "ridb:231872",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:12601",
+    "ridb_record": "ridb:231872",
+    "infra_cn": "5203.001621",
+    "rec1stop_id": "231872",
+    "distance_m": 434,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:12640",
+   "host": "ridb:231866",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:12640",
+    "ridb_record": "ridb:231866",
+    "infra_cn": "5109.001621",
+    "rec1stop_id": "231866",
+    "distance_m": 144,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:12645",
+   "host": "ridb:231867",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:12645",
+    "ridb_record": "ridb:231867",
+    "infra_cn": "5111.001621",
+    "rec1stop_id": "231867",
+    "distance_m": 25,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:12648",
+   "host": "ridb:231868",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:12648",
+    "ridb_record": "ridb:231868",
+    "infra_cn": "5101.001621",
+    "rec1stop_id": "231868",
+    "distance_m": 145,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:12686",
+   "host": "ridb:231870",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:12686",
+    "ridb_record": "ridb:231870",
+    "infra_cn": "5106.001621",
+    "rec1stop_id": "231870",
+    "distance_m": 208,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:12776",
+   "host": "ridb:233804",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:12776",
+    "ridb_record": "ridb:233804",
+    "infra_cn": "5247.001621",
+    "rec1stop_id": "233804",
+    "distance_m": 1525,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:12795",
+   "host": "ridb:233805",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:12795",
+    "ridb_record": "ridb:233805",
+    "infra_cn": "5314.001621",
+    "rec1stop_id": "233805",
+    "distance_m": 1627,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:12798",
+   "host": "ridb:232093",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:12798",
+    "ridb_record": "ridb:232093",
+    "infra_cn": "5133.001621",
+    "rec1stop_id": "232093",
+    "distance_m": 309,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:13291",
+   "host": "ridb:234620",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:13291",
+    "ridb_record": "ridb:234620",
+    "infra_cn": "5017.007671",
+    "rec1stop_id": "234620",
+    "distance_m": 300,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:13298",
+   "host": "ridb:273350",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:13298",
+    "ridb_record": "ridb:273350",
+    "infra_cn": "17793010369",
+    "rec1stop_id": "273350",
+    "distance_m": 136,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:14923",
+   "host": "ridb:234756",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:14923",
+    "ridb_record": "ridb:234756",
+    "infra_cn": "5405.004431",
+    "rec1stop_id": "234756",
+    "distance_m": 645,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:14927",
+   "host": "ridb:234761",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:14927",
+    "ridb_record": "ridb:234761",
+    "infra_cn": "5407.004431",
+    "rec1stop_id": "234761",
+    "distance_m": 253,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:17670",
+   "host": "ridb:233891",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:17670",
+    "ridb_record": "ridb:233891",
+    "infra_cn": "5033010357",
+    "rec1stop_id": "233891",
+    "distance_m": 504,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:17826",
+   "host": "ridb:233864",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:17826",
+    "ridb_record": "ridb:233864",
+    "infra_cn": "5372010357",
+    "rec1stop_id": "233864",
+    "distance_m": 480,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:17830",
+   "host": "ridb:233865",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:17830",
+    "ridb_record": "ridb:233865",
+    "infra_cn": "5370010357",
+    "rec1stop_id": "233865",
+    "distance_m": 388,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:17832",
+   "host": "ridb:232374",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:17832",
+    "ridb_record": "ridb:232374",
+    "infra_cn": "5351010357",
+    "rec1stop_id": "232374",
+    "distance_m": 1226,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:17844",
+   "host": "ridb:232118",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:17844",
+    "ridb_record": "ridb:232118",
+    "infra_cn": "5329010357",
+    "rec1stop_id": "232118",
+    "distance_m": 601,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:17928",
+   "host": "ridb:232072",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:17928",
+    "ridb_record": "ridb:232072",
+    "infra_cn": "5144010357",
+    "rec1stop_id": "232072",
+    "distance_m": 327,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:18614",
+   "host": "ridb:233717",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:18614",
+    "ridb_record": "ridb:233717",
+    "infra_cn": "5031.007191",
+    "rec1stop_id": "233717",
+    "distance_m": 188,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:18622",
+   "host": "ridb:233769",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:18622",
+    "ridb_record": "ridb:233769",
+    "infra_cn": "5028.007191",
+    "rec1stop_id": "233769",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:18662",
+   "host": "ridb:233849",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:18662",
+    "ridb_record": "ridb:233849",
+    "infra_cn": "5034.007191",
+    "rec1stop_id": "233849",
+    "distance_m": 311,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:18750",
+   "host": "ridb:234679",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:18750",
+    "ridb_record": "ridb:234679",
+    "infra_cn": "5013.007191",
+    "rec1stop_id": "234679",
+    "distance_m": 252,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:18840",
+   "host": "ridb:234763",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:18840",
+    "ridb_record": "ridb:234763",
+    "infra_cn": "5012.007191",
+    "rec1stop_id": "234763",
+    "distance_m": 217,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:18906",
+   "host": "ridb:233715",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:18906",
+    "ridb_record": "ridb:233715",
+    "infra_cn": "5088.007191",
+    "rec1stop_id": "233715",
+    "distance_m": 548,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:18998",
+   "host": "ridb:233255",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:18998",
+    "ridb_record": "ridb:233255",
+    "infra_cn": "5010.007191",
+    "rec1stop_id": "233255",
+    "distance_m": 221,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:20274",
+   "host": "ridb:273816",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:20274",
+    "ridb_record": "ridb:273816",
+    "infra_cn": "283668010602",
+    "rec1stop_id": "273816",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:20384",
+   "host": "ridb:232396",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:20384",
+    "ridb_record": "ridb:232396",
+    "infra_cn": "5219.003721",
+    "rec1stop_id": "232396",
+    "distance_m": 1024,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:20386",
+   "host": "ridb:232241",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:20386",
+    "ridb_record": "ridb:232241",
+    "infra_cn": "5220.003721",
+    "rec1stop_id": "232241",
+    "distance_m": 661,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:20468",
+   "host": "ridb:234290",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:20468",
+    "ridb_record": "ridb:234290",
+    "infra_cn": "5135.003721",
+    "rec1stop_id": "234290",
+    "distance_m": 4,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:20520",
+   "host": "ridb:231957",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:20520",
+    "ridb_record": "ridb:231957",
+    "infra_cn": "5144.003721",
+    "rec1stop_id": "231957",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:20550",
+   "host": "ridb:234311",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:20550",
+    "ridb_record": "ridb:234311",
+    "infra_cn": "5140.003721",
+    "rec1stop_id": "234311",
+    "distance_m": 689,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:20618",
+   "host": "ridb:232422",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:20618",
+    "ridb_record": "ridb:232422",
+    "infra_cn": "5093.003721",
+    "rec1stop_id": "232422",
+    "distance_m": 42,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:20688",
+   "host": "ridb:232123",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:20688",
+    "ridb_record": "ridb:232123",
+    "infra_cn": "5293.003721",
+    "rec1stop_id": "232123",
+    "distance_m": 227,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:22670",
+   "host": "ridb:231863",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:22670",
+    "ridb_record": "ridb:231863",
+    "infra_cn": "5328.001561",
+    "rec1stop_id": "231863",
+    "distance_m": 585,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:23012",
+   "host": "ridb:232425",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:23012",
+    "ridb_record": "ridb:232425",
+    "infra_cn": "5153.001561",
+    "rec1stop_id": "232425",
+    "distance_m": 134,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:24982",
+   "host": "ridb:231915",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:24982",
+    "ridb_record": "ridb:231915",
+    "infra_cn": "5138.002941",
+    "rec1stop_id": "231915",
+    "distance_m": 928,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:26237",
+   "host": "ridb:232054",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:26237",
+    "ridb_record": "ridb:232054",
+    "infra_cn": "5247.004171",
+    "rec1stop_id": "232054",
+    "distance_m": 55,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:26239",
+   "host": "ridb:232249",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:26239",
+    "ridb_record": "ridb:232249",
+    "infra_cn": "5229.004171",
+    "rec1stop_id": "232249",
+    "distance_m": 16,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:26241",
+   "host": "ridb:232295",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:26241",
+    "ridb_record": "ridb:232295",
+    "infra_cn": "5072.004171",
+    "rec1stop_id": "232295",
+    "distance_m": 103,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:26247",
+   "host": "ridb:232296",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:26247",
+    "ridb_record": "ridb:232296",
+    "infra_cn": "5243.004171",
+    "rec1stop_id": "232296",
+    "distance_m": 425,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:26251",
+   "host": "ridb:231976",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:26251",
+    "ridb_record": "ridb:231976",
+    "infra_cn": "5218.004171",
+    "rec1stop_id": "231976",
+    "distance_m": 175,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:26253",
+   "host": "ridb:232250",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:26253",
+    "ridb_record": "ridb:232250",
+    "infra_cn": "6154.004171",
+    "rec1stop_id": "232250",
+    "distance_m": 339,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:26257",
+   "host": "ridb:233685",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:26257",
+    "ridb_record": "ridb:233685",
+    "infra_cn": "7527.004171",
+    "rec1stop_id": "233685",
+    "distance_m": 670,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:26273",
+   "host": "ridb:233993",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:26273",
+    "ridb_record": "ridb:233993",
+    "infra_cn": "5246.004171",
+    "rec1stop_id": "233993",
+    "distance_m": 12,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:26277",
+   "host": "ridb:232351",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:26277",
+    "ridb_record": "ridb:232351",
+    "infra_cn": "7504.004171",
+    "rec1stop_id": "232351",
+    "distance_m": 149,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:26279",
+   "host": "ridb:232057",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:26279",
+    "ridb_record": "ridb:232057",
+    "infra_cn": "5274.004171",
+    "rec1stop_id": "232057",
+    "distance_m": 1316,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:26287",
+   "host": "ridb:233681",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:26287",
+    "ridb_record": "ridb:233681",
+    "infra_cn": "5272.004171",
+    "rec1stop_id": "233681",
+    "distance_m": 98,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:26291",
+   "host": "ridb:232100",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:26291",
+    "ridb_record": "ridb:232100",
+    "infra_cn": "7612.004171",
+    "rec1stop_id": "232100",
+    "distance_m": 1197,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:26293",
+   "host": "ridb:231974",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:26293",
+    "ridb_record": "ridb:231974",
+    "infra_cn": "5236.004171",
+    "rec1stop_id": "231974",
+    "distance_m": 184,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:26453",
+   "host": "ridb:231973",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:26453",
+    "ridb_record": "ridb:231973",
+    "infra_cn": "5255.004171",
+    "rec1stop_id": "231973",
+    "distance_m": 868,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:28596",
+   "host": "ridb:234211",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:28596",
+    "ridb_record": "ridb:234211",
+    "infra_cn": "5284.001481",
+    "rec1stop_id": "234211",
+    "distance_m": 269,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:28918",
+   "host": "ridb:232252",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:28918",
+    "ridb_record": "ridb:232252",
+    "infra_cn": "10615.001431",
+    "rec1stop_id": "232252",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:28950",
+   "host": "ridb:233810",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:28950",
+    "ridb_record": "ridb:233810",
+    "infra_cn": "10658.001431",
+    "rec1stop_id": "233810",
+    "distance_m": 639,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:31186",
+   "host": "ridb:232857",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:31186",
+    "ridb_record": "ridb:232857",
+    "infra_cn": "5719010274",
+    "rec1stop_id": "232857",
+    "distance_m": 188,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:31200",
+   "host": "ridb:234086",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:31200",
+    "ridb_record": "ridb:234086",
+    "infra_cn": "5628010274",
+    "rec1stop_id": "234086",
+    "distance_m": 85,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:31306",
+   "host": "ridb:232853",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:31306",
+    "ridb_record": "ridb:232853",
+    "infra_cn": "5562010274",
+    "rec1stop_id": "232853",
+    "distance_m": 268,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:31448",
+   "host": "ridb:232855",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:31448",
+    "ridb_record": "ridb:232855",
+    "infra_cn": "5717010274",
+    "rec1stop_id": "232855",
+    "distance_m": 216,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:31460",
+   "host": "ridb:232860",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:31460",
+    "ridb_record": "ridb:232860",
+    "infra_cn": "5614010274",
+    "rec1stop_id": "232860",
+    "distance_m": 112,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:31848",
+   "host": "ridb:232799",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:31848",
+    "ridb_record": "ridb:232799",
+    "infra_cn": "5616010274",
+    "rec1stop_id": "232799",
+    "distance_m": 483,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:31870",
+   "host": "ridb:232862",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:31870",
+    "ridb_record": "ridb:232862",
+    "infra_cn": "5647010274",
+    "rec1stop_id": "232862",
+    "distance_m": 92,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:32376",
+   "host": "ridb:233902",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:32376",
+    "ridb_record": "ridb:233902",
+    "infra_cn": "11044.001191",
+    "rec1stop_id": "233902",
+    "distance_m": 27,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:32522",
+   "host": "ridb:232275",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:32522",
+    "ridb_record": "ridb:232275",
+    "infra_cn": "9410.001191",
+    "rec1stop_id": "232275",
+    "distance_m": 68,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:32898",
+   "host": "ridb:233936",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:32898",
+    "ridb_record": "ridb:233936",
+    "infra_cn": "9317.001191",
+    "rec1stop_id": "233936",
+    "distance_m": 24,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:32948",
+   "host": "ridb:233387",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:32948",
+    "ridb_record": "ridb:233387",
+    "infra_cn": "9365.001191",
+    "rec1stop_id": "233387",
+    "distance_m": 164,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:32952",
+   "host": "ridb:233189",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:32952",
+    "ridb_record": "ridb:233189",
+    "infra_cn": "14661010431",
+    "rec1stop_id": "233189",
+    "distance_m": 35,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:33340",
+   "host": "ridb:232153",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:33340",
+    "ridb_record": "ridb:232153",
+    "infra_cn": "9384.001191",
+    "rec1stop_id": "232153",
+    "distance_m": 44,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:33346",
+   "host": "ridb:232154",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:33346",
+    "ridb_record": "ridb:232154",
+    "infra_cn": "9385.001191",
+    "rec1stop_id": "232154",
+    "distance_m": 16,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:33362",
+   "host": "ridb:232155",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:33362",
+    "ridb_record": "ridb:232155",
+    "infra_cn": "9386.001191",
+    "rec1stop_id": "232155",
+    "distance_m": 78,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:33452",
+   "host": "ridb:232156",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:33452",
+    "ridb_record": "ridb:232156",
+    "infra_cn": "9391.001191",
+    "rec1stop_id": "232156",
+    "distance_m": 98,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:34934",
+   "host": "ridb:251757",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:34934",
+    "ridb_record": "ridb:251757",
+    "infra_cn": "5754.006041",
+    "rec1stop_id": "251757",
+    "distance_m": 481,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:35154",
+   "host": "ridb:232216",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:35154",
+    "ridb_record": "ridb:232216",
+    "infra_cn": "5683.006041",
+    "rec1stop_id": "232216",
+    "distance_m": 127,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:35905",
+   "host": "ridb:234595",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:35905",
+    "ridb_record": "ridb:234595",
+    "infra_cn": "5053.001771",
+    "rec1stop_id": "234595",
+    "distance_m": 52,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:38308",
+   "host": "ridb:233217",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:38308",
+    "ridb_record": "ridb:233217",
+    "infra_cn": "5165.004621",
+    "rec1stop_id": "233217",
+    "distance_m": 194,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:38316",
+   "host": "ridb:266140",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:38316",
+    "ridb_record": "ridb:266140",
+    "infra_cn": "5164.004621",
+    "rec1stop_id": "266140",
+    "distance_m": 404,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:38612",
+   "host": "ridb:267082",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:38612",
+    "ridb_record": "ridb:267082",
+    "infra_cn": "5337.004621",
+    "rec1stop_id": "267082",
+    "distance_m": 367,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:38654",
+   "host": "ridb:232789",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:38654",
+    "ridb_record": "ridb:232789",
+    "infra_cn": "5321.004621",
+    "rec1stop_id": "232789",
+    "distance_m": 315,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:38658",
+   "host": "ridb:232791",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:38658",
+    "ridb_record": "ridb:232791",
+    "infra_cn": "5286.004621",
+    "rec1stop_id": "232791",
+    "distance_m": 159,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:38766",
+   "host": "ridb:233895",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:38766",
+    "ridb_record": "ridb:233895",
+    "infra_cn": "5204.004991",
+    "rec1stop_id": "233895",
+    "distance_m": 203,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:38854",
+   "host": "ridb:266138",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:38854",
+    "ridb_record": "ridb:266138",
+    "infra_cn": "5244.004621",
+    "rec1stop_id": "266138",
+    "distance_m": 264,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:38874",
+   "host": "ridb:233193",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:38874",
+    "ridb_record": "ridb:233193",
+    "infra_cn": "5025.004621",
+    "rec1stop_id": "233193",
+    "distance_m": 488,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:38916",
+   "host": "ridb:233215",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:38916",
+    "ridb_record": "ridb:233215",
+    "infra_cn": "5011.004621",
+    "rec1stop_id": "233215",
+    "distance_m": 481,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:39052",
+   "host": "ridb:234289",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:39052",
+    "ridb_record": "ridb:234289",
+    "infra_cn": "5233.004621",
+    "rec1stop_id": "234289",
+    "distance_m": 509,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:39096",
+   "host": "ridb:232779",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:39096",
+    "ridb_record": "ridb:232779",
+    "infra_cn": "5392.004621",
+    "rec1stop_id": "232779",
+    "distance_m": 764,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:39102",
+   "host": "ridb:233225",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:39102",
+    "ridb_record": "ridb:233225",
+    "infra_cn": "5261.004621",
+    "rec1stop_id": "233225",
+    "distance_m": 510,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:39128",
+   "host": "ridb:233113",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:39128",
+    "ridb_record": "ridb:233113",
+    "infra_cn": "5279.004621",
+    "rec1stop_id": "233113",
+    "distance_m": 121,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:39142",
+   "host": "ridb:234779",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:39142",
+    "ridb_record": "ridb:234779",
+    "infra_cn": "5127.004991",
+    "rec1stop_id": "234779",
+    "distance_m": 347,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:39576",
+   "host": "ridb:232258",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:39576",
+    "ridb_record": "ridb:232258",
+    "infra_cn": "5152.005851",
+    "rec1stop_id": "232258",
+    "distance_m": 106,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:41682",
+   "host": "ridb:233733",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:41682",
+    "ridb_record": "ridb:233733",
+    "infra_cn": "6588.003561",
+    "rec1stop_id": "233733",
+    "distance_m": 42,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:41788",
+   "host": "ridb:234553",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:41788",
+    "ridb_record": "ridb:234553",
+    "infra_cn": "6645.003561",
+    "rec1stop_id": "234553",
+    "distance_m": 439,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:42273",
+   "host": "ridb:233900",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:42273",
+    "ridb_record": "ridb:233900",
+    "infra_cn": "6072010414",
+    "rec1stop_id": "233900",
+    "distance_m": 543,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:42379",
+   "host": "ridb:233916",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:42379",
+    "ridb_record": "ridb:233916",
+    "infra_cn": "6123010414",
+    "rec1stop_id": "233916",
+    "distance_m": 1294,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:42443",
+   "host": "ridb:233965",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:42443",
+    "ridb_record": "ridb:233965",
+    "infra_cn": "6108010414",
+    "rec1stop_id": "233965",
+    "distance_m": 112,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:4368",
+   "host": "ridb:234731",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:4368",
+    "ridb_record": "ridb:234731",
+    "infra_cn": "5025.005581",
+    "rec1stop_id": "234731",
+    "distance_m": 711,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:4377",
+   "host": "ridb:233341",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:4377",
+    "ridb_record": "ridb:233341",
+    "infra_cn": "5003.005581",
+    "rec1stop_id": "233341",
+    "distance_m": 578,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:4383",
+   "host": "ridb:233339",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:4383",
+    "ridb_record": "ridb:233339",
+    "infra_cn": "5001.005581",
+    "rec1stop_id": "233339",
+    "distance_m": 131,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:4392",
+   "host": "ridb:234216",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:4392",
+    "ridb_record": "ridb:234216",
+    "infra_cn": "5465.005571",
+    "rec1stop_id": "234216",
+    "distance_m": 310,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:4394",
+   "host": "ridb:234218",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:4394",
+    "ridb_record": "ridb:234218",
+    "infra_cn": "5466.005571",
+    "rec1stop_id": "234218",
+    "distance_m": 665,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:4395",
+   "host": "ridb:231983",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:4395",
+    "ridb_record": "ridb:231983",
+    "infra_cn": "5024.005581",
+    "rec1stop_id": "231983",
+    "distance_m": 20,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:44631",
+   "host": "ridb:232193",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:44631",
+    "ridb_record": "ridb:232193",
+    "infra_cn": "5219.001931",
+    "rec1stop_id": "232193",
+    "distance_m": 341,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:44701",
+   "host": "ridb:232200",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:44701",
+    "ridb_record": "ridb:232200",
+    "infra_cn": "5229.001931",
+    "rec1stop_id": "232200",
+    "distance_m": 590,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:44743",
+   "host": "ridb:231885",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:44743",
+    "ridb_record": "ridb:231885",
+    "infra_cn": "5247.001931",
+    "rec1stop_id": "231885",
+    "distance_m": 212,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:4501",
+   "host": "ridb:254094",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:4501",
+    "ridb_record": "ridb:254094",
+    "infra_cn": "5002.005641",
+    "rec1stop_id": "254094",
+    "distance_m": 113,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:4514",
+   "host": "ridb:234219",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:4514",
+    "ridb_record": "ridb:234219",
+    "infra_cn": "5003.005641",
+    "rec1stop_id": "234219",
+    "distance_m": 362,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:45426",
+   "host": "ridb:233842",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:45426",
+    "ridb_record": "ridb:233842",
+    "infra_cn": "11417010456",
+    "rec1stop_id": "233842",
+    "distance_m": 311,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:45428",
+   "host": "ridb:233839",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:45428",
+    "ridb_record": "ridb:233839",
+    "infra_cn": "11418010456",
+    "rec1stop_id": "233839",
+    "distance_m": 543,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:45432",
+   "host": "ridb:232821",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:45432",
+    "ridb_record": "ridb:232821",
+    "infra_cn": "5118.004381",
+    "rec1stop_id": "232821",
+    "distance_m": 305,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:45464",
+   "host": "ridb:232802",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:45464",
+    "ridb_record": "ridb:232802",
+    "infra_cn": "5228.004381",
+    "rec1stop_id": "232802",
+    "distance_m": 330,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:45566",
+   "host": "ridb:232909",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:45566",
+    "ridb_record": "ridb:232909",
+    "infra_cn": "5246.004381",
+    "rec1stop_id": "232909",
+    "distance_m": 247,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:47067",
+   "host": "ridb:234450",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:47067",
+    "ridb_record": "ridb:234450",
+    "infra_cn": "5219.006791",
+    "rec1stop_id": "234450",
+    "distance_m": 67,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:47069",
+   "host": "ridb:233343",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:47069",
+    "ridb_record": "ridb:233343",
+    "infra_cn": "5217.006791",
+    "rec1stop_id": "233343",
+    "distance_m": 70,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:47436",
+   "host": "ridb:231950",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:47436",
+    "ridb_record": "ridb:231950",
+    "infra_cn": "5045.003621",
+    "rec1stop_id": "231950",
+    "distance_m": 346,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:47460",
+   "host": "ridb:231951",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:47460",
+    "ridb_record": "ridb:231951",
+    "infra_cn": "5046.003621",
+    "rec1stop_id": "231951",
+    "distance_m": 154,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:47745",
+   "host": "ridb:251365",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:47745",
+    "ridb_record": "ridb:251365",
+    "infra_cn": "5185010555",
+    "rec1stop_id": "251365",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5032",
+   "host": "ridb:232016",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5032",
+    "ridb_record": "ridb:232016",
+    "infra_cn": "5271.002731",
+    "rec1stop_id": "232016",
+    "distance_m": 328,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5038",
+   "host": "ridb:250047",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5038",
+    "ridb_record": "ridb:250047",
+    "infra_cn": "5311.002731",
+    "rec1stop_id": "250047",
+    "distance_m": 6,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5039",
+   "host": "ridb:232041",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5039",
+    "ridb_record": "ridb:232041",
+    "infra_cn": "5292.002731",
+    "rec1stop_id": "232041",
+    "distance_m": 63,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5042",
+   "host": "ridb:232060",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5042",
+    "ridb_record": "ridb:232060",
+    "infra_cn": "5277.002731",
+    "rec1stop_id": "232060",
+    "distance_m": 1078,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5043",
+   "host": "ridb:233943",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5043",
+    "ridb_record": "ridb:233943",
+    "infra_cn": "5288.002731",
+    "rec1stop_id": "233943",
+    "distance_m": 52,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5046",
+   "host": "ridb:233230",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5046",
+    "ridb_record": "ridb:233230",
+    "infra_cn": "5274.002731",
+    "rec1stop_id": "233230",
+    "distance_m": 40,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5047",
+   "host": "ridb:232344",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5047",
+    "ridb_record": "ridb:232344",
+    "infra_cn": "5313.002731",
+    "rec1stop_id": "232344",
+    "distance_m": 36,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5094",
+   "host": "ridb:232335",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5094",
+    "ridb_record": "ridb:232335",
+    "infra_cn": "7050.002731",
+    "rec1stop_id": "232335",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5135",
+   "host": "ridb:232098",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5135",
+    "ridb_record": "ridb:232098",
+    "infra_cn": "5363.002731",
+    "rec1stop_id": "232098",
+    "distance_m": 239,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5195",
+   "host": "ridb:232311",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5195",
+    "ridb_record": "ridb:232311",
+    "infra_cn": "5200.002731",
+    "rec1stop_id": "232311",
+    "distance_m": 954,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5200",
+   "host": "ridb:232431",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5200",
+    "ridb_record": "ridb:232431",
+    "infra_cn": "5193.002731",
+    "rec1stop_id": "232431",
+    "distance_m": 930,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5201",
+   "host": "ridb:232170",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5201",
+    "ridb_record": "ridb:232170",
+    "infra_cn": "5212.002731",
+    "rec1stop_id": "232170",
+    "distance_m": 102,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5207",
+   "host": "ridb:234096",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5207",
+    "ridb_record": "ridb:234096",
+    "infra_cn": "5236.002731",
+    "rec1stop_id": "234096",
+    "distance_m": 806,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:52786",
+   "host": "ridb:234720",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:52786",
+    "ridb_record": "ridb:234720",
+    "infra_cn": "5076010324",
+    "rec1stop_id": "234720",
+    "distance_m": 55,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:52842",
+   "host": "ridb:232873",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:52842",
+    "ridb_record": "ridb:232873",
+    "infra_cn": "5055010324",
+    "rec1stop_id": "232873",
+    "distance_m": 44,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:52924",
+   "host": "ridb:232839",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:52924",
+    "ridb_record": "ridb:232839",
+    "infra_cn": "5155010324",
+    "rec1stop_id": "232839",
+    "distance_m": 180,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:52950",
+   "host": "ridb:232851",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:52950",
+    "ridb_record": "ridb:232851",
+    "infra_cn": "5158010324",
+    "rec1stop_id": "232851",
+    "distance_m": 27,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:52956",
+   "host": "ridb:232856",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:52956",
+    "ridb_record": "ridb:232856",
+    "infra_cn": "5137010324",
+    "rec1stop_id": "232856",
+    "distance_m": 130,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:52958",
+   "host": "ridb:232841",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:52958",
+    "ridb_record": "ridb:232841",
+    "infra_cn": "5149010324",
+    "rec1stop_id": "232841",
+    "distance_m": 25,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53018",
+   "host": "ridb:232847",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53018",
+    "ridb_record": "ridb:232847",
+    "infra_cn": "5152010324",
+    "rec1stop_id": "232847",
+    "distance_m": 4,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53040",
+   "host": "ridb:232846",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53040",
+    "ridb_record": "ridb:232846",
+    "infra_cn": "5157010324",
+    "rec1stop_id": "232846",
+    "distance_m": 86,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53108",
+   "host": "ridb:232866",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53108",
+    "ridb_record": "ridb:232866",
+    "infra_cn": "5064010324",
+    "rec1stop_id": "232866",
+    "distance_m": 248,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53346",
+   "host": "ridb:232837",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53346",
+    "ridb_record": "ridb:232837",
+    "infra_cn": "5432010324",
+    "rec1stop_id": "232837",
+    "distance_m": 9,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53392",
+   "host": "ridb:232867",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53392",
+    "ridb_record": "ridb:232867",
+    "infra_cn": "5067010324",
+    "rec1stop_id": "232867",
+    "distance_m": 644,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53410",
+   "host": "ridb:232872",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53410",
+    "ridb_record": "ridb:232872",
+    "infra_cn": "5062010324",
+    "rec1stop_id": "232872",
+    "distance_m": 212,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53418",
+   "host": "ridb:232838",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53418",
+    "ridb_record": "ridb:232838",
+    "infra_cn": "5438010324",
+    "rec1stop_id": "232838",
+    "distance_m": 42,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53438",
+   "host": "ridb:232868",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53438",
+    "ridb_record": "ridb:232868",
+    "infra_cn": "5063010324",
+    "rec1stop_id": "232868",
+    "distance_m": 409,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53450",
+   "host": "ridb:232865",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53450",
+    "ridb_record": "ridb:232865",
+    "infra_cn": "5073010324",
+    "rec1stop_id": "232865",
+    "distance_m": 39,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53464",
+   "host": "ridb:232834",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53464",
+    "ridb_record": "ridb:232834",
+    "infra_cn": "5433010324",
+    "rec1stop_id": "232834",
+    "distance_m": 30,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53512",
+   "host": "ridb:232836",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53512",
+    "ridb_record": "ridb:232836",
+    "infra_cn": "5431010324",
+    "rec1stop_id": "232836",
+    "distance_m": 8,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53681",
+   "host": "ridb:232210",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53681",
+    "ridb_record": "ridb:232210",
+    "infra_cn": "5074.003281",
+    "rec1stop_id": "232210",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53741",
+   "host": "ridb:232211",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53741",
+    "ridb_record": "ridb:232211",
+    "infra_cn": "5092.003281",
+    "rec1stop_id": "232211",
+    "distance_m": 231,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53757",
+   "host": "ridb:233967",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53757",
+    "ridb_record": "ridb:233967",
+    "infra_cn": "5002.002861",
+    "rec1stop_id": "233967",
+    "distance_m": 2,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53813",
+   "host": "ridb:232219",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53813",
+    "ridb_record": "ridb:232219",
+    "infra_cn": "5045.003281",
+    "rec1stop_id": "232219",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53831",
+   "host": "ridb:232277",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53831",
+    "ridb_record": "ridb:232277",
+    "infra_cn": "5069.003281",
+    "rec1stop_id": "232277",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:53939",
+   "host": "ridb:233290",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:53939",
+    "ridb_record": "ridb:233290",
+    "infra_cn": "5027.002861",
+    "rec1stop_id": "233290",
+    "distance_m": 497,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:54061",
+   "host": "ridb:231925",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:54061",
+    "ridb_record": "ridb:231925",
+    "infra_cn": "5041.003281",
+    "rec1stop_id": "231925",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:54317",
+   "host": "ridb:234153",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:54317",
+    "ridb_record": "ridb:234153",
+    "infra_cn": "5064.003281",
+    "rec1stop_id": "234153",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:54331",
+   "host": "ridb:233966",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:54331",
+    "ridb_record": "ridb:233966",
+    "infra_cn": "12178010495",
+    "rec1stop_id": "233966",
+    "distance_m": 9,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:54389",
+   "host": "ridb:233288",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:54389",
+    "ridb_record": "ridb:233288",
+    "infra_cn": "5026.002861",
+    "rec1stop_id": "233288",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:54553",
+   "host": "ridb:231927",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:54553",
+    "ridb_record": "ridb:231927",
+    "infra_cn": "5059.003281",
+    "rec1stop_id": "231927",
+    "distance_m": 40,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:54559",
+   "host": "ridb:232222",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:54559",
+    "ridb_record": "ridb:232222",
+    "infra_cn": "5052.003281",
+    "rec1stop_id": "232222",
+    "distance_m": 2,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:54739",
+   "host": "ridb:233971",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:54739",
+    "ridb_record": "ridb:233971",
+    "infra_cn": "13005.002861",
+    "rec1stop_id": "233971",
+    "distance_m": 2,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:55126",
+   "host": "ridb:232289",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:55126",
+    "ridb_record": "ridb:232289",
+    "infra_cn": "5087.002161",
+    "rec1stop_id": "232289",
+    "distance_m": 324,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:55352",
+   "host": "ridb:234287",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:55352",
+    "ridb_record": "ridb:234287",
+    "infra_cn": "5091.002161",
+    "rec1stop_id": "234287",
+    "distance_m": 1720,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:55494",
+   "host": "ridb:232887",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:55494",
+    "ridb_record": "ridb:232887",
+    "infra_cn": "5052.004481",
+    "rec1stop_id": "232887",
+    "distance_m": 135,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:55500",
+   "host": "ridb:232047",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:55500",
+    "ridb_record": "ridb:232047",
+    "infra_cn": "5056.004481",
+    "rec1stop_id": "232047",
+    "distance_m": 211,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:55508",
+   "host": "ridb:234587",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:55508",
+    "ridb_record": "ridb:234587",
+    "infra_cn": "5104.004481",
+    "rec1stop_id": "234587",
+    "distance_m": 133,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:55530",
+   "host": "ridb:234114",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:55530",
+    "ridb_record": "ridb:234114",
+    "infra_cn": "5137.004481",
+    "rec1stop_id": "234114",
+    "distance_m": 474,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:55532",
+   "host": "ridb:234113",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:55532",
+    "ridb_record": "ridb:234113",
+    "infra_cn": "5138.004481",
+    "rec1stop_id": "234113",
+    "distance_m": 47,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:55546",
+   "host": "ridb:232884",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:55546",
+    "ridb_record": "ridb:232884",
+    "infra_cn": "5148.004481",
+    "rec1stop_id": "232884",
+    "distance_m": 202,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:55548",
+   "host": "ridb:234116",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:55548",
+    "ridb_record": "ridb:234116",
+    "infra_cn": "5188.004481",
+    "rec1stop_id": "234116",
+    "distance_m": 779,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:55610",
+   "host": "ridb:232045",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:55610",
+    "ridb_record": "ridb:232045",
+    "infra_cn": "5063.004481",
+    "rec1stop_id": "232045",
+    "distance_m": 148,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:55616",
+   "host": "ridb:232264",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:55616",
+    "ridb_record": "ridb:232264",
+    "infra_cn": "5084.004481",
+    "rec1stop_id": "232264",
+    "distance_m": 93,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:55624",
+   "host": "ridb:232859",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:55624",
+    "ridb_record": "ridb:232859",
+    "infra_cn": "5150.004481",
+    "rec1stop_id": "232859",
+    "distance_m": 105,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:55626",
+   "host": "ridb:231977",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:55626",
+    "ridb_record": "ridb:231977",
+    "infra_cn": "5151.004481",
+    "rec1stop_id": "231977",
+    "distance_m": 192,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5771",
+   "host": "ridb:234190",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5771",
+    "ridb_record": "ridb:234190",
+    "infra_cn": "5056.003221",
+    "rec1stop_id": "234190",
+    "distance_m": 145,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:57777",
+   "host": "ridb:232094",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:57777",
+    "ridb_record": "ridb:232094",
+    "infra_cn": "5166010416",
+    "rec1stop_id": "232094",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:58141",
+   "host": "ridb:232356",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:58141",
+    "ridb_record": "ridb:232356",
+    "infra_cn": "5469010416",
+    "rec1stop_id": "232356",
+    "distance_m": 909,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:58189",
+   "host": "ridb:234016",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:58189",
+    "ridb_record": "ridb:234016",
+    "infra_cn": "5471010416",
+    "rec1stop_id": "234016",
+    "distance_m": 40,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:58303",
+   "host": "ridb:233986",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:58303",
+    "ridb_record": "ridb:233986",
+    "infra_cn": "5434010416",
+    "rec1stop_id": "233986",
+    "distance_m": 30,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:58447",
+   "host": "ridb:233987",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:58447",
+    "ridb_record": "ridb:233987",
+    "infra_cn": "5468010416",
+    "rec1stop_id": "233987",
+    "distance_m": 50,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:58515",
+   "host": "ridb:234498",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:58515",
+    "ridb_record": "ridb:234498",
+    "infra_cn": "17248010700",
+    "rec1stop_id": "234498",
+    "distance_m": 1883,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5880",
+   "host": "ridb:232116",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5880",
+    "ridb_record": "ridb:232116",
+    "infra_cn": "5140.003221",
+    "rec1stop_id": "232116",
+    "distance_m": 693,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:59041",
+   "host": "ridb:233939",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:59041",
+    "ridb_record": "ridb:233939",
+    "infra_cn": "5306010416",
+    "rec1stop_id": "233939",
+    "distance_m": 89,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:5945",
+   "host": "ridb:232028",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:5945",
+    "ridb_record": "ridb:232028",
+    "infra_cn": "5089.003221",
+    "rec1stop_id": "232028",
+    "distance_m": 350,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:59725",
+   "host": "ridb:233707",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:59725",
+    "ridb_record": "ridb:233707",
+    "infra_cn": "5029010372",
+    "rec1stop_id": "233707",
+    "distance_m": 166,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:59727",
+   "host": "ridb:251712",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:59727",
+    "ridb_record": "ridb:251712",
+    "infra_cn": "5016010372",
+    "rec1stop_id": "251712",
+    "distance_m": 1729,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:59731",
+   "host": "ridb:233705",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:59731",
+    "ridb_record": "ridb:233705",
+    "infra_cn": "5024010372",
+    "rec1stop_id": "233705",
+    "distance_m": 806,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:60324",
+   "host": "ridb:234291",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:60324",
+    "ridb_record": "ridb:234291",
+    "infra_cn": "5203.000271",
+    "rec1stop_id": "234291",
+    "distance_m": 44,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:60378",
+   "host": "ridb:232327",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:60378",
+    "ridb_record": "ridb:232327",
+    "infra_cn": "5198.000271",
+    "rec1stop_id": "232327",
+    "distance_m": 13,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:60700",
+   "host": "ridb:234618",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:60700",
+    "ridb_record": "ridb:234618",
+    "infra_cn": "5018.000271",
+    "rec1stop_id": "234618",
+    "distance_m": 2,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:60825",
+   "host": "ridb:232771",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:60825",
+    "ridb_record": "ridb:232771",
+    "infra_cn": "5031.000471",
+    "rec1stop_id": "232771",
+    "distance_m": 265,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:60829",
+   "host": "ridb:232773",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:60829",
+    "ridb_record": "ridb:232773",
+    "infra_cn": "5033.000471",
+    "rec1stop_id": "232773",
+    "distance_m": 429,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:60831",
+   "host": "ridb:232774",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:60831",
+    "ridb_record": "ridb:232774",
+    "infra_cn": "5034.000471",
+    "rec1stop_id": "232774",
+    "distance_m": 1909,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:63480",
+   "host": "ridb:231980",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:63480",
+    "ridb_record": "ridb:231980",
+    "infra_cn": "5398010371",
+    "rec1stop_id": "231980",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:63510",
+   "host": "ridb:251883",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:63510",
+    "ridb_record": "ridb:251883",
+    "infra_cn": "5441010371",
+    "rec1stop_id": "251883",
+    "distance_m": 80,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:63570",
+   "host": "ridb:231981",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:63570",
+    "ridb_record": "ridb:231981",
+    "infra_cn": "5402010371",
+    "rec1stop_id": "231981",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:63630",
+   "host": "ridb:251907",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:63630",
+    "ridb_record": "ridb:251907",
+    "infra_cn": "5426010371",
+    "rec1stop_id": "251907",
+    "distance_m": 145,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:64056",
+   "host": "ridb:231886",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:64056",
+    "ridb_record": "ridb:231886",
+    "infra_cn": "5272.002071",
+    "rec1stop_id": "231886",
+    "distance_m": 56,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:6425",
+   "host": "ridb:232762",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:6425",
+    "ridb_record": "ridb:232762",
+    "infra_cn": "5207.004291",
+    "rec1stop_id": "232762",
+    "distance_m": 311,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:6430",
+   "host": "ridb:232763",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:6430",
+    "ridb_record": "ridb:232763",
+    "infra_cn": "5209.004291",
+    "rec1stop_id": "232763",
+    "distance_m": 742,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:6431",
+   "host": "ridb:232764",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:6431",
+    "ridb_record": "ridb:232764",
+    "infra_cn": "5200.004291",
+    "rec1stop_id": "232764",
+    "distance_m": 120,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:6432",
+   "host": "ridb:232765",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:6432",
+    "ridb_record": "ridb:232765",
+    "infra_cn": "5212.004291",
+    "rec1stop_id": "232765",
+    "distance_m": 100,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:65190",
+   "host": "ridb:232168",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:65190",
+    "ridb_record": "ridb:232168",
+    "infra_cn": "5025.003391",
+    "rec1stop_id": "232168",
+    "distance_m": 403,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:65204",
+   "host": "ridb:232186",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:65204",
+    "ridb_record": "ridb:232186",
+    "infra_cn": "5193.003341",
+    "rec1stop_id": "232186",
+    "distance_m": 288,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:65210",
+   "host": "ridb:232117",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:65210",
+    "ridb_record": "ridb:232117",
+    "infra_cn": "5290.003341",
+    "rec1stop_id": "232117",
+    "distance_m": 588,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:65214",
+   "host": "ridb:232079",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:65214",
+    "ridb_record": "ridb:232079",
+    "infra_cn": "5292.003341",
+    "rec1stop_id": "232079",
+    "distance_m": 814,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:65216",
+   "host": "ridb:232119",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:65216",
+    "ridb_record": "ridb:232119",
+    "infra_cn": "5294.003341",
+    "rec1stop_id": "232119",
+    "distance_m": 233,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:65218",
+   "host": "ridb:232367",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:65218",
+    "ridb_record": "ridb:232367",
+    "infra_cn": "5316.003341",
+    "rec1stop_id": "232367",
+    "distance_m": 1861,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:65534",
+   "host": "ridb:234208",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:65534",
+    "ridb_record": "ridb:234208",
+    "infra_cn": "5056.003031",
+    "rec1stop_id": "234208",
+    "distance_m": 565,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:65536",
+   "host": "ridb:234207",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:65536",
+    "ridb_record": "ridb:234207",
+    "infra_cn": "5055.003031",
+    "rec1stop_id": "234207",
+    "distance_m": 477,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:6772",
+   "host": "ridb:233264",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:6772",
+    "ridb_record": "ridb:233264",
+    "infra_cn": "6077.000331",
+    "rec1stop_id": "233264",
+    "distance_m": 570,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:6773",
+   "host": "ridb:233263",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:6773",
+    "ridb_record": "ridb:233263",
+    "infra_cn": "5193.000331",
+    "rec1stop_id": "233263",
+    "distance_m": 1267,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:6847",
+   "host": "ridb:233908",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:6847",
+    "ridb_record": "ridb:233908",
+    "infra_cn": "5046.000331",
+    "rec1stop_id": "233908",
+    "distance_m": 377,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:6849",
+   "host": "ridb:234102",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:6849",
+    "ridb_record": "ridb:234102",
+    "infra_cn": "5056.000331",
+    "rec1stop_id": "234102",
+    "distance_m": 343,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:69986",
+   "host": "ridb:234103",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:69986",
+    "ridb_record": "ridb:234103",
+    "infra_cn": "5126010262",
+    "rec1stop_id": "234103",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:70246",
+   "host": "ridb:272277",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:70246",
+    "ridb_record": "ridb:272277",
+    "infra_cn": "5048010262",
+    "rec1stop_id": "272277",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:71030",
+   "host": "ridb:233768",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:71030",
+    "ridb_record": "ridb:233768",
+    "infra_cn": "11048010394",
+    "rec1stop_id": "233768",
+    "distance_m": 150,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:71059",
+   "host": "ridb:232125",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:71059",
+    "ridb_record": "ridb:232125",
+    "infra_cn": "5168.003661",
+    "rec1stop_id": "232125",
+    "distance_m": 336,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:71064",
+   "host": "ridb:232366",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:71064",
+    "ridb_record": "ridb:232366",
+    "infra_cn": "5356.003661",
+    "rec1stop_id": "232366",
+    "distance_m": 252,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:71096",
+   "host": "ridb:234653",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:71096",
+    "ridb_record": "ridb:234653",
+    "infra_cn": "5602.002731",
+    "rec1stop_id": "234653",
+    "distance_m": 15,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:71755",
+   "host": "ridb:231912",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:71755",
+    "ridb_record": "ridb:231912",
+    "infra_cn": "5278.002791",
+    "rec1stop_id": "231912",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:71759",
+   "host": "ridb:233874",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:71759",
+    "ridb_record": "ridb:233874",
+    "infra_cn": "5274.002791",
+    "rec1stop_id": "233874",
+    "distance_m": 495,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:71791",
+   "host": "ridb:231913",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:71791",
+    "ridb_record": "ridb:231913",
+    "infra_cn": "5283.002791",
+    "rec1stop_id": "231913",
+    "distance_m": 403,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72141",
+   "host": "ridb:231897",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72141",
+    "ridb_record": "ridb:231897",
+    "infra_cn": "5009.002691",
+    "rec1stop_id": "231897",
+    "distance_m": 246,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72151",
+   "host": "ridb:231898",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72151",
+    "ridb_record": "ridb:231898",
+    "infra_cn": "5028.002691",
+    "rec1stop_id": "231898",
+    "distance_m": 362,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72155",
+   "host": "ridb:233824",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72155",
+    "ridb_record": "ridb:233824",
+    "infra_cn": "5036.002691",
+    "rec1stop_id": "233824",
+    "distance_m": 439,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72159",
+   "host": "ridb:231901",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72159",
+    "ridb_record": "ridb:231901",
+    "infra_cn": "5040.002691",
+    "rec1stop_id": "231901",
+    "distance_m": 89,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72161",
+   "host": "ridb:233794",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72161",
+    "ridb_record": "ridb:233794",
+    "infra_cn": "5041.002691",
+    "rec1stop_id": "233794",
+    "distance_m": 62,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72163",
+   "host": "ridb:231910",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72163",
+    "ridb_record": "ridb:231910",
+    "infra_cn": "5042.002691",
+    "rec1stop_id": "231910",
+    "distance_m": 297,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72169",
+   "host": "ridb:231903",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72169",
+    "ridb_record": "ridb:231903",
+    "infra_cn": "5049.002691",
+    "rec1stop_id": "231903",
+    "distance_m": 330,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72173",
+   "host": "ridb:231900",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72173",
+    "ridb_record": "ridb:231900",
+    "infra_cn": "5053.002691",
+    "rec1stop_id": "231900",
+    "distance_m": 331,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72179",
+   "host": "ridb:233822",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72179",
+    "ridb_record": "ridb:233822",
+    "infra_cn": "5062.002691",
+    "rec1stop_id": "233822",
+    "distance_m": 730,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72187",
+   "host": "ridb:231906",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72187",
+    "ridb_record": "ridb:231906",
+    "infra_cn": "5084.002691",
+    "rec1stop_id": "231906",
+    "distance_m": 96,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72189",
+   "host": "ridb:233995",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72189",
+    "ridb_record": "ridb:233995",
+    "infra_cn": "5087.002691",
+    "rec1stop_id": "233995",
+    "distance_m": 81,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72191",
+   "host": "ridb:231904",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72191",
+    "ridb_record": "ridb:231904",
+    "infra_cn": "5089.002691",
+    "rec1stop_id": "231904",
+    "distance_m": 431,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72259",
+   "host": "ridb:233816",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72259",
+    "ridb_record": "ridb:233816",
+    "infra_cn": "5031.002691",
+    "rec1stop_id": "233816",
+    "distance_m": 108,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72295",
+   "host": "ridb:231905",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72295",
+    "ridb_record": "ridb:231905",
+    "infra_cn": "5093.002691",
+    "rec1stop_id": "231905",
+    "distance_m": 62,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72305",
+   "host": "ridb:231902",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72305",
+    "ridb_record": "ridb:231902",
+    "infra_cn": "5091.002691",
+    "rec1stop_id": "231902",
+    "distance_m": 1288,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:72842",
+   "host": "ridb:232272",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:72842",
+    "ridb_record": "ridb:232272",
+    "infra_cn": "5155.003091",
+    "rec1stop_id": "232272",
+    "distance_m": 522,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:73082",
+   "host": "ridb:233992",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:73082",
+    "ridb_record": "ridb:233992",
+    "infra_cn": "11332010397",
+    "rec1stop_id": "233992",
+    "distance_m": 49,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:73108",
+   "host": "ridb:233798",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:73108",
+    "ridb_record": "ridb:233798",
+    "infra_cn": "205107010602",
+    "rec1stop_id": "233798",
+    "distance_m": 316,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:73298",
+   "host": "ridb:232415",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:73298",
+    "ridb_record": "ridb:232415",
+    "infra_cn": "5205.003091",
+    "rec1stop_id": "232415",
+    "distance_m": 123,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:73454",
+   "host": "ridb:233385",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:73454",
+    "ridb_record": "ridb:233385",
+    "infra_cn": "669152010602",
+    "rec1stop_id": "233385",
+    "distance_m": 438,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:73725",
+   "host": "ridb:232180",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:73725",
+    "ridb_record": "ridb:232180",
+    "infra_cn": "5598.006951",
+    "rec1stop_id": "232180",
+    "distance_m": 80,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:73971",
+   "host": "ridb:251909",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:73971",
+    "ridb_record": "ridb:251909",
+    "infra_cn": "5543.006951",
+    "rec1stop_id": "251909",
+    "distance_m": 796,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:74421",
+   "host": "ridb:232394",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:74421",
+    "ridb_record": "ridb:232394",
+    "infra_cn": "5168.007961",
+    "rec1stop_id": "232394",
+    "distance_m": 17,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:74443",
+   "host": "ridb:232173",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:74443",
+    "ridb_record": "ridb:232173",
+    "infra_cn": "5167.007961",
+    "rec1stop_id": "232173",
+    "distance_m": 24,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:75908",
+   "host": "ridb:231893",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:75908",
+    "ridb_record": "ridb:231893",
+    "infra_cn": "5167.002531",
+    "rec1stop_id": "231893",
+    "distance_m": 216,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:76062",
+   "host": "ridb:233355",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:76062",
+    "ridb_record": "ridb:233355",
+    "infra_cn": "5046.002901",
+    "rec1stop_id": "233355",
+    "distance_m": 244,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:76110",
+   "host": "ridb:251847",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:76110",
+    "ridb_record": "ridb:251847",
+    "infra_cn": "5390.003191",
+    "rec1stop_id": "251847",
+    "distance_m": 266,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:76150",
+   "host": "ridb:234312",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:76150",
+    "ridb_record": "ridb:234312",
+    "infra_cn": "5005.002931",
+    "rec1stop_id": "234312",
+    "distance_m": 1390,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:77628",
+   "host": "ridb:232021",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:77628",
+    "ridb_record": "ridb:232021",
+    "infra_cn": "5157.003661",
+    "rec1stop_id": "232021",
+    "distance_m": 151,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:77635",
+   "host": "ridb:231953",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:77635",
+    "ridb_record": "ridb:231953",
+    "infra_cn": "5142.003661",
+    "rec1stop_id": "231953",
+    "distance_m": 198,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:77817",
+   "host": "ridb:232308",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:77817",
+    "ridb_record": "ridb:232308",
+    "infra_cn": "7295.007961",
+    "rec1stop_id": "232308",
+    "distance_m": 1,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:77824",
+   "host": "ridb:233879",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:77824",
+    "ridb_record": "ridb:233879",
+    "infra_cn": "5174.003661",
+    "rec1stop_id": "233879",
+    "distance_m": 82,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:78511",
+   "host": "ridb:233981",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:78511",
+    "ridb_record": "ridb:233981",
+    "infra_cn": "5153.003661",
+    "rec1stop_id": "233981",
+    "distance_m": 153,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:78520",
+   "host": "ridb:234172",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:78520",
+    "ridb_record": "ridb:234172",
+    "infra_cn": "5158.003661",
+    "rec1stop_id": "234172",
+    "distance_m": 1042,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:78675",
+   "host": "ridb:233974",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:78675",
+    "ridb_record": "ridb:233974",
+    "infra_cn": "5032.008191",
+    "rec1stop_id": "233974",
+    "distance_m": 421,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:78750",
+   "host": "ridb:251356",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:78750",
+    "ridb_record": "ridb:251356",
+    "infra_cn": "5002.008061",
+    "rec1stop_id": "251356",
+    "distance_m": 1164,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:78790",
+   "host": "ridb:234504",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:78790",
+    "ridb_record": "ridb:234504",
+    "infra_cn": "5003.008061",
+    "rec1stop_id": "234504",
+    "distance_m": 1854,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:79135",
+   "host": "ridb:233994",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:79135",
+    "ridb_record": "ridb:233994",
+    "infra_cn": "5952.008061",
+    "rec1stop_id": "233994",
+    "distance_m": 14,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:79618",
+   "host": "ridb:233182",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:79618",
+    "ridb_record": "ridb:233182",
+    "infra_cn": "5202.004231",
+    "rec1stop_id": "233182",
+    "distance_m": 1013,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:79664",
+   "host": "ridb:232889",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:79664",
+    "ridb_record": "ridb:232889",
+    "infra_cn": "5119.004231",
+    "rec1stop_id": "232889",
+    "distance_m": 298,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:79702",
+   "host": "ridb:232786",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:79702",
+    "ridb_record": "ridb:232786",
+    "infra_cn": "5145.004231",
+    "rec1stop_id": "232786",
+    "distance_m": 110,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:79791",
+   "host": "ridb:232822",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:79791",
+    "ridb_record": "ridb:232822",
+    "infra_cn": "5151.004231",
+    "rec1stop_id": "232822",
+    "distance_m": 171,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:79816",
+   "host": "ridb:232825",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:79816",
+    "ridb_record": "ridb:232825",
+    "infra_cn": "5152.004231",
+    "rec1stop_id": "232825",
+    "distance_m": 208,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:79870",
+   "host": "ridb:232796",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:79870",
+    "ridb_record": "ridb:232796",
+    "infra_cn": "5140.004231",
+    "rec1stop_id": "232796",
+    "distance_m": 290,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:80829",
+   "host": "ridb:232240",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:80829",
+    "ridb_record": "ridb:232240",
+    "infra_cn": "5231.003721",
+    "rec1stop_id": "232240",
+    "distance_m": 170,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:83660",
+   "host": "ridb:234599",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:83660",
+    "ridb_record": "ridb:234599",
+    "infra_cn": "5255.006121",
+    "rec1stop_id": "234599",
+    "distance_m": 3,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:83717",
+   "host": "ridb:234513",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:83717",
+    "ridb_record": "ridb:234513",
+    "infra_cn": "5192.006121",
+    "rec1stop_id": "234513",
+    "distance_m": 722,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  },
+  {
+   "absorbed": "usfs:83722",
+   "host": "ridb:234514",
+   "tier": 1,
+   "basis": "infra_cn",
+   "evidence": {
+    "usfs_record": "usfs:83722",
+    "ridb_record": "ridb:234514",
+    "infra_cn": "5159.006121",
+    "rec1stop_id": "234514",
+    "distance_m": 282,
+    "infra_keys_retrieved": "2026-12-15",
+    "infra_sites_retrieved": "2026-12-15"
+   },
+   "approved_by": "Owner decision, Tier 1 automatic merges (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-14",
+   "applied_in": "2.60.4"
+  }
+ ]
+}

@@ -36,7 +36,7 @@ function listingRow(feature, quality = DataQuality, states = []) {
   return {id:p.id,legacy_ids:(p.legacy_ids||[]).filter(id=>id!==p.id),name:p.name,states,lat,lng,m};
 }
 
-function buildSearchIndex(collections, quality = DataQuality, siteDetails = null, elevationSnapshots = [], preferredIds = null, previousHosts = null, amenitySidecars = {}, history = null) {
+function buildSearchIndex(collections, quality = DataQuality, siteDetails = null, elevationSnapshots = [], preferredIds = null, previousHosts = null, amenitySidecars = {}, history = null, declaredHosts = null) {
   if (history) History.validateHistory(history);
   // Amenity evidence is attached exactly as the map attaches it, so search and route filters match the popup.
   const attachAmenities = feature => {
@@ -70,7 +70,7 @@ function buildSearchIndex(collections, quality = DataQuality, siteDetails = null
 
   // Members of unclassified hosts stay withheld across state files.
   const withheldMembers = quality.withheldMembers ? new Set(collections.flatMap(({state, geojson}) => [...quality.withheldMembers(geojson.features.map(raw=>History.filterActiveFeature(raw,history)).filter(Boolean), {state, ...(siteDetails ? {siteDetails} : {}), ...(amenitySidecars.ridb ? {amenityDetails:amenitySidecars.ridb} : {})})])) : null;
-  const cleaned = quality.cleanAndDedupeGeoJSON({type:'FeatureCollection', features:input}, {...agencyIdentity, ...(preferredIds ? {preferredIds} : {}), ...(previousHosts ? {previousHosts} : {}), ...(siteDetails ? {siteDetails} : {}), ...(amenitySidecars.ridb ? {amenityDetails:amenitySidecars.ridb} : {}), ...(withheldMembers ? {withheldMembers} : {})});
+  const cleaned = quality.cleanAndDedupeGeoJSON({type:'FeatureCollection', features:input}, {...agencyIdentity, ...(preferredIds ? {preferredIds} : {}), ...(previousHosts ? {previousHosts} : {}), ...(siteDetails ? {siteDetails} : {}), ...(amenitySidecars.ridb ? {amenityDetails:amenitySidecars.ridb} : {}), ...(withheldMembers ? {withheldMembers} : {}), ...(declaredHosts?.size ? {declaredHosts} : {})});
   const sites = cleaned.features.map(feature => {
     quality.attachElevation(feature,elevationSnapshots);
     attachAmenities(feature);
@@ -96,6 +96,15 @@ function buildSearchIndex(collections, quality = DataQuality, siteDetails = null
     missing.delete(properties.id);
     for (const id of properties.source_ids || []) missing.delete(id);
     for (const id of properties.legacy_ids || []) missing.delete(id);
+  }
+  // A declared merge whose two listings are both published must have been applied. Anything else is a
+  // record that sits inside another listing, which the ledger does not cover, so the build stops.
+  if (declaredHosts?.size) {
+    const hostOf = new Map(sites.flatMap(site => [site.id, ...site.legacy_ids].map(id => [id, site.id])));
+    for (const [absorbed, host] of declaredHosts) {
+      if (hostOf.has(absorbed) && hostOf.has(host) && hostOf.get(absorbed) !== hostOf.get(host)) throw new Error(`Declared merge not applied: ${absorbed} is in ${hostOf.get(absorbed)}, ${host} is in ${hostOf.get(host)}`);
+      if (hostOf.has(absorbed) && hostOf.get(absorbed) === hostOf.get(host) && hostOf.get(host) !== host) throw new Error(`Declared merge elected the wrong host: ${absorbed} and ${host} are in ${hostOf.get(host)}`);
+    }
   }
   const links = [...missing].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
   sites.sort((a,b) => a.name.localeCompare(b.name, 'en') || a.id.localeCompare(b.id, 'en'));
@@ -129,6 +138,13 @@ function coordinateIndex(sites) {
     seen.add(row.id);return[row.id,key,[...new Set(row.states)].sort()];
   }).sort((a,b)=>Buffer.compare(Buffer.from(a[0],'utf8'),Buffer.from(b[0],'utf8')));
   return{version:1,sha256:crypto.createHash('sha256').update(JSON.stringify(rows),'utf8').digest('hex'),count:rows.length};
+}
+
+// The reviewed merge ledger: absorbed listing id to host listing id. See docs/RELEASE_2.60.4.md.
+function readDeclaredHosts(directory) {
+  const file = path.join(directory, 'identity-merges.json');
+  if (!fs.existsSync(file)) return null;
+  return require('./build-identity-merges.js').declaredHosts(JSON.parse(fs.readFileSync(file, 'utf8')));
 }
 
 // Canonical IDs in the committed index. Records keyed by them (reviews, saved stops) must keep resolving.
@@ -179,7 +195,7 @@ function buildFromDirectory(directory, options = {}) {
     }
     if (options.features) geojson.features = options.features([...geojson.features]);
     return {state, geojson};
-  }),DataQuality,siteDetails,readElevationSnapshots(directory),publishedIds(directory),publishedHosts(directory),amenitySidecars,history);
+  }),DataQuality,siteDetails,readElevationSnapshots(directory),publishedIds(directory),publishedHosts(directory),amenitySidecars,history,options.declaredHosts===undefined?readDeclaredHosts(directory):options.declaredHosts);
   result.source_sha256=sourceHashes;
   return result;
 }
@@ -198,7 +214,7 @@ if (require.main === module) {
     fs.renameSync(temporary, output);
     // Canonical hosts for the browser, so the map elects the same listing ids as this index.
     const hosts=path.join(directory,'identity-hosts.json');
-    fs.writeFileSync(hosts+'.tmp',JSON.stringify({...require('./build-identity-hosts.js').identityHosts(fs.readFileSync(output,'utf8')),history_sha256:result.history_sha256})+'\n');
+    fs.writeFileSync(hosts+'.tmp',JSON.stringify({...require('./build-identity-hosts.js').identityHosts(fs.readFileSync(output,'utf8'),readDeclaredHosts(directory)),history_sha256:result.history_sha256})+'\n');
     fs.renameSync(hosts+'.tmp',hosts);
     const stateIndex=path.join(directory,'index.json');
     if(fs.existsSync(stateIndex)){
@@ -223,4 +239,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = {buildSearchIndex, listingRow, buildFromDirectory, readElevationSnapshots, coordinateIndex, publishedIds, publishedHosts};
+module.exports = {buildSearchIndex, listingRow, buildFromDirectory, readDeclaredHosts, readElevationSnapshots, coordinateIndex, publishedIds, publishedHosts};

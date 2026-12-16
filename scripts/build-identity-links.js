@@ -89,7 +89,7 @@ function buildLinks({sites, records, infra}) {
   const elect = (a, b) => (rank(a.id) - rank(b.id) || byText(a.id, b.id)) <= 0 ? [a, b] : [b, a];
 
   // ---- Tier 1
-  const stats = {recreation_areas_with_key: 0, key_names_no_facility: 0, recreation_area_not_listed: 0, facility_not_listed: 0, already_one_listing: 0, linked: 0, held: 0};
+  const stats = {recreation_areas_with_key: 0, key_names_no_facility: 0, recreation_area_not_listed: 0, facility_not_listed: 0, already_one_listing: 0, linked: 0, linked_automatic: 0, linked_waiting_for_review: 0, held: 0};
   // Every listed recreation area whose key reaches a listed facility is a claim, including the ones an earlier release already joined.
   const claims = [];
   for (const rid of Object.keys(infra.keys).sort(byText)) {
@@ -134,6 +134,20 @@ function buildLinks({sites, records, infra}) {
       for (const [id, partner] of [[p.a.id, p.b.id], [p.b.id, p.a.id]]) { if (!holdsByListing.has(id)) holdsByListing.set(id, new Set()); holdsByListing.get(id).add(partner); }
       continue;
     }
+    // Automatic only when the key is the whole case: the two records head their own listings, the Forest
+    // Service listing carries nothing from an earlier join, and no source disagrees on agency, type or fee.
+    const waits = [];
+    if (p.a.id !== p.usfsRecord) waits.push(`rests on an earlier join: ${p.usfsRecord} is a member of ${p.a.id}`);
+    if (p.b.id !== p.ridbRecord) waits.push(`rests on an earlier join: ${p.ridbRecord} is a member of ${p.b.id}`);
+    if (p.a.id === p.usfsRecord && (p.a.legacy_ids || []).length) waits.push(`${p.a.id} carries members from an earlier join: ${[...p.a.legacy_ids].sort(byText).join(' ')}`);
+    const other = [...new Set([p.a, p.b].flatMap(site => members(site).map(id => ({id, ...agencyOf(id, records.get(id)?.properties)}))).filter(r => r.agency && r.agency !== 'usfs').map(r => `${r.id}: ${r.stated}`))];
+    if (other.length) waits.push(`a member names another agency or operator: ${other.sort(byText).join(' ; ')}`);
+    const [ta, tb, fa, fb] = [p.a.m?.t, p.b.m?.t, p.a.m?.f, p.b.m?.f];
+    if (ta && tb && ta !== 'unknown' && tb !== 'unknown' && ta !== tb) waits.push(`type ${ta} against ${tb}`);
+    if (['free', 'paid'].includes(fa) && ['free', 'paid'].includes(fb) && fa !== fb) waits.push(`fee ${fa} against ${fb}`);
+    row.automatic = waits.length === 0;
+    if (waits.length) row.not_automatic_reasons = waits;
+    stats[waits.length ? 'linked_waiting_for_review' : 'linked_automatic']++;
     tier1.push(row); stats.linked++;
     tier1Partner.set(p.a.id, p.b.id); tier1Partner.set(p.b.id, p.a.id);
   }
@@ -238,7 +252,7 @@ function buildFromRepository(root = ROOT) {
   const links = {version: 1,
     note: 'Proposed links only. Nothing reads this file to build the catalogue. Tier 1 links are applied in a later release through data/campsites/identity-merges.json.',
     inputs: {search_index_sha256: sha256(indexText), usfs_infra_keys_sha256: sha256(infraText), infra_keys_retrieved: infra.source.retrieved, infra_sites_retrieved: infra.site_source.retrieved},
-    rule: {tier1: 'usfs recreation area infra_cn equals INFRA site_cn whose rec1stop_id is the Recreation.gov facility; records within 2000 m; one recreation area, one INFRA site, one facility, counted over every listed claim including earlier joins; the two records have coordinates of their own; the two listings carry one Recreation.gov facility between them; no BLM point',
+    rule: {tier1: 'usfs recreation area infra_cn equals INFRA site_cn whose rec1stop_id is the Recreation.gov facility; records within 2000 m; one recreation area, one INFRA site, one facility, counted over every listed claim including earlier joins; the two records have coordinates of their own; the two listings carry one Recreation.gov facility between them; no BLM point. automatic: the two records head their own listings, the Forest Service listing has no earlier members, and no member disagrees on agency, type or fee',
       host_precedence: PRECEDENCE},
     stats: result.stats, tier1: result.tier1, held: result.held};
   return {links: JSON.stringify(links, null, 1) + '\n', queue: csv(result.queue), result};

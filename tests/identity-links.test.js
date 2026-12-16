@@ -243,10 +243,15 @@ test('the saved links and queue match the saved catalogue', () => {
   const linksText = fs.readFileSync(path.join(root, 'docs/identity/tier1-links.json'), 'utf8'), links = JSON.parse(linksText);
   const queueText = fs.readFileSync(path.join(root, 'docs/identity/review-queue-2.60.0.csv'), 'utf8');
   const indexText = fs.readFileSync(path.join(root, 'data/campsites/search-index.json'), 'utf8'), index = JSON.parse(indexText);
-  const one = links.tier1.find(row => row.usfs_record === 'usfs:33452');
-  assert.deepEqual([one.ridb_record, one.host, one.absorbed, one.evidence.infra_cn], ['ridb:232156', 'ridb:232156', 'usfs:33452', '9391.001191']);
+  // One Mile was a Tier 1 link in 2.60.3. The ledger applied it in 2.60.4, so the two records are one listing
+  // and the link is no longer proposed.
+  assert.equal(links.tier1.find(row => row.usfs_record === 'usfs:33452'), undefined);
+  assert.deepEqual(index.sites.find(row => row.id === 'ridb:232156').legacy_ids, ['usfs:33452']);
   assert.ok(!linksText.includes('blm-site:') && !queueText.includes('blm-site:'));
-  for (const pair of ['osm:way:335221812,ridb:232156,', 'osm:way:335221812,usfs:33452,', 'osm:way:369742932,ridb:234055,']) assert.ok(queueText.includes('\n' + pair), pair);
+  // The OpenStreetMap element and Stevens Creek still wait for a person.
+  for (const pair of ['osm:way:335221812,ridb:232156,', 'osm:way:369742932,ridb:234055,']) assert.ok(queueText.includes('\n' + pair), pair);
+  // Nothing left to propose is automatic: every automatic link is in the ledger.
+  assert.ok(links.tier1.every(row => row.automatic === false && row.not_automatic_reasons.length));
   // Each link names two different listings, once.
   const used = links.tier1.flatMap(row => [row.host, row.absorbed]);
   assert.equal(new Set(used).size, used.length);
