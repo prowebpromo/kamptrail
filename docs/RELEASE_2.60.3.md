@@ -25,7 +25,7 @@ Guards. A proposed link is held when any of these is true:
 - The two records are more than 2,000 m apart (50 held).
 - One INFRA site is named by more than one listed recreation area (4), or one facility by more than one (24).
 - A listing appears in more than one proposed link (24).
-- The two listings carry two different Recreation.gov facilities between them (2).
+- The two listings carry two different Recreation.gov facilities between them (3).
 - Either listing hosts a BLM point (0).
 
 Some held links have more than one reason. Proposed hosts follow the plan's order: Recreation.gov, Forest Service, BLM, OpenStreetMap.
