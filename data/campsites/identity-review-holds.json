@@ -99,6 +99,41 @@
    ],
    "recorded_by": "Claude, on the owner's instruction of 2026-12-16",
    "recorded_on": "2026-12-16"
+  },
+  {
+   "usfs_record": "usfs:60831",
+   "ridb_record": "ridb:232774",
+   "names": [
+    "Rattin Campground",
+    "RATTIN"
+   ],
+   "reason": "The facilities match, but the merge would keep the Recreation.gov point and drop the Forest Service point that sits by the campsites. Held until the loss of the better point is addressed.",
+   "evidence": [
+    "Codex measured the retained Recreation.gov point at 1,847 to 1,998 m from six visitor sites, against 60 to 95 m from the Forest Service point",
+    "Stored points are 1,909 m apart",
+    "Recreation.gov states both that the south bridge reopened and that it is out. Bridge status is unresolved and is not asserted here",
+    "https://www.fs.usda.gov/r01/custergallatin/recreation/rattin-campground",
+    "https://www.recreation.gov/camping/campgrounds/232774"
+   ],
+   "recorded_by": "Claude, on Codex's addendum to round 1 of PR #245",
+   "recorded_on": "2026-12-16"
+  },
+  {
+   "usfs_record": "usfs:65218",
+   "ridb_record": "ridb:232367",
+   "names": [
+    "Crags Campground",
+    "CRAGS CAMPGROUND"
+   ],
+   "reason": "The facilities match, but the merge would keep the Recreation.gov point and drop the Forest Service point that sits nearer the campsites. Held until the loss of the better point is addressed.",
+   "evidence": [
+    "Codex measured the retained Recreation.gov point at 1,337 to 1,590 m from 22 family and group sites, against 407 to 534 m from the Forest Service point",
+    "Stored points are 1,861 m apart",
+    "https://www.fs.usda.gov/r04/humboldt-toiyabe/recreation/crags-campground",
+    "https://www.recreation.gov/camping/campgrounds/232367"
+   ],
+   "recorded_by": "Claude, on Codex's addendum to round 1 of PR #245",
+   "recorded_on": "2026-12-16"
   }
  ],
  "host_retirements": []

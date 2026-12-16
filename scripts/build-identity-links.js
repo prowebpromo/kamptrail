@@ -15,7 +15,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const ROOT = path.resolve(__dirname, '..');
-const TIER1_MAX_METERS = 2000, TIER2_MAX_METERS = 1000, THIRD_PARTY_METERS = 5000;
+const AUTOMATIC_MAX_METERS = 500, TIER1_MAX_METERS = 2000, TIER2_MAX_METERS = 1000, THIRD_PARTY_METERS = 5000;
 const PRECEDENCE = ['ridb', 'usfs', 'blm-area', 'blm-facility', 'osm'];
 const prefix = id => String(id).split(':')[0];
 const rank = id => { const at = PRECEDENCE.indexOf(prefix(id)); return at < 0 ? PRECEDENCE.length : at; };
@@ -180,6 +180,10 @@ function buildLinks({sites, records, infra, reviewHolds = []}) {
     if (!sameName(usfsName, ridbName)) waits.push(`names differ: Forest Service "${usfsName}" against Recreation.gov "${ridbName}"`);
     if (!sameName(usfsName, siteName) && !sameName(usfsName, publicName)) waits.push(`the linked INFRA site is named "${siteName}"${publicName && publicName !== siteName ? ` and "${publicName}"` : ''}, not "${usfsName}"`);
     else if (siteName && publicName && !nameContains(siteName, publicName)) waits.push(`the linked INFRA site has two names: "${siteName}" and "${publicName}"`);
+    // The merged listing keeps the host's point and drops the member's. Beyond 500 m a person checks which point
+    // serves visitors first: at Rattin and Crags the Forest Service point sat by the campsites and the
+    // Recreation.gov point more than a kilometre away.
+    if (distance !== null && distance > AUTOMATIC_MAX_METERS) waits.push(`the Forest Service point is ${Math.round(distance)} m from the Recreation.gov point, and merging would drop it`);
     // The merged listing keeps the host's point. When another listing sits on exactly that point (two group
     // campgrounds published at one Recreation.gov coordinate), merging would send both to the same place and
     // drop the Forest Service's distinct points. A person decides those.
@@ -299,7 +303,7 @@ function buildFromRepository(root = ROOT) {
   const links = {version: 1,
     note: 'Proposed links only. Nothing reads this file to build the catalogue. Tier 1 links are applied in a later release through data/campsites/identity-merges.json.',
     inputs: {search_index_sha256: sha256(indexText), usfs_infra_keys_sha256: sha256(infraText), review_holds_sha256: holdsText ? sha256(holdsText) : null, infra_keys_retrieved: infra.source.retrieved, infra_sites_retrieved: infra.site_source.retrieved},
-    rule: {tier1: 'usfs recreation area infra_cn equals INFRA site_cn whose rec1stop_id is the Recreation.gov facility; records within 2000 m; one recreation area, one INFRA site, one facility, counted over every listed claim including earlier joins; the two records have coordinates of their own; the two listings carry one Recreation.gov facility between them; no BLM point. automatic: no review hold, no separately mapped site with the name of the recreation area, the Forest Service, Recreation.gov and INFRA names agree, neither listing shares its exact point with a third listing, the two records head their own listings, the Forest Service listing has no earlier members, and no member disagrees on agency, type or fee',
+    rule: {tier1: 'usfs recreation area infra_cn equals INFRA site_cn whose rec1stop_id is the Recreation.gov facility; records within 2000 m; one recreation area, one INFRA site, one facility, counted over every listed claim including earlier joins; the two records have coordinates of their own; the two listings carry one Recreation.gov facility between them; no BLM point. automatic: no review hold, no separately mapped site with the name of the recreation area, the Forest Service, Recreation.gov and INFRA names agree, neither listing shares its exact point with a third listing, the two points are within 500 m, the two records head their own listings, the Forest Service listing has no earlier members, and no member disagrees on agency, type or fee',
       host_precedence: PRECEDENCE},
     stats: result.stats, tier1: result.tier1, held: result.held};
   return {links: JSON.stringify(links, null, 1) + '\n', queue: csv(result.queue), result};
