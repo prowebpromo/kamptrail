@@ -67,8 +67,16 @@ A `blm-site:` listing is never linked, never a candidate and never counted as a 
 - The agency test reads operator wording. An operator it cannot place is compared as its own text.
 - No link has been checked against a Forest Service or Recreation.gov page by a person.
 
-## Queued UI work, not in this release
-From the engineering handoff after the guided audit of 2.60.2 (2026-12-15). These keep their own release after 2.60.5 and take no release number from the duplicate work.
-1. Make the drive estimate readable: the trailhead name once, straight-line and road distance kept apart, the gap between the pin and the routed start stated, and "Showing 20 of 63" beside Show more campgrounds.
-2. Crowded trail selections: keep the 18 px and 26 px hit targets, record candidates and distances at the click, and test a choice of names for ambiguous taps.
-3. Discovery and real hikes: test a visible "Start with trails" entry, and pilot a small set of verified routes.
+## Hartman Rocks coverage
+Codex verified all 41 Hartman Rocks records in the BLM national layer against the import and the live catalogue on 2026-12-15: ids, names and coordinates. None was quarantined or consolidated. BLM's own sources disagree on the count (41 in the national layer, 50 on the visitor page, 56 unique symbols on the recreation map), and Gunnison Trails lists 53. The difference is upstream. Every distinct BLM point stays its own listing. No campsite is inferred and no point is consolidated by proximity. Eight map locations 0.8 to 3.1 km from the nearest national record are unverified. No pin is added before the Gunnison Field Office confirms them.
+
+## Logged for later, not in this release
+Owner direction, 2026-12-15. These follow 2.60.5 and take no release number from the duplicate work. 2.60.4 and 2.60.5 stay separate releases.
+1. Drive-distance presentation. Confirmed live by Codex: Hartman site 16 to Bambi's Trailhead reads 1.3 straight-line miles beside a 48 minute drive. Show the trailhead name once, keep straight-line and road distance apart, state the gap between the pin and the routed start, and add "Showing 20 of 63" beside Show more campgrounds.
+2. Dated approach-road and turnaround evidence, extending the existing camper-reported approach filter.
+3. Direct district alert and availability links, for checking before travel.
+4. Shareable trip URL and QR code.
+5. Crowded trail selections: keep the 18 px and 26 px hit targets, record candidates and distances at the click, and test a choice of names for ambiguous taps.
+6. Discovery and real hikes: test a visible "Start with trails" entry, and pilot a small set of verified routes.
+
+Future candidates, not scheduled: automatic cloud sync, and dimension-aware offline routing. No RV-safe routing is promised without validated coverage.
