@@ -212,12 +212,23 @@ test('the saved ledger, index and host map agree, and each merged group is one f
   const rows = new Map(index.sites.map(site => [site.id, site]));
   assert.ok(ledger.merges.length >= 1);
   for (const row of ledger.merges) {
-    assert.equal(row.tier, 1);
-    assert.match(row.absorbed, /^usfs:[1-9][0-9]*$/); assert.match(row.host, /^ridb:[1-9][0-9]*$/);
-    assert.deepEqual([row.evidence.usfs_record, row.evidence.ridb_record], [row.absorbed, row.host]);
-    assert.equal('ridb:' + row.evidence.rec1stop_id, row.host);
-    assert.ok(row.evidence.infra_cn && row.evidence.distance_m <= 2000);
-    assert.ok(row.evidence.distance_m <= 500, row.absorbed + ' was applied beyond the 500 m automatic limit');
+    if (row.tier === 1) {
+      assert.match(row.absorbed, /^usfs:[1-9][0-9]*$/); assert.match(row.host, /^ridb:[1-9][0-9]*$/);
+      assert.deepEqual([row.evidence.usfs_record, row.evidence.ridb_record], [row.absorbed, row.host]);
+      assert.equal('ridb:' + row.evidence.rec1stop_id, row.host);
+      assert.ok(row.evidence.infra_cn);
+    } else {
+      // Tier 2: an OpenStreetMap listing into an agency listing, on the element's own Forest Service link.
+      assert.equal(row.tier, 2);
+      assert.match(row.absorbed, /^osm:(node|way|relation):\d+$/); assert.match(row.host, /^(ridb|usfs):[1-9][0-9]*$/);
+      assert.equal(row.evidence.osm_record, row.absorbed);
+      assert.ok(row.evidence.recreation_area === row.host || ledger.merges.some(other => other.tier === 1 && other.absorbed === row.evidence.recreation_area && other.host === row.host));
+      assert.match(row.evidence.website, /fs\.usda\.gov\//);
+      assert.ok(row.evidence.website.includes(row.evidence.recreation_area.slice(5)));
+      assert.equal(row.evidence.five_tests, 'passes the five tests');
+      assert.match(row.approved_by, /^Claude, under the owner decision of 2026-12-14/);
+    }
+    assert.ok(row.evidence.distance_m <= 500, row.absorbed + ' was applied beyond the 500 m limit');
     const host = rows.get(row.host);
     // Applied where both listings are published. A record that has left its source is simply absent.
     if (!host || !rows.has(row.absorbed) && !host.legacy_ids.includes(row.absorbed)) continue;
@@ -226,17 +237,21 @@ test('the saved ledger, index and host map agree, and each merged group is one f
     assert.equal(hosts.merges[row.absorbed], row.host);
     // One Recreation.gov facility per merged group, and no BLM point.
     const members = [host.id, ...host.legacy_ids];
-    assert.equal(members.filter(id => id.startsWith('ridb:')).length, 1, host.id);
+    assert.ok(members.filter(id => id.startsWith('ridb:')).length <= 1, host.id);
+    if (row.tier === 1) assert.equal(members.filter(id => id.startsWith('ridb:')).length, 1, host.id);
     assert.ok(!members.some(id => id.startsWith('blm-site:')));
   }
   assert.deepEqual([...readDeclaredHosts(dir)].length, ledger.merges.length);
   if (snapshot) {
     const one = rows.get('ridb:232156');
-    assert.deepEqual([one.legacy_ids, one.name, one.m.t, one.m.o], [['usfs:33452'], 'ONE MILE', 'established', undefined]);
-    // The OpenStreetMap element and Stevens Creek are untouched: they wait for a person.
-    assert.ok(rows.has('osm:way:335221812') && rows.has('ridb:234055') && rows.has('osm:way:369742932'));
-    // No merged host took an open status from its member: the compact row keeps the host's own, or none.
-    assert.equal(ledger.merges.length, 128);
+    // One Mile is one card: the Forest Service record by Tier 1 (2.60.4), the OpenStreetMap element by Tier 2 (2.60.5).
+    assert.deepEqual([one.legacy_ids, one.name, one.m.t, one.m.o, one.states], [['osm:way:335221812', 'usfs:33452'], 'ONE MILE', 'established', undefined, ['CO']]);
+    assert.ok(!rows.has('osm:way:335221812'));
+    // Stevens Creek has no evidence beyond name and distance and stays two listings.
+    assert.ok(rows.has('ridb:234055') && rows.has('osm:way:369742932'));
+    assert.deepEqual([ledger.merges.filter(row => row.tier === 1).length, ledger.merges.filter(row => row.tier === 2).length], [128, 97]);
+    // A border element lends no state: Au Train Lake stays in Michigan only.
+    assert.deepEqual(rows.get('usfs:13283').states, ['MI']);
   }
   // The old link resolves through the host map exactly as the browser reads it, apart from the listing rows.
   const options = DQ.identityOptions(hosts);
@@ -312,22 +327,22 @@ test('finding 3: a donor that moved or now conflicts lends nothing, and the buil
   moved.geometry.coordinates = [-110, 40];
   Object.assign(moved.properties, {fee_status: 'free', fee_text: 'Free camping', open_status: 'Open', cost: 0});
   for (const order of [[host, moved], [moved, host]]) {
-    assert.throws(() => build(order), /Declared merge needs review before publication: usfs:33452 into ridb:232156 \(the records are 312467 m apart\)/);
+    assert.throws(() => build(order), /Declared merge needs review before publication: usfs:33452 into ridb:232156 \(the records are 31246[67]\.\d m apart, over the 500 m limit\)/);
     // The browser applies the same guard: the ids stay together, so the old link still resolves, and no fact is taken.
     const features = hostOf(order);
     assert.deepEqual(shape(features), [['ridb:232156', ['usfs:33452']]]);
     const p = features[0].properties;
     assert.deepEqual([p.fee_status, p.open_status ?? null, features[0].geometry.coordinates], ['unknown', null, [-106.7591667, 38.7272222]]);
-    assert.deepEqual(p.declared_review, [{source_record_id: 'usfs:33452', reasons: ['the records are 312467 m apart']}]);
+    assert.deepEqual(p.declared_review.map(row => [row.source_record_id, row.reasons.map(text => text.replace(/\d+\.\d m/, 'N m'))]), [['usfs:33452', ['the records are N m apart, over the 500 m limit']]]);
   }
   const check2 = (change, reason) => {
     const a = DQ.normalizeFeature(real(ONE[0]), {state: 'CO'}), b = DQ.normalizeFeature(real(ONE[1]), {state: 'CO'});
     change(a, b);
-    assert.deepEqual(DQ.declaredFaults(a, b).map(text => text.replace(/\d+ m/, 'N m')), reason);
+    assert.deepEqual(DQ.declaredFaults(a, b).map(text => text.replace(/\d+\.\d m/, 'N m')), reason);
   };
   check2(() => {}, []);
   check2((a, b) => { b.geometry.coordinates = [0, 0]; }, ['a record has no valid point']);
-  check2((a, b) => { b.geometry.coordinates = [-106.7591667, 38.7460]; }, ['the records are N m apart']);
+  check2((a, b) => { b.geometry.coordinates = [-106.7591667, 38.7460]; }, ['the records are N m apart, over the 500 m limit']);
   check2((a, b) => { b.geometry = null; }, ['a record has no valid point']);
   check2((a, b) => { b.properties.type = 'dispersed'; }, ['type established against dispersed']);
   check2((a, b) => { a.properties.fee_status = 'free'; b.properties.fee_status = 'paid'; }, ['fee free against paid']);
@@ -432,11 +447,11 @@ test('refresh: 500 m is accepted and just over needs review, in either order', (
   const placed = metres => { const rows = four(); at(rows[1], rows[0].geometry.coordinates); north(rows[1], metres); return rows; };
   for (const rows of orders(placed(499))) assert.equal(buildTwo(rows).sites.length, 2);
   assert.equal(separation(placed(499)), 0);
-  for (const rows of orders(placed(502))) assert.throws(() => buildTwo(rows), /usfs:12640 into ridb:231866 \(the records are 50[0-9] m apart\)/);
+  for (const rows of orders(placed(502))) assert.throws(() => buildTwo(rows), /usfs:12640 into ridb:231866 \(the records are 50[0-9]\.\d m apart, over the 500 m limit\)/);
   // Codex's two single-change cases: +0.0085 degrees of latitude on the host alone (about 945 m) is now refused.
   const shifted = four();
   at(shifted[0], [shifted[0].geometry.coordinates[0], shifted[0].geometry.coordinates[1] + 0.0085]);
-  for (const rows of orders(shifted)) assert.throws(() => buildTwo(rows), /usfs:12640 into ridb:231866 \(the records are \d{3,4} m apart\)/);
+  for (const rows of orders(shifted)) assert.throws(() => buildTwo(rows), /usfs:12640 into ridb:231866 \(the records are \d{3,4}\.\d m apart, over the 500 m limit\)/);
   // No pair in the saved ledger is near the limit by accident: every one is inside it today.
   for (const row of Merges.validate(read('identity-merges.json')).merges) assert.ok(row.evidence.distance_m <= 500);
   assert.throws(() => Merges.validate({version: 1, merges: [entry('usfs:2', 'ridb:1', {evidence: {...entry('usfs:2', 'ridb:1').evidence, distance_m: 501}})]}), /500 m automatic limit/);

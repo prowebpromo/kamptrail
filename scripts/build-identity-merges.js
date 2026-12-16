@@ -14,6 +14,7 @@ const ROOT = path.resolve(__dirname, '..');
 const LEDGER = path.join(ROOT, 'data', 'campsites', 'identity-merges.json');
 const LINKS = path.join(ROOT, 'docs', 'identity', 'tier1-links.json');
 const HOLDS = path.join(ROOT, 'data', 'campsites', 'identity-review-holds.json');
+const DECISIONS = path.join(ROOT, 'docs', 'identity', 'tier2-decisions.json');
 const ID = id => typeof id === 'string' && id.length > 0 && id.length <= 200 && !/[\x00-\x20\x7f]/.test(id);
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -37,9 +38,29 @@ function tier1Evidence(row) {
   return null;
 }
 
+// Tier 2 evidence (2.60.5): a decided pair of an OpenStreetMap listing and an agency listing. The element's own
+// fs.usda.gov link names the recreation area, and that recreation area is the host or the host's Tier 1 member.
+function tier2Evidence(row, tier1Members) {
+  const e = row.evidence;
+  if (!e || typeof e !== 'object' || Array.isArray(e)) return 'no evidence';
+  if (row.basis !== 'osm_website_names_recreation_area') return 'unknown basis';
+  if (!/^osm:(node|way|relation):[1-9][0-9]{0,18}$/.test(row.absorbed) || !/^(ridb|usfs):[1-9][0-9]{0,11}$/.test(row.host)) return 'a Tier 2 merge joins an OpenStreetMap listing to a Recreation.gov or Forest Service listing';
+  if (e.osm_record !== row.absorbed || e.absorbed !== row.absorbed || e.host !== row.host) return 'the evidence names other records than the entry';
+  if (typeof e.recreation_area !== 'string' || !/^usfs:[1-9][0-9]{0,9}$/.test(e.recreation_area)) return 'no recreation area';
+  if (e.recreation_area !== row.host && tier1Members.get(e.recreation_area) !== row.host) return 'the recreation area is neither the host nor its Tier 1 ledger member';
+  let url;
+  try { url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(String(e.website)) ? e.website : 'https://' + e.website); } catch { return 'no readable website'; }
+  const host = url.hostname.toLowerCase();
+  if (!(host === 'fs.usda.gov' || host.endsWith('.fs.usda.gov')) || !new RegExp('(^|[?&/=])' + e.recreation_area.slice(5) + '(\\D|$)').test(url.pathname + url.search)) return 'the website is not the Forest Service page for that recreation area';
+  if (!Number.isFinite(e.distance_m) || e.distance_m < 0 || e.distance_m > 500) return 'no distance inside the 500 m limit';
+  if (!Array.isArray(row.reasons) || !row.reasons.length) return 'no decision reasons';
+  return null;
+}
+
 function validate(ledger) {
   if (!ledger || ledger.version !== 1 || !Array.isArray(ledger.merges)) throw new Error('Invalid merge ledger');
   const absorbed = new Set(), hosts = new Set();
+  const tier1Members = new Map(ledger.merges.filter(row => row?.tier === 1).map(row => [row.absorbed, row.host]));
   for (const row of ledger.merges) {
     if (!ID(row?.absorbed) || !ID(row?.host) || row.absorbed === row.host) throw new Error('Invalid merge ledger entry');
     if (row.absorbed.startsWith('blm-site:') || row.host.startsWith('blm-site:')) throw new Error(`A BLM point is never merged: ${row.absorbed} ${row.host}`);
@@ -47,8 +68,7 @@ function validate(ledger) {
     if (!meaningful(row.approved_by) || !realDate(row.approved_on)) throw new Error(`No approval recorded for ${row.absorbed}`);
     if (typeof row.applied_in !== 'string' || !RELEASE.test(row.applied_in)) throw new Error(`No release recorded for ${row.absorbed}`);
     if (!row.evidence || typeof row.evidence !== 'object' || Array.isArray(row.evidence) || !Object.keys(row.evidence).length) throw new Error(`No evidence recorded for ${row.absorbed}`);
-    // Tier 2 evidence is defined with the release that first applies a Tier 2 decision. Until then none is accepted.
-    const fault = row.tier === 1 ? tier1Evidence(row) : 'Tier 2 entries are not accepted yet';
+    const fault = row.tier === 1 ? tier1Evidence(row) : tier2Evidence(row, tier1Members);
     if (fault) throw new Error(`Evidence for ${row.absorbed}: ${fault}`);
     if (absorbed.has(row.absorbed)) throw new Error(`${row.absorbed} is absorbed twice`);
     absorbed.add(row.absorbed); hosts.add(row.host);
@@ -112,20 +132,40 @@ function extend(ledger, links, release, holds = null) {
   return {ledger: refuseHeld(validate({version: 1, note: ledger.note, merges}), holds), added};
 }
 
+// Adds Tier 2 decisions marked merge. Existing entries are kept exactly as they are. A listing already in the
+// ledger as absorbed, or a host that would be absorbed, is skipped: no chain is ever written.
+function extendTier2(ledger, decisions, release, holds = null) {
+  if (!RELEASE.test(release || '')) throw new Error('No release named');
+  const merges = [...validate(ledger).merges], absorbed = new Set(merges.map(row => row.absorbed)), hosts = new Set(merges.map(row => row.host)), held = new Set((holds?.holds || []).flatMap(row => [row.usfs_record, row.ridb_record]));
+  const added = [];
+  for (const decision of [...decisions].sort((a, b) => byText(a.first + '|' + a.second, b.first + '|' + b.second))) {
+    if (decision.decision !== 'merge' || !decision.evidence) continue;
+    const e = decision.evidence;
+    if (absorbed.has(e.absorbed) || hosts.has(e.absorbed) || absorbed.has(e.host) || held.has(e.host) || held.has(e.recreation_area)) continue;
+    const entry = {absorbed: e.absorbed, host: e.host, tier: 2, basis: 'osm_website_names_recreation_area',
+      evidence: {osm_record: e.osm_record, website: e.website, recreation_area: e.recreation_area, recreation_area_is: e.recreation_area_is, host: e.host, absorbed: e.absorbed, distance_m: e.distance_m, names: decision.names, five_tests: decision.five_tests},
+      reasons: decision.reasons, approved_by: decision.decided_by, approved_on: decision.decided_on, applied_in: release};
+    merges.push(entry); added.push(entry); absorbed.add(e.absorbed); hosts.add(e.host);
+  }
+  merges.sort((a, b) => byText(a.absorbed, b.absorbed));
+  return {ledger: refuseHeld(validate({version: 1, note: ledger.note, merges}), holds), added};
+}
+
 const EMPTY = {version: 1, note: 'Reviewed merges. An entry is never removed or rewritten. A BLM point is never merged.', merges: []};
 
 if (require.main === module) {
-  const release = process.argv[2];
-  if (!RELEASE.test(release || '')) { console.error('Usage: build-identity-merges.js <release> [released-ledger.json]'); process.exit(2); }
+  // build-identity-merges.js <release> tier1|tier2 [released-ledger.json]
+  const [release, tier, releasedPath] = process.argv.slice(2);
+  if (!RELEASE.test(release || '') || !['tier1', 'tier2'].includes(tier)) { console.error('Usage: build-identity-merges.js <release> tier1|tier2 [released-ledger.json]'); process.exit(2); }
   const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
   const current = fs.existsSync(LEDGER) ? read(LEDGER) : EMPTY;
   const holds = fs.existsSync(HOLDS) ? validateHolds(read(HOLDS)) : null;
-  const {ledger, added} = extend(current, read(LINKS), release, holds);
+  const {ledger, added} = tier === 'tier1' ? extend(current, read(LINKS), release, holds) : extendTier2(current, read(DECISIONS).decisions, release, holds);
   // With the ledger of the last release given, no released entry may differ.
-  if (process.argv[3]) immutable(read(process.argv[3]), ledger);
+  if (releasedPath) immutable(read(releasedPath), ledger);
   fs.writeFileSync(LEDGER + '.tmp', JSON.stringify(ledger, null, 1) + '\n');
   fs.renameSync(LEDGER + '.tmp', LEDGER);
   console.log(`Merge ledger: ${ledger.merges.length} entries, ${added.length} added.`);
 }
 
-module.exports = {validate, validateHolds, refuseHeld, immutable, declaredHosts, extend, realDate, EMPTY};
+module.exports = {validate, validateHolds, refuseHeld, immutable, declaredHosts, extend, extendTier2, realDate, EMPTY};
