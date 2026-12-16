@@ -1,6 +1,6 @@
 {
   "generated": "2026-11-29T14:29:02.076Z",
-  "total_sites": 45225,
+  "total_sites": 45228,
   "states": [
     {
       "state": "AK",
@@ -20,7 +20,7 @@
     },
     {
       "state": "CA",
-      "count": 4289
+      "count": 4290
     },
     {
       "state": "CO",
@@ -148,7 +148,7 @@
     },
     {
       "state": "OR",
-      "count": 2996
+      "count": 2997
     },
     {
       "state": "PA",
@@ -188,7 +188,7 @@
     },
     {
       "state": "WA",
-      "count": 2368
+      "count": 2369
     },
     {
       "state": "WI",

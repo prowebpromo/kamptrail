@@ -283,34 +283,6 @@
    "applied_in": "2.60.5"
   },
   {
-   "absorbed": "osm:node:3430546635",
-   "host": "usfs:71304",
-   "tier": 2,
-   "basis": "osm_website_names_recreation_area",
-   "evidence": {
-    "osm_record": "osm:node:3430546635",
-    "website": "https://www.fs.usda.gov/recarea/modoc/recarea/?recid=71304",
-    "recreation_area": "usfs:71304",
-    "recreation_area_is": "the head of the host listing",
-    "host": "usfs:71304",
-    "absorbed": "osm:node:3430546635",
-    "distance_m": 27,
-    "names": [
-     "Red Tail Rim Trail South Trailhead/Campground",
-     "Red Tail Rim Trail South Trailhead"
-    ],
-    "five_tests": "passes the five tests"
-   },
-   "reasons": [
-    "passes the five tests",
-    "osm:node:3430546635 links to the Forest Service page for recreation area 71304, which is the head of the host listing",
-    "the two points are 27 m apart"
-   ],
-   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
-   "approved_on": "2026-12-16",
-   "applied_in": "2.60.5"
-  },
-  {
    "absorbed": "osm:node:6760408016",
    "host": "usfs:31960",
    "tier": 2,
@@ -2657,34 +2629,6 @@
     "passes the five tests",
     "osm:way:963794929 links to the Forest Service page for recreation area 79829, which is the head of the host listing",
     "the two points are 450 m apart"
-   ],
-   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
-   "approved_on": "2026-12-16",
-   "applied_in": "2.60.5"
-  },
-  {
-   "absorbed": "osm:way:980370706",
-   "host": "usfs:31682",
-   "tier": 2,
-   "basis": "osm_website_names_recreation_area",
-   "evidence": {
-    "osm_record": "osm:way:980370706",
-    "website": "https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31682",
-    "recreation_area": "usfs:31682",
-    "recreation_area_is": "the head of the host listing",
-    "host": "usfs:31682",
-    "absorbed": "osm:way:980370706",
-    "distance_m": 49,
-    "names": [
-     "Twin Falls Campground",
-     "Campground: Twin Falls"
-    ],
-    "five_tests": "passes the five tests"
-   },
-   "reasons": [
-    "passes the five tests",
-    "osm:way:980370706 links to the Forest Service page for recreation area 31682, which is the head of the host listing",
-    "the two points are 49 m apart"
    ],
    "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
    "approved_on": "2026-12-16",

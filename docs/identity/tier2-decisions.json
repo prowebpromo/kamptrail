@@ -1,10 +1,10 @@
 {
  "version": 1,
- "rule": "merge only when the pair passes the five tests, an OpenStreetMap element's own fs.usda.gov website names the recreation area that heads the agency listing or is its Tier 1 ledger member, the OpenStreetMap listing is a single record, the agency listing is headed by a Recreation.gov or Forest Service record, the two points are within 500 m, neither listing shares its exact point with a third listing, neither listing is in a waiting or held Tier 1 link or under a review hold, and no BLM point is involved. A failed test keeps the pair separate. Anything else is pending.",
+ "rule": "merge only when the pair passes the five tests, an OpenStreetMap element's own fs.usda.gov website names the recreation area that heads the agency listing or is its Tier 1 ledger member, the OpenStreetMap listing is a single record, the agency listing is headed by a Recreation.gov or Forest Service record, the two points are within 500 m, neither listing shares its exact point with a third listing, neither listing is in a waiting or held Tier 1 link or under a review hold, and no BLM point is involved. A failed test keeps the pair separate. Anything else is pending. A pair that a review has deferred is pending whatever the rule says.",
  "counts": {
   "keep_separate": 349,
-  "pending": 727,
-  "merge": 97
+  "pending": 729,
+  "merge": 95
  },
  "decisions": [
   {
@@ -5368,33 +5368,60 @@
    "five_tests": "passes the five tests",
    "tests_failed": "",
    "evidence_beyond_name_and_distance": "osm:node:3430546635 website names recid 71304 ; both name usfs",
-   "decision": "merge",
+   "decision": "pending",
    "reasons": [
-    "passes the five tests",
-    "osm:node:3430546635 links to the Forest Service page for recreation area 71304, which is the head of the host listing",
-    "the two points are 27 m apart"
+    "deferred by review on 2026-12-16: The Forest Service south page describes trail staging and points to Ash Creek for camping, while the older agency feed says Campground Camping. Whether overnight use is permitted at this trailhead is unconfirmed, so the two ids stay separate."
    ],
-   "evidence": {
-    "osm_record": "osm:node:3430546635",
-    "website": "https://www.fs.usda.gov/recarea/modoc/recarea/?recid=71304",
-    "recreation_area": "usfs:71304",
-    "recreation_area_is": "the head of the host listing",
-    "host": "usfs:71304",
-    "absorbed": "osm:node:3430546635",
-    "distance_m": 27,
-    "agencies": [
-     "osm:node:3430546635: United States Forest Service",
-     "usfs:71304: US Forest Service record"
+   "deferral": {
+    "recorded_by": "Codex focused review of PR #247 at 6476fb5, sent by the owner on 2026-12-16",
+    "recorded_on": "2026-12-16",
+    "evidence": [
+     "https://www.openstreetmap.org/node/3430546635",
+     "https://www.fs.usda.gov/r05/modoc/recreation/red-tail-rim-trail-south-trailhead",
+     "https://www.fs.usda.gov/r05/modoc/recreation/red-tail-rim-trail-north-trailhead",
+     "https://www.fs.usda.gov/r05/modoc/recreation/ash-creek-campground",
+     "The OpenStreetMap node and usfs:71304 (41.167472, -120.829735) are 27 m apart",
+     "The Forest Service NORTH and SOUTH pages both print 41.344537, -120.925937, which is 21.27 km from the published point. The Ash Creek page places the south trailhead near the campground. The published point is not moved to the duplicated coordinates.",
+     "No fee for trailhead use does not establish overnight permission. No closure or prohibition is established."
     ],
-    "types": [
-     "established",
-     "established"
-    ],
-    "fees": [
-     "unknown",
-     "free"
+    "follow_up": [
+     "Review the free-camping classification of usfs:71304 and osm:node:3430546635. Deferring the merge does not correct it."
     ]
    },
+   "superseded": [
+    {
+     "decision": "merge",
+     "reasons": [
+      "passes the five tests",
+      "osm:node:3430546635 links to the Forest Service page for recreation area 71304, which is the head of the host listing",
+      "the two points are 27 m apart"
+     ],
+     "evidence": {
+      "osm_record": "osm:node:3430546635",
+      "website": "https://www.fs.usda.gov/recarea/modoc/recarea/?recid=71304",
+      "recreation_area": "usfs:71304",
+      "recreation_area_is": "the head of the host listing",
+      "host": "usfs:71304",
+      "absorbed": "osm:node:3430546635",
+      "distance_m": 27,
+      "agencies": [
+       "osm:node:3430546635: United States Forest Service",
+       "usfs:71304: US Forest Service record"
+      ],
+      "types": [
+       "established",
+       "established"
+      ],
+      "fees": [
+       "unknown",
+       "free"
+      ]
+     },
+     "decided_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+     "decided_on": "2026-12-16",
+     "release": "2.60.5"
+    }
+   ],
    "decided_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
    "decided_on": "2026-12-16",
    "release": "2.60.5"
@@ -25236,32 +25263,59 @@
    "five_tests": "passes the five tests",
    "tests_failed": "",
    "evidence_beyond_name_and_distance": "osm:way:980370706 website names recid 31682",
-   "decision": "merge",
+   "decision": "pending",
    "reasons": [
-    "passes the five tests",
-    "osm:way:980370706 links to the Forest Service page for recreation area 31682, which is the head of the host listing",
-    "the two points are 49 m apart"
+    "deferred by review on 2026-12-16: The evidence favors one physical campground, but both published records say free while the Forest Service page describes reservation-only group use from August 2026 with a $50 group rate. The fee and the facility scope must be reconciled before the records join."
    ],
-   "evidence": {
-    "osm_record": "osm:way:980370706",
-    "website": "https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31682",
-    "recreation_area": "usfs:31682",
-    "recreation_area_is": "the head of the host listing",
-    "host": "usfs:31682",
-    "absorbed": "osm:way:980370706",
-    "distance_m": 49,
-    "agencies": [
-     "usfs:31682: US Forest Service record"
+   "deferral": {
+    "recorded_by": "Codex focused review of PR #247 at 6476fb5, sent by the owner on 2026-12-16",
+    "recorded_on": "2026-12-16",
+    "evidence": [
+     "https://www.openstreetmap.org/way/980370706",
+     "https://www.fs.usda.gov/r06/giffordpinchot/recreation/campground-twin-falls-group-campground",
+     "https://www.recreation.gov/camping/campgrounds/10305327",
+     "The Forest Service page describes a change to reservation-only group use in August 2026, tents only, no trailers, and a $50 group rate for up to 25 people. It separately mentions capacity up to 50, so no price is extrapolated.",
+     "The agency's Recreation.gov link showed a page-not-found message during Codex's check. No closure, booking availability or working reservation channel is inferred."
     ],
-    "types": [
-     "established",
-     "established"
-    ],
-    "fees": [
-     "free",
-     "free"
+    "follow_up": [
+     "Review the free classification of usfs:31682.",
+     "Review the free classification of osm:way:980370706.",
+     "Deferring the merge leaves both records visible and does not fix their fees."
     ]
    },
+   "superseded": [
+    {
+     "decision": "merge",
+     "reasons": [
+      "passes the five tests",
+      "osm:way:980370706 links to the Forest Service page for recreation area 31682, which is the head of the host listing",
+      "the two points are 49 m apart"
+     ],
+     "evidence": {
+      "osm_record": "osm:way:980370706",
+      "website": "https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31682",
+      "recreation_area": "usfs:31682",
+      "recreation_area_is": "the head of the host listing",
+      "host": "usfs:31682",
+      "absorbed": "osm:way:980370706",
+      "distance_m": 49,
+      "agencies": [
+       "usfs:31682: US Forest Service record"
+      ],
+      "types": [
+       "established",
+       "established"
+      ],
+      "fees": [
+       "free",
+       "free"
+      ]
+     },
+     "decided_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+     "decided_on": "2026-12-16",
+     "release": "2.60.5"
+    }
+   ],
    "decided_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
    "decided_on": "2026-12-16",
    "release": "2.60.5"

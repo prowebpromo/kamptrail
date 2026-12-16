@@ -80,6 +80,8 @@ function validate(ledger) {
 
 // Review holds: pairs a person has said must not merge automatically, with why. data/campsites/identity-review-holds.json.
 // host_retirements: a ledger host a person has approved for archiving while its member is still published.
+const pairKey = (a, b) => [a, b].sort(byText).join('|');
+const deferredPairs = holds => new Map((holds?.tier2_deferrals || []).map(row => [pairKey(row.first, row.second), row]));
 function validateHolds(file) {
   if (!file || file.version !== 1 || !Array.isArray(file.holds) || (file.host_retirements !== undefined && !Array.isArray(file.host_retirements))) throw new Error('Invalid review holds file');
   const seen = new Set();
@@ -89,6 +91,17 @@ function validateHolds(file) {
     const key = row.usfs_record + '|' + row.ridb_record;
     if (seen.has(key)) throw new Error(`Review hold recorded twice: ${key}`);
     seen.add(key);
+  }
+  // Tier 2 pairs a review set aside. A deferral is lifted only by removing it in a reviewed change.
+  if (file.tier2_deferrals !== undefined && !Array.isArray(file.tier2_deferrals)) throw new Error('Invalid review holds file');
+  const deferred = new Set();
+  for (const row of file.tier2_deferrals || []) {
+    if (!ID(row?.first) || !ID(row?.second) || row.first === row.second || !meaningful(row.reason) || !meaningful(row.recorded_by) || !realDate(row.recorded_on)) throw new Error('Invalid Tier 2 deferral');
+    if (!Array.isArray(row.evidence) || !row.evidence.length || !row.evidence.every(item => typeof item === 'string' && item.trim())) throw new Error(`No evidence for the Tier 2 deferral of ${row.first} and ${row.second}`);
+    if (row.follow_up !== undefined && !(Array.isArray(row.follow_up) && row.follow_up.every(item => typeof item === 'string' && item.trim()))) throw new Error('Invalid Tier 2 deferral follow-up');
+    const key = pairKey(row.first, row.second);
+    if (deferred.has(key)) throw new Error(`Tier 2 deferral recorded twice: ${key}`);
+    deferred.add(key);
   }
   for (const row of file.host_retirements || []) {
     if (!ID(row?.host) || !meaningful(row.reason) || !meaningful(row.approved_by) || !realDate(row.approved_on)) throw new Error('Invalid host retirement');
@@ -101,6 +114,8 @@ const heldPairs = holds => new Set((holds?.holds || []).map(row => row.usfs_reco
 function refuseHeld(ledger, holds) {
   const held = heldPairs(holds);
   for (const row of ledger.merges) if (held.has(row.evidence?.usfs_record + '|' + row.evidence?.ridb_record) || held.has(row.absorbed + '|' + row.host)) throw new Error(`${row.absorbed} and ${row.host} are under a review hold`);
+  const deferred = deferredPairs(holds);
+  for (const row of ledger.merges) if (deferred.has(pairKey(row.absorbed, row.host))) throw new Error(`${row.absorbed} and ${row.host} are deferred by review`);
   return ledger;
 }
 
@@ -137,10 +152,11 @@ function extend(ledger, links, release, holds = null) {
 function extendTier2(ledger, decisions, release, holds = null) {
   if (!RELEASE.test(release || '')) throw new Error('No release named');
   const merges = [...validate(ledger).merges], absorbed = new Set(merges.map(row => row.absorbed)), hosts = new Set(merges.map(row => row.host)), held = new Set((holds?.holds || []).flatMap(row => [row.usfs_record, row.ridb_record]));
-  const added = [];
+  const added = [], deferred = deferredPairs(holds);
   for (const decision of [...decisions].sort((a, b) => byText(a.first + '|' + a.second, b.first + '|' + b.second))) {
     if (decision.decision !== 'merge' || !decision.evidence) continue;
     const e = decision.evidence;
+    if (deferred.has(pairKey(e.absorbed, e.host))) continue;
     if (absorbed.has(e.absorbed) || hosts.has(e.absorbed) || absorbed.has(e.host) || held.has(e.host) || held.has(e.recreation_area)) continue;
     const entry = {absorbed: e.absorbed, host: e.host, tier: 2, basis: 'osm_website_names_recreation_area',
       evidence: {osm_record: e.osm_record, website: e.website, recreation_area: e.recreation_area, recreation_area_is: e.recreation_area_is, host: e.host, absorbed: e.absorbed, distance_m: e.distance_m, names: decision.names, five_tests: decision.five_tests},
@@ -168,4 +184,4 @@ if (require.main === module) {
   console.log(`Merge ledger: ${ledger.merges.length} entries, ${added.length} added.`);
 }
 
-module.exports = {validate, validateHolds, refuseHeld, immutable, declaredHosts, extend, extendTier2, realDate, EMPTY};
+module.exports = {pairKey, deferredPairs, validate, validateHolds, refuseHeld, immutable, declaredHosts, extend, extendTier2, realDate, EMPTY};

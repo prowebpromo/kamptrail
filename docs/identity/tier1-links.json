@@ -2,9 +2,9 @@
  "version": 1,
  "note": "Proposed links only. Nothing reads this file to build the catalogue. Tier 1 links are applied in a later release through data/campsites/identity-merges.json.",
  "inputs": {
-  "search_index_sha256": "02e2482e2a205a203ea858e9d88278cd4083cb21edd2647d760872766fc8b364",
+  "search_index_sha256": "ddba9200b86263d3eed10e1be0ce643d64818f4725940a299d72e51764741966",
   "usfs_infra_keys_sha256": "1398eb4ba19963b580b6b9d1c2f60844bef84a105995817d28b2c43528db841a",
-  "review_holds_sha256": "76e74293224340966949ff861588c254371ea51255c14027f6c38ece8c296a2a",
+  "review_holds_sha256": "86859b38ab5ae954c636edee47562bc4351f1d2e5589ed96132b51c49062d544",
   "infra_keys_retrieved": "2026-12-16",
   "infra_sites_retrieved": "2026-12-16"
  },
@@ -31,13 +31,13 @@
    "held": 80
   },
   "tier2": {
-   "candidates": 1076,
+   "candidates": 1078,
    "outcomes": {
     "not merged": 349,
-    "passes the five tests": 525,
+    "passes the five tests": 527,
     "covered by a Tier 1 link": 202
    },
-   "with_evidence_beyond_name_and_distance": 481,
+   "with_evidence_beyond_name_and_distance": 483,
    "with_tier1_hold_on_the_pair": 5
   }
  },
