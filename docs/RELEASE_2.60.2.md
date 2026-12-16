@@ -125,3 +125,26 @@ Smaller corrections
 Tests: `tests/browser/access-routing.spec.js` adds the delayed restriction at 1280x937 and 390x844, through the real data loader with the state file held back. It asserts the same ids and coordinates before and after, a higher trip revision, the route line removed, discovery withdrawn, zero further routing requests, the stop still saved, and a successful route after the visitor removes it. Both cases fail on ec99ff1.
 
 The catalogue is unchanged in this round.
+
+## Independent review, round 4 (head bcf3eed)
+Codex confirmed the round 3 fix and found a remaining timing path, two display defects and a portability fault. Codex tested the safeguards in an isolated copy before handing them over. Each item has a test.
+
+1. Blocking: eligibility was not rechecked after the saved-route lookup. `calculate` awaits the cache after its callers have checked the trip. On a cache miss it resumed and posted the original points even when the trip had become restricted in the meantime. The later result check stopped the display, but the request had already left the browser.
+   - `KampTrailRoutes.calculate` takes an optional `valid` callback. It is read right after the saved-route lookup: before a saved route is returned and before anything is sent. It is read again when the router answers, so a late answer is not saved, and in the error path, so a stale request neither falls back to a saved route nor reports the router's error. A stale request rejects with a `RouteInvalidated` error.
+   - The trip planner passes `() => requestedKey === routeKey()`. The detour passes `() => stillCurrent() && !withdrawn && unchanged() && endpointsDrivable()` and keeps the candidate's own access check. The checks after the await are kept.
+2. A late routing error replaced the access warning. The trip planner's error handler now returns without a message when the request no longer matches the trip, and redraws the panel, so the named warning stays.
+3. Withdrawn discovery results came back. Changing the corridor from 5 to 10 miles, or a forecast update, restored results and detour buttons after a restriction. Withdrawal is now a flag on the open discovery view. It is set only when a stop stops being drivable, clears the stored rows and raises the search counter. Searches, "show more", catalogue retries and late completions all stop at it. Calculating again opens a new view, which works normally. An ordinary edit still keeps results visible and refuses each action.
+4. Windows. The shared date list holds non-ASCII digits and was read with the platform default encoding. It is now read as UTF-8.
+
+Tests, in `tests/browser/access-routing.spec.js`, each at 1280x937 and at 390x844 with touch, through the real data loader with the state file held back:
+- The round 3 case, extended: after withdrawal a corridor change, a sort change, a name filter and forecast, community and trip events restore nothing, and discovery opens normally after the visitor removes the stop and recalculates.
+- Calculate road route with the saved-route lookup held, as in Codex's recipe: 0 router requests before the release and 0 after.
+- Estimate driving detour with the lookup held: 1 request before, the original route, and 1 after.
+- A request sent before the restriction and answered after it, once with a valid route and once with HTTP 503: the named warning stays, no line is drawn, nothing is saved to the route cache, and the 503 text does not appear.
+- An ordinary edit: results stay through a corridor change and a forecast update, and the detour is refused with no request.
+- Every case ends by clicking the stop's Remove button and checking that routing succeeds.
+All of these except the ordinary-edit case fail on bcf3eed.
+
+`scripts/tests/test_blm_sites.py` runs the BLM suite again in a child process with an ASCII locale and UTF-8 mode off. Without the named encoding that run fails with UnicodeDecodeError, as it did on Windows.
+
+The catalogue is unchanged in this round.

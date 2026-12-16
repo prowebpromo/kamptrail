@@ -204,12 +204,17 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     if(st.driveBusy)return;st.driveBusy=true;
     const btn=st.el.querySelector('#kt-trip-drive');btn.disabled=true;btn.textContent=t("Calculating road route…");const requestedKey=routeKey(),refresh=!!currentDrive();
     try{
-      const route=await KampTrailRoutes.calculate(points.map(([lat,lng])=>[lng,lat]),{refresh});
+      // The trip can change while the saved-route lookup or the router is answering. A request that no longer
+      // matches the trip sends nothing, saves nothing and changes nothing on screen.
+      const route=await KampTrailRoutes.calculate(points.map(([lat,lng])=>[lng,lat]),{refresh,valid:()=>requestedKey===routeKey()});
       if(requestedKey!==routeKey()){info(t("Your stops changed while routing. Calculate the updated trip."));return;}
       st.drive={legs:route.legs.map(l=>({s:l.duration,m:l.distance/1609.344})),s:route.duration,m:route.distance/1609.344,raw:route};st.driveKey=requestedKey;st.showRoute=true;
       window.dispatchEvent(new Event('kamptrail:routechanged'));
       try{localStorage.setItem('kt_trip_route','1');}catch{}render();drawRoute();
-    }catch(e){const message=e.message||t("Road routing is unavailable. External directions and saved stops still work.");notify(message);st.el.querySelector('#kt-trip-route-status').textContent=message;}
+    }catch(e){
+      // A late router error for a trip that has since changed must not replace what the panel now says, such as a named access warning.
+      if(e?.invalidated||requestedKey!==routeKey()){render();return;}
+      const message=e.message||t("Road routing is unavailable. External directions and saved stops still work.");notify(message);st.el.querySelector('#kt-trip-route-status').textContent=message;}
     finally{st.driveBusy=false;btn.disabled=false;btn.textContent=t("Calculate road route");}
   }
   function insertAfter(feature,index){

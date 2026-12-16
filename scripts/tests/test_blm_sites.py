@@ -321,7 +321,8 @@ class BlmPrimitiveCampsites(unittest.TestCase):
             self.assertEqual(sites.reviewed_removals(path), {good, second['id']})
             # A review date is a real calendar date.
             # A review date is a real calendar date. The Node parser reads the same list and must agree on every value.
-            dates = json.loads((Path(__file__).parent / 'fixtures' / 'review-dates.json').read_text())
+            # The list holds non-ASCII digits. Name the encoding: Windows does not default to UTF-8.
+            dates = json.loads((Path(__file__).parent / 'fixtures' / 'review-dates.json').read_text(encoding='utf-8'))
             for value in dates['rejected']:
                 self.assertFalse(sites.review_date(value), repr(value))
                 path.write_text(json.dumps({'version': 1, 'removed': [{**entry, 'reviewed_at': value}]}))
@@ -354,6 +355,24 @@ class BlmPrimitiveCampsites(unittest.TestCase):
             self.assertEqual(record['sha256'], hashlib.sha256(record['text'].encode()).hexdigest())
             lng, lat = feature['geometry']['coordinates']
             self.assertTrue(-180 <= lng <= -60 and 17 <= lat <= 72, p['id'])
+
+
+    def test_the_suite_passes_when_the_platform_default_encoding_is_not_utf8(self):
+        # Windows defaults to a legacy code page. A plain ASCII locale with UTF-8 mode off reproduces that here:
+        # reading the shared date list without naming its encoding raises UnicodeDecodeError.
+        import os
+        import subprocess
+        if os.environ.get('KT_ENCODING_CHILD'):
+            self.skipTest('already running under the non-UTF-8 locale')
+        env = {**os.environ, 'LC_ALL': 'C', 'LANG': 'C', 'PYTHONCOERCECLOCALE': '0', 'PYTHONUTF8': '0', 'KT_ENCODING_CHILD': '1'}
+        probe = subprocess.run([sys.executable, '-X', 'utf8=0', '-c', 'import locale; print(locale.getpreferredencoding(False))'],
+                               env=env, capture_output=True, text=True)
+        if 'utf' in probe.stdout.lower():
+            self.skipTest('this platform cannot switch away from UTF-8')
+        run = subprocess.run([sys.executable, '-X', 'utf8=0', '-m', 'unittest', 'scripts.tests.test_blm_sites'],
+                             cwd=str(sites.ROOT), env=env, capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stderr[-2000:])
+        self.assertIn('OK', run.stderr)
 
 
 if __name__ == '__main__':
