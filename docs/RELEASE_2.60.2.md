@@ -148,3 +148,40 @@ All of these except the ordinary-edit case fail on bcf3eed.
 `scripts/tests/test_blm_sites.py` runs the BLM suite again in a child process with an ASCII locale and UTF-8 mode off. Without the named encoding that run fails with UnicodeDecodeError, as it did on Windows.
 
 The catalogue is unchanged in this round.
+
+## Independent review, round 5 (head f8eaf89)
+Codex approved PR #242 at f8eaf8940a4731cf87e8acf9db8590b685c7aeed with no blocking finding.
+
+One follow-up, logged and not fixed in this release: a route that was valid when requested can finish saving to the local route cache if a restriction arrives during the final cache write. Codex verified that the app still prevents display and offline reuse of that route. The cleanup is to recheck validity after the write and delete the saved entry when the trip has changed. It has no visitor-facing effect today.
+
+## Live acceptance (2026-12-16 UTC)
+- The owner authorized the merge. PR #242 was squash-merged at f8eaf89 as 8de169d5cfc14ce9e685048840c06c6ecd4af1b2, after confirming the head was unchanged, the PR was mergeable and all five checks were green.
+- Publish run 49698456517 passed on its first attempt and deployed. `https://kamptrail.com/release.json` shows `source_commit` 8de169d. The live page reports 2.60.2 and the service worker cache is `kt-v113`.
+- New runner: `scripts/acceptance/blm-sites-live.cjs`. Output: `docs/acceptance/blm-sites-2.60.2-live-2026-12-16.json`. Headless Chromium at desktop 1728x1000 and phone 390x844 with touch, service workers blocked. Read-only. The road router was intercepted in the browser, so no test stop reached the routing service. The trail panel used the real USGS service.
+- Catalogue integrity
+  - The live `search-index.json` is byte-identical to the repository file (sha256 a27dfda6...a6c8): 34,891 listings.
+  - 1,376 `blm-site:` listings, 1,277 free and 99 paid, all dispersed, no duplicate id, none carried as an alias of another listing. The set equals the 1,386 captured points less the 10 held coordinate conflicts.
+  - All 33,515 listings in the index at a3b7db9 are present and byte-identical. 33,515 plus 1,376 is 34,891.
+  - 108 points carry access wording.
+  - `https://kamptrail.com/data/sources/blm-sites.json` returns 404. The source capture is not served.
+- Hartman Rocks, both sizes: "Hartman Dispersed Campsite 8" opens from its link with Cost "Free (source reported)", the BLM import line quoting "Campsite - Primitive - Non Reservable - No Fee", Type dispersed, the BLM description "Dispersed camping", and an ordinary Directions link to its own point. No sideways overflow.
+- Gunnison coverage, both sizes, through the app's own Trail-first lookup on the live index: 63 BLM points within 25 miles of Gunnison (38.465, -106.943), all free, at 63 separate coordinates. 40 are numbered "Hartman Dispersed Campsite" listings. The count equals an independent distance count over the index. The Trail-first panel opened at Hartman Rocks with the dispersed filter lists 48 campgrounds within 5 miles, 40 of them the numbered Hartman sites, each its own row.
+- Rig fit
+  - With a saved 25 ft rig near Gunnison, none of the 63 BLM points is called a fit, because BLM publishes no site length. All 63 are counted as having no documented length. With unknown lengths included, all 63 appear and none is labeled a fit.
+  - `scripts/acceptance/rig-fit-live.cjs` passed at both sizes with the same Yosemite results as 2.60.0: 87 campgrounds with no rig, 8 fits at 30 ft and at 22 ft with "78 more here have no documented RV length.", 86 with unknown lengths included, the trailer explanation with 8 length-only matches, and metres. Output: `docs/acceptance/rig-fit-2.60.2-live-2026-12-16.json`.
+- Restricted routing, both sizes
+  - "Dolores River Camp 6" shows, above its actions, "Access, in BLM’s words: “Dolores River Campsites River Access Only”" with the source and import date. Its link reads "Map point (no driving route)" and opens a map search at the point. The popup has no directions link.
+  - With that stop and two Hartman sites saved, the panel reads "No driving route was made. BLM describes arrival by river or on foot at: Dolores River Camp 6." Calculate road route and Directions for the whole trip made 0 router requests, no whole-trip link and no route line. The three saved stops were unchanged.
+  - After the visitor removed the restricted stop, one request was sent with the two Hartman points only, the route line drew and the whole-trip link appeared.
+  - "Buckhorn Draw site 20" quotes BLM's "4X4 is highly recommended for this site." and its link reads "Directions (BLM names 4WD)".
+- `scripts/acceptance/map-usability-live.cjs` passed at both sizes. Output: `docs/acceptance/map-usability-2.60.2-live-2026-12-16.json`.
+- No page errors in any run.
+- Not covered: Firefox, Safari, Vivaldi, a physical phone, an installed copy with the service worker active.
+
+## Carried forward
+- The late cache write described under round 5.
+- The index builder's order dependence for non-BLM rows, for the duplicate-resolution work in 2.60.3 to 2.60.5.
+- An explanation in the main Filters list for rig type combined with rig length.
+- BLM GlobalID stability across weekly captures. A missing id stops the capture until a reviewed removal is recorded.
+- The ten held coordinate-conflict points.
+- The Forest Service CAMPING AREA pilot.
