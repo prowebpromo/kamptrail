@@ -294,6 +294,48 @@ test('a second quick tap on a search match does not zoom or move the map on a ph
   await context.close();
 });
 
+// CI failure on 2026-12-16 (run 49882934495): the page was held for over half a second while the chosen place loaded,
+// the 700 ms timer lifted the guard first, and the queued second tap zoomed the map to 11. The timer is made to
+// fire at once here, which is that race every time: the guard must still hold for a tap made inside the window.
+test('a second quick tap does not zoom the map when the guard timer runs before the tap is handled',async({browser})=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block'});
+  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+  const page=await context.newPage();
+  await page.addInitScript(()=>{const later=window.setTimeout;window.setTimeout=(run,ms,...rest)=>later(run,ms===700?0:ms,...rest);});
+  await page.goto('/',{waitUntil:'domcontentloaded'});
+  await page.locator('#destination').scrollIntoViewIfNeeded();
+  await page.locator('#destination').tap();
+  await page.waitForFunction(()=>window.map&&window.KampTrailSearchPin);
+  await page.locator('#destination').pressSequentially('gunni',{delay:20});
+  const match=page.locator('#search-results').getByRole('button',{name:'Gunnison, CO · City'});
+  await match.waitFor();
+  // Nothing is asked of the page between the two taps: a question would wait for the page and delay the second tap.
+  await page.evaluate(()=>{
+    window.__mapInput=[];window.__aimed=[];
+    for(const type of ['click','dblclick'])document.getElementById('map').addEventListener(type,()=>window.__mapInput.push(type));
+    window.addEventListener('pointerdown',e=>window.__aimed.push({onMap:!!e.target.closest('#map'),guardClass:document.body.classList.contains('kt-map-guard'),at:e.timeStamp}),true);
+  });
+  const box=await match.boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2;
+  await page.touchscreen.tap(x,y);
+  await page.waitForTimeout(120);
+  await page.touchscreen.tap(x,y);
+  await page.waitForTimeout(1500);
+  const state=await page.evaluate(()=>{const pin=KampTrailSearchPin.get();return {zoom:map.getZoom(),off:Math.round(map.latLngToContainerPoint(pin).distanceTo(map.latLngToContainerPoint(map.getCenter()))),reached:window.__mapInput,aimed:window.__aimed};});
+  // The second tap landed on the map with the class already gone, which is the race.
+  expect(state.aimed.map(tap=>[tap.onMap,tap.guardClass])).toEqual([[false,false],[true,false]]);
+  // The map never zooms or moves. A tap made inside the window also never reaches the map. A slow runner can
+  // deliver the second tap after the window, and that tap is ordinary input: one click, no zoom.
+  expect({zoom:state.zoom,off:state.off}).toEqual({zoom:10,off:0});
+  const gap=state.aimed[1].at-state.aimed[0].at;
+  if(gap<700)expect(state.reached).toEqual([]);else expect(state.reached).toEqual(['click']);
+  // A tap made after the window is ordinary input again: the map receives it.
+  await page.waitForTimeout(300);
+  const mapBox=await page.locator('#map').boundingBox();
+  await page.touchscreen.tap(mapBox.x+mapBox.width/2,mapBox.y+mapBox.height/2+60);
+  await expect.poll(()=>page.evaluate(()=>window.__mapInput.includes('click'))).toBe(true);
+  await context.close();
+});
+
 test('the rest-area note names the 13 covered states, not a Texas pilot',async({page})=>{
   await page.goto('/',{waitUntil:'domcontentloaded'});
   const about=page.locator('dialog:has(#data-title)');
