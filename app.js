@@ -390,7 +390,9 @@
   // A double-tap event carries the time it was sent, not the time of the tap, so it follows the tap's own click.
   let heldClick=false;
   for(const type of ['pointerdown','touchstart','mousedown','click','dblclick'])document.addEventListener(type,e=>{
-    if(!e.target?.closest?.('#map'))return;
+    // Same reach as the CSS guard: the map surface only. Controls, popups and markers keep their own pointer
+    // events under it, so a control clicked right after a search still works.
+    if(!e.target?.closest?.('#map')||e.target.closest('.leaflet-control-container,.leaflet-popup,.leaflet-interactive'))return;
     const held=type==='dblclick'?heldClick:e.timeStamp-guardFrom<GUARD_MS;
     if(type==='click')heldClick=held;
     if(!held)return;
