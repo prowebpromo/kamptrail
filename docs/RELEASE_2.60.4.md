@@ -69,7 +69,7 @@ The general merge filled a host's blank status from the member with no date or s
 ### 3. Fees and refresh safety
 - A fee class the host already has is never replaced, not by a conditional donor either. An unknown host fee takes the member's class with the member's record id, agency, wording and date. 88 hosts are filled: 87 paid, 1 conditional. No known fee changed.
 - Steel Bridge is under a review hold for individual fee review and is not merged. The popup's standing line on reservation charges still shows for every free or conditional listing.
-- Identity and eligibility are now separate. The ledger keeps the two ids together, so a published redirect is never removed. Before a member lends any fact, the build rechecks the records as they are now: both points valid, within 2,000 m, no type conflict, no free against paid conflict, no existing fee conflict. A member that fails lends nothing, and the index build stops with the reason so the last published catalogue stays until a person looks. The browser applies the same guard and takes no facts.
+- Identity and eligibility are now separate. The ledger keeps the two ids together, so a published redirect is never removed. Before a member lends any fact, the build rechecks the records as they are now: both points valid, within 500 m, neither point shared with an independent listing, no type conflict, no free against paid conflict, no existing fee conflict. A member that fails lends nothing, and the index build stops with the reason so the last published catalogue stays until a person looks. The browser applies the same guard and takes no facts.
 - Before, in Codex's simulation: a conditional donor overwrote a known free host and a known paid host, and a donor moved hundreds of kilometres still set the host's fee and status. After: both known fees survive, and the moved donor stops the build with "the records are 312467 m apart".
 - Not rechecked at build time: operator. The Forest Service record's operator is the forest itself. The operator test stays in the link builder.
 
@@ -99,6 +99,20 @@ Logged, not in this release:
 2. Rattin rig fit: the only 30 ft site is campsite 63770, labeled host and not available. The public 25 ft and 30 ft counts should be zero. Audit site aggregation for host-only and management inventory, without excluding first-come sites.
 3. Independent review of the four shared-point groups.
 
+### Codex focused review of ac6f046: refresh safety
+The 500 m and shared-point tests applied only when a link was created. A later source refresh could move a merged facility onto another campground, or pull the member and host more than 500 m apart, and the saved ledger kept applying the merge and lending the member's fee. Codex reproduced it on the full catalogue by moving the Cascade host (`ridb:231866`) onto the Chalk Lake host (`ridb:231867`) in memory. The build completed with every id intact. Nothing in the saved data had moved.
+- Every rebuild now rechecks each ledger pair against the records as they are: the two points within 500 m (it was 2,000 m), and neither point exactly shared with an independent listing. The other record of the pair, a second copy of the same record and a record that is already a member of the host are not independent.
+- All pairs are judged against the listings as they stand before any pair is joined, so the result does not depend on order.
+- A pair that fails lends no member fact. The ids stay together, the released aliases keep resolving, and the build stops with the reason. The browser applies the same guard with the records it has loaded.
+- Publishing is all or nothing. `publish()` in `scripts/build-search-index.js` computes every output before it touches a file. A rejected refresh leaves the index, host map, state index, coordinate index, history and ledger byte for byte as they were, with no stray file.
+- A shared point is a reason to look, not proof of a false match. A documented shared entrance can still be approved later by a person.
+- Before: the Cascade and Chalk Lake reproduction completed, 34,763 listings, 0 lost or moved. After: it stops with "usfs:12640 into ridb:231866 (the records are 998 m apart; ridb:231866 shares its exact point with ridb:231867) | usfs:12645 into ridb:231867 (ridb:231867 shares its exact point with ridb:231866)".
+- Codex's single-change cases: a third unrelated campground on the Cascade host now stops the build. A shift of +0.0085 degrees on Cascade alone now stops it. The +0.030 degree shift still stops it.
+- The saved catalogue is unchanged by this correction: same 128 merges, same index hash.
+- Five new cases in `tests/identity-merges.test.js` cover a newly shared host point, a newly shared member point, an unrelated listing placed on the host, an alias of the same listing, 499 m against 502 m, both load orders, and the ordinary rebuild path on the whole catalogue with the published files compared before and after. Four fail on ac6f046.
+
+Gemini's four shared-point groups: the five pairs (Pike Community, Heart Bar Family, Heart Bar Equestrian, Red Feather, Hirz Bay) are not in the ledger and stay separate listings. A test asserts it. No coordinate was copied into the app. Red Feather campsite record 87769 carries a point about 1,138 km away. It is flagged for exclusion from spatial evidence when campsite coordinates are first used, and nothing reads campsite coordinates today.
+
 ### Ledger validation
 `validate()` now requires an approver with at least three letters, a real calendar date, a release number, and for Tier 1 the evidence bound to the entry: the two record ids equal the absorbed and host ids, the facility equals the host, a key, a distance inside the guard and two retrieval dates. Tier 2 entries are refused until 2.60.5 defines their evidence. `immutable()` checks that every released entry is still present byte for byte, and the ledger builder takes the released ledger as an optional second argument. All five of Codex's negative inputs are rejected.
 
@@ -116,10 +130,10 @@ Expectations that name particular listings (One Mile, Shady Pines, Stevens Creek
 Adding ledger entries is a reviewed step run by hand. The weekly workflow does not run the ledger builder or the link builder.
 
 ## Tests
-- `tests/identity-merges.test.js`, 16 cases. `tests/identity-links.test.js`, 15 cases, including the shared-point and 500 m cases. `scripts/tests/test_usfs_infra_keys.py`, 10 cases.
+- `tests/identity-merges.test.js`, 21 cases. `tests/identity-links.test.js`, 15 cases, including the shared-point and 500 m cases. `scripts/tests/test_usfs_infra_keys.py`, 10 cases.
 - `tests/browser/identity-merges.spec.js`, desktop and phone, fixed date, local catalogue files: the former link `#site=usfs:33452` opens ONE MILE, a stop saved under the old id is kept, the OpenStreetMap listing stays separate, the Forest Service notice shows with its date and link, no closure notice is raised from it, and the compact index row carries no status.
 - Fail on 9010856, pass here: 10 Node cases and 5 Python cases.
-- Local: 895 Node tests, 535 Python tests, the browser identity check in default and reversed order with 0 differences.
+- Local: 900 Node tests, 535 Python tests, the browser identity check in default and reversed order with 0 differences.
 
 ## Review queue
 Regenerated against the merged catalogue: 1,173 pairs. 622 pass the five tests, 349 not merged, 202 covered by a waiting Tier 1 link, 5 with a Tier 1 hold on the same pair. Decision columns are empty. Stevens Creek stays under human review.

@@ -32,7 +32,7 @@ function tier1Evidence(row) {
   if (e.usfs_record !== row.absorbed || e.ridb_record !== row.host) return 'the evidence names other records than the entry';
   if (typeof e.rec1stop_id !== 'string' || 'ridb:' + e.rec1stop_id !== row.host) return 'the evidence facility is not the host';
   if (typeof e.infra_cn !== 'string' || !/^[0-9A-Za-z][0-9A-Za-z._-]{0,39}$/.test(e.infra_cn)) return 'no INFRA key';
-  if (!Number.isFinite(e.distance_m) || e.distance_m < 0 || e.distance_m > 2000) return 'no distance inside the 2,000 m guard';
+  if (!Number.isFinite(e.distance_m) || e.distance_m < 0 || e.distance_m > 500) return 'no distance inside the 500 m automatic limit';
   if (!realDate(e.infra_keys_retrieved) || !realDate(e.infra_sites_retrieved)) return 'no retrieval date for the agency records';
   return null;
 }

@@ -204,43 +204,51 @@ function buildFromDirectory(directory, options = {}) {
   return result;
 }
 
+// Builds everything, then replaces the published files. A build that stops, for a declared merge that needs
+// review or for any other reason, replaces nothing: the last good catalogue stays as it was.
+function publish(directory, options = {}) {
+  const historyPath=path.join(directory,'withdrawn.json');
+  const history=fs.existsSync(historyPath)?History.validateHistory(JSON.parse(fs.readFileSync(historyPath,'utf8'))):{version:1,listings:[]};
+  const result = buildFromDirectory(directory, options);
+  if (!result.sites.length) throw new Error('No publishable campsites found. Search index was not replaced.');
+  const indexText = JSON.stringify(result) + '\n';
+  // Everything that could fail is computed before the first file is touched.
+  const hostsText = JSON.stringify({...require('./build-identity-hosts.js').identityHosts(indexText,readDeclaredHosts(directory)),history_sha256:result.history_sha256})+'\n';
+  const coordinateText = JSON.stringify(coordinateIndex(result.sites))+'\n';
+  const stateIndex=path.join(directory,'index.json');
+  let metadataText=null;
+  if(fs.existsSync(stateIndex)){
+    const metadata=JSON.parse(fs.readFileSync(stateIndex,'utf8'));
+    metadata.history_sha256=result.history_sha256;
+    metadata.source_sha256=result.source_sha256;
+    if (result.independent_agencies) metadata.independent_agencies=result.independent_agencies;
+    else delete metadata.independent_agencies;
+    if(Array.isArray(metadata.states)){
+      metadata.states=metadata.states.map(row=>({...row,count:result.sites.filter(site=>site.states.includes(row.state)).length}));
+      metadata.total_sites=metadata.states.reduce((total,row)=>total+row.count,0);
+    }
+    metadataText=JSON.stringify(metadata,null,2)+'\n';
+  }
+  const replace=(file,text)=>{fs.writeFileSync(file+'.tmp',text);fs.renameSync(file+'.tmp',file);};
+  replace(historyPath,History.serializeHistory(history));
+  const output = path.join(directory, 'search-index.json');
+  replace(output,indexText);
+  // Canonical hosts for the browser, so the map elects the same listing ids as this index.
+  replace(path.join(directory,'identity-hosts.json'),hostsText);
+  if(metadataText!==null)replace(stateIndex,metadataText);
+  replace(path.join(directory,'coordinate-index.json'),coordinateText);
+  return {result, bytes: fs.statSync(output).size};
+}
+
 if (require.main === module) {
   const directory = path.resolve(__dirname, '../data/campsites');
   try {
-    const historyPath=path.join(directory,'withdrawn.json');
-    const history=fs.existsSync(historyPath)?History.validateHistory(JSON.parse(fs.readFileSync(historyPath,'utf8'))):{version:1,listings:[]};
-    fs.writeFileSync(historyPath,History.serializeHistory(history));
-    const result = buildFromDirectory(directory);
-    if (!result.sites.length) throw new Error('No publishable campsites found. Search index was not replaced.');
-    const output = path.join(directory, 'search-index.json');
-    const temporary = output + '.tmp';
-    fs.writeFileSync(temporary, JSON.stringify(result) + '\n');
-    fs.renameSync(temporary, output);
-    // Canonical hosts for the browser, so the map elects the same listing ids as this index.
-    const hosts=path.join(directory,'identity-hosts.json');
-    fs.writeFileSync(hosts+'.tmp',JSON.stringify({...require('./build-identity-hosts.js').identityHosts(fs.readFileSync(output,'utf8'),readDeclaredHosts(directory)),history_sha256:result.history_sha256})+'\n');
-    fs.renameSync(hosts+'.tmp',hosts);
-    const stateIndex=path.join(directory,'index.json');
-    if(fs.existsSync(stateIndex)){
-      const metadata=JSON.parse(fs.readFileSync(stateIndex,'utf8'));
-      metadata.history_sha256=result.history_sha256;
-      metadata.source_sha256=result.source_sha256;
-      if (result.independent_agencies) metadata.independent_agencies=result.independent_agencies;
-      else delete metadata.independent_agencies;
-      if(Array.isArray(metadata.states)){
-        metadata.states=metadata.states.map(row=>({...row,count:result.sites.filter(site=>site.states.includes(row.state)).length}));
-        metadata.total_sites=metadata.states.reduce((total,row)=>total+row.count,0);
-      }
-      fs.writeFileSync(stateIndex+'.tmp',JSON.stringify(metadata,null,2)+'\n');fs.renameSync(stateIndex+'.tmp',stateIndex);
-    }
-    const identity=path.join(directory,'coordinate-index.json');
-    fs.writeFileSync(identity+'.tmp',JSON.stringify(coordinateIndex(result.sites))+'\n');
-    fs.renameSync(identity+'.tmp',identity);
-    console.log(`Indexed ${result.sites.length.toLocaleString('en-US')} publishable campsites from 50 state snapshots and agency records (${fs.statSync(output).size.toLocaleString('en-US')} bytes).`);
+    const {result, bytes} = publish(directory);
+    console.log(`Indexed ${result.sites.length.toLocaleString('en-US')} publishable campsites from 50 state snapshots and agency records (${bytes.toLocaleString('en-US')} bytes).`);
   } catch (error) {
     console.error(`Campsite search index build failed: ${error.message}`);
     process.exitCode = 1;
   }
 }
 
-module.exports = {buildSearchIndex, listingRow, buildFromDirectory, readDeclaredHosts, readElevationSnapshots, coordinateIndex, publishedIds, publishedHosts};
+module.exports = {buildSearchIndex, listingRow, buildFromDirectory, readDeclaredHosts, publish, readElevationSnapshots, coordinateIndex, publishedIds, publishedHosts};
