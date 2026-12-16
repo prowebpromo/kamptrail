@@ -1,6 +1,6 @@
 # 2.61.0 design note: shared RV suitability engine
 
-Written 2026-12-16 for Codex review before any code. Release A of the four-release MVP sequence the owner approved. No implementation starts until this note is reviewed. Merge and deploy need the owner's approval at an exact head.
+Written 2026-12-16. Release A of the four-release MVP sequence the owner approved. Codex reviewed the note at 85751a0 the same day and approved implementation with the corrections recorded in "Codex review" below. Those corrections supersede the sections above where they differ. Merge and deploy need the owner's approval at an exact head.
 
 ## Goal
 A camper saves "fifth wheel, 35 ft" once. Every place the app shows a campground gives the same answer for that rig, from the same evidence, with the same words.
@@ -103,3 +103,26 @@ Road and approach evidence, destinations, drive times (2.62.0). Hikes (2.63.0). 
 1. Whether a Full Hookup value of 30 or 50 proves water and sewer, or electric only. 1,219 sites.
 2. Whether "length fits, fifth wheel not documented" should be listed by default or only with the unknown box ticked. This note lists it by default, labelled.
 3. Whether status "Not Available" on a MANAGEMENT row (Mammoth Pool's numbered sites) is nonvisitor or unknown. This note says unknown.
+
+## Codex review (2026-12-16, at 85751a0)
+Implementation approved on this PR. These decisions supersede the text above where they differ. The failing fixtures are in `tests/suitability.test.js`, `tests/rig-profile-v2.test.js` and `scripts/tests/test_ridb_suitability.py`.
+
+Answers to the open points
+1. Full Hookup with a recognized positive amperage (15, 20, 30, 50, 100) or the text "Full Hookup" is electric, water and sewer, with only the stated amperage recorded. Electricity Hookup alone is electric only. Zero, false, none, blanks and unfamiliar values prove nothing. An explicit contradiction is a conflict for that utility. Unknown amperage never satisfies a specific amperage.
+2. Other-equipment matches are a separate, collapsed group by default, worded "N other campgrounds list 35 ft for other equipment. Fifth-wheel limits unknown." They are excluded from match totals and from base or backup selection, reachable with one tap, and never called "length fits".
+3. MANAGEMENT with status "Not Available" is role unknown. Unknown roles never count as visitor inventory, qualifying sites or alternatives. Status is matched on facility id and campsite id together, and on the type. A missing or expired status never upgrades an ambiguous row.
+
+Corrections
+1. All constraints are evaluated on the same visitor site. An explicit no beats an unknown. A different clean site can still qualify the campground. Counts per class are kept and qualifying site counts are shown.
+2. Limits resolve before a clean answer. A reviewed cap excludes a longer rig even when a site lists more, and the discrepancy is named. With a combined-length rule the travel combination is compared with the vehicle limit and the trailer with its equipment limit. A missing combination length needs verification. Unreviewed restriction text warns only.
+3. Any type plus a length is a documented-length search with no equipment approval. Tent searches keep their meaning. Group sites stay out of individual results. Elk Creek at 35 ft with electric shows 13 candidates with unknown amperage and a driveway note on 005 and 011, and never 13 fifth-wheel fits. A saved generic trailer stays generic.
+4. One criteria object from the active filters feeds every surface. `toFilters` carries the travel length. Trail-first reads the active filters, not the saved profile directly.
+5. Decision evidence is offline and bound to one generation. `ridb-sites.json` keeps `version: 2` with its old fields for one release and adds `v`, `lim` and a top-level `generation`. The index carries the same classes and the same generation. A listing whose generation differs from the loaded file is "unavailable", not a fit. Opening a card never changes a verdict.
+
+Final encoding
+- Site class: `[count, [rv, trailer, fifth_wheel, motorhome, truck_camper, pop_up, camper_van], vehicle_ft, driveway_ft, electric, water, sewer, flags]`.
+- Equipment: -1 not named, 0 named with no length, above 0 feet. Motorhome reads its own entry and then generic RV. Every other type reads only its own entry.
+- Electric: -2 conflict, -1 explicit no, 0 not stated, 1 yes with unknown amperage, above 1 the amperage. Water and sewer: -2, -1, 0, 1.
+- Flags: 1 walk-in, 2 boat-in, 4 hike-in, 8 tent-only, 16 group, 32 role unknown. Nonvisitor rows are left out of `v` and listed in the build audit report.
+- `lim`: `cap` (reviewed feet), `combined` (1 when the reviewed limit includes the tow vehicle), `warn` (1 when facility text mentions a length or turnaround limit and no reviewed entry exists).
+- Verdict order for a class: no, conflict, unknown or alternative, caveat, fits. A campground takes its best class: fits, caveat, alternative, conflict, unknown, no. With no RV class the state is "no_data". Old data with only `g` is "unavailable".
