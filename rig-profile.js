@@ -9,6 +9,7 @@
   const t=(key,params={})=>root.KampTrailI18n?.t(key,params)??String(key).replace(/\{([a-zA-Z0-9_]+)\}/g,(token,name)=>Object.hasOwn(params,name)?String(params[name]):token);
   const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const KEY='kt_rig_profile_v1', MAX_BYTES=32768;
+  const CATEGORIES=['all','tent','trailer','fifth_wheel','motorhome','truck_camper','pop_up','camper_van'];
   const DIMENSIONS={travelLengthMm:100000,campsiteFitLengthMm:24384,heightMm:10000,widthMm:10000,weightKg:200000};
   const COST=['all','free','conditional','paid','unknown'],TYPE=['all','established','dispersed','backcountry','parking','other'];
   const AMENITIES=['toilet','water','dump','shower'],HOOKUPS=['electric','water','sewer'];
@@ -22,17 +23,18 @@
   function list(v,values,label){if(!Array.isArray(v)||v.length>values.length||new Set(v).size!==v.length||v.some(x=>!values.includes(x)))fail(t('Invalid {field}.',{field:t(label)}));}
   function validate(p){
     object(p,['format','schemaVersion','id','name','createdAt','updatedAt','displayUnits','rig','campsite'],'Profile');
-    if(p.format!=='kamptrail-rig-profile'||p.schemaVersion!==1)fail('Unsupported profile format or schema version.');
+    if(p.format!=='kamptrail-rig-profile'||![1,2].includes(p.schemaVersion))fail('Unsupported profile format or schema version.');
     if(typeof p.id!=='string'||! /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(p.id))fail('Invalid profile ID.');
     if(typeof p.name!=='string'||p.name.trim()!==p.name||!p.name.length||p.name.length>80||/[\u0000-\u001f\u007f]/.test(p.name))fail('Use a profile name of 1–80 characters.');
     for(const k of ['createdAt','updatedAt'])if(typeof p[k]!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(p[k])||!Number.isFinite(Date.parse(p[k]))||new Date(p[k]).toISOString()!==p[k])fail('Invalid UTC timestamp.');
     if(p.updatedAt<p.createdAt)fail('Updated time precedes creation time.');
     object(p.displayUnits,['length','weight'],'Display units');choice(p.displayUnits.length,['ft','m'],'length unit');choice(p.displayUnits.weight,['lb','kg'],'weight unit');
-    object(p.rig,['category',...Object.keys(DIMENSIONS)],'Rig');choice(p.rig.category,['all','tent','trailer'],'source rig category');
+    object(p.rig,['category',...Object.keys(DIMENSIONS)],'Rig');choice(p.rig.category,p.schemaVersion===1?['all','tent','trailer']:CATEGORIES,'rig type');
     for(const[k,max]of Object.entries(DIMENSIONS))if(p.rig[k]!==null&&(!Number.isSafeInteger(p.rig[k])||p.rig[k]<=0||p.rig[k]>max))fail(t('{field} must be a positive whole canonical unit, within {max}, or null.',{field:t(labels[k]),max}));
     object(p.campsite,['cost','type','amenities','hookups','includeUnknownLength'],'Campsite preferences');choice(p.campsite.cost,COST,'fee preference');choice(p.campsite.type,TYPE,'campsite type');list(p.campsite.amenities,AMENITIES,'amenities');list(p.campsite.hookups,HOOKUPS,'hookups');
     if(typeof p.campsite.includeUnknownLength!=='boolean')fail('Unknown-length preference must be true or false.');
-    return clone(p);
+    // Schema 1 offered Any, Tents and Trailers. It is read as schema 2 with the same value, never promoted to a subtype.
+    const out=clone(p);out.schemaVersion=2;return out;
   }
   function parse(text){
     if(typeof text!=='string'||new TextEncoder().encode(text).length>MAX_BYTES)fail('Choose a JSON profile no larger than 32 KiB.');
@@ -42,7 +44,7 @@
     if(root.crypto?.randomUUID)return root.crypto.randomUUID();
     const a=new Uint8Array(16);if(!root.crypto?.getRandomValues)fail('Secure profile IDs are unavailable in this browser.');root.crypto.getRandomValues(a);a[6]=(a[6]&15)|64;a[8]=(a[8]&63)|128;return Array.from(a,(n,i)=>([4,6,8,10].includes(i)?'-':'')+n.toString(16).padStart(2,'0')).join('');
   }
-  function create(){const now=new Date().toISOString();return {format:'kamptrail-rig-profile',schemaVersion:1,id:uuid(),name:t('My rig'),createdAt:now,updatedAt:now,displayUnits:{length:'ft',weight:'lb'},rig:{category:'all',travelLengthMm:null,campsiteFitLengthMm:null,heightMm:null,widthMm:null,weightKg:null},campsite:{cost:'all',type:'all',amenities:[],hookups:[],includeUnknownLength:false}};}
+  function create(){const now=new Date().toISOString();return {format:'kamptrail-rig-profile',schemaVersion:2,id:uuid(),name:t('My rig'),createdAt:now,updatedAt:now,displayUnits:{length:'ft',weight:'lb'},rig:{category:'all',travelLengthMm:null,campsiteFitLengthMm:null,heightMm:null,widthMm:null,weightKg:null},campsite:{cost:'all',type:'all',amenities:[],hookups:[],includeUnknownLength:false}};}
   function factor(field,unit){return field==='weightKg'?(unit==='lb'?0.45359237:1):(unit==='ft'?304.8:1000);}
   function fromCanonical(value,field,unit){return value===null?'':String(Number((value/factor(field,unit)).toFixed(9)));}
   function toCanonical(value,field,unit){
@@ -54,7 +56,7 @@
     const canonical=Math.round(n*factor(field,unit));if(canonical<1)fail('Measurement is smaller than one canonical unit.');return canonical;
   }
   function toFilters(profile){
-    try{const p=validate(profile);return {cost:p.campsite.cost,type:p.campsite.type,rigSize:p.rig.category,amenities:[...p.campsite.amenities],hookups:[...p.campsite.hookups],rigLength:p.rig.campsiteFitLengthMm===null?0:p.rig.campsiteFitLengthMm/304.8,rigIncludeUnknown:p.campsite.includeUnknownLength};}catch{return null;}
+    try{const p=validate(profile);return {cost:p.campsite.cost,type:p.campsite.type,rigSize:p.rig.category,amenities:[...p.campsite.amenities],hookups:[...p.campsite.hookups],rigLength:p.rig.campsiteFitLengthMm===null?0:p.rig.campsiteFitLengthMm/304.8,travelLength:p.rig.travelLengthMm===null?0:p.rig.travelLengthMm/304.8,rigIncludeUnknown:p.campsite.includeUnknownLength};}catch{return null;}
   }
   function createStore(storage){
     let profile=null,sessionOnly=false,notice='';
@@ -105,8 +107,8 @@
       <div class="kt-rig-grid"><label>${esc(t("Length display units"))}<select id="kt-rig-length-unit">${option('ft','Feet (ft)')}${option('m','Meters (m)')}</select></label><label>${esc(t("Weight display units"))}<select id="kt-rig-weight-unit">${option('lb','Pounds (lb)')}${option('kg','Kilograms (kg)')}</select></label></div>
       <fieldset><legend>${esc(t("Measurements"))}</legend><div class="kt-rig-grid">${Object.keys(DIMENSIONS).map(k=>`<label for="kt-rig-${k}">${esc(t(labels[k]))} <span data-unit="${k}"></span><input id="kt-rig-${k}" data-dimension="${k}" type="number" step="any" min="0" inputmode="decimal" aria-describedby="kt-rig-measure-help"></label>`).join('')}</div>
       <p id="kt-rig-measure-help">${esc(t("Campsite fit length is the space you need at a site (maximum 80 ft / 24.384 m). Travel combination length includes your tow vehicle and trailer; it is separate. Height, width, travel length and weight are reference only. These values do not create RV-safe routes or verify bridges, road access, clearance, grades or legal limits. Leave unknown measurements blank. Maximum reference values: travel length 100 m, height and width 10 m, weight 200,000 kg."))}</p></fieldset>
-      <fieldset><legend>${esc(t("Campsite matching preferences"))}</legend><label>${esc(t("Source says it allows"))}<select id="kt-rig-category">${option('all','Any / unspecified')}${option('tent','Tents')}${option('trailer','Trailers and caravans')}</select></label>
-      <p>${esc(t("Only source-supported tent and trailer categories are available. Motorhome class, van or truck-camper suitability cannot be inferred from these categories."))}</p>
+      <fieldset><legend>${esc(t("Campsite matching preferences"))}</legend><label>${esc(t("Rig type"))}<select id="kt-rig-category">${option('all','Any / unspecified')}${option('tent','Tent')}${option('trailer','Travel trailer')}${option('fifth_wheel','Fifth wheel')}${option('motorhome','Motorhome')}${option('truck_camper','Truck camper')}${option('pop_up','Pop-up camper')}${option('camper_van','Camper van')}</select></label>
+      <p>${esc(t("Each rig type is checked against the limit Recreation.gov lists for that equipment on a campsite. A campground that does not list your rig type is shown as unknown, never as a fit. Travel combination length is used where a campground limits length including the tow vehicle."))}</p>
       <div class="kt-rig-grid"><label>${esc(t("Reported fee"))}<select id="kt-rig-cost">${COST.map((v,i)=>option(v,['All fees','Free','Free with conditions','Paid','Unknown'][i])).join('')}</select></label><label>${esc(t("Campsite type"))}<select id="kt-rig-type">${TYPE.map((v,i)=>option(v,['All types','Campground','Dispersed','Backcountry','Overnight parking','Other / unspecified'][i])).join('')}</select></label></div>
       <fieldset><legend>${esc(t("Hookups reported"))}</legend>${HOOKUPS.map(v=>`<label class="kt-inline"><input name="rig-hookups" type="checkbox" value="${v}"> ${esc(t(v[0].toUpperCase()+v.slice(1)))}</label>`).join('')}</fieldset>
       <fieldset><legend>${esc(t("Amenities reported"))}</legend>${AMENITIES.map((v,i)=>`<label class="kt-inline"><input name="rig-amenities" type="checkbox" value="${v}"> ${esc(t(['Toilets','Drinking water','Dump station','Showers'][i]))}</label>`).join('')}</fieldset>
@@ -154,5 +156,5 @@
   }
   function download(p){const blob=new Blob([JSON.stringify(validate(p),null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=root.document.createElement('a');a.href=url;a.download='kamptrail-rig-profile.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   function open(){init();if(!dialog)build();opener=root.document.activeElement;draft=store.get()||create();render();status(store.status().notice||'Measurements stay on this device. Save a profile to enable matching.');if(!dialog.open)dialog.showModal();$('#kt-rig-name').focus();}
-  return {version:'2.60.4',schemaVersion:1,MAX_BYTES,KEY,validate,parse,create,fromCanonical,toCanonical,toFilters,createStore,init,open,unlink,getProfile:()=>{init();return store.get();},isLinked:()=>linked};
+  return {version:'2.60.4',schemaVersion:2,CATEGORIES,MAX_BYTES,KEY,validate,parse,create,fromCanonical,toCanonical,toFilters,createStore,init,open,unlink,getProfile:()=>{init();return store.get();},isLinked:()=>linked};
 });

@@ -237,12 +237,14 @@ test('public MVP cleaner excludes unverified activity listings by default while 
 test('RV length and hookup filters use Recreation.gov site summaries and never match unknowns', () => {
   const DQ = require('../data-quality.js');
   const mk = (fid) => ({type: 'Feature', geometry: {type: 'Point', coordinates: [-110, 40]}, properties: {id: `ridb:${fid}`, facility_id: fid, amenities: [], rig_friendly: [], rating: null}});
-  const table = {'1': {t: 10, r: 6, L: 40, g: [[25, 3, 2], [40, 3, 4]], e: 6, w: 6}, '2': {t: 5, r: 0, L: 0}};
+  const eq = o => ['rv','trailer','fifth_wheel','motorhome','truck_camper','pop_up','camper_van'].map(k => o[k] ?? -1);
+  // 2.61.0 evidence: site classes. Campground 2 lists sites but none take RV-type equipment.
+  const table = {'1': {t: 10, r: 6, L: 40, g: [[25, 3, 2], [40, 3, 4]], e: 6, w: 6, v: [[2, eq({rv: 25}), 0, 0, 30, 1, -1, 0], [4, eq({rv: 40}), 0, 0, 30, 1, -1, 0]]}, '2': {t: 5, r: 0, L: 0, v: []}};
   const a = DQ.attachSiteDetails(mk(1), table), b = DQ.attachSiteDetails(mk(2), table), c = DQ.attachSiteDetails(mk(3), table);
   assert.strictEqual(a.properties.rv_max_length, 40);
   assert.strictEqual(b.properties.rv_max_length, null);
   assert.strictEqual(c.properties.rv_max_length, undefined);
-  assert.strictEqual(DQ.sitesFitting(a.properties, 30), 4);
+  assert.strictEqual(DQ.suitability(a.properties, DQ.rigCriteria({rigLength: 30})).qualifying, 4);
   assert.deepStrictEqual(DQ.applyFilters([a, b, c], {rigLength: 35}).map(s => s.properties.id), ['ridb:1']);
   assert.deepStrictEqual(DQ.applyFilters([a, b, c], {rigLength: 45}), []);
   assert.deepStrictEqual(DQ.applyFilters([a, b, c], {hookups: ['electric', 'water']}).map(s => s.properties.id), ['ridb:1']);
@@ -281,15 +283,18 @@ test('rig length and hookups must be met by one campsite, not different sites in
   const DQ = require('../data-quality.js');
   const mk = (fid) => ({type: 'Feature', geometry: {type: 'Point', coordinates: [-110, 40]}, properties: {id: `ridb:${fid}`, facility_id: fid, amenities: [], rig_friendly: [], rating: null}});
   // Campground 1: a 50 ft unpowered site and a 20 ft powered site. Campground 2: one 45 ft powered site. Campground 3: lengths not documented, one powered site.
-  const table = {'1': {t: 2, r: 2, L: 50, g: [[20, 1, 1], [50, 0, 1]], e: 1}, '2': {t: 1, r: 1, L: 45, g: [[45, 1, 1]], e: 1}, '3': {t: 1, r: 1, L: 0, g: [[0, 1, 1]], e: 1}};
+  const eq = o => ['rv','trailer','fifth_wheel','motorhome','truck_camper','pop_up','camper_van'].map(k => o[k] ?? -1);
+  const table = {'1': {t: 2, r: 2, L: 50, v: [[1, eq({rv: 20}), 0, 0, 30, 0, 0, 0], [1, eq({rv: 50}), 0, 0, -1, 0, 0, 0]]}, '2': {t: 1, r: 1, L: 45, v: [[1, eq({rv: 45}), 0, 0, 30, 0, 0, 0]]},
+    '3': {t: 1, r: 1, L: 0, v: [[1, eq({rv: 0}), 0, 0, 30, 0, 0, 0]]}};
   const sites = ['1', '2', '3'].map(id => DQ.attachSiteDetails(mk(id), table));
   const ids = f => DQ.applyFilters(sites, f).map(s => s.properties.id);
   assert.deepStrictEqual(ids({rigLength: 40, hookups: ['electric']}), ['ridb:2']);
   assert.deepStrictEqual(ids({rigLength: 40}), ['ridb:1', 'ridb:2']);
   assert.deepStrictEqual(ids({hookups: ['electric']}), ['ridb:1', 'ridb:2', 'ridb:3']);
   assert.deepStrictEqual(ids({rigLength: 40, hookups: ['electric'], rigIncludeUnknown: true}), ['ridb:2', 'ridb:3']);
-  assert.strictEqual(DQ.matchingSites(sites[0].properties, 40, ['electric']), 0);
-  assert.strictEqual(DQ.matchingSites(sites[1].properties, 40, ['electric']), 1);
+  const fit = (site, f) => DQ.suitability(site.properties, DQ.rigCriteria(f)).qualifying;
+  assert.strictEqual(fit(sites[0], {rigLength: 40, hookups: ['electric']}), 0);
+  assert.strictEqual(fit(sites[1], {rigLength: 40, hookups: ['electric']}), 1);
 });
 
 test('full fee evidence survives reconciliation, conditional refinement and both conflict merge orders',()=>{
@@ -325,7 +330,7 @@ test('a BLM primitive campsite is dispersed and free or paid only on its own com
   assert.deepEqual(site.type_evidence,{kind:'structured_classification',source:'Bureau of Land Management',source_record_id:id,field:'FET_SUBTYPE',value:NO_FEE,retrieved_at:'2026-12-15'});
   assert.equal(site.fee_status,'free');assert.equal(site.cost,0);assert.equal(site.fee_text,NO_FEE);
   // The layer has no amenity, rig or site-length field, so none is set from it.
-  assert.deepEqual(site.amenities,[]);assert.deepEqual(site.rig_friendly,[]);assert.equal(quality.matchingSites(site,25,[],true),0);
+  assert.deepEqual(site.amenities,[]);assert.deepEqual(site.rig_friendly,[]);assert.equal(quality.suitability(site,quality.rigCriteria({rigLength:25})).state,'no_data');
   const paid=quality.normalizeFeature(point(record({fee_status:'paid',cost:null,fee_text:'Campsite - Primitive - Non Reservable - Fee',
     type_evidence:{kind:'structured_classification',field:'FET_SUBTYPE',value:'Campsite - Primitive - Non Reservable - Fee'}}))).properties;
   assert.equal(paid.type,'dispersed');assert.equal(paid.fee_status,'paid');assert.equal(paid.cost,null);
