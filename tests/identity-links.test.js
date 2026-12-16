@@ -279,7 +279,7 @@ test('an ordinary abbreviation, plural, spacing or district suffix is the same n
   // Beyond 500 m the merge would drop a point that may be the better one (Rattin, Crags), so the link waits.
   const apart = oneMile();
   apart.records.set(...record('usfs:33452', 38.7320, -106.7591667));
-  assert.deepEqual(buildLinks(apart).tier1.map(row => [row.automatic, row.not_automatic_reasons]), [[false, ['the Forest Service point is 531 m from the Recreation.gov point, and merging would drop it']]]);
+  assert.deepEqual(buildLinks(apart).tier1.map(row => [row.automatic, row.not_automatic_reasons.map(text => text.replace(/\d+\.\d m/, 'N m'))]), [[false, ['the Forest Service point is N m from the Recreation.gov point, over the 500 m limit, and merging would drop it']]]);
   apart.records.set(...record('usfs:33452', 38.7316, -106.7591667));
   assert.deepEqual(buildLinks(apart).tier1.map(row => [row.automatic, row.evidence.distance_m]), [[true, 487]]);
   // A site whose public name is a different place waits for a person, even when the internal name agrees (Frenchman).
@@ -316,9 +316,11 @@ test('the saved links and queue match the saved catalogue', () => {
   if (sha256(indexText) === snapshot) {
     // One Mile was a Tier 1 link in 2.60.3. The ledger applied it in 2.60.4, so the link is no longer proposed.
     assert.equal(links.tier1.find(row => row.usfs_record === 'usfs:33452'), undefined);
-    assert.deepEqual(index.sites.find(row => row.id === 'ridb:232156').legacy_ids, ['usfs:33452']);
     // The OpenStreetMap element and Stevens Creek still wait for a person.
-    for (const pair of ['osm:way:335221812,ridb:232156,', 'osm:way:369742932,ridb:234055,']) assert.ok(queueText.includes('\n' + pair), pair);
+    // 2.60.5 merged the One Mile OpenStreetMap element by a recorded Tier 2 decision. Stevens Creek still waits.
+    assert.ok(!queueText.includes('\nosm:way:335221812,'));
+    assert.deepEqual(index.sites.find(row => row.id === 'ridb:232156').legacy_ids, ['osm:way:335221812', 'usfs:33452']);
+    assert.ok(queueText.includes('\nosm:way:369742932,ridb:234055,'));
     // Shady Pines and Steel Bridge stay held through regeneration, with their reasons.
     const shady = links.held.find(row => row.usfs_record === 'usfs:5032'), steel = links.held.find(row => row.usfs_record === 'usfs:73971');
     assert.equal(shady.ridb_record, 'ridb:232016');

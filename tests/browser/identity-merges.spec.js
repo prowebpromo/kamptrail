@@ -1,4 +1,4 @@
-// 2.60.4: a link or saved stop for a listing the merge ledger absorbed opens its host. Real catalogue files.
+// 2.60.4 and 2.60.5: a link or saved stop for a listing the merge ledger absorbed opens its host. Real catalogue files.
 const {test,expect}=require('@playwright/test');
 test.setTimeout(90000);
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=','base64');
@@ -24,7 +24,11 @@ for(const size of [{name:'desktop',width:1280,height:900},{name:'phone',width:39
         ownListing:all.some(f=>f.properties.id===usfs),hostCount:all.filter(f=>f.properties.id===ridb).length,published:window.KampTrailData.publishedId(usfs),
         osmStillSeparate:all.some(f=>f.properties.id===osm),stops:window.KampTrailTrip.getStops().length,markers:document.querySelectorAll('.leaflet-popup').length};
     },[USFS,RIDB,OSM]);
-    expect(state).toEqual({resolved:RIDB,members:[USFS],type:'established',ownListing:false,hostCount:1,published:RIDB,osmStillSeparate:true,stops:1,markers:1});
+    // 2.60.5: the OpenStreetMap element is a member too, by a recorded Tier 2 decision. One card for three ids.
+    expect(state).toEqual({resolved:RIDB,members:[OSM,USFS],type:'established',ownListing:false,hostCount:1,published:RIDB,osmStillSeparate:false,stops:1,markers:1});
+    expect(await page.evaluate(id=>window.KampTrailData.publishedId(id),OSM)).toBe(RIDB);
+    // The element said nothing on status or fee, so only the Forest Service notice shows.
+    await expect(popup.locator('.kt-member-notice')).toHaveCount(1);
     // Round 1 review, finding 2: the Forest Service record says closed (imported 2026-11-29). That stays the record's
     // statement, with its source and date. It is not this listing's status, and no closure notice is raised from it.
     const notice=popup.locator('.kt-member-notice[data-kt-member="'+USFS+'"]');

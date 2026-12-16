@@ -719,7 +719,7 @@
     const declaredHosts = new Map(Object.entries(data.merges || {}));
     return {preferredIds, previousHosts, ...(declaredHosts.size ? {declaredHosts} : {})};
   }
-  // A declared merge (2.60.4) joins two listings the reviewed ledger names. The ledger settles identity: the ids
+  // A declared merge (2.60.5) joins two listings the reviewed ledger names. The ledger settles identity: the ids
   // stay together and the old id keeps resolving. Whether the member may lend the host a fact is decided here,
   // from the records as they are now, every time.
   // The same limits the link builder applies before a pair may enter the ledger. They are applied again on every
@@ -732,7 +732,9 @@
   function declaredFaults(host, member, sharing = []) {
     const p = host.properties, q = member.properties, faults = [], a = ownPoint(host), b = ownPoint(member);
     if (!a || !b) faults.push('a record has no valid point');
-    else { const d = distanceMeters(a, b); if (!(d <= DECLARED_MAX_METERS)) faults.push('the records are ' + Math.round(d) + ' m apart'); }
+    // The limit is inclusive and read to the millimetre, so floating-point dust on an exact 500 m is not a fault.
+    // The message keeps one decimal: 500.1 m is reported as 500.1 m, never as 500 m.
+    else { const d = Math.round(distanceMeters(a, b) * 1000) / 1000; if (!(d <= DECLARED_MAX_METERS)) faults.push('the records are ' + d.toFixed(1) + ' m apart, over the ' + DECLARED_MAX_METERS + ' m limit'); }
     if (knownType(p.type) && knownType(q.type) && p.type !== q.type) faults.push('type ' + p.type + ' against ' + q.type);
     const charged = v => v === 'paid';
     if ((p.fee_status === 'free' && charged(q.fee_status)) || (charged(p.fee_status) && q.fee_status === 'free')) faults.push('fee ' + p.fee_status + ' against ' + q.fee_status);
@@ -766,7 +768,9 @@
       // fee class takes the member's, named as the member's.
       if (hadFee) for (const key of FEE_FIELDS) { if (own[key] === undefined) delete p[key]; else p[key] = own[key]; }
     }
-    p.member_notices = [...previousNotices, notice].sort((x, y) => x.source_record_id < y.source_record_id ? -1 : x.source_record_id > y.source_record_id ? 1 : 0);
+    // A member with nothing to say on status, season, restrictions or fee leaves no notice.
+    const said = ['open_status', 'season', 'restrictions', 'stay_limit', 'fee_status', 'fee_text'].some(key => notice[key] !== undefined);
+    p.member_notices = [...previousNotices, ...(said ? [notice] : [])].sort((x, y) => x.source_record_id < y.source_record_id ? -1 : x.source_record_id > y.source_record_id ? 1 : 0);
     p.declared_members = [...new Set([...(p.declared_members || []), q.id])].sort();
     return host;
   }
@@ -829,7 +833,7 @@
       features.push(f);ids.set(p.id,f);
       const key=`${cx},${cy}`;if(!grid.has(key))grid.set(key,[]);grid.get(key).push(f);
     }
-    // Declared merges (2.60.4): the reviewed ledger names two listings that an agency's own records state are
+    // Declared merges (2.60.5): the reviewed ledger names two listings that an agency's own records state are
     // one place. They are joined here, after name and distance matching, so the result does not depend on read
     // order. Both must be present as the head of their own listing. A listing that has not loaded, or a record
     // that sits inside another listing, is left as it is. A source point with its own identity is never joined.
@@ -1276,6 +1280,6 @@
     const runFailed = !!h.run && !c.fresh && (c.failed || 0) > 0;
     return {degraded: runFailed || rows.some(r => r.status === 'failing' || r.status === 'stale'), runFailed, lastRun: h.run ? day(h.run.started) : null, runCounts: c, rows, issues};
   }
-  global.DataQuality={mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,siteLengthGaps,lengthFeetLabel,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.60.4',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,sitesFitting,matchingSites,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,siteLengthGaps,lengthFeetLabel,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.60.5',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,sitesFitting,matchingSites,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

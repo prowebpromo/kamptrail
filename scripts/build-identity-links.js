@@ -183,7 +183,7 @@ function buildLinks({sites, records, infra, reviewHolds = []}) {
     // The merged listing keeps the host's point and drops the member's. Beyond 500 m a person checks which point
     // serves visitors first: at Rattin and Crags the Forest Service point sat by the campsites and the
     // Recreation.gov point more than a kilometre away.
-    if (distance !== null && distance > AUTOMATIC_MAX_METERS) waits.push(`the Forest Service point is ${Math.round(distance)} m from the Recreation.gov point, and merging would drop it`);
+    if (distance !== null && Math.round(distance * 1000) / 1000 > AUTOMATIC_MAX_METERS) waits.push(`the Forest Service point is ${distance.toFixed(1)} m from the Recreation.gov point, over the ${AUTOMATIC_MAX_METERS} m limit, and merging would drop it`);
     // The merged listing keeps the host's point. When another listing sits on exactly that point (two group
     // campgrounds published at one Recreation.gov coordinate), merging would send both to the same place and
     // drop the Forest Service's distinct points. A person decides those.
@@ -300,6 +300,12 @@ function buildFromRepository(root = ROOT) {
   const holdsFile = path.join(directory, 'identity-review-holds.json'), holdsText = fs.existsSync(holdsFile) ? fs.readFileSync(holdsFile, 'utf8') : null;
   const reviewHolds = holdsText ? require('./build-identity-merges.js').validateHolds(JSON.parse(holdsText)).holds : [];
   const infra = JSON.parse(infraText), result = buildLinks({sites: JSON.parse(indexText).sites, records: readRecords(directory), infra, reviewHolds});
+  // Recorded Tier 2 decisions fill the decision columns. The queue itself never decides anything.
+  const decisionsFile = path.join(root, 'docs', 'identity', 'tier2-decisions.json');
+  if (fs.existsSync(decisionsFile)) {
+    const recorded = new Map(JSON.parse(fs.readFileSync(decisionsFile, 'utf8')).decisions.map(row => [row.first + '|' + row.second, row]));
+    for (const row of result.queue) { const made = recorded.get(row.first + '|' + row.second); if (made) Object.assign(row, {decision: made.decision + ': ' + made.reasons.join(' ; '), decided_by: made.decided_by, decided_on: made.decided_on}); }
+  }
   const links = {version: 1,
     note: 'Proposed links only. Nothing reads this file to build the catalogue. Tier 1 links are applied in a later release through data/campsites/identity-merges.json.',
     inputs: {search_index_sha256: sha256(indexText), usfs_infra_keys_sha256: sha256(infraText), review_holds_sha256: holdsText ? sha256(holdsText) : null, infra_keys_retrieved: infra.source.retrieved, infra_sites_retrieved: infra.site_source.retrieved},
@@ -318,4 +324,4 @@ if (require.main === module) {
   console.log(JSON.stringify(result.stats, null, 1));
 }
 
-module.exports = {buildLinks, buildFromRepository, normalizedName, nameKey, sameName, nameContains, agencyOf, recidInWebsite, csv, meters, COLUMNS};
+module.exports = {buildLinks, buildFromRepository, readRecords, normalizedName, nameKey, sameName, nameContains, agencyOf, recidInWebsite, csv, meters, COLUMNS};

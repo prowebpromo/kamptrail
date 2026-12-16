@@ -81,7 +81,12 @@ function buildSearchIndex(collections, quality = DataQuality, siteDetails = null
     // Rig conflict check for an OSM host joined to a Recreation.gov facility by alias, as the map attaches it.
     if(siteDetails&&quality.attachRigCheck)quality.attachRigCheck(feature,siteDetails);
     const states = new Set();
+    // An OpenStreetMap element is filed under every state whose download box contains it, so one near a border
+    // sits in two state files. A member the ledger merged in does not lend those states to an agency host:
+    // Au Train Lake in Michigan is not also in Wisconsin.
+    const lent = id => id !== feature.properties.id && id.startsWith('osm:') && declaredHosts?.get(id) === feature.properties.id;
     for (const id of featureIds(feature)) {
+      if (lent(id)) continue;
       for (const state of stateById.get(id) || []) states.add(state);
     }
     if (!states.size) throw new Error(`No source snapshot found for ${feature.properties.id}`);
@@ -229,14 +234,30 @@ function publish(directory, options = {}) {
     }
     metadataText=JSON.stringify(metadata,null,2)+'\n';
   }
-  const replace=(file,text)=>{fs.writeFileSync(file+'.tmp',text);fs.renameSync(file+'.tmp',file);};
-  replace(historyPath,History.serializeHistory(history));
+  // All new files are written beside the old ones first. Then the old ones are set aside and the new ones moved
+  // in. If any step fails, every file already replaced is put back and the leftovers are removed, so the
+  // directory never holds a new index beside an old host map.
   const output = path.join(directory, 'search-index.json');
-  replace(output,indexText);
-  // Canonical hosts for the browser, so the map elects the same listing ids as this index.
-  replace(path.join(directory,'identity-hosts.json'),hostsText);
-  if(metadataText!==null)replace(stateIndex,metadataText);
-  replace(path.join(directory,'coordinate-index.json'),coordinateText);
+  const outputs = [[historyPath, History.serializeHistory(history)], [output, indexText],
+    // Canonical hosts for the browser, so the map elects the same listing ids as this index.
+    [path.join(directory,'identity-hosts.json'), hostsText], ...(metadataText!==null?[[stateIndex, metadataText]]:[]), [path.join(directory,'coordinate-index.json'), coordinateText]];
+  const io = options.fs || fs, moved = [];
+  try {
+    for (const [file, text] of outputs) io.writeFileSync(file+'.tmp', text);
+    for (const [file] of outputs) {
+      const existed = io.existsSync(file);
+      if (existed) io.renameSync(file, file+'.previous');
+      moved.push([file, existed]);
+      io.renameSync(file+'.tmp', file);
+    }
+  } catch (error) {
+    for (const [file, existed] of moved.reverse()) {
+      try { if (existed && fs.existsSync(file+'.previous')) { fs.rmSync(file, {force: true}); fs.renameSync(file+'.previous', file); } else if (!existed) fs.rmSync(file, {force: true}); } catch { /* reported below */ }
+    }
+    for (const [file] of outputs) fs.rmSync(file+'.tmp', {force: true});
+    throw new Error('Publishing stopped and the previous files were restored: ' + error.message);
+  }
+  for (const [file] of outputs) fs.rmSync(file+'.previous', {force: true});
   return {result, bytes: fs.statSync(output).size};
 }
 
