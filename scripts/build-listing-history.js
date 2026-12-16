@@ -52,18 +52,21 @@ function reviewedRemovals(root){
   for(const row of data.removed)if(!row||typeof row.id!=='string'||!/^blm-site:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(row.id)||!['reason','reviewed_by','reviewed_at'].every(key=>typeof row[key]==='string'&&row[key].trim())||!reviewDate(row.reviewed_at))throw Error('Invalid reviewed removal entry');
   return new Set(data.removed.map(row=>row.id));
 }
-function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listings:[]},previousRecords=[],currentRecords=[],scopes=new Set(),archivedAt,reviewedRemovals:cleared=new Set()}){
+function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listings:[]},previousRecords=[],currentRecords=[],scopes=new Set(),archivedAt,reviewedRemovals:cleared=new Set(),declaredHosts=new Map()}){
   History.validateHistory(priorHistory);
   if(!Array.isArray(previousIndex?.sites)||!Array.isArray(currentIndex?.sites))throw Error('Invalid history build index');
   const result={version:1,listings:structuredClone(priorHistory.listings)},reserved=History.historyMap(priorHistory);
   const currentCanonicals=new Set(currentIndex.sites.map(row=>row.id));
+  // A listing the reviewed ledger merged into another is not archived: its id is a member of the host and keeps resolving there.
+  const currentHost=new Map(currentIndex.sites.flatMap(row=>(row.legacy_ids||[]).map(id=>[id,row.id])));
+  const mergedAway=id=>declaredHosts.has(id)&&currentHost.get(id)===declaredHosts.get(id);
   const redirectedIds = new Map();
   for (const [id, host] of Object.entries(previousIndex.redirects || {})) {
     if (!redirectedIds.has(host)) redirectedIds.set(host, []);
     redirectedIds.get(host).push(id);
   }
   for(const site of previousIndex.sites){
-    if(reserved.has(site.id)||currentCanonicals.has(site.id))continue;
+    if(reserved.has(site.id)||currentCanonicals.has(site.id)||mergedAway(site.id))continue;
     const source=sourceOf(site.id),old=ownRecords(previousRecords,site.id),now=ownRecords(currentRecords,site.id);
     // An archived id is never reactivated. A BLM point's GlobalID can change, and a point can be held for a
     // passing fault, so one that leaves the catalogue is archived only after a review names it.
@@ -119,7 +122,7 @@ function buildFromCheckout({root,baselineRoot=root,baseRef,previousIndexPath,out
   const health=JSON.parse(fs.readFileSync(path.join(root,'data/health.json'),'utf8'));
   const result=buildHistory({previousIndex:previous,currentIndex:current,priorHistory:prior,
     previousRecords:readRecords(names,name=>git('show',`${baseRef}:${name}`)),currentRecords:readRecords(currentNames,name=>fs.readFileSync(path.join(root,name),'utf8')),
-    scopes:successfulScopes(health),archivedAt,reviewedRemovals:reviewedRemovals(root)});
+    scopes:successfulScopes(health),archivedAt,reviewedRemovals:reviewedRemovals(root),declaredHosts:require('./build-search-index.js').readDeclaredHosts(path.join(root,'data/campsites'))||new Map()});
   fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output+'.tmp',History.serializeHistory(result));fs.renameSync(output+'.tmp',output);
   return result;
 }
