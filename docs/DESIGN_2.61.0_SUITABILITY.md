@@ -1,0 +1,105 @@
+# 2.61.0 design note: shared RV suitability engine
+
+Written 2026-12-16 for Codex review before any code. Release A of the four-release MVP sequence the owner approved. No implementation starts until this note is reviewed. Merge and deploy need the owner's approval at an exact head.
+
+## Goal
+A camper saves "fifth wheel, 35 ft" once. Every place the app shows a campground gives the same answer for that rig, from the same evidence, with the same words.
+
+## Baseline, measured on main (2.60.4) and the Recreation.gov export of 2026-12-16
+- 61,742 overnight campsites in 1,631 catalogue campgrounds. 49,435 permit some RV-type equipment, in 1,369 campgrounds.
+- FIFTH WHEEL is named on 8,060 sites and has a positive length on 3,723, in 267 campgrounds.
+- At 35 ft: 996 campgrounds have a site by today's rule (largest length across all RV equipment). 105 have a site with a 35 ft fifth-wheel entry.
+- On 1,289 sites the fifth-wheel maximum is below the figure the app uses today.
+- 278 electric sites in 54 campgrounds read as no electric.
+- One decision function, `matchingSites` in `data-quality.js`, over a signature `[length_ft, hookup_bits, count]`. Callers: `app.js` (Filters), `data-loader.js` (popup), `routes.js` (route discovery), `trail-area-camps.js` (Trail-first).
+- Sizes: `search-index.json` 9,017,451 bytes, 2,006,438 gzipped. `ridb-sites.json` 220,794 bytes, 46,611 gzipped.
+- The rig profile already stores campsite fit length and travel combination length separately. Its category offers Any, Tents and Trailers only.
+
+## Decisions
+
+### 1. Evidence per campsite
+`scripts/build_ridb_sites.py` writes one record per site class (identical sites grouped, with a count):
+- role: visitor, nonvisitor or unknown
+- access: drive-in, walk-in, boat-in, hike-in, tent-only, group
+- a maximum per equipment type the source names: rv, trailer, fifth_wheel, pickup_camper, pop_up, camper_van. Absent is not zero. Zero is missing.
+- vehicle length (Max Vehicle Length) and driveway length, each on its own
+- electric: no, yes with amperage, or yes with amperage unknown. Water. Sewer.
+- up to five campsite ids per class as evidence, and the full list in a build report outside the published files
+
+Hookups count only on explicit positives. Electric by type comes from an exact list of site types (STANDARD ELECTRIC, RV ELECTRIC, TENT ONLY ELECTRIC, GROUP STANDARD ELECTRIC, EQUESTRIAN ELECTRIC and the rest of the export's ELECTRIC types). No substring test. A type that says electric with no amperage is electric, amperage unknown. A type and an attribute that disagree make the site's electric status conflicting.
+
+### 2. Role, and the campsite API
+The export is the primary source. It has no status column, so it cannot tell a host or payment row from a visitor site.
+- New `scripts/fetch_ridb_site_status.py` reads the campsite API for catalogue campgrounds that have at least one MANAGEMENT row (667 today). Build time only.
+- Cache: `data/sources/ridb-site-status.json`, per campground, with retrieval time, URL and the fields read (type, status, reserve type, name). One request at a time, a pause between requests, back off on 429, stop on 403. A failed or empty read keeps the last validated entry. The file is replaced atomically. The app never calls the API.
+- Rule: nonvisitor when the type is MANAGEMENT and the cached status is "Not Reservable Management", or the name is a host, payment or placeholder name (HOST, S&P, ScanPay, Scan and Pay, XXX). A MANAGEMENT row with neither is role unknown. A visitor first-come site (status "Not Reservable", normal type) is a visitor site.
+- Nonvisitor rows are not sites. Unknown-role rows are never a fit and are counted as unknown.
+
+### 3. Facility restrictions
+- `data/campsites/facility-restrictions.json`, reviewed entries in the style of the review holds: campground id, kind (length cap in feet, combined length applies, turnaround or access wording), the quoted sentence, source URL, date, reviewer.
+- A number enters only through a reviewed entry. Nothing is extracted from prose by code.
+- First entries are the fixtures (Riverside, Soldier Creek, Granite Flat, Bogan Flats, Quaking Aspen, Mammoth Pool) and the Gunnison pilot campgrounds.
+- For every other campground the builder sets one flag when the facility text mentions a vehicle length or turnaround limit. The flag shows "this campground publishes a vehicle restriction" with a link. It changes no verdict.
+
+### 4. The decision
+`DataQuality.suitability(listing, rig)` in `data-quality.js`. `rig` is the saved profile: type, campsite fit length, travel combination length, hookups. It returns two separate answers.
+
+Campsite suitability, per site class, first match wins:
+1. Nonvisitor: not counted.
+2. Role unknown: unknown.
+3. Walk-in, boat-in, hike-in or tent-only: does not fit.
+4. The rig's own equipment type has a positive maximum: fits when the length is within it, otherwise does not fit.
+5. The rig's type is absent or zero and another RV type has a positive maximum that covers the length: "length fits, fifth wheel not documented". This is unknown, shown as its own class.
+6. No RV equipment evidence: unknown.
+Then, for a site that fits by rule 4:
+- vehicle length is positive and shorter than the rig: conflicting evidence
+- a reviewed facility cap is shorter than the rig: conflicting evidence
+- driveway is shorter than the rig: fits with a caveat
+- selected hookups are not all explicit positives: does not fit for hookups. Conflicting electric evidence: conflicting.
+A campground's answer is its best class in this order: fits, fits with a caveat, length fits and type not documented, conflicting evidence, unknown, does not fit. Counts for every class are kept.
+
+Approach suitability, per campground, separate from the site answer: "restriction published" when a reviewed entry or the flag exists, otherwise "not documented". Travel combination length is compared only where a reviewed entry says the limit includes the tow vehicle. If the profile has no combination length, that is a caveat. Road access is not assessed in this release. It belongs to 2.62.0.
+
+Missing or contradictory evidence never yields "fits".
+
+### 5. One engine, every surface
+- `matchingSites`, `sitesFitting` and `siteLengthGaps` are removed. Filters, the popup, Trail-first, route discovery and offline results call `suitability` and one shared label function. A test fails if any other file computes a fit.
+- Filters with a saved rig list: fits, fits with a caveat, and length fits with type not documented, each labelled, in that order. "Include listings with no documented RV length" keeps its meaning for unknown. Conflicting evidence is listed only with that box ticked, and is labelled.
+- The index keeps the old `g` signature for one release beside the new field, so a cached 2.60 page reading a fresh index still works. `g` is removed in 2.62.0.
+
+### 6. My Rig and Filters
+- Rig type becomes: Any, Tent, Travel trailer, Fifth wheel, Motorhome, Truck camper, Pop-up, Camper van. Each maps to one export equipment name.
+- Profile schema version 2. A version 1 profile and a version 1 import are read and upgraded: "trailer" becomes Travel trailer.
+- Filters gets the same rig type control. The OpenStreetMap tent and caravan tags stay as a separate, labelled line of evidence on the card. They no longer decide a length fit.
+
+## Acceptance
+Fixtures first, failing on main, before the engine is written.
+- Fifth wheel: a site with trailer 40 and fifth wheel 30 does not fit a 35 ft fifth wheel. A site with trailer 40 and no fifth-wheel entry is "length fits, fifth wheel not documented".
+- Elk Creek: 13 sites for 35 ft with electric, amperage unknown, as a length and electric test with rig type Any. For a fifth wheel the answer is whatever its fifth-wheel entries say. Sites 005 and 011 carry the 35 ft driveway caveat.
+- Positive: One Mile 26642 at 15 amp. Matterhorn 9166 at 30 amp with water and sewer. A visitor first-come site counts.
+- Negative: Electricity Hookup 0. Full Hookup False, 0, None. STANDARD NONELECTRIC. A management, host, ScanPay or XXX row with RV equipment. A tent-only row with RV equipment. A zero maximum.
+- Conflict, never "fits": Riverside's 30 ft cap. Soldier Creek vehicle against equipment lengths, both directions. Quaking Aspen. Wolf Creek's 99 ft group sites stay group scope.
+- Counts: Rattin 3 at 20 ft and 0 at 30 ft. Stevens Creek's payment row is not a site.
+- Same verdict and wording for each fixture in Filters, the popup, Trail-first, route discovery and offline, at desktop and phone sizes.
+- API cache: a failed refresh leaves the cache byte-identical. A build with no cache entry for a campground marks its MANAGEMENT rows unknown. The app makes no request to recreation.gov.
+- Every published id resolves. A listing with no site data is byte-identical apart from nothing: it gains no field.
+- Both input orders of the catalogue give the same index.
+
+## Measured and reported with the PR
+- Coverage before and after, for a 35 ft fifth wheel and for a 35 ft rig of any type: campgrounds and sites in each class, nationally and within the Gunnison pilot area.
+- The list of campgrounds whose answer changes, with the reason.
+- Performance: time for one filter pass over the full catalogue, before and after, on desktop and a throttled phone profile. Budget: no more than 20 percent slower.
+- Offline data size: raw and gzipped index and site file, before and after. Budget: no more than 150 KB gzipped added. If the per-type evidence exceeds it, the index carries the verdict inputs for the six equipment types only and the card loads the rest on demand.
+
+## Not in this release
+Road and approach evidence, destinations, drive times (2.62.0). Hikes (2.63.0). Itinerary and phone handoff (2.64.0). Site data for campgrounds that have none. Corrections to individual campground records beyond the fixtures.
+
+## Risks
+- Fifth-wheel coverage is thin: 267 of 1,369 campgrounds name it. Most answers for a fifth wheel will be "length fits, fifth wheel not documented". That is honest and must read clearly, or the feature looks empty.
+- The campsite API is unofficial. If it becomes unavailable the cache ages. The build reports the age of each entry and marks rows unknown past a stated age.
+- Index size and filter time. Measured before the PR opens, with the fallback above.
+
+## Open points for Codex
+1. Whether a Full Hookup value of 30 or 50 proves water and sewer, or electric only. 1,219 sites.
+2. Whether "length fits, fifth wheel not documented" should be listed by default or only with the unknown box ticked. This note lists it by default, labelled.
+3. Whether status "Not Available" on a MANAGEMENT row (Mammoth Pool's numbered sites) is nonvisitor or unknown. This note says unknown.
