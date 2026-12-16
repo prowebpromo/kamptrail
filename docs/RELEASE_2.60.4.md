@@ -1,18 +1,18 @@
 # 2.60.4: apply Tier 1 merges
 
-170 Forest Service listings merge into their Recreation.gov listings, on the Forest Service's own key and with the agencies' names in agreement. Nothing else in the catalogue changes. Version 2.60.2 to 2.60.4 (2.60.3 carried no app change). Service worker cache `kt-v114`.
+128 Forest Service listings merge into their Recreation.gov listings, on the Forest Service's own key and with the agencies' names in agreement. Nothing else in the catalogue changes. Version 2.60.2 to 2.60.4 (2.60.3 carried no app change). Service worker cache `kt-v114`.
 
-This note describes the head after Codex's round 1 review of PR #245. The ledger was unpublished, so it was rebuilt from the released baseline (7741ad6). The round 1 head applied 282 merges. This head applies 170.
+This note describes the head after Codex's round 1 review of PR #245. The ledger was unpublished, so it was rebuilt from the released baseline (7741ad6). The round 1 head applied 282 merges. This head applies 128.
 
 ## Result
-- Catalogue: 34,891 to 34,721 listings.
-- 170 listings removed, each a Forest Service listing that is now a member of its Recreation.gov host.
-- 170 host rows changed. No other row changed, and no listing was added.
-- Every id published before still resolves: 37,855 ids before and after. 170 moved by a ledger merge. 0 lost, 0 moved otherwise, 0 claimed by two listings.
-- `search-index.json` sha256 9ba17da93170d73e761d2a5af01d6b8556107ce6949cb163a3873d15c0afad92. Evidence for this commit only.
+- Catalogue: 34,891 to 34,763 listings.
+- 128 listings removed, each a Forest Service listing that is now a member of its Recreation.gov host.
+- 128 host rows changed. No other row changed, and no listing was added.
+- Every id published before still resolves: 37,855 ids before and after. 128 moved by a ledger merge. 0 lost, 0 moved otherwise, 0 claimed by two listings.
+- `search-index.json` sha256 b031ed2b660e612e3fa1f55651b914c6f67e0b37d867c4d2b6c07b8095574eae. Evidence for this commit only.
 - One Mile: `ridb:232156` now carries `usfs:33452`. `osm:way:335221812` is still its own listing and waits for a person, so the three ids are two rows.
 - Shady Pines (`usfs:5032`) and Antelope (`ridb:232016`) stay separate. Steel Bridge (`usfs:73971`, `ridb:251909`) stays separate.
-- Spruce (`ridb:233805`), Ponderosa (`ridb:233804`), Bartoo (`ridb:233263`) and Cedar Flat (`ridb:273816`) stay separate from their Forest Service listings, under recorded review holds.
+- Spruce (`ridb:233805`), Ponderosa (`ridb:233804`), Bartoo (`ridb:233263`) and Cedar Flat (`ridb:273816`) stay separate from their Forest Service listings, under recorded review holds. So do Rattin (`ridb:232774`) and Crags (`ridb:232367`).
 - All 1,376 BLM points are unchanged: each its own listing, no members.
 
 ## What "automatic" means
@@ -24,20 +24,22 @@ The owner approved Tier 1 merges as automatic on 2026-12-14. A link is applied o
 5. No member of either listing names another agency or operator.
 6. The two listings do not differ on type, and do not differ free against paid.
 7. Neither listing shares its exact point with a third listing.
-8. Every 2.60.3 guard holds: one recreation area, one INFRA site, one facility, counted over earlier joins. Each record's own coordinates within 2,000 m. One Recreation.gov facility between the two listings. No BLM point.
+8. The two points are within 500 m. Beyond that the merge would drop a point that may be the better one.
+9. Every 2.60.3 guard holds: one recreation area, one INFRA site, one facility, counted over earlier joins. Each record's own coordinates within 2,000 m. One Recreation.gov facility between the two listings. No BLM point.
 
 Name agreement ignores case, punctuation, a ranger-district suffix, a forest or state in parentheses, "campground", "CG", "family", "day use", plurals, spacing and common abbreviations. "Group", a number or any other word is material.
 
 | Tier 1 links from the released baseline | Count |
 |---|---|
 | Already one listing | 209 |
-| Applied in this release | 170 |
-| Waiting for review | 414 |
-| Held | 78 |
+| Applied in this release | 128 |
+| Waiting for review | 454 |
+| Held | 80 |
 
-Why the 414 wait (a link can have more than one reason):
+Why the 454 wait (a link can have more than one reason):
 - Rests on an earlier join: 292.
-- Forest Service and Recreation.gov names differ: 144. Many are a group campground against a family one.
+- Forest Service and Recreation.gov names differ: 144.
+- The two points are more than 500 m apart: 104. Salmon Cove is one. Many are a group campground against a family one.
 - The linked INFRA site carries another name than the recreation area: 52.
 - A listing shares its exact point with a third listing: 12. Heart Bar and Hirz Bay are two.
 - A member names another agency or operator: 23. Stony Creek is one.
@@ -61,11 +63,11 @@ The general merge filled a host's blank status from the member with no date or s
 - For a ledger merge the host keeps its own opening status, season, restrictions and stay limit, including when it has none. Nothing from the member enters the compact index status, the route summaries or an open filter.
 - The member's wording is kept as `member_notices` with its record id, agency, page link, retrieval date and source date when known. The popup shows it as "A separate Forest Service record for this campground, imported 2026-11-29, says:" with the wording, a statement that it does not set the listing's status and may be out of date, and a link to that record's page.
 - A host closure is never hidden or replaced. "Unreachable" is not treated as a status.
-- Before: One Mile showed "closed" as its own status. After: 0 of the 170 hosts changed status. One Mile shows no status of its own and the Forest Service notice beside it.
+- Before: One Mile showed "closed" as its own status. After: 0 of the 128 hosts changed status. One Mile shows no status of its own and the Forest Service notice beside it.
 - Scope: ledger merges only. The 608 earlier joins behave as before.
 
 ### 3. Fees and refresh safety
-- A fee class the host already has is never replaced, not by a conditional donor either. An unknown host fee takes the member's class with the member's record id, agency, wording and date. 113 hosts are filled: 112 paid, 1 conditional. No known fee changed.
+- A fee class the host already has is never replaced, not by a conditional donor either. An unknown host fee takes the member's class with the member's record id, agency, wording and date. 88 hosts are filled: 87 paid, 1 conditional. No known fee changed.
 - Steel Bridge is under a review hold for individual fee review and is not merged. The popup's standing line on reservation charges still shows for every free or conditional listing.
 - Identity and eligibility are now separate. The ledger keeps the two ids together, so a published redirect is never removed. Before a member lends any fact, the build rechecks the records as they are now: both points valid, within 2,000 m, no type conflict, no free against paid conflict, no existing fee conflict. A member that fails lends nothing, and the index build stops with the reason so the last published catalogue stays until a person looks. The browser applies the same guard and takes no facts.
 - Before, in Codex's simulation: a conditional donor overwrote a known free host and a known paid host, and a donor moved hundreds of kilometres still set the host's fee and status. After: both known fees survive, and the moved donor stops the build with "the records are 312467 m apart".
@@ -83,11 +85,25 @@ Spruce (`ridb:233805`) and Ponderosa (`ridb:233804`) at Lake Isabel are publishe
 - A general guard follows from Spruce and Ponderosa: a link waits when either listing shares its exact point with a third listing. It moved four more pairs out of the ledger, Heart Bar and Hirz Bay among them.
 - No coordinate from Gemini's research was applied, and nothing here asserts a bridge or road condition.
 
+### Codex addendum to round 1 (ten sampled pairs)
+Applied to the ledger:
+- Rattin (`usfs:60831`, `ridb:232774`) and Crags (`usfs:65218`, `ridb:232367`) are under review holds. The facilities match, but the merge would keep a Recreation.gov point 1.3 to 2.0 km from the campsites and drop the Forest Service point beside them. Both had been in the rebuilt ledger.
+- A general guard follows: a link waits when the two points are more than 500 m apart. The saved campsite data carries no coordinates, so the build cannot tell which point serves visitors. 104 links wait for this. The largest applied distance is now 497 m and the median 150 m.
+- Shady Pines, Cedar Flat, Bartoo, Spruce and Ponderosa stay held, as above.
+- Frenchman, Peace Valley and Salmon Cove: Codex finds the identity supported. They are not in the ledger. Frenchman waits on its two INFRA names, Peace Valley on the group wording and Salmon Cove on the 1,883 m between its stored points. Applying them needs a recorded review decision, which this release does not make.
+- The shared-point groups Codex listed (Pike Community, Heart Bar, Red Feather, Hirz Bay) are not merged. No facility is collapsed for sharing a point.
+- Rattin's bridge: the sources conflict. Nothing here states that it is open or closed.
+
+Logged, not in this release:
+1. Directions for boat-only and hike-only campgrounds: Bartoo Island, Kalispell Island, Hideout Canyon, Jarvies Family and Fishermans Group all get driving directions today, on the base as well. Holding a merge does not repair that. It needs dated record-level evidence, a map point with no road route, and the same coverage as the BLM access work. Fishermans Group (`usfs:26273`, `ridb:233993`, 12 m apart) is merged in this release. Its directions are unchanged by the merge.
+2. Rattin rig fit: the only 30 ft site is campsite 63770, labeled host and not available. The public 25 ft and 30 ft counts should be zero. Audit site aggregation for host-only and management inventory, without excluding first-come sites.
+3. Independent review of the four shared-point groups.
+
 ### Ledger validation
 `validate()` now requires an approver with at least three letters, a real calendar date, a release number, and for Tier 1 the evidence bound to the entry: the two record ids equal the absorbed and host ids, the facility equals the host, a key, a distance inside the guard and two retrieval dates. Tier 2 entries are refused until 2.60.5 defines their evidence. `immutable()` checks that every released entry is still present byte for byte, and the ledger builder takes the released ledger as an optional second argument. All five of Codex's negative inputs are rejected.
 
 ### Tests moved off the snapshot
-Expectations that name particular listings (One Mile, Shady Pines, Stevens Creek, the 170 count) now run only when the catalogue matches `tests/fixtures/identity-snapshot.json`. Fixture tests carry the invariants. The redirect path has its own test.
+Expectations that name particular listings (One Mile, Shady Pines, Stevens Creek, the 128 count) now run only when the catalogue matches `tests/fixtures/identity-snapshot.json`. Fixture tests carry the invariants. The redirect path has its own test.
 
 ## How it works
 - `data/campsites/identity-merges.json` is the ledger: absorbed listing, host, tier, evidence, approver, date, release. `scripts/build-identity-merges.js <release> [released-ledger.json]` adds the links that `docs/identity/tier1-links.json` marks automatic.
@@ -100,16 +116,16 @@ Expectations that name particular listings (One Mile, Shady Pines, Stevens Creek
 Adding ledger entries is a reviewed step run by hand. The weekly workflow does not run the ledger builder or the link builder.
 
 ## Tests
-- `tests/identity-merges.test.js`, 16 cases. `tests/identity-links.test.js`, 15 cases, including the shared-point case. `scripts/tests/test_usfs_infra_keys.py`, 10 cases.
+- `tests/identity-merges.test.js`, 16 cases. `tests/identity-links.test.js`, 15 cases, including the shared-point and 500 m cases. `scripts/tests/test_usfs_infra_keys.py`, 10 cases.
 - `tests/browser/identity-merges.spec.js`, desktop and phone, fixed date, local catalogue files: the former link `#site=usfs:33452` opens ONE MILE, a stop saved under the old id is kept, the OpenStreetMap listing stays separate, the Forest Service notice shows with its date and link, no closure notice is raised from it, and the compact index row carries no status.
 - Fail on 9010856, pass here: 10 Node cases and 5 Python cases.
 - Local: 895 Node tests, 535 Python tests, the browser identity check in default and reversed order with 0 differences.
 
 ## Review queue
-Regenerated against the merged catalogue: 1,132 pairs. 603 pass the five tests, 348 not merged, 181 covered by a waiting Tier 1 link, 5 with a Tier 1 hold on the same pair. Decision columns are empty. Stevens Creek stays under human review.
+Regenerated against the merged catalogue: 1,173 pairs. 622 pass the five tests, 349 not merged, 202 covered by a waiting Tier 1 link, 5 with a Tier 1 hold on the same pair. Decision columns are empty. Stevens Creek stays under human review.
 
 ## For production acceptance after approval
-- Yosemite, at the centre the Trail-first panel really uses (37.775, -119.575), 25 miles, counted from the built index: 83 campgrounds with no rig length. 8 fits at 30 ft and at 22 ft, with 74 more that have no documented RV length. 82 with unknown lengths included. The 2.60.2 sample of 87 held both sides of four pairs (Cherry Valley, Saddlebag, Dry Gulch, Dirt Flat).
+- Yosemite, at the centre the Trail-first panel really uses (37.775, -119.575), 25 miles, counted from the built index and confirmed by a local run of the runner at both sizes: 85 campgrounds with no rig length. 8 fits at 30 ft and at 22 ft, with 76 more that have no documented RV length. 84 with unknown lengths included. The 2.60.2 sample of 87 held both sides of four pairs (Cherry Valley, Saddlebag, Dry Gulch, Dirt Flat). Two of those pairs merge in this release and two wait.
 - `scripts/acceptance/rig-fit-live.cjs` now records the centre and radius the panel searches from and counts its expected total from the served index at that centre. It carries no total from an earlier release.
 - Gunnison, direct distance at 38.465, -106.943, 25 miles: 111 to 110 listings, 63 BLM points both times.
 

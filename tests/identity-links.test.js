@@ -276,6 +276,12 @@ test('an ordinary abbreviation, plural, spacing or district suffix is the same n
     const [waiting] = buildLinks({...twins, sites: order}).tier1;
     assert.deepEqual([waiting.automatic, waiting.not_automatic_reasons], [false, ['ridb:232156 shares its exact point with ridb:999']]);
   }
+  // Beyond 500 m the merge would drop a point that may be the better one (Rattin, Crags), so the link waits.
+  const apart = oneMile();
+  apart.records.set(...record('usfs:33452', 38.7320, -106.7591667));
+  assert.deepEqual(buildLinks(apart).tier1.map(row => [row.automatic, row.not_automatic_reasons]), [[false, ['the Forest Service point is 531 m from the Recreation.gov point, and merging would drop it']]]);
+  apart.records.set(...record('usfs:33452', 38.7316, -106.7591667));
+  assert.deepEqual(buildLinks(apart).tier1.map(row => [row.automatic, row.evidence.distance_m]), [[true, 487]]);
   // A site whose public name is a different place waits for a person, even when the internal name agrees (Frenchman).
   data.infra.sites['9391.001191'].public_site_name = 'Big Cove Campground';
   const [link] = buildLinks(data).tier1;
@@ -318,8 +324,8 @@ test('the saved links and queue match the saved catalogue', () => {
     assert.equal(shady.ridb_record, 'ridb:232016');
     assert.ok(shady.reasons.some(text => /^review hold recorded 2026-12-16/.test(text)) && shady.reasons.some(text => /INFRA 45262010602 "Shady Pines Campground", 143 m from the linked site, no Recreation\.gov facility/.test(text)));
     assert.ok(steel.reasons.some(text => /^review hold recorded 2026-12-16: Individual fee review/.test(text)));
-    // The four pairs the owner named on 2026-12-16 are held by recorded review holds.
-    for (const [usfsId, ridbId] of [['usfs:12795', 'ridb:233805'], ['usfs:12776', 'ridb:233804'], ['usfs:6773', 'ridb:233263'], ['usfs:20274', 'ridb:273816']]) {
+    // The four pairs the owner named on 2026-12-16, and Rattin and Crags from Codex's addendum, are held by recorded review holds.
+    for (const [usfsId, ridbId] of [['usfs:12795', 'ridb:233805'], ['usfs:12776', 'ridb:233804'], ['usfs:6773', 'ridb:233263'], ['usfs:20274', 'ridb:273816'], ['usfs:60831', 'ridb:232774'], ['usfs:65218', 'ridb:232367']]) {
       const row = links.held.find(held => held.usfs_record === usfsId);
       assert.equal(row.ridb_record, ridbId);
       assert.ok(row.reasons.some(text => /^review hold recorded 2026-12-16/.test(text)), usfsId);

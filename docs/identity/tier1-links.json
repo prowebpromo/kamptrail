@@ -2,14 +2,14 @@
  "version": 1,
  "note": "Proposed links only. Nothing reads this file to build the catalogue. Tier 1 links are applied in a later release through data/campsites/identity-merges.json.",
  "inputs": {
-  "search_index_sha256": "9ba17da93170d73e761d2a5af01d6b8556107ce6949cb163a3873d15c0afad92",
+  "search_index_sha256": "b031ed2b660e612e3fa1f55651b914c6f67e0b37d867c4d2b6c07b8095574eae",
   "usfs_infra_keys_sha256": "1398eb4ba19963b580b6b9d1c2f60844bef84a105995817d28b2c43528db841a",
-  "review_holds_sha256": "1d541a4d5b1e00e12fa498f2eb29a756f4cbdcc9a05ba49d12e6ddffe3ea402c",
+  "review_holds_sha256": "76e74293224340966949ff861588c254371ea51255c14027f6c38ece8c296a2a",
   "infra_keys_retrieved": "2026-12-16",
   "infra_sites_retrieved": "2026-12-16"
  },
  "rule": {
-  "tier1": "usfs recreation area infra_cn equals INFRA site_cn whose rec1stop_id is the Recreation.gov facility; records within 2000 m; one recreation area, one INFRA site, one facility, counted over every listed claim including earlier joins; the two records have coordinates of their own; the two listings carry one Recreation.gov facility between them; no BLM point. automatic: no review hold, no separately mapped site with the name of the recreation area, the Forest Service, Recreation.gov and INFRA names agree, neither listing shares its exact point with a third listing, the two records head their own listings, the Forest Service listing has no earlier members, and no member disagrees on agency, type or fee",
+  "tier1": "usfs recreation area infra_cn equals INFRA site_cn whose rec1stop_id is the Recreation.gov facility; records within 2000 m; one recreation area, one INFRA site, one facility, counted over every listed claim including earlier joins; the two records have coordinates of their own; the two listings carry one Recreation.gov facility between them; no BLM point. automatic: no review hold, no separately mapped site with the name of the recreation area, the Forest Service, Recreation.gov and INFRA names agree, neither listing shares its exact point with a third listing, the two points are within 500 m, the two records head their own listings, the Forest Service listing has no earlier members, and no member disagrees on agency, type or fee",
   "host_precedence": [
    "ridb",
    "usfs",
@@ -24,20 +24,20 @@
    "key_names_no_facility": 1690,
    "recreation_area_not_listed": 7,
    "facility_not_listed": 1238,
-   "already_one_listing": 379,
-   "linked": 414,
+   "already_one_listing": 337,
+   "linked": 454,
    "linked_automatic": 0,
-   "linked_waiting_for_review": 414,
-   "held": 78
+   "linked_waiting_for_review": 454,
+   "held": 80
   },
   "tier2": {
-   "candidates": 1132,
+   "candidates": 1173,
    "outcomes": {
-    "not merged": 348,
-    "passes the five tests": 603,
-    "covered by a Tier 1 link": 181
+    "not merged": 349,
+    "passes the five tests": 622,
+    "covered by a Tier 1 link": 202
    },
-   "with_evidence_beyond_name_and_distance": 573,
+   "with_evidence_beyond_name_and_distance": 578,
    "with_tier1_hold_on_the_pair": 5
   }
  },
@@ -71,6 +71,36 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:11185 is a member of osm:node:4391442215"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:11186",
+   "ridb_record": "ridb:232832",
+   "evidence": {
+    "infra_cn": "5034.004101",
+    "infra_site_name": "Lightning Tree Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "232832",
+    "distance_m": 1024,
+    "names": [
+     "Lightning Tree Campground",
+     "LIGHTNING TREE"
+    ],
+    "usfs_name": "Lightning Tree Campground",
+    "ridb_name": "LIGHTNING TREE",
+    "infra_site_name_internal": "LIGHTNING TREE FAMILY CG.",
+    "infra_public_site_name": "Lightning Tree Campground"
+   },
+   "host": "ridb:232832",
+   "absorbed": "usfs:11186",
+   "ids_that_would_move": [
+    "usfs:11186"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 1024 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -132,6 +162,36 @@
    "not_automatic_reasons": [
     "names differ: Forest Service \"Red Feather Campground\" against Recreation.gov \"RED FEATHER CALIFORNIA\"",
     "ridb:232267 shares its exact point with ridb:233728 ridb:233729"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:11231",
+   "ridb_record": "ridb:232915",
+   "evidence": {
+    "infra_cn": "5070.004101",
+    "infra_site_name": "Boulder Creek (family Campground )",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "232915",
+    "distance_m": 920,
+    "names": [
+     "Boulder Creek Campground",
+     "BOULDER CREEK (CA)"
+    ],
+    "usfs_name": "Boulder Creek Campground",
+    "ridb_name": "BOULDER CREEK (CA)",
+    "infra_site_name_internal": "BOULDER CREEK (FAMILY CG)",
+    "infra_public_site_name": "Boulder Creek (family Campground )"
+   },
+   "host": "ridb:232915",
+   "absorbed": "usfs:11231",
+   "ids_that_would_move": [
+    "usfs:11231"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 920 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -256,6 +316,36 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:11781 is a member of osm:way:234239616"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:12108",
+   "ridb_record": "ridb:234297",
+   "evidence": {
+    "infra_cn": "5010.002991",
+    "infra_site_name": "Adelaide - Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "234297",
+    "distance_m": 603,
+    "names": [
+     "ADELAIDE CAMPGROUND",
+     "ADELAIDE CAMPGROUND"
+    ],
+    "usfs_name": "ADELAIDE CAMPGROUND",
+    "ridb_name": "ADELAIDE CAMPGROUND",
+    "infra_site_name_internal": "ADELAIDE CAMPGROUND",
+    "infra_public_site_name": "Adelaide - Campground"
+   },
+   "host": "ridb:234297",
+   "absorbed": "usfs:12108",
+   "ids_that_would_move": [
+    "usfs:12108"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 603 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -445,6 +535,36 @@
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:12257 is a member of osm:way:859344792",
     "a member names another agency or operator: osm:way:859344792: High Country Recreation"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:12343",
+   "ridb_record": "ridb:273343",
+   "evidence": {
+    "infra_cn": "5225.007461",
+    "infra_site_name": "BLACK RIVER HARBOR CAMPGROUND",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "273343",
+    "distance_m": 709,
+    "names": [
+     "Black River Harbor Recreation Area",
+     "BLACK RIVER HARBOR CAMPGROUND"
+    ],
+    "usfs_name": "Black River Harbor Recreation Area",
+    "ridb_name": "BLACK RIVER HARBOR CAMPGROUND",
+    "infra_site_name_internal": "BLACK RIVER HARBOR CAMP",
+    "infra_public_site_name": "BLACK RIVER HARBOR CAMPGROUND"
+   },
+   "host": "ridb:273343",
+   "absorbed": "usfs:12343",
+   "ids_that_would_move": [
+    "usfs:12343"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 709 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -975,7 +1095,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:12940 is a member of osm:way:624150541"
+    "rests on an earlier join: usfs:12940 is a member of osm:way:624150541",
+    "the Forest Service point is 652 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -1006,7 +1127,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:12957 is a member of osm:way:427305526"
+    "rests on an earlier join: usfs:12957 is a member of osm:way:427305526",
+    "the Forest Service point is 1274 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -1068,7 +1190,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:12968 is a member of osm:way:428367526"
+    "rests on an earlier join: usfs:12968 is a member of osm:way:428367526",
+    "the Forest Service point is 1896 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -1099,7 +1222,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:12995 is a member of osm:way:487077407"
+    "rests on an earlier join: usfs:12995 is a member of osm:way:487077407",
+    "the Forest Service point is 660 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -1132,7 +1256,8 @@
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:13111 is a member of osm:node:8878410402",
     "names differ: Forest Service \"Carter Meadows Campground\" against Recreation.gov \"CARTER MEADOWS HORSE GROUP\"",
-    "the linked INFRA site has two names: \"CARTER GROUP\" and \"Carter Meadows Campground\""
+    "the linked INFRA site has two names: \"CARTER GROUP\" and \"Carter Meadows Campground\"",
+    "the Forest Service point is 673 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -1222,6 +1347,7 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
+    "the Forest Service point is 1257 m from the Recreation.gov point, and merging would drop it",
     "type dispersed against established"
    ]
   },
@@ -1252,6 +1378,7 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
+    "the Forest Service point is 1719 m from the Recreation.gov point, and merging would drop it",
     "type dispersed against established"
    ]
   },
@@ -1282,6 +1409,7 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
+    "the Forest Service point is 934 m from the Recreation.gov point, and merging would drop it",
     "type dispersed against established"
    ]
   },
@@ -1372,6 +1500,7 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
+    "the Forest Service point is 768 m from the Recreation.gov point, and merging would drop it",
     "type dispersed against established"
    ]
   },
@@ -1402,6 +1531,7 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
+    "the Forest Service point is 660 m from the Recreation.gov point, and merging would drop it",
     "type dispersed against established"
    ]
   },
@@ -1432,6 +1562,7 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
+    "the Forest Service point is 1639 m from the Recreation.gov point, and merging would drop it",
     "type dispersed against established"
    ]
   },
@@ -1462,6 +1593,7 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
+    "the Forest Service point is 571 m from the Recreation.gov point, and merging would drop it",
     "type dispersed against established"
    ]
   },
@@ -1530,6 +1662,36 @@
   {
    "tier": 1,
    "basis": "infra_cn",
+   "usfs_record": "usfs:14923",
+   "ridb_record": "ridb:234756",
+   "evidence": {
+    "infra_cn": "5405.004431",
+    "infra_site_name": "Cherry Valley Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "234756",
+    "distance_m": 645,
+    "names": [
+     "Cherry Valley Campground",
+     "CHERRY VALLEY"
+    ],
+    "usfs_name": "Cherry Valley Campground",
+    "ridb_name": "CHERRY VALLEY",
+    "infra_site_name_internal": "CHERRY VALLEY",
+    "infra_public_site_name": "Cherry Valley Campground"
+   },
+   "host": "ridb:234756",
+   "absorbed": "usfs:14923",
+   "ids_that_would_move": [
+    "usfs:14923"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 645 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
    "usfs_record": "usfs:15047",
    "ridb_record": "ridb:232254",
    "evidence": {
@@ -1592,6 +1754,36 @@
   {
    "tier": 1,
    "basis": "infra_cn",
+   "usfs_record": "usfs:17670",
+   "ridb_record": "ridb:233891",
+   "evidence": {
+    "infra_cn": "5033010357",
+    "infra_site_name": "Mineral Park Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "233891",
+    "distance_m": 504,
+    "names": [
+     "Mineral Park Campground",
+     "Mineral Park Campground"
+    ],
+    "usfs_name": "Mineral Park Campground",
+    "ridb_name": "Mineral Park Campground",
+    "infra_site_name_internal": "MINERAL PARK",
+    "infra_public_site_name": "Mineral Park Campground"
+   },
+   "host": "ridb:233891",
+   "absorbed": "usfs:17670",
+   "ids_that_would_move": [
+    "usfs:17670"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 504 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
    "usfs_record": "usfs:17828",
    "ridb_record": "ridb:233114",
    "evidence": {
@@ -1625,6 +1817,36 @@
   {
    "tier": 1,
    "basis": "infra_cn",
+   "usfs_record": "usfs:17832",
+   "ridb_record": "ridb:232374",
+   "evidence": {
+    "infra_cn": "5351010357",
+    "infra_site_name": "Coal Creek Group Camp",
+    "infra_site_type": "GROUP CAMPGROUND",
+    "rec1stop_id": "232374",
+    "distance_m": 1226,
+    "names": [
+     "Coal Creek Group Campground",
+     "Coal Creek Group Camp"
+    ],
+    "usfs_name": "Coal Creek Group Campground",
+    "ridb_name": "Coal Creek Group Camp",
+    "infra_site_name_internal": "COAL CREEK",
+    "infra_public_site_name": "Coal Creek Group Camp"
+   },
+   "host": "ridb:232374",
+   "absorbed": "usfs:17832",
+   "ids_that_would_move": [
+    "usfs:17832"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 1226 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
    "usfs_record": "usfs:17834",
    "ridb_record": "ridb:232373",
    "evidence": {
@@ -1650,7 +1872,38 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:17834 is a member of osm:node:4875503338"
+    "rests on an earlier join: usfs:17834 is a member of osm:node:4875503338",
+    "the Forest Service point is 535 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:17844",
+   "ridb_record": "ridb:232118",
+   "evidence": {
+    "infra_cn": "5329010357",
+    "infra_site_name": "Turlo Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "232118",
+    "distance_m": 601,
+    "names": [
+     "Turlo Campground",
+     "Turlo Campground"
+    ],
+    "usfs_name": "Turlo Campground",
+    "ridb_name": "Turlo Campground",
+    "infra_site_name_internal": "TURLO",
+    "infra_public_site_name": "Turlo Campground"
+   },
+   "host": "ridb:232118",
+   "absorbed": "usfs:17844",
+   "ids_that_would_move": [
+    "usfs:17844"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 601 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -1712,7 +1965,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:18034 is a member of osm:way:209687436"
+    "rests on an earlier join: usfs:18034 is a member of osm:way:209687436",
+    "the Forest Service point is 577 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -1844,6 +2098,36 @@
   {
    "tier": 1,
    "basis": "infra_cn",
+   "usfs_record": "usfs:18906",
+   "ridb_record": "ridb:233715",
+   "evidence": {
+    "infra_cn": "5088.007191",
+    "infra_site_name": "Sand Lake Recreation Area",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "233715",
+    "distance_m": 548,
+    "names": [
+     "Sand Lake Recreation Area",
+     "SAND LAKE CAMPGROUND"
+    ],
+    "usfs_name": "Sand Lake Recreation Area",
+    "ridb_name": "SAND LAKE CAMPGROUND",
+    "infra_site_name_internal": "SAND LAKE RECREATION AREA",
+    "infra_public_site_name": "Sand Lake Recreation Area"
+   },
+   "host": "ridb:233715",
+   "absorbed": "usfs:18906",
+   "ids_that_would_move": [
+    "usfs:18906"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 548 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
    "usfs_record": "usfs:20336",
    "ridb_record": "ridb:233807",
    "evidence": {
@@ -1870,7 +2154,8 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:20336 is a member of osm:way:335361736",
-    "the linked INFRA site has two names: \"4 JEFFREY CG\" and \"Four Jeffrey Campground\""
+    "the linked INFRA site has two names: \"4 JEFFREY CG\" and \"Four Jeffrey Campground\"",
+    "the Forest Service point is 1910 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -1900,7 +2185,38 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "names differ: Forest Service \"East Fork Campground\" against Recreation.gov \"East Fork Campground – Inyo National Forest (CA)\""
+    "names differ: Forest Service \"East Fork Campground\" against Recreation.gov \"East Fork Campground – Inyo National Forest (CA)\"",
+    "the Forest Service point is 1024 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:20386",
+   "ridb_record": "ridb:232241",
+   "evidence": {
+    "infra_cn": "5220.003721",
+    "infra_site_name": "Tuff Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "232241",
+    "distance_m": 661,
+    "names": [
+     "Tuff Campground",
+     "TUFF CAMPGROUND"
+    ],
+    "usfs_name": "Tuff Campground",
+    "ridb_name": "TUFF CAMPGROUND",
+    "infra_site_name_internal": "TUFF CG",
+    "infra_public_site_name": "Tuff Campground"
+   },
+   "host": "ridb:232241",
+   "absorbed": "usfs:20386",
+   "ids_that_would_move": [
+    "usfs:20386"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 661 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -2024,6 +2340,36 @@
    "automatic": false,
    "not_automatic_reasons": [
     "names differ: Forest Service \"Coldwater Campground\" against Recreation.gov \"Coldwater Campground - Inyo NF (CA)\""
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:20550",
+   "ridb_record": "ridb:234311",
+   "evidence": {
+    "infra_cn": "5140.003721",
+    "infra_site_name": "Convict Lake Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "234311",
+    "distance_m": 689,
+    "names": [
+     "Convict Lake Campground",
+     "CONVICT LAKE CAMPGROUND"
+    ],
+    "usfs_name": "Convict Lake Campground",
+    "ridb_name": "CONVICT LAKE CAMPGROUND",
+    "infra_site_name_internal": "CONVICT LAKE CG",
+    "infra_public_site_name": "Convict Lake Campground"
+   },
+   "host": "ridb:234311",
+   "absorbed": "usfs:20550",
+   "ids_that_would_move": [
+    "usfs:20550"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 689 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -2180,7 +2526,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:20682 is a member of osm:way:335361753"
+    "rests on an earlier join: usfs:20682 is a member of osm:way:335361753",
+    "the Forest Service point is 535 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -2304,7 +2651,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "names differ: Forest Service \"Hahns Peak Lake Campground\" against Recreation.gov \"Hahns Peak Lake Campground - Medicine-Bow Routt NF (CO)\""
+    "names differ: Forest Service \"Hahns Peak Lake Campground\" against Recreation.gov \"Hahns Peak Lake Campground - Medicine-Bow Routt NF (CO)\"",
+    "the Forest Service point is 585 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -2340,6 +2688,36 @@
   {
    "tier": 1,
    "basis": "infra_cn",
+   "usfs_record": "usfs:24982",
+   "ridb_record": "ridb:231915",
+   "evidence": {
+    "infra_cn": "5138.002941",
+    "infra_site_name": "Pine Lake Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "231915",
+    "distance_m": 928,
+    "names": [
+     "Pine Lake Recreation Area",
+     "PINE LAKE CAMPGROUND"
+    ],
+    "usfs_name": "Pine Lake Recreation Area",
+    "ridb_name": "PINE LAKE CAMPGROUND",
+    "infra_site_name_internal": "PINE LAKE CAMPGROUND",
+    "infra_public_site_name": "Pine Lake Campground"
+   },
+   "host": "ridb:231915",
+   "absorbed": "usfs:24982",
+   "ids_that_would_move": [
+    "usfs:24982"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 928 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
    "usfs_record": "usfs:24984",
    "ridb_record": "ridb:231916",
    "evidence": {
@@ -2365,7 +2743,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:24984 is a member of osm:relation:14632456"
+    "rests on an earlier join: usfs:24984 is a member of osm:relation:14632456",
+    "the Forest Service point is 770 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -2521,6 +2900,36 @@
    "automatic": false,
    "not_automatic_reasons": [
     "ridb:232295 shares its exact point with ridb:232057"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:26257",
+   "ridb_record": "ridb:233685",
+   "evidence": {
+    "infra_cn": "7527.004171",
+    "infra_site_name": "Wildhorse Equestrian Camp",
+    "infra_site_type": "HORSE CAMP",
+    "rec1stop_id": "233685",
+    "distance_m": 670,
+    "names": [
+     "Wild Horse Equestrian Campground",
+     "WILD HORSE EQUESTRIAN FAMILY"
+    ],
+    "usfs_name": "Wild Horse Equestrian Campground",
+    "ridb_name": "WILD HORSE EQUESTRIAN FAMILY",
+    "infra_site_name_internal": "WILDHORSE EQUESTRIAN CAMP",
+    "infra_public_site_name": "Wildhorse Equestrian Camp"
+   },
+   "host": "ridb:233685",
+   "absorbed": "usfs:26257",
+   "ids_that_would_move": [
+    "usfs:26257"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 670 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -2709,6 +3118,7 @@
    "not_automatic_reasons": [
     "names differ: Forest Service \"Heart Bar Equestrian Group Campground\" against Recreation.gov \"HEART BAR EQUESTRIAN\"",
     "the linked INFRA site is named \"HEART BAR EQUESTRIAN CG\" and \"Heart Bar Equestrian CG\", not \"Heart Bar Equestrian Group Campground\"",
+    "the Forest Service point is 1316 m from the Recreation.gov point, and merging would drop it",
     "ridb:232057 shares its exact point with ridb:232295"
    ]
   },
@@ -2831,7 +3241,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "names differ: Forest Service \"Skyline Group Campground\" against Recreation.gov \"SKYLINE\""
+    "names differ: Forest Service \"Skyline Group Campground\" against Recreation.gov \"SKYLINE\"",
+    "the Forest Service point is 1197 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -2894,6 +3305,36 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:26451 is a member of osm:node:2381901306"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:26453",
+   "ridb_record": "ridb:231973",
+   "evidence": {
+    "infra_cn": "5255.004171",
+    "infra_site_name": "Marion Mountain Cg",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "231973",
+    "distance_m": 868,
+    "names": [
+     "Marion Mountain Campground",
+     "MARION MOUNTAIN"
+    ],
+    "usfs_name": "Marion Mountain Campground",
+    "ridb_name": "MARION MOUNTAIN",
+    "infra_site_name_internal": "MARION MOUNTAIN CG",
+    "infra_public_site_name": "Marion Mountain Cg"
+   },
+   "host": "ridb:231973",
+   "absorbed": "usfs:26453",
+   "ids_that_would_move": [
+    "usfs:26453"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 868 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -2987,6 +3428,36 @@
    "not_automatic_reasons": [
     "names differ: Forest Service \"Big Meadows Campground and Picnic Area\" against Recreation.gov \"Big Meadows Reservoir Campground (South Central CO)\"",
     "the linked INFRA site is named \"BIG MEADOWS\" and \"Big Meadows Campground\", not \"Big Meadows Campground and Picnic Area\""
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:28950",
+   "ridb_record": "ridb:233810",
+   "evidence": {
+    "infra_cn": "10658.001431",
+    "infra_site_name": "Marshall Park Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "233810",
+    "distance_m": 639,
+    "names": [
+     "Marshall Park Campground",
+     "MARSHALL PARK"
+    ],
+    "usfs_name": "Marshall Park Campground",
+    "ridb_name": "MARSHALL PARK",
+    "infra_site_name_internal": "MARSHALL PARK",
+    "infra_public_site_name": "Marshall Park Campground"
+   },
+   "host": "ridb:233810",
+   "absorbed": "usfs:28950",
+   "ids_that_would_move": [
+    "usfs:28950"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 639 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -3111,7 +3582,8 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:29546 is a member of osm:way:359413606",
-    "names differ: Forest Service \"Lake Fork Campground\" against Recreation.gov \"LAKE FORK(RIO GRANDE NATL FORE\""
+    "names differ: Forest Service \"Lake Fork Campground\" against Recreation.gov \"LAKE FORK(RIO GRANDE NATL FORE\"",
+    "the Forest Service point is 1371 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -3172,7 +3644,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "a member names another agency or operator: ridb:233877: Hoodoo Recreation Services"
+    "a member names another agency or operator: ridb:233877: Hoodoo Recreation Services",
+    "the Forest Service point is 971 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -3482,7 +3955,8 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:34210 is a member of osm:node:2332493741",
-    "the linked INFRA site is named \"LOWER FIR\" and \"Fir Lower Gc\", not \"Lower Fir Group Campground\""
+    "the linked INFRA site is named \"LOWER FIR\" and \"Fir Lower Gc\", not \"Lower Fir Group Campground\"",
+    "the Forest Service point is 1268 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -3514,7 +3988,8 @@
    "automatic": false,
    "not_automatic_reasons": [
     "usfs:34214 carries members from an earlier join: osm:node:2332493815",
-    "the linked INFRA site is named \"UPPER FIR\" and \"Upper Fir\", not \"Upper Fir Group Campground\""
+    "the linked INFRA site is named \"UPPER FIR\" and \"Upper Fir\", not \"Upper Fir Group Campground\"",
+    "the Forest Service point is 1284 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -3699,7 +4174,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:38588 is a member of osm:node:2106213137"
+    "rests on an earlier join: usfs:38588 is a member of osm:node:2106213137",
+    "the Forest Service point is 785 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -3824,7 +4300,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:38646 is a member of osm:node:2109379753"
+    "rests on an earlier join: usfs:38646 is a member of osm:node:2109379753",
+    "the Forest Service point is 1462 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -3855,7 +4332,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:38666 is a member of osm:way:1088084013"
+    "rests on an earlier join: usfs:38666 is a member of osm:way:1088084013",
+    "the Forest Service point is 713 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -3891,6 +4369,96 @@
   {
    "tier": 1,
    "basis": "infra_cn",
+   "usfs_record": "usfs:39052",
+   "ridb_record": "ridb:234289",
+   "evidence": {
+    "infra_cn": "5233.004621",
+    "infra_site_name": "Contorta Point Group Campground",
+    "infra_site_type": "GROUP CAMPGROUND",
+    "rec1stop_id": "234289",
+    "distance_m": 509,
+    "names": [
+     "Contorta Point Group Campground",
+     "CONTORTA POINT GROUP CAMP"
+    ],
+    "usfs_name": "Contorta Point Group Campground",
+    "ridb_name": "CONTORTA POINT GROUP CAMP",
+    "infra_site_name_internal": "CONTORTA POINT",
+    "infra_public_site_name": "Contorta Point Group Campground"
+   },
+   "host": "ridb:234289",
+   "absorbed": "usfs:39052",
+   "ids_that_would_move": [
+    "usfs:39052"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 509 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:39096",
+   "ridb_record": "ridb:232779",
+   "evidence": {
+    "infra_cn": "5392.004621",
+    "infra_site_name": "Simax Group Campground",
+    "infra_site_type": "GROUP CAMPGROUND",
+    "rec1stop_id": "232779",
+    "distance_m": 764,
+    "names": [
+     "Simax Group Campground",
+     "Simax Group Camp"
+    ],
+    "usfs_name": "Simax Group Campground",
+    "ridb_name": "Simax Group Camp",
+    "infra_site_name_internal": "SIMAX GROUP SITE",
+    "infra_public_site_name": "Simax Group Campground"
+   },
+   "host": "ridb:232779",
+   "absorbed": "usfs:39096",
+   "ids_that_would_move": [
+    "usfs:39096"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 764 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:39102",
+   "ridb_record": "ridb:233225",
+   "evidence": {
+    "infra_cn": "5261.004621",
+    "infra_site_name": "Spring Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "233225",
+    "distance_m": 510,
+    "names": [
+     "Spring Campground",
+     "SPRING"
+    ],
+    "usfs_name": "Spring Campground",
+    "ridb_name": "SPRING",
+    "infra_site_name_internal": "SPRING",
+    "infra_public_site_name": "Spring Campground"
+   },
+   "host": "ridb:233225",
+   "absorbed": "usfs:39102",
+   "ids_that_would_move": [
+    "usfs:39102"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 510 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
    "usfs_record": "usfs:39126",
    "ridb_record": "ridb:232778",
    "evidence": {
@@ -3916,7 +4484,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:39126 is a member of osm:way:617705975"
+    "rests on an earlier join: usfs:39126 is a member of osm:way:617705975",
+    "the Forest Service point is 838 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -3978,7 +4547,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:39324 is a member of osm:node:8903530893"
+    "rests on an earlier join: usfs:39324 is a member of osm:node:8903530893",
+    "the Forest Service point is 912 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -4039,6 +4609,36 @@
    "automatic": false,
    "not_automatic_reasons": [
     "the linked INFRA site is named \"LIGHTNING POINT\" and \"Lightning Point Campground\", not \"Lightning Point Group Campground\""
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:42273",
+   "ridb_record": "ridb:233900",
+   "evidence": {
+    "infra_cn": "6072010414",
+    "infra_site_name": "Cape Perpetua Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "233900",
+    "distance_m": 543,
+    "names": [
+     "Cape Perpetua Campground",
+     "CAPE PERPETUA"
+    ],
+    "usfs_name": "Cape Perpetua Campground",
+    "ridb_name": "CAPE PERPETUA",
+    "infra_site_name_internal": "CAPE PERPETUA CAMPGROUND AND GROUP CAMPGROUND",
+    "infra_public_site_name": "Cape Perpetua Campground"
+   },
+   "host": "ridb:233900",
+   "absorbed": "usfs:42273",
+   "ids_that_would_move": [
+    "usfs:42273"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 543 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -4130,7 +4730,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "names differ: Forest Service \"Canal Creek Group Campground\" against Recreation.gov \"CANAL CREEK\""
+    "names differ: Forest Service \"Canal Creek Group Campground\" against Recreation.gov \"CANAL CREEK\"",
+    "the Forest Service point is 1294 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -4254,7 +4855,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:42924 is a member of osm:way:172448768"
+    "rests on an earlier join: usfs:42924 is a member of osm:way:172448768",
+    "the Forest Service point is 1457 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -4285,7 +4887,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:42982 is a member of osm:way:360106931"
+    "rests on an earlier join: usfs:42982 is a member of osm:way:360106931",
+    "the Forest Service point is 631 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -4384,6 +4987,36 @@
   {
    "tier": 1,
    "basis": "infra_cn",
+   "usfs_record": "usfs:4368",
+   "ridb_record": "ridb:234731",
+   "evidence": {
+    "infra_cn": "5025.005581",
+    "infra_site_name": "Frissell Crossing Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "234731",
+    "distance_m": 711,
+    "names": [
+     "Frissell Crossing Campground",
+     "FRISSELL CROSSING CAMPGROUND"
+    ],
+    "usfs_name": "Frissell Crossing Campground",
+    "ridb_name": "FRISSELL CROSSING CAMPGROUND",
+    "infra_site_name_internal": "FRISSELL CROSSING CAMPGROUND",
+    "infra_public_site_name": "Frissell Crossing Campground"
+   },
+   "host": "ridb:234731",
+   "absorbed": "usfs:4368",
+   "ids_that_would_move": [
+    "usfs:4368"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 711 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
    "usfs_record": "usfs:4372",
    "ridb_record": "ridb:234732",
    "evidence": {
@@ -4448,6 +5081,36 @@
   {
    "tier": 1,
    "basis": "infra_cn",
+   "usfs_record": "usfs:4377",
+   "ridb_record": "ridb:233341",
+   "evidence": {
+    "infra_cn": "5003.005581",
+    "infra_site_name": "Mona Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "233341",
+    "distance_m": 578,
+    "names": [
+     "Mona Campground",
+     "MONA"
+    ],
+    "usfs_name": "Mona Campground",
+    "ridb_name": "MONA ",
+    "infra_site_name_internal": "MONA",
+    "infra_public_site_name": "Mona Campground"
+   },
+   "host": "ridb:233341",
+   "absorbed": "usfs:4377",
+   "ids_that_would_move": [
+    "usfs:4377"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 578 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
    "usfs_record": "usfs:4380",
    "ridb_record": "ridb:231986",
    "evidence": {
@@ -4473,7 +5136,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:4380 is a member of osm:way:570407434"
+    "rests on an earlier join: usfs:4380 is a member of osm:way:570407434",
+    "the Forest Service point is 528 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -4533,7 +5197,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "names differ: Forest Service \"Red Diamond Group Campground\" against Recreation.gov \"RED DIAMOND CAMPGROUND\""
+    "names differ: Forest Service \"Red Diamond Group Campground\" against Recreation.gov \"RED DIAMOND CAMPGROUND\"",
+    "the Forest Service point is 665 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -4819,6 +5484,36 @@
   {
    "tier": 1,
    "basis": "infra_cn",
+   "usfs_record": "usfs:44701",
+   "ridb_record": "ridb:232200",
+   "evidence": {
+    "infra_cn": "5229.001931",
+    "infra_site_name": "Rainbow Cg",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "232200",
+    "distance_m": 590,
+    "names": [
+     "Rainbow Campground",
+     "RAINBOW (AZ)"
+    ],
+    "usfs_name": "Rainbow Campground",
+    "ridb_name": "RAINBOW (AZ)",
+    "infra_site_name_internal": "RAINBOW CG",
+    "infra_public_site_name": "Rainbow Cg"
+   },
+   "host": "ridb:232200",
+   "absorbed": "usfs:44701",
+   "ids_that_would_move": [
+    "usfs:44701"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 590 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
    "usfs_record": "usfs:44705",
    "ridb_record": "ridb:232197",
    "evidence": {
@@ -4845,7 +5540,8 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:44705 is a member of osm:node:2330847276",
-    "names differ: Forest Service \"Rolfe C. Hoyer Campground\" against Recreation.gov \"HOYER\""
+    "names differ: Forest Service \"Rolfe C. Hoyer Campground\" against Recreation.gov \"HOYER\"",
+    "the Forest Service point is 1065 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -4877,6 +5573,36 @@
    "not_automatic_reasons": [
     "names differ: Forest Service \"Lewis Canyon Group Campground\" against Recreation.gov \"LEWIS CANYON\"",
     "the linked INFRA site is named \"LEWIS CANYON\" and \"Lewis Canyon\", not \"Lewis Canyon Group Campground\""
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:45428",
+   "ridb_record": "ridb:233839",
+   "evidence": {
+    "infra_cn": "11418010456",
+    "infra_site_name": "Dirt Flat Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "233839",
+    "distance_m": 543,
+    "names": [
+     "Dirt Flat Campground",
+     "DIRT FLAT"
+    ],
+    "usfs_name": "Dirt Flat Campground",
+    "ridb_name": "DIRT FLAT",
+    "infra_site_name_internal": "DIRT FLAT CAMPGROUND",
+    "infra_public_site_name": "Dirt Flat Campground"
+   },
+   "host": "ridb:233839",
+   "absorbed": "usfs:45428",
+   "ids_that_would_move": [
+    "usfs:45428"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 543 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -5928,7 +6654,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "names differ: Forest Service \"Hot Springs Campground and Group sites\" against Recreation.gov \"HOT SPRINGS\""
+    "names differ: Forest Service \"Hot Springs Campground and Group sites\" against Recreation.gov \"HOT SPRINGS\"",
+    "the Forest Service point is 1078 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -6239,6 +6966,7 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:5167 is a member of osm:way:1559227291",
+    "the Forest Service point is 1230 m from the Recreation.gov point, and merging would drop it",
     "ridb:233352 shares its exact point with ridb:233349"
    ]
   },
@@ -6272,6 +7000,36 @@
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:5172 is a member of osm:node:11954825351",
     "a member names another agency or operator: osm:node:11954825351: BoiseNational Forrest"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:5195",
+   "ridb_record": "ridb:232311",
+   "evidence": {
+    "infra_cn": "5200.002731",
+    "infra_site_name": "Bonneville Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "232311",
+    "distance_m": 954,
+    "names": [
+     "Bonneville Campground",
+     "BONNEVILLE"
+    ],
+    "usfs_name": "Bonneville Campground",
+    "ridb_name": "BONNEVILLE",
+    "infra_site_name_internal": "BONNEVILLE CAMPGROUND",
+    "infra_public_site_name": "Bonneville Campground"
+   },
+   "host": "ridb:232311",
+   "absorbed": "usfs:5195",
+   "ids_that_would_move": [
+    "usfs:5195"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 954 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -6395,7 +7153,8 @@
    "automatic": false,
    "not_automatic_reasons": [
     "names differ: Forest Service \"Bull Trout Lake Campground & Group sites\" against Recreation.gov \"BULL TROUT\"",
-    "the linked INFRA site is named \"BULL TROUT CAMPGROUND\" and \"Bull Trout Campground\", not \"Bull Trout Lake Campground & Group sites\""
+    "the linked INFRA site is named \"BULL TROUT CAMPGROUND\" and \"Bull Trout Campground\", not \"Bull Trout Lake Campground & Group sites\"",
+    "the Forest Service point is 930 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -6457,7 +7216,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:5204 is a member of osm:node:8172066991"
+    "rests on an earlier join: usfs:5204 is a member of osm:node:8172066991",
+    "the Forest Service point is 859 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -6520,6 +7280,36 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:5206 is a member of osm:node:8172066992"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:5207",
+   "ridb_record": "ridb:234096",
+   "evidence": {
+    "infra_cn": "5236.002731",
+    "infra_site_name": "RIVER SIDE (ID - BOISE)",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "234096",
+    "distance_m": 806,
+    "names": [
+     "Riverside Campground (Lowman)",
+     "RIVER SIDE (ID - BOISE)"
+    ],
+    "usfs_name": "Riverside Campground (Lowman)",
+    "ridb_name": "RIVER SIDE (ID - BOISE)",
+    "infra_site_name_internal": "RIVERSIDE CAMPGROUND",
+    "infra_public_site_name": "RIVER SIDE (ID - BOISE)"
+   },
+   "host": "ridb:234096",
+   "absorbed": "usfs:5207",
+   "ids_that_would_move": [
+    "usfs:5207"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 806 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -6859,7 +7649,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:53014 is a member of osm:node:1621237470"
+    "rests on an earlier join: usfs:53014 is a member of osm:node:1621237470",
+    "the Forest Service point is 1709 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -7012,7 +7803,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "names differ: Forest Service \"Timothy Lake - Hoodview Campground\" against Recreation.gov \"Hoodview Campground (Timothy Lake, OR)\""
+    "names differ: Forest Service \"Timothy Lake - Hoodview Campground\" against Recreation.gov \"Hoodview Campground (Timothy Lake, OR)\"",
+    "the Forest Service point is 644 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -7665,7 +8457,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:55144 is a member of osm:way:396320229"
+    "rests on an earlier join: usfs:55144 is a member of osm:way:396320229",
+    "the Forest Service point is 1509 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -7730,6 +8523,36 @@
     "rests on an earlier join: usfs:55270 is a member of osm:node:2330847174",
     "names differ: Forest Service \"Chavez Crossing Group Campground\" against Recreation.gov \"CHAVEZ CROSSING\"",
     "the linked INFRA site is named \"CHAVEZ CROSSING\", not \"Chavez Crossing Group Campground\""
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:55352",
+   "ridb_record": "ridb:234287",
+   "evidence": {
+    "infra_cn": "5091.002161",
+    "infra_site_name": "MANZANITA.",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "234287",
+    "distance_m": 1720,
+    "names": [
+     "Manzanita Campground",
+     "MANZANITA."
+    ],
+    "usfs_name": "Manzanita Campground",
+    "ridb_name": "MANZANITA.",
+    "infra_site_name_internal": "MANZANITA",
+    "infra_public_site_name": "MANZANITA."
+   },
+   "host": "ridb:234287",
+   "absorbed": "usfs:55352",
+   "ids_that_would_move": [
+    "usfs:55352"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 1720 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -8168,6 +8991,36 @@
   {
    "tier": 1,
    "basis": "infra_cn",
+   "usfs_record": "usfs:55548",
+   "ridb_record": "ridb:234116",
+   "evidence": {
+    "infra_cn": "5188.004481",
+    "infra_site_name": "Boca Springs Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "234116",
+    "distance_m": 779,
+    "names": [
+     "Boca Springs Campground",
+     "BOCA SPRING"
+    ],
+    "usfs_name": "Boca Springs Campground",
+    "ridb_name": "BOCA SPRING",
+    "infra_site_name_internal": "BOCA SPRINGS",
+    "infra_public_site_name": "Boca Springs Campground"
+   },
+   "host": "ridb:234116",
+   "absorbed": "usfs:55548",
+   "ids_that_would_move": [
+    "usfs:55548"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 779 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
    "usfs_record": "usfs:55550",
    "ridb_record": "ridb:233130",
    "evidence": {
@@ -8411,7 +9264,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:57489 is a member of osm:node:6887736184"
+    "rests on an earlier join: usfs:57489 is a member of osm:node:6887736184",
+    "the Forest Service point is 1071 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -8538,6 +9392,36 @@
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:58001 is a member of osm:way:1484697514",
     "names differ: Forest Service \"Lake Creek Campground\" against Recreation.gov \"Lake Creek Campground - Entiat River\""
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:58141",
+   "ridb_record": "ridb:232356",
+   "evidence": {
+    "infra_cn": "5469010416",
+    "infra_site_name": "Bumping Lake Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "232356",
+    "distance_m": 909,
+    "names": [
+     "Bumping Lake Campground",
+     "Bumping Lake Campground"
+    ],
+    "usfs_name": "Bumping Lake Campground",
+    "ridb_name": "Bumping Lake Campground",
+    "infra_site_name_internal": "BUMPING LAKE (UPPER)",
+    "infra_public_site_name": "Bumping Lake Campground"
+   },
+   "host": "ridb:232356",
+   "absorbed": "usfs:58141",
+   "ids_that_would_move": [
+    "usfs:58141"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 909 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -8795,6 +9679,36 @@
   {
    "tier": 1,
    "basis": "infra_cn",
+   "usfs_record": "usfs:58515",
+   "ridb_record": "ridb:234498",
+   "evidence": {
+    "infra_cn": "17248010700",
+    "infra_site_name": "Salmon Cove Group Camp",
+    "infra_site_type": "GROUP CAMPGROUND",
+    "rec1stop_id": "234498",
+    "distance_m": 1883,
+    "names": [
+     "Salmon Cove Group Campground",
+     "SALMON COVE GROUP SITE"
+    ],
+    "usfs_name": "Salmon Cove Group Campground",
+    "ridb_name": "SALMON COVE GROUP SITE",
+    "infra_site_name_internal": "SALMON COVE",
+    "infra_public_site_name": "Salmon Cove Group Camp"
+   },
+   "host": "ridb:234498",
+   "absorbed": "usfs:58515",
+   "ids_that_would_move": [
+    "usfs:58515"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 1883 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
    "usfs_record": "usfs:5852",
    "ridb_record": "ridb:234264",
    "evidence": {
@@ -8978,7 +9892,8 @@
    "automatic": false,
    "not_automatic_reasons": [
     "names differ: Forest Service \"Trap Creek Campground - Hwy 21\" against Recreation.gov \"TRAP CREEK CAMPGROUND\"",
-    "the linked INFRA site is named \"TRAP CREEK CG\" and \"Trap Creek Campground\", not \"Trap Creek Campground - Hwy 21\""
+    "the linked INFRA site is named \"TRAP CREEK CG\" and \"Trap Creek Campground\", not \"Trap Creek Campground - Hwy 21\"",
+    "the Forest Service point is 693 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -9039,7 +9954,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:5931 is a member of osm:way:1188750459"
+    "rests on an earlier join: usfs:5931 is a member of osm:way:1188750459",
+    "the Forest Service point is 692 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -9071,7 +9987,8 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:5944 is a member of osm:way:238876663",
-    "names differ: Forest Service \"Alturas Inlet Campground\" against Recreation.gov \"ALTURAS LAKE INLET\""
+    "names differ: Forest Service \"Alturas Inlet Campground\" against Recreation.gov \"ALTURAS LAKE INLET\"",
+    "the Forest Service point is 606 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -9134,6 +10051,66 @@
    "not_automatic_reasons": [
     "names differ: Forest Service \"Aspen Point Campground @ Lake of the Woods\" against Recreation.gov \"Aspen Point (Lake of the Woods, OR)\"",
     "the linked INFRA site is named \"ASPEN POINT CAMPGROUND\" and \"Aspen Point Campground\", not \"Aspen Point Campground @ Lake of the Woods\""
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:59727",
+   "ridb_record": "ridb:251712",
+   "evidence": {
+    "infra_cn": "5016010372",
+    "infra_site_name": "Fourmile Lake Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "251712",
+    "distance_m": 1729,
+    "names": [
+     "Fourmile Lake Campground",
+     "Fourmile Lake Campground"
+    ],
+    "usfs_name": "Fourmile Lake Campground",
+    "ridb_name": "Fourmile Lake Campground",
+    "infra_site_name_internal": "FOURMILE LAKE CAMPGROUND AND TRAILHEADS",
+    "infra_public_site_name": "Fourmile Lake Campground"
+   },
+   "host": "ridb:251712",
+   "absorbed": "usfs:59727",
+   "ids_that_would_move": [
+    "usfs:59727"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 1729 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:59731",
+   "ridb_record": "ridb:233705",
+   "evidence": {
+    "infra_cn": "5024010372",
+    "infra_site_name": "Sunset Campground @ Lake Of The Woods",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "233705",
+    "distance_m": 806,
+    "names": [
+     "Sunset Campground @ Lake of the Woods",
+     "Sunset - Lake of the Woods (OR)"
+    ],
+    "usfs_name": "Sunset Campground @ Lake of the Woods",
+    "ridb_name": "Sunset - Lake of the Woods (OR)",
+    "infra_site_name_internal": "SUNSET CAMPGROUND",
+    "infra_public_site_name": "Sunset Campground @ Lake Of The Woods"
+   },
+   "host": "ridb:233705",
+   "absorbed": "usfs:59731",
+   "ids_that_would_move": [
+    "usfs:59731"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 806 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -9602,7 +10579,8 @@
    "automatic": false,
    "not_automatic_reasons": [
     "names differ: Forest Service \"Moore Creek Campground (group/family)\" against Recreation.gov \"MOORE CREEK\"",
-    "the linked INFRA site has two names: \"MOORE CREEK CG-F\" and \"Moore Creek Campground (Group/Family)\""
+    "the linked INFRA site has two names: \"MOORE CREEK CG-F\" and \"Moore Creek Campground (Group/Family)\"",
+    "the Forest Service point is 742 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -9956,6 +10934,36 @@
   {
    "tier": 1,
    "basis": "infra_cn",
+   "usfs_record": "usfs:65210",
+   "ridb_record": "ridb:232117",
+   "evidence": {
+    "infra_cn": "5290.003341",
+    "infra_site_name": "Trumbull Lake Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "232117",
+    "distance_m": 588,
+    "names": [
+     "Trumbull Lake Campground",
+     "TRUMBULL LAKE"
+    ],
+    "usfs_name": "Trumbull Lake Campground",
+    "ridb_name": "TRUMBULL LAKE",
+    "infra_site_name_internal": "TRUMBULL LAKE CAMPGROUND",
+    "infra_public_site_name": "Trumbull Lake Campground"
+   },
+   "host": "ridb:232117",
+   "absorbed": "usfs:65210",
+   "ids_that_would_move": [
+    "usfs:65210"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 588 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
    "usfs_record": "usfs:65212",
    "ridb_record": "ridb:232058",
    "evidence": {
@@ -9982,6 +10990,36 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:65212 is a member of osm:way:332572621"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:65214",
+   "ridb_record": "ridb:232079",
+   "evidence": {
+    "infra_cn": "5292.003341",
+    "infra_site_name": "Paha Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "232079",
+    "distance_m": 814,
+    "names": [
+     "Paha Campground",
+     "PAHA"
+    ],
+    "usfs_name": "Paha Campground",
+    "ridb_name": "PAHA",
+    "infra_site_name_internal": "PAHA CAMPGROUND",
+    "infra_public_site_name": "Paha Campground"
+   },
+   "host": "ridb:232079",
+   "absorbed": "usfs:65214",
+   "ids_that_would_move": [
+    "usfs:65214"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 814 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -10044,6 +11082,36 @@
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:65292 is a member of osm:way:958855912",
     "names differ: Forest Service \"Mahogany Grove Group Campground\" against Recreation.gov \"MAHOGANY GROVE\""
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:65534",
+   "ridb_record": "ridb:234208",
+   "evidence": {
+    "infra_cn": "5056.003031",
+    "infra_site_name": "Timber Creek Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "234208",
+    "distance_m": 565,
+    "names": [
+     "Timber Creek Campground",
+     "TIMBER CREEK CAMPGROUND"
+    ],
+    "usfs_name": "Timber Creek Campground",
+    "ridb_name": "TIMBER CREEK CAMPGROUND",
+    "infra_site_name_internal": "TIMBER CREEK CAMPGROUND",
+    "infra_public_site_name": "Timber Creek Campground"
+   },
+   "host": "ridb:234208",
+   "absorbed": "usfs:65534",
+   "ids_that_would_move": [
+    "usfs:65534"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 565 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -10198,7 +11266,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:6767 is a member of osm:relation:18480895"
+    "rests on an earlier join: usfs:6767 is a member of osm:relation:18480895",
+    "the Forest Service point is 1044 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -10262,7 +11331,8 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:6770 is a member of osm:relation:18639630",
-    "a member names another agency or operator: osm:relation:18639630: Scenic Canyons Recreational Services, Inc."
+    "a member names another agency or operator: osm:relation:18639630: Scenic Canyons Recreational Services, Inc.",
+    "the Forest Service point is 677 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -10293,7 +11363,8 @@
    "automatic": false,
    "not_automatic_reasons": [
     "names differ: Forest Service \"Kalispell Island Group Site and other Campgrounds\" against Recreation.gov \"KALISPELL ISLAND BOAT-IN CAMPGROUND\"",
-    "the linked INFRA site is named \"KALISPELL ISLAND SITES\" and \"Kalispell Island Campgrounds\", not \"Kalispell Island Group Site and other Campgrounds\""
+    "the linked INFRA site is named \"KALISPELL ISLAND SITES\" and \"Kalispell Island Campgrounds\", not \"Kalispell Island Group Site and other Campgrounds\"",
+    "the Forest Service point is 570 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -10388,7 +11459,8 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:67946 is a member of osm:way:1489037340",
-    "a member names another agency or operator: osm:way:1489037340: Scenic Canyons Recreational Services"
+    "a member names another agency or operator: osm:way:1489037340: Scenic Canyons Recreational Services",
+    "the Forest Service point is 788 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -10450,7 +11522,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:6851 is a member of osm:node:8908568940"
+    "rests on an earlier join: usfs:6851 is a member of osm:node:8908568940",
+    "the Forest Service point is 1327 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -10542,7 +11615,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:71013 is a member of osm:way:165915802"
+    "rests on an earlier join: usfs:71013 is a member of osm:way:165915802",
+    "the Forest Service point is 926 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -10574,7 +11648,8 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:71031 is a member of osm:node:1381307251",
-    "names differ: Forest Service \"Sunset Campground\" against Recreation.gov \"SUNSET-UNION VALLEY\""
+    "names differ: Forest Service \"Sunset Campground\" against Recreation.gov \"SUNSET-UNION VALLEY\"",
+    "the Forest Service point is 600 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -11137,6 +12212,36 @@
   {
    "tier": 1,
    "basis": "infra_cn",
+   "usfs_record": "usfs:72179",
+   "ridb_record": "ridb:233822",
+   "evidence": {
+    "infra_cn": "5062.002691",
+    "infra_site_name": "GREENS LAKE",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "233822",
+    "distance_m": 730,
+    "names": [
+     "Greens Lake Campground",
+     "GREENS LAKE"
+    ],
+    "usfs_name": "Greens Lake Campground",
+    "ridb_name": "GREENS LAKE",
+    "infra_site_name_internal": "GREENS LAKE",
+    "infra_public_site_name": "GREENS LAKE"
+   },
+   "host": "ridb:233822",
+   "absorbed": "usfs:72179",
+   "ids_that_would_move": [
+    "usfs:72179"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 730 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
    "usfs_record": "usfs:72181",
    "ridb_record": "ridb:233823",
    "evidence": {
@@ -11193,7 +12298,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:72183 is a member of osm:way:478145051"
+    "rests on an earlier join: usfs:72183 is a member of osm:way:478145051",
+    "the Forest Service point is 669 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -11440,7 +12546,38 @@
    "automatic": false,
    "not_automatic_reasons": [
     "names differ: Forest Service \"Dutch John Draw Group Campground\" against Recreation.gov \"DUTCH JOHN DRAW CAMPGROUND\"",
-    "the linked INFRA site is named \"DUTCH JOHN DRAW\" and \"Dutch John Draw\", not \"Dutch John Draw Group Campground\""
+    "the linked INFRA site is named \"DUTCH JOHN DRAW\" and \"Dutch John Draw\", not \"Dutch John Draw Group Campground\"",
+    "the Forest Service point is 1288 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:72842",
+   "ridb_record": "ridb:232272",
+   "evidence": {
+    "infra_cn": "5155.003091",
+    "infra_site_name": "Devils Canyon Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "232272",
+    "distance_m": 522,
+    "names": [
+     "Devils Canyon Campground",
+     "DEVILS CANYON"
+    ],
+    "usfs_name": "Devils Canyon Campground",
+    "ridb_name": "DEVILS CANYON",
+    "infra_site_name_internal": "DEVILS CANYON CAMPGROUND",
+    "infra_public_site_name": "Devils Canyon Campground"
+   },
+   "host": "ridb:232272",
+   "absorbed": "usfs:72842",
+   "ids_that_would_move": [
+    "usfs:72842"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 522 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -11658,7 +12795,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:73340 is a member of osm:relation:21184666"
+    "rests on an earlier join: usfs:73340 is a member of osm:relation:21184666",
+    "the Forest Service point is 639 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -12095,7 +13233,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:75776 is a member of osm:node:957788075"
+    "rests on an earlier join: usfs:75776 is a member of osm:node:957788075",
+    "the Forest Service point is 926 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -12156,6 +13295,36 @@
    "automatic": false,
    "not_automatic_reasons": [
     "names differ: Forest Service \"Twin Creek Campground & Group Picnic\" against Recreation.gov \"TWIN CREEK CAMPGROUND GROUP CAMPING SITE\""
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:76150",
+   "ridb_record": "ridb:234312",
+   "evidence": {
+    "infra_cn": "5005.002931",
+    "infra_site_name": "LORISTICA GROUP CAMPGROUND",
+    "infra_site_type": "GROUP CAMPGROUND",
+    "rec1stop_id": "234312",
+    "distance_m": 1390,
+    "names": [
+     "Loristica Group Campground",
+     "LORISTICA GROUP CAMPGROUND"
+    ],
+    "usfs_name": "Loristica Group Campground",
+    "ridb_name": "LORISTICA GROUP CAMPGROUND",
+    "infra_site_name_internal": "LORISTICA GROUP CAMPGROUND",
+    "infra_public_site_name": "LORISTICA GROUP CAMPGROUND"
+   },
+   "host": "ridb:234312",
+   "absorbed": "usfs:76150",
+   "ids_that_would_move": [
+    "usfs:76150"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 1390 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -12277,7 +13446,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:77636 is a member of osm:relation:21184678"
+    "rests on an earlier join: usfs:77636 is a member of osm:relation:21184678",
+    "the Forest Service point is 725 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -12399,7 +13569,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:78514 is a member of osm:node:8975074659"
+    "rests on an earlier join: usfs:78514 is a member of osm:node:8975074659",
+    "the Forest Service point is 717 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -12430,7 +13601,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "rests on an earlier join: usfs:78519 is a member of osm:node:3202480616"
+    "rests on an earlier join: usfs:78519 is a member of osm:node:3202480616",
+    "the Forest Service point is 916 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -12461,7 +13633,38 @@
    "automatic": false,
    "not_automatic_reasons": [
     "names differ: Forest Service \"Bear Group Campground\" against Recreation.gov \"Bear River Group Campground (Eldorado National Forest, CA)\"",
-    "the linked INFRA site is named \"BEAR RIVER GROUP\" and \"Bear River Group Campground\", not \"Bear Group Campground\""
+    "the linked INFRA site is named \"BEAR RIVER GROUP\" and \"Bear River Group Campground\", not \"Bear Group Campground\"",
+    "the Forest Service point is 1042 m from the Recreation.gov point, and merging would drop it"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:78750",
+   "ridb_record": "ridb:251356",
+   "evidence": {
+    "infra_cn": "5002.008061",
+    "infra_site_name": "Auk Village Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "251356",
+    "distance_m": 1164,
+    "names": [
+     "Auk Village Campground",
+     "AUK VILLAGE CAMPGROUND"
+    ],
+    "usfs_name": "Auk Village Campground",
+    "ridb_name": "AUK VILLAGE CAMPGROUND",
+    "infra_site_name_internal": "AUK VILLAGE",
+    "infra_public_site_name": "Auk Village Campground"
+   },
+   "host": "ridb:251356",
+   "absorbed": "usfs:78750",
+   "ids_that_would_move": [
+    "usfs:78750"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 1164 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -12491,7 +13694,8 @@
    ],
    "automatic": false,
    "not_automatic_reasons": [
-    "names differ: Forest Service \"Mendenhall Lake Campground\" against Recreation.gov \"MENDENHALL CAMPGROUND\""
+    "names differ: Forest Service \"Mendenhall Lake Campground\" against Recreation.gov \"MENDENHALL CAMPGROUND\"",
+    "the Forest Service point is 1854 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -12649,6 +13853,36 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:79605 is a member of osm:way:174702508"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:79618",
+   "ridb_record": "ridb:233182",
+   "evidence": {
+    "infra_cn": "5202.004231",
+    "infra_site_name": "Sandy Flat Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "233182",
+    "distance_m": 1013,
+    "names": [
+     "Sandy Flat Campground",
+     "SANDY FLAT"
+    ],
+    "usfs_name": "Sandy Flat Campground",
+    "ridb_name": "SANDY FLAT",
+    "infra_site_name_internal": "SANDY FLAT",
+    "infra_public_site_name": "Sandy Flat Campground"
+   },
+   "host": "ridb:233182",
+   "absorbed": "usfs:79618",
+   "ids_that_would_move": [
+    "usfs:79618"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 1013 m from the Recreation.gov point, and merging would drop it"
    ]
   },
   {
@@ -12895,6 +14129,36 @@
    "automatic": false,
    "not_automatic_reasons": [
     "rests on an earlier join: usfs:83090 is a member of osm:way:618452851"
+   ]
+  },
+  {
+   "tier": 1,
+   "basis": "infra_cn",
+   "usfs_record": "usfs:83717",
+   "ridb_record": "ridb:234513",
+   "evidence": {
+    "infra_cn": "5192.006121",
+    "infra_site_name": "Big Scrub Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "234513",
+    "distance_m": 722,
+    "names": [
+     "Big Scrub Campground",
+     "BIG SCRUB CAMPGROUND"
+    ],
+    "usfs_name": "Big Scrub Campground",
+    "ridb_name": "BIG SCRUB CAMPGROUND",
+    "infra_site_name_internal": "BIG SCRUB",
+    "infra_public_site_name": "Big Scrub Campground"
+   },
+   "host": "ridb:234513",
+   "absorbed": "usfs:83717",
+   "ids_that_would_move": [
+    "usfs:83717"
+   ],
+   "automatic": false,
+   "not_automatic_reasons": [
+    "the Forest Service point is 722 m from the Recreation.gov point, and merging would drop it"
    ]
   }
  ],
@@ -14557,6 +15821,35 @@
   {
    "tier": "held",
    "basis": "infra_cn",
+   "usfs_record": "usfs:60831",
+   "ridb_record": "ridb:232774",
+   "evidence": {
+    "infra_cn": "5034.000471",
+    "infra_site_name": "Rattin Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "232774",
+    "distance_m": 1909,
+    "names": [
+     "Rattin Campground",
+     "RATTIN CAMPGROUND"
+    ],
+    "usfs_name": "Rattin Campground",
+    "ridb_name": "RATTIN CAMPGROUND",
+    "infra_site_name_internal": "RATTIN",
+    "infra_public_site_name": "Rattin Campground"
+   },
+   "host": "ridb:232774",
+   "absorbed": "usfs:60831",
+   "ids_that_would_move": [
+    "usfs:60831"
+   ],
+   "reasons": [
+    "review hold recorded 2026-12-16: The facilities match, but the merge would keep the Recreation.gov point and drop the Forest Service point that sits by the campsites. Held until the loss of the better point is addressed."
+   ]
+  },
+  {
+   "tier": "held",
+   "basis": "infra_cn",
    "usfs_record": "usfs:6422",
    "ridb_record": "ridb:232760",
    "evidence": {
@@ -14642,6 +15935,35 @@
    ],
    "reasons": [
     "the two records are 18634 m apart, over the 2000 m guard"
+   ]
+  },
+  {
+   "tier": "held",
+   "basis": "infra_cn",
+   "usfs_record": "usfs:65218",
+   "ridb_record": "ridb:232367",
+   "evidence": {
+    "infra_cn": "5316.003341",
+    "infra_site_name": "Crags Campground",
+    "infra_site_type": "CAMPGROUND",
+    "rec1stop_id": "232367",
+    "distance_m": 1861,
+    "names": [
+     "Crags Campground",
+     "CRAGS CAMPGROUND"
+    ],
+    "usfs_name": "Crags Campground",
+    "ridb_name": "CRAGS CAMPGROUND",
+    "infra_site_name_internal": "CRAGS CAMPGROUND",
+    "infra_public_site_name": "Crags Campground"
+   },
+   "host": "ridb:232367",
+   "absorbed": "usfs:65218",
+   "ids_that_would_move": [
+    "usfs:65218"
+   ],
+   "reasons": [
+    "review hold recorded 2026-12-16: The facilities match, but the merge would keep the Recreation.gov point and drop the Forest Service point that sits nearer the campsites. Held until the loss of the better point is addressed."
    ]
   },
   {

@@ -149,7 +149,7 @@ test('review holds are durable: a held pair never enters the ledger, however the
   // The saved file is valid and holds the two pairs the round 1 review named. Neither is in the ledger or merged.
   const saved = Merges.validateHolds(read('identity-review-holds.json')), ledger = read('identity-merges.json');
   const held = saved.holds.map(row => row.usfs_record + '|' + row.ridb_record);
-  for (const pair of ['usfs:5032|ridb:232016', 'usfs:73971|ridb:251909', 'usfs:12795|ridb:233805', 'usfs:12776|ridb:233804', 'usfs:6773|ridb:233263', 'usfs:20274|ridb:273816']) assert.ok(held.includes(pair), pair);
+  for (const pair of ['usfs:5032|ridb:232016', 'usfs:73971|ridb:251909', 'usfs:12795|ridb:233805', 'usfs:12776|ridb:233804', 'usfs:6773|ridb:233263', 'usfs:20274|ridb:273816', 'usfs:60831|ridb:232774', 'usfs:65218|ridb:232367']) assert.ok(held.includes(pair), pair);
   Merges.refuseHeld(ledger, saved);
   if (snapshot) { const ids = new Set(read('search-index.json').sites.map(site => site.id)); for (const id of ['usfs:5032', 'ridb:232016', 'usfs:73971', 'ridb:251909']) assert.ok(ids.has(id), id + ' stays its own listing'); }
 });
@@ -214,6 +214,7 @@ test('the saved ledger, index and host map agree, and each merged group is one f
     assert.deepEqual([row.evidence.usfs_record, row.evidence.ridb_record], [row.absorbed, row.host]);
     assert.equal('ridb:' + row.evidence.rec1stop_id, row.host);
     assert.ok(row.evidence.infra_cn && row.evidence.distance_m <= 2000);
+    assert.ok(row.evidence.distance_m <= 500, row.absorbed + ' was applied beyond the 500 m automatic limit');
     const host = rows.get(row.host);
     // Applied where both listings are published. A record that has left its source is simply absent.
     if (!host || !rows.has(row.absorbed) && !host.legacy_ids.includes(row.absorbed)) continue;
@@ -232,7 +233,7 @@ test('the saved ledger, index and host map agree, and each merged group is one f
     // The OpenStreetMap element and Stevens Creek are untouched: they wait for a person.
     assert.ok(rows.has('osm:way:335221812') && rows.has('ridb:234055') && rows.has('osm:way:369742932'));
     // No merged host took an open status from its member: the compact row keeps the host's own, or none.
-    assert.equal(ledger.merges.length, 170);
+    assert.equal(ledger.merges.length, 128);
   }
   // The old link resolves through the host map exactly as the browser reads it, apart from the listing rows.
   const options = DQ.identityOptions(hosts);
