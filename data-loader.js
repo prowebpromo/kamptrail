@@ -540,8 +540,10 @@
     const sourceURL=safeUrl(p.source_url || p.website || p.url);
     const siteId=esc(p.id);
     const layout=popupLayout();
+    const routing=DataQuality.routingAction(p,lat,lng),access=routing.access;
     return `<div class="kt-site-popup" data-kt-place-id="${siteId}" tabindex="0" role="region" aria-label="${esc(t('Campsite details'))}" style="min-width:${Math.min(220,layout.width)}px;max-width:${layout.width}px;max-height:${layout.height}px;color:#263443">
       <h2 style="margin:0 0 8px;font-size:15px">${esc(p.name)}</h2>
+      ${access?`<div class="kt-access-restriction"><strong>${esc(t("Access, in BLM’s words:"))}</strong> “${esc(access.text)}” <span class="kt-muted">(${esc(t("Bureau of Land Management"))}${access.retrieved_at?t(", imported {0}", {"0":(esc(access.retrieved_at))}):''})</span><br>${esc(routing.kind==='map_point'?t("BLM describes arrival by river or on foot, so no driving directions are offered. The map link shows the point only. Confirm access with the BLM field office."):t("BLM names four-wheel drive for this site. Directions do not check the road or your vehicle. Confirm access with the BLM field office."))}</div>`:''}
       ${p.record_override?.note?'<p class="kt-record-scope">'+esc(t(p.record_override.note))+'</p>':''}
       ${p.record_override?.state_applied?`<div class="kt-fine"><a href="${esc(safeUrl(p.record_override.source_url))}" target="_blank" rel="noopener noreferrer">${t('State correction source')}</a> · ${esc(p.record_override.checked_at)}</div>`:''}
       ${closure?`<div class="kt-closure-notice"><strong>${ownClosure?.current_record_supports_notice===false?t("Earlier agency notice:"):t("Agency reports:")} ${esc(closure)}.</strong> ${ownClosure?.current_record_supports_notice===false?t("Current status is unverified. Confirm reopening with the operator."):t("Confirm reopening with the operator.")}${ownClosure?.notice_date?t(" Notice dated {0}.", {"0":(esc(ownClosure.notice_date))}):''}${p.season?t(" Season reported: {0}.", {"0":(esc(p.season))}):''}</div>`:''}
@@ -552,7 +554,7 @@
       ${p.open_status&&status!=='none'&&!closure?`<div><strong>${t("Status (agency):")}</strong> ${esc(p.open_status)}${p.season?t(" · season {0}", {"0":(esc(p.season))}):''}</div>`:''}
       ${p.restrictions?`<div><strong>${t("Restrictions:")}</strong> ${esc(p.restrictions.length>180?p.restrictions.slice(0,177)+'…':p.restrictions)}</div>`:''}
       ${p.stay_limit?`<div><strong>${t("Stay limit:")}</strong> ${esc(p.stay_limit)}</div>`:''}
-      ${p.reservable?`<div class="kt-fine">${t("Reservable on Recreation.gov. Reservation charges may apply. That alone does not show the camping fee.")}</div>`:''}
+      ${p.reservable?`<div class="kt-fine">${String(p.id).startsWith('blm-site:')?t("BLM lists this site as reservable. Its record does not name where to book. Ask the BLM field office. Reservation charges may apply. That alone does not show the camping fee."):t("Reservable on Recreation.gov. Reservation charges may apply. That alone does not show the camping fee.")}</div>`:''}
       <div><strong>${t("Type:")}</strong> ${esc(p.record_override?.scope==='management_area'?t('Management area'):uiLabel('type',p.type))}</div>
       ${p.type==='lodging'&&p.kt_accommodation==='cabins'&&p.ridb_overnight_sites>1?'<p class="kt-fine kt-multi-cabin">'+esc(t("This one listing covers {0} cabins in the facility’s Recreation.gov record. The map point does not locate a particular cabin.", {"0":String(p.ridb_overnight_sites)}))+'</p>':''}
       ${p.camping_evidence==='owner_review_evidence_changed'?'<p class="kt-fine kt-review-changed">'+esc(t("This listing’s own record changed after its type was reviewed. It shows as Other until it is reviewed again."))+'</p>':p.camping_evidence==='proposed_withdrawal_pending_review'?'<p class="kt-fine kt-pending-withdrawal">'+esc(t("This location is under review for removal from campsite search. Its own record does not establish camping. It stays listed until the review is decided."))+'</p>':p.camping_classification==='published_pending_review'?'<p class="kt-fine">'+esc(p.type_evidence?.kind==='owner_reviewed_own_record'&&p.type!=='other'?t("This listing remains under review. Its own source record still supports the camping type shown."):t("This previously listed location is under review. Its record does not establish the camping type at this point."))+'</p>':''}
@@ -562,7 +564,9 @@
       ${window.KampTrailForecast?.active(window.kamptrailFilters)?`<p class="kt-forecast-evidence kt-fine">${esc(window.KampTrailForecast.describe(site,window.kamptrailFilters))}</p>`:''}
       <div class="kt-elevation-evidence">${esc(DataQuality.elevationText(site,window.kamptrailFilters?.elevationUnit||'ft'))}</div>
       ${DataQuality.elevationInfo(site)?`<p class="kt-fine">${t("Interpolated terrain from ")}<a href="${DataQuality.ELEVATION_SOURCE}" target="_blank" rel="noopener noreferrer">USGS 3DEP</a>${t(". Retrieval date is not acquisition date. Source grid resolution does not guarantee point accuracy, road grade or RV clearance.")}</p>`:''}
-      <div><strong>${t("Access reported:")}</strong> ${esc(p.access_label || p.access || t("Not verified"))}</div>
+      ${access?'':`<div><strong>${t("Access reported:")}</strong> ${esc(p.access_label || p.access || t("Not verified"))}</div>`}
+      ${!access&&String(p.id).startsWith('blm-site:')&&typeof p.source_description==='string'&&p.source_description.trim()?`<div class="kt-source-description"><span class="kt-muted">${esc(t("BLM description{0}:", {"0":(p.fee_checked?t(", imported {0}", {"0":(esc(p.fee_checked))}):'')}))}</span> “${esc(p.source_description.trim().slice(0,255))}”</div>`:''}
+      ${String(p.id).startsWith('blm-site:')&&typeof p.source_description==='string'&&p.source_description.trim()?`<div class="kt-fine kt-source-description-note">${esc(t("KampTrail shows BLM’s description as written. Amenities, seasons or prices it mentions are not used in filters or in the other fields here."))}</div>`:''}
       ${amenityEvidenceText(p)}
       ${ridbAmenitiesText(p)}
       ${usfsSiteText(p)}
@@ -577,7 +581,7 @@
       ${coverageHTML(p,lat,lng,siteId)}
       <div class="kt-popup-actions">
         <button type="button" data-kt-action="trip" data-siteid="${siteId}">${t("Save stop")}</button>
-        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=${lat},${lng}" target="_blank" rel="noopener noreferrer">${t("Directions")}</a>
+        <a href="${esc(routing.href)}" target="_blank" rel="noopener noreferrer" data-kt-routing="${routing.kind}">${routing.kind==='map_point'?t("Map point (no driving route)"):routing.kind==='directions_four_wheel_drive'?t("Directions (BLM names 4WD)"):t("Directions")}</a>
         <button type="button" data-kt-action="share" data-siteid="${siteId}">${t("Share")}</button>
       </div>
       <div class="kt-popup-actions kt-popup-more">
@@ -712,7 +716,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.60.0',
+    version:'2.60.2',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){

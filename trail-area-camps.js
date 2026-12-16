@@ -64,6 +64,8 @@
       const {id, name, fee_status: cost, type} = feature.properties;
       const [lng, lat] = feature.geometry.coordinates;
       const site = {id, name, miles, lng, lat, cost, type};
+      // Access wording kinds from the listing's own agency record. Callers do not offer a drive time for these.
+      if (feature.properties.access_kinds?.length) site.access = feature.properties.access_kinds;
       if (rigLength) {
         // Sites whose own record lists the length. An undocumented length never counts as a fit.
         site.fitSites = DQ.matchingSites(feature.properties, rigLength, hookups, false);
