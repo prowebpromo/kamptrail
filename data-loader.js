@@ -528,6 +528,22 @@
     return {width:Math.max(100,Math.min(300,width-70)),height:Math.max(80,Math.min(360,height-160))};
   }
   function popupOptions(){return {maxWidth:popupLayout().width,autoPanPaddingTopLeft:[12,80],autoPanPaddingBottomRight:[12,28]};}
+  // What a merged agency record says about opening, season, restrictions or fee, kept as that record's statement
+  // with its source and date. It never sets this listing's own status (2.60.4).
+  function memberNotices(p){
+    return (Array.isArray(p.member_notices)?p.member_notices:[]).map(n=>{
+      const parts=[];
+      if(n.open_status)parts.push(t("status “{0}”", {"0":esc(n.open_status)}));
+      if(n.season)parts.push(t("season “{0}”", {"0":esc(n.season)}));
+      if(n.restrictions)parts.push(t("restrictions “{0}”", {"0":esc(n.restrictions.length>180?n.restrictions.slice(0,177)+'…':n.restrictions)}));
+      if(n.stay_limit)parts.push(t("stay limit “{0}”", {"0":esc(n.stay_limit)}));
+      // The fee wording is listed here only when this listing did not take its fee class from the same record.
+      if(n.fee_text&&p.fee_source_record_id!==n.source_record_id)parts.push(t("fee “{0}”", {"0":esc(n.fee_text.length>180?n.fee_text.slice(0,177)+'…':n.fee_text)}));
+      if(!parts.length)return '';
+      const url=safeUrl(n.source_url),who=esc(n.source==='US Forest Service'?t("Forest Service"):(n.source||t("Source")));
+      return `<div class="kt-member-notice" data-kt-member="${esc(n.source_record_id)}"><strong>${n.retrieved_at?t("A separate {0} record for this campground, imported {1}, says:", {"0":who,"1":esc(n.retrieved_at)}):t("A separate {0} record for this campground says:", {"0":who})}</strong> ${parts.join('; ')}. ${t("This is that record’s wording on the import date. It does not set the status shown for this listing and may be out of date. Confirm with the operator.")}${url?` <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t("Open that record’s page")}</a>`:''}</div>`;
+    }).join('');
+  }
   function popup(site) {
     const p=site.properties,[lng,lat]=site.geometry.coordinates;
     const status=typeof p.open_status==='string'?p.open_status.trim().toLowerCase():'';
@@ -552,6 +568,7 @@
       ${p.fee_status==='free'||p.fee_status==='conditional'?`<div class="kt-fine">${t("This is the camping fee only. Entrance fees, passes, permits, or reservation charges may still apply.")}</div>`:''}
       ${p.fee_conflict?`<div class="kt-fine">${t("Sources disagree on the fee, so it shows as unknown.")}</div>`:''}
       ${p.open_status&&status!=='none'&&!closure?`<div><strong>${t("Status (agency):")}</strong> ${esc(p.open_status)}${p.season?t(" · season {0}", {"0":(esc(p.season))}):''}</div>`:''}
+      ${memberNotices(p)}
       ${p.restrictions?`<div><strong>${t("Restrictions:")}</strong> ${esc(p.restrictions.length>180?p.restrictions.slice(0,177)+'…':p.restrictions)}</div>`:''}
       ${p.stay_limit?`<div><strong>${t("Stay limit:")}</strong> ${esc(p.stay_limit)}</div>`:''}
       ${p.reservable?`<div class="kt-fine">${String(p.id).startsWith('blm-site:')?t("BLM lists this site as reservable. Its record does not name where to book. Ask the BLM field office. Reservation charges may apply. That alone does not show the camping fee."):t("Reservable on Recreation.gov. Reservation charges may apply. That alone does not show the camping fee.")}</div>`:''}
@@ -716,7 +733,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.60.2',
+    version:'2.60.4',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){

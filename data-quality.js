@@ -700,13 +700,75 @@
             || seen.has(host) || Object.hasOwn(data.redirects, host)) return false;
       }
     }
+    // merges: absorbed listing id to its host, from the reviewed ledger. Each must already be an alias of that host.
+    if (data.merges !== undefined) {
+      if (!data.merges || typeof data.merges !== 'object' || Array.isArray(data.merges)) return false;
+      const merges = Object.entries(data.merges);
+      if (merges.length > 200000) return false;
+      for (const [absorbed, host] of merges) {
+        if (!ID_TEXT(absorbed) || !ID_TEXT(host) || absorbed.startsWith('blm-site:') || host.startsWith('blm-site:')) return false;
+        if (!Object.hasOwn(data.hosts, host) || !data.hosts[host].includes(absorbed)) return false;
+      }
+    }
     return true;
   }
   function identityOptions(data) {
     if (!validIdentityHosts(data)) return null;
     const preferredIds = new Set(), previousHosts = new Map();
     for (const [id, aliases] of Object.entries(data.hosts)) { preferredIds.add(id); for (const alias of aliases) previousHosts.set(alias, id); }
-    return {preferredIds, previousHosts};
+    const declaredHosts = new Map(Object.entries(data.merges || {}));
+    return {preferredIds, previousHosts, ...(declaredHosts.size ? {declaredHosts} : {})};
+  }
+  // A declared merge (2.60.4) joins two listings the reviewed ledger names. The ledger settles identity: the ids
+  // stay together and the old id keeps resolving. Whether the member may lend the host a fact is decided here,
+  // from the records as they are now, every time.
+  // The same limits the link builder applies before a pair may enter the ledger. They are applied again on every
+  // rebuild, because a source refresh can move a record after the pair was approved.
+  const DECLARED_MAX_METERS = 500;
+  const ownPoint = f => { const c = f?.geometry?.coordinates; return Array.isArray(c) && typeof c[0] === 'number' && typeof c[1] === 'number' && Number.isFinite(c[0]) && Number.isFinite(c[1]) && Math.abs(c[1]) <= 90 && Math.abs(c[0]) <= 180 && !(c[0] === 0 && c[1] === 0) ? {lat: c[1], lon: c[0]} : null; };
+  const knownType = t => typeof t === 'string' && t && t !== 'other' && t !== 'unknown';
+  // Why the member's facts cannot be used now. Empty when they can.
+  // sharing: ids of independent listings that sit on exactly the host's or the member's point, found by the caller.
+  function declaredFaults(host, member, sharing = []) {
+    const p = host.properties, q = member.properties, faults = [], a = ownPoint(host), b = ownPoint(member);
+    if (!a || !b) faults.push('a record has no valid point');
+    else { const d = distanceMeters(a, b); if (!(d <= DECLARED_MAX_METERS)) faults.push('the records are ' + Math.round(d) + ' m apart'); }
+    if (knownType(p.type) && knownType(q.type) && p.type !== q.type) faults.push('type ' + p.type + ' against ' + q.type);
+    const charged = v => v === 'paid';
+    if ((p.fee_status === 'free' && charged(q.fee_status)) || (charged(p.fee_status) && q.fee_status === 'free')) faults.push('fee ' + p.fee_status + ' against ' + q.fee_status);
+    if (p.fee_conflict || q.fee_conflict) faults.push('a record already carries a fee conflict');
+    for (const text of sharing) faults.push(text);
+    return faults;
+  }
+  const STATUS_FIELDS = ['open_status', 'season', 'restrictions', 'stay_limit'];
+  const FEE_FIELDS = ['fee_status', 'cost', 'fee_text', 'fee_source', 'fee_checked', 'fee_evidence', 'fee_source_record_id', 'fee_source_field', 'fee_conflict'];
+  function mergeDeclared(host, member, sharing = []) {
+    const p = host.properties, q = member.properties, faults = declaredFaults(host, member, sharing);
+    // What the member says about opening, season and restrictions stays the member's, with its source and date.
+    const notice = {source_record_id: q.id, source: (q.sources || [])[0] || q.source || null, source_url: q.source_url || null, retrieved_at: q.retrieved_at || q.source_retrieved_at || null, source_updated_at: q.source_updated_at || null};
+    // "unreachable" records a failed lookup. It is not an operating status.
+    for (const key of STATUS_FIELDS) if (typeof q[key] === 'string' && q[key].trim() && !(key === 'open_status' && ['none', 'unreachable'].includes(q[key].trim().toLowerCase()))) notice[key] = q[key];
+    if (q.fee_status && q.fee_status !== 'unknown') { notice.fee_status = q.fee_status; if (q.fee_text) notice.fee_text = q.fee_text; if (q.fee_checked) notice.fee_checked = q.fee_checked; }
+    const previousNotices = p.member_notices || [];
+    if (faults.length) {
+      // Unsafe to take facts from. The ids still travel together, the member's wording is kept as a notice, and
+      // the index build stops on declared_review so a person looks before anything is published.
+      p.legacy_ids = [...new Set([...(p.legacy_ids || []), ...(q.legacy_ids || []), q.id])];
+      p.sources = [...new Set([...(p.sources || []), ...(q.sources || [])])];
+      if (p.forecastStates || q.forecastStates) p.forecastStates = [...new Set([...(p.forecastStates || []), ...(q.forecastStates || [])])];
+      (p.declared_review ||= []).push({source_record_id: q.id, reasons: faults});
+    } else {
+      const own = Object.fromEntries([...STATUS_FIELDS, ...FEE_FIELDS].map(key => [key, p[key]])), hadFee = p.fee_status !== 'unknown';
+      mergeFeatures(host, member);
+      // The host's own status, season and restrictions stand, including when it has none.
+      for (const key of STATUS_FIELDS) { if (own[key] === undefined) delete p[key]; else p[key] = own[key]; }
+      // A fee class the host already had is never replaced, not by a conditional wording either. A host with no
+      // fee class takes the member's, named as the member's.
+      if (hadFee) for (const key of FEE_FIELDS) { if (own[key] === undefined) delete p[key]; else p[key] = own[key]; }
+    }
+    p.member_notices = [...previousNotices, notice].sort((x, y) => x.source_record_id < y.source_record_id ? -1 : x.source_record_id > y.source_record_id ? 1 : 0);
+    p.declared_members = [...new Set([...(p.declared_members || []), q.id])].sort();
+    return host;
   }
   function agencyAndUnverified(agency, other) {
     return agency.camping_evidence === 'agency_camping_activity'
@@ -721,6 +783,7 @@
     // both have the same index owner (its published host, else its own id). A record whose host has not
     // loaded yet stays its own marker. It never borrows another owner. The index build does not set this.
     const ownerOnly=!!(options.ownerOnly && options.previousHosts), ownerOf=id=>options.previousHosts.get(id)||id;
+    const declared=options.declaredHosts?.size?options.declaredHosts:null;
     for (const raw of input.features) {
       const f=normalizeFeature(raw,options); if (!f) continue;
       const p=f.properties, ll=getLatLng(f), cx=Math.floor(ll.lon/cellSize), cy=Math.floor(ll.lat/cellSize);
@@ -728,12 +791,14 @@
       // A record that was an alias of a published listing rejoins that listing when it still matches.
       const previousHost=options.previousHosts?.get(p.id);
       // A source point with its own identity is one listing. It is never joined by name and distance.
-      if (!found && !ownPointIdentity(p)) {
+      // A record the ledger sends to a named host goes only there. It neither joins nor is joined by name,
+      // so a later source record with a similar name cannot pull it away from its declared host.
+      if (!found && !ownPointIdentity(p) && !declared?.has(p.id)) {
         let first=null;
         for (let x=cx-3; x<=cx+3 && !found; x++) for(let y=cy-1; y<=cy+1 && !found; y++) {
           for (const other of grid.get(`${x},${y}`) || []) {
             const op=other.properties;
-            if (ownPointIdentity(op)) continue;
+            if (ownPointIdentity(op) || declared?.has(op.id)) continue;
             if (p.facility_id && op.facility_id && String(p.facility_id)!==String(op.facility_id)) continue;
             if (ownerOnly && ownerOf(op.id)!==ownerOf(p.id)) continue;
             if (normalizeName(op.name) === normalizeName(p.name) && distanceMeters(ll,getLatLng(other))<=radius) {
@@ -763,6 +828,42 @@
       }
       features.push(f);ids.set(p.id,f);
       const key=`${cx},${cy}`;if(!grid.has(key))grid.set(key,[]);grid.get(key).push(f);
+    }
+    // Declared merges (2.60.4): the reviewed ledger names two listings that an agency's own records state are
+    // one place. They are joined here, after name and distance matching, so the result does not depend on read
+    // order. Both must be present as the head of their own listing. A listing that has not loaded, or a record
+    // that sits inside another listing, is left as it is. A source point with its own identity is never joined.
+    if (options.declaredHosts?.size) {
+      const gone = new Set(), pairs = [];
+      for (const [absorbedId, hostId] of [...options.declaredHosts].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) {
+        const absorbed = ids.get(absorbedId), host = ids.get(hostId);
+        if (!absorbed || !host || absorbed === host) continue;
+        if (absorbed.properties.id !== absorbedId || host.properties.id !== hostId) continue;
+        if (ownPointIdentity(absorbed.properties) || ownPointIdentity(host.properties)) continue;
+        if ((absorbed.properties.legacy_ids || []).some(id => typeof id === 'string' && id.startsWith('blm-site:'))) continue;
+        pairs.push({absorbed, host, absorbedId, hostId});
+      }
+      // An independent listing on exactly the host's or the member's point is a reason for a person to look: the
+      // merged listing would sit on another campground. Every pair is judged against the listings as they stand
+      // before any pair is joined, so the outcome does not depend on order. The other record of the same pair
+      // is not independent, and neither is a record that is already a member of either listing.
+      const at = new Map(), key = f => { const c = f.geometry?.coordinates; return Array.isArray(c) ? c[1] + ',' + c[0] : null; };
+      for (const f of features) { const k = key(f); if (k === null) continue; if (!at.has(k)) at.set(k, []); at.get(k).push(f); }
+      for (const pair of pairs) {
+        pair.sharing = [];
+        for (const f of [pair.host, pair.absorbed]) {
+          const others = (at.get(key(f)) || []).filter(o => o !== pair.host && o !== pair.absorbed).map(o => o.properties.id).sort();
+          if (others.length) pair.sharing.push(f.properties.id + ' shares its exact point with ' + others.join(' '));
+        }
+      }
+      for (const {absorbed, host, absorbedId, sharing} of pairs) {
+        if (gone.has(absorbed) || gone.has(host)) continue;
+        const moving = [absorbedId, ...(absorbed.properties.legacy_ids || [])];
+        mergeDeclared(host, absorbed, sharing);
+        for (const id of moving) ids.set(id, host);
+        gone.add(absorbed);
+      }
+      if (gone.size) { const kept = features.filter(f => !gone.has(f)); features.length = 0; features.push(...kept); }
     }
     // The public MVP lists evidence-supported camping locations only. Retain
     // unverified source records solely when an explicit diagnostic caller asks.
@@ -1175,6 +1276,6 @@
     const runFailed = !!h.run && !c.fresh && (c.failed || 0) > 0;
     return {degraded: runFailed || rows.some(r => r.status === 'failing' || r.status === 'stale'), runFailed, lastRun: h.run ? day(h.run.started) : null, runCounts: c, rows, issues};
   }
-  global.DataQuality={accessRestriction,drivable,routingAction,siteLengthGaps,lengthFeetLabel,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.60.2',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,sitesFitting,matchingSites,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,siteLengthGaps,lengthFeetLabel,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.60.4',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,sitesFitting,matchingSites,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -15,20 +15,29 @@ def opportunity(oid, rid, cn):
     return {'attributes': {'objectid': oid, 'recareaid': rid, 'infra_cn': cn}}
 
 
-def site(oid, cn, facility, name='One Mile Campground'):
-    return {'attributes': {'objectid': oid, 'site_cn': cn, 'rec1stop_id': facility, 'public_site_name': name, 'site_name': None, 'site_type': 'CAMPGROUND'}}
+def site(oid, cn, facility, name='One Mile Campground', lat=38.7272, lng=-106.7592, kind='CAMPGROUND', internal=None):
+    return {'attributes': {'objectid': oid, 'site_cn': cn, 'rec1stop_id': facility, 'public_site_name': name, 'site_name': internal, 'site_type': kind, 'latitude': lat, 'longitude': lng}}
+
+
+ONE_MILE = {'rec1stop_id': '232156', 'site_name': '', 'public_site_name': 'One Mile Campground', 'type': 'CAMPGROUND', 'lat': 38.7272, 'lng': -106.7592, 'name': 'One Mile Campground'}
 
 
 class Service:
     """Answers count and page queries for the two views from fixed rows."""
     def __init__(self, opportunities, sites):
         self.rows = {'RecreationOpportunities': opportunities, 'RecInfraRecreationSites': sites}
+        self.wheres = []
         self.requests = []
 
     def __call__(self, url, timeout=None):
         self.requests.append(url)
         rows = next(value for key, value in self.rows.items() if key in url)
         query = parse_qs(urlsplit(url).query)
+        self.wheres.append(query['where'][0])
+        if 'RecInfraRecreationSites' in url:
+            # The service answers each of the two site queries with its own rows.
+            linked = 'rec1stop_id' in query['where'][0]
+            rows = [row for row in rows if (row['attributes'].get('rec1stop_id') is not None if linked else 'CAMP' in (row['attributes'].get('site_type') or ''))]
         if query.get('returnCountOnly') == ['true']:
             body = {'count': len(rows)}
         else:
@@ -65,7 +74,7 @@ class InfraKeys(unittest.TestCase):
             document = infra.main(opener=service, out=out, source=source, today=date(2026, 12, 15))
             self.assertEqual(document['keys'], {'33452': '9391.001191'})
             # A site no saved recreation area points at is not kept.
-            self.assertEqual(document['sites'], {'9391.001191': {'rec1stop_id': '232156', 'name': 'One Mile Campground', 'type': 'CAMPGROUND'}})
+            self.assertEqual(document['sites'], {'9391.001191': ONE_MILE})
             self.assertEqual(json.loads(out.read_text(encoding='utf-8')), document)
             self.assertEqual(document['source']['retrieved'], '2026-12-15')
             self.assertTrue(all('apps.fs.usda.gov' in url for url in service.requests))
@@ -113,24 +122,24 @@ class InfraKeys(unittest.TestCase):
             out.write_bytes(b'saved capture')
             document = infra.main(opener=Service([opportunity(1, '33452', '9391.001191')], [site(9, '8.8', '5'), site(10, '9391.001191', '232156'), site(11, '7.7', '6')]),
                                   out=out, source=source, today=date(2026, 12, 15))
-            self.assertEqual(document['sites'], {'9391.001191': {'rec1stop_id': '232156', 'name': 'One Mile Campground', 'type': 'CAMPGROUND'}})
+            self.assertEqual(document['sites'], {'9391.001191': ONE_MILE})
             self.assertEqual(document['conflicting_sites'], {})
             self.assertEqual(json.loads(out.read_text(encoding='utf-8')), document)
             self.assertEqual(sorted(p.name for p in Path(directory).iterdir()), ['keys.json', 'usfs.json'])
 
     def test_conflicting_site_rows_are_set_aside_in_either_order(self):
         a, b = site(1, '1.1', '5', name='A')['attributes'], site(2, '1.1', '5', name='B')['attributes']
-        other = site(3, '2.2', '9')['attributes']
+        other = site(3, '2.2', '9', lat=40.0, lng=-105.0)['attributes']
         results = [infra.build_sites(rows, {'1.1', '2.2'}) for rows in ([a, b, other], [other, b, a])]
         self.assertEqual(results[0], results[1])
-        sites, conflicting = results[0]
+        sites, conflicting, _ = results[0]
         self.assertEqual(list(sites), ['2.2'])
-        self.assertEqual([row['name'] for row in conflicting['1.1']], ['A', 'B'])
-        # Two facilities, or two types, for one site are conflicts too. An exact repeat is not.
-        for second in (site(2, '1.1', '6')['attributes'], {**a, 'site_type': 'GROUP CAMPGROUND'}):
+        self.assertEqual([row['public_site_name'] for row in conflicting['1.1']], ['A', 'B'])
+        # Two facilities, two types or two points for one site are conflicts too. An exact repeat is not.
+        for second in (site(2, '1.1', '6', name='A')['attributes'], {**a, 'site_type': 'GROUP CAMPGROUND'}, {**a, 'latitude': 39.0}):
             for rows in ([a, second], [second, a]):
                 self.assertEqual(infra.build_sites(rows, {'1.1'})[0], {})
-        self.assertEqual(infra.build_sites([a, dict(a)], {'1.1'}), ({'1.1': {'rec1stop_id': '5', 'name': 'A', 'type': 'CAMPGROUND'}}, {}))
+        self.assertEqual(list(infra.build_sites([a, dict(a)], {'1.1'})[0]), ['1.1'])
         # A capture whose only match is conflicting has no validated match, so the saved file stays.
         with tempfile.TemporaryDirectory() as directory:
             source, out = self.saved(directory, [33452]), Path(directory) / 'keys.json'
@@ -139,10 +148,36 @@ class InfraKeys(unittest.TestCase):
                 infra.main(opener=Service([opportunity(1, '33452', '1.1')], [site(1, '1.1', '5', name='A'), site(2, '1.1', '5', name='B')]), out=out, source=source)
             self.assertEqual(out.read_bytes(), b'saved capture')
 
+    # Codex round 1 on PR #245, finding 1: a site without a facility id beside the linked one is evidence.
+    def test_a_neighbouring_camping_site_without_a_facility_is_captured(self):
+        antelope = site(1, '5271.002731', '232016', name='Antelope (Boise National Forest, ID)', internal='ANTELOPE CAMPGROUND', lat=44.33622, lng=-116.18847)
+        shady = site(2, '45262010602', None, name='Shady Pines Campground', internal='SHADY PINES CAMPGROUND', lat=44.3375, lng=-116.18857)
+        far = site(3, '7.7', None, name='Far Camp', lat=45.0, lng=-116.0)
+        trailhead = site(4, '8.8', None, name='Shady Pines Trailhead', lat=44.3375, lng=-116.1886, kind='TRAILHEAD')
+        no_point = site(5, '9.9', None, name='Shady Pines Campground', lat=0, lng=0)
+        with tempfile.TemporaryDirectory() as directory:
+            source, out = self.saved(directory, [5032]), Path(directory) / 'keys.json'
+            for rows in ([antelope, shady, far, trailhead, no_point], [no_point, trailhead, far, shady, antelope]):
+                service = Service([opportunity(1, '5032', '5271.002731')], [dict(row, attributes=dict(row['attributes'], objectid=i)) for i, row in enumerate(rows, 1)])
+                document = infra.main(opener=service, out=out, source=source, today=date(2026, 12, 16))
+                self.assertEqual(document['sites']['5271.002731']['site_name'], 'ANTELOPE CAMPGROUND')
+                self.assertEqual(document['nearby_camping_sites'], {'5271.002731': [{'site_cn': '45262010602', 'rec1stop_id': '', 'site_name': 'SHADY PINES CAMPGROUND',
+                                 'public_site_name': 'Shady Pines Campground', 'type': 'CAMPGROUND', 'lat': 44.3375, 'lng': -116.18857, 'distance_m': 143}]})
+                # Both reads ran: sites that name a facility, and camping sites with or without one.
+                self.assertEqual(sorted(set(where for where in service.wheres if 'infra_cn' not in where)), ['rec1stop_id IS NOT NULL', "site_type LIKE '%CAMP%'"])
+
+    def test_site_points(self):
+        for lat, lng in ((0, 0), (91, 10), (10, 181), (None, 5), ('44.3', '-116.2'), (float('nan'), 1.0), (True, 1.0)):
+            self.assertIsNone(infra.site_point({'latitude': lat, 'longitude': lng}))
+        self.assertEqual(infra.site_point({'latitude': 44.3375001, 'longitude': -116.1885699}), (44.3375, -116.18857))
+
     def test_saved_capture(self):
         document = json.loads(infra.OUT.read_text(encoding='utf-8'))
         self.assertEqual(document['keys']['33452'], '9391.001191')
         self.assertEqual(document['sites']['9391.001191']['rec1stop_id'], '232156')
+        shady = [row for row in document['nearby_camping_sites'].get('5271.002731', []) if row['site_cn'] == '45262010602']
+        if document['site_source']['retrieved'] == '2026-12-16':
+            self.assertEqual([(row['public_site_name'], row['rec1stop_id'], row['distance_m']) for row in shady], [('Shady Pines Campground', '', 143)])
         self.assertFalse(set(document['keys']) & set(document['unusable']))
         self.assertTrue(set(document['sites']) <= set(document['keys'].values()))
         self.assertFalse(set(document['sites']) & set(document['conflicting_sites']))
