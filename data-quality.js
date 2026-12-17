@@ -1248,7 +1248,11 @@
   // One answer for one listing and one rig. Missing or contradictory evidence is never "fits".
   function suitability(p, c = rigCriteria()) {
     const counts = {fits: 0, caveat: 0, alternative: 0, conflict: 0, unknown: 0, no: 0}, notes = new Set();
-    const result = (state, extra = {}) => ({state, counts, qualifying: counts.fits + counts.caveat, notes: [...notes].sort(), group: 0, roleUnknown: 0, ...extra});
+    const result = (state, extra) => {
+      const out = {state, counts, qualifying: counts.fits + counts.caveat, notes: notes.size ? [...notes].sort() : [], group: 0, roleUnknown: 0};
+      if (extra) { out.group = extra.group; out.roleUnknown = extra.roleUnknown; }
+      return out;
+    };
     if (!p || !Array.isArray(p.site_classes)) return result((Array.isArray(p?.rv_sigs) && p.rv_sigs.length) || p?.site_evidence_legacy ? 'unavailable' : 'no_data');
     if (siteEvidenceGeneration && p.site_evidence_gen && p.site_evidence_gen !== siteEvidenceGeneration) return result('unavailable');
     const limits = p.site_limits || {};

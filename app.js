@@ -325,7 +325,8 @@
     // Campgrounds that list the length only for other equipment: one collapsed group, never counted as matches.
     if (rigCriteria.siteActive && rigCriteria.lengthFt && rigCriteria.type !== 'all' && rigCriteria.type !== 'tent') {
       const b = map.getBounds();
-      const others = DataQuality.suitabilityAlternatives(KampTrailData.getAllCampsites(), active).filter(f => { const [lon,lat] = f.geometry.coordinates; return b.contains([lat,lon]); });
+      // Only the listings in view are judged for the group, as for the list itself.
+      const others = DataQuality.suitabilityAlternatives(KampTrailData.getAllCampsites().filter(f => { const [lon,lat] = f.geometry.coordinates; return b.contains([lat,lon]); }), active);
       if (others.length) {
         const box = document.createElement('details'); box.className = 'kt-alternatives';
         const head = document.createElement('summary');
