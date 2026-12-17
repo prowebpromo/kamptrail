@@ -220,7 +220,8 @@ test('revalidation publishes only the open PR head with passing checks and its o
   assert.equal(evaluate({...fixtures(), expectArtifactId: 500}).ok, true);
 });
 
-function git(cwd, ...args) { return execFileSync('git', args, {cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim(); }
+const IDENT = {GIT_AUTHOR_NAME: 'test', GIT_AUTHOR_EMAIL: 'test@example.invalid', GIT_COMMITTER_NAME: 'test', GIT_COMMITTER_EMAIL: 'test@example.invalid'};
+function git(cwd, ...args) { return execFileSync('git', args, {cwd, env: {...process.env, ...IDENT}, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim(); }
 
 test('publication keeps history, refuses unrendered or mismatched sites, and rolls back to earlier releases only', () => {
   const remote = path.join(tmp(), 'kamptrail-preview.git');
