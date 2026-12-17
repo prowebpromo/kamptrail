@@ -120,18 +120,17 @@ Walk-in camping follows the no-route rule. A `map_point` base cannot be an origi
 - Requests: two table requests per comparison, or at most 10 spaced route requests. Zero requests to any place that is not routable.
 - Time: drive times shown within 3 s of opening the comparison online with the table service. Within 15 s on the fallback. No main-thread task over 50 ms when the hike list renders, on a throttled phone profile.
 
-## 9. Pilot acceptance
+## 9. Acceptance scenarios (owner decision 2026-12-17, replaces the earlier pilot plan)
 
-Moab
-- PIN-38 Onion Creek: `ridb:255308`, `ridb:251835` and `ridb:255118` are `disputed` on `release/2.62.0`. That state must be live before the pilot. Zero routing requests to them as base, backup or destination.
-- Base Ken's Lake (`ridb:10040993`) and a backup the owner approves from the 35 ft fifth-wheel results. Goose Island Group Sites (`ridb:251841`), the 2.62.0 pilot origin, is a group site and stays out of individual results.
-- Five hikes with reviewed trailheads. Candidates from the La Sal Forest Service trails, plus BLM hikes such as Grandstaff Canyon and Corona Arch only through reviewed ledger entries, since USGS and GTLF lack them and BLM types their trailheads `Access Point`.
+Suitability rules do not change to make a pilot pass. Engine results below are from the committed catalogue on `release/2.62.0` (2.61.0 engine), computed 2026-12-17. Each positive scenario's campgrounds are being verified against Recreation.gov campsite pages before they are used (docs/pilots/2.63.0-pilot-candidates.md).
 
-Gunnison
-- Base One Mile (`ridb:232156`) and backup North Bank (`usfs:33434`), as in the 2.62.0 pilot, if they fit the 35 ft fifth wheel.
-- Five hikes, for example from Hartman Rocks (BLM GTLF names) and Crested Butte (Forest Service `trail_cn`). Stevens Creek stays `disputed`. Hartman Dispersed Campsite 16 to Bambi's Trailhead stays a fixture.
+1. Gunnison, 35 ft fifth wheel: honest zero. Within 50 miles of Gunnison no campground documents a 35 ft fifth-wheel site. Elk Creek (`ridb:234053`) lists 35 ft only for other equipment. Lake Fork (`ridb:234054`) has conflicting evidence. The comparison shows zero bases, names the other-equipment and conflicting groups, never counts unknowns, and offers no base it cannot support. Hikes can still be discovered, labelled as having no qualifying base for this rig.
+2. Gunnison, 30 ft travel trailer: base-and-backup comparison of five hikes. Engine candidates: Elk Creek (45 qualifying sites, note: some driveways shorter than the listed vehicle length), Lake Fork (68, note: some driveways shorter than the rig), One Mile (18, no notes). Five hikes with reviewed trailheads and agency lengths, drive times from both bases in two table requests.
+3. A verified market with two qualifying individual campgrounds for a 35 ft fifth wheel: the full MVP. Engine candidates: Lake Tahoe South, Fallen Leaf (`ridb:232769`, 51 sites) with Nevada Beach (`ridb:232768`, 6) or William Kent (`ridb:232874`, 16); Yosemite, Lower Pines (`ridb:232450`, 6) with Wawona (`ridb:232446`, 5). Group sites never count. The market is chosen after site-level verification.
 
-Both pilots, at 1280x900 and 390x844: every hike shows name, trailhead, length with kind, climb or estimate, and source. Two table requests per comparison. Changing the backup discards the old column. Offline replay shows cached times with dates.
+Moab stays the trailhead and hiking evidence pilot. No Moab campground documents a 35 ft fifth-wheel site, so Moab joins scenario 1's honest-zero behavior for that rig. PIN-38 Onion Creek stays `disputed`, with zero routing requests to it.
+
+All scenarios, at 1280x900 and 390x844: every hike shows name, trailhead, length with kind, climb or estimate, and source. Two table requests per comparison. Changing the backup discards the old column. Offline replay shows cached times with dates.
 
 ## 10. Tests to write first
 
@@ -160,7 +159,7 @@ Each fails on main before any code.
 8. BLM `Access Point` records named as trailheads. Recommended: accept them only through reviewed ledger entries. No name-based code rule.
 9. Stable trailhead ids (`site_cn`, `GlobalID`) for hike-linked trailheads. Recommended: yes, with existing ids still resolving.
 10. Discovery radius. Recommended: 25 straight-line miles to the trailhead, labelled as straight-line.
-11. Pilot picks. Recommended: the owner approves the Moab backup and the five hikes per pilot from a candidate list Codex has verified.
+11. Pilot scenarios (revised 2026-12-17 at the owner's direction). Three scenarios replace the Moab and Gunnison pilot picks: Gunnison 35 ft fifth wheel (honest zero), Gunnison with a documented qualifying rig, and a verified two-campground market for a 35 ft fifth wheel. Recommended: the owner approves the base, backup and five hikes for each positive scenario from the verified candidate list in docs/pilots/2.63.0-pilot-candidates.md. Decisions 1 to 10 are approved as recommended.
 
 ## 12. Not in this release
 
