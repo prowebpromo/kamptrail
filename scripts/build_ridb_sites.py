@@ -408,6 +408,21 @@ def build(source, wanted, status=None, restrictions=None, now=None, lengths=None
     return out
 
 
+def write_conflicts(path, conflicts):
+    import csv
+    tmp = path.with_suffix('.csv.tmp')
+    with tmp.open('w', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['facility_id', 'campsite_id', 'site', 'export_vehicle_ft', 'export_driveway_ft', 'export_equipment',
+                    'api_vehicle_ft', 'api_driveway_ft', 'api_equipment', 'used_vehicle_ft', 'used_driveway_ft', 'used_equipment', 'api_retrieved_at'])
+        for c in sorted(conflicts, key=lambda c: (int(c['facility_id']), str(c['campsite_id']))):
+            e, a, u = c['export'], c['api'], c['used']
+            w.writerow([c['facility_id'], c['campsite_id'], c['name'], e['vehicle_ft'], e['driveway_ft'], ' '.join(map(str, e['equipment'])),
+                        a['vehicle_ft'], a['driveway_ft'], ' '.join(map(str, a['equipment'])), u['vehicle_ft'], u['driveway_ft'],
+                        ' '.join(map(str, u['equipment'])), c['api_retrieved_at']])
+    tmp.replace(path)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('source', help='RIDBFullExport_V1_CSV.zip or a folder with its CSV files')
@@ -443,11 +458,14 @@ def main(argv=None):
         rows = audit_rows(args.source, wanted, status=status)
         report = {'version': 1, 'generation': payload['generation'], 'rows': rows,
                   'counts': {**{k: sum(1 for r in rows if r['role'] == k) for k in ('nonvisitor', 'unknown')}, 'length_conflicts': len(conflicts)},
-                  'length_conflicts': conflicts}
+                  'length_conflicts_file': 'ridb-length-conflicts.csv'}
         audit = Path(args.audit)
         audit.parent.mkdir(parents=True, exist_ok=True)
         audit.with_suffix('.json.tmp').write_text(json.dumps(report, indent=1) + '\n')
         audit.with_suffix('.json.tmp').replace(audit)
+        # 2.62.1: one row per site where the campsite API and the export disagree. Equipment order:
+        # rv, trailer, fifth_wheel, motorhome, truck_camper, pop_up, camper_van (-1 not named, 0 named without length).
+        write_conflicts(audit.parent / 'ridb-length-conflicts.csv', conflicts)
     with_len = sum(1 for f in facilities.values() if f['L'])
     fees = {k: sum(1 for f in facilities.values() if f.get('f') == k) for k in ('free', 'conditional', 'paid')}
     print(f'ridb-sites.json: {len(facilities)} of {len(wanted)} catalogue campgrounds, {with_len} with a reported RV length, fee text evidence {fees}')

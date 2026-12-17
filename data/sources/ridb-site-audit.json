@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generation": "34e6d48d13de2cdf",
+ "generation": "46ac1c9ae8f9d06d",
  "rows": [
   {
    "facility_id": "14545",
@@ -36248,6 +36248,8 @@
  ],
  "counts": {
   "nonvisitor": 2266,
-  "unknown": 1761
- }
+  "unknown": 1761,
+  "length_conflicts": 3807
+ },
+ "length_conflicts_file": "ridb-length-conflicts.csv"
 }
