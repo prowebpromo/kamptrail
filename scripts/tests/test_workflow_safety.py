@@ -60,10 +60,15 @@ class WorkflowSafetyTests(unittest.TestCase):
         scripts = json.loads((ROOT / 'package.json').read_text())['scripts']
         for check in ('install', 'service-worker', 'offline-readiness', 'offline-safety'):
             self.assertIn(f'tests/{check}.test.js', scripts['test'])
-        regression = yaml.safe_load((WORKFLOWS / 'test.yml').read_text())['jobs']['regression']['steps']
-        for command in ('npm test', 'npm run test:browser'):
-            self.assertTrue(any(step.get('run') == command for step in regression))
-        self.assertIn("'app.spec.js'", (ROOT / 'playwright.config.js').read_text())
+        jobs = yaml.safe_load((WORKFLOWS / 'test.yml').read_text())['jobs']
+        self.assertTrue(any(step.get('run') == 'npm test' for step in jobs['checks']['steps']))
+        # The browser suite runs in four groups that together must cover every listed test (browser-verify).
+        self.assertEqual(jobs['browser']['strategy']['matrix']['group'], [1, 2, 3, 4])
+        self.assertTrue(any('npx playwright test' in (step.get('run') or '') for step in jobs['browser']['steps']))
+        self.assertTrue(any('browser-groups.js verify' in (step.get('run') or '') for step in jobs['browser-verify']['steps']))
+        self.assertEqual(set(jobs['regression']['needs']), {'checks', 'browser-plan', 'browser', 'browser-verify', 'build'})
+        self.assertIn("testMatch: '*.spec.js'", (ROOT / 'playwright.config.js').read_text())
+        self.assertTrue((ROOT / 'tests' / 'browser' / 'app.spec.js').is_file())
 
     def test_history_is_built_after_refresh_from_a_frozen_baseline_before_final_index(self):
         jobs = yaml.safe_load(OWNER.read_text())['jobs']
@@ -210,8 +215,7 @@ class WorkflowSafetyTests(unittest.TestCase):
         # BaseLoader preserves the GitHub YAML 1.2 "on" key instead of YAML 1.1's boolean.
         trigger = yaml.load((WORKFLOWS / 'test.yml').read_text(), Loader=yaml.BaseLoader)['on']
         self.assertEqual(trigger['workflow_call']['inputs']['ref']['type'], 'string')
-        checkout = next(s for s in regression['jobs']['regression']['steps'] if s.get('uses', '').startswith('actions/checkout@'))
-        self.assertEqual(checkout['with']['ref'], '${{ inputs.ref || github.sha }}')
+        self.assert_every_test_checkout_uses_the_requested_commit(regression)
 
     def test_checkpoint_bootstrap_merge_and_failure_preservation_execute_offline(self):
         steps = yaml.safe_load(OWNER.read_text())['jobs']['elevation']['steps']
@@ -269,9 +273,34 @@ class WorkflowSafetyTests(unittest.TestCase):
             name = re.search(r'^name: (.+)$', file.read_text(), re.M).group(1)
             self.assertIn(f'      - {name}\n', release)
         self.assertIn("github.event.workflow_run.conclusion == 'success'", release)
-        self.assertIn('          ref: main\n', release)
         self.assertIn('    branches: [main]', release)
-        self.assertNotIn('download-artifact', release)
+        jobs = yaml.safe_load(release)['jobs']
+        pin = next(step for step in jobs['resolve']['steps'] if step.get('id') == 'pin')['run']
+        # A refresh commits after the run that triggers this one started, so the release takes main's head.
+        self.assertIn('workflow_run) git fetch --no-tags origin main; sha=$(git rev-parse FETCH_HEAD)', pin)
+        # Only main publishes. Every other ref is forced to a dry run.
+        self.assertIn('if [ "$REF" != refs/heads/main ] || [ "$DISPATCH_DRY_RUN" = true ]; then dry=true; fi', pin)
+        self.assertLess(pin.index('dry=true; fi'), pin.index('DISPATCH_SHA'))
+        for name in ('docs', 'build', 'publish'):
+            checkout = next(s for s in jobs[name]['steps'] if s.get('uses', '').startswith('actions/checkout@'))
+            self.assertEqual(checkout['with']['ref'], '${{ needs.resolve.outputs.sha }}', name)
+        self.assertEqual(jobs['validate']['uses'], './.github/workflows/test.yml')
+        self.assertEqual(jobs['validate']['with']['ref'], '${{ needs.resolve.outputs.sha }}')
+        # Write access belongs to the publisher alone, which installs nothing and runs only after every check.
+        writers = [name for name, job in jobs.items() if (job.get('permissions') or {}).get('contents') == 'write']
+        self.assertEqual(writers, ['publish'])
+        self.assertEqual(yaml.safe_load(release)['permissions'], {'contents': 'read'})
+        publish = jobs['publish']
+        self.assertEqual(set(publish['needs']), {'resolve', 'validate', 'build'})
+        self.assertIn("needs.validate.result == 'success' && needs.build.result == 'success'", publish['if'])
+        self.assertFalse(any('npm ' in (step.get('run') or '') or 'pip ' in (step.get('run') or '') for step in publish['steps']))
+        # The package comes only from this run's own build job and must name the validated commit.
+        downloads = [(name, s) for name, job in jobs.items() for s in job.get('steps', []) if 'download-artifact' in s.get('uses', '')]
+        self.assertEqual([name for name, _ in downloads], ['publish'])
+        self.assertEqual(downloads[0][1]['with'], {'name': 'kamptrail-hostinger-build', 'path': 'dist'})
+        publish_text = '\n'.join(step.get('run') or '' for step in publish['steps'])
+        self.assertIn('--expect-source "$SHA"', publish_text)
+        self.assertIn('build-source.json").source_commit', publish_text)
 
     def _fetch_data_steps(self):
         steps = yaml.safe_load(OWNER.read_text())['jobs']['fetch-data']['steps']
@@ -407,9 +436,14 @@ class WorkflowSafetyTests(unittest.TestCase):
         self.assertLess(commit.index('Selected branch moved'), commit.index('git commit'))
         self.assertIn('git rev-parse HEAD', commit)
         self.assertIn('"$GITHUB_OUTPUT"', commit)
-        tests = yaml.safe_load((WORKFLOWS / 'test.yml').read_text())
-        checkout = tests['jobs']['regression']['steps'][0]
-        self.assertEqual(checkout['with']['ref'], '${{ inputs.ref || github.sha }}')
+        self.assert_every_test_checkout_uses_the_requested_commit(yaml.safe_load((WORKFLOWS / 'test.yml').read_text()))
+
+    def assert_every_test_checkout_uses_the_requested_commit(self, workflow):
+        checkouts = [(name, step) for name, job in workflow['jobs'].items() for step in job.get('steps', [])
+                     if step.get('uses', '').startswith('actions/checkout@')]
+        self.assertGreaterEqual(len(checkouts), 5)
+        for name, step in checkouts:
+            self.assertEqual(step['with']['ref'], '${{ inputs.ref || github.sha }}', name)
 
     def test_shell_blocks_receive_inputs_only_through_env(self):
         text = OWNER.read_text()

@@ -45,3 +45,104 @@ class HostingerPublishTests(unittest.TestCase):
             (out / '.env').write_text('must never publish')
             self.assertNotEqual(publish().returncode, 0)
             self.assertNotIn('.env', git('ls-tree', '--name-only', 'hostinger', cwd=remote))
+
+
+class HostingerPublishGuardTests(unittest.TestCase):
+    """An older commit never replaces a newer release. Dry runs push nothing. The validated commit is enforced."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        root = Path(self.temp.name)
+        self.remote, self.repo, self.out = root / 'remote.git', root / 'source', root / 'build'
+        self.git('init', '--bare', str(self.remote), cwd=root)
+        self.git('init', str(self.repo), cwd=root)
+        self.git('config', 'user.name', 'Test')
+        self.git('config', 'user.email', 'test@example.com')
+        self.git('remote', 'add', 'origin', str(self.remote))
+        for name in ['index.html', 'service-worker.js', 'data/campsites/index.json', 'data/campsites/agency/index.json']:
+            target = self.out / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text('build')
+        self.commits = []
+        for n in range(3):
+            (self.repo / 'source.txt').write_text(f'source {n}')
+            self.git('add', '.')
+            self.git('commit', '-m', f'source {n}')
+            self.commits.append(self.git('rev-parse', 'HEAD'))
+        self.git('push', 'origin', 'HEAD:refs/heads/main')
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def git(self, *args, cwd=None):
+        return subprocess.check_output(['git', *args], cwd=cwd or self.repo, text=True, stderr=subprocess.DEVNULL).strip()
+
+    def publish(self, commit, *flags, content=None):
+        self.git('checkout', '-q', '--detach', commit)
+        (self.out / 'index.html').write_text(content or f'build of {commit}')
+        return subprocess.run(['node', str(SCRIPT), str(self.out), *flags], cwd=self.repo, text=True, capture_output=True)
+
+    def live_source(self):
+        return json.loads(self.git('show', 'refs/heads/hostinger:release.json', cwd=self.remote))['source_commit']
+
+    def test_an_older_commit_cannot_replace_a_newer_release(self):
+        old, middle, new = self.commits
+        self.assertEqual(self.publish(new).returncode, 0)
+        release = self.git('rev-parse', 'refs/heads/hostinger', cwd=self.remote)
+        for stale in (old, middle):
+            result = self.publish(stale)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('older than the published release', result.stderr)
+        self.assertEqual(self.git('rev-parse', 'refs/heads/hostinger', cwd=self.remote), release)
+        self.assertEqual(self.live_source(), new)
+
+    def test_a_descendant_replaces_the_release_and_keeps_history(self):
+        old, _, new = self.commits
+        self.assertEqual(self.publish(old).returncode, 0)
+        first = self.git('rev-parse', 'refs/heads/hostinger', cwd=self.remote)
+        self.assertEqual(self.publish(new).returncode, 0)
+        self.assertEqual(self.live_source(), new)
+        self.assertEqual(self.git('rev-parse', 'refs/heads/hostinger^', cwd=self.remote), first)
+
+    def test_a_commit_off_the_published_history_is_refused(self):
+        self.assertEqual(self.publish(self.commits[1]).returncode, 0)
+        self.git('checkout', '-q', '--detach', self.commits[0])
+        (self.repo / 'other.txt').write_text('side branch')
+        self.git('add', '.')
+        self.git('commit', '-m', 'side')
+        side = self.git('rev-parse', 'HEAD')
+        result = self.publish(side)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('does not descend from the published release', result.stderr)
+        self.assertEqual(self.live_source(), self.commits[1])
+
+    def test_dry_run_checks_everything_and_pushes_nothing(self):
+        old, _, new = self.commits
+        self.assertEqual(self.publish(old).returncode, 0)
+        release = self.git('rev-parse', 'refs/heads/hostinger', cwd=self.remote)
+        dry = self.publish(new, '--dry-run')
+        self.assertEqual(dry.returncode, 0, dry.stderr)
+        self.assertIn('Dry run: would publish', dry.stdout)
+        self.assertEqual(self.git('rev-parse', 'refs/heads/hostinger', cwd=self.remote), release)
+        self.assertEqual(self.publish(old, '--dry-run').returncode, 0)  # same commit: allowed, unchanged
+        self.assertEqual(self.publish(self.commits[0], '--dry-run', content='other').returncode, 0)
+
+    def test_dry_run_still_refuses_an_older_commit(self):
+        _, _, new = self.commits
+        self.assertEqual(self.publish(new).returncode, 0)
+        result = self.publish(self.commits[0], '--dry-run')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('older than the published release', result.stderr)
+
+    def test_only_the_validated_commit_is_published(self):
+        old, _, new = self.commits
+        result = self.publish(new, '--expect-source', old)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('is not the validated commit', result.stderr)
+        self.assertNotEqual(subprocess.run(['git', 'rev-parse', '--verify', '-q', 'refs/heads/hostinger'], cwd=self.remote).returncode, 0)
+        self.assertEqual(self.publish(new, '--expect-source', new).returncode, 0)
+        self.assertEqual(self.live_source(), new)
+
+
+if __name__ == '__main__':
+    unittest.main()
