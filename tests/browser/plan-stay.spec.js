@@ -6,10 +6,12 @@ const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQ
 const hikes = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/hikes/hikes.json'), 'utf8'));
 const FALLEN = 'ridb:232769', NEVADA = 'ridb:232768', KENT = 'ridb:232874';
 const point = id => hikes.arrivals[id].point;
-// Synthetic, test-only: the two pending Tahoe arrivals marked verified at their ledger candidate points.
-const validated = () => { const h = structuredClone(hikes); h.arrivals['arrival:usfs:taylor-creek-visitor-center-parking'] = {...h.arrivals['arrival:usfs:taylor-creek-visitor-center-parking'], state: 'verified', point: [38.934986, -120.052754]};
-  h.arrivals['arrival:usfs:glen-alpine-trailhead'] = {...h.arrivals['arrival:usfs:glen-alpine-trailhead'], state: 'verified', point: [38.87711338, -120.0802252]}; return h; };
-const NEVER = [[38.923571, -120.054802], [38.934986, -120.052754], [38.87711338, -120.0802252], [38.93563493, -120.0534906]];
+// Synthetic, test-only: the Moraine lot set back to pending (its state before Codex's 2026-12-17 verification), to prove
+// an unverified arrival is shown and never sent. This is the original acceptance item 3 shape: 8 drive, 1 walk, 1 pending.
+const PENDING = 'arrival:usfs:fallen-leaf-moraine-parking';
+const withPending = () => { const h = structuredClone(hikes); h.arrivals[PENDING] = {...h.arrivals[PENDING], state: 'pending', point: null}; return h; };
+// References that are never arrivals: the Taylor Creek building and the CA-89 junction.
+const NEVER = [[38.93563493, -120.0534906], [38.9333381, -120.0513083]];
 
 // Documented open-season fixture: 15 July 2027. Bayview and Fallen Leaf publish mid-May to mid-October.
 const SUMMER = new Date('2027-07-15T17:00:00Z'), WINTER = new Date('2027-01-15T17:00:00Z');
@@ -26,7 +28,7 @@ async function setup(page, context, {fixture = null, delay = 0, when = SUMMER} =
   if (fixture) await page.route('**/data/hikes/hikes.json', r => r.fulfill({contentType: 'application/json', body: JSON.stringify(fixture)}));
   return sent;
 }
-const near = (a, b) => Math.abs(a[0] - b[0]) < 1e-4 && Math.abs(a[1] - b[1]) < 1e-4;
+const near = (a, b) => Math.abs(a[0] - b[0]) < 2e-5 && Math.abs(a[1] - b[1]) < 2e-5;
 async function fill(page, {length = '17', towing = false} = {}) {
   await page.goto('/', {waitUntil: 'domcontentloaded'});
   await page.locator('#kt-stay-open').click();
@@ -59,10 +61,12 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
       await expect(d.locator('.kt-stay-hikecard')).toHaveCount(5);
       await expect(d.locator('.kt-stay-cell')).toHaveCount(10);
       await expect(d.locator('.kt-stay-cell[data-status="drive"]').first()).not.toContainText('Getting drive time', {timeout: 20000});
-      expect(Object.fromEntries(await statuses(d, FALLEN))).toEqual({'ltbmu-moraine-trail': 'walk', 'ltbmu-cascade-falls-trail': 'drive', 'emerald-bay-vikingsholm-trail': 'drive', 'ltbmu-lake-of-the-sky-trail': 'pending', 'ltbmu-glen-alpine-to-grass-lake': 'pending'});
-      expect(Object.fromEntries(await statuses(d, NEVADA))['ltbmu-moraine-trail']).toBe('pending');
+      expect(Object.fromEntries(await statuses(d, FALLEN))).toEqual({'ltbmu-moraine-trail': 'walk', 'ltbmu-cascade-falls-trail': 'drive', 'emerald-bay-vikingsholm-trail': 'drive', 'ltbmu-lake-of-the-sky-trail': 'drive', 'ltbmu-glen-alpine-to-grass-lake': 'drive'});
+      expect(Object.fromEntries(await statuses(d, NEVADA))['ltbmu-moraine-trail']).toBe('drive');
       expect(sent.length).toBe(2);
-      for (const b of sent) { expect(b.destinations.length).toBe(2); for (const p of b.destinations) for (const n of NEVER) expect(near([p[1], p[0]], n)).toBe(false); }
+      expect(sent.map(b => b.destinations.length).sort()).toEqual([4, 5]);
+      for (const b of sent) for (const p of b.destinations) for (const n of NEVER) expect(near([p[1], p[0]], n)).toBe(false);
+      await expect(d.locator('[data-hike$="glen-alpine-to-grass-lake"]')).toContainText('one-lane road');
       await expect(d.locator('.kt-stay-cell[data-status="drive"]').first()).toContainText('min');
       await expect(d.locator('[data-hike$="vikingsholm-trail"] .kt-stay-cell').first()).toContainText('does not guarantee');
       await expect(d.locator('[data-hike$="glen-alpine-to-grass-lake"]')).toContainText(/wilderness permit/i);
@@ -73,14 +77,16 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
       expect(errors).toEqual([]);
     });
 
-    test('validated arrivals (test fixture): eight drive pairs, one walk, one pending; 20 ft and towing drop Vikingsholm before sending', async ({page, context}) => {
-      const sent = await setup(page, context, {fixture: validated()});
+    test('one arrival set back to pending (test fixture): eight drive pairs, one walk, one pending; 20 ft and towing drop Vikingsholm before sending', async ({page, context}) => {
+      const sent = await setup(page, context, {fixture: withPending()});
       const d = await fill(page);
       await expect(d.locator('.kt-stay-cell[data-status="drive"]')).toHaveCount(8);
       await expect(d.locator('.kt-stay-cell[data-status="walk"]')).toHaveCount(1);
       await expect(d.locator('.kt-stay-cell[data-status="pending"]')).toHaveCount(1);
       await expect(d.locator('.kt-stay-cell[data-status="drive"]').last()).toContainText('min', {timeout: 20000});
-      expect(sent.map(b => b.destinations.length)).toEqual([4, 4]);
+      expect(sent.map(b => b.destinations.length).sort()).toEqual([4, 4]);
+      const lot = hikes.arrivals[PENDING].point;
+      for (const b of sent) for (const p of b.destinations) expect(near([p[1], p[0]], lot)).toBe(false);
       const vik = point('arrival:ca-parks:vikingsholm-lot');
       // 20 ft: both Vikingsholm pairs blocked, nothing new sent to Vikingsholm.
       const before = sent.length;

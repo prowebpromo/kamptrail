@@ -17,23 +17,15 @@
    "name": "Moraine Trail parking, Fallen Leaf Campground overflow lot (before site 75)",
    "kind": "parking",
    "operator": "USFS Lake Tahoe Basin Management Unit",
-   "point": null,
-   "state": "pending",
-   "pending_reason": "OpenStreetMap way 126325798 is not yet tied to the overflow lot before site 75. No agency point exists for the lot.",
-   "candidates": [
-    {
-     "point": [
-      38.923571,
-      -120.054802
-     ],
-     "source": "OpenStreetMap way 126325798 (amenity=parking inside Fallen Leaf Campground), proposed by Gemini audit row 23",
-     "state": "proposed"
-    }
+   "point": [
+    38.9235715,
+    -120.0548021
    ],
+   "state": "verified",
    "fees": [
     {
      "kind": "unknown_amount",
-     "text": "The campground page lists a day-use parking fee without an amount. Trail day use is free, but parking here may not be.",
+     "text": "Parking fee applies. Amount unknown. Trail day use itself is free.",
      "evidence": [
       {
        "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/fallen-leaf-campground",
@@ -46,7 +38,12 @@
        "quote": "There is no fee for day use.",
        "retrieved": "2026-12-17"
       }
-     ]
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17",
+      "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+     }
     }
    ],
    "schedule": [
@@ -73,13 +70,39 @@
     }
    ],
    "notes": [
-    "In winter, when the campground is closed, the trail page says to park just beyond the campground on Fallen Leaf Lake Road and walk. That winter location is a different arrival and is not modelled."
+    "In winter the trail page sends visitors to park beyond the closed campground on Fallen Leaf Lake Road. That winter location has no verified point, so no winter route is offered to this summer lot (Codex, 2026-12-17)."
    ],
    "evidence": [
     {
      "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/moraine-trail",
      "quote": "Drive through the campground and park just before campsite #75 on the right.",
      "retrieved": "2026-12-17"
+    }
+   ],
+   "point_source": "OpenStreetMap way 126325798, confirmed with satellite imagery and Recreation.gov site 075 (Codex, 2026-12-17)",
+   "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-17",
+    "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+   },
+   "conditions": [
+    {
+     "from": "2026-10-12",
+     "ends": "schedule_reopens",
+     "status": "closed",
+     "text": "Fallen Leaf Campground closed for winter on October 12, 2026.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/newsroom/releases/national-forest-facilities-lake-tahoe-closing-winter-0",
+       "quote": "Oct. 12: Blackwood Canyon, Fallen Leaf, Inspiration Point, Kaspian, Nevada Beach, and William Kent campgrounds",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17",
+      "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+     }
     }
    ]
   },
@@ -172,6 +195,26 @@
       }
      ]
     }
+   ],
+   "conditions": [
+    {
+     "from": "2026-10-12",
+     "ends": "schedule_reopens",
+     "status": "closed",
+     "text": "Bayview Day Use Area and Trailhead closed for winter on October 12, 2026.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/newsroom/releases/national-forest-facilities-lake-tahoe-closing-winter-0",
+       "quote": "Bayview Day Use Area & Trailhead",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17",
+      "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+     }
+    }
    ]
   },
   "arrival:ca-parks:vikingsholm-lot": {
@@ -203,14 +246,19 @@
    ],
    "schedule": [
     {
-     "text": "Sunrise to sunset. No overnight parking.",
+     "text": "Lot open sunrise to sunset. No overnight parking. The Visitor Center season (May 23 to September 30, 2026) is separate.",
      "evidence": [
       {
        "url": "https://www.parks.ca.gov/?page_id=506",
-       "quote": "Overnight parking is not allowed, even with a valid USFS backcountry permit, or a Boat Camp reservation.",
+       "quote": "The park and parking lot are open from SUNRISE TO SUNSET.",
        "retrieved": "2026-12-17"
       }
-     ]
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17",
+      "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+     }
     }
    ],
    "restrictions": [
@@ -284,9 +332,11 @@
    "name": "Taylor Creek Visitor Center parking",
    "kind": "parking",
    "operator": "USFS Lake Tahoe Basin Management Unit",
-   "point": null,
-   "state": "pending",
-   "pending_reason": "Codex 2026-12-17: verify vehicle arrival before driving directions. The agency point is the visitor center building, not the lot.",
+   "point": [
+    38.9349855,
+    -120.0527535
+   ],
+   "state": "verified",
    "reference_points": [
     {
      "point": [
@@ -295,16 +345,6 @@
      ],
      "source": "USFS EDW sites layer objectid 5079355, LAKE TAHOE VISITOR CENTER (TAYLOR CREEK), building point",
      "role": "building, not parking"
-    }
-   ],
-   "candidates": [
-    {
-     "point": [
-      38.934986,
-      -120.052754
-     ],
-     "source": "OpenStreetMap way 234742177 (parking, fee=no), proposed by Gemini audit row 24",
-     "state": "proposed"
     }
    ],
    "fees": [
@@ -319,26 +359,29 @@
       }
      ],
      "notes": [
-      "A fee proposal dated October 2026 is reported by the Gemini audit. It is not current and is not shown as a fee."
+      "A fee of $10 per vehicle, rising to $15 by year five, is proposed (LTBMU release July 31, 2026, updated October 5, and Federal Register 91 FR 66075, October 19, 2026). It is not adopted and is not a current charge."
      ]
     }
    ],
    "schedule": [
     {
      "text": "Seasonal parking. Seasons of use May or June to October.",
+     "from": "06-01",
+     "to": "10-31",
      "approximate": true,
+     "basis": "The later reading of the agency wording \"May/June - October\", so no early-season date is assumed.",
      "evidence": [
       {
        "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/taylor-creek-visitor-center",
-       "quote": "Seasonal parking",
-       "retrieved": "2026-12-17"
-      },
-      {
-       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/taylor-creek-visitor-center",
-       "quote": "May/June - October",
+       "quote": "Seasons of Use. May/June - October.",
        "retrieved": "2026-12-17"
       }
-     ]
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17",
+      "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+     }
     }
    ],
    "restrictions": [
@@ -348,26 +391,43 @@
      "measure": "single_length",
      "text": "No published vehicle length, trailer or RV limit."
     }
+   ],
+   "point_source": "OpenStreetMap way 234742177, parking area and aisles confirmed with satellite imagery (Codex, 2026-12-17). Vehicles enter from CA-89 at OSM node 87277151, which is not an arrival.",
+   "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-17",
+    "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+   },
+   "conditions": [
+    {
+     "from": "2026-10-25",
+     "ends": "schedule_reopens",
+     "status": "closed",
+     "text": "Taylor Creek Visitor Center and parking closed for winter on October 25, 2026. Pedestrian access is separate.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/newsroom/releases/national-forest-facilities-lake-tahoe-closing-winter-0",
+       "quote": "Oct. 25: Taylor Creek Visitor Center.",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17",
+      "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+     }
+    }
    ]
   },
   "arrival:usfs:glen-alpine-trailhead": {
    "name": "Glen Alpine Trailhead",
    "kind": "parking",
    "operator": "USFS Lake Tahoe Basin Management Unit",
-   "point": null,
-   "state": "pending",
-   "pending_reason": "Codex 2026-12-17: confirm the routing endpoint before publication.",
-   "candidates": [
-    {
-     "point": [
-      38.87711338,
-      -120.0802252
-     ],
-     "source": "USFS EDW sites layer objectid 5074890, site 9314, GLEN ALPINE TRAILHEAD, and the USFS page latitude and longitude",
-     "state": "proposed",
-     "agrees_with": "Gemini audit row 31 point 38.877123, -120.080247, about 3 m away"
-    }
+   "point": [
+    38.8771226,
+    -120.0802467
    ],
+   "state": "verified",
    "fees": [
     {
      "kind": "none",
@@ -387,7 +447,7 @@
    ],
    "schedule": [
     {
-     "text": "Seasonal parking.",
+     "text": "Seasonal parking. Road and gate dates unknown.",
      "evidence": [
       {
        "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/glen-alpine-trailhead",
@@ -421,8 +481,34 @@
      "kind": "unknown",
      "measure": "single_length",
      "text": "No published vehicle length, trailer or RV limit."
+    },
+    {
+     "scope": "road_segment",
+     "kind": "enforceable",
+     "measure": "access",
+     "prohibited": true,
+     "road": "Glen Alpine Springs Road beyond the trailhead lot",
+     "text": "Private gate beyond the trailhead lot. No public driving past it.",
+     "evidence": [
+      {
+       "url": "https://www.openstreetmap.org/node/2425148193",
+       "quote": "access=private, barrier=gate, vehicle=private",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17",
+      "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+     }
     }
-   ]
+   ],
+   "point_source": "OpenStreetMap way 234239641, 2.1 m from the USFS point 38.87711338, -120.0802252, confirmed with satellite imagery (Codex, 2026-12-17). Vehicles enter the one-way loop (way 10318723) at OSM node 3023773806.",
+   "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-17",
+    "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+   }
   }
  },
  "hikes": {
@@ -595,11 +681,28 @@
       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/lake-sky-trail",
       "quote": "It is an easy 3/8-mile walk to the south shore of Lake Tahoe.",
       "retrieved": "2026-12-17"
+     },
+     {
+      "url": "https://www.fs.usda.gov/wildflowers/regions/Pacific_Southwest/TaylorCreek/index.shtml",
+      "quote": "It is an easy 3/8-mile walk to the south shore of Lake Tahoe.",
+      "retrieved": "2026-12-17"
      }
     ],
     "conflicts": [
      {
-      "text": "0.5 mi on the USFS national accessibility page, per the Gemini audit row 24. Not adopted."
+      "text": "0.5 mile on the USFS national accessibility page. Kept as conflicting evidence.",
+      "evidence": [
+       {
+        "url": "https://www.fs.usda.gov/managing-land/national-forests-grasslands/accessibility/forests-grasslands",
+        "quote": "Lake of the Sky Trail is a one-half mile trail to shore of Lake Tahoe from Taylor Creek Visitor Center.",
+        "retrieved": "2026-12-17"
+       }
+      ],
+      "review": {
+       "reviewer": "Codex",
+       "date": "2026-12-17",
+       "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+      }
      }
     ]
    },
@@ -649,21 +752,35 @@
    "permits": [
     {
      "kind": "wilderness",
-     "text": "A Desolation Wilderness permit is required to enter. Day hikers self-issue at the trailhead kiosk.",
+     "text": "Desolation Wilderness permit. Sources disagree for winter day use: Eldorado National Forest requires day-use permits when trailhead permit boxes are installed, Memorial Day weekend through September 30, and says they are not required in winter. Recreation.gov says a permit is required year-round. Check before you go.",
      "evidence": [
       {
        "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/glen-alpine-trailhead",
        "quote": "A wilderness permit is required to enter Desolation Wilderness. Day hikers may pick up permits at the trailhead kiosk.",
        "retrieved": "2026-12-17"
+      },
+      {
+       "url": "https://www.fs.usda.gov/r05/eldorado/wilderness/desolation-day-use-permits-parking",
+       "quote": "During the winter, day use permits are not required (roughly October to March depending on weather conditions).",
+       "retrieved": "2026-12-17"
+      },
+      {
+       "url": "https://www.fs.usda.gov/r05/eldorado/wilderness/desolation-day-use-permits-parking",
+       "quote": "Permits are only required when the permit boxes are installed at the trailheads, Memorial Day weekend through September 30th.",
+       "retrieved": "2026-12-17"
+      },
+      {
+       "url": "https://www.recreation.gov/permits/233261",
+       "quote": "Valid permit is required for day and overnight visits year-round.",
+       "retrieved": "2026-12-17"
       }
      ],
      "review": {
       "reviewer": "Codex",
-      "date": "2026-12-17"
+      "date": "2026-12-17",
+      "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
      },
-     "notes": [
-      "A winter exception reported in other sources is under review and not applied."
-     ]
+     "conflict": true
     }
    ]
   }
@@ -674,5 +791,119 @@
   "Floating Island Lake",
   "Eagle Falls",
   "Angora Lakes"
- ]
+ ],
+ "campgrounds": {
+  "ridb:232769": {
+   "name": "Fallen Leaf Campground",
+   "schedule": [
+    {
+     "text": "2027 season May 21 to October 11 (Recreation.gov calendar).",
+     "from": "05-21",
+     "to": "10-11",
+     "year": 2027,
+     "evidence": [
+      {
+       "url": "https://www.recreation.gov/camping/campgrounds/232769",
+       "quote": "Recreation.gov availability calendar",
+       "retrieved": "2026-12-17",
+       "note": "Confirmed by Codex on the official calendar 2026-12-17."
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17",
+      "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+     }
+    }
+   ],
+   "conditions": [
+    {
+     "from": "2026-10-12",
+     "ends": "schedule_reopens",
+     "status": "closed",
+     "text": "Fallen Leaf Campground closed for winter on October 12, 2026.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/newsroom/releases/national-forest-facilities-lake-tahoe-closing-winter-0",
+       "quote": "Oct. 12: Blackwood Canyon, Fallen Leaf, Inspiration Point, Kaspian, Nevada Beach, and William Kent campgrounds",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17",
+      "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+     }
+    }
+   ]
+  },
+  "ridb:232768": {
+   "name": "Nevada Beach Campground",
+   "schedule": [
+    {
+     "text": "2027 season May 21 to October 11 (Recreation.gov calendar).",
+     "from": "05-21",
+     "to": "10-11",
+     "year": 2027,
+     "evidence": [
+      {
+       "url": "https://www.recreation.gov/camping/campgrounds/232768",
+       "quote": "Recreation.gov availability calendar",
+       "retrieved": "2026-12-17",
+       "note": "Confirmed by Codex on the official calendar 2026-12-17."
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17",
+      "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+     }
+    }
+   ],
+   "conditions": [
+    {
+     "from": "2026-10-12",
+     "ends": "schedule_reopens",
+     "status": "closed",
+     "text": "Nevada Beach Campground closed for winter on October 12, 2026.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/newsroom/releases/national-forest-facilities-lake-tahoe-closing-winter-0",
+       "quote": "Oct. 12: Blackwood Canyon, Fallen Leaf, Inspiration Point, Kaspian, Nevada Beach, and William Kent campgrounds",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17",
+      "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+     }
+    }
+   ]
+  },
+  "ridb:232874": {
+   "name": "William Kent Campground",
+   "schedule": [],
+   "conditions": [
+    {
+     "from": "2026-10-12",
+     "ends": "schedule_reopens",
+     "status": "closed",
+     "text": "William Kent Campground closed for winter on October 12, 2026.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/newsroom/releases/national-forest-facilities-lake-tahoe-closing-winter-0",
+       "quote": "Oct. 12: Blackwood Canyon, Fallen Leaf, Inspiration Point, Kaspian, Nevada Beach, and William Kent campgrounds",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17",
+      "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+     }
+    }
+   ]
+  }
+ }
 }

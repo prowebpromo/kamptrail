@@ -1,6 +1,6 @@
 'use strict';
 // 2.63.0 MVP: day-trip rules (excursions.js). The ledger is the reviewed one. The "validated" fixture is synthetic:
-// it marks the two pending Tahoe arrivals verified at their candidate points so the full grid can be exercised.
+// Since 2026-12-17 every Tahoe arrival is verified. validated() is now a plain copy that tests can alter.
 // It is never published (tests/hikes-build.test.js checks that).
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
@@ -10,11 +10,7 @@ const FALLEN = 'ridb:232769', NEVADA = 'ridb:232768';
 const SUMMER = '2027-07-15T12:00:00Z', WINTER = '2027-01-15T12:00:00Z';
 const hikes = Object.entries(ledger.hikes).map(([id, h]) => ({id, ...h}));
 const VIK = ledger.arrivals['arrival:ca-parks:vikingsholm-lot'];
-const validated = () => {
-  const a = structuredClone(ledger.arrivals);
-  for (const id of ['arrival:usfs:taylor-creek-visitor-center-parking', 'arrival:usfs:glen-alpine-trailhead']) Object.assign(a[id], {state: 'verified', point: a[id].candidates[0].point, synthetic_test_fixture: true});
-  return a;
-};
+const validated = () => structuredClone(ledger.arrivals);
 const pickup = len => ({kind: 'pickup', lengthFt: len});
 const combo = {kind: 'pickup', towing: true, combinedFt: 55};
 
@@ -69,33 +65,42 @@ test('advisories never block and never prohibit (Island in the Sky over-25 ft gu
   assert.deepEqual([r.status, r.blocked, r.advisories.length], ['no_published_limit', false, 1]);
 });
 
-test('open-season 17 ft pickup, arrivals validated: eight drive pairs, one walk, one pending, batched by base', () => {
-  const g = X.compare({campgrounds: [{id: FALLEN}, {id: NEVADA}], hikes, arrivals: validated(), vehicle: pickup(17), date: SUMMER});
+test('open-season 17 ft pickup, all five arrivals verified (Codex, 2026-12-17): nine drive pairs and one walk, batched by base', () => {
+  const g = X.compare({campgrounds: [{id: FALLEN}, {id: NEVADA}], hikes, arrivals: ledger.arrivals, vehicle: pickup(17), date: SUMMER});
   const all = g.cells.flat(), count = s => all.filter(c => c.status === s).length;
   assert.equal(all.length, 10);
-  assert.deepEqual([count('drive'), count('walk'), count('pending')], [8, 1, 1]);
-  // Moraine walks from Fallen Leaf only. From Nevada Beach its parking is unverified.
+  assert.deepEqual([count('drive'), count('walk'), count('pending')], [9, 1, 0]);
+  // Moraine is a walk from Fallen Leaf only. From Nevada Beach it is a drive to the verified overflow lot.
   const moraine = all.filter(c => c.hike.endsWith('moraine-trail'));
-  assert.deepEqual(moraine.map(c => [c.campground, c.status]), [[FALLEN, 'walk'], [NEVADA, 'pending']]);
-  assert.deepEqual(g.batches.map(b => [b.campground, b.arrivals.length]), [[FALLEN, 4], [NEVADA, 4]]);
+  assert.deepEqual(moraine.map(c => [c.campground, c.status]), [[FALLEN, 'walk'], [NEVADA, 'drive']]);
+  assert.deepEqual(g.batches.map(b => [b.campground, b.arrivals.length]), [[FALLEN, 4], [NEVADA, 5]]);
+  for (const id of g.batches.flatMap(b => b.arrivals)) assert.equal(ledger.arrivals[id].state, 'verified');
   // 20 ft removes both Vikingsholm drive pairs and nothing else.
-  const g20 = X.compare({campgrounds: [{id: FALLEN}, {id: NEVADA}], hikes, arrivals: validated(), vehicle: pickup(20), date: SUMMER});
+  const g20 = X.compare({campgrounds: [{id: FALLEN}, {id: NEVADA}], hikes, arrivals: ledger.arrivals, vehicle: pickup(20), date: SUMMER});
   const vik = g20.cells.flat().filter(c => c.hike.endsWith('vikingsholm-trail'));
   assert.deepEqual(vik.map(c => c.status), ['blocked', 'blocked']);
-  assert.equal(g20.cells.flat().filter(c => c.status === 'drive').length, 6);
+  assert.equal(g20.cells.flat().filter(c => c.status === 'drive').length, 7);
   assert.ok(g20.batches.every(b => !b.arrivals.includes('arrival:ca-parks:vikingsholm-lot')));
-  // Towing: Vikingsholm blocked before any request.
-  const gt = X.compare({campgrounds: [{id: FALLEN}], hikes, arrivals: validated(), vehicle: combo, date: SUMMER});
+  const gt = X.compare({campgrounds: [{id: FALLEN}], hikes, arrivals: ledger.arrivals, vehicle: combo, date: SUMMER});
   assert.ok(!gt.batches[0].arrivals.includes('arrival:ca-parks:vikingsholm-lot'));
+  // An unverified arrival is never batched (synthetic fixture: Glen Alpine set back to pending).
+  const pend = validated(); Object.assign(pend['arrival:usfs:glen-alpine-trailhead'], {state: 'pending', point: null});
+  const gp = X.compare({campgrounds: [{id: FALLEN}, {id: NEVADA}], hikes, arrivals: pend, vehicle: pickup(17), date: SUMMER});
+  assert.ok(gp.batches.every(b => !b.arrivals.includes('arrival:usfs:glen-alpine-trailhead')));
+  assert.equal(gp.cells.flat().filter(c => c.status === 'pending').length, 2);
 });
 
-test('with the reviewed ledger as published, only verified arrivals are ever batched', () => {
-  const g = X.compare({campgrounds: [{id: FALLEN}, {id: NEVADA}], hikes, arrivals: ledger.arrivals, vehicle: pickup(17), date: SUMMER});
-  const ids = g.batches.flatMap(b => b.arrivals);
-  assert.deepEqual([...new Set(ids)].sort(), ['arrival:ca-parks:vikingsholm-lot', 'arrival:usfs:bayview-trailhead']);
-  for (const id of ids) assert.equal(ledger.arrivals[id].state, 'verified');
-  const pending = g.cells.flat().filter(c => c.status === 'pending').map(c => c.hike.split(':').pop());
-  assert.deepEqual(pending.sort(), ['ltbmu-glen-alpine-to-grass-lake', 'ltbmu-glen-alpine-to-grass-lake', 'ltbmu-lake-of-the-sky-trail', 'ltbmu-lake-of-the-sky-trail', 'ltbmu-moraine-trail']);
+test('dated winter closures last until the published schedule reopens, with no invented date', () => {
+  const t = ledger.arrivals['arrival:usfs:taylor-creek-visitor-center-parking'];
+  assert.equal(X.seasonFor(t, '2026-10-20T12:00:00Z').state, 'in_season', 'before the October 25 closure');
+  assert.equal(X.seasonFor(t, '2026-10-26T12:00:00Z').state, 'closed_condition');
+  assert.equal(X.seasonFor(t, '2027-05-20T12:00:00Z').state, 'closed_condition', 'still closed before June 1');
+  assert.equal(X.seasonFor(t, '2027-06-02T12:00:00Z').state, 'in_season');
+  const glen = ledger.arrivals['arrival:usfs:glen-alpine-trailhead'];
+  assert.equal(X.seasonFor(glen, '2027-01-15T12:00:00Z').state, 'unknown', 'gate dates are on hold: unknown, never assumed open or closed');
+  const camp = ledger.campgrounds['ridb:232768'];
+  assert.equal(X.seasonFor(camp, '2026-12-17T12:00:00Z').state, 'closed_condition');
+  assert.equal(X.seasonFor(camp, '2027-07-15T12:00:00Z').state, 'in_season');
 });
 
 test('seasons: out of season closes walk and drive, a dated condition counts only inside its dates', () => {

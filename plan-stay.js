@@ -141,7 +141,7 @@
     const documented = camps.filter(c => ['fits', 'caveat'].includes(c.result.state));
     const rest = camps.length - documented.length;
     const card = c => `<article class="kt-stay-camp${c.id === plan.primary ? ' is-primary' : ''}${c.id === plan.backup ? ' is-backup' : ''}" data-camp="${esc(c.id)}"${['fits', 'caveat'].includes(c.result.state) ? '' : ' data-extra'}>
-        <h4>${esc(c.name)}</h4><p class="kt-fine">${esc(t('{n} mi from the area center', {n: c.miles}))}</p><p>${esc(c.text)}</p>
+        <h4>${esc(c.name)}</h4><p class="kt-fine">${esc(t('{n} mi from the area center', {n: c.miles}))}</p><p>${esc(c.text)}</p>${seasonNote(c.id)}
         ${c.approach.map(a => `<p class="kt-stay-warn"><strong>${esc(t('Road access limits:'))}</strong> ${esc(t('“{text}”', {text: a.text}))} <span class="kt-fine">(${esc(t(a.source))})</span></p>`).join('')}
         <div class="kt-stay-row"><button type="button" class="btn" data-act="primary" data-id="${esc(c.id)}" aria-pressed="${c.id === plan.primary}">${esc(c.id === plan.primary ? t('Base ✓') : t('Make base'))}</button>
         <button type="button" class="btn" data-act="backup" data-id="${esc(c.id)}" aria-pressed="${c.id === plan.backup}">${esc(c.id === plan.backup ? t('Backup ✓') : t('Make backup'))}</button></div></article>`;
@@ -150,6 +150,14 @@
     // A saved choice that no longer has a documented match stays chosen and says so.
     for (const role of ['primary', 'backup']) if (plan[role] && !camp(plan[role])) $('#kt-stay-camps').insertAdjacentHTML('afterbegin', `<p class="kt-stay-warn">${esc(t('Your saved {role} campground is not in this area any more.', {role: t(role === 'primary' ? 'base' : 'backup')}))}</p>`);
     compare();
+  }
+  // A campground's own published season and dated closures, kept apart from campsite fit.
+  function seasonNote(cid) {
+    const rec = data.campgrounds?.[cid]; if (!rec) return '';
+    const s = global.KampTrailExcursions.seasonFor(rec, new Date());
+    if (s.state === 'closed_condition') return `<p class="kt-stay-warn">${esc(t('Closed now: {text}', {text: s.condition.text}))}</p>`;
+    if (s.state === 'out_of_season') return `<p class="kt-stay-warn">${esc(t('Out of season now. {text}', {text: rec.schedule.map(x => x.text).join(' ')}))}</p>`;
+    return rec.schedule?.length ? `<p class="kt-fine">${esc(rec.schedule.map(x => x.text).join(' '))}</p>` : '';
   }
   function choose(role, cid) {
     const other = role === 'primary' ? 'backup' : 'primary';
