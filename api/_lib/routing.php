@@ -31,7 +31,11 @@ function kr_normalize(array $data,int $count): array {
     }
     if ($segments!==count($coords)-1) kr_error(502,'The routing service could not align its road geometry with the stops.');
     foreach (['distance','duration'] as $key) if (!is_numeric($route[$key]??null)||!is_finite((float)$route[$key])||(float)$route[$key]<0) kr_error(502,'The routing service returned invalid totals.');
-    return ['geometry'=>['type'=>'LineString','coordinates'=>$coords],'legs'=>$clean,'leg_ends'=>$ends,'distance'=>(float)$route['distance'],'duration'=>(float)$route['duration'],'calculated_at'=>gmdate('c')];
+    // 2.62.0: how far the router moved each stop to reach a road, when the provider says.
+    $gaps=[];foreach (($data['waypoints']??[]) as $w) $gaps[]=(is_array($w)&&is_numeric($w['distance']??null)&&is_finite((float)$w['distance'])&&(float)$w['distance']>=0)?round((float)$w['distance'],1):null;
+    $out=['geometry'=>['type'=>'LineString','coordinates'=>$coords],'legs'=>$clean,'leg_ends'=>$ends,'distance'=>(float)$route['distance'],'duration'=>(float)$route['duration'],'calculated_at'=>gmdate('c')];
+    if (count($gaps)===$count && !in_array(null,$gaps,true)) $out['waypoint_gaps_m']=$gaps;
+    return $out;
 }
 function kr_reserve(PDO $pdo): void {
     $pdo->beginTransaction();
@@ -52,4 +56,50 @@ function kr_provider(): string {
     $config=json_decode((string)file_get_contents(dirname(__DIR__,2).'/provider-config.json'),true);
     $url=$config['routing']??KR_PROVIDER;
     return is_string($url)&&preg_match('~^https://[a-z0-9.-]+/[^?#]*$~D',$url)?$url:KR_PROVIDER;
+}
+const KR_TABLE_PROVIDER = 'https://routing.openstreetmap.de/routed-car/table/v1/driving/';
+const KR_TABLE_MAX = 25;
+// 2.62.0: drive times from one origin to several destinations in one provider request (OSRM table service).
+function kr_table_provider(): string {
+    $fixture=getenv('KAMPTRAIL_TEST_ROUTER');
+    if (PHP_SAPI==='cli-server' && is_string($fixture) && preg_match('~^http://127\.0\.0\.1:[0-9]+/$~D',$fixture)) return $fixture.'table/';
+    $config=json_decode((string)file_get_contents(dirname(__DIR__,2).'/provider-config.json'),true);
+    $url=$config['routing_table']??KR_TABLE_PROVIDER;
+    return is_string($url)&&preg_match('~^https://[a-z0-9.-]+/[^?#]*$~D',$url)?$url:KR_TABLE_PROVIDER;
+}
+function kr_table_points($origin,$destinations): array {
+    if (!is_array($destinations)||count($destinations)<1||count($destinations)>KR_TABLE_MAX) kr_error(422,'Choose between 1 and 25 destinations.');
+    $points=kr_points(array_merge([$origin],array_values($destinations)) + []);
+    return $points;
+}
+// Durations in seconds, distances in metres, and how far the router moved each point to reach a road.
+// A destination with no road route is null, never an estimate.
+// $toOrigin: times run from each other place to the first one (sources=1..n, destinations=0), so the matrix
+// is a column. Otherwise from the first place to each other one (sources=0), a row.
+function kr_table_query(int $count,bool $toOrigin): string {
+    if (!$toOrigin) return '?sources=0&annotations=duration,distance';
+    return '?sources='.implode(';',range(1,$count-1)).'&destinations=0&annotations=duration,distance';
+}
+function kr_table_normalize(array $data,int $count,bool $toOrigin=false): array {
+    if (($data['code']??'')!=='Ok') kr_error(422,'No car route could be found for these places.');
+    $rows=$data['durations']??null;$drows=$data['distances']??null;$sources=$data['sources']??null;$targets=$data['destinations']??null;
+    if ($toOrigin) {
+        if (!is_array($rows)||!is_array($drows)||count($rows)!==$count-1||count($drows)!==$count-1||!is_array($sources)||count($sources)!==$count-1||!is_array($targets)||count($targets)!==1) kr_error(502,'The routing service returned an incomplete table.');
+        $durations=array_merge([0],array_map(fn($r)=>is_array($r)?($r[0]??null):null,$rows));$distances=array_merge([0],array_map(fn($r)=>is_array($r)?($r[0]??null):null,$drows));
+        $originPoint=$targets[0];$others=array_merge([null],$sources);
+    } else {
+        $durations=$rows[0]??null;$distances=$drows[0]??null;
+        if (!is_array($durations)||!is_array($distances)||count($durations)!==$count||count($distances)!==$count||!is_array($sources)||count($sources)!==1||!is_array($targets)||count($targets)!==$count) kr_error(502,'The routing service returned an incomplete table.');
+        $originPoint=$sources[0];$others=$targets;
+    }
+    $gap=fn($w)=>(is_array($w)&&is_numeric($w['distance']??null)&&is_finite((float)$w['distance'])&&(float)$w['distance']>=0)?round((float)$w['distance'],1):null;
+    $origin_gap=$gap($originPoint);
+    if ($origin_gap===null) kr_error(502,'The routing service returned an invalid origin.');
+    $out=[];
+    for ($i=1;$i<$count;$i++) {
+        $d=$durations[$i];$m=$distances[$i];$g=$gap($others[$i]);
+        $ok=is_numeric($d)&&is_numeric($m)&&is_finite((float)$d)&&is_finite((float)$m)&&(float)$d>=0&&(float)$m>=0&&$g!==null;
+        $out[]=$ok?['duration'=>(float)$d,'distance'=>(float)$m,'destination_gap_m'=>$g]:null;
+    }
+    return ['origin_gap_m'=>$origin_gap,'results'=>$out,'calculated_at'=>gmdate('c')];
 }

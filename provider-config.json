@@ -10,5 +10,19 @@
     "topo": "USGS The National Map",
     "satellite": "USGS The National Map: orthoimagery"
   },
-  "routing": "https://routing.openstreetmap.de/routed-car/route/v1/driving/"
+  "routing": "https://routing.openstreetmap.de/routed-car/route/v1/driving/",
+  "routing_table": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+  "routing_provider": {
+    "id": "fossgis-osrm-car",
+    "name": "FOSSGIS OSRM car routing",
+    "profile": "passenger car",
+    "attribution": "Routing © OpenStreetMap contributors, FOSSGIS routing server",
+    "fix_map": "https://www.openstreetmap.org/fixthemap"
+  },
+  "drive_times": {
+    "gap_warn_m": 400,
+    "gap_withhold_m": 1609,
+    "table_max_destinations": 25,
+    "fallback_max_destinations": 5
+  }
 }

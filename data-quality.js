@@ -41,14 +41,63 @@
     if (!kinds.length) return null;
     return {kinds, vehicle: kinds.every(kind => ACCESS_KINDS.has(kind)) ? vehicleFor(kinds) : 'not_by_vehicle', text: null, source: 'Bureau of Land Management', field: 'DESCRIPTION'};
   }
-  // False when the listing's own record describes arrival by river or on foot. No driving route, detour,
-  // drive time or driving directions may be requested or offered for it.
-  const drivable = p => accessRestriction(p)?.vehicle !== 'not_by_vehicle';
-  // The outbound map link for a listing. A site BLM says is not reached by vehicle gets the map point, never a driving route.
+  // 2.62.0: one destination rule for every place the app can route to (docs/DESIGN_2.62.0_DESTINATIONS.md).
+  //   arrival       a reviewed vehicle arrival point, kept apart from the listing pin. Routed there.
+  //   listed_point  no review: the listing's own coordinates. Routed, labelled unverified.
+  //   map_point     arrival by boat, on foot or by river. No route, drive time or detour.
+  //   disputed      the location or arrival is under review. No route and no drive time.
+  //   unchecked     the reviewed ledger is not loaded yet. Nothing is routed until it is.
+  // Ledger entries come only from data/campsites/destinations.json, built from Codex-verified entries.
+  const DESTINATION_STATES = new Set(['arrival', 'map_point', 'disputed']);
+  let destinationLedger = null;
+  const validPoint = pt => Array.isArray(pt) && pt.length === 2 && pt.every(Number.isFinite) && Math.abs(pt[0]) <= 180 && Math.abs(pt[1]) <= 90;
+  function setDestinationLedger(d) {
+    destinationLedger = null;
+    if (!d || typeof d !== 'object' || d.version !== 1 || typeof d.generation !== 'string' || !d.generation || !d.entries || typeof d.entries !== 'object' || Array.isArray(d.entries)) return false;
+    const entries = new Map();
+    for (const [id, e] of Object.entries(d.entries)) {
+      if (!id || !e || typeof e !== 'object' || !DESTINATION_STATES.has(e.state) || typeof e.reason !== 'string' || !e.reason
+        || typeof e.verified_by !== 'string' || !e.verified_by.trim() || typeof e.verified_at !== 'string' || !e.verified_at) return false;
+      if (e.state === 'arrival' ? !validPoint(e.point) : e.point != null) return false;
+      entries.set(id, Object.freeze({state: e.state, reason: e.reason, source: typeof e.source === 'string' ? e.source : null, point: e.point ? [...e.point] : null}));
+    }
+    destinationLedger = {generation: d.generation, entries};
+    return true;
+  }
+  const destinationGeneration = () => destinationLedger?.generation || null;
+  function destination(p, coordinates) {
+    const own = validPoint(coordinates) ? [coordinates[0], coordinates[1]] : null;
+    const access = accessRestriction(p);
+    const out = (state, extra = {}) => ({state, routable: state === 'arrival' || state === 'listed_point', verified: state === 'arrival', point: own, reason: null, source: null, access, ...extra});
+    if (!destinationLedger) return out('unchecked');
+    for (const id of [p?.id, ...(Array.isArray(p?.legacy_ids) ? p.legacy_ids : [])]) {
+      const e = typeof id === 'string' ? destinationLedger.entries.get(id) : null;
+      if (e) return out(e.state, {reason: e.reason, source: e.source, point: e.point || own});
+    }
+    if (access?.vehicle === 'not_by_vehicle') return out('map_point', {reason: 'access'});
+    return out(own ? 'listed_point' : 'unchecked');
+  }
+  // False when no route, drive time or detour may be requested for the place. The coordinates do not change the
+  // answer for a listed record, so callers without them still get the same rule.
+  const drivable = p => destination(p, [0, 0]).routable;
+  // Every place on a route must be routable: origin, destination and every stop between.
+  function routeEligibility(features) {
+    const blocked = [];
+    for (const f of features || []) {
+      const d = destination(f?.properties, f?.geometry?.coordinates);
+      if (!d.routable) blocked.push({id: f?.properties?.id || null, state: d.state, reason: d.reason});
+    }
+    return {ok: blocked.length === 0 && (features || []).length > 0, blocked};
+  }
+  // The outbound map link for a listing. Only a routable place gets driving directions.
   function routingAction(p, lat, lng) {
-    const access = accessRestriction(p), point = lat + ',' + lng;
-    if (access?.vehicle === 'not_by_vehicle') return {kind: 'map_point', href: 'https://www.google.com/maps/search/?api=1&query=' + point, access};
-    return {kind: access ? 'directions_four_wheel_drive' : 'directions', href: 'https://www.google.com/maps/dir/?api=1&destination=' + point, access};
+    const d = destination(p, [lng, lat]), access = d.access, point = lat + ',' + lng;
+    const map = kind => ({kind, href: 'https://www.google.com/maps/search/?api=1&query=' + point, access, destination: d});
+    if (d.state === 'map_point') return map('map_point');
+    if (d.state === 'disputed') return map('location_under_review');
+    if (d.state === 'unchecked') return map('map_point_unchecked');
+    const target = d.point[1] + ',' + d.point[0];
+    return {kind: access ? 'directions_four_wheel_drive' : 'directions', href: 'https://www.google.com/maps/dir/?api=1&destination=' + target, access, destination: d};
   }
   const normalizeName = value => String(value || '').trim().toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const recordOverrides=global.KampTrailRecordOverrides || (typeof module!=='undefined'&&module.exports?require('./record-overrides.js'):{records:{}});
@@ -1515,6 +1564,6 @@
     const runFailed = !!h.run && !c.fresh && (c.failed || 0) > 0;
     return {degraded: runFailed || rows.some(r => r.status === 'failing' || r.status === 'stale'), runFailed, lastRun: h.run ? day(h.run.started) : null, runCounts: c, rows, issues};
   }
-  global.DataQuality={filterBuckets,typeNamed,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.61.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.61.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

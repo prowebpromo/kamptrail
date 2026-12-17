@@ -481,7 +481,7 @@ test('a held published label states that the camping type remains unverified',()
 // 2.60.2 independent review, round 1: BLM primitive campsite popups.
 test('a BLM point shows BLM access wording before any routing action and never offers a driving route to a site reached by river or on foot',()=>{
   const fs=require('node:fs'),path=require('node:path'),DQ=require('../data-quality.js');
-  const {api}=harness(async()=>response({}));
+  const {api,context}=harness(async()=>response({}));context.DataQuality.setDestinationLedger({version:1,generation:'test',entries:{}});
   const held=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'../data/sources/agency-quarantine.json'),'utf8')).records.map(row=>row.id));
   const published=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/sources/blm-sites.json'),'utf8')).features.filter(f=>!held.has(f.properties.id));
   const counts={},reservable=[];let plain=0,described=0;
@@ -530,8 +530,8 @@ test('a BLM point shows BLM access wording before any routing action and never o
 });
 
 test('fixed BLM access cases: each wording gets its kind, its attributed text and the right map link',()=>{
-  const DQ=require('../data-quality.js');
-  const {api}=harness(async()=>response({}));
+  const DQ=require('../data-quality.js');DQ.setDestinationLedger({version:1,generation:'test',entries:{}});
+  const {api,context}=harness(async()=>response({}));context.DataQuality.setDestinationLedger({version:1,generation:'test',entries:{}});
   const NO_FEE='Campsite - Primitive - Non Reservable - No Fee';
   const record=(n,description,extra={})=>DQ.normalizeFeature({type:'Feature',geometry:{type:'Point',coordinates:[-108.5-n/100,38.5]},properties:{id:`blm-site:0000000${n}-0000-4000-8000-000000000000`,name:'Fixture camp '+n,
     type:'dispersed',type_evidence:{kind:'structured_classification',field:'FET_SUBTYPE',value:NO_FEE},source:'Bureau of Land Management',sources:['Bureau of Land Management'],source_url:'https://www.blm.gov/camping',

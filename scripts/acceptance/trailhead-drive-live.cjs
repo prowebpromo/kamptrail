@@ -27,15 +27,19 @@ const sizes = [{name: 'phone', width: 390, height: 844, touch: true}, {name: 'de
       await page.waitForFunction(() => !/Checking/.test(document.querySelector('.kt-trail-area-heads')?.textContent || 'Checking'), null, {timeout: 60000});
       const text = (await note.textContent()).trim();
       row.cells.push({cell: i, note: text});
-      if (/trailheads in this cell: \d+/.test(text)) {
+      if (/Trailheads listed in this cell: \d+/.test(text)) {
         await panel.locator('.kt-trail-area-radius').selectOption('25');
         await panel.locator('.kt-trail-area-camp-name').first().waitFor({timeout: 60000});
-        const first = panel.locator('.kt-trail-area-nearby li').first();
-        await first.getByRole('button', {name: 'Check drive time'}).click();
-        await first.locator('.kt-trail-area-drive[data-band]').waitFor({timeout: 45000});
+        // 2.62.0: one request times the listed campgrounds; read the first that got a time.
+        await panel.locator('.kt-trail-area-drive-all').click();
+        const first = panel.locator('.kt-trail-area-nearby li').filter({has: page.locator('.kt-trail-area-drive[data-band]')}).first();
+        await first.waitFor({timeout: 45000});
         row.drive = (await first.locator('.kt-trail-area-drive').textContent()).trim();
         row.campName = (await first.locator('.kt-trail-area-camp-name').textContent()).trim();
-        assert.match(row.drive, /^To .+ trailhead: \d+ min drive\./);
+        row.target = (await panel.locator('.kt-trail-area-drive-target').textContent()).trim();
+        assert.match(row.target, /^Drive times go to .+ trailhead\.$/);
+        assert.match(row.drive, /^\d+ min, [\d.]+ road mi \([\d.]+ mi straight line\)\./);
+        assert.ok(await panel.locator('.kt-trail-area-drive-credit a', {hasText: 'Fix the map'}).count());
         break;
       }
     }
