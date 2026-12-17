@@ -1,0 +1,1302 @@
+{
+  "version": 1,
+  "status": "proposed, not verified",
+  "entries": {
+    "hike:nps:cure-neversink-trail": {
+      "name": "Neversink Trail",
+      "agency": "NPS Curecanti NRA",
+      "source_url": "https://www.nps.gov/thingstodo/neversink-trail.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 0.5,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Distance (one-way): .5 mi (.9 km)"
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Neversink Trailhead",
+        "lat": 38.5150133492,
+        "lng": -107.018252504,
+        "point_source": "NPS API thingstodo record, https://developer.nps.gov/api/v1/thingstodo?parkCode=cure (queried 2026-12-17)"
+      },
+      "scenarios": [
+        "2_gunnison",
+        "2_gunnison_alt_onemile"
+      ],
+      "distances_mi": {
+        "ridb:234053": 9.1,
+        "ridb:234054": 17.3,
+        "ridb:232156": 20.3
+      },
+      "radius_check": {
+        "2_gunnison": "pass",
+        "2_gunnison_alt_onemile": "pass"
+      },
+      "season_note": "Page lists winter among seasons.",
+      "include": "yes",
+      "reason": "Passes both pairs. Easy. Page says trailhead is off US 50, 5 miles west of Gunnison."
+    },
+    "hike:nps:cure-pine-creek-trail": {
+      "name": "Pine Creek Trail",
+      "agency": "NPS Curecanti NRA",
+      "source_url": "https://www.nps.gov/thingstodo/pine-creek-trail.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 1.3,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Distance (one-way): 1.3 mi (2.1 km)"
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Pine Creek Trailhead",
+        "lat": 38.4503559051,
+        "lng": -107.345268558,
+        "point_source": "NPS API thingstodo record, https://developer.nps.gov/api/v1/thingstodo?parkCode=cure (queried 2026-12-17)"
+      },
+      "scenarios": [
+        "2_gunnison",
+        "2_gunnison_alt_onemile"
+      ],
+      "distances_mi": {
+        "ridb:234053": 9.2,
+        "ridb:234054": 1.0,
+        "ridb:232156": 37.0
+      },
+      "radius_check": {
+        "2_gunnison": "pass",
+        "2_gunnison_alt_onemile": "fail"
+      },
+      "season_note": "Season not read on page.",
+      "include": "yes",
+      "reason": "Passes pair A. Fails pair B (One Mile). Outside 25 mi of North Bank per reviewer, but North Bank is not a qualifying base. Page: 200+ ft descent by steps, not entered as a gain. Page: drop-off parking for trailers at top of access road."
+    },
+    "hike:nps:cure-dillon-pinnacles-trail": {
+      "name": "Dillon Pinnacles Trail",
+      "agency": "NPS Curecanti NRA",
+      "source_url": "https://www.nps.gov/thingstodo/dillon-pinnacles.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 1.9,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Length: 1.9 miles (3.2 km) one way"
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Dillon Pinnacles Trailhead (off US 50, 6 miles west of Elk Creek Visitor Center per page)",
+        "point": "not verified"
+      },
+      "scenarios": [
+        "2_gunnison",
+        "2_gunnison_alt_onemile"
+      ],
+      "distances_mi": {},
+      "radius_check": {
+        "2_gunnison": "unverified",
+        "2_gunnison_alt_onemile": "unverified"
+      },
+      "season_note": "Not read.",
+      "include": "review",
+      "reason": "Trailhead point not verified, so the radius check cannot pass. NPS API record has no coordinates. Page says trailhead is off US 50, 6 mi west of Elk Creek Visitor Center. Reviewer says it is outside 25 mi of North Bank."
+    },
+    "hike:nps:cure-curecanti-creek-trail": {
+      "name": "Curecanti Creek Trail",
+      "agency": "NPS Curecanti NRA",
+      "source_url": "https://www.nps.gov/thingstodo/hiking-curecanti-creek-trail.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 2,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Distance (one-way): 2 mi (3.2 km) Difficulty: Strenuous"
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Pioneer Point (Curecanti Creek Trailhead)",
+        "lat": 38.453879671,
+        "lng": -107.415030013,
+        "point_source": "NPS place record Pioneer Point Overlook https://www.nps.gov/places/pioneer-point-overlook.htm. Trailhead named at https://www.nps.gov/thingstodo/co-hwy92.htm"
+      },
+      "scenarios": [
+        "2_gunnison",
+        "2_gunnison_alt_onemile"
+      ],
+      "distances_mi": {
+        "ridb:234053": 13.0,
+        "ridb:234054": 4.6,
+        "ridb:232156": 40.1
+      },
+      "radius_check": {
+        "2_gunnison": "pass",
+        "2_gunnison_alt_onemile": "fail"
+      },
+      "season_note": "Spring, summer and fall listed.",
+      "include": "yes",
+      "reason": "Passes pair A. Fails pair B. Strenuous. Point is the NPS place record for Pioneer Point Overlook, which the NPS CO 92 page names as the trailhead. The NPS thingstodo API gives 38.4540956349,-107.416110203 for the same hike, 0.1 mi away. Page states no climb. CO 92 trailer suitability not stated."
+    },
+    "hike:nps:cure-mesa-creek-trail": {
+      "name": "Mesa Creek Trail",
+      "agency": "NPS Curecanti NRA",
+      "source_url": "https://www.nps.gov/thingstodo/mesa-creek-trail.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 0.9,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Distance (one-way): .9 mi (1.4 km)"
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Mesa Creek Trailhead",
+        "lat": 38.4527360083,
+        "lng": -107.544467357,
+        "point_source": "NPS API thingstodo record, https://developer.nps.gov/api/v1/thingstodo?parkCode=cure (queried 2026-12-17)"
+      },
+      "scenarios": [
+        "2_gunnison",
+        "2_gunnison_alt_onemile"
+      ],
+      "distances_mi": {
+        "ridb:234053": 20.0,
+        "ridb:234054": 11.6,
+        "ridb:232156": 46.5
+      },
+      "radius_check": {
+        "2_gunnison": "pass",
+        "2_gunnison_alt_onemile": "fail"
+      },
+      "season_note": "Season not read on page.",
+      "include": "yes",
+      "reason": "Passes pair A. Fails pair B. Easy to moderately strenuous. Reached from US 50 at Cimarron then 1 mi to the Morrow Point Dam parking area. Road suitability for a trailer not stated."
+    },
+    "hike:nps:cure-hermits-rest-trail": {
+      "name": "Hermits Rest Trail",
+      "agency": "NPS Curecanti NRA",
+      "source_url": "https://www.nps.gov/thingstodo/hermits-rest.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 2.6,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Distance (one-way): 2.6 mi (4.2 km)"
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Hermit's Rest Trailhead",
+        "lat": 38.46343050624618,
+        "lng": -107.51934858796074,
+        "point_source": "NPS API thingstodo record, https://developer.nps.gov/api/v1/thingstodo?parkCode=cure (queried 2026-12-17)"
+      },
+      "scenarios": [
+        "2_gunnison",
+        "2_gunnison_alt_onemile"
+      ],
+      "distances_mi": {
+        "ridb:234053": 18.6,
+        "ridb:234054": 10.2,
+        "ridb:232156": 44.9
+      },
+      "radius_check": {
+        "2_gunnison": "pass",
+        "2_gunnison_alt_onemile": "fail"
+      },
+      "season_note": "Season not read on page.",
+      "include": "yes",
+      "reason": "Passes pair A. Fails pair B. Very strenuous. Page gives 1750 ft elevation change as a descent, so no gain is entered. Trailhead is 17 mi west of the US 50 junction on CO 92."
+    },
+    "hike:nps:cure-crystal-creek-trail": {
+      "name": "Crystal Creek Trail",
+      "agency": "NPS Curecanti NRA",
+      "source_url": "https://www.nps.gov/thingstodo/crystal-creek-trail.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 1.5,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Distance (one-way): 1.5 mi (2.4 km)"
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Crystal Creek Trailhead",
+        "lat": 38.492742857373706,
+        "lng": -107.56113273930248,
+        "point_source": "NPS API thingstodo record, https://developer.nps.gov/api/v1/thingstodo?parkCode=cure (queried 2026-12-17)"
+      },
+      "scenarios": [
+        "2_gunnison",
+        "2_gunnison_alt_onemile"
+      ],
+      "distances_mi": {
+        "ridb:234053": 20.9,
+        "ridb:234054": 12.7,
+        "ridb:232156": 46.2
+      },
+      "radius_check": {
+        "2_gunnison": "pass",
+        "2_gunnison_alt_onemile": "fail"
+      },
+      "season_note": "Spring and fall only per page.",
+      "include": "yes",
+      "reason": "Passes pair A. Fails pair B. Alternate only: seasons listed are spring and fall. Trail begins at 8900 ft. Trailhead is 24 mi from the US 50 junction on CO 92."
+    },
+    "hike:blm:gunn-evans-loop-trail": {
+      "name": "Evan's Loop Trail (Hartman Rocks)",
+      "agency": "BLM Gunnison Field Office",
+      "source_url": "https://www.blm.gov/visit/hartman-rocks-recreation-area",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 2,
+        "kind": "not_stated",
+        "basis": "stated",
+        "quote": "Evan’s Loop is a 2-mile, natural-surface trail with 3 widened sections designed to accommodate hand cycles"
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Evan's Loop Trailhead",
+        "point": "not verified"
+      },
+      "scenarios": [
+        "2_gunnison",
+        "2_gunnison_alt_onemile"
+      ],
+      "distances_mi": {},
+      "radius_check": {
+        "2_gunnison": "unverified",
+        "2_gunnison_alt_onemile": "unverified"
+      },
+      "season_note": "Not read.",
+      "include": "review",
+      "reason": "Trailhead point not verified. The BLM page gives 38.50575,-106.94048 for the whole Hartman Rocks area, which is not the trailhead. That area point is 13.1 mi from Elk Creek and 18.2 mi from One Mile, so a small point error cannot change the result, but the rule still says review. Page does not call it a loop. Gravel lot holds about 10 vehicles."
+    },
+    "hike:usfs:gmug-south-lottis-428": {
+      "name": "South Lottis Trail #428 (Fossil Ridge Wilderness)",
+      "agency": "USFS Grand Mesa, Uncompahgre and Gunnison NFs",
+      "source_url": "https://www.fs.usda.gov/r02/gmug/recreation/south-lottis-428",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 4.25,
+        "kind": "not_stated",
+        "basis": "stated",
+        "quote": "The trail parallels South Lottis Creek for approximately 4.25 miles climbing 1,460 feet in elevation."
+      },
+      "gain_ft": {
+        "ft": 1460,
+        "quote": "climbing 1,460 feet in elevation"
+      },
+      "trailhead": {
+        "name": "South Lottis Trailhead",
+        "lat": 38.77214517460781,
+        "lng": -106.62214836950484,
+        "point_source": "USFS recreation sites layer record SOUTH LOTTIS (TRAILHEAD), https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0. Matched to the page by name only."
+      },
+      "scenarios": [
+        "2_gunnison",
+        "2_gunnison_alt_onemile"
+      ],
+      "distances_mi": {
+        "ridb:234053": 36.5,
+        "ridb:234054": 43.9,
+        "ridb:232156": 8.0
+      },
+      "radius_check": {
+        "2_gunnison": "fail",
+        "2_gunnison_alt_onemile": "fail"
+      },
+      "season_note": "Seasons of Use listed on page, not read.",
+      "include": "no",
+      "reason": "Candidate found for Taylor Canyon. Fails the radius for both pairs: about 8 mi from One Mile but far outside 25 mi of Elk Creek. Kept as a future discovery candidate if a Taylor Canyon base ever qualifies. Page does not say the 4.25 mi is one way. Trailhead is up a 4WD road, about half a mile past Lottis Creek Campground per page."
+    },
+    "hike:usfs:gmug-east-river-634": {
+      "name": "East River Trail #634 (Crested Butte)",
+      "agency": "USFS Grand Mesa, Uncompahgre and Gunnison NFs",
+      "source_url": "https://www.fs.usda.gov/r02/gmug/recreation/east-river-634",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 4.4,
+        "kind": "round_trip",
+        "basis": "stated",
+        "quote": "This 4.4-mile round-trip trail is located just outside Crested Butte on the far side of Crested Butte Mountain."
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Unnamed trailhead on the north side of Brush Creek Road (CR 738), about 2.6 mi past Hwy 135",
+        "point": "not verified"
+      },
+      "scenarios": [
+        "2_gunnison",
+        "2_gunnison_alt_onemile"
+      ],
+      "distances_mi": {},
+      "radius_check": {
+        "2_gunnison": "unverified",
+        "2_gunnison_alt_onemile": "unverified"
+      },
+      "season_note": "Seasons of Use listed on page, not read.",
+      "include": "review",
+      "reason": "Crested Butte candidate. Trailhead point not verified, so it cannot pass the radius check. Crested Butte is far north of Elk Creek, so it is expected to fail the 25 mi radius for both pairs, but no distance is computed without a verified point."
+    },
+    "hike:usfs:gmug-taylor-river-600": {
+      "name": "Taylor River Trail #600",
+      "agency": "USFS Grand Mesa, Uncompahgre and Gunnison NFs",
+      "source_url": "https://www.fs.usda.gov/r02/gmug/recreation/taylor-river-600",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 2.0,
+        "kind": "not_stated",
+        "basis": "stated",
+        "quote": "Forest River Trail #600 (Taylor River Trail) is 2.0 miles long."
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Trail begins at Forest Trail #424.5 and ends at Forest Road #742 (no named trailhead)",
+        "point": "not verified"
+      },
+      "scenarios": [
+        "2_gunnison",
+        "2_gunnison_alt_onemile"
+      ],
+      "distances_mi": {},
+      "radius_check": {
+        "2_gunnison": "unverified",
+        "2_gunnison_alt_onemile": "unverified"
+      },
+      "season_note": "Not stated.",
+      "include": "review",
+      "reason": "Taylor Canyon candidate. No trailhead point on the page or matched in the USFS layer. Cannot pass the radius check yet."
+    },
+    "hike:usfs:ltbmu-moraine-trail": {
+      "name": "Moraine Trail",
+      "agency": "USFS Lake Tahoe Basin MU",
+      "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/moraine-trail",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 1.1,
+        "kind": "loop",
+        "basis": "stated",
+        "quote": "The Moraine Trail near Fallen Leaf Lake an easy, 1.1-mile loop that meanders through old-growth forests and along the picturesque, quiet lake shore."
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Moraine Trail parking in Fallen Leaf Campground, just before campsite 75",
+        "point": "not verified"
+      },
+      "scenarios": [
+        "3_tahoe_south"
+      ],
+      "distances_mi": {},
+      "radius_check": {
+        "3_tahoe_south": "unverified"
+      },
+      "season_note": "Page: in winter, when the campground is closed, park just beyond it and walk.",
+      "include": "review",
+      "reason": "Was \"yes\" in the earlier file. Changed to review: the trailhead point is not verified, so the radius check cannot pass. Page names the parking spot in Fallen Leaf Campground just before campsite 75. The earlier gain range 35 to 72 ft had no stored quote, so it is dropped until re-quoted."
+    },
+    "hike:usfs:ltbmu-cascade-falls-trail": {
+      "name": "Cascade Falls Trail",
+      "agency": "USFS Lake Tahoe Basin MU",
+      "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/cascade-falls",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 2,
+        "kind": "round_trip",
+        "basis": "stated",
+        "quote": "The trail is approximately one-mile each way, for a total of a two-mile round-trip."
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Bayview Trailhead and Day-Use Area",
+        "lat": 38.94526627,
+        "lng": -120.0990406,
+        "point_source": "USFS page https://www.fs.usda.gov/r05/laketahoebasin/recreation/bayview-trailhead-and-day-use-area (Latitude / Longitude block)"
+      },
+      "scenarios": [
+        "3_tahoe_south"
+      ],
+      "distances_mi": {
+        "ridb:232769": 3.1,
+        "ridb:232768": 8.3,
+        "ridb:232874": 13.8
+      },
+      "radius_check": {
+        "3_tahoe_south": "pass"
+      },
+      "season_note": "Page says area typically open mid-May to mid-October.",
+      "include": "yes",
+      "reason": "Passes. Easy, mostly level, rocky. Parking fee. No wilderness permit needed."
+    },
+    "hike:ca-parks:emerald-bay-vikingsholm-trail": {
+      "name": "Vikingsholm Trail (Emerald Bay)",
+      "agency": "California State Parks",
+      "source_url": "https://www.parks.ca.gov/?page_id=506",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 2,
+        "kind": "round_trip",
+        "basis": "stated",
+        "quote": "Round-trip to Vikingsholm and back is 2 miles with 400 feet elevation gain."
+      },
+      "gain_ft": {
+        "ft": 400,
+        "quote": "Round-trip to Vikingsholm and back is 2 miles with 400 feet elevation gain."
+      },
+      "trailhead": {
+        "name": "Vikingsholm Trail parking lot (Emerald Bay Overlook)",
+        "point": "not verified"
+      },
+      "scenarios": [
+        "3_tahoe_south"
+      ],
+      "distances_mi": {},
+      "radius_check": {
+        "3_tahoe_south": "unverified"
+      },
+      "season_note": "Page: no services or drinking water October to May.",
+      "include": "review",
+      "reason": "Was \"yes\" in the earlier file. Changed to review: trailhead point not verified. Highway 89 access for a long rig was not verified."
+    },
+    "hike:usfs:ltbmu-mount-tallac-trail": {
+      "name": "Mount Tallac Trail",
+      "agency": "USFS Lake Tahoe Basin MU",
+      "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/mt-tallac-trailhead",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 5,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Mount Tallac – one-way mileage is 5 miles. Difficulty level is difficult."
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Mt. Tallac Trailhead",
+        "point": "not verified"
+      },
+      "scenarios": [
+        "3_tahoe_south"
+      ],
+      "distances_mi": {},
+      "radius_check": {
+        "3_tahoe_south": "unverified"
+      },
+      "season_note": "Page showed Site Closed on 2026-12-17. Snow season not stated.",
+      "include": "review",
+      "reason": "Was \"yes\" in the earlier file. Changed to review: the Mt. Tallac Trailhead point is not on the page and no matching record exists in the USFS recreation sites layer. Desolation Wilderness permit applies."
+    },
+    "hike:usfs:ltbmu-cathedral-lake-trail": {
+      "name": "Cathedral Lake Trail",
+      "agency": "USFS Lake Tahoe Basin MU",
+      "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/mt-tallac-trailhead",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 2.5,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Cathedral Lake – one-way mileage is 2.5 miles. Difficulty level is easy to moderate."
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Mt. Tallac Trailhead",
+        "point": "not verified"
+      },
+      "scenarios": [
+        "3_tahoe_south"
+      ],
+      "distances_mi": {},
+      "radius_check": {
+        "3_tahoe_south": "unverified"
+      },
+      "season_note": "Page showed Site Closed on 2026-12-17. Snow season not stated.",
+      "include": "review",
+      "reason": "Was \"yes\" in the earlier file. Changed to review: the Mt. Tallac Trailhead point is not on the page and no matching record exists in the USFS recreation sites layer. Desolation Wilderness permit applies."
+    },
+    "hike:usfs:ltbmu-floating-island-lake-trail": {
+      "name": "Floating Island Lake Trail",
+      "agency": "USFS Lake Tahoe Basin MU",
+      "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/mt-tallac-trailhead",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 1.7,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Floating Island Lake – one-way mileage is 1.7 miles. Difficulty level is easy to moderate."
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Mt. Tallac Trailhead",
+        "point": "not verified"
+      },
+      "scenarios": [
+        "3_tahoe_south"
+      ],
+      "distances_mi": {},
+      "radius_check": {
+        "3_tahoe_south": "unverified"
+      },
+      "season_note": "Page showed Site Closed on 2026-12-17. Snow season not stated.",
+      "include": "review",
+      "reason": "Was \"yes\" in the earlier file. Changed to review: the Mt. Tallac Trailhead point is not on the page and no matching record exists in the USFS recreation sites layer. Desolation Wilderness permit applies."
+    },
+    "hike:usfs:ltbmu-glen-alpine-to-grass-lake": {
+      "name": "Glen Alpine to Grass Lake",
+      "agency": "USFS Lake Tahoe Basin MU",
+      "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/glen-alpine-trailhead",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 3,
+        "kind": "not_stated",
+        "basis": "stated",
+        "quote": "For a short walk, take the southern spur three miles to Grass Lake or stretch the hike to six miles all the way to Lake Aloha."
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Glen Alpine Trailhead",
+        "lat": 38.87711338,
+        "lng": -120.0802252,
+        "point_source": "USFS page https://www.fs.usda.gov/r05/laketahoebasin/recreation/glen-alpine-trailhead (Latitude / Longitude block)"
+      },
+      "scenarios": [
+        "3_tahoe_south"
+      ],
+      "distances_mi": {
+        "ridb:232769": 3.8,
+        "ridb:232768": 10.0,
+        "ridb:232874": 18.6
+      },
+      "radius_check": {
+        "3_tahoe_south": "pass"
+      },
+      "season_note": "Not stated.",
+      "include": "yes",
+      "reason": "Passes. Page does not say one way or round trip. Same sentence gives 6 miles to Lake Aloha. Page calls the access road narrow and one-lane."
+    },
+    "hike:usfs:ltbmu-lake-of-the-sky-trail": {
+      "name": "Lake of the Sky Trail",
+      "agency": "USFS Lake Tahoe Basin MU",
+      "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/lake-sky-trail",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 0.375,
+        "kind": "not_stated",
+        "basis": "stated",
+        "quote": "It is an easy 3/8-mile walk to the south shore of Lake Tahoe."
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Taylor Creek Visitor Center",
+        "lat": 38.93563493,
+        "lng": -120.0534906,
+        "point_source": "USFS page https://www.fs.usda.gov/r05/laketahoebasin/recreation/taylor-creek-visitor-center (Latitude / Longitude block)"
+      },
+      "scenarios": [
+        "3_tahoe_south"
+      ],
+      "distances_mi": {
+        "ridb:232769": 0.7,
+        "ridb:232768": 6.3,
+        "ridb:232874": 15.1
+      },
+      "radius_check": {
+        "3_tahoe_south": "pass"
+      },
+      "season_note": "Visitor center typically open June to October.",
+      "include": "yes",
+      "reason": "Passes. 3/8 converted to 0.375 for the numeric field only."
+    },
+    "hike:usfs:ltbmu-rainbow-trail": {
+      "name": "Rainbow Trail",
+      "agency": "USFS Lake Tahoe Basin MU",
+      "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/rainbow-trail",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 0.5,
+        "kind": "not_stated",
+        "basis": "stated",
+        "quote": "The Rainbow Trail begins at the Taylor Creek Visitor Center and is an easy 1/2-mile walk that is paved and wheelchair accessible."
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Taylor Creek Visitor Center",
+        "lat": 38.93563493,
+        "lng": -120.0534906,
+        "point_source": "USFS page https://www.fs.usda.gov/r05/laketahoebasin/recreation/taylor-creek-visitor-center (Latitude / Longitude block)"
+      },
+      "scenarios": [
+        "3_tahoe_south"
+      ],
+      "distances_mi": {
+        "ridb:232769": 0.7,
+        "ridb:232768": 6.3,
+        "ridb:232874": 15.1
+      },
+      "radius_check": {
+        "3_tahoe_south": "pass"
+      },
+      "season_note": "Not stated.",
+      "include": "yes",
+      "reason": "Passes. Paved and wheelchair accessible. Same trailhead as Lake of the Sky Trail."
+    },
+    "hike:ca-parks:dl-bliss-balancing-rock-nature-trail": {
+      "name": "Balancing Rock Nature Trail (D.L. Bliss)",
+      "agency": "California State Parks",
+      "source_url": "https://www.parks.ca.gov/?page_id=505",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 0.5,
+        "kind": "not_stated",
+        "basis": "stated",
+        "quote": "Today, the Balancing Rock is the feature attraction of a short, half mile self-guided nature trail in the northwest section of D.L. Bliss State Park."
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Not named on the page",
+        "point": "not verified"
+      },
+      "scenarios": [
+        "3_tahoe_south"
+      ],
+      "distances_mi": {},
+      "radius_check": {
+        "3_tahoe_south": "unverified"
+      },
+      "season_note": "Not stated.",
+      "include": "review",
+      "reason": "No trailhead is named on the page."
+    },
+    "hike:usfs:ltbmu-eagle-falls-trail": {
+      "name": "Eagle Falls Trail",
+      "agency": "USFS Lake Tahoe Basin MU",
+      "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/eagle-falls-picnic-area-and-trailhead",
+      "retrieved": "2026-12-17",
+      "length": null,
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Eagle Falls Picnic Area and Trailhead",
+        "lat": 38.95188888,
+        "lng": -120.1129649,
+        "point_source": "USFS page https://www.fs.usda.gov/r05/laketahoebasin/recreation/eagle-falls-picnic-area-and-trailhead (Latitude / Longitude block)"
+      },
+      "scenarios": [
+        "3_tahoe_south"
+      ],
+      "distances_mi": {
+        "ridb:232769": 4.0,
+        "ridb:232768": 8.9,
+        "ridb:232874": 13.2
+      },
+      "radius_check": {
+        "3_tahoe_south": "pass"
+      },
+      "season_note": "Not stated.",
+      "include": "no",
+      "reason": "Trailhead point is verified but the agency page gives no hike length. Parking fee. Wilderness permit."
+    },
+    "hike:usfs:ltbmu-angora-lakes-hike": {
+      "name": "Angora Lakes hike",
+      "agency": "USFS Lake Tahoe Basin MU",
+      "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/angora-lakes-resort",
+      "retrieved": "2026-12-17",
+      "length": null,
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Angora Lakes Resort parking",
+        "lat": 38.86404153,
+        "lng": -120.067,
+        "point_source": "USFS page https://www.fs.usda.gov/r05/laketahoebasin/recreation/angora-lakes-resort (Latitude / Longitude block). The point is the resort, not necessarily the trailhead"
+      },
+      "scenarios": [
+        "3_tahoe_south"
+      ],
+      "distances_mi": {
+        "ridb:232769": 4.4,
+        "ridb:232768": 10.2,
+        "ridb:232874": 19.6
+      },
+      "radius_check": {
+        "3_tahoe_south": "pass"
+      },
+      "season_note": "Page showed Site Closed on 2026-12-17.",
+      "include": "no",
+      "reason": "No length on the page. The point is the resort, not necessarily the trailhead."
+    },
+    "hike:blm:moab-grandstaff-canyon-trail": {
+      "name": "Grandstaff Canyon Trail",
+      "agency": "BLM Moab Field Office",
+      "source_url": "https://www.blm.gov/visit/grandstaff-canyon-trailhead",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 2,
+        "kind": "not_stated",
+        "basis": "stated",
+        "quote": "Length of Hike: 2 miles to Morning Glory Bridge; allow 4 hours round trip."
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Grandstaff Canyon Trailhead",
+        "lat": 38.609686,
+        "lng": -109.533585,
+        "point_source": "BLM page https://www.blm.gov/visit/grandstaff-canyon-trailhead (Geographic Coordinates block)"
+      },
+      "scenarios": [
+        "moab_hiking_evidence"
+      ],
+      "distances_mi": {
+        "ridb:10040993": 10.9
+      },
+      "radius_check": {
+        "moab_hiking_evidence": "pass"
+      },
+      "season_note": "Page says year-round stream in canyon. Season not stated.",
+      "include": "yes",
+      "reason": "Passes the radius from Ken's Lake. The Codex figure of 4.0 mi round trip is not on the BLM page. The page gives 2 miles to the bridge and 4 hours round trip, with no kind for the 2 miles. Entered as 2 mi, not_stated. Not doubled."
+    },
+    "hike:blm:moab-corona-arch-trail": {
+      "name": "Corona Arch Trail",
+      "agency": "BLM Moab Field Office",
+      "source_url": "https://www.blm.gov/visit/corona-arch-trail",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 3,
+        "kind": "round_trip",
+        "basis": "stated",
+        "quote": "The trail is a moderately strenuous 3 mile round trip hike to the spectacular Corona Arch."
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Corona Arch Trailhead (UT-279)",
+        "lat": 38.574296,
+        "lng": -109.632611,
+        "point_source": "BLM page https://www.blm.gov/visit/corona-arch-trail (Geographic Coordinates block)"
+      },
+      "scenarios": [
+        "moab_hiking_evidence"
+      ],
+      "distances_mi": {
+        "ridb:10040993": 13.1
+      },
+      "radius_check": {
+        "moab_hiking_evidence": "pass"
+      },
+      "season_note": "Not stated.",
+      "include": "yes",
+      "reason": "Passes the radius from Ken's Lake. Matches the Codex figure. Page: a few sections have cables and ladders."
+    },
+    "hike:blm:moab-fisher-towers-trail": {
+      "name": "Fisher Towers Trail",
+      "agency": "BLM Moab Field Office",
+      "source_url": "https://www.blm.gov/visit/fisher-towers-national-recreation-trail",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 2.2,
+        "kind": "not_stated",
+        "basis": "stated",
+        "quote": "This area features a National Scenic Trail which winds for 2.2 miles around the base of Fisher Towers and climbs up to nearly 360 degree views."
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Fisher Towers recreation site (drive 22 mi east of the Hwy 191 and Hwy 128 junction, then 2.2 mi up a gravel road)",
+        "point": "not verified"
+      },
+      "scenarios": [
+        "moab_hiking_evidence"
+      ],
+      "distances_mi": {},
+      "radius_check": {
+        "moab_hiking_evidence": "unverified"
+      },
+      "season_note": "Not stated.",
+      "include": "review",
+      "reason": "The Codex figure of 4.4 mi round trip is not on the BLM page. The page gives 2.2 miles with no kind. Not doubled. The page has no coordinates, so the radius check cannot pass."
+    },
+    "hike:nps:arch-delicate-arch-trail": {
+      "name": "Delicate Arch Trail",
+      "agency": "NPS Arches NP",
+      "source_url": "https://www.nps.gov/arch/planyourvisit/delicate-arch.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 3,
+        "kind": "round_trip",
+        "basis": "stated",
+        "quote": "The trail to see Delicate Arch up close and personal is 3 miles (4.8 km) roundtrip and climbs 480 feet (146m)."
+      },
+      "gain_ft": {
+        "ft": 480,
+        "quote": "climbs 480 feet (146m)"
+      },
+      "trailhead": {
+        "name": "Delicate Arch Trailhead (Wolfe Ranch)",
+        "lat": 38.7356304146,
+        "lng": -109.520650681,
+        "point_source": "NPS API places record \"Delicate Arch Trail\", https://www.nps.gov/places/wolfe-ranch-trailhead.htm"
+      },
+      "scenarios": [
+        "moab_hiking_evidence"
+      ],
+      "distances_mi": {
+        "ridb:10040993": 18.6
+      },
+      "radius_check": {
+        "moab_hiking_evidence": "pass"
+      },
+      "season_note": "Not stated.",
+      "include": "yes",
+      "reason": "Passes the radius from Ken's Lake. The NPS place page for the same trail says 538 ft elevation change, against 480 ft climb on the hike page. Entered the hike page figure. Park entrance fee applies. Page: limited oversize vehicle parking across the street."
+    },
+    "hike:blm:moab-hidden-valley-trail": {
+      "name": "Hidden Valley Trail",
+      "agency": "BLM Moab Field Office",
+      "source_url": "https://www.blm.gov/visit/hidden-valley-trail",
+      "retrieved": "2026-12-17",
+      "length": null,
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Hidden Valley Trailhead (Rimrock Road parking area)",
+        "lat": 38.531811,
+        "lng": -109.517292,
+        "point_source": "BLM page https://www.blm.gov/visit/hidden-valley-trail (Geographic Coordinates block)"
+      },
+      "scenarios": [
+        "moab_hiking_evidence"
+      ],
+      "distances_mi": {
+        "ridb:10040993": 6.3
+      },
+      "radius_check": {
+        "moab_hiking_evidence": "pass"
+      },
+      "season_note": "Page: shaded in late afternoon in summer.",
+      "include": "review",
+      "reason": "The Codex figure of 6.0 mi round trip is not on the BLM page or its Recreation.gov listing (poi 250845). The page gives only \"about 1/3 mile\" for one segment. No agency length found. Radius from Ken's Lake would pass."
+    },
+    "hike:nps:cany-grand-view-point-trail": {
+      "name": "Grand View Point Overlook and Trail",
+      "agency": "NPS Canyonlands NP",
+      "source_url": "https://www.nps.gov/places/grand-view-point.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 1.8,
+        "kind": "round_trip",
+        "basis": "stated",
+        "quote": "Roundtrip Distance: 1.8 mi (2.9 km)"
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Grand View Point",
+        "lat": 38.31075644,
+        "lng": -109.856615815,
+        "point_source": "NPS API places record \"Grand View Point Overlook and Trail\", https://www.nps.gov/places/grand-view-point.htm"
+      },
+      "scenarios": [
+        "moab_hiking_evidence"
+      ],
+      "distances_mi": {
+        "ridb:10040993": 26.1
+      },
+      "radius_check": {
+        "moab_hiking_evidence": "fail"
+      },
+      "season_note": "Page: in winter there may be snow or ice.",
+      "include": "no",
+      "reason": "Outside the 25 mi radius from Ken's Lake. Kept as a future discovery candidate only. Page gives 73 ft elevation change, which is not entered as a gain."
+    },
+    "hike:nps:zion-watchman-trail": {
+      "name": "Watchman Trail",
+      "agency": "NPS Zion NP",
+      "source_url": "https://www.nps.gov/thingstodo/hike-watchman-trail.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 3.3,
+        "kind": "round_trip",
+        "basis": "stated",
+        "quote": "Watchman trail is 3.3 miles (5.3 km) roundtrip."
+      },
+      "gain_ft": {
+        "ft": 479.4,
+        "quote": "Watchman Trail to Overlook: Elevation | Gain: 479.4 ft (146.1 m)"
+      },
+      "trailhead": {
+        "name": "Zion Canyon Visitor Center (page names it as the access point for the Watchman Trailhead)",
+        "lat": 37.20007883740497,
+        "lng": -112.98688895601737,
+        "point_source": "NPS API places record \"Zion Canyon Visitor Center\", https://www.nps.gov/places/zion-canyon-visitor-center.htm"
+      },
+      "scenarios": [
+        "4_zion_supplemental"
+      ],
+      "distances_mi": {
+        "ridb:232445": 0.1,
+        "ridb:272266": 0.1
+      },
+      "radius_check": {
+        "4_zion_supplemental": "pass"
+      },
+      "season_note": "Year round per page. May be muddy or icy in winter and monsoon.",
+      "include": "yes",
+      "reason": "Passes. Walk from either campground. Not a shuttle trail and not a drive-time destination in the usual sense. The page gives no separate point for the trailhead, so the visitor center point is used. The trailhead is a short walk past it, well under 0.5 mi, which cannot change a 25 mi check. Gain is for the one-way climb to the overlook.",
+      "access_mode": "walking",
+      "access_note": "Walk from either campground through the visitor center. No vehicle needed."
+    },
+    "hike:nps:zion-lower-emerald-pool-trail": {
+      "name": "Lower Emerald Pool Trail",
+      "agency": "NPS Zion NP",
+      "source_url": "https://www.nps.gov/thingstodo/hike-lower-emerald-pool-trail.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 0.6,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Length (one way) | 0.6 mi (1.0 km)"
+      },
+      "gain_ft": {
+        "ft": 131.1,
+        "quote": "Elevation | Gain: 131.1 ft (40.0 m)"
+      },
+      "trailhead": {
+        "name": "Emerald Pools Trailhead (across from Zion Lodge, shuttle stop 5)",
+        "lat": 37.2510388047,
+        "lng": -112.958668734,
+        "point_source": "NPS API thingstodo record, https://developer.nps.gov/api/v1/thingstodo?parkCode=zion (queried 2026-12-17)"
+      },
+      "scenarios": [
+        "4_zion_supplemental"
+      ],
+      "distances_mi": {
+        "ridb:232445": 3.9,
+        "ridb:272266": 3.7
+      },
+      "radius_check": {
+        "4_zion_supplemental": "pass"
+      },
+      "season_note": "Year round per page.",
+      "include": "yes",
+      "reason": "Shuttle-only in season. Passes. Rough paved trail. Trail may be icy in winter.",
+      "access_mode": "shuttle_only",
+      "access_note": "Zion Canyon Line runs daily March through November and a holiday period (Dec 26 to Jan 2 in the current NPS schedule). NPS: during the shuttle season visitors cannot drive personal vehicles on the Zion Canyon Scenic Drive. Outside those periods the NPS large-vehicle page lists driving the scenic drive in the shuttle off-season, with no stated rig-length rule, so seasonal vehicle access is unverified for a 35 ft rig.",
+      "drive_time_destination": false
+    },
+    "hike:nps:zion-middle-emerald-pools-trail": {
+      "name": "Middle Emerald Pools Trail",
+      "agency": "NPS Zion NP",
+      "source_url": "https://www.nps.gov/thingstodo/hike-middle-emerald-pools-trail.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 2.2,
+        "kind": "round_trip",
+        "basis": "stated",
+        "quote": "Middle Emerald Pools is 2.2 miles (3.5 km) roundtrip (out-and-back)."
+      },
+      "gain_ft": {
+        "ft": 332.8,
+        "quote": "Elevation | Gain: 332.8 ft (101.4 m)"
+      },
+      "trailhead": {
+        "name": "Emerald Pools Trailhead (across from Zion Lodge, shuttle stop 5)",
+        "lat": 37.2510388047,
+        "lng": -112.958668734,
+        "point_source": "NPS API thingstodo record, https://developer.nps.gov/api/v1/thingstodo?parkCode=zion (queried 2026-12-17)"
+      },
+      "scenarios": [
+        "4_zion_supplemental"
+      ],
+      "distances_mi": {
+        "ridb:232445": 3.9,
+        "ridb:272266": 3.7
+      },
+      "radius_check": {
+        "4_zion_supplemental": "pass"
+      },
+      "season_note": "Year round per page.",
+      "include": "yes",
+      "reason": "Shuttle-only in season. Passes. The 332.8 ft gain is from the one-way accessibility assessment, so its scope is one way while the length is round trip.",
+      "access_mode": "shuttle_only",
+      "access_note": "Zion Canyon Line runs daily March through November and a holiday period (Dec 26 to Jan 2 in the current NPS schedule). NPS: during the shuttle season visitors cannot drive personal vehicles on the Zion Canyon Scenic Drive. Outside those periods the NPS large-vehicle page lists driving the scenic drive in the shuttle off-season, with no stated rig-length rule, so seasonal vehicle access is unverified for a 35 ft rig.",
+      "drive_time_destination": false
+    },
+    "hike:nps:zion-kayenta-trail": {
+      "name": "Kayenta Trail",
+      "agency": "NPS Zion NP",
+      "source_url": "https://www.nps.gov/thingstodo/hike-kayenta-trail.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 0.9,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Length (one way) | 0.9 mi (1.4 km)"
+      },
+      "gain_ft": {
+        "ft": 204.1,
+        "quote": "Elevation | Gain: 204.1ft (62.2 m)"
+      },
+      "trailhead": {
+        "name": "Kayenta & West Rim Trailhead (The Grotto, shuttle stop 6)",
+        "lat": 37.2592462081,
+        "lng": -112.951341885,
+        "point_source": "NPS API thingstodo record, https://developer.nps.gov/api/v1/thingstodo?parkCode=zion (queried 2026-12-17)"
+      },
+      "scenarios": [
+        "4_zion_supplemental"
+      ],
+      "distances_mi": {
+        "ridb:232445": 4.6,
+        "ridb:272266": 4.4
+      },
+      "radius_check": {
+        "4_zion_supplemental": "pass"
+      },
+      "season_note": "Year round per page.",
+      "include": "yes",
+      "reason": "Shuttle-only in season. Passes on its own page. Cross-page conflict: the Upper Emerald Pools page calls it \"the moderate 2 mi (3.2 km) Kayenta Trail\". Entered the figure on the hike's own page.",
+      "access_mode": "shuttle_only",
+      "access_note": "Zion Canyon Line runs daily March through November and a holiday period (Dec 26 to Jan 2 in the current NPS schedule). NPS: during the shuttle season visitors cannot drive personal vehicles on the Zion Canyon Scenic Drive. Outside those periods the NPS large-vehicle page lists driving the scenic drive in the shuttle off-season, with no stated rig-length rule, so seasonal vehicle access is unverified for a 35 ft rig.",
+      "drive_time_destination": false
+    },
+    "hike:nps:zion-west-rim-to-scout-lookout": {
+      "name": "West Rim to Scout Lookout",
+      "agency": "NPS Zion NP",
+      "source_url": "https://www.nps.gov/thingstodo/hike-to-scout-lookout.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 1.9,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Length (one way) | 1.9 mi (3 km)"
+      },
+      "gain_ft": {
+        "ft": 1187,
+        "quote": "Elevation | Gain: 1187 ft (361.8 m)"
+      },
+      "trailhead": {
+        "name": "Kayenta & West Rim Trailhead (The Grotto, shuttle stop 6)",
+        "lat": 37.2592462081,
+        "lng": -112.951341885,
+        "point_source": "NPS API thingstodo record, https://developer.nps.gov/api/v1/thingstodo?parkCode=zion (queried 2026-12-17)"
+      },
+      "scenarios": [
+        "4_zion_supplemental"
+      ],
+      "distances_mi": {
+        "ridb:232445": 4.6,
+        "ridb:272266": 4.4
+      },
+      "radius_check": {
+        "4_zion_supplemental": "pass"
+      },
+      "season_note": "Year round per page.",
+      "include": "yes",
+      "reason": "Shuttle-only in season. Passes. Strenuous. Angels Landing beyond Scout Lookout needs a permit and is not part of this hike.",
+      "access_mode": "shuttle_only",
+      "access_note": "Zion Canyon Line runs daily March through November and a holiday period (Dec 26 to Jan 2 in the current NPS schedule). NPS: during the shuttle season visitors cannot drive personal vehicles on the Zion Canyon Scenic Drive. Outside those periods the NPS large-vehicle page lists driving the scenic drive in the shuttle off-season, with no stated rig-length rule, so seasonal vehicle access is unverified for a 35 ft rig.",
+      "drive_time_destination": false
+    },
+    "hike:nps:zion-riverside-walk": {
+      "name": "Riverside Walk",
+      "agency": "NPS Zion NP",
+      "source_url": "https://www.nps.gov/thingstodo/hike-riverside-walk.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 1,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Length (one way) | 1 mi (1.6 km)"
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Riverside Walk Trailhead (Temple of Sinawava, shuttle stop 9)",
+        "lat": 37.2852131123,
+        "lng": -112.947693774,
+        "point_source": "NPS API thingstodo record, https://developer.nps.gov/api/v1/thingstodo?parkCode=zion (queried 2026-12-17)"
+      },
+      "scenarios": [
+        "4_zion_supplemental"
+      ],
+      "distances_mi": {
+        "ridb:232445": 6.4,
+        "ridb:272266": 6.1
+      },
+      "radius_check": {
+        "4_zion_supplemental": "pass"
+      },
+      "season_note": "Open year round, but sections may close in winter due to ice.",
+      "include": "yes",
+      "reason": "Shuttle-only in season. Passes. The page gain figures (154.2 ft gain, 48.5 ft loss) are identical to the Canyon Overlook page, so they look copied. Gain left empty.",
+      "access_mode": "shuttle_only",
+      "access_note": "Zion Canyon Line runs daily March through November and a holiday period (Dec 26 to Jan 2 in the current NPS schedule). NPS: during the shuttle season visitors cannot drive personal vehicles on the Zion Canyon Scenic Drive. Outside those periods the NPS large-vehicle page lists driving the scenic drive in the shuttle off-season, with no stated rig-length rule, so seasonal vehicle access is unverified for a 35 ft rig.",
+      "drive_time_destination": false
+    },
+    "hike:nps:zion-grotto-trail": {
+      "name": "Grotto Trail",
+      "agency": "NPS Zion NP",
+      "source_url": "https://www.nps.gov/thingstodo/hike-grotto-trail.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 1.0,
+        "kind": "round_trip",
+        "basis": "stated",
+        "quote": "The Grotto Trail is an easy, 1.0 mi (1.6 km) round trip hike that connects the Zion Lodge to The Grotto Picnic Area."
+      },
+      "gain_ft": {
+        "ft": 49.0,
+        "quote": "Elevation | Gain: 49.0 ft (14.92 m)"
+      },
+      "trailhead": {
+        "name": "Grotto Trailhead (behind the shuttle stop at Zion Lodge, stop 5)",
+        "lat": 37.251474,
+        "lng": -112.955772,
+        "point_source": "NPS API places record \"The Zion Lodge\", https://www.nps.gov/places/zion-lodge.htm. The page names the lodge shuttle stop as a trailhead."
+      },
+      "scenarios": [
+        "4_zion_supplemental"
+      ],
+      "distances_mi": {
+        "ridb:232445": 4.0,
+        "ridb:272266": 3.8
+      },
+      "radius_check": {
+        "4_zion_supplemental": "pass"
+      },
+      "season_note": "Year round per page.",
+      "include": "yes",
+      "reason": "Shuttle-only in season. Passes. The 49.0 ft gain is from the one-way accessibility assessment.",
+      "access_mode": "shuttle_only",
+      "access_note": "Zion Canyon Line runs daily March through November and a holiday period (Dec 26 to Jan 2 in the current NPS schedule). NPS: during the shuttle season visitors cannot drive personal vehicles on the Zion Canyon Scenic Drive. Outside those periods the NPS large-vehicle page lists driving the scenic drive in the shuttle off-season, with no stated rig-length rule, so seasonal vehicle access is unverified for a 35 ft rig.",
+      "drive_time_destination": false
+    },
+    "hike:nps:zion-timber-creek-overlook": {
+      "name": "Timber Creek Overlook Trail (Kolob Canyons)",
+      "agency": "NPS Zion NP",
+      "source_url": "https://www.nps.gov/thingstodo/timber-creek-overlook.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 0.6,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Length (one way) | 0.6 mi (1 km)"
+      },
+      "gain_ft": {
+        "ft": 117.3,
+        "quote": "Elevation | Gain: 117.3 ft (35.8 m)"
+      },
+      "trailhead": {
+        "name": "Timber Creek Overlook Trailhead",
+        "lat": 37.4355110105,
+        "lng": -113.201933722,
+        "point_source": "NPS API thingstodo record, https://developer.nps.gov/api/v1/thingstodo?parkCode=zion (queried 2026-12-17)"
+      },
+      "scenarios": [
+        "4_zion_supplemental"
+      ],
+      "distances_mi": {
+        "ridb:232445": 20.2,
+        "ridb:272266": 20.1
+      },
+      "radius_check": {
+        "4_zion_supplemental": "pass"
+      },
+      "season_note": "Year round per page.",
+      "include": "yes",
+      "reason": "Passes the straight-line radius but this is a long drive. NPS says the Kolob Canyons section is about 1 hour from the Zion Canyon area. No shuttle in Kolob Canyons. Road distance and rig suitability for Kolob Canyons Road were not checked.",
+      "access_mode": "drive",
+      "access_note": "No shuttle in Kolob Canyons per NPS. About 1 hour from the Zion Canyon area per NPS. Rig suitability of Kolob Canyons Road not verified, so treat any rig drive as unverified. Unhitched tow vehicle is the safe assumption."
+    },
+    "hike:nps:zion-parus-trail": {
+      "name": "Pa'rus Trail",
+      "agency": "NPS Zion NP",
+      "source_url": "https://www.nps.gov/thingstodo/hike-pa-rus-trail.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 1.6,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Length (one way) | 1.6 mi (2.5 km)"
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Pa'rus Trail (begins at the Zion Canyon Visitor Center)",
+        "lat": 37.2010471279,
+        "lng": -112.986788497,
+        "point_source": "NPS API thingstodo record, https://developer.nps.gov/api/v1/thingstodo?parkCode=zion (queried 2026-12-17)"
+      },
+      "scenarios": [
+        "4_zion_supplemental"
+      ],
+      "distances_mi": {
+        "ridb:232445": 0.2,
+        "ridb:272266": 0.1
+      },
+      "radius_check": {
+        "4_zion_supplemental": "pass"
+      },
+      "season_note": "Year round per page.",
+      "include": "review",
+      "reason": "Same-page conflict: the page also says \"The Pa'rus is 3.5 mile (5.6 km) from one end to the other.\" Held at review until the owner picks a figure. Passes the radius. Walk from either campground.",
+      "access_mode": "walking",
+      "access_note": "Begins at the Zion Canyon Visitor Center, a short walk from both campgrounds."
+    },
+    "hike:nps:zion-canyon-overlook-trail": {
+      "name": "Canyon Overlook Trail",
+      "agency": "NPS Zion NP",
+      "source_url": "https://www.nps.gov/thingstodo/hike-canyon-overlook.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 0.5,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Length (one way) | 0.5 mi (0.8 km)"
+      },
+      "gain_ft": null,
+      "trailhead": {
+        "name": "Canyon Overlook Trailhead (east side, past the Zion-Mount Carmel Tunnel)",
+        "lat": 37.21305420753267,
+        "lng": -112.94102381538823,
+        "point_source": "NPS API thingstodo record, https://developer.nps.gov/api/v1/thingstodo?parkCode=zion (queried 2026-12-17)"
+      },
+      "scenarios": [
+        "4_zion_supplemental"
+      ],
+      "distances_mi": {
+        "ridb:232445": 2.7,
+        "ridb:272266": 2.6
+      },
+      "radius_check": {
+        "4_zion_supplemental": "pass"
+      },
+      "season_note": "Year round per page.",
+      "include": "review",
+      "reason": "Passes the radius but the page says to follow SR 9 through the Zion-Mount Carmel Tunnel to reach it. A rig over the NPS large-vehicle limits cannot use that road. Only an unhitched tow vehicle within the single-vehicle limits could. The page also says \"a moderate, 1 mi (1.6 km) trail\" with 0.5 mi one way. Gain left empty because the page figures duplicate the Riverside Walk page.",
+      "access_mode": "drive",
+      "access_note": "Requires SR 9 through the Zion-Mount Carmel Tunnel. Only a vehicle within the NPS single-vehicle limits (length 35 ft 9 in, width 7 ft 10 in, height 11 ft 4 in, weight 50,000 lbs) may use it. A 35 ft fifth wheel combination must stay on the south side."
+    },
+    "hike:nps:zion-taylor-creek-trail": {
+      "name": "Taylor Creek Trail (Kolob Canyons)",
+      "agency": "NPS Zion NP",
+      "source_url": "https://www.nps.gov/thingstodo/taylor-creek-trail.htm",
+      "retrieved": "2026-12-17",
+      "length": {
+        "mi": 2.6,
+        "kind": "one_way",
+        "basis": "stated",
+        "quote": "Length (one way) | 2.6 mi (4.3 km)"
+      },
+      "gain_ft": {
+        "ft": 798.7,
+        "quote": "Elevation | Gain: 798.7 ft (243.4 m)"
+      },
+      "trailhead": {
+        "name": "Kolob Canyons - Taylor Creek Trailhead",
+        "point": "not verified"
+      },
+      "scenarios": [
+        "4_zion_supplemental"
+      ],
+      "distances_mi": {},
+      "radius_check": {
+        "4_zion_supplemental": "unverified"
+      },
+      "season_note": "Year round per page.",
+      "include": "review",
+      "reason": "Trailhead point not verified (no coordinates in the NPS API record). Kolob Canyons is about 1 hour from the Zion Canyon area per the page.",
+      "access_mode": "drive",
+      "access_note": "No shuttle in Kolob Canyons per NPS. About 1 hour from the Zion Canyon area per NPS. Rig suitability of Kolob Canyons Road not verified, so treat any rig drive as unverified. Unhitched tow vehicle is the safe assumption."
+    }
+  }
+}
