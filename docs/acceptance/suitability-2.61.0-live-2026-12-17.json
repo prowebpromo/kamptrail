@@ -1,0 +1,685 @@
+{
+ "origin": "https://kamptrail.com",
+ "checked_at": "2026-12-17T14:33:22.509Z",
+ "router": "intercepted in the browser; no request reached the routing service",
+ "runs": [
+  {
+   "size": "desktop",
+   "seeded": [
+    "kt-v115"
+   ],
+   "version": "2.61.0",
+   "release": {
+    "source_commit": "3d6b8e4da0f3e37806fa95d94ffa77b865a75698"
+   },
+   "saved": {
+    "schema": 2,
+    "category": "trailer",
+    "fit": 10668,
+    "travel": 16764,
+    "hookups": [
+     "electric"
+    ],
+    "rigSize": "trailer",
+    "rigLength": 30,
+    "filterHookups": [
+     "electric"
+    ],
+    "stops": [
+     [
+      "ridb:232156",
+      "base camp"
+     ]
+    ],
+    "stored": 1,
+    "criteria": [
+     "filters",
+     "trailer",
+     30
+    ]
+   },
+   "worker": {
+    "script": "service-worker.js",
+    "state": "activated",
+    "shells": [
+     "kt-v116"
+    ]
+   },
+   "catalogue": {
+    "data/campsites/search-index.json": "76eaf9238fb62882f091d73e7d3973269cdbf35a981b30cc541be314b939bb68",
+    "data/campsites/ridb-sites.json": "dbca58b56387c6211ba0c9aa7220dd3c9a95e2f32454d8813afeb24bc9c23671"
+   },
+   "engine": {
+    "clearwater": {
+     "any": {
+      "state": "fits",
+      "qualifying": 13,
+      "counts": {
+       "fits": 11,
+       "caveat": 2,
+       "alternative": 0,
+       "conflict": 0,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [
+       "amperage_unknown",
+       "driveway_below_vehicle"
+      ],
+      "text": "13 sites list 35 ft or more with electric, on the same site. Electric amperage is not listed. Some driveways are shorter than the listed vehicle length."
+     },
+     "fifth": {
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 13,
+       "conflict": 0,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [],
+      "text": "Lists 35 ft for other equipment. Fifth wheel limits unknown."
+     }
+    },
+    "curecanti": {
+     "any": {
+      "state": "fits",
+      "qualifying": 28,
+      "counts": {
+       "fits": 28,
+       "caveat": 0,
+       "alternative": 0,
+       "conflict": 0,
+       "unknown": 0,
+       "no": 106
+      },
+      "notes": [],
+      "text": "28 sites list 35 ft or more with electric, on the same site."
+     },
+     "fifth": {
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 36,
+       "conflict": 37,
+       "unknown": 61,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ],
+      "text": "Lists 35 ft for other equipment. Fifth wheel limits unknown. A site lists a shorter vehicle length than its equipment length."
+     }
+    },
+    "gunnison_fifth_wheel_35": [
+     {
+      "id": "ridb:231866",
+      "name": "CASCADE (COLORADO)",
+      "state": "conflict",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 0,
+       "conflict": 4,
+       "unknown": 17,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:231867",
+      "name": "CHALK LAKE",
+      "state": "conflict",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 0,
+       "conflict": 1,
+       "unknown": 11,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:231868",
+      "name": "COLLEGIATE PEAKS",
+      "state": "unknown",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 0,
+       "conflict": 0,
+       "unknown": 56,
+       "no": 0
+      },
+      "notes": []
+     },
+     {
+      "id": "ridb:234053",
+      "name": "ELK CREEK CAMPGROUND",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 36,
+       "conflict": 37,
+       "unknown": 61,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:234054",
+      "name": "LAKE FORK CAMPGROUND",
+      "state": "conflict",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 0,
+       "conflict": 23,
+       "unknown": 55,
+       "no": 5
+      },
+      "notes": [
+       "access",
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:232153",
+      "name": "LAKE IRWIN",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 6,
+       "conflict": 10,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:232067",
+      "name": "LAKEVIEW CAMPGROUND",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 34,
+       "conflict": 17,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:232154",
+      "name": "Lakeview Gunnison",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 32,
+       "conflict": 11,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:232155",
+      "name": "Lodgepole (Taylor River Canyon near Gunnison, COLORADO)",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 2,
+       "conflict": 9,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:231870",
+      "name": "OHAVER LAKE",
+      "state": "unknown",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 0,
+       "conflict": 0,
+       "unknown": 29,
+       "no": 0
+      },
+      "notes": []
+     },
+     {
+      "id": "ridb:232156",
+      "name": "ONE MILE",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 15,
+       "conflict": 3,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:234055",
+      "name": "STEVENS CREEK CAMPGROUND",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 33,
+       "conflict": 20,
+       "unknown": 1,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:232387",
+      "name": "WHITE STAR",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 26,
+       "conflict": 20,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     }
+    ]
+   },
+   "layout": true,
+   "route_requests": 0,
+   "errors": []
+  },
+  {
+   "size": "phone",
+   "seeded": [
+    "kt-v115"
+   ],
+   "version": "2.61.0",
+   "release": {
+    "source_commit": "3d6b8e4da0f3e37806fa95d94ffa77b865a75698"
+   },
+   "saved": {
+    "schema": 2,
+    "category": "trailer",
+    "fit": 10668,
+    "travel": 16764,
+    "hookups": [
+     "electric"
+    ],
+    "rigSize": "trailer",
+    "rigLength": 30,
+    "filterHookups": [
+     "electric"
+    ],
+    "stops": [
+     [
+      "ridb:232156",
+      "base camp"
+     ]
+    ],
+    "stored": 1,
+    "criteria": [
+     "filters",
+     "trailer",
+     30
+    ]
+   },
+   "worker": {
+    "script": "service-worker.js",
+    "state": "activated",
+    "shells": [
+     "kt-v116"
+    ]
+   },
+   "catalogue": {
+    "data/campsites/search-index.json": "76eaf9238fb62882f091d73e7d3973269cdbf35a981b30cc541be314b939bb68",
+    "data/campsites/ridb-sites.json": "dbca58b56387c6211ba0c9aa7220dd3c9a95e2f32454d8813afeb24bc9c23671"
+   },
+   "engine": {
+    "clearwater": {
+     "any": {
+      "state": "fits",
+      "qualifying": 13,
+      "counts": {
+       "fits": 11,
+       "caveat": 2,
+       "alternative": 0,
+       "conflict": 0,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [
+       "amperage_unknown",
+       "driveway_below_vehicle"
+      ],
+      "text": "13 sites list 35 ft or more with electric, on the same site. Electric amperage is not listed. Some driveways are shorter than the listed vehicle length."
+     },
+     "fifth": {
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 13,
+       "conflict": 0,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [],
+      "text": "Lists 35 ft for other equipment. Fifth wheel limits unknown."
+     }
+    },
+    "curecanti": {
+     "any": {
+      "state": "fits",
+      "qualifying": 28,
+      "counts": {
+       "fits": 28,
+       "caveat": 0,
+       "alternative": 0,
+       "conflict": 0,
+       "unknown": 0,
+       "no": 106
+      },
+      "notes": [],
+      "text": "28 sites list 35 ft or more with electric, on the same site."
+     },
+     "fifth": {
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 36,
+       "conflict": 37,
+       "unknown": 61,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ],
+      "text": "Lists 35 ft for other equipment. Fifth wheel limits unknown. A site lists a shorter vehicle length than its equipment length."
+     }
+    },
+    "gunnison_fifth_wheel_35": [
+     {
+      "id": "ridb:231866",
+      "name": "CASCADE (COLORADO)",
+      "state": "conflict",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 0,
+       "conflict": 4,
+       "unknown": 17,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:231867",
+      "name": "CHALK LAKE",
+      "state": "conflict",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 0,
+       "conflict": 1,
+       "unknown": 11,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:231868",
+      "name": "COLLEGIATE PEAKS",
+      "state": "unknown",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 0,
+       "conflict": 0,
+       "unknown": 56,
+       "no": 0
+      },
+      "notes": []
+     },
+     {
+      "id": "ridb:234053",
+      "name": "ELK CREEK CAMPGROUND",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 36,
+       "conflict": 37,
+       "unknown": 61,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:234054",
+      "name": "LAKE FORK CAMPGROUND",
+      "state": "conflict",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 0,
+       "conflict": 23,
+       "unknown": 55,
+       "no": 5
+      },
+      "notes": [
+       "access",
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:232153",
+      "name": "LAKE IRWIN",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 6,
+       "conflict": 10,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:232067",
+      "name": "LAKEVIEW CAMPGROUND",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 34,
+       "conflict": 17,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:232154",
+      "name": "Lakeview Gunnison",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 32,
+       "conflict": 11,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:232155",
+      "name": "Lodgepole (Taylor River Canyon near Gunnison, COLORADO)",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 2,
+       "conflict": 9,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:231870",
+      "name": "OHAVER LAKE",
+      "state": "unknown",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 0,
+       "conflict": 0,
+       "unknown": 29,
+       "no": 0
+      },
+      "notes": []
+     },
+     {
+      "id": "ridb:232156",
+      "name": "ONE MILE",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 15,
+       "conflict": 3,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:234055",
+      "name": "STEVENS CREEK CAMPGROUND",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 33,
+       "conflict": 20,
+       "unknown": 1,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     },
+     {
+      "id": "ridb:232387",
+      "name": "WHITE STAR",
+      "state": "alternative",
+      "qualifying": 0,
+      "counts": {
+       "fits": 0,
+       "caveat": 0,
+       "alternative": 26,
+       "conflict": 20,
+       "unknown": 0,
+       "no": 0
+      },
+      "notes": [
+       "vehicle_shorter"
+      ]
+     }
+    ]
+   },
+   "layout": true,
+   "route_requests": 0,
+   "errors": []
+  }
+ ],
+ "result": "PASS",
+ "release": {
+  "source_commit": "3d6b8e4da0f3e37806fa95d94ffa77b865a75698"
+ }
+}

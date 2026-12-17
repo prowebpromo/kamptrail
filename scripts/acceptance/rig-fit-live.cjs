@@ -82,16 +82,18 @@ async function run(browser, size) {
   assert.ok(await fit.isChecked(), 'Rig fit is not on by default');
   row.thirtyFeet = await s.read();
   assert.ok(row.thirtyFeet.names.includes('Lower Pines Campground'), 'Lower Pines Campground is not listed as a 30 ft fit');
-  assert.ok(row.thirtyFeet.fit.length === row.thirtyFeet.names.length && row.thirtyFeet.fit.every(text => /^\d+ sites? lists? 30 ft or more$/.test(text)), 'A strict row is not a documented fit');
+  // 2.61.0 ends the engine's fit sentence with a period and may add a note about the qualifying sites
+  // (tests/browser/trail-areas.spec.js, tests/suitability-notes.test.js).
+  assert.ok(row.thirtyFeet.fit.length === row.thirtyFeet.names.length && row.thirtyFeet.fit.every(text => /^\d+ sites? lists? 30 ft or more\.( [^.]+\.)*$/.test(text)), 'A strict row is not a documented fit: ' + JSON.stringify(row.thirtyFeet.fit.slice(0, 8)));
   assert.ok(row.thirtyFeet.names.length < row.noRig.names.length);
-  assert.match(row.thirtyFeet.tip, /more here ha(s|ve) no documented RV length\./);
+  assert.match(row.thirtyFeet.tip, /^\d+ more here ha(s|ve) unknown or disputed evidence for this rig\./);
   const include = s.panel.locator('.kt-trail-area-rig-tip').getByRole('button', {name: 'Include them, labeled'});
   await include.scrollIntoViewIfNeeded();
   await s.act(include);
   await s.page.waitForFunction(() => document.querySelector('.kt-trail-area-rig-unknown').checked && document.querySelector('.kt-trail-area-rig-tip').hidden && /Campgrounds within/.test(document.querySelector('.kt-trail-camp-status').textContent), null, {timeout: 30000});
   row.included = await s.read();
-  assert.ok(row.included.fit.includes('RV length not documented'));
-  assert.equal(row.included.fit.filter(text => /or more$/.test(text) && /^\d/.test(text)).length, row.thirtyFeet.fit.length, 'Including unknown lengths changed the number of fits');
+  assert.ok(row.included.fit.some(text => /^No documented .*for this search.$|^No campsite details from Recreation.gov.$/.test(text)), JSON.stringify([...new Set(row.included.fit)].slice(0, 12)));
+  assert.equal(row.included.fit.filter(text => /^\d+ sites? lists? .+ or more\./.test(text)).length, row.thirtyFeet.fit.length, 'Including unknown lengths changed the number of fits');
   assert.equal(row.included.overflow, false);
   assert.deepEqual(s.errors, []);
   await s.context.close();
@@ -100,25 +102,19 @@ async function run(browser, size) {
   s = await open(browser, size, profile(6706));
   assert.ok(await s.panel.getByLabel('Fit my rig (22 ft site length)').isChecked());
   row.twentyTwoFeet = await s.read();
-  assert.ok(row.twentyTwoFeet.fit.every(text => /^\d+ sites? lists? 22 ft or more$/.test(text)) && row.twentyTwoFeet.names.length >= row.thirtyFeet.names.length);
+  assert.ok(row.twentyTwoFeet.fit.every(text => /^\d+ sites? lists? 22 ft or more\.( [^.]+\.)*$/.test(text)) && row.twentyTwoFeet.names.length >= row.thirtyFeet.names.length, JSON.stringify({bad: row.twentyTwoFeet.fit.filter(t => !/^\d+ sites? lists? 22 ft or more\.( [^.]+\.)*$/.test(t)).slice(0, 6), n22: row.twentyTwoFeet.names.length, n30: row.thirtyFeet.names.length}));
   await s.context.close();
 
-  // Trailer rig type with a length: explained, with an optional length-only search.
-  s = await open(browser, size, profile(9144, 'trailer'));
-  row.trailer = await s.read();
-  assert.match(row.trailer.note, /Site lengths and rig types come from different sources/);
-  assert.match(row.trailer.note, /matche?s? by site length alone\./);
-  assert.equal(row.trailer.fit.length, 0, 'A listing claims both a trailer type and a documented length');
-  const only = s.panel.getByLabel('Search by site length only');
-  assert.equal(await only.isChecked(), false);
-  await only.scrollIntoViewIfNeeded();
-  await s.act(only);
-  await s.page.waitForFunction(() => /Site length only\./.test(document.querySelector('.kt-trail-area-rig-type-note')?.textContent || ''), null, {timeout: 30000});
-  await s.settled();
-  row.lengthOnly = await s.read();
-  assert.deepEqual(row.lengthOnly.names, row.thirtyFeet.names);
-  assert.match(row.lengthOnly.note, /is not checked, and a listed site length does not show that this rig type is allowed/);
-  assert.equal(row.lengthOnly.overflow, false);
+  // 2.61.0: a fifth wheel is matched on its own listed limit. Every row it keeps says so, and none is a
+  // campground that lists the length only for other equipment (tests/browser/trail-areas.spec.js).
+  s = await open(browser, size, {...profile(9144, 'fifth_wheel'), schemaVersion: 2}); // fifth wheel is a schema 2 category
+  assert.ok(await s.panel.getByLabel('Fit my rig (Fifth wheel, 30 ft site length)').isChecked());
+  row.fifthWheel = await s.read();
+  assert.ok(row.fifthWheel.fit.length === row.fifthWheel.names.length && row.fifthWheel.fit.every(text => /^\d+ sites? lists? 30 ft or more for a fifth wheel\.( [^.]+\.)*$/.test(text)),
+    'A fifth-wheel row is not a fifth-wheel fit: ' + JSON.stringify(row.fifthWheel.fit.slice(0, 8)));
+  assert.ok(row.fifthWheel.names.length <= row.thirtyFeet.names.length);
+  assert.equal(row.fifthWheel.overflow, false);
+  assert.deepEqual(s.errors, []);
   await s.context.close();
 
   // The same length shown in metres.
@@ -126,7 +122,7 @@ async function run(browser, size) {
   assert.ok(await s.panel.getByLabel('Fit my rig (9.144 m site length)').isChecked());
   row.metres = await s.read();
   assert.deepEqual(row.metres.names, row.thirtyFeet.names);
-  assert.ok(row.metres.fit.every(text => /9\.144 m or more$/.test(text)));
+  assert.ok(row.metres.fit.every(text => /9\.144 m or more\.( [^.]+\.)*$/.test(text)));
   assert.deepEqual(s.errors, []);
   await s.context.close();
   return row;
