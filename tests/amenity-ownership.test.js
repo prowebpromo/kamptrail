@@ -82,8 +82,9 @@ test('explicit negatives and contradictions stay visible and never match',()=>{
 });
 
 test('rig fit and amenity filters match within one campsite record, never across sites',()=>{
-  const sigs=[[40,1,1],[20,0,9]];
-  const rec=Q.normalizeFeature(ridb(40));Q.attachRIDBAmenities(rec,ridbPayload('40',10,{toilet:g(9),shower:g(1)}));rec.properties.rv_sigs=sigs;
+  // 2.61.0 site classes: one 40 ft electric site and nine 20 ft sites with no electric.
+  const eq=n=>[n,-1,-1,-1,-1,-1,-1],sigs=[[1,eq(40),0,0,30,0,0,0],[9,eq(20),0,0,-1,0,0,0]];
+  const rec=Q.normalizeFeature(ridb(40));Q.attachRIDBAmenities(rec,ridbPayload('40',10,{toilet:g(9),shower:g(1)}));rec.properties.site_classes=sigs;
   // Without a campsite-level filter, a campsite-record mention matches at its stated scope.
   assert.equal(Q.applyFilters([rec],{amenities:['toilet']}).length,1);
   // The 40 ft electric site and the toilet records cannot be shown to be the same campsite record.
@@ -93,15 +94,15 @@ test('rig fit and amenity filters match within one campsite record, never across
     assert.deepEqual(Q.amenityFilterReason(rec.properties,'toilet',filters),{included:false,reason:'campsite_records_with_rig_filter'});
   }
   // Campground-wide evidence (own OSM element, Forest Service site record) can combine with a fitting campsite.
-  const wide=Q.normalizeFeature(ridb(41));wide.properties.rv_sigs=sigs;Q.attachUSFSSiteAmenities(wide,usfsPayload('41',[fsRecord()]));
+  const wide=Q.normalizeFeature(ridb(41));wide.properties.site_classes=sigs;Q.attachUSFSSiteAmenities(wide,usfsPayload('41',[fsRecord()]));
   assert.equal(Q.applyFilters([wide],{amenities:['toilet'],rigLength:35}).length,1);
   // The tent/trailer rig type is element-level, not a campsite record, so it does not trigger the rule.
   assert.equal(Q.campsiteRigActive({rigSize:'trailer'}),false);
   // The national index keeps the same split so route filters agree with the map.
-  const idx=buildSearchIndex([{state:'CO',geojson:{type:'FeatureCollection',features:[ridb(40),{...ridb(41),geometry:{type:'Point',coordinates:[-106,41]}}]}}],Q,{'40':{g:sigs,r:10,t:10},'41':{g:sigs,r:10,t:10}},[],null,null,{ridb:ridbPayload('40',10,{toilet:g(9)}),usfs:usfsPayload('41',[fsRecord()])});
+  const idx=buildSearchIndex([{state:'CO',geojson:{type:'FeatureCollection',features:[ridb(40),{...ridb(41),geometry:{type:'Point',coordinates:[-106,41]}}]}}],Q,{'40':{v:sigs,r:10,t:10},'41':{v:sigs,r:10,t:10}},[],null,null,{ridb:ridbPayload('40',10,{toilet:g(9)}),usfs:usfsPayload('41',[fsRecord()])});
   assert.equal(idx.amenity_version,1);
   const rows=Object.fromEntries(idx.sites.map(s=>[s.id,s]));assert.deepEqual(rows['ridb:40'].m.s,['toilet']);assert.equal(rows['ridb:40'].m.a,undefined);assert.deepEqual(rows['ridb:41'].m.a,['toilet']);
-  const rebuilt=idx.sites.map(R.indexFeature);
+  const rebuilt=idx.sites.map(row=>R.indexFeature(row,{'40':{v:sigs,r:10,t:10},'41':{v:sigs,r:10,t:10}}));
   assert.deepEqual(Q.applyFilters(rebuilt,{amenities:['toilet']}).map(f=>f.properties.id).sort(),['ridb:40','ridb:41']);
   assert.deepEqual(Q.applyFilters(rebuilt,{amenities:['toilet'],rigLength:35}).map(f=>f.properties.id),['ridb:41']);
 });

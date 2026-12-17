@@ -1,0 +1,11 @@
+{
+ "note": "Four Gunnison Ranger District facilities where the nearest Recreation Opportunities point to an INFRA site is a different facility. Coordinates and keys from the Forest Service layers, read by Codex on 2026-12-16 (managing_org 020407). The INFRA point stands in for the Recreation.gov facility point in this fixture. A facility with no Recreation.gov id has ridb null.",
+ "source": ["https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0", "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0"],
+ "facilities": [
+  {"site_cn": "9390.001191", "name": "North Bank Campground", "infra": [38.727673, -106.765213], "recareaid": "33434", "opportunity_name": "North Bank Campground - Gunnison RD", "opportunity": [38.730260, -106.758358], "own_offset_m": 660.6, "ridb": "10165500", "nearest_wrong_recareaid": "33290", "nearest_wrong_m": 364.7},
+  {"site_cn": "9391.001191", "name": "One Mile Campground", "infra": [38.730731, -106.753979], "recareaid": "33452", "opportunity_name": "One Mile Campground - Gunnison RD", "opportunity": [38.728088, -106.758982], "own_offset_m": 524.1, "ridb": "232156", "nearest_wrong_recareaid": "33434", "nearest_wrong_m": 383.4},
+  {"site_cn": "9392.001191", "name": "Soap Creek Campground", "infra": [38.547877, -107.317813], "recareaid": "33534", "opportunity_name": "Soap Creek Campground - Gunnison RD", "opportunity": [38.546544, -107.315550], "own_offset_m": 246.4, "ridb": "10165651", "nearest_wrong_recareaid": "33536", "nearest_wrong_m": 168.8},
+  {"site_cn": "11598.001191", "name": "Soap Creek Corral Horse Camp", "infra": [38.54526, -107.315627], "recareaid": "33536", "opportunity_name": "Soap Creek Corral / Coal Mesa Horse Camp", "opportunity": [38.547022, -107.316209], "own_offset_m": 202.4, "ridb": null, "nearest_wrong_recareaid": "33534", "nearest_wrong_m": 142.9},
+  {"site_cn": "9396.001191", "name": "Granite Campground", "infra": [38.726384, -106.768112], "recareaid": "33290", "opportunity_name": "Granite Tent Campground - Gunnison RD", "opportunity": [38.725899, -106.768749], "own_offset_m": 77.2, "ridb": null, "nearest_wrong_recareaid": null, "nearest_wrong_m": null}
+ ]
+}

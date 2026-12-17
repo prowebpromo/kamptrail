@@ -188,45 +188,39 @@
     const rigFit = check('', 'kt-trail-area-rig');
     const rigUnknown = check(t('Include listings with no documented RV length'), 'kt-trail-area-rig-unknown');
     const rigAlso = element('p', 'kt-trail-area-rig-also');
-    // Rig type and site length come from different sources, so the two together can match nothing.
-    const rigTypeNote = element('p', 'kt-trail-area-rig-type-note');
-    rigTypeNote.setAttribute('role', 'status');
-    const rigLengthOnly = check(t('Search by site length only'), 'kt-trail-area-rig-length-only');
-    rigBox.append(rigFit.label, rigUnknown.label, rigAlso, rigTypeNote, rigLengthOnly.label);
-    rigBox.hidden = rigTypeNote.hidden = rigLengthOnly.label.hidden = true;
-    let rig = null, rigLengthText = '';
-    const rigTypeName = value => t({tent:'Tents', trailer:'Trailers and caravans'}[value] || value);
+    // Shown when the rig comes from the saved profile and not from Filters (2.61.0).
+    const rigSourceNote = element('p', 'kt-trail-area-rig-source');
+    rigSourceNote.append(element('span', '', t('Based on My rig. The map is not filtered by it.')), ' ', global.KampTrailFilters?.applyMyRigButton?.() || '');
+    rigBox.append(rigFit.label, rigUnknown.label, rigAlso, rigSourceNote);
+    rigBox.hidden = true;
+    let rig = null;
+    // 2.61.0: the one resolved rig every surface reads (KampTrailFilters.rigCriteria): the active filters when they
+    // hold a length or hookups, otherwise the saved My rig profile.
     function rigSource() {
-      const set = global.KampTrailFilters?.getFilters?.();
-      const profile = global.KampTrailRigProfile?.getProfile?.();
-      let from = set && +set.rigLength > 0 ? set : null;
-      if (!from) from = profile ? global.KampTrailRigProfile.toFilters(profile) : null;
-      if (!from || !(+from.rigLength > 0)) return null;
-      // The profile's display unit applies to every length shown here, whichever source set it.
-      const feet = +from.rigLength, metric = profile?.displayUnits?.length === 'm';
-      return {rigLength:feet, rigIncludeUnknown:from.rigIncludeUnknown === true, rigSize:from.rigSize || 'all',
-        hookups:Array.isArray(from.hookups) ? [...from.hookups] : [],
-        text:metric ? t('{length} m', {length:Number((feet * 0.3048).toFixed(3))}) : t('{length} ft', {length:global.DataQuality.lengthFeetLabel(feet)})};
+      const F = global.KampTrailFilters, criteria = F?.rigCriteria?.();
+      if (!criteria?.lengthFt) return null;
+      const feet = criteria.lengthFt;
+      return {...criteria, rigLength:feet, rigSize:criteria.type, travelLength:criteria.travelFt, rigIncludeUnknown:criteria.includeUnknown, text:F.rigLengthText(feet)};
     }
     // Returns 'criteria' when the length, hookups or rig type changed, 'label' when only the display
     // unit changed, and '' otherwise. Rig fit is on by default once a length exists.
     function syncRig() {
-      const next = rigSource(), key = value => value ? JSON.stringify([value.rigLength, value.rigSize, value.hookups]) : '';
+      const next = rigSource(), key = value => value ? JSON.stringify([value.rigLength, value.rigSize, value.hookups, value.travelLength]) : '';
       const change = key(next) !== key(rig) ? 'criteria' : (next?.text || '') !== (rig?.text || '') ? 'label' : '';
-      if (change === 'criteria' && next) { rigFit.input.checked = true; rigUnknown.input.checked = next.rigIncludeUnknown; rigLengthOnly.input.checked = false; }
+      if (change === 'criteria' && next) { rigFit.input.checked = true; rigUnknown.input.checked = next.rigIncludeUnknown; }
       rig = next;
       rigBox.hidden = !rig;
       if (!rig) return change;
-      rigLengthText = rig.text;
-      rigFit.words.textContent = t('Fit my rig ({length} site length)', {length:rig.text});
-      const on = rigFit.input.checked, typed = on && rig.rigSize !== 'all', lengthOnly = typed && rigLengthOnly.input.checked;
+      const typed = rig.rigSize !== 'all' && rig.rigSize !== 'tent';
+      rigFit.words.textContent = typed
+        ? t('Fit my rig ({type}, {length} site length)', {type:global.DataQuality.rigTypeLabel(rig.rigSize), length:rig.text})
+        : t('Fit my rig ({length} site length)', {length:rig.text});
+      const on = rigFit.input.checked;
       rigUnknown.label.hidden = !on;
-      rigLengthOnly.label.hidden = !typed;
-      if (!typed) rigTypeNote.hidden = true;
       const also = rig.hookups.map(name => t({electric:'Electric', water:'Water', sewer:'Sewer'}[name] || name));
-      if (typed && !lengthOnly) also.push(rigTypeName(rig.rigSize));
       rigAlso.textContent = on && also.length ? t('Also required from your rig settings: {list}.', {list:also.join(', ')}) : '';
       rigAlso.hidden = !rigAlso.textContent;
+      rigSourceNote.hidden = rig.source !== 'profile';
       return change;
     }
     const rigTip = element('div', 'kt-trail-area-rig-tip');
@@ -425,21 +419,11 @@
               link.href === location.href && global.KampTrailData.focusCampsite(camp.id)) event.preventDefault();
         };
         item.append(link, element('span', '', t('{miles} mi', {miles:camp.miles.toFixed(1)})));
-        if (Number.isFinite(camp.fitSites)) {
-          const length = camp.lengthText, hookups = camp.hookupText;
-          // Counts cover the sites reporting every required hookup. Shorter documented sites plus
-          // sites with no length is a different case from no lengths at all.
-          item.append(element('span', 'kt-trail-area-fit', camp.fitSites > 0
-            ? (hookups
-              ? t(camp.fitSites === 1 ? '{count} site with {hookups} lists {length} or more' : '{count} sites with {hookups} list {length} or more', {count:camp.fitSites, hookups, length})
-              : t(camp.fitSites === 1 ? '{count} site lists {length} or more' : '{count} sites list {length} or more', {count:camp.fitSites, length}))
-            : camp.shorterSites > 0
-              ? (hookups
-                ? t('No site with {hookups} lists {length} or more. Sites with {hookups} listing less: {shorter}. With no length listed: {unknown}.', {hookups, length, shorter:camp.shorterSites, unknown:camp.unknownSites})
-                : t('No site lists {length} or more. Sites listing less: {shorter}. Sites with no length listed: {unknown}.', {length, shorter:camp.shorterSites, unknown:camp.unknownSites}))
-            : hookups && camp.unknownSites > 0
-              ? t('No site with {hookups} lists a length. Sites with {hookups} and no length listed: {unknown}.', {hookups, unknown:camp.unknownSites})
-            : t('RV length not documented')));
+        if (camp.fitText) {
+          // The engine's own answer and wording, the same as on the map list, the card and route discovery.
+          const fit = element('span', 'kt-trail-area-fit', camp.fitText);
+          fit.dataset.ktFit = camp.fit;
+          item.append(fit);
         }
         const drive = element('span', 'kt-trail-area-drive');
         drive.setAttribute('role', 'status');
@@ -496,10 +480,7 @@
       camps.replaceChildren();
       retry.hidden = more.hidden = rigTip.hidden = true;
       syncRig();
-      const typed = rig && rigFit.input.checked && rig.rigSize !== 'all', lengthOnly = typed && rigLengthOnly.input.checked;
-      const fit = rig && rigFit.input.checked ? {rigLength:rig.rigLength, rigIncludeUnknown:rigUnknown.input.checked, rigSize:lengthOnly ? 'all' : rig.rigSize, hookups:rig.hookups} : {};
-      const lengthText = rigLengthText, typeName = typed ? rigTypeName(rig.rigSize) : '';
-      const hookupText = fit.hookups?.length ? fit.hookups.map(name => t({electric:'Electric', water:'Water', sewer:'Sewer'}[name] || name)).join(' + ') : '';
+      const fit = rig && rigFit.input.checked ? {rigLength:rig.rigLength, travelLength:rig.travelLength, rigIncludeUnknown:rigUnknown.input.checked, rigSize:rig.rigSize, hookups:rig.hookups} : {};
       campStatus.textContent = t('Finding nearby campgrounds…');
       try {
         const center = selectedHead ? [selectedHead.lng, selectedHead.lat] : selected.center;
@@ -508,25 +489,15 @@
         }, {signal:request.signal});
         if (request.signal.aborted || closed) return;
         matches = result;
-        for (const camp of matches) { camp.lengthText = lengthText; camp.hookupText = hookupText; }
-        if (typed) {
-          // Nothing here infers that a listing with a site length takes trailers, or the reverse.
-          rigTypeNote.textContent = lengthOnly
-            ? t('Site length only. Rig type ({type}) is not checked, and a listed site length does not show that this rig type is allowed. Confirm with the operator.', {type:typeName})
-            : (result.typedWithLength === 0
-              ? t('Site lengths and rig types come from different sources, and no listing in this catalogue reports both. Length and rig type ({type}) together cannot match a documented length.', {type:typeName})
-              : t('Site lengths and rig types come from different sources. Listings in this catalogue that report both: {count}.', {count:result.typedWithLength}))
-              + ' ' + t(result.lengthOnly === 1 ? '{count} listing here matches by site length alone.' : '{count} listings here match by site length alone.', {count:result.lengthOnly});
-          rigTypeNote.hidden = false;
-        }
         campStatus.textContent = matches.length
           ? t('Campgrounds within {radius} mi: {count}', {radius:miles, count:matches.length})
           : t('No matching campgrounds within {radius} mi.', {radius:miles});
-        if (result.undocumented > 0) {
-          const none = result.undocumented - result.undocumentedWithShorter, mixed = result.undocumentedWithShorter;
+        const others = result.alternatives?.length || 0;
+        if (result.undocumented > 0 || others) {
           rigTipText.textContent = [
-            none ? t(none === 1 ? '{count} more here has no documented RV length.' : '{count} more here have no documented RV length.', {count:none}) : '',
-            mixed ? t(mixed === 1 ? '{count} more here lists only shorter sites and sites with no length.' : '{count} more here list only shorter sites and sites with no length.', {count:mixed}) : ''
+            result.undocumented ? t(result.undocumented === 1 ? '{count} more here has unknown or disputed evidence for this rig.' : '{count} more here have unknown or disputed evidence for this rig.', {count:result.undocumented}) : '',
+            others ? t(others === 1 ? '{n} other campground lists {length} for other equipment. {type} limits unknown.' : '{n} other campgrounds list {length} for other equipment. {type} limits unknown.',
+              {n:others, length:rig.text, type:global.DataQuality.rigTypeLabel(rig.rigSize)}) : ''
           ].filter(Boolean).join(' ');
           rigTip.hidden = false;
         }
@@ -582,7 +553,7 @@
       });
     }
     for (const field of [radius, cost, type]) field.select.onchange = loadCamps;
-    rigFit.input.onchange = rigUnknown.input.onchange = rigLengthOnly.input.onchange = loadCamps;
+    rigFit.input.onchange = rigUnknown.input.onchange = loadCamps;
     // A new rig length in Filters or My rig shows up here without reopening the panel.
     // A display-unit change alone also redraws the rows, so no label keeps the old unit.
     const rigChanged = () => { if (!closed && syncRig() && selected) loadCamps(); };
