@@ -68,7 +68,8 @@ class RIDBSitesTests(unittest.TestCase):
         ]}))
         actual = build_ridb_sites.build(self.dir, build_ridb_sites.catalogue_facilities(index))
         self.assertEqual(set(actual), {'999'})
-        self.assertEqual(actual['999'], {'t': 1, 'r': 1, 'L': 40, 'g': [[40, 0, 1]], 'rs': 1})
+        old = {k: v for k, v in actual['999'].items() if k not in ('v', 'vi')}
+        self.assertEqual(old, {'t': 1, 'r': 1, 'L': 40, 'g': [[40, 0, 1]], 'rs': 1})
 
     def test_lengths_count_only_rv_type_sites_and_hookups_are_explicit(self):
         out = build_ridb_sites.build(self.dir, {'100'})

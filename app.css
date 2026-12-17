@@ -592,7 +592,7 @@ body.kt-map-full .search-bar{padding-top:8px;padding-bottom:8px}
 #search-results button:focus-visible{background:#eaf3e8}
 #search-results .kt-search-hint{padding:6px 8px;margin:0;font-size:12px;color:#52674e}
 
-/* 2.60.5 */
+/* 2.61.0 */
 #map.kt-popup-hides-controls .leaflet-top{visibility:hidden}
 body.kt-map-guard #map{pointer-events:none}
 .kt-off-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -600,3 +600,10 @@ body.kt-map-guard #map{pointer-events:none}
 #results .kt-sort-note{margin:6px 0 0;padding:0 16px}
 #results button.kt-saved-stop{background:#e3efdf;border-color:#7da287;font-weight:600}
 #results button.kt-saved-stop::before{content:"\2713\00a0"}
+/* 2.61.0: one rig answer per campground, and other-equipment matches kept apart. */
+.kt-rig-fit{margin:.25rem 0 0}
+.kt-rig-fit[data-kt-fit="conflict"],.kt-rig-fit[data-kt-fit="unavailable"]{font-style:italic}
+.kt-alternatives{margin:.5rem 0;padding:.5rem .75rem;border:1px solid var(--line,#ccc);border-radius:6px}
+.kt-alternatives>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.kt-alternatives ul{margin:.25rem 0 0;padding-left:1.1rem}
+.kt-alternatives li{margin:.2rem 0}
