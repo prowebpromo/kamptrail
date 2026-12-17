@@ -54,7 +54,8 @@ for (const [name, p] of [['old index', oldIndexPath], ['new index', newIndexPath
 }
 for (const [name, ctx, features] of [['before', before, oldFeatures], ['after', after, newFeatures]]) {
   const runs = [];
-  for (let i = 0; i < 7; i++) runs.push(time(() => ctx.DataQuality.applyFilters(features, {rigLength: 35, rigSize: name === 'after' ? 'fifth_wheel' : 'all', hookups: ['electric']}))[1]);
-  runs.sort((a, b) => a - b); report.time_ms[name] = {median_full_catalogue_filter: Number(runs[3].toFixed(1)), listings: features.length};
+  // Each pass uses a different rig length from the one before (35 and 36 ft in turn), so no verdict is reused.
+  for (let i = 0; i < 41; i++) runs.push(time(() => ctx.DataQuality.applyFilters(features, {rigLength: i % 2 ? 35 : 36, rigSize: name === 'after' ? 'fifth_wheel' : 'all', hookups: ['electric']}))[1]);
+  runs.sort((a, b) => a - b); report.time_ms[name] = {median_full_catalogue_filter: Number(runs[20].toFixed(1)), listings: features.length, passes: 41, uncached: true};
 }
 console.log(JSON.stringify(report, null, 1));

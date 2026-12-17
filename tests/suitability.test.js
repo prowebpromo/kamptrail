@@ -73,7 +73,9 @@ test('limits resolve before a clean answer: caps, combined length, vehicle and d
   assert.deepEqual([warned.state, warned.notes.includes('restriction_text')], ['caveat', true]);
 });
 
-test('Elk Creek: 13 length-and-electric candidates with unknown amperage, and no fifth-wheel fits', () => {
+// Elk Creek (Clearwater NF), ridb:234505, Idaho: the 13-site electric and length case. Not the Gunnison pilot's
+// Elk Creek (ridb:234053, Colorado). Both are pinned by id in tests/suitability-elk-creek.test.js.
+test('Elk Creek, Clearwater NF (ridb:234505, ID): 13 length-and-electric candidates with unknown amperage, and no fifth-wheel fits', () => {
   const elk = camp([site(11, {rv: 40, trailer: 40, tent: 40}, {veh: 40, drv: 40, e: 1}), site(2, {rv: 40, trailer: 40}, {veh: 40, drv: 35, e: 1})]);
   const any = run(elk, {rigLength: 35, hookups: ['electric']});
   assert.deepEqual([any.state, any.qualifying, any.counts.fits, any.counts.caveat], ['fits', 13, 11, 2]);

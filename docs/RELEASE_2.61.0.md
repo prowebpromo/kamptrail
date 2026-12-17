@@ -2,7 +2,7 @@
 
 Release A of the four-release MVP sequence (owner approval 2026-12-16). Design: `docs/DESIGN_2.61.0_SUITABILITY.md`, with Codex's review decisions of 2026-12-16 at the end of that note. Version 2.61.0, service worker cache `kt-v116`.
 
-Rebased onto 2.60.5 (`1510c25`, #247) with every dependent data file regenerated. Code head `9987990`, verified by Codex including catalogue identity in both orders. This report was regenerated on that base on 2026-12-17 and sits on branch `docs/2.61.0-report`, one docs commit above `9987990`. #250 is unchanged.
+Rebased onto 2.60.5 (`1510c25`, #247) with every dependent data file regenerated. Codex verified the rebase and catalogue identity in both orders at `9987990`. The corrections authorized on 2026-12-17 (filter performance, status provenance, Elk Creek identification) follow it on this branch, with this report.
 
 ## What changes for a camper
 - My rig and Filters offer Any, Tent, Travel trailer, Fifth wheel, Motorhome, Truck camper, Pop-up camper and Camper van.
@@ -25,6 +25,7 @@ Rebased onto 2.60.5 (`1510c25`, #247) with every dependent data file regenerated
 - 3 were stored by a trial run (10000305, 10003362, 10004620). The full run requested the other 664: 663 stored, 1 incomplete, 0 failed. 667 = 3 + 663 + 1.
 - The incomplete one is 253730. Its API list omits export campsite 646128 ("16"), so the whole list was kept out. Its 3 MANAGEMENT rows have no cached status.
 - The cache holds 666 facilities and 4,585 MANAGEMENT status rows: 1,649 "Not Available", 1,503 "Not Reservable", 1,402 "Not Reservable Management", 31 "Open".
+- Provenance. From 2026-12-17 each facility records when its own response arrived, labelled `"retrieved_at_basis": "response"`. The 666 entries above were stamped with their run's start time, 2026-12-16 22:29:20 UTC for the trial run and 22:29:30 UTC for the full run, because nothing finer was recorded. They keep those times, labelled `"run_start"`: each request was made later in that run. The label changes no published file. The site file and audit rebuild byte-identical.
 - One stored facility, 232465, has a complete API list that no longer includes export MANAGEMENT campsite 2639 (A045). That row has no cached status either.
 
 Classification of the 4,027 overnight MANAGEMENT rows (`data/sources/ridb-site-audit.json`, generation `34e6d48d13de2cdf`):
@@ -57,40 +58,58 @@ Baseline: 2.60.5 code and data at `1510c25`, 34,668 listings. The baseline index
 - The counts match the pre-rebase run. 2.60.5 changed merges, not RIDB site evidence.
 - Before 2.61.0 a rig type never combined with a length, so every typed search returned nothing.
 - Any-rig matches fall because nonvisitor rows no longer count and conflicting vehicle and equipment lengths no longer give a clean fit.
-- Gunnison, 35 ft fifth wheel: 13 RIDB campgrounds. 8 list 35 ft only for other equipment (Elk Creek, Lake Irwin, Lakeview, Lakeview Gunnison, Lodgepole, One Mile, Stevens Creek, White Star), 3 have conflicting lengths (Cascade, Chalk Lake, Lake Fork), 2 are unknown (Collegiate Peaks, Ohaver Lake). The result is zero, shown as zero, with the other-equipment group beside it.
-- Elk Creek (Clearwater NF), `ridb:234505`, the electric and length test case: any rig at 35 ft with electric gives 13 sites (11 fit, 2 fit with a driveway caveat), amperage unknown. A 35 ft fifth wheel with electric gives 0 fits; the campground goes to the other-equipment group.
-- Elk Creek in the Gunnison pilot, `ridb:234053`, is a different campground: 28 sites fit any rig at 35 ft with 50-amp electric. A 35 ft fifth wheel gets 0 fits (36 other equipment, 37 conflict, 61 unknown without the hookup filter).
+- Gunnison, 35 ft fifth wheel: 13 RIDB campgrounds. 8 list 35 ft only for other equipment (Elk Creek `ridb:234053`, Lake Irwin, Lakeview, Lakeview Gunnison, Lodgepole, One Mile, Stevens Creek, White Star), 3 have conflicting lengths (Cascade, Chalk Lake, Lake Fork), 2 are unknown (Collegiate Peaks, Ohaver Lake). The result is zero, shown as zero, with the other-equipment group beside it.
+- Two campgrounds are named Elk Creek. They are different facilities about 700 km apart, pinned by id in `tests/fixtures/elk-creek-facilities.json` and `tests/suitability-elk-creek.test.js`:
+
+| | Elk Creek (Clearwater NF) | Elk Creek (Gunnison pilot) |
+|---|---|---|
+| Id | `ridb:234505` | `ridb:234053` |
+| State, location | Idaho, 46.7919, -116.1731 | Colorado, 38.4678, -107.1758 |
+| Managed by (RIDB export) | USDA Forest Service, Nez Perce-Clearwater National Forests | National Park Service, Curecanti National Recreation Area |
+| 35 ft, any rig, electric | 13 sites: 11 fit, 2 fit with a driveway caveat. Amperage not listed | 28 sites fit, every one listing 50 amps |
+| 35 ft fifth wheel | 0 fits. Other equipment only | 0 fits. 36 other equipment, 37 conflict, 61 unknown |
+
+  The 13-site electric and length test case in the 2.61.0 requirements is the Clearwater campground.
 
 Offline size, gzip level 9: index 1,890,572 to 1,899,826 bytes (+9 KB). `ridb-sites.json` 42,651 to 152,492 bytes (+110 KB). Total +119 KB, inside the 150 KB budget.
 
-### Filter time (budget: no more than 20 percent slower)
-Node, full catalogue, median of 7: 12.3 ms before, 14.8 ms after (+20 percent, at the limit).
+### Filter time (budget: no more than 20 percent slower than 2.60.5)
+Corrected on 2026-12-17 at Codex's request:
+- One pass, `DataQuality.filterBuckets`, gives the matches, the listings left out only for unknown evidence and the other-equipment group. The list and Trail-first used up to three full passes. `applyFilters` and `suitabilityAlternatives` are thin wrappers with unchanged results.
+- A listing's verdict is cached for the criteria, evidence and evidence generation it came from. The hidden-unknown count, the group and the card fit lines reuse it. Results are frozen, so one surface cannot change another's answer.
+- The per-class check allocates nothing. Feet-to-millimetre conversion reads a table with identical values (the profile showed 35 percent of the time there).
+- Accuracy: `tests/suitability-single-pass.test.js` compares every list, for 216 filter combinations (every rig type, 0, 20, 35 and 45 ft, travel length, each hookup set, unknown included or not) over the full catalogue, with the engine computed afresh. Every cached verdict equals a fresh one for every listing with site classes. Coverage counts, the Gunnison detail and sizes are identical to the first 2.61.0 head.
 
-Chromium (`docs/acceptance/suitability-2.61.0-bench.json`): three runs, each the median of 9 passes. Median of the three, then the range. Phone is 390x844 with CPU throttled 4x.
+Every timed pass below uses a different rig length from the one before (35 and 36 ft in turn), so no cached verdict is reused. This is the first pass after a filter change, the worst case. "List render" is what the list runs on a filter change: 2.60.5 ran matches and the hidden-unknown count, the first 2.61.0 head added the group pass, the correction runs matches plus one `filterBuckets` pass.
 
-| Pass | Desktop before | Desktop after | Phone before | Phone after |
-|---|---|---|---|---|
-| 35 ft, any rig, electric | 6.5 (4.4-7.3) | 6.3 (4.2-8.2) | 24.9 (21.4-32.2) | 30.8 (30.3-31.0) |
-| Unknown listings included | 7.5 (4.7-7.5) | 10.4 (7.4-10.8) | 27.1 (22.3-27.8) | 44.4 (43.2-48.7) |
-| 35 ft fifth wheel, electric | none | 4.5 (3.7-5.7) | none | 31.1 (24.1-32.0) |
-| Other-equipment group | none | 5.4 (3.6-6.2) | none | 25.2 (21.3-28.4) |
-| List and group together | none | 8.7 (6.8-12.9) | none | 49.3 (43.0-50.9) |
+Node, full catalogue (`docs/acceptance/suitability-2.61.0-measure.json`, 41 passes, median of three runs): 11.9 ms for 2.60.5, 6.6 ms now (45 percent faster).
 
-Budget exceptions:
-1. Unknown listings included: desktop +39 percent, phone +64 percent.
-2. Any rig with electric on phone: +24 percent.
-3. List and group together on phone: 49 ms per full pass, about three frames. It runs once per filter change, not per frame.
-The default any-rig desktop pass is within budget. The cost is the per-site verdict for listings with site classes. Reducing it changes #250's head, so it is held for your decision.
+Chromium (`docs/acceptance/suitability-2.61.0-bench.json`): three runs, each the median of 30 passes. Median of the three, then the range, in ms. Phone is 390x844 with CPU throttled 4x.
 
-## Tests on the final code head `9987990` (CI)
-- Node 930 of 930. Python 551 tests OK. Browser 433 passed, 0 failed, 0 retries (25.2 min). Also 25 and 1 in the MySQL and backup steps.
-- Catalogue identity default and reversed orders: success, 0 differences (Codex verified both independently).
+| Pass | Desktop 2.60.5 | Desktop first 2.61.0 | Desktop now | Phone 2.60.5 | Phone first 2.61.0 | Phone now |
+|---|---|---|---|---|---|---|
+| 35 ft, any rig, electric | 6.9 (5.4-7.2) | 4.1 (3.6-5.0) | 4.3 (3.8-4.6) | 21.2 (20.0-36.3) | 25.3 (21.6-36.6) | 21.3 (19.3-26.0) |
+| Unknown listings included | 4.1 (3.9-7.0) | 7.8 (6.1-10.1) | 5.5 (5.5-5.9) | 25.6 (20.9-40.5) | 41.4 (35.9-57.9) | 25.2 (22.3-30.2) |
+| 35 ft fifth wheel, electric | none | 3.9 (3.4-4.2) | 5.2 (4.4-5.5) | none | 22.8 (21.4-31.5) | 19.3 (17.7-29.8) |
+| Other-equipment group | none | 3.7 (3.5-4.8) | 4.2 (3.0-4.7) | none | 21.0 (20.5-21.4) | 19.5 (18.4-29.0) |
+| List render | 41.3 (28.6-43.5) | 18.4 (18.1-24.1) | 4.3 (3.3-5.2) | 118.5 (112.0-214.3) | 100.0 (95.2-178.3) | 22.9 (21.0-29.9) |
+
+2.60.5's list render is slow because its fifth-wheel path did more work per listing, then returned nothing.
+
+Budget, against 2.60.5:
+- Within budget: every phone pass (any rig +0 percent, unknown included -2 percent, list render -81 percent), desktop any rig (-38 percent), desktop list render (-90 percent).
+- One remaining exception: desktop, unknown listings included, 5.5 ms against 4.1 ms (+34 percent, 1.4 ms). Node shows the same pass 41 percent faster than 2.60.5, and 2.60.5's own desktop range on this pass is 3.9 to 7.0 ms, so this is near the noise floor of the browser measurement. Reported for review.
+- Run-to-run spread on this machine is wide (2.60.5's phone any-rig pass ranged 20.0 to 36.3 ms across runs). Treat single figures as approximate.
+
+## Tests
+- First 2.61.0 head `9987990` (CI): Node 930 of 930, Python 551 OK, browser 433 passed, 0 failed, 0 retries. Catalogue identity default and reversed: 0 differences (Codex verified both independently).
+- Corrections, locally: Node 938 of 938, Python 556 OK (12 skipped for local tools). CI on the final head is recorded in the PR.
+- New with the corrections: `tests/suitability-single-pass.test.js` (5: single pass against a fresh engine over the full catalogue and 216 filter combinations, cache equality, cache invalidation by criteria, evidence and generation, frozen results, other filters still applied), `tests/suitability-elk-creek.test.js` (3), `scripts/tests/test_fetch_ridb_site_status.py` (5: per-facility response time, run-start label, incomplete list keeps the previous entry, 403 stops and keeps what was stored, the builder reads both labels).
 - Upgrade (`tests/browser/upgrade-2610.spec.js`): saved rig, filters and trip from 2.60.x survive the 2.61.0 service worker upgrade, desktop and phone.
-- New: `tests/suitability.test.js` (14), `tests/rig-profile-v2.test.js` (4, including type-only precedence and labelling), `scripts/tests/test_ridb_suitability.py` (11), `scripts/tests/test_ridb_administrative.py` (5), `tests/nearest-match-fixtures.test.js` (2).
-- Lighthouse and live-guides checks: success.
+- From the first head: `tests/suitability.test.js` (14), `tests/rig-profile-v2.test.js` (4), `scripts/tests/test_ridb_suitability.py` (11), `scripts/tests/test_ridb_administrative.py` (5), `tests/nearest-match-fixtures.test.js` (2).
 
 ## #247 (2.60.5) live acceptance
-Recorded in draft PR #251. Production at `1510c25`, desktop and phone: catalogue files byte-identical to the repository, 34,668 listings, 223 merges applied (128 Tier 1, 95 Tier 2), deferred pairs and group camps separate, One Mile three ids, router requests 0, page errors 0. Map, BLM and rig-fit live checks passed.
+Recorded in PR #251, merged 2026-12-17 as `6754993`. Production at `1510c25`, desktop and phone: catalogue files byte-identical to the repository, 34,668 listings, 223 merges applied (128 Tier 1, 95 Tier 2), deferred pairs and group camps separate, One Mile three ids, router requests 0, page errors 0. Map, BLM and rig-fit live checks passed.
 
 ## Not in this release
 - Road and approach evidence, destinations and drive times (2.62.0). Hikes and comparison (2.63.0). Itinerary and phone handoff (2.64.0).
@@ -98,7 +117,7 @@ Recorded in draft PR #251. Production at `1510c25`, desktop and phone: catalogue
 - Campsite ids on the card. They are in the audit report only, to stay inside the size budget.
 
 ## Open for review
-1. Filter time exceeds the 20 percent budget in the three passes above. Held: any fix changes #250's head.
-2. Status cache provenance: `retrieved_at` records when the run started, not when each facility was fetched. The full run took several minutes, so stamps are early by at most that. Held for the same reason. The fix is one line in `fetch_ridb_site_status.py`.
+1. Desktop filter time with unknown listings included is 34 percent over 2.60.5 in Chromium (1.4 ms), within noise and faster in Node. Every other pass is within budget.
+2. A note can come from sites that do not qualify. Gunnison's Elk Creek (`ridb:234053`) reads "Electric amperage is not listed" because four electric sites without an amperage do not qualify, while all 28 qualifying sites list 50 amps. The engine collects notes from every class, as reviewed. Limiting notes to qualifying classes changes reviewed wording, so it is left for Codex's decision.
 3. 25 rows are nonvisitor by name while the API calls them "Open". The name rule wins. Codex may want to see the list (`ridb-site-audit.json`, reason `name`).
 4. The saved profile drives fit wording when the filters hold no rig. The map list is filtered only by the filters.

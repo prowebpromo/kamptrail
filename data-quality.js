@@ -1151,7 +1151,10 @@
   // 22 ft is stored as 6,706 mm (22 ft is 6,705.6 mm). Compared in feet, that is 22.0013 ft and
   // would miss a site listed at exactly 22 ft. A metric 10,669 mm rig still fails a 35 ft (10,668 mm) site.
   // Any positive length is at least 1 mm. Filters accepts 0.001 ft, which must not round to "no length asked".
-  const lengthMm = feet => feet > 0 ? Math.max(1, Math.round(feet * 304.8)) : 0;
+  const lengthMmExact = feet => feet > 0 ? Math.max(1, Math.round(feet * 304.8)) : 0;
+  // Site classes carry whole feet below 256, read many times per filter pass. Same values from a table.
+  const LENGTH_MM = Array.from({length: 256}, (_, ft) => lengthMmExact(ft));
+  const lengthMm = feet => (feet >= 0 && feet < 256 && (feet | 0) === feet) ? LENGTH_MM[feet] : lengthMmExact(feet);
   // Feet for display. A profile length that is a tenth of a foot to the millimetre shows as that, not 22.0013.
   function lengthFeetLabel(feet) {
     const tenth = Math.round(feet * 10) / 10;
@@ -1193,82 +1196,105 @@
     const travelFt = Number.isFinite(travel) && travel > 0 && travel <= 200 ? travel : 0;
     const hookups = Array.isArray(f?.hookups) ? HOOKUP_NAMES.filter(h => f.hookups.includes(h)) : [];
     const out = {type, lengthFt, travelFt, hookups, includeUnknown: f?.rigIncludeUnknown === true, siteActive: lengthFt > 0 || hookups.length > 0};
-    // Cached for the per-site loop. Not enumerable, so the criteria still compare as plain data.
-    Object.defineProperty(out, 'needMm', {value: lengthMm(lengthFt)});
+    // Cached for the per-site loop. Not enumerable, so the criteria still compare as plain data. A copy of this
+    // object loses them and is judged afresh, never from another rig's cached answer.
+    const needMm = lengthMm(lengthFt);
+    Object.defineProperty(out, 'needMm', {value: needMm});
+    Object.defineProperty(out, 'cacheKey', {value: `${type}|${needMm}|${lengthMm(travelFt)}|${hookups.join(',')}`});
     return out;
   }
   // The limit for the rig's own equipment: -1 not named, 0 named with no length, >0 feet. "Any" and tent read
   // the longest RV-type entry. A motorhome reads its own entry and then generic RV. Every other type reads only its own.
   function ownLimit(eq, type) {
-    if (type === 'all' || type === 'tent') { const named = eq.some(x => x >= 0); return named ? Math.max(0, ...eq) : -1; }
+    if (type === 'all' || type === 'tent') { let named = false, max = 0; for (const x of eq) { if (x >= 0) named = true; if (x > max) max = x; } return named ? max : -1; }
     if (type === 'motorhome') return eq[3] >= 0 ? eq[3] : eq[0];
     return eq[SITE_EQUIPMENT.indexOf(type)];
   }
-  function classVerdict(cls, c, limits, notes) {
-    const [, eq, veh, drv, e, w, s, flags] = cls;
-    if (!eq.some(x => x >= 0)) return null;
-    if (flags & ACCESS_FLAGS) { notes.add('access'); return 'no'; }
+  // Notes are bits while a listing is judged, then one sorted list. NOTE_KEYS is alphabetical, so the list is sorted.
+  const NOTE_KEYS = ['access', 'amperage_unknown', 'cap_excludes', 'driveway_below_vehicle', 'driveway_short', 'restriction_text', 'site_exceeds_cap', 'vehicle_shorter', 'verify_combined'];
+  const NOTE = Object.fromEntries(NOTE_KEYS.map((k, i) => [k, 1 << i]));
+  const V_NONE = -1, V_FITS = 0, V_CAVEAT = 1, V_ALTERNATIVE = 2, V_CONFLICT = 3, V_UNKNOWN = 4, V_NO = 5;
+  // One class of sites against one rig. Returns the verdict index; notes go into state.notes. No allocation.
+  function classVerdict(cls, c, limits, state) {
+    const eq = cls[1], veh = cls[2], drv = cls[3], e = cls[4], w = cls[5], s = cls[6], flags = cls[7];
+    let named = false, maxPos = 0;
+    for (const x of eq) { if (x >= 0) named = true; if (x > maxPos) maxPos = x; }
+    if (!named) return V_NONE;
+    if (flags & ACCESS_FLAGS) { state.notes |= NOTE.access; return V_NO; }
     const need = c.needMm ?? lengthMm(c.lengthFt), own = ownLimit(eq, c.type);
-    let no = false, conflict = false, unknown = false, alternative = false;
-    const caveats = [];
+    let no = false, conflict = false, unknown = false, alternative = false, caveats = 0;
     if (need) {
       if (own > 0) { if (lengthMm(own) < need) no = true; }
       else if (own === 0) unknown = true;
-      else { const other = Math.max(0, ...eq.filter(x => x > 0)); if (other > 0 && lengthMm(other) >= need) alternative = true; else unknown = true; }
+      else if (maxPos > 0 && lengthMm(maxPos) >= need) alternative = true; else unknown = true;
     } else if (own < 0) unknown = true;
     if (limits.cap) {
-      const siteMax = own > 0 ? own : Math.max(0, ...eq);
-      if (siteMax > limits.cap) notes.add('site_exceeds_cap');
+      const siteMax = own > 0 ? own : maxPos;
+      if (siteMax > limits.cap) state.notes |= NOTE.site_exceeds_cap;
       // With a combined rule the cap covers rig and tow vehicle together. The rig alone over the cap is excluded
       // even when the travel length is missing; otherwise a missing travel length needs verification.
       const compared = limits.combined ? (c.travelFt || 0) : c.lengthFt;
-      if (need && lengthMm(c.lengthFt) > lengthMm(limits.cap)) { no = true; notes.add('cap_excludes'); }
-      else if (compared && lengthMm(compared) > lengthMm(limits.cap)) { no = true; notes.add('cap_excludes'); }
-      else if (need && limits.combined && !c.travelFt) caveats.push('verify_combined');
+      if (need && lengthMm(c.lengthFt) > lengthMm(limits.cap)) { no = true; state.notes |= NOTE.cap_excludes; }
+      else if (compared && lengthMm(compared) > lengthMm(limits.cap)) { no = true; state.notes |= NOTE.cap_excludes; }
+      else if (need && limits.combined && !c.travelFt) caveats |= NOTE.verify_combined;
     }
     if (need && veh > 0) {
       if (limits.combined) {
         // The vehicle maximum includes the tow vehicle. The rig alone over it is excluded, travel length or not.
         if (need > lengthMm(veh)) no = true;
         else if (c.travelFt) { if (lengthMm(c.travelFt) > lengthMm(veh)) no = true; }
-        else caveats.push('verify_combined');
+        else caveats |= NOTE.verify_combined;
       }
-      else if (lengthMm(veh) < need) { conflict = true; notes.add('vehicle_shorter'); }
+      else if (lengthMm(veh) < need) { conflict = true; state.notes |= NOTE.vehicle_shorter; }
     }
     if (need && drv > 0) {
-      if (lengthMm(drv) < need) caveats.push('driveway_short');
-      else if (veh > 0 && drv < veh) caveats.push('driveway_below_vehicle');
+      if (lengthMm(drv) < need) caveats |= NOTE.driveway_short;
+      else if (veh > 0 && drv < veh) caveats |= NOTE.driveway_below_vehicle;
     }
-    if (need && limits.warn && !limits.cap) caveats.push('restriction_text');
+    if (need && limits.warn && !limits.cap) caveats |= NOTE.restriction_text;
     for (const h of c.hookups) {
       const v = h === 'electric' ? e : h === 'water' ? w : s;
       if (v === -1) no = true; else if (v === -2) conflict = true; else if (v === 0) unknown = true;
-      else if (h === 'electric' && v === 1) notes.add('amperage_unknown');
+      else if (h === 'electric' && v === 1) state.notes |= NOTE.amperage_unknown;
     }
-    const verdict = no ? 'no' : conflict ? 'conflict' : alternative && !unknown ? 'alternative' : unknown ? 'unknown' : caveats.length ? 'caveat' : 'fits';
-    if (verdict === 'caveat') caveats.forEach(n => notes.add(n));
+    const verdict = no ? V_NO : conflict ? V_CONFLICT : alternative && !unknown ? V_ALTERNATIVE : unknown ? V_UNKNOWN : caveats ? V_CAVEAT : V_FITS;
+    if (verdict === V_CAVEAT) state.notes |= caveats;
     return verdict;
   }
-  // One answer for one listing and one rig. Missing or contradictory evidence is never "fits".
-  function suitability(p, c = rigCriteria()) {
-    const counts = {fits: 0, caveat: 0, alternative: 0, conflict: 0, unknown: 0, no: 0}, notes = new Set();
-    const result = (state, extra) => {
-      const out = {state, counts, qualifying: counts.fits + counts.caveat, notes: notes.size ? [...notes].sort() : [], group: 0, roleUnknown: 0};
-      if (extra) { out.group = extra.group; out.roleUnknown = extra.roleUnknown; }
-      return out;
-    };
-    if (!p || !Array.isArray(p.site_classes)) return result((Array.isArray(p?.rv_sigs) && p.rv_sigs.length) || p?.site_evidence_legacy ? 'unavailable' : 'no_data');
-    if (siteEvidenceGeneration && p.site_evidence_gen && p.site_evidence_gen !== siteEvidenceGeneration) return result('unavailable');
-    const limits = p.site_limits || {};
+  const EMPTY_NOTES = Object.freeze([]);
+  function suitabilityResult(state, counts, notes, extra) {
+    const list = notes ? Object.freeze(NOTE_KEYS.filter(k => notes & NOTE[k])) : EMPTY_NOTES;
+    return Object.freeze({state, counts: Object.freeze(counts), qualifying: counts.fits + counts.caveat, notes: list, group: extra ? extra.group : 0, roleUnknown: extra ? extra.roleUnknown : 0});
+  }
+  // The last answer per listing, for the criteria, evidence and generation it was computed from. Results are frozen,
+  // so one surface cannot change another's answer.
+  const suitabilityCache = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function judge(p, c) {
+    const counts = {fits: 0, caveat: 0, alternative: 0, conflict: 0, unknown: 0, no: 0};
+    if (!p || !Array.isArray(p.site_classes)) return suitabilityResult((Array.isArray(p?.rv_sigs) && p.rv_sigs.length) || p?.site_evidence_legacy ? 'unavailable' : 'no_data', counts, 0);
+    if (siteEvidenceGeneration && p.site_evidence_gen && p.site_evidence_gen !== siteEvidenceGeneration) return suitabilityResult('unavailable', counts, 0);
+    const limits = p.site_limits || {}, state = {notes: 0}, tally = [0, 0, 0, 0, 0, 0];
     let group = 0, roleUnknown = 0;
     for (const cls of p.site_classes) {
       if (cls[7] & ROLE_UNKNOWN_FLAG) { roleUnknown += cls[0]; continue; }
       if (cls[7] & GROUP_FLAG) { group += cls[0]; continue; }
-      const v = classVerdict(cls, c, limits, notes);
-      if (v) counts[v] += cls[0];
+      const v = classVerdict(cls, c, limits, state);
+      if (v !== V_NONE) tally[v] += cls[0];
     }
-    const state = SUITABILITY_ORDER.find(k => counts[k] > 0) || 'no_data';
-    return result(state, {group, roleUnknown});
+    SUITABILITY_ORDER.forEach((k, i) => { counts[k] = tally[i]; });
+    const first = tally.findIndex(n => n > 0);
+    return suitabilityResult(first < 0 ? 'no_data' : SUITABILITY_ORDER[first], counts, state.notes, {group, roleUnknown});
+  }
+  // One answer for one listing and one rig. Missing or contradictory evidence is never "fits".
+  function suitability(p, c = rigCriteria()) {
+    if (!suitabilityCache || !c?.cacheKey || !p || typeof p !== 'object') return judge(p, c);
+    const hit = suitabilityCache.get(p);
+    if (hit && hit.key === c.cacheKey && hit.classes === p.site_classes && hit.limits === p.site_limits && hit.gen === siteEvidenceGeneration
+      && hit.own === p.site_evidence_gen && hit.legacy === p.site_evidence_legacy && hit.sigs === p.rv_sigs) return hit.result;
+    const result = judge(p, c);
+    suitabilityCache.set(p, {key: c.cacheKey, classes: p.site_classes, limits: p.site_limits, gen: siteEvidenceGeneration, own: p.site_evidence_gen,
+      legacy: p.site_evidence_legacy, sigs: p.rv_sigs, result});
+    return result;
   }
   function suitabilityIncluded(r, c) {
     if (!c?.siteActive) return true;
@@ -1386,42 +1412,64 @@
     const params={height:Math.round(elevationFromMetres(e.m,unit)).toLocaleString(i18n?.locale() || 'en-US'),unit:unit==='m'?'m':'ft',date:e.d.slice(0,10)};
     return i18n?.t('Approx. elevation {height} {unit} · USGS 3DEP · retrieved {date}',params) || `Approx. elevation ${params.height} ${params.unit} · USGS 3DEP · retrieved ${params.date}`;
   }
-  function applyFilters(sites, filters = {}, options = {}) {
+  // One pass over the listings for one set of filters (2.61.0, Codex review 2026-12-17). Every listing that passes
+  // the filters other than the rig is judged once, then lands in at most one of three lists:
+  //   matches       listed now
+  //   unknown       left out only because its evidence is unknown or conflicting (listed with "include unknown")
+  //   alternatives  lists the length only for other equipment: the collapsed group, never counted as a match
+  // options.matchesOnly skips the other two lists. A listing is judged on its own, so a subset of these lists (the
+  // listings in view, say) is the same as the lists for that subset.
+  function filterBuckets(sites, filters = {}, options = {}) {
     const elevation=elevationRange(filters);
     const forecast=global.KampTrailForecast,forecastActive=filters.forecastMinC!=null||filters.forecastMaxC!=null,forecastNow=forecast?.effectiveNow();
-    const rig = rigCriteria(filters);
-    return sites.filter(site => {
+    const rig = rigCriteria(filters), matchesOnly = options.matchesOnly === true;
+    const legacyRig = filters.rigSize && filters.rigSize !== 'all' && !RIG_TYPES.includes(filters.rigSize) ? filters.rigSize : null;
+    const entryOnly = ['overnight-parking','rest-areas','dump-stations'].includes(filters.entryLayer);
+    const discovery = global.KampTrailDiscovery?.active(filters) ? global.KampTrailDiscovery : null;
+    const amenities = Array.isArray(filters.amenities) && filters.amenities.length ? filters.amenities : null;
+    const matches = [], unknown = [], alternatives = [];
+    if (entryOnly) return {matches, unknown, alternatives};
+    for (const site of sites) {
       const p=site.properties;
-      if (['overnight-parking','rest-areas','dump-stations'].includes(filters.entryLayer)) return false;
       // Entry intent selects only the retained record's own publisher. Member evidence never promotes a match.
-      if (filters.catalogueSource === 'blm' && p.source !== 'Bureau of Land Management') return false;
-      if(forecastActive&&(!forecast||!forecast.matches(site,filters,forecastNow)))return false;
-      if(elevation.active){const e=elevationInfo(site);if(!elevation.valid||!e||(elevation.min!==null&&e.m<elevation.min)||(elevation.max!==null&&e.m>elevation.max))return false;}
-      if (filters.cost && filters.cost !== 'all' && p.fee_status !== filters.cost) return false;
-      if (filters.type && filters.type !== 'all' && p.type !== filters.type) return false;
-      // Rig type, length and hookups: one engine (2.61.0). A type alone needs the equipment named; tent keeps its OSM meaning.
+      if (filters.catalogueSource === 'blm' && p.source !== 'Bureau of Land Management') continue;
+      if(forecastActive&&(!forecast||!forecast.matches(site,filters,forecastNow)))continue;
+      if(elevation.active){const e=elevationInfo(site);if(!elevation.valid||!e||(elevation.min!==null&&e.m<elevation.min)||(elevation.max!==null&&e.m>elevation.max))continue;}
+      if (filters.cost && filters.cost !== 'all' && p.fee_status !== filters.cost) continue;
+      if (filters.type && filters.type !== 'all' && p.type !== filters.type) continue;
       // A rig value from before 2.61.0 that is not a type (the OSM 'rv' category, or anything unrecognized) keeps its
-      // old meaning: the listing's own OpenStreetMap rig tags. It never widens to "any".
-      if (filters.rigSize && filters.rigSize !== 'all' && !RIG_TYPES.includes(filters.rigSize) && !rigMatches(p, filters.rigSize)) return false;
-      if (rig.type === 'tent' && !rigMatches(p, 'tent')) return false;
-      if (rig.siteActive) {
-        // Fast path, same answer: a listing with no site classes is "no_data" or "unavailable", which only the
-        // include-unknown choice lists and which is never an alternative.
-        if (!Array.isArray(p.site_classes)) { if (options.alternatives || !rig.includeUnknown) return false; }
-        else { const r = suitability(p, rig); if (options.alternatives ? r.state !== 'alternative' : !suitabilityIncluded(r, rig)) return false; }
-      }
-      else if (options.alternatives) return false;
-      else if (rig.type !== 'all' && rig.type !== 'tent' && !typeNamed(p, rig.type)) return false;
+      // old meaning: the listing's own OpenStreetMap rig tags. It never widens to "any". Tent keeps its OSM meaning.
+      if (legacyRig && !rigMatches(p, legacyRig)) continue;
+      if (rig.type === 'tent' && !rigMatches(p, 'tent')) continue;
       // No UI sets this. The bundled value is an unattributed surface label (paved, gravel, dirt), never visitor approach difficulty.
-      if (filters.roadDifficulty && filters.roadDifficulty !== 'all' && p.road_difficulty !== filters.roadDifficulty) return false;
-      if (Array.isArray(filters.amenities) && filters.amenities.length && !amenityMatches(p, filters.amenities, filters)) return false;
-      if (global.KampTrailDiscovery?.active(filters)) {if(!global.KampTrailDiscovery.matches(p,filters))return false;} else if(+filters.minRating>0)return false;
-      return true;
-    });
+      if (filters.roadDifficulty && filters.roadDifficulty !== 'all' && p.road_difficulty !== filters.roadDifficulty) continue;
+      if (amenities && !amenityMatches(p, amenities, filters)) continue;
+      if (discovery) {if(!discovery.matches(p,filters))continue;} else if(+filters.minRating>0)continue;
+      // Rig type, length and hookups: one engine. A type alone needs the equipment named.
+      if (!rig.siteActive) {
+        if (rig.type === 'all' || rig.type === 'tent' || typeNamed(p, rig.type)) matches.push(site);
+        continue;
+      }
+      // A listing with no site classes is "no_data" or "unavailable": unknown, never an alternative.
+      if (!Array.isArray(p.site_classes)) {
+        if (rig.includeUnknown) matches.push(site); else if (!matchesOnly) unknown.push(site);
+        continue;
+      }
+      const state = suitability(p, rig).state;
+      if (state === 'fits' || state === 'caveat') matches.push(site);
+      else if (state === 'unknown' || state === 'conflict' || state === 'no_data' || state === 'unavailable') {
+        if (rig.includeUnknown) matches.push(site); else if (!matchesOnly) unknown.push(site);
+      }
+      else if (state === 'alternative' && !matchesOnly) alternatives.push(site);
+    }
+    return {matches, unknown, alternatives};
+  }
+  function applyFilters(sites, filters = {}, options = {}) {
+    return options.alternatives ? filterBuckets(sites, filters).alternatives : filterBuckets(sites, filters, {matchesOnly: true}).matches;
   }
   // Campgrounds that list the length only for other equipment: a separate, collapsed group (Codex, 2026-12-16).
   // They pass every other filter, and they are never counted as matches.
-  function suitabilityAlternatives(sites, filters = {}) { return rigCriteria(filters).siteActive ? applyFilters(sites, filters, {alternatives: true}) : []; }
+  function suitabilityAlternatives(sites, filters = {}) { return filterBuckets(sites, filters).alternatives; }
   // Refresh health: which sources are current, stale, or failing. Pure, so the About dialog and tests share it.
   function summarizeHealth(h, now = Date.now()) {
     if (!h || h.version !== 1 || !h.sources) return null;
@@ -1447,6 +1495,6 @@
     const runFailed = !!h.run && !c.fresh && (c.failed || 0) > 0;
     return {degraded: runFailed || rows.some(r => r.status === 'failing' || r.status === 'stale'), runFailed, lastRun: h.run ? day(h.run.started) : null, runCounts: c, rows, issues};
   }
-  global.DataQuality={mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.61.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={filterBuckets,typeNamed,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.61.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

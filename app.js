@@ -309,10 +309,13 @@
     });
     if(window.KampTrailForecast?.active(active)){const info=KampTrailData.getForecastStatus(),note=document.createElement('p');note.className='kt-fine';note.textContent=t("{0} listings matching other filters here have unknown or incomplete current forecasts and are excluded. {1}", {"0":(info.unknown.toLocaleString((typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.locale())),"1":(window.KampTrailForecast.statusText())});fragment.append(note);const retry=document.createElement('button');retry.className='btn';retry.textContent=t("Retry forecast samples");retry.disabled=info.loading;retry.onclick=()=>KampTrailData.refreshForecast();fragment.append(retry);}
     if(DataQuality.elevationRange(active).active){const info=KampTrailData.getElevationStatus();const note=document.createElement('p');note.className='kt-fine';note.textContent=t("{0} listings matching other filters here have unknown elevation and are excluded.{1}", {"0":(info.unknown.toLocaleString((typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.locale())),"1":(info.saved?t(" Saved static elevation evidence is in use."):'')});fragment.append(note);}
+    // One pass gives both notes below: listings left out only for unknown evidence, and the other-equipment group.
+    // Each listing is judged on its own, so the listings in view are a plain subset of the catalogue-wide lists.
+    let buckets = null;
+    const inView = f => { const [lon,lat] = f.geometry.coordinates; return map.getBounds().contains([lat,lon]); };
+    const rigBuckets = () => buckets || (buckets = DataQuality.filterBuckets(KampTrailData.getAllCampsites(), active));
     if (+active.rigLength > 0 && !active.rigIncludeUnknown) {
-      const withUnknown = DataQuality.applyFilters(KampTrailData.getAllCampsites(), {...active, rigIncludeUnknown:true});
-      const b = map.getBounds();
-      const hidden = withUnknown.filter(f => { const [lon,lat] = f.geometry.coordinates; return b.contains([lat,lon]); }).length - sites.length;
+      const hidden = rigBuckets().unknown.filter(inView).length;
       if (hidden > 0) {
         const tip = document.createElement('div'); tip.className = 'free-tip';
         const p1 = document.createElement('p');
@@ -324,9 +327,8 @@
     }
     // Campgrounds that list the length only for other equipment: one collapsed group, never counted as matches.
     if (rigCriteria.siteActive && rigCriteria.lengthFt && rigCriteria.type !== 'all' && rigCriteria.type !== 'tent') {
-      const b = map.getBounds();
-      // Only the listings in view are judged for the group, as for the list itself.
-      const others = DataQuality.suitabilityAlternatives(KampTrailData.getAllCampsites().filter(f => { const [lon,lat] = f.geometry.coordinates; return b.contains([lat,lon]); }), active);
+      // Only the listings in view are shown in the group, as for the list itself.
+      const others = rigBuckets().alternatives.filter(inView);
       if (others.length) {
         const box = document.createElement('details'); box.className = 'kt-alternatives';
         const head = document.createElement('summary');

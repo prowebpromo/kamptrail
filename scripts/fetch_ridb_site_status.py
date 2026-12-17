@@ -8,7 +8,11 @@ only, for catalogue campgrounds whose export has at least one MANAGEMENT row, an
 
   data/sources/ridb-site-status.json
   {"version": 1, "source": ..., "facilities": {
-     "<facility id>": {"retrieved_at": ISO, "url": ..., "sites": {"<campsite id>": [type, status, reserve_type, name]}}}}
+     "<facility id>": {"retrieved_at": ISO, "retrieved_at_basis": "response" | "run_start", "url": ...,
+                       "sites": {"<campsite id>": [type, status, reserve_type, name]}}}}
+
+Provenance: "response" means retrieved_at is when that facility's own response arrived. "run_start" marks entries
+written before 2026-12-17, which recorded only the time their run began. Their request was made later in that run.
 
 Only rows the API types MANAGEMENT are stored. A row is matched on facility id and campsite
 id together, and on the type as well: when the export and the cached type differ, the build
@@ -77,8 +81,13 @@ def fetch(fid, timeout=60):
         return json.loads(response.read().decode('utf-8'))
 
 
-def run(source, index, out, delay, max_age_days, limit=None, fetcher=fetch, now=None, sleep=time.sleep):
-    now = now or dt.datetime.now(dt.timezone.utc)
+def utc_now():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def run(source, index, out, delay, max_age_days, limit=None, fetcher=fetch, now=None, sleep=time.sleep, clock=utc_now):
+    # now: the run's start, used only to decide which entries are due. clock: read when each response arrives.
+    now = now or clock()
     wanted = catalogue_facilities(index)
     ids, managed = export_rows(source, wanted)
     saved = {'version': 1, 'source': 'Recreation.gov campsite API, build-time cache', 'facilities': {}}
@@ -90,6 +99,10 @@ def run(source, index, out, delay, max_age_days, limit=None, fetcher=fetch, now=
         except ValueError:
             pass
     facilities = dict(saved['facilities'])
+    # Entries from before per-facility timing carry the run's start time. Say so rather than imply more precision.
+    for fid, entry in list(facilities.items()):
+        if isinstance(entry, dict) and 'retrieved_at_basis' not in entry:
+            facilities[fid] = {**entry, 'retrieved_at_basis': 'run_start'}
     fresh = lambda entry: entry and (now - dt.datetime.fromisoformat(entry['retrieved_at'])).days < max_age_days
     todo = sorted(fid for fid in managed if not fresh(facilities.get(fid)))
     if limit:
@@ -99,6 +112,7 @@ def run(source, index, out, delay, max_age_days, limit=None, fetcher=fetch, now=
     for fid in todo:
         try:
             payload = fetcher(fid)
+            received = clock()
         except urllib.error.HTTPError as error:
             if error.code == 403:
                 counts['stopped'] = 'HTTP 403'
@@ -122,7 +136,7 @@ def run(source, index, out, delay, max_age_days, limit=None, fetcher=fetch, now=
         if rows is None:
             counts['incomplete'] += 1
         else:
-            facilities[fid] = {'retrieved_at': now.isoformat(timespec='seconds'), 'url': URL.format(fid), 'sites': rows}
+            facilities[fid] = {'retrieved_at': received.isoformat(timespec='seconds'), 'retrieved_at_basis': 'response', 'url': URL.format(fid), 'sites': rows}
             counts['stored'] += 1
         sleep(delay)
     payload = {'version': 1, 'source': saved['source'], 'facilities': dict(sorted(facilities.items()))}
