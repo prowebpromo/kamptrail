@@ -87,7 +87,7 @@ test('a route is allowed only when every place on it is routable, origin and int
   }
 });
 
-test('the 37 Codex-verified restrictions of 2026-12-17 hold on the published catalogue', () => {
+test('the 45 Codex-verified restrictions of 2026-12-17 hold on the published catalogue', () => {
   const fs = require('node:fs'), path = require('node:path');
   const root = path.join(__dirname, '..');
   const published = JSON.parse(fs.readFileSync(path.join(root, 'data/campsites/destinations.json'), 'utf8'));
@@ -102,12 +102,14 @@ test('the 37 Codex-verified restrictions of 2026-12-17 hold on the published cat
       // 17 of the 23 approved at dde2bed.
       'usfs:6773', 'usfs:6772', 'usfs:72187', 'usfs:72189', 'osm:node:4958504258',
       'osm:node:13036664412', 'osm:node:13036664414', 'osm:node:5724167562', 'osm:node:13036664408', 'osm:node:5724167558', 'osm:node:5724167560',
-      'osm:node:13036664411', 'osm:node:13036664413', 'osm:node:5724167561', 'osm:node:13036664410', 'osm:node:5724167568', 'osm:node:13036664409'],
+      'osm:node:13036664411', 'osm:node:13036664413', 'osm:node:5724167561', 'osm:node:13036664410', 'osm:node:5724167568', 'osm:node:13036664409',
+      // 8 approved from Gemini's audit, published under their current hosts.
+      'osm:node:8866470068', 'usfs:6488', 'osm:node:6936039497', 'osm:node:6936039420', 'osm:node:6936039419', 'osm:node:8903530476', 'osm:way:1414640761', 'usfs:39602'],
   };
-  assert.deepEqual([expected.disputed.length, expected.map_point.length], [14, 23]);
+  assert.deepEqual([expected.disputed.length, expected.map_point.length], [14, 31]);
   assert.equal(DQ.setDestinationLedger(published), true);
   try {
-    assert.equal(Object.keys(published.entries).length, 37);
+    assert.equal(Object.keys(published.entries).length, 45);
     // The BLM-operated Upper Onion Creek way is proposed only, so it is not published.
     assert.equal(published.entries['osm:way:778020775'], undefined);
     for (const [state, ids] of Object.entries(expected)) for (const id of ids) {
@@ -125,6 +127,11 @@ test('the 37 Codex-verified restrictions of 2026-12-17 hold on the published cat
       assert.doesNotMatch(link.href, /maps\/dir\//, id);
       assert.equal(DQ.routeEligibility([{properties: {id: 'ridb:1'}, geometry: {coordinates: [-106.9, 38.5]}}, {properties: p, geometry: {coordinates: at}}]).ok, false, id);
     }
+    // Boat-only and boat-or-trail access keep different wording.
+    for (const id of ['osm:node:8866470068', 'usfs:6488', 'osm:node:6936039497', 'osm:node:6936039420', 'osm:node:6936039419']) assert.match(published.entries[id].reason, /^Boat-in only\./, id);
+    for (const id of ['osm:node:8903530476', 'osm:way:1414640761', 'usfs:39602']) assert.match(published.entries[id].reason, /^Boat or (walk-in|trail)\./, id);
+    // A Forest Service id merged into an OpenStreetMap host is restricted through the host.
+    assert.equal(published.entries['osm:node:8866470068'].ledger_key, 'usfs:6478');
     // Wood Camp's merged member id leads to the same restriction.
     assert.equal(DQ.destination({id: 'usfs:9835'}, [-111.654881, 41.773639]).state, 'listed_point', 'a bare member id is not a listing');
     assert.equal(DQ.destination({id: 'ridb:247012', legacy_ids: ['usfs:9835']}, [-111.654881, 41.773639]).state, 'disputed');
