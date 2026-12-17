@@ -1,0 +1,114 @@
+{
+  "origin": "https://kamptrail.com",
+  "checkedAt": "2026-12-16T19:16:56.636Z",
+  "runs": [
+    {
+      "size": "desktop",
+      "viewport": [
+        1728,
+        1000
+      ],
+      "version": "2.60.4",
+      "popup": {
+        "place": "ridb:232156",
+        "lines": [
+          "ONE MILE",
+          "Cost: Paid · amount not verified",
+          "US Forest Service, imported 2026-11-29: “$26 per night per camping unit; $10 per night electric fee; $10 per firewood bundle.”"
+        ],
+        "overflow": false,
+        "closure_notices": 0
+      },
+      "member_notice": "A separate Forest Service record for this campground, imported 2026-11-29, says: status “closed”; season “May 23 to Oct. 7 (weather dependent)”; restrictions “Off-Highway Vehicle use not allowed in the campground.”. This is that record’s wording on the import date. It does not set the status shown for this listing and may be out of date. Confirm with the operator. Open that record’s page",
+      "member_notice_link": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33452",
+      "state": {
+        "resolved": "ridb:232156",
+        "members": [
+          "usfs:33452"
+        ],
+        "own_listing_for_old_id": false,
+        "host_count": 1,
+        "published": "ridb:232156",
+        "osm_still_separate": true,
+        "saved_stops": 1,
+        "own_status": null,
+        "own_season": null,
+        "fee": "paid",
+        "fee_from": "usfs:33452",
+        "review": null
+      },
+      "router_requests": 0,
+      "pageErrors": []
+    },
+    {
+      "size": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "version": "2.60.4",
+      "popup": {
+        "place": "ridb:232156",
+        "lines": [
+          "ONE MILE",
+          "Cost: Paid · amount not verified",
+          "US Forest Service, imported 2026-11-29: “$26 per night per camping unit; $10 per night electric fee; $10 per firewood bundle.”"
+        ],
+        "overflow": false,
+        "closure_notices": 0
+      },
+      "member_notice": "A separate Forest Service record for this campground, imported 2026-11-29, says: status “closed”; season “May 23 to Oct. 7 (weather dependent)”; restrictions “Off-Highway Vehicle use not allowed in the campground.”. This is that record’s wording on the import date. It does not set the status shown for this listing and may be out of date. Confirm with the operator. Open that record’s page",
+      "member_notice_link": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33452",
+      "state": {
+        "resolved": "ridb:232156",
+        "members": [
+          "usfs:33452"
+        ],
+        "own_listing_for_old_id": false,
+        "host_count": 1,
+        "published": "ridb:232156",
+        "osm_still_separate": true,
+        "saved_stops": 1,
+        "own_status": null,
+        "own_season": null,
+        "fee": "paid",
+        "fee_from": "usfs:33452",
+        "review": null
+      },
+      "router_requests": 0,
+      "pageErrors": []
+    }
+  ],
+  "release": {
+    "source_commit": "b66a0aa19f93d48d6bf778c2affbe9535fa94ebd"
+  },
+  "catalogue": {
+    "files": {
+      "data/campsites/search-index.json": {
+        "sha256": "b031ed2b660e612e3fa1f55651b914c6f67e0b37d867c4d2b6c07b8095574eae",
+        "matches_repository": true
+      },
+      "data/campsites/identity-hosts.json": {
+        "sha256": "6093685a73533731ae4021ecd2d4b8269b9783a4842eff45a624b64dde2760cc",
+        "matches_repository": true
+      },
+      "data/campsites/coordinate-index.json": {
+        "sha256": "a751a47c61edaed419234d1b552891bc650b2f45a7e014c705177470e495cddc",
+        "matches_repository": true
+      }
+    },
+    "listings": 34763,
+    "ledger_merges": 128,
+    "applied": 128,
+    "host_map_merges": 128,
+    "blm_points": 1376,
+    "review_holds_separate": 8,
+    "merged_hosts_with_a_status_of_their_own": 0,
+    "not_served": {
+      "data/campsites/identity-merges.json": 404,
+      "data/campsites/identity-review-holds.json": 404,
+      "data/sources/usfs-infra-keys.json": 404,
+      "docs/identity/tier1-links.json": 404
+    }
+  }
+}
