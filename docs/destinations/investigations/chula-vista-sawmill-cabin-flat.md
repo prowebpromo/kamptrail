@@ -1,6 +1,6 @@
 # Investigation: Chula Vista, Sawmill and Cabin Flat
 
-Opened 2026-12-17 at Codex's request after Gemini's audit. Status: open. No ledger entry, coordinate change or access classification is published for these listings. Each is still routed as a listed point today.
+Opened 2026-12-17 at Codex's request after Gemini's audit. Status: open. No coordinate is changed. Chula Vista and Sawmill are still routed as listed points. Cabin Flat is withheld as disputed since 2026-12-17 at Codex's direction (usfs:41728, with its OSM twin osm:node:4225912097 proposed) until current access is verified. Parking arrivals: walk-in-parking-arrivals.md.
 
 ## usfs:10982 Chula Vista Walk-in Campground (Los Padres NF)
 - Published point 34.813305, -119.122812, equal to the Forest Service record.

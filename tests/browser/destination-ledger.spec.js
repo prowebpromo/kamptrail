@@ -81,3 +81,66 @@ test('after loading, a stop under review is named and never routed',async({page,
   expect(s.calls).toEqual([]);
   expect(s.errors).toEqual([]);
 });
+
+// Final #254 acceptance (Codex, 2026-12-17): every published restriction, read from the real ledger and catalogue,
+// sends nothing to either routing endpoint, as origin, as an intermediate stop or as destination.
+test('no routing request reaches any published restricted destination, in any position',async({page,context})=>{
+  test.setTimeout(120000);
+  const requests=[];
+  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+  await context.route(/\/api\/(route|drive-times)\.php/,r=>{requests.push(r.request().url());return r.abort();});
+  await page.goto('/',{waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());
+  await page.waitForFunction(()=>window.KampTrailRoutes&&window.KampTrailData&&window.DataQuality);
+  const out=await page.evaluate(async()=>{
+    await KampTrailData.ensureDestinations();
+    const ledger=await (await fetch('data/campsites/destinations.json')).json();
+    const sites=new Map((await (await fetch('data/campsites/search-index.json')).json()).sites.map(s=>[s.id,s]));
+    const f=(id,lng,lat)=>({properties:{id,name:id},geometry:{coordinates:[lng,lat]}});
+    const A=f('qa:a',-105,40),B=f('qa:b',-104,41),rows=[];
+    for(const id of Object.keys(ledger.entries)){
+      const s=sites.get(id);if(!s){rows.push({id,missing:true});continue;}
+      const X=f(id,s.lng,s.lat),r={id,state:ledger.entries[id].state};
+      const refused=async fn=>{try{await fn();return false;}catch{return true;}};
+      r.origin=await refused(()=>KampTrailRoutes.calculate([X.geometry.coordinates,B.geometry.coordinates],{places:[X,B]}));
+      r.middle=await refused(()=>KampTrailRoutes.calculate([A.geometry.coordinates,X.geometry.coordinates,B.geometry.coordinates],{places:[A,X,B]}));
+      r.destination=await refused(()=>KampTrailRoutes.calculate([A.geometry.coordinates,X.geometry.coordinates],{places:[A,X]}));
+      r.table_origin=await refused(()=>KampTrailRoutes.driveTimes(X,[B]));
+      r.table_destination=(await KampTrailRoutes.driveTimes(A,[X])).results[0].status;
+      rows.push(r);
+    }
+    return {generation:ledger.generation,count:Object.keys(ledger.entries).length,rows};
+  });
+  expect(out.rows.filter(r=>r.missing)).toEqual([]);
+  for(const r of out.rows)expect([r.id,r.origin,r.middle,r.destination,r.table_origin,r.table_destination]).toEqual([r.id,true,true,true,true,'withheld']);
+  expect(out.count).toBeGreaterThanOrEqual(52);
+  expect(requests).toEqual([]);
+});
+
+// A route and a drive time calculated before a place was restricted are never shown or reused, online or offline,
+// once the ledger generation changes.
+test('cached routes and drive times to a newly restricted place are withheld after the ledger generation changes, offline too',async({page,context})=>{
+  const X={properties:{id:'qa:later',name:'Later restricted'},geometry:{coordinates:[-104.6,40.4]}},A={properties:{id:'qa:a',name:'A'},geometry:{coordinates:[-105,40]}};
+  const requests=[];let gen=ledger();
+  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+  await context.route('**/data/campsites/destinations.json',r=>r.fulfill({json:gen}));
+  await context.route('**/api/route.php',r=>{requests.push('route');const points=r.request().postDataJSON().points;return r.fulfill({json:{ok:true,route:{...route(points),waypoint_gaps_m:points.map(()=>5)}}});});
+  await context.route('**/api/drive-times.php',r=>{requests.push('table');return r.fulfill({json:{ok:true,origin_gap_m:5,calculated_at:new Date().toISOString(),results:[{duration:900,distance:9000,destination_gap_m:5}]}});});
+  await page.goto('/',{waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());
+  await page.waitForFunction(()=>window.KampTrailRoutes&&window.KampTrailData);
+  const first=await page.evaluate(async([A,X])=>{await KampTrailData.ensureDestinations();
+    const route=await KampTrailRoutes.calculate([A.geometry.coordinates,X.geometry.coordinates],{places:[A,X]});
+    const table=(await KampTrailRoutes.driveTimes(A,[X])).results[0];
+    return {route:route.duration,table:table.status};},[A,X]);
+  expect(first).toEqual({route:7200,table:'ok'});
+  expect(requests).toEqual(['route','table']);
+  // The reviewed list changes: this place is now restricted. Then the device goes offline.
+  gen={version:1,generation:'fedcba9876543210',entries:{'qa:later':{state:'disputed',reason:'Location under review: test.',source:'test',verified_by:'Codex',verified_at:'2026-12-17'}}};
+  await page.evaluate(()=>KampTrailData.ensureDestinations(true));
+  await context.setOffline(true);await page.waitForFunction(()=>navigator.onLine===false);
+  const after=await page.evaluate(async([A,X])=>{
+    let route;try{await KampTrailRoutes.calculate([A.geometry.coordinates,X.geometry.coordinates],{places:[A,X]});route='shown';}catch{route='refused';}
+    const table=(await KampTrailRoutes.driveTimes(A,[X])).results[0];
+    return {generation:DataQuality.destinationGeneration(),route,table:table.status,duration:table.duration};},[A,X]);
+  expect(after).toEqual({generation:'fedcba9876543210',route:'refused',table:'withheld',duration:null});
+  expect(requests).toEqual(['route','table']);
+});

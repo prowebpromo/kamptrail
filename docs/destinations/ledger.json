@@ -729,7 +729,9 @@
      "note": "Lower Onion Creek Campground, a different campground. No entry proposed."
     }
    },
-   "basis": "BLM-operated OSM listing with the same name as a Codex-directed disputed entry"
+   "basis": "BLM-operated OSM listing with the same name as a Codex-directed disputed entry",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "usfs:6478": {
    "state": "map_point",
@@ -902,7 +904,9 @@
      "disposition": "proposed",
      "note": "The other OSM record of the same campground."
     }
-   }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:12015917669": {
    "state": "map_point",
@@ -929,7 +933,9 @@
      "disposition": "independent",
      "note": "Ridgeville Island Boat-In Campground (host of usfs:6496), 1,573 m away: a separate campground. Its own name says boat-in; listed as a candidate in the geographic anomaly report, not restricted here."
     }
-   }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:11006503589": {
    "state": "disputed",
@@ -946,6 +952,129 @@
     "usfs:39602": {
      "disposition": "member",
      "note": "The restricted listing it may duplicate."
+    }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "usfs:72261": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: boat-in only tent sites on Kingfisher Island in Flaming Gorge Reservoir.",
+   "evidence": [
+    "Forest Service record usfs:72261 description: \"This campground has 8 boat-in only tent camping sites on the east shore of Kingfisher Island\"."
+   ],
+   "access": "boat_only",
+   "source": "https://www.fs.usda.gov/recarea/ashley/recarea/?recid=72261 (data/sources/usfs.json)",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's second audit, 2026-12-17: map-only restriction approved from the agency record."
+  },
+  "usfs:14839": {
+   "state": "map_point",
+   "reason": "Walk-in only. Forest Service: a primitive walk-in campground with no vehicles.",
+   "evidence": [
+    "Forest Service record usfs:14839 description: \"Primitive walk-in campground, no vehicles.\" Within walking distance of Lake Alpine."
+   ],
+   "access": "walk_in",
+   "source": "https://www.fs.usda.gov/recarea/stanislaus/recarea/?recid=14839 (data/sources/usfs.json)",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's second audit, 2026-12-17: map-only restriction approved from the agency record.",
+   "related": {
+    "osm:node:3608364006": {
+     "disposition": "proposed",
+     "note": "Backpackers Campground, OpenStreetMap, 26 m away, name only. Withholding proposed as the same walk-in campground."
+    },
+    "ridb:274314": {
+     "disposition": "independent",
+     "note": "(LAKE ALPINE) SILVER VALLEY CAMPGROUND, Recreation.gov, 386 m away: a separate drive-in campground. No entry proposed."
+    },
+    "osm:node:4057455844": {
+     "disposition": "independent",
+     "note": "Silver Valley Campground, OpenStreetMap, 250 m away: the drive-in campground. No entry proposed."
+    },
+    "osm:node:4057455492": {
+     "disposition": "independent",
+     "note": "Pine Marten Campground, OpenStreetMap, 150 m away: a separate campground. No entry proposed."
+    },
+    "osm:way:618833897": {
+     "disposition": "independent",
+     "note": "Lake Alpine Campground, OpenStreetMap, 1,579 m away: a separate campground. No entry proposed."
+    }
+   }
+  },
+  "osm:node:3608364006": {
+   "state": "map_point",
+   "reason": "Walk-in only. Forest Service: Backpacker's Walk-In is a primitive walk-in campground with no vehicles.",
+   "evidence": [
+    "OSM node 3608364006: name Backpackers Campground, tourism camp_site, no other tags.",
+    "26 m from usfs:14839 Backpacker's Walk-In Campground, whose record says \"Primitive walk-in campground, no vehicles.\""
+   ],
+   "basis": "name and 26 m from a verified walk-in listing; identity review",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/3608364006",
+   "related": {
+    "usfs:14839": {
+     "disposition": "member",
+     "note": "The verified walk-in listing it duplicates."
+    },
+    "ridb:274314": {
+     "disposition": "independent",
+     "note": "A separate campground near Lake Alpine; see usfs:14839."
+    },
+    "osm:node:4057455844": {
+     "disposition": "independent",
+     "note": "A separate campground near Lake Alpine; see usfs:14839."
+    },
+    "osm:node:4057455492": {
+     "disposition": "independent",
+     "note": "A separate campground near Lake Alpine; see usfs:14839."
+    },
+    "osm:way:618833897": {
+     "disposition": "independent",
+     "note": "A separate campground near Lake Alpine; see usfs:14839."
+    }
+   }
+  },
+  "usfs:41728": {
+   "state": "disputed",
+   "reason": "Access under review: the Forest Service says it is hike-in only while Blue Ridge Road is closed, and the road beyond Lupine is severely overgrown.",
+   "evidence": [
+    "Forest Service record usfs:41728 description: \"hike-in only from early-November to late-April through June due to seasonal closures of Blue Ridge Road (Forest Service Road 3N06)\" and \"the road between Lupine and Cabin Flat is severely overgrown and very hard to follow\". Hike-in from Lupine Campground, 3 miles."
+   ],
+   "source": "https://www.fs.usda.gov/recarea/angeles/recarea/?recid=41728 (data/sources/usfs.json)",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex, 2026-12-17: keep Cabin Flat from receiving direct vehicle routing until current access is verified.",
+   "related": {
+    "osm:node:4225912097": {
+     "disposition": "proposed",
+     "note": "Cabin Flat, OpenStreetMap, 50 m away, name only. The same campground; withholding proposed so it cannot carry a direct vehicle route."
+    }
+   }
+  },
+  "osm:node:4225912097": {
+   "state": "disputed",
+   "reason": "Access under review: the Forest Service says Cabin Flat is hike-in only while Blue Ridge Road is closed, and the road beyond Lupine is severely overgrown.",
+   "evidence": [
+    "OSM node 4225912097: name Cabin Flat, tourism camp_site, no other tags.",
+    "50 m from usfs:41728 Cabin Flat Campground (Hike-in Campground), withheld at Codex's direction until current access is verified."
+   ],
+   "basis": "name and 50 m from a withheld listing; identity review",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/4225912097",
+   "related": {
+    "usfs:41728": {
+     "disposition": "member",
+     "note": "The withheld Forest Service listing it duplicates."
     }
    }
   }
