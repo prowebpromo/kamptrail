@@ -1,0 +1,1087 @@
+{
+ "version": 1,
+ "description": "Reviewed destination ledger for 2.62.0 (docs/DESIGN_2.62.0_DESTINATIONS.md). Claude proposes entries with evidence. Only entries Codex has verified (verified_by and verified_at set) are published to data/campsites/destinations.json. Every listing within the withholding distance of a restricted entry, or on its exact pin, must have its own entry or a related disposition (proposed, independent, investigation, member); the build stops otherwise.",
+ "entries": {
+  "usfs:36913": {
+   "state": "disputed",
+   "reason": "Location under review: the published pin is about 44 km from the Forest Service reference for Cascade River and is shared with Wilson Lake.",
+   "evidence": [
+    "Codex validation addendum 2026-12-16 (claude/kamptrail-post247-validation-addendum-2026-12-16.md): Cascade River usfs:36913 and Wilson Lake usfs:36965 share one index pin; their Forest Service references are about 44,191 m and 25 m from the common source point.",
+    "Index 2026-12-17: usfs:36913 and usfs:36965 both at 47.660324, -91.062733."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "related": {
+    "usfs:36965": {
+     "disposition": "independent",
+     "note": "Wilson Lake: its Forest Service reference is 25 m from the shared pin (Codex addendum 2026-12-16). No entry proposed."
+    }
+   },
+   "source": "claude/kamptrail-post247-validation-addendum-2026-12-16.md (Codex location comparison); data/campsites/search-index.json 2026-12-17"
+  },
+  "usfs:66330": {
+   "state": "disputed",
+   "reason": "Location under review: the published pin is about 23 km from the Forest Service reference for Devil Creek.",
+   "evidence": [
+    "Codex validation addendum 2026-12-16: Devil Creek usfs:66330 differs by 23,303 m from its keyed reference. Devil's Corkscrew usfs:66336 is about 42 m from the shared source geometry.",
+    "Index 2026-12-17: usfs:66330 at 48.110547, -113.696133."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "source": "claude/kamptrail-post247-validation-addendum-2026-12-16.md (Codex location comparison); data/campsites/search-index.json 2026-12-17",
+   "related": {
+    "osm:way:310874875": {
+     "disposition": "independent",
+     "note": "Devil's Corkscrew (host of usfs:66336 and ridb:239284), 49 m away. Codex addendum 2026-12-16: usfs:66336 is about 42 m from the shared source geometry. A separate campground. No entry proposed."
+    }
+   }
+  },
+  "usfs:13388": {
+   "state": "disputed",
+   "reason": "Location under review: the published pin is about 15 km from the Forest Service reference for Red Bridge.",
+   "evidence": [
+    "Codex validation addendum 2026-12-16: Red Bridge usfs:13388 differs by 15,301 m. Brady's Camp and Long Point Group in the same cluster are preserved.",
+    "Index 2026-12-17: usfs:13388 at 39.992688, -120.80396."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "source": "claude/kamptrail-post247-validation-addendum-2026-12-16.md (Codex location comparison); data/campsites/search-index.json 2026-12-17",
+   "related": {
+    "usfs:13394": {
+     "disposition": "proposed",
+     "note": "Brady's Camp shares Red Bridge's exact pin. Identity preserved. Its own arrival point is unchecked, so a withholding entry is proposed."
+    },
+    "usfs:11236": {
+     "disposition": "proposed",
+     "note": "Long Point Group shares Red Bridge's exact pin. Identity preserved. Its own arrival point is unchecked, so a withholding entry is proposed."
+    }
+   }
+  },
+  "ridb:247012": {
+   "state": "disputed",
+   "reason": "Location under review: the published pin is about 2.7 km from the Forest Service site record for Wood Camp, which a third-party listing supports.",
+   "evidence": [
+    "Recomputed 2026-12-17 against the merged host. Wood Camp usfs:9835 merged into ridb:247012 in 2.60.4. Host pin 41.773639, -111.654881.",
+    "Recreation.gov facility 247012 (export 2026-12-16) and the Forest Service recreation-area record usfs:9835 agree with the host pin (1 m apart).",
+    "Forest Service INFRA site 5149.003441 (data/sources/usfs-infra-keys.json, key for recreation area 9835) is at 41.7968, -111.6447, 2,710 m from the host pin, and names Recreation.gov listing 10049551, not facility 247012.",
+    "Campendium lists Wood Camp at GPS 41.797, -111.644 (https://www.campendium.com/wood-camp), matching the INFRA site point.",
+    "Descriptions place it on the Logan River beside the Jardine Juniper Trail (https://thedyrt.com/camping/wyoming/utah-wood-camp)."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "note": "No pin is moved. If Codex confirms the INFRA point, a later reviewed 'arrival' entry can carry it.",
+   "source": "RIDB export 2026-12-16 Facilities_API_v1.csv facility 247012; data/sources/usfs-infra-keys.json site 5149.003441; https://www.campendium.com/wood-camp; https://www.recreation.gov/camping/campgrounds/10049551",
+   "related": {
+    "ridb:247316": {
+     "disposition": "investigation",
+     "note": "Preston Valley (host of usfs:9598) sits exactly on Wood Camp's host pin; its Forest Service reference agrees with that point. Covered by the separate Wood Camp / Preston Valley / Recreation.gov 10049551 investigation. Identities and coordinates preserved."
+    },
+    "osm:way:1073135441": {
+     "disposition": "proposed",
+     "note": "Wood Camp, OpenStreetMap, 2,769 m from the host. Its own website tag is Recreation.gov 10049551 (Wood Camp Campground (UT)), and it sits about 60 m from the Forest Service site record for Wood Camp. Covered by the Wood Camp investigation. Withholding proposed until that review decides which point is Wood Camp."
+    }
+   }
+  },
+  "ridb:234055": {
+   "state": "disputed",
+   "reason": "Arrival under review: the reachable entrance on the common access road is not yet verified.",
+   "evidence": [
+    "Codex validation addendum 2026-12-16: keep Stevens Creek pending. The US 50 junction is a turn reference. Loop C branches before the A/B junction. Verify actual arrival on the common access road before enabling a destination.",
+    "OSM way 369742932 (Stevens Creek Campground) is 642 m from facility 234055 and stays a separate listing (Tier 2 pending)."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "source": "claude/kamptrail-post247-validation-addendum-2026-12-16.md (Stevens Creek arrival); docs/identity/tier2-decisions.json (osm:way:369742932 pending)",
+   "related": {
+    "osm:way:369742932": {
+     "disposition": "proposed",
+     "note": "Stevens Creek Campground, OpenStreetMap, 642 m from the host. Same name and operator, a second position for the same campground. Withholding proposed while arrival is under review."
+    },
+    "osm:way:370746051": {
+     "disposition": "independent",
+     "note": "Gunnison Lakeside RV Park & Cabins, 611 m away. A different, named business. No entry proposed."
+    }
+   }
+  },
+  "ridb:233263": {
+   "state": "map_point",
+   "reason": "Boat-in only. Recreation.gov: all sites are only reachable by boat.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16, Facilities_API_v1.csv, FacilityDescription and FacilityDirections: \"All sites are only reachable by boat.\" \"Bartoo Island can only be access by boat.\""
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "related": {
+    "usfs:6773": {
+     "disposition": "proposed",
+     "note": "Bartoo Island Group Site, Forest Service, 1,267 m away. Its own record says the site is only reachable by boat."
+    }
+   },
+   "source": "RIDB export 2026-12-16 Facilities_API_v1.csv facility 233263 (FacilityDescription, FacilityDirections); https://www.recreation.gov/camping/campgrounds/233263"
+  },
+  "ridb:233264": {
+   "state": "map_point",
+   "reason": "Boat-in only. Recreation.gov: all sites are only reachable by boat.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16, Facilities_API_v1.csv, FacilityDescription and FacilityDirections: \"All sites are only reachable by boat.\" \"Kalispell Island can only be accessed by boat.\""
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "related": {
+    "usfs:6772": {
+     "disposition": "proposed",
+     "note": "Kalispell Island Group Site and other Campgrounds, Forest Service, 570 m away. Its own record says the island is reached only by boat."
+    },
+    "osm:node:13036664412": {
+     "disposition": "proposed",
+     "note": "Cottonwood Campsites, OpenStreetMap. Its own website tag is the Forest Service Kalispell Island page, which lists Cottonwood as an island campground reached only by boat."
+    },
+    "osm:node:13036664414": {
+     "disposition": "proposed",
+     "note": "Kalispell Vista Campsites, OpenStreetMap. Its own website tag is the Forest Service Kalispell Island page, which lists Kalispell Vista as an island campground reached only by boat."
+    },
+    "osm:node:5724167562": {
+     "disposition": "proposed",
+     "note": "North Cove Campsites, OpenStreetMap. Its own website tag is the Forest Service Kalispell Island page, which lists North Cove as an island campground reached only by boat."
+    },
+    "osm:node:13036664408": {
+     "disposition": "proposed",
+     "note": "Peninsula Campsites, OpenStreetMap. Its own website tag is the Forest Service Kalispell Island page, which lists Peninsula as an island campground reached only by boat."
+    },
+    "osm:node:5724167558": {
+     "disposition": "proposed",
+     "note": "Rocky Point Campsites, OpenStreetMap. Its own website tag is the Forest Service Kalispell Island page, which lists Rocky Point as an island campground reached only by boat."
+    },
+    "osm:node:5724167560": {
+     "disposition": "proposed",
+     "note": "Schneider Campsites, OpenStreetMap. Its own website tag is the Forest Service Kalispell Island page, which lists Schneider as an island campground reached only by boat."
+    },
+    "osm:node:13036664411": {
+     "disposition": "proposed",
+     "note": "Selkirk Campsites, OpenStreetMap. Its own website tag is the Forest Service Kalispell Island page, which lists Selkirk as an island campground reached only by boat."
+    },
+    "osm:node:13036664413": {
+     "disposition": "proposed",
+     "note": "Shady Campsites, OpenStreetMap. Its own website tag is the Forest Service Kalispell Island page, which lists Shady as an island campground reached only by boat."
+    },
+    "osm:node:5724167561": {
+     "disposition": "proposed",
+     "note": "Silver Campsites, OpenStreetMap. Its own website tag is the Forest Service Kalispell Island page, which lists Silver as an island campground reached only by boat."
+    },
+    "osm:node:13036664410": {
+     "disposition": "proposed",
+     "note": "Silver Cove Campsites, OpenStreetMap. Its own website tag is the Forest Service Kalispell Island page, which lists Silver Cove as an island campground reached only by boat."
+    },
+    "osm:node:5724167568": {
+     "disposition": "proposed",
+     "note": "Three Pines Campsites, OpenStreetMap. Its own website tag is the Forest Service Kalispell Island page, which lists Three Pines as an island campground reached only by boat."
+    },
+    "osm:node:13036664409": {
+     "disposition": "proposed",
+     "note": "West Shores Campsites, OpenStreetMap. Its own website tag is the Forest Service Kalispell Island page, which lists West Shores as an island campground reached only by boat."
+    }
+   },
+   "source": "RIDB export 2026-12-16 Facilities_API_v1.csv facility 233264 (FacilityDescription, FacilityDirections); https://www.recreation.gov/camping/campgrounds/233264"
+  },
+  "ridb:231906": {
+   "state": "map_point",
+   "reason": "Boat-in or hike-in only. Recreation.gov: the campground is 2 miles from the nearest road.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16, Facilities_API_v1.csv, FacilityDescription and FacilityDirections: \"2 miles from the nearest road\" and \"only accessible to visitors who boat or hike-in\". Hikers use the Hideout/Carter Creek Trailhead."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "source": "RIDB export 2026-12-16 Facilities_API_v1.csv facility 231906 (FacilityDescription, FacilityDirections); https://www.recreation.gov/camping/campgrounds/231906",
+   "related": {
+    "usfs:72187": {
+     "disposition": "proposed",
+     "note": "Hideout Boat-In Campground, Forest Service, 96 m from this host. Its own record says it is only accessible by boat or hike-in."
+    },
+    "osm:way:225260682": {
+     "disposition": "proposed",
+     "note": "Hideout Campground, OpenStreetMap, 140 m from this host and 107 m from usfs:72187. Its own record has no access or identity evidence."
+    }
+   }
+  },
+  "ridb:233995": {
+   "state": "map_point",
+   "reason": "Boat-in only. Recreation.gov: Jarvies Canyon is only accessed by boat.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16, Facilities_API_v1.csv, FacilityDescription and FacilityDirections: Jarvies Canyon \"is only accessed by boat\". Nearest ramp: Cedar Springs Marina."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "related": {
+    "usfs:72189": {
+     "disposition": "proposed",
+     "note": "Jarvies Canyon Boat-In Campground, Forest Service, 81 m from this host. Its own record says campers must boat in."
+    },
+    "osm:node:2344691858": {
+     "disposition": "proposed",
+     "note": "Jarvies Canyon Campground, OpenStreetMap, 82 m from this host and 6 m from usfs:72189. Its own record has no access evidence."
+    }
+   },
+   "source": "RIDB export 2026-12-16 Facilities_API_v1.csv facility 233995 (FacilityDescription, FacilityDirections); https://www.recreation.gov/camping/campgrounds/233995"
+  },
+  "ridb:233996": {
+   "state": "map_point",
+   "reason": "Boat-in only. Recreation.gov: campers must boat in.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16, Facilities_API_v1.csv, FacilityDescription and FacilityDirections: \"Campers must boat-in to the facility\". Jarvies Canyon \"is only accessed by boat\"."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "source": "RIDB export 2026-12-16 Facilities_API_v1.csv facility 233996 (FacilityDescription, FacilityDirections); https://www.recreation.gov/camping/campgrounds/233996",
+   "related": {
+    "usfs:72189": {
+     "disposition": "proposed",
+     "note": "Also within one mile of ridb:233995; see that entry."
+    },
+    "osm:node:2344691858": {
+     "disposition": "proposed",
+     "note": "Also within one mile of ridb:233995; see that entry."
+    }
+   }
+  },
+  "ridb:233993": {
+   "state": "map_point",
+   "reason": "Hike-in only. Recreation.gov: reached by a 2.5-mile hike.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16, Facilities_API_v1.csv, FacilityDescription and FacilityDirections: \"This campground is Hike In only.\" Reached \"by a 2.5-mile hike\"."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "related": {
+    "usfs:26273": {
+     "disposition": "member",
+     "note": "Member of ridb:233993, so the entry applies to it."
+    },
+    "osm:node:4958504258": {
+     "disposition": "proposed",
+     "note": "Fisherman's Group Camp, OpenStreetMap, 23 m away. Its own website tag names the Fisherman's Group reservation listing. Its own record has no access evidence."
+    }
+   },
+   "source": "RIDB export 2026-12-16 Facilities_API_v1.csv facility 233993 (FacilityDescription, FacilityDirections); https://www.recreation.gov/camping/campgrounds/233993"
+  },
+  "usfs:13394": {
+   "state": "disputed",
+   "reason": "Location under review: this pin is shared with Red Bridge, whose pin is about 15 km from its Forest Service reference.",
+   "evidence": [
+    "Shared-pin table 2026-12-16 PIN-02: Red Bridge usfs:13388, Brady's Camp usfs:13394 and Long Point Group usfs:11236 at 39.992688, -120.80396. No agency reference distance recorded for Brady's Camp.",
+    "Codex addendum 2026-12-16: preserve Brady's Camp and Long Point Group as records."
+   ],
+   "basis": "shared exact pin with a verified disputed listing",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "claude/kamptrail-post247-shared-pins-2026-12-16.csv PIN-02",
+   "related": {
+    "osm:way:1059628477": {
+     "disposition": "investigation",
+     "note": "Brady's Camp, OpenStreetMap, 5,684 m from the shared pin, with no other tags. A possible second position for Brady's Camp. Record for the Red Bridge cluster review; no entry proposed."
+    },
+    "osm:node:2330847223": {
+     "disposition": "investigation",
+     "note": "Long Point Group Campground, OpenStreetMap, 28,195 m from the shared pin. See the Red Bridge cluster investigation."
+    }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "usfs:11236": {
+   "state": "disputed",
+   "reason": "Location under review: this pin is shared with Red Bridge, whose pin is about 15 km from its Forest Service reference.",
+   "evidence": [
+    "Shared-pin table 2026-12-16 PIN-02, as for usfs:13394. No agency reference distance recorded for Long Point Group."
+   ],
+   "basis": "shared exact pin with a verified disputed listing",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "claude/kamptrail-post247-shared-pins-2026-12-16.csv PIN-02",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "related": {
+    "osm:node:2330847223": {
+     "disposition": "investigation",
+     "note": "Long Point Group Campground, OpenStreetMap, operator USFS, group_only yes, at 40.1784514, -120.578378: 28,195 m from this shared pin (Codex: 28.2 km). Beside Long Point Campground usfs:11234 (13 m) and ridb:232914 (14 m) at Antelope Lake. Part of the Red Bridge cluster investigation."
+    }
+   }
+  },
+  "osm:way:369742932": {
+   "state": "disputed",
+   "reason": "Arrival under review: the reachable entrance on the common access road is not yet verified.",
+   "evidence": [
+    "OSM way 369742932: name Stevens Creek Campground, operator National Parks Service, 642 m from ridb:234055.",
+    "Codex addendum 2026-12-16: keep Stevens Creek pending."
+   ],
+   "basis": "same name and operator as a verified disputed listing",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/way/369742932",
+   "related": {
+    "osm:way:370746051": {
+     "disposition": "independent",
+     "note": "Gunnison Lakeside RV Park & Cabins, 947 m away. A different, named business. No entry proposed."
+    }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "usfs:6773": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: the group site is only reachable by boat.",
+   "evidence": [
+    "Forest Service record usfs:6773 description: Bartoo Island Group Site \"is a rustic group camping area on Bartoo Island, only reachable by boat\"."
+   ],
+   "basis": "own record",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/ipnf/recarea/?recid=6773",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "usfs:6772": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: the island is reached only by boat.",
+   "evidence": [
+    "Forest Service record usfs:6772 description: Kalispell Island \"reached only by boat\"; lists West Shores, Peninsula, Schneider, Silver, Silver Cove, Selkirk, Three Pines, Cottonwood, Rocky Point, North Cove, Shady and Kalispell Vista as island campgrounds."
+   ],
+   "basis": "own record",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/ipnf/recarea/?recid=6772",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:13036664412": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: Kalispell Island is reached only by boat.",
+   "evidence": [
+    "OSM osm:node:13036664412: name Cottonwood Campsites, operator Idaho Panhandle National Forests, website https://www.fs.usda.gov/r01/idahopanhandle/recreation/kalispell-island-group-site-and-other-campgrounds.",
+    "That page's record (usfs:6772) lists Cottonwood as an island campground and says the island is reached only by boat."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/13036664412",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:13036664414": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: Kalispell Island is reached only by boat.",
+   "evidence": [
+    "OSM osm:node:13036664414: name Kalispell Vista Campsites, operator Idaho Panhandle National Forests, website https://www.fs.usda.gov/r01/idahopanhandle/recreation/kalispell-island-group-site-and-other-campgrounds.",
+    "That page's record (usfs:6772) lists Kalispell Vista as an island campground and says the island is reached only by boat."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/13036664414",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:5724167562": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: Kalispell Island is reached only by boat.",
+   "evidence": [
+    "OSM osm:node:5724167562: name North Cove Campsites, operator Idaho Panhandle National Forests, website https://www.fs.usda.gov/r01/idahopanhandle/recreation/kalispell-island-group-site-and-other-campgrounds.",
+    "That page's record (usfs:6772) lists North Cove as an island campground and says the island is reached only by boat."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/5724167562",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:13036664408": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: Kalispell Island is reached only by boat.",
+   "evidence": [
+    "OSM osm:node:13036664408: name Peninsula Campsites, operator Idaho Panhandle National Forests, website https://www.fs.usda.gov/r01/idahopanhandle/recreation/kalispell-island-group-site-and-other-campgrounds.",
+    "That page's record (usfs:6772) lists Peninsula as an island campground and says the island is reached only by boat."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/13036664408",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:5724167558": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: Kalispell Island is reached only by boat.",
+   "evidence": [
+    "OSM osm:node:5724167558: name Rocky Point Campsites, operator Idaho Panhandle National Forests, website https://www.fs.usda.gov/r01/idahopanhandle/recreation/kalispell-island-group-site-and-other-campgrounds.",
+    "That page's record (usfs:6772) lists Rocky Point as an island campground and says the island is reached only by boat."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/5724167558",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:5724167560": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: Kalispell Island is reached only by boat.",
+   "evidence": [
+    "OSM osm:node:5724167560: name Schneider Campsites, operator Idaho Panhandle National Forests, website https://www.fs.usda.gov/r01/idahopanhandle/recreation/kalispell-island-group-site-and-other-campgrounds.",
+    "That page's record (usfs:6772) lists Schneider as an island campground and says the island is reached only by boat."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/5724167560",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:13036664411": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: Kalispell Island is reached only by boat.",
+   "evidence": [
+    "OSM osm:node:13036664411: name Selkirk Campsites, operator Idaho Panhandle National Forests, website https://www.fs.usda.gov/r01/idahopanhandle/recreation/kalispell-island-group-site-and-other-campgrounds.",
+    "That page's record (usfs:6772) lists Selkirk as an island campground and says the island is reached only by boat."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/13036664411",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:13036664413": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: Kalispell Island is reached only by boat.",
+   "evidence": [
+    "OSM osm:node:13036664413: name Shady Campsites, operator Idaho Panhandle National Forests, website https://www.fs.usda.gov/r01/idahopanhandle/recreation/kalispell-island-group-site-and-other-campgrounds.",
+    "That page's record (usfs:6772) lists Shady as an island campground and says the island is reached only by boat."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/13036664413",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:5724167561": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: Kalispell Island is reached only by boat.",
+   "evidence": [
+    "OSM osm:node:5724167561: name Silver Campsites, operator Idaho Panhandle National Forests, website https://www.fs.usda.gov/r01/idahopanhandle/recreation/kalispell-island-group-site-and-other-campgrounds.",
+    "That page's record (usfs:6772) lists Silver as an island campground and says the island is reached only by boat."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/5724167561",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:13036664410": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: Kalispell Island is reached only by boat.",
+   "evidence": [
+    "OSM osm:node:13036664410: name Silver Cove Campsites, operator Idaho Panhandle National Forests, website https://www.fs.usda.gov/r01/idahopanhandle/recreation/kalispell-island-group-site-and-other-campgrounds.",
+    "That page's record (usfs:6772) lists Silver Cove as an island campground and says the island is reached only by boat."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/13036664410",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:5724167568": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: Kalispell Island is reached only by boat.",
+   "evidence": [
+    "OSM osm:node:5724167568: name Three Pines Campsites, operator Idaho Panhandle National Forests, website https://www.fs.usda.gov/r01/idahopanhandle/recreation/kalispell-island-group-site-and-other-campgrounds.",
+    "That page's record (usfs:6772) lists Three Pines as an island campground and says the island is reached only by boat."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/5724167568",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:13036664409": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: Kalispell Island is reached only by boat.",
+   "evidence": [
+    "OSM osm:node:13036664409: name West Shores Campsites, operator Idaho Panhandle National Forests, website https://www.fs.usda.gov/r01/idahopanhandle/recreation/kalispell-island-group-site-and-other-campgrounds.",
+    "That page's record (usfs:6772) lists West Shores as an island campground and says the island is reached only by boat."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/13036664409",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "usfs:72187": {
+   "state": "map_point",
+   "reason": "Boat-in or hike-in only. Forest Service: the campground is 2 miles from the nearest road.",
+   "evidence": [
+    "Forest Service record usfs:72187 description: \"2 miles from the nearest road\"; \"only accessible to visitors who boat or hike-in\"."
+   ],
+   "basis": "own record",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/ashley/recarea/?recid=72187",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:way:225260682": {
+   "state": "disputed",
+   "reason": "Location under review: this map listing may be the boat-in Hideout Canyon campground.",
+   "evidence": [
+    "OSM way 225260682: name Hideout Campground, tourism camp_site, no operator, access or website tags.",
+    "Distances between index pins, which equal the agency GeoJSON points (reconciled 2026-12-17 with Codex): 107 m from usfs:72187 (Hideout Boat-In), 140 m from ridb:231906. Both boat or hike-in only. The earlier '96 m from usfs:72187' was the ridb:231906 to usfs:72187 distance, misattributed."
+   ],
+   "basis": "name and proximity only; identity review",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/way/225260682",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "usfs:72189": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: campers must boat in.",
+   "evidence": [
+    "Forest Service record usfs:72189 description: \"Campers must boat-in to the facility\"; nearest ramps at Cedar Springs and Mustang Ridge."
+   ],
+   "basis": "own record",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/ashley/recarea/?recid=72189",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:2344691858": {
+   "state": "disputed",
+   "reason": "Location under review: this map listing may be the boat-in Jarvies Canyon campground.",
+   "evidence": [
+    "OSM node 2344691858: name Jarvies Canyon Campground, operator USFS, no access or website tags.",
+    "Distances between index pins, which equal the agency GeoJSON points (reconciled 2026-12-17 with Codex): 6 m from usfs:72189 (Jarvies Canyon Boat-In), 82 m from ridb:233995, 305 m from ridb:233996. Both boat-in only. The earlier '81 m from usfs:72189' was the ridb:233995 to usfs:72189 distance, misattributed."
+   ],
+   "basis": "name and proximity only; identity review",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/2344691858",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:4958504258": {
+   "state": "map_point",
+   "reason": "Hike-in only. Recreation.gov: reached by a 2.5-mile hike.",
+   "evidence": [
+    "OSM node 4958504258: name Fisherman's Group Camp, website https://www.reserveamerica.com/camping/fishermans-group/r/campgroundDetails.do?contractCode=NRSO&parkId=73950.",
+    "Recreation.gov facility 233993 FISHERMANS GROUP: \"This campground is Hike In only\", 23 m away. Identity link needs verification."
+   ],
+   "basis": "own record names the reservation listing; identity needs verification",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/4958504258",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:way:1073135441": {
+   "state": "disputed",
+   "reason": "Location under review: Wood Camp has two published positions 2.7 km apart.",
+   "evidence": [
+    "OSM way 1073135441: name Wood Camp, operator US Forest Service, fee yes, website https://www.recreation.gov/camping/campgrounds/10049551, at 41.797364, -111.6447227.",
+    "Forest Service INFRA site 5149.003441 (Wood Camp, rec1stop 10049551) at 41.7968, -111.6447, about 60 m away.",
+    "Host ridb:247012 (Wood Camp, merged usfs:9835) at 41.773639, -111.654881, 2,769 m away, which is also the Preston Valley point. Recreation.gov 247012, 247316, 10048073 and 10049551 all publish 41.773639, -111.654881 (export 2026-12-16)."
+   ],
+   "basis": "own record names Recreation.gov 10049551; identity and location under investigation",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/way/1073135441; docs/destinations/investigations/wood-camp-preston-valley.md",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "ridb:255308": {
+   "state": "disputed",
+   "reason": "Location under review: the published pin is about 34 km from the Onion Creek road that the campground's own directions describe.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16 (Facilities_API_v1.csv): facility 255308 Upper Onion Creek Campground at 38.43353, -109.20704. Directions: from the Hwy 191 and Hwy 128 junction, drive east 22 miles along the Colorado River, turn left across from the Fisher Towers sign, 1.5 miles up the gravel road.",
+    "That road is near 38.72, -109.35, where OpenStreetMap maps Upper Onion Creek Camping Area (osm:way:778020775, operator BLM), 34,085 m from this pin."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.recreation.gov/camping/campgrounds/255308",
+   "related": {
+    "osm:way:778020775": {
+     "disposition": "proposed",
+     "note": "Upper Onion Creek Camping Area, OpenStreetMap, operator BLM, 34,085 m away near the road the directions describe. A second position for this campground. Withholding proposed while the location is reviewed."
+    }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of #254 at dde2bed, 2026-12-17: add a disputed restriction for this id."
+  },
+  "ridb:251835": {
+   "state": "disputed",
+   "reason": "Location under review: this pin is shared with Lower Onion Creek Group Sites, and the two sets of directions describe different places.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16 (Facilities_API_v1.csv): facility 251835 directions: Highway 128, turn right on the Onion Creek road between mile markers 21 and 22, about half a mile.",
+    "ridb:251835 Upper Onion Creek Group Site and ridb:255118 Lower Onion Creek Group Sites share 38.738289, -109.351769 in the export and in the index (PIN-38)."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.recreation.gov/camping/campgrounds/251835",
+   "related": {
+    "ridb:255118": {
+     "disposition": "member",
+     "note": "Shares this exact pin. Has its own verified entry."
+    },
+    "ridb:255307": {
+     "disposition": "independent",
+     "note": "Lower Onion Creek Campground, 643 m away. Its own directions (22 miles on Hwy 128, left, 1.5 miles of gravel) agree with its own point. No entry proposed."
+    },
+    "osm:way:778020774": {
+     "disposition": "independent",
+     "note": "Lower Onion Creek Camping Area, OpenStreetMap, operator BLM, 633 m away and about 10 m from ridb:255307: the campground, not the group sites. No entry proposed."
+    },
+    "osm:way:778020775": {
+     "disposition": "proposed",
+     "note": "Upper Onion Creek Camping Area, OpenStreetMap, operator BLM, 2,064 m away with the same name stem. Covered by the proposed entry under ridb:255308."
+    }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of #254 at dde2bed, 2026-12-17: add a disputed restriction for this id."
+  },
+  "ridb:255118": {
+   "state": "disputed",
+   "reason": "Location under review: this pin is shared with Upper Onion Creek Group Site, and the two sets of directions describe different places.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16 (Facilities_API_v1.csv): facility 255118 directions: 22 miles on Highway 128 to the Lower Onion Creek campground entrance, then 1.5 miles north on the gravel road; the sites are along the Colorado River.",
+    "ridb:251835 Upper Onion Creek Group Site and ridb:255118 Lower Onion Creek Group Sites share 38.738289, -109.351769 in the export and in the index (PIN-38)."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.recreation.gov/camping/campgrounds/255118",
+   "related": {
+    "ridb:251835": {
+     "disposition": "member",
+     "note": "Shares this exact pin. Has its own verified entry."
+    },
+    "ridb:255307": {
+     "disposition": "independent",
+     "note": "Lower Onion Creek Campground, 643 m away, its own directions agree with its own point. No entry proposed."
+    },
+    "osm:way:778020774": {
+     "disposition": "independent",
+     "note": "Lower Onion Creek Camping Area, OpenStreetMap, 633 m away, about 10 m from ridb:255307. No entry proposed."
+    },
+    "osm:way:778020775": {
+     "disposition": "proposed",
+     "note": "Upper Onion Creek Camping Area, 2,064 m away. Covered by the proposed entry under ridb:255308."
+    }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of #254 at dde2bed, 2026-12-17: add a disputed restriction for this id."
+  },
+  "osm:way:778020775": {
+   "state": "disputed",
+   "reason": "Location under review: Upper Onion Creek has two published positions 34 km apart.",
+   "evidence": [
+    "OSM way 778020775: name Upper Onion Creek Camping Area, operator BLM, tourism camp_site, at 38.7206884, -109.3442155.",
+    "Recreation.gov 255308 Upper Onion Creek Campground is pinned 34,085 m away; its directions describe the Onion Creek road near this way. The BLM equivalent of a Codex-directed disputed entry; identity proposed by Claude."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/way/778020775",
+   "related": {
+    "osm:way:778020774": {
+     "disposition": "independent",
+     "note": "Lower Onion Creek Camping Area, a different campground. No entry proposed."
+    },
+    "ridb:255307": {
+     "disposition": "independent",
+     "note": "Lower Onion Creek Campground, a different campground. No entry proposed."
+    }
+   },
+   "basis": "BLM-operated OSM listing with the same name as a Codex-directed disputed entry",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "usfs:6478": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: a boat access only facility.",
+   "evidence": [
+    "Forest Service record usfs:6478 description: \"This is a boat access only facility with 3 campsites.\"",
+    "usfs:6478 is a member of the published listing osm:node:8866470068 (identity merge), so the entry is published under osm:node:8866470068."
+   ],
+   "access": "boat_only",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=6478 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description."
+  },
+  "usfs:6488": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: a boat access only campground on Trinity Lake.",
+   "evidence": [
+    "Forest Service record usfs:6488 description: \"Mariners Roost is a boat access only campground located on the Stuart Fork Arm of Trinity Lake.\""
+   ],
+   "access": "boat_only",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=6488 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description.",
+   "related": {
+    "osm:node:8866395140": {
+     "disposition": "proposed",
+     "note": "Mariners Roost Boat-In Campground, OpenStreetMap, 958 m away. Its own website tag is the Forest Service page for recid 6488, which says boat access only."
+    },
+    "osm:node:12015917669": {
+     "disposition": "proposed",
+     "note": "Miners Roost Boat-in Campground, OpenStreetMap, 96 m away. Its own website tag is the Forest Service page for recid 6488."
+    }
+   }
+  },
+  "usfs:38802": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: one of three boat-in campgrounds on Cultus Lake, reached from the Cultus Lake Day Use ramp.",
+   "evidence": [
+    "Forest Service record usfs:38802 description: boat-in campground users launch at the Cultus Lake Day Use boat ramp and park in the designated boat-in camping lot inside Cultus Lake Campground. The Little Cove record (usfs:38904) names the three boat-in only campgrounds on the north side of Cultus Lake.",
+    "usfs:38802 is a member of the published listing osm:node:6936039497 (identity merge), so the entry is published under osm:node:6936039497."
+   ],
+   "access": "boat_only",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=38802 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description."
+  },
+  "usfs:38904": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: one of three boat-in only campgrounds on Cultus Lake.",
+   "evidence": [
+    "Forest Service record usfs:38904 description: \"Little Cove is one of the three boat-in only campgrounds on the north side of Cultus Lake.\"",
+    "usfs:38904 is a member of the published listing osm:node:6936039420 (identity merge), so the entry is published under osm:node:6936039420."
+   ],
+   "access": "boat_only",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=38904 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description.",
+   "related": {
+    "osm:way:740850295": {
+     "disposition": "independent",
+     "note": "Cultus Lake Campground, the drive-in campground (its website tag is recid 38836) that holds the boat-in parking lot, 1,313 m away. No entry proposed."
+    }
+   }
+  },
+  "usfs:39028": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: a boat-in only campground on Cultus Lake.",
+   "evidence": [
+    "Forest Service record usfs:39028 description: \"West Cultus Boat-In is a boat-in only campground on the west side of Cultus Lake.\"",
+    "usfs:39028 is a member of the published listing osm:node:6936039419 (identity merge), so the entry is published under osm:node:6936039419."
+   ],
+   "access": "boat_only",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=39028 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description."
+  },
+  "usfs:39338": {
+   "state": "map_point",
+   "reason": "Boat or walk-in. Forest Service: entered by boat or a half-mile walk from the Claylick Boat Ramp parking lot.",
+   "evidence": [
+    "Forest Service record usfs:39338 description: \"The campground must be entered by boat or by walking in from the nearby Claylick Boat Ramp parking lot. The walk is approximately 1/2-mile.\"",
+    "usfs:39338 is a member of the published listing osm:node:8903530476 (identity merge), so the entry is published under osm:node:8903530476."
+   ],
+   "access": "boat_or_trail",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=39338 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description."
+  },
+  "usfs:39580": {
+   "state": "map_point",
+   "reason": "Boat or trail. Forest Service: reached by boat from Laurel River Lake or by trail from Grove Drive-In Campground.",
+   "evidence": [
+    "Forest Service record usfs:39580 description: \"Grove Boat-In Campground is accessible by boat from Laurel River Lake or by trail from Grove Drive-In Campground.\"",
+    "usfs:39580 is a member of the published listing osm:way:1414640761 (identity merge), so the entry is published under osm:way:1414640761."
+   ],
+   "access": "boat_or_trail",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=39580 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description.",
+   "related": {
+    "ridb:232258": {
+     "disposition": "independent",
+     "note": "GROVE, Recreation.gov, 1,284 m away: the drive-in campground on the ridge above Laurel River Lake. No entry proposed."
+    },
+    "usfs:39576": {
+     "disposition": "independent",
+     "note": "Grove Drive-in Campground, Forest Service, 1,390 m away: the trail start for the boat-in sites. No entry proposed."
+    }
+   }
+  },
+  "usfs:39602": {
+   "state": "map_point",
+   "reason": "Boat or trail. Forest Service: reached by boat or the 3-mile Cold Rock School Trail from near the Marsh Branch Boat Ramp.",
+   "evidence": [
+    "Forest Service record usfs:39602 description: \"The area is accessible by boat or by Cold Rock School Trail (3 miles) that begins near the Marsh Branch Boat Ramp.\""
+   ],
+   "access": "boat_or_trail",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=39602 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description.",
+   "related": {
+    "osm:node:11006503589": {
+     "disposition": "proposed",
+     "note": "White Oak Campground, OpenStreetMap, 397 m away, name only. Withholding proposed pending identity review."
+    }
+   }
+  },
+  "osm:node:8866395140": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: a boat access only campground on Trinity Lake.",
+   "evidence": [
+    "OSM osm:node:8866395140: name Mariners Roost Boat-In Campground, website https://www.fs.usda.gov/recarea/stnf/recarea/?recid=6488.",
+    "That page's record (usfs:6488) says Mariners Roost is a boat access only campground.",
+    "958 m from usfs:6488."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/8866395140",
+   "related": {
+    "usfs:6488": {
+     "disposition": "member",
+     "note": "The Forest Service listing this record links to."
+    },
+    "osm:node:12015917669": {
+     "disposition": "proposed",
+     "note": "The other OSM record of the same campground."
+    }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:12015917669": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: a boat access only campground on Trinity Lake.",
+   "evidence": [
+    "OSM osm:node:12015917669: name Miners Roost Boat-in Campground, website https://www.fs.usda.gov/recarea/stnf/recarea/?recid=6488.",
+    "That page's record (usfs:6488) says Mariners Roost is a boat access only campground.",
+    "96 m from usfs:6488."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/12015917669",
+   "related": {
+    "usfs:6488": {
+     "disposition": "member",
+     "note": "The Forest Service listing this record links to."
+    },
+    "osm:node:8866395140": {
+     "disposition": "proposed",
+     "note": "The other OSM record of the same campground."
+    },
+    "osm:node:8866395138": {
+     "disposition": "independent",
+     "note": "Ridgeville Island Boat-In Campground (host of usfs:6496), 1,573 m away: a separate campground. Its own name says boat-in; listed as a candidate in the geographic anomaly report, not restricted here."
+    }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "osm:node:11006503589": {
+   "state": "disputed",
+   "reason": "Location under review: this map listing may be White Oak Boat-In Campground, reached by boat or a 3-mile trail.",
+   "evidence": [
+    "OSM node 11006503589: name White Oak Campground, tourism camp_site, no operator, access or website tags.",
+    "397 m from usfs:39602 White Oak Boat-In Campground (boat or Cold Rock School Trail, 3 miles)."
+   ],
+   "basis": "name and proximity only; identity review",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/11006503589",
+   "related": {
+    "usfs:39602": {
+     "disposition": "member",
+     "note": "The restricted listing it may duplicate."
+    }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "usfs:72261": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: boat-in only tent sites on Kingfisher Island in Flaming Gorge Reservoir.",
+   "evidence": [
+    "Forest Service record usfs:72261 description: \"This campground has 8 boat-in only tent camping sites on the east shore of Kingfisher Island\"."
+   ],
+   "access": "boat_only",
+   "source": "https://www.fs.usda.gov/recarea/ashley/recarea/?recid=72261 (data/sources/usfs.json)",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's second audit, 2026-12-17: map-only restriction approved from the agency record."
+  },
+  "usfs:14839": {
+   "state": "map_point",
+   "reason": "Walk-in only. Forest Service: a primitive walk-in campground with no vehicles.",
+   "evidence": [
+    "Forest Service record usfs:14839 description: \"Primitive walk-in campground, no vehicles.\" Within walking distance of Lake Alpine."
+   ],
+   "access": "walk_in",
+   "source": "https://www.fs.usda.gov/recarea/stanislaus/recarea/?recid=14839 (data/sources/usfs.json)",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's second audit, 2026-12-17: map-only restriction approved from the agency record.",
+   "related": {
+    "osm:node:3608364006": {
+     "disposition": "proposed",
+     "note": "Backpackers Campground, OpenStreetMap, 26 m away, name only. Withholding proposed as the same walk-in campground."
+    },
+    "ridb:274314": {
+     "disposition": "independent",
+     "note": "(LAKE ALPINE) SILVER VALLEY CAMPGROUND, Recreation.gov, 386 m away: a separate drive-in campground. No entry proposed."
+    },
+    "osm:node:4057455844": {
+     "disposition": "independent",
+     "note": "Silver Valley Campground, OpenStreetMap, 250 m away: the drive-in campground. No entry proposed."
+    },
+    "osm:node:4057455492": {
+     "disposition": "independent",
+     "note": "Pine Marten Campground, OpenStreetMap, 150 m away: a separate campground. No entry proposed."
+    },
+    "osm:way:618833897": {
+     "disposition": "independent",
+     "note": "Lake Alpine Campground, OpenStreetMap, 1,579 m away: a separate campground. No entry proposed."
+    }
+   }
+  },
+  "osm:node:3608364006": {
+   "state": "map_point",
+   "reason": "Walk-in only. Forest Service: Backpacker's Walk-In is a primitive walk-in campground with no vehicles.",
+   "evidence": [
+    "OSM node 3608364006: name Backpackers Campground, tourism camp_site, no other tags.",
+    "26 m from usfs:14839 Backpacker's Walk-In Campground, whose record says \"Primitive walk-in campground, no vehicles.\""
+   ],
+   "basis": "name and 26 m from a verified walk-in listing; identity review",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/3608364006",
+   "related": {
+    "usfs:14839": {
+     "disposition": "member",
+     "note": "The verified walk-in listing it duplicates."
+    },
+    "ridb:274314": {
+     "disposition": "independent",
+     "note": "A separate campground near Lake Alpine; see usfs:14839."
+    },
+    "osm:node:4057455844": {
+     "disposition": "independent",
+     "note": "A separate campground near Lake Alpine; see usfs:14839."
+    },
+    "osm:node:4057455492": {
+     "disposition": "independent",
+     "note": "A separate campground near Lake Alpine; see usfs:14839."
+    },
+    "osm:way:618833897": {
+     "disposition": "independent",
+     "note": "A separate campground near Lake Alpine; see usfs:14839."
+    }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "usfs:41728": {
+   "state": "disputed",
+   "reason": "Access under review: the Forest Service says it is hike-in only while Blue Ridge Road is closed, and the road beyond Lupine is severely overgrown.",
+   "evidence": [
+    "Forest Service record usfs:41728 description: \"hike-in only from early-November to late-April through June due to seasonal closures of Blue Ridge Road (Forest Service Road 3N06)\" and \"the road between Lupine and Cabin Flat is severely overgrown and very hard to follow\". Hike-in from Lupine Campground, 3 miles."
+   ],
+   "source": "https://www.fs.usda.gov/recarea/angeles/recarea/?recid=41728 (data/sources/usfs.json)",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex, 2026-12-17: keep Cabin Flat from receiving direct vehicle routing until current access is verified.",
+   "related": {
+    "osm:node:4225912097": {
+     "disposition": "proposed",
+     "note": "Cabin Flat, OpenStreetMap, 50 m away, name only. The same campground; withholding proposed so it cannot carry a direct vehicle route."
+    }
+   }
+  },
+  "osm:node:4225912097": {
+   "state": "disputed",
+   "reason": "Access under review: the Forest Service says Cabin Flat is hike-in only while Blue Ridge Road is closed, and the road beyond Lupine is severely overgrown.",
+   "evidence": [
+    "OSM node 4225912097: name Cabin Flat, tourism camp_site, no other tags.",
+    "50 m from usfs:41728 Cabin Flat Campground (Hike-in Campground), withheld at Codex's direction until current access is verified."
+   ],
+   "basis": "name and 50 m from a withheld listing; identity review",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/4225912097",
+   "related": {
+    "usfs:41728": {
+     "disposition": "member",
+     "note": "The withheld Forest Service listing it duplicates."
+    }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  }
+ },
+ "verification": "Codex independently verified all 11 entries on 2026-12-17 (review relayed 08:52 ET). No coordinate changes authorized."
+}

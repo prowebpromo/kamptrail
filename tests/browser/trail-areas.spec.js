@@ -18,6 +18,17 @@ const camps = [
 const trail = {type: 'Feature', id: 11, properties: {objectid: 11, name: 'Mapped Ridge Trail', sourceoriginator: agency, trailtype: 'Terra Trail', hikerpedestrian: 'Y'},
   geometry: {type: 'LineString', coordinates: [[-119.576, 37.725], [-119.574, 37.725]]}};
 
+// 2.62.0: Trail-first drive times come from one table request per list (api/drive-times.php).
+function tableRoute(page, calls, {duration = 1500, distance = 16093, gaps = {}, status = 200} = {}) {
+  return page.route('**/api/drive-times.php', route => {
+    const body = route.request().postDataJSON();
+    calls.push(body);
+    if (status !== 200) return route.fulfill({status, json: {ok: false, table_unavailable: true}});
+    return route.fulfill({json: {ok: true, origin_gap_m: 5, calculated_at: new Date().toISOString(),
+      results: body.destinations.map(d => ({duration, distance, destination_gap_m: Object.hasOwn(gaps, d.join(',')) ? gaps[d.join(',')] : 12}))}});
+  });
+}
+
 async function openFixture(page, context, failed = false, features = camps, search = null) {
   const requests = [];
   page.on('request', req => {
@@ -96,16 +107,11 @@ test('trail areas report a failed source on screen without displaying empty summ
   await expect(panel.locator('.kt-trail-area-camp-name')).toHaveCount(0);
 });
 
-test('trail areas count named trails against the hiking days wanted, time a drive on request and offer the Topo map', async ({page, context}) => {
+test('trail areas count named trails against the hiking days wanted, time drives in one request and offer the Topo map', async ({page, context}) => {
   let routeCalls = 0;
-  await page.route('**/api/route.php', route => {
-    routeCalls++;
-    return route.fulfill({json: {route: {
-      calculated_at: new Date().toISOString(), distance: 16093, duration: 1500,
-      geometry: {type: 'LineString', coordinates: [[-119.575, 37.725], [-119.573, 37.726]]},
-      legs: [{distance: 16093, duration: 1500}], leg_ends: [1]
-    }}});
-  });
+  await page.route('**/api/route.php', route => { routeCalls++; return route.abort(); });
+  const tables = [];
+  await tableRoute(page, tables);
   const {toggle} = await openFixture(page, context);
   await toggleLayer(page, toggle, false);
   const panel = page.locator('.kt-trail-areas');
@@ -118,29 +124,32 @@ test('trail areas count named trails against the hiking days wanted, time a driv
   await expect(chosen.locator('.kt-trail-named')).toHaveText('1 named trail');
   await chosen.click();
   await expect(panel.locator('.kt-trail-area-radius option')).toHaveText(['2 miles', '5 miles', '10 miles', '15 miles', '25 miles']);
+  // The destination is named once, above the list, with the passenger-car and listed-location wording.
+  await expect(panel.locator('.kt-trail-area-drive-target')).toHaveText('Drive times go to the center of this cell. No listed trailhead is used.');
+  await expect(panel.locator('.kt-trail-area-drive-note')).toContainText('Passenger-car estimates to each campground’s listed location, which is not a verified entrance.');
+  await expect(panel.locator('.kt-trail-area-shown')).toHaveText('Showing 2 of 2');
+  await expect(panel.locator('.kt-trail-area-drive-check:visible')).toHaveCount(0);
+  await panel.getByRole('button', {name: 'Check drive times for 2 campgrounds'}).click();
   const items = panel.locator('.kt-trail-area-nearby li');
-  await items.first().getByRole('button', {name: 'Check drive time'}).click();
-  await expect(items.first().locator('.kt-trail-area-drive')).toContainText('1 min drive. 30 min or less.');
-  expect(routeCalls).toBe(0);
+  await expect(items.first().locator('.kt-trail-area-drive')).toHaveText('1 min, 0.0 road mi (0.0 mi straight line). 30 min or less.');
   const second = items.nth(1);
-  await second.getByRole('button', {name: 'Check drive time'}).click();
-  await expect(second.locator('.kt-trail-area-drive')).toContainText('25 min drive. 30 min or less.');
+  await expect(second.locator('.kt-trail-area-drive')).toHaveText('25 min, 10.0 road mi (0.1 mi straight line). 30 min or less.');
   await expect(second.locator('.kt-trail-area-drive')).toHaveAttribute('data-band', 'near');
-  expect(routeCalls).toBe(1);
+  await expect(second).not.toContainText('trailhead');
+  // One request for the list. The campground at the destination needs none.
+  expect(tables).toEqual([{origin: [-119.575, 37.725], destinations: [[-119.573, 37.726]], direction: 'to'}]);
+  expect(routeCalls).toBe(0);
+  await expect(panel.getByRole('button', {name: /Check drive time/})).toHaveCount(0);
+  const credit = panel.locator('.kt-trail-area-drive-credit');
+  await expect(credit).toContainText('OpenStreetMap');
+  await expect(credit.getByRole('link', {name: 'Fix the map'})).toHaveAttribute('href', 'https://www.openstreetmap.org/fixthemap');
   await panel.getByRole('button', {name: 'Show Topo map'}).click();
   expect(await page.evaluate(() => window.KampTrailLayers.getBase())).toBe('Topo');
 });
 
-test('trail areas time the drive to the nearest Forest Service trailhead in the cell when one is listed', async ({page, context}) => {
-  const routed = [];
-  await page.route('**/api/route.php', route => {
-    routed.push(JSON.parse(route.request().postData() || '{}'));
-    return route.fulfill({json: {route: {
-      calculated_at: new Date().toISOString(), distance: 16093, duration: 1500,
-      geometry: {type: 'LineString', coordinates: [[-119.575, 37.725], [-119.573, 37.726]]},
-      legs: [{distance: 16093, duration: 1500}], leg_ends: [1]
-    }}});
-  });
+test('trail areas time every drive to the listed trailhead nearest the cell center, named once', async ({page, context}) => {
+  const tables = [];
+  await tableRoute(page, tables);
   const head = (id, name, lng, lat) => ({type: 'Feature', properties: {objectid: id, site_name: name}, geometry: {type: 'Point', coordinates: [lng, lat]}});
   await page.route('https://apps.fs.usda.gov/**', route => {
     expect(new URL(route.request().url()).searchParams.get('where')).toBe("site_type='TRAILHEAD'");
@@ -153,12 +162,62 @@ test('trail areas time the drive to the nearest Forest Service trailhead in the 
   await toggleLayer(page, toggle, false);
   const panel = page.locator('.kt-trail-areas');
   await panel.locator('.kt-trail-area-choice').filter({hasText: agency}).click();
-  await expect(panel.locator('.kt-trail-area-heads')).toContainText('Trailheads listed in this cell: 2');
-  const second = panel.locator('.kt-trail-area-nearby li').nth(1);
-  await second.getByRole('button', {name: 'Check drive time'}).click();
-  await expect(second.locator('.kt-trail-area-drive')).toContainText('To Valley Loop trailhead: 25 min drive. 30 min or less.');
+  await expect(panel.locator('.kt-trail-area-heads')).toContainText('Trailheads listed in this cell: 2. Drive times go to the one nearest the cell center.');
+  await expect(panel.locator('.kt-trail-area-drive-target')).toHaveText('Drive times go to Valley Loop trailhead.');
+  await panel.getByRole('button', {name: 'Check drive times for 2 campgrounds'}).click();
+  const rows = panel.locator('.kt-trail-area-nearby li');
+  await expect(rows.nth(1).locator('.kt-trail-area-drive')).toHaveText('25 min, 10.0 road mi (0.1 mi straight line). 30 min or less.');
+  expect(tables).toHaveLength(1);
+  expect(tables[0]).toEqual({origin: [-119.572, 37.727], destinations: [[-119.575, 37.725], [-119.573, 37.726]], direction: 'to'});
+});
+
+// Codex review 2026-12-17: the road-gap rules, shown on the Trail-first list.
+test('a large road gap is named, a gap over one mile or an unknown gap withholds the time, and nothing is shown as a fit', async ({page, context}) => {
+  const sites = [point('osm:node:11', 'Near Road Camp', 'free', 'dispersed', -119.574, 37.7255), point('osm:node:12', 'Far From Road Camp', 'free', 'dispersed', -119.573, 37.726),
+    point('osm:node:13', 'Unknown Gap Camp', 'free', 'dispersed', -119.572, 37.7262)];
+  const tables = [];
+  await tableRoute(page, tables, {gaps: {'-119.574,37.7255': 700, '-119.573,37.726': 2000, '-119.572,37.7262': null}});
+  const {toggle} = await openFixture(page, context, false, sites);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await panel.locator('.kt-trail-area-choice').filter({hasText: agency}).click();
+  await panel.getByRole('button', {name: 'Check drive times for 3 campgrounds'}).click();
+  const row = name => panel.locator('.kt-trail-area-camps li').filter({hasText: name}).locator('.kt-trail-area-drive');
+  await expect(row('Near Road Camp')).toHaveText('25 min, 10.0 road mi (0.1 mi straight line). 30 min or less. The listed location is 0.4 mi from the nearest road the router knows.');
+  await expect(row('Far From Road Camp')).toHaveText('The listed location is more than a mile from the nearest road the router knows. No drive time is shown until it is reviewed.');
+  await expect(row('Unknown Gap Camp')).toHaveText('The router did not report how far the listed location is from a road. No drive time is shown.');
+  for (const name of ['Far From Road Camp', 'Unknown Gap Camp']) await expect(row(name)).not.toHaveAttribute('data-band', /./);
+  expect(tables).toHaveLength(1);
+  // The longest wording, the disclosure and the credit wrap inside the panel on a phone.
+  await page.setViewportSize({width: 390, height: 844});
+  await expect(panel.locator('.kt-trail-area-drive-credit')).toBeVisible();
+  expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+});
+
+test('without the table service, more than five campgrounds are never routed in sequence; each is checked on request', async ({page, context}) => {
+  const sites = Array.from({length: 6}, (_, i) => point(`osm:node:2${i}`, `Camp ${i + 1}`, 'free', 'dispersed', -119.574 + i * 0.0003, 37.7255));
+  const tables = [], routed = [];
+  await tableRoute(page, tables, {status: 501});
+  await page.route('**/api/route.php', route => {
+    const {points} = route.request().postDataJSON();
+    routed.push(points);
+    return route.fulfill({json: {route: {calculated_at: new Date().toISOString(), distance: 2600, duration: 600, waypoint_gaps_m: [8, 9],
+      geometry: {type: 'LineString', coordinates: points}, legs: [{distance: 2600, duration: 600}], leg_ends: [1]}}});
+  });
+  const {toggle} = await openFixture(page, context, false, sites);
+  await toggleLayer(page, toggle, false);
+  const panel = page.locator('.kt-trail-areas');
+  await panel.locator('.kt-trail-area-choice').filter({hasText: agency}).click();
+  await panel.getByRole('button', {name: 'Check drive times for 6 campgrounds'}).click();
+  await expect(panel.locator('.kt-trail-area-drive-status')).toHaveText('Drive times for many campgrounds at once are unavailable right now. Check up to five, one at a time.');
+  expect(routed).toHaveLength(0);
+  await expect(panel.locator('.kt-trail-area-drive-all')).toBeHidden();
+  const rows = panel.locator('.kt-trail-area-camps li');
+  await expect(rows.getByRole('button', {name: 'Check drive time'})).toHaveCount(6);
+  await rows.nth(2).getByRole('button', {name: 'Check drive time'}).click();
+  await expect(rows.nth(2).locator('.kt-trail-area-drive')).toContainText('10 min, 1.6 road mi');
   expect(routed).toHaveLength(1);
-  expect(routed[0].points).toEqual([[-119.573, 37.726], [-119.572, 37.727]]);
+  await expect(rows.nth(2).getByRole('button', {name: 'Check drive time'})).toBeHidden();
 });
 
 test('trail areas estimate climbing for the longest named trails from sampled USGS terrain', async ({page, context}) => {
@@ -280,15 +339,8 @@ test('Gunnison search stays put on repeat and follows a new map view after panni
 });
 
 test('trailhead marker and chooser center the radius on a listed point and route from camp to that point', async ({page, context}) => {
-  const routed = [];
-  await page.route('**/api/route.php', route => {
-    const {points} = route.request().postDataJSON();
-    routed.push(points);
-    return route.fulfill({json:{route:{
-      calculated_at:new Date().toISOString(), distance:2600, duration:600,
-      geometry:{type:'LineString', coordinates:points}, legs:[{distance:2600, duration:600}], leg_ends:[1]
-    }}});
-  });
+  const tables = [];
+  await tableRoute(page, tables, {duration: 600, distance: 2600});
   const head = (id, name, lng, lat) => ({type:'Feature', properties:{OBJECTID:id, FET_NAME:name, FET_SUBTYPE:'Trail Head'},
     geometry:{type:'Point', coordinates:[lng, lat]}});
   await page.route('https://gis.blm.gov/**', route => route.fulfill({json:{features:[
@@ -311,8 +363,9 @@ test('trailhead marker and chooser center the radius on a listed point and route
   await expect(panel.locator('.kt-trail-area-nearby h3')).toContainText('Ridge West');
   await expect(names).toContainText(['West Edge Camp']);
   const camp = panel.locator('.kt-trail-area-camps li').filter({hasText:'Mapped Dispersed Site'});
-  await camp.getByText('Check drive time').click();
-  await expect(camp.locator('.kt-trail-area-drive')).toContainText('Ridge West');
+  await expect(panel.locator('.kt-trail-area-drive-target')).toHaveText('Drive times go to Ridge West trailhead.');
+  await panel.locator('.kt-trail-area-drive-all').click();
+  await expect(camp.locator('.kt-trail-area-drive')).toContainText('10 min, 1.6 road mi');
   // Selecting from the list should recover an offscreen point after moving the map.
   await page.evaluate(() => map.panBy([-1200,0], {animate:false}));
   await panel.locator('.kt-trailhead-select').selectOption({label:'Valley East · BLM'});
@@ -325,12 +378,13 @@ test('trailhead marker and chooser center the radius on a listed point and route
   })).toBe(true);
   await expect(names).toHaveCount(2);
   await expect(panel.locator('.kt-trail-area-nearby h3')).toContainText('Valley East');
-  await camp.getByText('Check drive time').click();
-  await expect(camp.locator('.kt-trail-area-drive')).toContainText('Valley East');
-  expect(routed).toEqual([
-    [[-119.573,37.726],[-119.590,37.710]],
-    [[-119.573,37.726],[-119.572,37.727]]
-  ]);
+  // A new destination discards the times calculated for the old one.
+  await expect(panel.locator('.kt-trail-area-drive-target')).toHaveText('Drive times go to Valley East trailhead.');
+  await expect(camp.locator('.kt-trail-area-drive')).toHaveText('');
+  await panel.locator('.kt-trail-area-drive-all').click();
+  await expect(camp.locator('.kt-trail-area-drive')).toContainText('10 min, 1.6 road mi');
+  expect(tables.map(x => x.origin)).toEqual([[-119.59, 37.71], [-119.572, 37.727]]);
+  for (const x of tables) expect(x.destinations).toContainEqual([-119.573, 37.726]);
   expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await panel.getByText('All four cells').click();
   await expect(panel.locator('.kt-trail-area-nearby')).toBeHidden();
@@ -613,11 +667,16 @@ test('Trail-first discovery offers no drive time to a river-access campsite and 
   await panel.locator('.kt-trail-area-choice').filter({hasText: agency}).click();
   const rows = panel.locator('.kt-trail-area-camps li');
   await expect(panel.locator('.kt-trail-area-camp-name')).toHaveText(['River Camp', 'Rough Road Camp', 'Mapped Dispersed Site']);
-  await expect(rows.nth(0).getByRole('button', {name: 'Check drive time'})).toHaveCount(0);
   await expect(rows.nth(0).locator('.kt-trail-area-drive')).toHaveText('BLM describes arrival by river or on foot. No drive time is offered. Open the listing for BLM’s wording.');
-  await expect(rows.nth(1).getByRole('button', {name: 'Check drive time'})).toHaveCount(1);
   await expect(rows.nth(1)).toContainText('BLM names four-wheel drive for this site.');
-  await expect(rows.nth(2).getByRole('button', {name: 'Check drive time'})).toHaveCount(1);
   await expect(rows.nth(2)).not.toContainText('BLM');
+  // The river-access site is not counted, sent or timed.
+  const tables = [];
+  await tableRoute(page, tables);
+  await panel.getByRole('button', {name: 'Check drive times for 2 campgrounds'}).click();
+  await expect(rows.nth(2).locator('.kt-trail-area-drive')).toContainText('25 min');
+  expect(tables).toHaveLength(1);
+  expect(tables[0].destinations).not.toContainEqual([-119.575, 37.725]);
+  await expect(rows.nth(0).locator('.kt-trail-area-drive')).toHaveText('BLM describes arrival by river or on foot. No drive time is offered. Open the listing for BLM’s wording.');
   expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 });
