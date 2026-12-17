@@ -1,0 +1,121 @@
+{
+ "measured_at": [
+  "2026-12-17T02:01:21.448Z",
+  "2026-12-17T02:01:27.256Z",
+  "2026-12-17T02:01:34.358Z"
+ ],
+ "method": "median of 9 passes over the full published catalogue in Chromium; phone = 390x844, CPU throttled 4x; three runs, median of the three run medians, range shown",
+ "baseline": "2.60.5 (1510c25) code and data, 34,668 listings",
+ "results": {
+  "desktop_old": {
+   "listings": 34668,
+   "filter_any_35_electric_ms": {
+    "median": 6.5,
+    "range": [
+     4.4,
+     7.3
+    ]
+   },
+   "filter_unknown_included_ms": {
+    "median": 7.5,
+    "range": [
+     4.7,
+     7.5
+    ]
+   }
+  },
+  "desktop_new": {
+   "listings": 34668,
+   "filter_any_35_electric_ms": {
+    "median": 6.3,
+    "range": [
+     4.2,
+     8.2
+    ]
+   },
+   "filter_unknown_included_ms": {
+    "median": 10.4,
+    "range": [
+     7.4,
+     10.8
+    ]
+   },
+   "filter_fifth_wheel_35_electric_ms": {
+    "median": 4.5,
+    "range": [
+     3.7,
+     5.7
+    ]
+   },
+   "other_equipment_group_ms": {
+    "median": 5.4,
+    "range": [
+     3.6,
+     6.2
+    ]
+   },
+   "list_and_group_ms": {
+    "median": 8.7,
+    "range": [
+     6.8,
+     12.9
+    ]
+   }
+  },
+  "phone_old": {
+   "listings": 34668,
+   "filter_any_35_electric_ms": {
+    "median": 24.9,
+    "range": [
+     21.4,
+     32.2
+    ]
+   },
+   "filter_unknown_included_ms": {
+    "median": 27.1,
+    "range": [
+     22.3,
+     27.8
+    ]
+   }
+  },
+  "phone_new": {
+   "listings": 34668,
+   "filter_any_35_electric_ms": {
+    "median": 30.8,
+    "range": [
+     30.3,
+     31
+    ]
+   },
+   "filter_unknown_included_ms": {
+    "median": 44.4,
+    "range": [
+     43.2,
+     48.7
+    ]
+   },
+   "filter_fifth_wheel_35_electric_ms": {
+    "median": 31.1,
+    "range": [
+     24.1,
+     32
+    ]
+   },
+   "other_equipment_group_ms": {
+    "median": 25.2,
+    "range": [
+     21.3,
+     28.4
+    ]
+   },
+   "list_and_group_ms": {
+    "median": 49.3,
+    "range": [
+     43,
+     50.9
+    ]
+   }
+  }
+ }
+}
