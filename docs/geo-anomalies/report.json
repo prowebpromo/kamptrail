@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T17:21:04.911Z",
+ "generated_at": "2026-12-17T18:15:00.473Z",
  "note": "Candidates for review only. Nothing here merges records, moves a pin or publishes an access class.",
  "counts": {
   "access_language": 224,
@@ -7,7 +7,7 @@
   "same_name_far": 287,
   "area_vs_site": 154,
   "restricted_twin": 11,
-  "access_language_unrestricted": 203
+  "access_language_unrestricted": 200
  },
  "access_language": [
   {
@@ -208,14 +208,6 @@
    "name": "Ridgeville Island Boat-In Campground",
    "kind": "boat_only",
    "text": "Accessible only by boat, this campground is located near Ridgeville and Mariner's R",
-   "restriction": ""
-  },
-  {
-   "id": "usfs:72261",
-   "host": "usfs:72261",
-   "name": "Kingfisher Island Boat-in Campground",
-   "kind": "boat_only",
-   "text": "This campground has 8 boat-in only tent camping sites on the east shore of Kingfisher Island, ",
    "restriction": ""
   },
   {
@@ -1451,14 +1443,6 @@
    "restriction": ""
   },
   {
-   "id": "usfs:14839",
-   "host": "usfs:14839",
-   "name": "Backpacker's Walk-In Campground",
-   "kind": "name_only",
-   "text": "Backpacker's Walk-In Campground",
-   "restriction": ""
-  },
-  {
    "id": "usfs:20692",
    "host": "usfs:20692",
    "name": "Cottonwood Lakes Walk in Campground",
@@ -1587,14 +1571,6 @@
    "restriction": ""
   },
   {
-   "id": "usfs:41728",
-   "host": "usfs:41728",
-   "name": "Cabin Flat Campground (Hike-in Campground)",
-   "kind": "seasonal_road",
-   "text": "e: Cabin Flat Campground is open year-round. However, it is hike-in only from early-November to late-April through June due to seasonal c",
-   "restriction": ""
-  },
-  {
    "id": "usfs:41730",
    "host": "osm:way:1545478779",
    "name": "Guffy Campground",
@@ -1707,6 +1683,14 @@
    "restriction": "map_point"
   },
   {
+   "id": "usfs:72261",
+   "host": "usfs:72261",
+   "name": "Kingfisher Island Boat-in Campground",
+   "kind": "boat_only",
+   "text": "This campground has 8 boat-in only tent camping sites on the east shore of Kingfisher Island, ",
+   "restriction": "map_point"
+  },
+  {
    "id": "usfs:39338",
    "host": "osm:node:8903530476",
    "name": "Claylick Boat-in Campground",
@@ -1736,7 +1720,7 @@
    "name": "Miners Roost Boat-in Campground",
    "kind": "name_only",
    "text": "Miners Roost Boat-in Campground",
-   "restriction": "map_point (proposed)"
+   "restriction": "map_point"
   },
   {
    "id": "osm:node:8866395140",
@@ -1744,7 +1728,7 @@
    "name": "Mariners Roost Boat-In Campground",
    "kind": "name_only",
    "text": "Mariners Roost Boat-In Campground",
-   "restriction": "map_point (proposed)"
+   "restriction": "map_point"
   },
   {
    "id": "ridb:231906",
@@ -1752,6 +1736,14 @@
    "name": "HIDEOUT CANYON BOAT-IN CAMPGROUND",
    "kind": "name_only",
    "text": "HIDEOUT CANYON BOAT-IN CAMPGROUND",
+   "restriction": "map_point"
+  },
+  {
+   "id": "usfs:14839",
+   "host": "usfs:14839",
+   "name": "Backpacker's Walk-In Campground",
+   "kind": "name_only",
+   "text": "Backpacker's Walk-In Campground",
    "restriction": "map_point"
   },
   {
@@ -1801,6 +1793,14 @@
    "kind": "no_car",
    "text": " leads to the Upper Priest Lake Scenic Area. The upper lake cannot be access by car, so water is an excellent navigation option. Fantastic bird",
    "restriction": "map_point"
+  },
+  {
+   "id": "usfs:41728",
+   "host": "usfs:41728",
+   "name": "Cabin Flat Campground (Hike-in Campground)",
+   "kind": "seasonal_road",
+   "text": "e: Cabin Flat Campground is open year-round. However, it is hike-in only from early-November to late-April through June due to seasonal c",
+   "restriction": "disputed"
   }
  ],
  "shared_pin": [
@@ -3572,7 +3572,7 @@
    "b": "osm:way:778020775",
    "b_name": "Upper Onion Creek Camping Area",
    "metres": 34085,
-   "restriction": "disputed / disputed (proposed)"
+   "restriction": "disputed / disputed"
   },
   {
    "reason": "same name and state, 10 to 60 km",
@@ -4688,7 +4688,7 @@
    "b": "usfs:6488",
    "b_name": "Mariners Roost Boat-In Campground",
    "metres": 958,
-   "restriction": "map_point (proposed) / map_point"
+   "restriction": "map_point / map_point"
   },
   {
    "reason": "website names the Forest Service record",

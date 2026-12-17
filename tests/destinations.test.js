@@ -87,7 +87,7 @@ test('a route is allowed only when every place on it is routable, origin and int
   }
 });
 
-test('the 45 Codex-verified restrictions of 2026-12-17 hold on the published catalogue', () => {
+test('every Codex-verified restriction of 2026-12-17 holds on the published catalogue', () => {
   const fs = require('node:fs'), path = require('node:path');
   const root = path.join(__dirname, '..');
   const published = JSON.parse(fs.readFileSync(path.join(root, 'data/campsites/destinations.json'), 'utf8'));
@@ -97,21 +97,23 @@ test('the 45 Codex-verified restrictions of 2026-12-17 hold on the published cat
     disputed: ['usfs:36913', 'usfs:66330', 'usfs:13388', 'ridb:247012', 'ridb:234055',
       // 6 of the 23 approved at dde2bed, then the three Onion Creek entries Codex directed.
       'osm:way:225260682', 'osm:node:2344691858', 'osm:way:369742932', 'usfs:13394', 'usfs:11236', 'osm:way:1073135441',
-      'ridb:255308', 'ridb:251835', 'ridb:255118'],
+      'ridb:255308', 'ridb:251835', 'ridb:255118',
+      // Approved at e165c61, and Cabin Flat withheld at Codex's direction.
+      'osm:way:778020775', 'osm:node:11006503589', 'usfs:41728'],
     map_point: ['ridb:233263', 'ridb:233264', 'ridb:231906', 'ridb:233995', 'ridb:233996', 'ridb:233993',
       // 17 of the 23 approved at dde2bed.
       'usfs:6773', 'usfs:6772', 'usfs:72187', 'usfs:72189', 'osm:node:4958504258',
       'osm:node:13036664412', 'osm:node:13036664414', 'osm:node:5724167562', 'osm:node:13036664408', 'osm:node:5724167558', 'osm:node:5724167560',
       'osm:node:13036664411', 'osm:node:13036664413', 'osm:node:5724167561', 'osm:node:13036664410', 'osm:node:5724167568', 'osm:node:13036664409',
       // 8 approved from Gemini's audit, published under their current hosts.
-      'osm:node:8866470068', 'usfs:6488', 'osm:node:6936039497', 'osm:node:6936039420', 'osm:node:6936039419', 'osm:node:8903530476', 'osm:way:1414640761', 'usfs:39602'],
+      'osm:node:8866470068', 'usfs:6488', 'osm:node:6936039497', 'osm:node:6936039420', 'osm:node:6936039419', 'osm:node:8903530476', 'osm:way:1414640761', 'usfs:39602',
+      // Approved at e165c61, then Gemini's second audit.
+      'osm:node:8866395140', 'osm:node:12015917669', 'usfs:72261', 'usfs:14839'],
   };
-  assert.deepEqual([expected.disputed.length, expected.map_point.length], [14, 31]);
+  assert.deepEqual([expected.disputed.length, expected.map_point.length], [17, 35]);
   assert.equal(DQ.setDestinationLedger(published), true);
   try {
-    assert.equal(Object.keys(published.entries).length, 45);
-    // The BLM-operated Upper Onion Creek way is proposed only, so it is not published.
-    assert.equal(published.entries['osm:way:778020775'], undefined);
+    assert.equal(Object.keys(published.entries).length, expected.disputed.length + expected.map_point.length);
     for (const [state, ids] of Object.entries(expected)) for (const id of ids) {
       const e = published.entries[id];
       assert.ok(e && e.state === state && e.verified_by === 'Codex' && e.verified_at === '2026-12-17' && e.source, id);
