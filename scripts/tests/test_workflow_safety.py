@@ -60,10 +60,15 @@ class WorkflowSafetyTests(unittest.TestCase):
         scripts = json.loads((ROOT / 'package.json').read_text())['scripts']
         for check in ('install', 'service-worker', 'offline-readiness', 'offline-safety'):
             self.assertIn(f'tests/{check}.test.js', scripts['test'])
-        regression = yaml.safe_load((WORKFLOWS / 'test.yml').read_text())['jobs']['regression']['steps']
-        for command in ('npm test', 'npm run test:browser'):
-            self.assertTrue(any(step.get('run') == command for step in regression))
-        self.assertIn("'app.spec.js'", (ROOT / 'playwright.config.js').read_text())
+        jobs = yaml.safe_load((WORKFLOWS / 'test.yml').read_text())['jobs']
+        self.assertTrue(any(step.get('run') == 'npm test' for step in jobs['checks']['steps']))
+        # The browser suite runs in four groups that together must cover every listed test (browser-verify).
+        self.assertEqual(jobs['browser']['strategy']['matrix']['group'], [1, 2, 3, 4])
+        self.assertTrue(any('npx playwright test' in (step.get('run') or '') for step in jobs['browser']['steps']))
+        self.assertTrue(any('browser-groups.js verify' in (step.get('run') or '') for step in jobs['browser-verify']['steps']))
+        self.assertEqual(set(jobs['regression']['needs']), {'checks', 'browser-plan', 'browser', 'browser-verify', 'build'})
+        self.assertIn("testMatch: '*.spec.js'", (ROOT / 'playwright.config.js').read_text())
+        self.assertTrue((ROOT / 'tests' / 'browser' / 'app.spec.js').is_file())
 
     def test_history_is_built_after_refresh_from_a_frozen_baseline_before_final_index(self):
         jobs = yaml.safe_load(OWNER.read_text())['jobs']
@@ -210,8 +215,7 @@ class WorkflowSafetyTests(unittest.TestCase):
         # BaseLoader preserves the GitHub YAML 1.2 "on" key instead of YAML 1.1's boolean.
         trigger = yaml.load((WORKFLOWS / 'test.yml').read_text(), Loader=yaml.BaseLoader)['on']
         self.assertEqual(trigger['workflow_call']['inputs']['ref']['type'], 'string')
-        checkout = next(s for s in regression['jobs']['regression']['steps'] if s.get('uses', '').startswith('actions/checkout@'))
-        self.assertEqual(checkout['with']['ref'], '${{ inputs.ref || github.sha }}')
+        self.assert_every_test_checkout_uses_the_requested_commit(regression)
 
     def test_checkpoint_bootstrap_merge_and_failure_preservation_execute_offline(self):
         steps = yaml.safe_load(OWNER.read_text())['jobs']['elevation']['steps']
@@ -269,9 +273,37 @@ class WorkflowSafetyTests(unittest.TestCase):
             name = re.search(r'^name: (.+)$', file.read_text(), re.M).group(1)
             self.assertIn(f'      - {name}\n', release)
         self.assertIn("github.event.workflow_run.conclusion == 'success'", release)
-        self.assertIn('          ref: main\n', release)
         self.assertIn('    branches: [main]', release)
-        self.assertNotIn('download-artifact', release)
+        jobs = yaml.safe_load(release)['jobs']
+        pin = next(step for step in jobs['resolve']['steps'] if step.get('id') == 'pin')['run']
+        # A refresh commits after the run that triggers this one started, so the release takes main's head.
+        self.assertIn('workflow_run) git fetch --no-tags origin main; sha=$(git rev-parse FETCH_HEAD)', pin)
+        # Only main publishes. Every other ref is forced to a dry run.
+        self.assertIn('if [ "$REF" != refs/heads/main ] || [ "$DISPATCH_DRY_RUN" = true ]; then dry=true; fi', pin)
+        self.assertLess(pin.index('dry=true; fi'), pin.index('DISPATCH_SHA'))
+        for name in ('docs', 'build', 'publish'):
+            checkout = next(s for s in jobs[name]['steps'] if s.get('uses', '').startswith('actions/checkout@'))
+            self.assertEqual(checkout['with']['ref'], '${{ needs.resolve.outputs.sha }}', name)
+        self.assertEqual(jobs['validate']['uses'], './.github/workflows/test.yml')
+        self.assertEqual(jobs['validate']['with']['ref'], '${{ needs.resolve.outputs.sha }}')
+        # Write access belongs to the publisher alone, which installs nothing and runs only after every check.
+        writers = [name for name, job in jobs.items() if (job.get('permissions') or {}).get('contents') == 'write']
+        self.assertEqual(writers, ['publish'])
+        self.assertEqual(yaml.safe_load(release)['permissions'], {'contents': 'read'})
+        group = yaml.safe_load(release)['concurrency']
+        self.assertEqual(group['group'], "kamptrail-hostinger-release${{ (github.ref != 'refs/heads/main' || inputs.dry_run) && format('-dry-run-{0}', github.run_id) || '' }}")
+        self.assertFalse(group['cancel-in-progress'])
+        publish = jobs['publish']
+        self.assertEqual(set(publish['needs']), {'resolve', 'validate', 'build'})
+        self.assertIn("needs.validate.result == 'success' && needs.build.result == 'success'", publish['if'])
+        self.assertFalse(any('npm ' in (step.get('run') or '') or 'pip ' in (step.get('run') or '') for step in publish['steps']))
+        # The package comes only from this run's own build job and must name the validated commit.
+        downloads = [(name, s) for name, job in jobs.items() for s in job.get('steps', []) if 'download-artifact' in s.get('uses', '')]
+        self.assertEqual([name for name, _ in downloads], ['publish'])
+        self.assertEqual(downloads[0][1]['with'], {'name': 'kamptrail-hostinger-build', 'path': 'dist'})
+        publish_text = '\n'.join(step.get('run') or '' for step in publish['steps'])
+        self.assertIn('--expect-source "$SHA"', publish_text)
+        self.assertIn('build-source.json").source_commit', publish_text)
 
     def _fetch_data_steps(self):
         steps = yaml.safe_load(OWNER.read_text())['jobs']['fetch-data']['steps']
@@ -407,9 +439,14 @@ class WorkflowSafetyTests(unittest.TestCase):
         self.assertLess(commit.index('Selected branch moved'), commit.index('git commit'))
         self.assertIn('git rev-parse HEAD', commit)
         self.assertIn('"$GITHUB_OUTPUT"', commit)
-        tests = yaml.safe_load((WORKFLOWS / 'test.yml').read_text())
-        checkout = tests['jobs']['regression']['steps'][0]
-        self.assertEqual(checkout['with']['ref'], '${{ inputs.ref || github.sha }}')
+        self.assert_every_test_checkout_uses_the_requested_commit(yaml.safe_load((WORKFLOWS / 'test.yml').read_text()))
+
+    def assert_every_test_checkout_uses_the_requested_commit(self, workflow):
+        checkouts = [(name, step) for name, job in workflow['jobs'].items() for step in job.get('steps', [])
+                     if step.get('uses', '').startswith('actions/checkout@')]
+        self.assertGreaterEqual(len(checkouts), 5)
+        for name, step in checkouts:
+            self.assertEqual(step['with']['ref'], '${{ inputs.ref || github.sha }}', name)
 
     def test_shell_blocks_receive_inputs_only_through_env(self):
         text = OWNER.read_text()
@@ -452,3 +489,191 @@ class WorkflowSafetyTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ReleasePinStepTests(unittest.TestCase):
+    """Run the release workflow's own pin script for every event that can start a release."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        root = Path(self.temp.name)
+        self.remote, self.repo = root / 'remote.git', root / 'repo'
+        run = lambda *a, cwd=None: subprocess.check_output(a, cwd=cwd or self.repo, text=True, stderr=subprocess.DEVNULL).strip()
+        self.run_cmd = run
+        run('git', 'init', '-q', '--bare', str(self.remote), cwd=root)
+        run('git', 'init', '-q', str(self.repo), cwd=root)
+        run('git', 'config', 'user.name', 'Test'); run('git', 'config', 'user.email', 'test@example.com')
+        run('git', 'remote', 'add', 'origin', str(self.remote))
+        (self.repo / 'scripts' / 'ci').mkdir(parents=True)
+        (self.repo / 'scripts' / 'ci' / 'classify-change.js').write_text((ROOT / 'scripts' / 'ci' / 'classify-change.js').read_text())
+        (self.repo / 'app.js').write_text('1')
+        self.base = self.commit('base')
+        (self.repo / 'docs').mkdir()
+        (self.repo / 'docs' / 'NOTE.md').write_text('note')
+        self.docs = self.commit('docs')
+        (self.repo / 'app.js').write_text('2')
+        self.code = self.commit('code')
+        (self.repo / '.github').mkdir()
+        (self.repo / '.github' / 'fcc-conus48-adoption.json').write_text('{}')
+        self.fcc = self.commit('fcc')
+        run('git', 'push', '-q', 'origin', 'HEAD:refs/heads/main')
+        jobs = yaml.safe_load((WORKFLOWS / 'publish-hostinger.yml').read_text())['jobs']
+        self.script = next(s for s in jobs['resolve']['steps'] if s.get('id') == 'pin')['run']
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def commit(self, message):
+        self.run_cmd('git', 'add', '-A'); self.run_cmd('git', 'commit', '-q', '-m', message)
+        return self.run_cmd('git', 'rev-parse', 'HEAD')
+
+    def publish(self, source=None, raw=None):
+        """Put a release on the remote hostinger branch, as scripts/publish-hostinger.js does."""
+        work = Path(self.temp.name) / 'release'
+        if work.exists():
+            subprocess.run(['rm', '-rf', str(work)], check=True)
+        work.mkdir()
+        run = lambda *a: subprocess.check_output(a, cwd=work, text=True, stderr=subprocess.DEVNULL).strip()
+        run('git', 'init', '-q'); run('git', 'config', 'user.name', 'T'); run('git', 'config', 'user.email', 't@e.com')
+        (work / 'index.html').write_text('site')
+        if raw is not None:
+            (work / 'release.json').write_text(raw)
+        elif source:
+            (work / 'release.json').write_text(json.dumps({'source_commit': source}))
+        run('git', 'add', '-A'); run('git', 'commit', '-q', '-m', 'release')
+        run('git', 'push', '-q', '-f', str(self.remote), 'HEAD:refs/heads/hostinger')
+
+    def change(self, path, text, message):
+        target = self.repo / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text)
+        sha = self.commit(message)
+        self.run_cmd('git', 'push', '-q', 'origin', 'HEAD:refs/heads/main')
+        return sha
+
+    def pin(self, event, ref='refs/heads/main', sha=None, before='', dry='', dispatch_sha='', compare_from=''):
+        out, summary = Path(self.temp.name) / 'out', Path(self.temp.name) / 'summary'
+        for f in (out, summary): f.write_text('')
+        env = {**os.environ, 'EVENT': event, 'REF': ref, 'PUSH_BEFORE': before, 'DISPATCH_DRY_RUN': dry, 'DISPATCH_SHA': dispatch_sha,
+               'DISPATCH_FROM': compare_from, 'GITHUB_SHA': sha or self.code, 'GITHUB_OUTPUT': str(out), 'GITHUB_STEP_SUMMARY': str(summary),
+               'RUNNER_TEMP': self.temp.name}
+        self.run_cmd('git', 'checkout', '-q', '--detach', sha or self.code)
+        # The release workflow checks out with full history; drop any hostinger ref a previous case fetched.
+        subprocess.run(['git', 'update-ref', '-d', 'refs/remotes/origin/hostinger'], cwd=self.repo)
+        result = subprocess.run(['bash', '-e', '-c', self.script], cwd=self.repo, env=env, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        return dict(line.split('=', 1) for line in out.read_text().splitlines())
+
+    def test_a_code_push_on_main_validates_and_publishes_that_commit(self):
+        self.assertEqual(self.pin('push', sha=self.code, before=self.docs), {'sha': self.code, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
+
+    def test_a_documentation_push_does_not_deploy_when_production_is_current(self):
+        # Case 3: the live release is the commit just before the documentation change.
+        self.publish(self.base)
+        self.assertEqual(self.pin('push', sha=self.docs, before=self.base), {'sha': self.docs, 'deploy': 'true', 'docs_only': 'true', 'dry_run': 'false'})
+        # A run of documentation-only pushes since the live release is still documentation only.
+        self.run_cmd('git', 'checkout', '-q', '--detach', self.fcc)
+        a = self.change('docs/A.md', 'a', 'docs a')
+        b = self.change('README.md', 'b', 'docs b')
+        self.publish(self.fcc)
+        self.assertEqual(self.pin('push', sha=b, before=a)['docs_only'], 'true')
+
+    def test_a_docs_push_after_a_replaced_queued_application_release_deploys_everything(self):
+        # Case 1: release A is running; B (application) queues; documentation push C replaces the queued run.
+        # When C's run starts, A is live and B never was. C must deploy B's application change.
+        self.run_cmd('git', 'checkout', '-q', '--detach', self.fcc)
+        a = self.change('app.js', 'A', 'application A')
+        b = self.change('app.js', 'B', 'application B')
+        c = self.change('docs/C.md', 'c', 'docs C')
+        self.publish(a)
+        self.assertEqual(self.pin('push', sha=c, before=b), {'sha': c, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
+
+    def test_a_docs_push_after_a_failed_application_release_deploys_everything(self):
+        # Case 2: application release A failed, so the live release is still P. Documentation push C follows.
+        self.run_cmd('git', 'checkout', '-q', '--detach', self.fcc)
+        p = self.run_cmd('git', 'rev-parse', 'HEAD')
+        self.publish(p)
+        a = self.change('data/campsites/x.json', '{}', 'application data A, release failed')
+        c = self.change('docs/C.md', 'c', 'docs C')
+        self.assertEqual(self.pin('push', sha=c, before=a)['docs_only'], 'false')
+
+    def test_without_a_readable_published_baseline_a_docs_push_deploys(self):
+        # Case 4: missing or unreadable published source metadata always means a full deployment.
+        cases = {
+            'no hostinger branch': None,
+            'no release.json': '',
+            'not JSON': '{source_commit:',
+            'no source_commit': json.dumps({'commit': self.base}),
+            'malformed commit': json.dumps({'source_commit': 'main'}),
+            'unknown commit': json.dumps({'source_commit': 'f' * 40}),
+        }
+        for name, raw in cases.items():
+            with self.subTest(name):
+                if raw is None:
+                    subprocess.run(['git', 'update-ref', '-d', 'refs/heads/hostinger'], cwd=self.remote)
+                elif raw == '':
+                    self.publish()
+                else:
+                    self.publish(raw=raw)
+                self.assertEqual(self.pin('push', sha=self.docs, before=self.base)['docs_only'], 'false')
+        # A live release that is not behind this commit (a later or unrelated commit) is not a baseline either.
+        self.publish(self.code)
+        self.assertEqual(self.pin('push', sha=self.docs, before=self.base)['docs_only'], 'false')
+
+    def test_a_new_fcc_adoption_waits_for_its_own_workflow(self):
+        self.assertEqual(self.pin('push', sha=self.fcc, before=self.code)['deploy'], 'false')
+
+    def test_an_outstanding_fcc_adoption_is_not_bypassed_by_later_pushes(self):
+        # The adoption push is held for the FCC workflow, which qualifies the data and then triggers the release.
+        # While that adoption is pending, or after it failed, a later push cannot treat the request as
+        # documentation and skip validation: the request file is outside the allowlist and the comparison is
+        # with the live release. The release it makes packages only the verified FCC data branch
+        # (test_an_outstanding_adoption_request_never_reaches_a_release_package).
+        self.run_cmd('git', 'checkout', '-q', '--detach', self.fcc)
+        live = self.fcc
+        self.publish(live)
+        request = self.change('.github/fcc-conus48-adoption.json', '{"release": "pending"}', 'request adoption')
+        self.assertEqual(self.pin('push', sha=request, before=live)['deploy'], 'false')
+        docs = self.change('docs/AFTER.md', 'later docs', 'docs after the request')
+        self.assertEqual(self.pin('push', sha=docs, before=request), {'sha': docs, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
+        app = self.change('app.js', 'later application', 'application after the request')
+        self.assertEqual(self.pin('push', sha=app, before=docs), {'sha': app, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
+        # A push that changes the request again is held again, whatever else it carries.
+        again = self.change('.github/fcc-conus48-adoption.json', '{"release": "retry"}', 'retry adoption')
+        self.assertEqual(self.pin('push', sha=again, before=app)['deploy'], 'false')
+
+    def test_the_fcc_adoption_workflow_alone_publishes_fcc_data_and_its_completion_releases(self):
+        workflows = {path.name: path.read_text() for path in WORKFLOWS.glob('*.yml')}
+        fcc = yaml.safe_load(workflows['refresh-fcc-packed.yml'])
+        release = yaml.safe_load(workflows['publish-hostinger.yml'])
+        # Its completion is one of the release triggers, and a refresh release always deploys in full.
+        self.assertIn(fcc['name'], release[True]['workflow_run']['workflows'])
+        # It publishes only after its own qualification or adoption check succeeded.
+        self.assertIn("needs.aggregate.result == 'success' || needs.adoption.result == 'success'", fcc['jobs']['publish']['if'])
+        self.assertTrue(any('publish-packed' in (step.get('run') or '') for step in fcc['jobs']['publish']['steps']))
+        # No other workflow publishes, adopts or rolls back FCC data.
+        for name, text in workflows.items():
+            if name != 'refresh-fcc-packed.yml':
+                for command in ('publish-packed', 'fcc_packed_refresh.py adopt', 'rollback-packed'):
+                    self.assertNotIn(command, text, name)
+        # The site release reads the adoption request only to hold the push that changes it, and packages FCC
+        # coverage only from the verified data branch.
+        text = workflows['publish-hostinger.yml']
+        self.assertEqual(text.count('fcc-conus48-adoption.json'), 1)
+        build = '\n'.join(step.get('run') or '' for step in release['jobs']['build']['steps'])
+        self.assertIn('scripts/publish_fcc_tiles.py package dist/kamptrail/data/fcc-coverage --require-contiguous', build)
+
+    def test_a_refresh_release_takes_mains_head_and_is_never_docs_only(self):
+        self.assertEqual(self.pin('workflow_run', sha=self.base), {'sha': self.fcc, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
+
+    def test_a_manual_release_on_main_publishes(self):
+        self.assertEqual(self.pin('workflow_dispatch', sha=self.code, dry='false'), {'sha': self.code, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
+
+    def test_any_other_ref_is_a_dry_run_and_only_dry_runs_take_a_chosen_commit(self):
+        pinned = self.pin('workflow_dispatch', ref='refs/heads/feature', sha=self.code, dry='false', dispatch_sha=self.base, compare_from=self.base)
+        self.assertEqual(pinned, {'sha': self.base, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'true'})
+        # A dry run may name its baseline in place of the live release, to demonstrate the exemption.
+        self.assertEqual(self.pin('workflow_dispatch', ref='refs/heads/feature', sha=self.docs, dispatch_sha=self.docs, compare_from=self.base)['docs_only'], 'true')
+        # On main without asking for a dry run, the chosen commit and comparison are ignored.
+        self.assertEqual(self.pin('workflow_dispatch', sha=self.code, dry='false', dispatch_sha=self.base, compare_from=self.base),
+                         {'sha': self.code, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
