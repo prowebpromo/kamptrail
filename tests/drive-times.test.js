@@ -127,7 +127,7 @@ test('without the table service, at most five chosen places are timed one at a t
   const {ctx, calls, R} = load();
   ctx.respond = url => url === 'api/drive-times.php'
     ? {ok: false, status: 501, json: async () => ({ok: false, table_unavailable: true, message: 'Table unavailable'})}
-    : {ok: true, status: 200, json: async () => ({ok: true, route: {geometry: {type: 'LineString', coordinates: [[-106.9, 38.5], [-107, 38.6]]}, legs: [{distance: 7000, duration: 700}], leg_ends: [1], distance: 7000, duration: 700, calculated_at: '2026-12-17T12:00:00+00:00'}})};
+    : {ok: true, status: 200, json: async () => ({ok: true, route: {geometry: {type: 'LineString', coordinates: [[-106.9, 38.5], [-107, 38.6]]}, legs: [{distance: 7000, duration: 700}], leg_ends: [1], distance: 7000, duration: 700, waypoint_gaps_m: [12, 30], calculated_at: '2026-12-17T12:00:00+00:00'}})};
   ctx.setTimeout = (fn) => fn();
   const two = await R.driveTimes(base, heads.slice(0, 2));
   assert.deepEqual(two.results.map(r => [r.status, r.duration]), [['ok', 700], ['ok', 700]]);
@@ -135,4 +135,47 @@ test('without the table service, at most five chosen places are timed one at a t
   const six = [0, 1, 2, 3, 4, 5].map(i => place('th:x' + i, -108 - i / 10, 39.6));
   await assert.rejects(R.driveTimes(base, six), /up to five/i);
   assert.equal(calls.filter(c => c.url === 'api/route.php').length, 2);
+});
+
+// Codex review 2026-12-17: an unknown road gap at either end must never bypass the one-mile withholding rule.
+test('a result with an unknown origin or destination gap is withheld, from the table, the fallback or the cache', async () => {
+  const table = load();
+  table.ctx.respond = () => ok([{duration: 600, distance: 6000, destination_gap_m: null}]);
+  const [t1] = (await table.R.driveTimes(base, [heads[0]])).results;
+  assert.deepEqual([t1.status, t1.duration], ['withheld_gap_unknown', null]);
+  const noOrigin = load();
+  noOrigin.ctx.respond = () => ({ok: true, status: 200, json: async () => ({ok: true, origin_gap_m: null, results: [{duration: 600, distance: 6000, destination_gap_m: 5}], calculated_at: '2026-12-17T12:00:00+00:00'})});
+  assert.equal((await noOrigin.R.driveTimes(base, [heads[0]])).results[0].status, 'withheld_gap_unknown');
+
+  // Fallback: a route without snapping distances is refreshed once; if still unknown, withheld.
+  const fb = load();
+  let withGaps = false;
+  const route = gaps => ({ok: true, status: 200, json: async () => ({ok: true, route: {geometry: {type: 'LineString', coordinates: [[-106.9, 38.5], [-107, 38.6]]}, legs: [{distance: 7000, duration: 700}], leg_ends: [1], distance: 7000, duration: 700, ...(gaps ? {waypoint_gaps_m: [10, 20]} : {}), calculated_at: '2026-12-17T12:00:00+00:00'}})});
+  fb.ctx.respond = url => url === 'api/drive-times.php' ? {ok: false, status: 501, json: async () => ({ok: false, table_unavailable: true})} : route(withGaps);
+  fb.ctx.setTimeout = fn => fn();
+  const routeCalls = () => fb.calls.filter(c => c.url === 'api/route.php').length;
+  // A fresh route without snapping distances: withheld, and not asked again.
+  const [f1] = (await fb.R.driveTimes(base, [heads[1]])).results;
+  assert.deepEqual([f1.status, f1.duration, routeCalls()], ['withheld_gap_unknown', null, 1]);
+  // The same route, now saved on the device without gaps: calculated once more, and shown once the gaps are known.
+  withGaps = true;
+  const [f2] = (await fb.R.driveTimes(base, [heads[1]], {refresh: true})).results;
+  assert.deepEqual([f2.status, f2.duration, f2.gap_m], ['ok', 700, 20]);
+  const before = routeCalls();
+  withGaps = false;
+  const [f3] = (await fb.R.driveTimes(base, [place('th:9', -107.3, 38.9)])).results;
+  assert.equal(f3.status, 'withheld_gap_unknown');
+  const [f4] = (await fb.R.driveTimes(base, [place('th:9', -107.3, 38.9)])).results;
+  assert.equal(f4.status, 'withheld_gap_unknown');
+  assert.equal(routeCalls(), before + 2, 'the saved gapless route was calculated again rather than shown');
+
+  // A result without gaps is not saved, so the next request asks again; offline it is never shown.
+  const cached = load();
+  cached.ctx.respond = () => ok([{duration: 600, distance: 6000, destination_gap_m: null}]);
+  await cached.R.driveTimes(base, [heads[0]]);
+  await cached.R.driveTimes(base, [heads[0]]);
+  assert.equal(cached.calls.length, 2);
+  assert.equal(cached.store.size, 0);
+  cached.ctx.KampTrailNet = {offline: () => true};
+  assert.equal((await cached.R.driveTimes(base, [heads[0]])).results[0].status, 'offline');
 });
