@@ -592,7 +592,7 @@ body.kt-map-full .search-bar{padding-top:8px;padding-bottom:8px}
 #search-results button:focus-visible{background:#eaf3e8}
 #search-results .kt-search-hint{padding:6px 8px;margin:0;font-size:12px;color:#52674e}
 
-/* 2.60.4 */
+/* 2.60.5 */
 #map.kt-popup-hides-controls .leaflet-top{visibility:hidden}
 body.kt-map-guard #map{pointer-events:none}
 .kt-off-head{display:flex;justify-content:space-between;align-items:center;gap:8px}

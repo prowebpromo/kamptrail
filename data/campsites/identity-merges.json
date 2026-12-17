@@ -3,6 +3,2666 @@
  "note": "Reviewed merges. An entry is never removed or rewritten. A BLM point is never merged.",
  "merges": [
   {
+   "absorbed": "osm:node:1793634366",
+   "host": "usfs:55506",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:1793634366",
+    "website": "https://www.fs.usda.gov/recarea/tahoe/recarea/?recid=55506",
+    "recreation_area": "usfs:55506",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:55506",
+    "absorbed": "osm:node:1793634366",
+    "distance_m": 301,
+    "names": [
+     "Indian Springs Campground",
+     "Indian Springs Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:1793634366 links to the Forest Service page for recreation area 55506, which is the head of the host listing",
+    "the two points are 301 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:2332493724",
+   "host": "usfs:1963",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:2332493724",
+    "website": "https://www.fs.usda.gov/recarea/gila/recreation/camping-cabins/recarea/?recid=1963&actid=29",
+    "recreation_area": "usfs:1963",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:1963",
+    "absorbed": "osm:node:2332493724",
+    "distance_m": 416,
+    "names": [
+     "Head of the Ditch Campground",
+     "Head of the Ditch Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:2332493724 links to the Forest Service page for recreation area 1963, which is the head of the host listing",
+    "the two points are 416 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:2333791829",
+   "host": "usfs:65252",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:2333791829",
+    "website": "https://www.fs.usda.gov/recarea/htnf/recarea/?recid=65252",
+    "recreation_area": "usfs:65252",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:65252",
+    "absorbed": "osm:node:2333791829",
+    "distance_m": 388,
+    "names": [
+     "Kingston Campground",
+     "Kingston Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:2333791829 links to the Forest Service page for recreation area 65252, which is the head of the host listing",
+    "the two points are 388 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:2333791886",
+   "host": "usfs:65256",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:2333791886",
+    "website": "https://www.fs.usda.gov/recarea/htnf/recarea/?recid=65256",
+    "recreation_area": "usfs:65256",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:65256",
+    "absorbed": "osm:node:2333791886",
+    "distance_m": 453,
+    "names": [
+     "Lye Creek Campground",
+     "Lye Creek Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:2333791886 links to the Forest Service page for recreation area 65256, which is the head of the host listing",
+    "the two points are 453 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:2333791968",
+   "host": "usfs:65592",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:2333791968",
+    "website": "https://www.fs.usda.gov/recarea/htnf/recarea/?recid=65592",
+    "recreation_area": "usfs:65592",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:65592",
+    "absorbed": "osm:node:2333791968",
+    "distance_m": 351,
+    "names": [
+     "Pine Creek Campground",
+     "Pine Creek Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:2333791968 links to the Forest Service page for recreation area 65592, which is the head of the host listing",
+    "the two points are 351 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:2333792003",
+   "host": "usfs:65280",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:2333792003",
+    "website": "https://www.fs.usda.gov/recarea/htnf/recarea/?recid=65280",
+    "recreation_area": "usfs:65280",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:65280",
+    "absorbed": "osm:node:2333792003",
+    "distance_m": 497,
+    "names": [
+     "Toquima Cave Campground",
+     "Toquima Cave Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:2333792003 links to the Forest Service page for recreation area 65280, which is the head of the host listing",
+    "the two points are 497 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:2381896182",
+   "host": "ridb:232054",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:2381896182",
+    "website": "https://www.fs.usda.gov/recarea/sbnf/recarea/?recid=26237",
+    "recreation_area": "usfs:26237",
+    "recreation_area_is": "a Tier 1 ledger member of the host listing",
+    "host": "ridb:232054",
+    "absorbed": "osm:node:2381896182",
+    "distance_m": 97,
+    "names": [
+     "Green Valley Campground",
+     "GREEN VALLEY"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:2381896182 links to the Forest Service page for recreation area 26237, which is a Tier 1 ledger member of the host listing",
+    "the two points are 97 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:3215047729",
+   "host": "usfs:32582",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:3215047729",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=32582",
+    "recreation_area": "usfs:32582",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:32582",
+    "absorbed": "osm:node:3215047729",
+    "distance_m": 28,
+    "names": [
+     "Columbine Campground",
+     "Columbine Campground - Ouray RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:3215047729 links to the Forest Service page for recreation area 32582, which is the head of the host listing",
+    "the two points are 28 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:3250205912",
+   "host": "usfs:31772",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:3250205912",
+    "website": "https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31772",
+    "recreation_area": "usfs:31772",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:31772",
+    "absorbed": "osm:node:3250205912",
+    "distance_m": 42,
+    "names": [
+     "Government Mineral Springs Campground",
+     "Campground: Government Mineral Springs"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:3250205912 links to the Forest Service page for recreation area 31772, which is the head of the host listing",
+    "the two points are 42 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:3423300014",
+   "host": "usfs:32684",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:3423300014",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=32684",
+    "recreation_area": "usfs:32684",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:32684",
+    "absorbed": "osm:node:3423300014",
+    "distance_m": 1,
+    "names": [
+     "Iron Springs Campground",
+     "Iron Springs Campground - Ouray RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:3423300014 links to the Forest Service page for recreation area 32684, which is the head of the host listing",
+    "the two points are 1 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:6760408016",
+   "host": "usfs:31960",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:6760408016",
+    "website": "https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31960",
+    "recreation_area": "usfs:31960",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:31960",
+    "absorbed": "osm:node:6760408016",
+    "distance_m": 6,
+    "names": [
+     "Trout Lake Creek Campground",
+     "Campground: Trout Lake Creek"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:6760408016 links to the Forest Service page for recreation area 31960, which is the head of the host listing",
+    "the two points are 6 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:7141243265",
+   "host": "usfs:27723",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:7141243265",
+    "website": "https://www.fs.usda.gov/recarea/cnnf/recreation/camping-cabins/recarea/?recid=27723&actid=29",
+    "recreation_area": "usfs:27723",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:27723",
+    "absorbed": "osm:node:7141243265",
+    "distance_m": 91,
+    "names": [
+     "Black Lake Recreation Area Campground",
+     "Black Lake Recreation Area"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:7141243265 links to the Forest Service page for recreation area 27723, which is the head of the host listing",
+    "the two points are 91 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:7141260125",
+   "host": "usfs:27885",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:7141260125",
+    "website": "https://www.fs.usda.gov/recarea/cnnf/recreation/camping-cabins/recarea/?recid=27885&actid=29",
+    "recreation_area": "usfs:27885",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:27885",
+    "absorbed": "osm:node:7141260125",
+    "distance_m": 18,
+    "names": [
+     "Spectacle Lake Recreation Area Campgrounds",
+     "Spectacle Lake Recreation Area"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:7141260125 links to the Forest Service page for recreation area 27885, which is the head of the host listing",
+    "the two points are 18 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:7141321031",
+   "host": "usfs:27733",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:7141321031",
+    "website": "https://www.fs.usda.gov/recarea/cnnf/recreation/camping-cabins/recarea/?recid=27733&actid=29",
+    "recreation_area": "usfs:27733",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:27733",
+    "absorbed": "osm:node:7141321031",
+    "distance_m": 26,
+    "names": [
+     "Moose Lake Recreation Area Campground",
+     "Moose Lake Recreation Area"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:7141321031 links to the Forest Service page for recreation area 27733, which is the head of the host listing",
+    "the two points are 26 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:7141334765",
+   "host": "usfs:27735",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:7141334765",
+    "website": "https://www.fs.usda.gov/recarea/cnnf/recreation/camping-cabins/recarea/?recid=27735&actid=29",
+    "recreation_area": "usfs:27735",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:27735",
+    "absorbed": "osm:node:7141334765",
+    "distance_m": 38,
+    "names": [
+     "Namekagon Lake Recreation Area Campgrounds",
+     "Namekagon Lake Recreation Area"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:7141334765 links to the Forest Service page for recreation area 27735, which is the head of the host listing",
+    "the two points are 38 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:7141557764",
+   "host": "usfs:27935",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:7141557764",
+    "website": "https://www.fs.usda.gov/recarea/cnnf/recreation/camping-cabins/recarea/?recid=27935&actid=29",
+    "recreation_area": "usfs:27935",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:27935",
+    "absorbed": "osm:node:7141557764",
+    "distance_m": 21,
+    "names": [
+     "Pine Lake Recreation Area Campground",
+     "Pine Lake Recreation Area"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:7141557764 links to the Forest Service page for recreation area 27935, which is the head of the host listing",
+    "the two points are 21 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:7141570337",
+   "host": "usfs:27785",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:7141570337",
+    "website": "https://www.fs.usda.gov/recarea/cnnf/recreation/camping-cabins/recarea/?recid=27785&actid=29",
+    "recreation_area": "usfs:27785",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:27785",
+    "absorbed": "osm:node:7141570337",
+    "distance_m": 35,
+    "names": [
+     "Eastwood Recreation Area Campground",
+     "Eastwood Recreation Area"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:7141570337 links to the Forest Service page for recreation area 27785, which is the head of the host listing",
+    "the two points are 35 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:node:7352838736",
+   "host": "usfs:4382",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:node:7352838736",
+    "website": "https://www.fs.usda.gov/recarea/willamette/recarea/?recid=4382",
+    "recreation_area": "usfs:4382",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:4382",
+    "absorbed": "osm:node:7352838736",
+    "distance_m": 316,
+    "names": [
+     "Scott Lake Campground",
+     "Scott Lake Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:node:7352838736 links to the Forest Service page for recreation area 4382, which is the head of the host listing",
+    "the two points are 316 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:relation:11729289",
+   "host": "usfs:35743",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:relation:11729289",
+    "website": "https://www.fs.usda.gov/recarea/tonto/recreation/camping-cabins/recarea/?recid=35743&actid=29",
+    "recreation_area": "usfs:35743",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:35743",
+    "absorbed": "osm:relation:11729289",
+    "distance_m": 400,
+    "names": [
+     "Schoolhouse Campground",
+     "Schoolhouse Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:relation:11729289 links to the Forest Service page for recreation area 35743, which is the head of the host listing",
+    "the two points are 400 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:relation:12122194",
+   "host": "usfs:29630",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:relation:12122194",
+    "website": "https://www.fs.usda.gov/recarea/riogrande/recarea/?recid=29630",
+    "recreation_area": "usfs:29630",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:29630",
+    "absorbed": "osm:relation:12122194",
+    "distance_m": 396,
+    "names": [
+     "Trujillo Meadows Campground",
+     "Trujillo Meadows Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:relation:12122194 links to the Forest Service page for recreation area 29630, which is the head of the host listing",
+    "the two points are 396 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:relation:12797522",
+   "host": "ridb:233895",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:relation:12797522",
+    "website": "https://www.fs.usda.gov/recarea/ochoco/recarea/?recid=38766",
+    "recreation_area": "usfs:38766",
+    "recreation_area_is": "a Tier 1 ledger member of the host listing",
+    "host": "ridb:233895",
+    "absorbed": "osm:relation:12797522",
+    "distance_m": 219,
+    "names": [
+     "Walton Lake Campground",
+     "WALTON LAKE"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:relation:12797522 links to the Forest Service page for recreation area 38766, which is a Tier 1 ledger member of the host listing",
+    "the two points are 219 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:relation:15522535",
+   "host": "usfs:31764",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:relation:15522535",
+    "website": "https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31764",
+    "recreation_area": "usfs:31764",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:31764",
+    "absorbed": "osm:relation:15522535",
+    "distance_m": 298,
+    "names": [
+     "Goose Lake Campground",
+     "Campground: Goose Lake"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:relation:15522535 links to the Forest Service page for recreation area 31764, which is the head of the host listing",
+    "the two points are 298 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:relation:16164510",
+   "host": "usfs:9901",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:relation:16164510",
+    "website": "https://www.fs.usda.gov/recarea/uwcnf/recreation/hiking/recarea/?recid=9901&actid=29",
+    "recreation_area": "usfs:9901",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:9901",
+    "absorbed": "osm:relation:16164510",
+    "distance_m": 325,
+    "names": [
+     "Granite Flat Campground",
+     "Granite Flat Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:relation:16164510 links to the Forest Service page for recreation area 9901, which is the head of the host listing",
+    "the two points are 325 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:1163080802",
+   "host": "usfs:5626",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:1163080802",
+    "website": "https://www.fs.usda.gov/recarea/custergallatin/recarea/?recid=5626",
+    "recreation_area": "usfs:5626",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:5626",
+    "absorbed": "osm:way:1163080802",
+    "distance_m": 401,
+    "names": [
+     "Spire Rock Campground",
+     "Spire Rock Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:1163080802 links to the Forest Service page for recreation area 5626, which is the head of the host listing",
+    "the two points are 401 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:1185627085",
+   "host": "usfs:11442",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:1185627085",
+    "website": "https://www.fs.usda.gov/recarea/srnf/recarea/?recid=11442",
+    "recreation_area": "usfs:11442",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:11442",
+    "absorbed": "osm:way:1185627085",
+    "distance_m": 341,
+    "names": [
+     "Big Flat Campground",
+     "Big Flat Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:1185627085 links to the Forest Service page for recreation area 11442, which is the head of the host listing",
+    "the two points are 341 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:1191663604",
+   "host": "usfs:59755",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:1191663604",
+    "website": "https://www.fs.usda.gov/recarea/fremont-winema/recarea/?recid=59755",
+    "recreation_area": "usfs:59755",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:59755",
+    "absorbed": "osm:way:1191663604",
+    "distance_m": 359,
+    "names": [
+     "Campbell Lake Campground",
+     "Campbell Lake Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:1191663604 links to the Forest Service page for recreation area 59755, which is the head of the host listing",
+    "the two points are 359 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:1197068918",
+   "host": "usfs:18660",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:1197068918",
+    "website": "https://www.fs.usda.gov/recarea/hmnf/recarea/?recid=18660",
+    "recreation_area": "usfs:18660",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:18660",
+    "absorbed": "osm:way:1197068918",
+    "distance_m": 55,
+    "names": [
+     "Diamond Point Campground",
+     "Diamond Point"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:1197068918 links to the Forest Service page for recreation area 18660, which is the head of the host listing",
+    "the two points are 55 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:1215907551",
+   "host": "usfs:65628",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:1215907551",
+    "website": "https://www.fs.usda.gov/recarea/htnf/recarea/?recid=65628",
+    "recreation_area": "usfs:65628",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:65628",
+    "absorbed": "osm:way:1215907551",
+    "distance_m": 374,
+    "names": [
+     "Big Bend Campground",
+     "Big Bend Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:1215907551 links to the Forest Service page for recreation area 65628, which is the head of the host listing",
+    "the two points are 374 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:1216661292",
+   "host": "usfs:9887",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:1216661292",
+    "website": "https://www.fs.usda.gov/recarea/uwcnf/recarea/?recid=9887",
+    "recreation_area": "usfs:9887",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:9887",
+    "absorbed": "osm:way:1216661292",
+    "distance_m": 314,
+    "names": [
+     "Currant Creek Campground",
+     "Currant Creek Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:1216661292 links to the Forest Service page for recreation area 9887, which is the head of the host listing",
+    "the two points are 314 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:1323267233",
+   "host": "usfs:6553",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:1323267233",
+    "website": "https://www.fs.usda.gov/recarea/stnf/recarea/?recid=6553",
+    "recreation_area": "usfs:6553",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:6553",
+    "absorbed": "osm:way:1323267233",
+    "distance_m": 429,
+    "names": [
+     "Scott Flat Campground",
+     "Scott Flat Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:1323267233 links to the Forest Service page for recreation area 6553, which is the head of the host listing",
+    "the two points are 429 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:1347514671",
+   "host": "usfs:10993",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:1347514671",
+    "website": "https://www.fs.usda.gov/recarea/lpnf/recarea/?recid=10993",
+    "recreation_area": "usfs:10993",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:10993",
+    "absorbed": "osm:way:1347514671",
+    "distance_m": 106,
+    "names": [
+     "Pine Springs Çampground",
+     "Pine Springs Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:1347514671 links to the Forest Service page for recreation area 10993, which is the head of the host listing",
+    "the two points are 106 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:1379364321",
+   "host": "usfs:13283",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:1379364321",
+    "website": "https://www.fs.usda.gov/recarea/hiawatha/recarea/?recid=13283",
+    "recreation_area": "usfs:13283",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:13283",
+    "absorbed": "osm:way:1379364321",
+    "distance_m": 302,
+    "names": [
+     "Au Train Lake Campground",
+     "Au Train Lake Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:1379364321 links to the Forest Service page for recreation area 13283, which is the head of the host listing",
+    "the two points are 302 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:179213163",
+   "host": "usfs:33152",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:179213163",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recreation/camping-cabins/recarea/?recid=33152&actid=29",
+    "recreation_area": "usfs:33152",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33152",
+    "absorbed": "osm:way:179213163",
+    "distance_m": 46,
+    "names": [
+     "Cement Creek Campground",
+     "Cement Creek Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:179213163 links to the Forest Service page for recreation area 33152, which is the head of the host listing",
+    "the two points are 46 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:198399976",
+   "host": "usfs:33232",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:198399976",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33232",
+    "recreation_area": "usfs:33232",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33232",
+    "absorbed": "osm:way:198399976",
+    "distance_m": 36,
+    "names": [
+     "Dinner Station Campground",
+     "Dinner Station Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:198399976 links to the Forest Service page for recreation area 33232, which is the head of the host listing",
+    "the two points are 36 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:198658074",
+   "host": "usfs:32774",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:198658074",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=32774",
+    "recreation_area": "usfs:32774",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:32774",
+    "absorbed": "osm:way:198658074",
+    "distance_m": 43,
+    "names": [
+     "Silver Jack Campground",
+     "Silver Jack Campground - Ouray RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:198658074 links to the Forest Service page for recreation area 32774, which is the head of the host listing",
+    "the two points are 43 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:202844057",
+   "host": "usfs:33220",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:202844057",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33220",
+    "recreation_area": "usfs:33220",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33220",
+    "absorbed": "osm:way:202844057",
+    "distance_m": 191,
+    "names": [
+     "Deer Lakes Campground",
+     "Deer Lakes Campground - Gunnison Rd"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:202844057 links to the Forest Service page for recreation area 33220, which is the head of the host listing",
+    "the two points are 191 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:208168687",
+   "host": "ridb:232250",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:208168687",
+    "website": "https://www.fs.usda.gov/recarea/sbnf/recreation/camping-cabins/recarea/?recid=26253",
+    "recreation_area": "usfs:26253",
+    "recreation_area_is": "a Tier 1 ledger member of the host listing",
+    "host": "ridb:232250",
+    "absorbed": "osm:way:208168687",
+    "distance_m": 445,
+    "names": [
+     "Serrano Campground",
+     "SERRANO"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:208168687 links to the Forest Service page for recreation area 26253, which is a Tier 1 ledger member of the host listing",
+    "the two points are 445 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:211994201",
+   "host": "usfs:33456",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:211994201",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33456",
+    "recreation_area": "usfs:33456",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33456",
+    "absorbed": "osm:way:211994201",
+    "distance_m": 12,
+    "names": [
+     "Pitkin Campground",
+     "Pitkin Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:211994201 links to the Forest Service page for recreation area 33456, which is the head of the host listing",
+    "the two points are 12 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:215510307",
+   "host": "ridb:232153",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:215510307",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33340",
+    "recreation_area": "usfs:33340",
+    "recreation_area_is": "a Tier 1 ledger member of the host listing",
+    "host": "ridb:232153",
+    "absorbed": "osm:way:215510307",
+    "distance_m": 67,
+    "names": [
+     "Lake Irwin Campground",
+     "LAKE IRWIN"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:215510307 links to the Forest Service page for recreation area 33340, which is a Tier 1 ledger member of the host listing",
+    "the two points are 67 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:244888105",
+   "host": "usfs:35869",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:244888105",
+    "website": "https://www.fs.usda.gov/recarea/shoshone/recreation/camping-cabins/recarea/?recid=35869&actid=29",
+    "recreation_area": "usfs:35869",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:35869",
+    "absorbed": "osm:way:244888105",
+    "distance_m": 88,
+    "names": [
+     "Dead Indian",
+     "Dead Indian Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:244888105 links to the Forest Service page for recreation area 35869, which is the head of the host listing",
+    "the two points are 88 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:256669914",
+   "host": "ridb:232771",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:256669914",
+    "website": "https://www.fs.usda.gov/recarea/custer/recreation/camping-cabins/recarea/?recid=60825&actid=29",
+    "recreation_area": "usfs:60825",
+    "recreation_area_is": "a Tier 1 ledger member of the host listing",
+    "host": "ridb:232771",
+    "absorbed": "osm:way:256669914",
+    "distance_m": 118,
+    "names": [
+     "Greenough Lake Campground",
+     "GREENOUGH LAKE"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:256669914 links to the Forest Service page for recreation area 60825, which is a Tier 1 ledger member of the host listing",
+    "the two points are 118 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:259415423",
+   "host": "usfs:73991",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:259415423",
+    "website": "https://www.fs.usda.gov/recarea/gwj/null/recarea/?recid=73991&actid=29",
+    "recreation_area": "usfs:73991",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:73991",
+    "absorbed": "osm:way:259415423",
+    "distance_m": 31,
+    "names": [
+     "Todd Lake Recreation Area Campground",
+     "Todd Lake Recreation Area"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:259415423 links to the Forest Service page for recreation area 73991, which is the head of the host listing",
+    "the two points are 31 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:282986389",
+   "host": "usfs:9903",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:282986389",
+    "website": "https://www.fs.usda.gov/recarea/uwcnf/recreation/camping-cabins/recarea/?recid=9903&actid=29",
+    "recreation_area": "usfs:9903",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:9903",
+    "absorbed": "osm:way:282986389",
+    "distance_m": 63,
+    "names": [
+     "Mount Timpanogos",
+     "Mount Timpanogos Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:282986389 links to the Forest Service page for recreation area 9903, which is the head of the host listing",
+    "the two points are 63 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:311784671",
+   "host": "usfs:32962",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:311784671",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=32962",
+    "recreation_area": "usfs:32962",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:32962",
+    "absorbed": "osm:way:311784671",
+    "distance_m": 207,
+    "names": [
+     "Little Bear Campground",
+     "Little Bear Campground - Grand Valley RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:311784671 links to the Forest Service page for recreation area 32962, which is the head of the host listing",
+    "the two points are 207 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:324048302",
+   "host": "usfs:27793",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:324048302",
+    "website": "https://www.fs.usda.gov/recarea/cnnf/recreation/camping-cabins/recarea/?recid=27793&actid=29",
+    "recreation_area": "usfs:27793",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:27793",
+    "absorbed": "osm:way:324048302",
+    "distance_m": 48,
+    "names": [
+     "Picnic Point Recreation Area Campground",
+     "Picnic Point Recreation Area"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:324048302 links to the Forest Service page for recreation area 27793, which is the head of the host listing",
+    "the two points are 48 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:328265568",
+   "host": "ridb:232249",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:328265568",
+    "website": "https://www.fs.usda.gov/recarea/sbnf/null/recarea/?recid=26239&actid=29",
+    "recreation_area": "usfs:26239",
+    "recreation_area_is": "a Tier 1 ledger member of the host listing",
+    "host": "ridb:232249",
+    "absorbed": "osm:way:328265568",
+    "distance_m": 123,
+    "names": [
+     "Hanna Flat Campground",
+     "HANNA FLAT"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:328265568 links to the Forest Service page for recreation area 26239, which is a Tier 1 ledger member of the host listing",
+    "the two points are 123 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:330968086",
+   "host": "ridb:232248",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:330968086",
+    "website": "https://www.fs.usda.gov/recarea/lassen/recarea/?recid=11425",
+    "recreation_area": "usfs:11425",
+    "recreation_area_is": "a Tier 1 ledger member of the host listing",
+    "host": "ridb:232248",
+    "absorbed": "osm:way:330968086",
+    "distance_m": 304,
+    "names": [
+     "Hat Creek Campground",
+     "HAT CREEK"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:330968086 links to the Forest Service page for recreation area 11425, which is a Tier 1 ledger member of the host listing",
+    "the two points are 304 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:331685577",
+   "host": "ridb:232168",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:331685577",
+    "website": "https://www.fs.usda.gov/recarea/htnf/recarea/?recid=65190",
+    "recreation_area": "usfs:65190",
+    "recreation_area_is": "a Tier 1 ledger member of the host listing",
+    "host": "ridb:232168",
+    "absorbed": "osm:way:331685577",
+    "distance_m": 93,
+    "names": [
+     "McWilliams Campground",
+     "MCWILLIAMS"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:331685577 links to the Forest Service page for recreation area 65190, which is a Tier 1 ledger member of the host listing",
+    "the two points are 93 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:331793820",
+   "host": "usfs:65570",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:331793820",
+    "website": "https://www.fs.usda.gov/recarea/htnf/recarea/?recid=65570",
+    "recreation_area": "usfs:65570",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:65570",
+    "absorbed": "osm:way:331793820",
+    "distance_m": 321,
+    "names": [
+     "Thomas Canyon Campground",
+     "Thomas Canyon Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:331793820 links to the Forest Service page for recreation area 65570, which is the head of the host listing",
+    "the two points are 321 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:331793823",
+   "host": "usfs:65730",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:331793823",
+    "website": "https://www.fs.usda.gov/recarea/htnf/recarea/?recid=65730",
+    "recreation_area": "usfs:65730",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:65730",
+    "absorbed": "osm:way:331793823",
+    "distance_m": 485,
+    "names": [
+     "Wildhorse Crossing Campground",
+     "Wildhorse Crossing Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:331793823 links to the Forest Service page for recreation area 65730, which is the head of the host listing",
+    "the two points are 485 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:332569232",
+   "host": "usfs:65270",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:332569232",
+    "website": "https://www.fs.usda.gov/recarea/htnf/recarea/?recid=65270",
+    "recreation_area": "usfs:65270",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:65270",
+    "absorbed": "osm:way:332569232",
+    "distance_m": 463,
+    "names": [
+     "Bootleg Campground",
+     "Bootleg Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:332569232 links to the Forest Service page for recreation area 65270, which is the head of the host listing",
+    "the two points are 463 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:332569233",
+   "host": "usfs:65276",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:332569233",
+    "website": "https://www.fs.usda.gov/recarea/htnf/recarea/?recid=65276",
+    "recreation_area": "usfs:65276",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:65276",
+    "absorbed": "osm:way:332569233",
+    "distance_m": 340,
+    "names": [
+     "Chris Flat Campground",
+     "Chris Flat Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:332569233 links to the Forest Service page for recreation area 65276, which is the head of the host listing",
+    "the two points are 340 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:334161201",
+   "host": "usfs:24796",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:334161201",
+    "website": "https://www.fs.usda.gov/recarea/dixie/recarea/?recid=24796",
+    "recreation_area": "usfs:24796",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:24796",
+    "absorbed": "osm:way:334161201",
+    "distance_m": 376,
+    "names": [
+     "Honeycomb Rocks Campground",
+     "Honeycomb Rocks Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:334161201 links to the Forest Service page for recreation area 24796, which is the head of the host listing",
+    "the two points are 376 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335208267",
+   "host": "usfs:32910",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335208267",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=32910",
+    "recreation_area": "usfs:32910",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:32910",
+    "absorbed": "osm:way:335208267",
+    "distance_m": 54,
+    "names": [
+     "Crag Crest Campground",
+     "Crag Crest Campground - Grand Valley RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335208267 links to the Forest Service page for recreation area 32910, which is the head of the host listing",
+    "the two points are 54 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335208268",
+   "host": "usfs:32912",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335208268",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=32912",
+    "recreation_area": "usfs:32912",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:32912",
+    "absorbed": "osm:way:335208268",
+    "distance_m": 17,
+    "names": [
+     "Divide Forks Campground",
+     "Divide Forks Campground - Grand Valley RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335208268 links to the Forest Service page for recreation area 32912, which is the head of the host listing",
+    "the two points are 17 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335208288",
+   "host": "usfs:33042",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335208288",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33042",
+    "recreation_area": "usfs:33042",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33042",
+    "absorbed": "osm:way:335208288",
+    "distance_m": 367,
+    "names": [
+     "Ward Lake Campground",
+     "Ward Lake Campground - Grand Valley RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335208288 links to the Forest Service page for recreation area 33042, which is the head of the host listing",
+    "the two points are 367 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335213569",
+   "host": "usfs:33780",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335213569",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33780",
+    "recreation_area": "usfs:33780",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33780",
+    "absorbed": "osm:way:335213569",
+    "distance_m": 50,
+    "names": [
+     "McClure Campground",
+     "McClure Campground - Paonia RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335213569 links to the Forest Service page for recreation area 33780, which is the head of the host listing",
+    "the two points are 50 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335221802",
+   "host": "usfs:33164",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335221802",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33164",
+    "recreation_area": "usfs:33164",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33164",
+    "absorbed": "osm:way:335221802",
+    "distance_m": 35,
+    "names": [
+     "Cold Spring Campground",
+     "Cold Spring Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335221802 links to the Forest Service page for recreation area 33164, which is the head of the host listing",
+    "the two points are 35 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335221803",
+   "host": "usfs:33236",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335221803",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33236",
+    "recreation_area": "usfs:33236",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33236",
+    "absorbed": "osm:way:335221803",
+    "distance_m": 336,
+    "names": [
+     "Dorchester Campground",
+     "Dorchester Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335221803 links to the Forest Service page for recreation area 33236, which is the head of the host listing",
+    "the two points are 336 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335221804",
+   "host": "usfs:33284",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335221804",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33284",
+    "recreation_area": "usfs:33284",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33284",
+    "absorbed": "osm:way:335221804",
+    "distance_m": 10,
+    "names": [
+     "Gold Creek Campground",
+     "Gold Creek Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335221804 links to the Forest Service page for recreation area 33284, which is the head of the host listing",
+    "the two points are 10 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335221805",
+   "host": "usfs:33290",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335221805",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33290",
+    "recreation_area": "usfs:33290",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33290",
+    "absorbed": "osm:way:335221805",
+    "distance_m": 102,
+    "names": [
+     "Granite Tent Campground",
+     "Granite Tent Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335221805 links to the Forest Service page for recreation area 33290, which is the head of the host listing",
+    "the two points are 102 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335221809",
+   "host": "usfs:33410",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335221809",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33410",
+    "recreation_area": "usfs:33410",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33410",
+    "absorbed": "osm:way:335221809",
+    "distance_m": 33,
+    "names": [
+     "Mirror Lake Campground",
+     "Mirror Lake Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335221809 links to the Forest Service page for recreation area 33410, which is the head of the host listing",
+    "the two points are 33 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335221810",
+   "host": "usfs:33418",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335221810",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33418",
+    "recreation_area": "usfs:33418",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33418",
+    "absorbed": "osm:way:335221810",
+    "distance_m": 54,
+    "names": [
+     "Mosca Campground",
+     "Mosca Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335221810 links to the Forest Service page for recreation area 33418, which is the head of the host listing",
+    "the two points are 54 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335221811",
+   "host": "usfs:33434",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335221811",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33434",
+    "recreation_area": "usfs:33434",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33434",
+    "absorbed": "osm:way:335221811",
+    "distance_m": 79,
+    "names": [
+     "North Bank Campground",
+     "North Bank Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335221811 links to the Forest Service page for recreation area 33434, which is the head of the host listing",
+    "the two points are 79 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335221812",
+   "host": "ridb:232156",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335221812",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33452",
+    "recreation_area": "usfs:33452",
+    "recreation_area_is": "a Tier 1 ledger member of the host listing",
+    "host": "ridb:232156",
+    "absorbed": "osm:way:335221812",
+    "distance_m": 227,
+    "names": [
+     "One Mile Campground",
+     "ONE MILE"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335221812 links to the Forest Service page for recreation area 33452, which is a Tier 1 ledger member of the host listing",
+    "the two points are 227 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335221813",
+   "host": "usfs:33494",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335221813",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33494",
+    "recreation_area": "usfs:33494",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33494",
+    "absorbed": "osm:way:335221813",
+    "distance_m": 136,
+    "names": [
+     "Rivers End Campground",
+     "Rivers End Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335221813 links to the Forest Service page for recreation area 33494, which is the head of the host listing",
+    "the two points are 136 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335221814",
+   "host": "usfs:33500",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335221814",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33500",
+    "recreation_area": "usfs:33500",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33500",
+    "absorbed": "osm:way:335221814",
+    "distance_m": 6,
+    "names": [
+     "Rosy Lane Campground",
+     "Rosy Lane Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335221814 links to the Forest Service page for recreation area 33500, which is the head of the host listing",
+    "the two points are 6 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335221815",
+   "host": "usfs:33530",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335221815",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33530",
+    "recreation_area": "usfs:33530",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33530",
+    "absorbed": "osm:way:335221815",
+    "distance_m": 86,
+    "names": [
+     "Snowblind Campground",
+     "Snowblind Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335221815 links to the Forest Service page for recreation area 33530, which is the head of the host listing",
+    "the two points are 86 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335221816",
+   "host": "usfs:33556",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335221816",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33556",
+    "recreation_area": "usfs:33556",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33556",
+    "absorbed": "osm:way:335221816",
+    "distance_m": 64,
+    "names": [
+     "Spring Creek Campground",
+     "Spring Creek Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335221816 links to the Forest Service page for recreation area 33556, which is the head of the host listing",
+    "the two points are 64 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335227666",
+   "host": "usfs:33100",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335227666",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33100",
+    "recreation_area": "usfs:33100",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:33100",
+    "absorbed": "osm:way:335227666",
+    "distance_m": 47,
+    "names": [
+     "Big Blue Campground",
+     "Big Blue Campground - Gunnison RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335227666 links to the Forest Service page for recreation area 33100, which is the head of the host listing",
+    "the two points are 47 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335227667",
+   "host": "usfs:32552",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335227667",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=32552",
+    "recreation_area": "usfs:32552",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:32552",
+    "absorbed": "osm:way:335227667",
+    "distance_m": 30,
+    "names": [
+     "Big Cimarron",
+     "Big Cimarron Campground - Ouray RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335227667 links to the Forest Service page for recreation area 32552, which is the head of the host listing",
+    "the two points are 30 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335227668",
+   "host": "ridb:233902",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335227668",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=32376",
+    "recreation_area": "usfs:32376",
+    "recreation_area_is": "a Tier 1 ledger member of the host listing",
+    "host": "ridb:233902",
+    "absorbed": "osm:way:335227668",
+    "distance_m": 106,
+    "names": [
+     "Matterhorn Campground",
+     "MATTERHORN"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335227668 links to the Forest Service page for recreation area 32376, which is a Tier 1 ledger member of the host listing",
+    "the two points are 106 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335227685",
+   "host": "usfs:32454",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335227685",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=32454",
+    "recreation_area": "usfs:32454",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:32454",
+    "absorbed": "osm:way:335227685",
+    "distance_m": 30,
+    "names": [
+     "Sunshine Campground",
+     "Sunshine Campground - Norwood RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335227685 links to the Forest Service page for recreation area 32454, which is the head of the host listing",
+    "the two points are 30 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:335227688",
+   "host": "usfs:32380",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:335227688",
+    "website": "https://www.fs.usda.gov/recarea/gmug/recarea/?recid=32380",
+    "recreation_area": "usfs:32380",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:32380",
+    "absorbed": "osm:way:335227688",
+    "distance_m": 220,
+    "names": [
+     "Woods Lake Campground",
+     "Woods Lake Campground - Norwood RD"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:335227688 links to the Forest Service page for recreation area 32380, which is the head of the host listing",
+    "the two points are 220 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:338633243",
+   "host": "usfs:9899",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:338633243",
+    "website": "https://www.fs.usda.gov/recarea/uwcnf/recreation/natureviewing/recarea/?recid=9899&actid=31",
+    "recreation_area": "usfs:9899",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:9899",
+    "absorbed": "osm:way:338633243",
+    "distance_m": 462,
+    "names": [
+     "Hope Campground",
+     "Hope Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:338633243 links to the Forest Service page for recreation area 9899, which is the head of the host listing",
+    "the two points are 462 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:358623684",
+   "host": "usfs:29170",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:358623684",
+    "website": "https://www.fs.usda.gov/recarea/riogrande/recarea/?recid=29170",
+    "recreation_area": "usfs:29170",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:29170",
+    "absorbed": "osm:way:358623684",
+    "distance_m": 300,
+    "names": [
+     "Rock Creek Campground",
+     "Rock Creek Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:358623684 links to the Forest Service page for recreation area 29170, which is the head of the host listing",
+    "the two points are 300 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:42486334",
+   "host": "usfs:20610",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:42486334",
+    "website": "https://www.fs.usda.gov/recarea/inyo/recarea/?recid=20610",
+    "recreation_area": "usfs:20610",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:20610",
+    "absorbed": "osm:way:42486334",
+    "distance_m": 392,
+    "names": [
+     "Sawmill Walk-in Campground",
+     "Sawmill Walk-in Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:42486334 links to the Forest Service page for recreation area 20610, which is the head of the host listing",
+    "the two points are 392 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:42486352",
+   "host": "usfs:20638",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:42486352",
+    "website": "https://www.fs.usda.gov/recarea/inyo/recreation/camping-cabins/recarea/?recid=20638&actid=29",
+    "recreation_area": "usfs:20638",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:20638",
+    "absorbed": "osm:way:42486352",
+    "distance_m": 353,
+    "names": [
+     "Lower Lee Vining Campground",
+     "Lower Lee Vining Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:42486352 links to the Forest Service page for recreation area 20638, which is the head of the host listing",
+    "the two points are 353 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:431583827",
+   "host": "usfs:28602",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:431583827",
+    "website": "https://www.fs.usda.gov/recarea/arp/recarea/?recid=28602",
+    "recreation_area": "usfs:28602",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:28602",
+    "absorbed": "osm:way:431583827",
+    "distance_m": 317,
+    "names": [
+     "Stillwater Campground",
+     "Stillwater Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:431583827 links to the Forest Service page for recreation area 28602, which is the head of the host listing",
+    "the two points are 317 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:497362250",
+   "host": "usfs:45534",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:497362250",
+    "website": "https://www.fs.usda.gov/recarea/sierra/recarea/?recid=45534",
+    "recreation_area": "usfs:45534",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:45534",
+    "absorbed": "osm:way:497362250",
+    "distance_m": 105,
+    "names": [
+     "Gaggs Camp",
+     "Gaggs Camp Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:497362250 links to the Forest Service page for recreation area 45534, which is the head of the host listing",
+    "the two points are 105 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:543625072",
+   "host": "ridb:232838",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:543625072",
+    "website": "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53418",
+    "recreation_area": "usfs:53418",
+    "recreation_area_is": "a Tier 1 ledger member of the host listing",
+    "host": "ridb:232838",
+    "absorbed": "osm:way:543625072",
+    "distance_m": 111,
+    "names": [
+     "Lost Creek Campground",
+     "LOST CREEK"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:543625072 links to the Forest Service page for recreation area 53418, which is a Tier 1 ledger member of the host listing",
+    "the two points are 111 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:547775837",
+   "host": "usfs:41746",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:547775837",
+    "website": "https://www.fs.usda.gov/recarea/angeles/recarea/?recid=41746",
+    "recreation_area": "usfs:41746",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:41746",
+    "absorbed": "osm:way:547775837",
+    "distance_m": 44,
+    "names": [
+     "Oak Flat",
+     "Oak Flat Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:547775837 links to the Forest Service page for recreation area 41746, which is the head of the host listing",
+    "the two points are 44 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:570171313",
+   "host": "usfs:31840",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:570171313",
+    "website": "https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31840",
+    "recreation_area": "usfs:31840",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:31840",
+    "absorbed": "osm:way:570171313",
+    "distance_m": 96,
+    "names": [
+     "Morrison Creek Campground",
+     "Campground: Morrison Creek"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:570171313 links to the Forest Service page for recreation area 31840, which is the head of the host listing",
+    "the two points are 96 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:702606109",
+   "host": "usfs:4216",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:702606109",
+    "website": "https://www.fs.usda.gov/recarea/willamette/recreation/recarea/?recid=4216",
+    "recreation_area": "usfs:4216",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:4216",
+    "absorbed": "osm:way:702606109",
+    "distance_m": 394,
+    "names": [
+     "Cove Creek Campground",
+     "Cove Creek Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:702606109 links to the Forest Service page for recreation area 4216, which is the head of the host listing",
+    "the two points are 394 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:714333973",
+   "host": "ridb:233215",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:714333973",
+    "website": "https://www.fs.usda.gov/recarea/deschutes/recarea/?recid=38916",
+    "recreation_area": "usfs:38916",
+    "recreation_area_is": "a Tier 1 ledger member of the host listing",
+    "host": "ridb:233215",
+    "absorbed": "osm:way:714333973",
+    "distance_m": 140,
+    "names": [
+     "Little Lava Lake Campground",
+     "Little Lava Lake"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:714333973 links to the Forest Service page for recreation area 38916, which is a Tier 1 ledger member of the host listing",
+    "the two points are 140 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:714334191",
+   "host": "usfs:38956",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:714334191",
+    "website": "https://www.fs.usda.gov/recarea/deschutes/recarea/?recid=38956",
+    "recreation_area": "usfs:38956",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:38956",
+    "absorbed": "osm:way:714334191",
+    "distance_m": 340,
+    "names": [
+     "Quinn Meadow Horse Camp",
+     "Quinn Meadow Horse Camp"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:714334191 links to the Forest Service page for recreation area 38956, which is the head of the host listing",
+    "the two points are 340 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:746988956",
+   "host": "usfs:9453",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:746988956",
+    "website": "https://www.fs.usda.gov/recarea/uwcnf/recarea/?recid=9453",
+    "recreation_area": "usfs:9453",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:9453",
+    "absorbed": "osm:way:746988956",
+    "distance_m": 443,
+    "names": [
+     "Loop Campground",
+     "Loop Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:746988956 links to the Forest Service page for recreation area 9453, which is the head of the host listing",
+    "the two points are 443 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:749238699",
+   "host": "usfs:31370",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:749238699",
+    "website": "https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31370",
+    "recreation_area": "usfs:31370",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:31370",
+    "absorbed": "osm:way:749238699",
+    "distance_m": 308,
+    "names": [
+     "Olallie Lake Campground",
+     "Campground: Olallie Lake"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:749238699 links to the Forest Service page for recreation area 31370, which is the head of the host listing",
+    "the two points are 308 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:763128717",
+   "host": "usfs:9630",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:763128717",
+    "website": "https://www.fs.usda.gov/recarea/uwcnf/recarea/?recid=9630",
+    "recreation_area": "usfs:9630",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:9630",
+    "absorbed": "osm:way:763128717",
+    "distance_m": 401,
+    "names": [
+     "Rock Canyon Campground",
+     "Rock Canyon Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:763128717 links to the Forest Service page for recreation area 9630, which is the head of the host listing",
+    "the two points are 401 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:820517356",
+   "host": "usfs:71681",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:820517356",
+    "website": "https://www.fs.usda.gov/recarea/btnf/recreation/recarea?recid=71681&actid=29",
+    "recreation_area": "usfs:71681",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:71681",
+    "absorbed": "osm:way:820517356",
+    "distance_m": 372,
+    "names": [
+     "Wolf Creek Campground",
+     "Wolf Creek Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:820517356 links to the Forest Service page for recreation area 71681, which is the head of the host listing",
+    "the two points are 372 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:843225592",
+   "host": "usfs:4510",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:843225592",
+    "website": "https://www.fs.usda.gov/recarea/willamette/recarea/?recid=4510",
+    "recreation_area": "usfs:4510",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:4510",
+    "absorbed": "osm:way:843225592",
+    "distance_m": 430,
+    "names": [
+     "Sacandaga Campground",
+     "Sacandaga Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:843225592 links to the Forest Service page for recreation area 4510, which is the head of the host listing",
+    "the two points are 430 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:843380048",
+   "host": "usfs:4512",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:843380048",
+    "website": "https://www.fs.usda.gov/recarea/willamette/recarea/?recid=4512",
+    "recreation_area": "usfs:4512",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:4512",
+    "absorbed": "osm:way:843380048",
+    "distance_m": 333,
+    "names": [
+     "Sand Prairie Campground",
+     "Sand Prairie Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:843380048 links to the Forest Service page for recreation area 4512, which is the head of the host listing",
+    "the two points are 333 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:856111457",
+   "host": "usfs:62843",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:856111457",
+    "website": "https://www.fs.usda.gov/recarea/hlcnf/recarea/?recid=62843",
+    "recreation_area": "usfs:62843",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:62843",
+    "absorbed": "osm:way:856111457",
+    "distance_m": 360,
+    "names": [
+     "Park Lake campground",
+     "Park Lake Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:856111457 links to the Forest Service page for recreation area 62843, which is the head of the host listing",
+    "the two points are 360 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:963794929",
+   "host": "usfs:79829",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:963794929",
+    "website": "https://www.fs.usda.gov/recarea/sequoia/recarea/?recid=79829",
+    "recreation_area": "usfs:79829",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:79829",
+    "absorbed": "osm:way:963794929",
+    "distance_m": 450,
+    "names": [
+     "Upper Peppermint Dispersed Area",
+     "Upper Peppermint Dispersed Area"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:963794929 links to the Forest Service page for recreation area 79829, which is the head of the host listing",
+    "the two points are 450 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
+   "absorbed": "osm:way:988140121",
+   "host": "usfs:41758",
+   "tier": 2,
+   "basis": "osm_website_names_recreation_area",
+   "evidence": {
+    "osm_record": "osm:way:988140121",
+    "website": "https://www.fs.usda.gov/recarea/angeles/recreation/camping-cabins/recarea/?recid=41758&actid=29",
+    "recreation_area": "usfs:41758",
+    "recreation_area_is": "the head of the host listing",
+    "host": "usfs:41758",
+    "absorbed": "osm:way:988140121",
+    "distance_m": 10,
+    "names": [
+     "Bear",
+     "Bear Campground"
+    ],
+    "five_tests": "passes the five tests"
+   },
+   "reasons": [
+    "passes the five tests",
+    "osm:way:988140121 links to the Forest Service page for recreation area 41758, which is the head of the host listing",
+    "the two points are 10 m apart"
+   ],
+   "approved_by": "Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)",
+   "approved_on": "2026-12-16",
+   "applied_in": "2.60.5"
+  },
+  {
    "absorbed": "usfs:11233",
    "host": "ridb:232913",
    "tier": 1,
