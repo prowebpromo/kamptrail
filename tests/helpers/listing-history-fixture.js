@@ -9,6 +9,8 @@ function withEmptyHistory(fetcher){
  const jsonResponse=data=>({ok:true,status:200,json:async()=>data,text:async()=>JSON.stringify(data),clone:()=>jsonResponse(data)});
  return async(url,options)=>{
  if(String(url)==='data/campsites/withdrawn.json')return new Response(raw);
+ // 2.62.0: the published destination ledger, empty and valid. Not counted as a request of the test's own.
+ if(String(url)==='data/campsites/destinations.json')return jsonResponse({version:1,generation:'test-empty',entries:{}});
  const response=await fetcher(url,options);
  if(response.ok&&String(url).endsWith('.geojson')){const text=typeof response.text==='function'?await response.text():JSON.stringify(await response.json());sourceHashes[String(url)]=createHash('sha256').update(text).digest('hex');return new Response(text);}
  if(response.ok&&['data/campsites/index.json','data/campsites/search-index.json','data/campsites/identity-hosts.json'].includes(String(url))){

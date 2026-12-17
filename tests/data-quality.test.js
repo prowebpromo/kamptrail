@@ -344,11 +344,14 @@ test('a BLM primitive campsite is dispersed and free or paid only on its own com
 });
 
 test('the outbound map link is a driving route only when the listing\'s own record does not describe arrival another way',()=>{
+  // 2.62.0: the app loads the reviewed destination ledger before routing. An empty one leaves every listed point routable.
+  quality.setDestinationLedger({version:1,generation:'test',entries:{}});
+  const action=(...args)=>{const {destination,...rest}=quality.routingAction(...args);return rest;};
   const river={access_restriction:{kinds:['river'],vehicle:'not_by_vehicle',text:'River access only'}};
   const rough={access_restriction:{kinds:['four_wheel_drive'],vehicle:'four_wheel_drive',text:'Primitive Campsite accessible only by 4WD High Clearance Vehicle'}};
-  assert.deepEqual(quality.routingAction({},38.5,-107),{kind:'directions',href:'https://www.google.com/maps/dir/?api=1&destination=38.5,-107',access:null});
-  assert.deepEqual(quality.routingAction(river,38.5,-107),{kind:'map_point',href:'https://www.google.com/maps/search/?api=1&query=38.5,-107',access:river.access_restriction});
-  assert.deepEqual(quality.routingAction(rough,38.5,-107),{kind:'directions_four_wheel_drive',href:'https://www.google.com/maps/dir/?api=1&destination=38.5,-107',access:rough.access_restriction});
+  assert.deepEqual(action({},38.5,-107),{kind:'directions',href:'https://www.google.com/maps/dir/?api=1&destination=38.5,-107',access:null});
+  assert.deepEqual(action(river,38.5,-107),{kind:'map_point',href:'https://www.google.com/maps/search/?api=1&query=38.5,-107',access:river.access_restriction});
+  assert.deepEqual(action(rough,38.5,-107),{kind:'directions_four_wheel_drive',href:'https://www.google.com/maps/dir/?api=1&destination=38.5,-107',access:rough.access_restriction});
   // An empty or malformed value is not a restriction.
   for(const p of [{access_restriction:null},{access_restriction:{kinds:[]}},{access_restriction:{kinds:'river'}},null])assert.equal(quality.routingAction(p,1,2).kind,'directions');
   // Kinds come only from a BLM point's own description, and mixed wording is treated as not by vehicle.

@@ -96,7 +96,19 @@
   // Saved stops a driving route may not include: the listing's own record describes arrival by river or on foot.
   const drivable=site=>window.DataQuality?.drivable?window.DataQuality.drivable(site.properties):true;
   const notDrivable=()=>st.stops.map(getSite).filter(Boolean).filter(site=>!drivable(site));
-  const blockedText=sites=>t("No driving route was made. BLM describes arrival by river or on foot at: {names}. Your saved stops are unchanged. For a driving route, use a road-access point you have verified, such as a boat launch or trailhead, in place of that stop.", {names:sites.map(nameOf).join(', ')});
+  const blmBlockedText=sites=>t("No driving route was made. BLM describes arrival by river or on foot at: {names}. Your saved stops are unchanged. For a driving route, use a road-access point you have verified, such as a boat launch or trailhead, in place of that stop.", {names:sites.map(nameOf).join(', ')});
+  // 2.62.0: say why each stop is not routed. BLM wording keeps its own sentence.
+  const blockedText=sites=>{
+    const by=k=>sites.filter(site=>{const d=window.DataQuality.destination(site.properties,site.geometry?.coordinates);return k(d);});
+    const blm=by(d=>d.state==='map_point'&&d.reason==='access'),noCar=by(d=>d.state==='map_point'&&d.reason!=='access'),review=by(d=>d.state==='disputed'),wait=by(d=>d.state==='unchecked');
+    if(blm.length===sites.length)return blmBlockedText(sites);
+    const parts=[t("No driving route was made. Your saved stops are unchanged.")];
+    if(blm.length)parts.push(t("BLM describes arrival by river or on foot at: {names}.",{names:blm.map(nameOf).join(', ')}));
+    if(noCar.length)parts.push(t("Not reached by car: {names}.",{names:noCar.map(nameOf).join(', ')}));
+    if(review.length)parts.push(t("Location under review: {names}.",{names:review.map(nameOf).join(', ')}));
+    if(wait.length)parts.push(t("Checking which places can be routed. Try again in a moment."));
+    return parts.join(' ');
+  };
   const routingLabel=(site,plain)=>routing(site).kind==='map_point'?t("Map point (no driving route)"):routing(site).kind==='directions_four_wheel_drive'?t("Directions (BLM names 4WD)"):plain;
   function miles(a, b) {
     const rad = v => v * Math.PI / 180, dLat = rad(b[0]-a[0]), dLon = rad(b[1]-a[1]);
@@ -198,6 +210,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     if(sites.some(s=>!s)){notify(t("An older stop has no coordinates. Resolve or remove it before routing."));return;}
     if(points.length>MAX_ROUTE_STOPS){notify(t("Road routing covers up to {count} stops. Split this into shorter trips.", {count:MAX_ROUTE_STOPS}));return;}
     // No coordinates of a stop reached by river or on foot are sent to the road router, fresh or from the saved cache.
+    if(!window.DataQuality?.destinationGeneration?.())await window.KampTrailData?.ensureDestinations?.();
     const blocked=notDrivable();
     if(blocked.length){const message=blockedText(blocked);notify(message);st.el.querySelector('#kt-trip-route-status').textContent=message;return;}
     backupPrompt(true);
@@ -206,7 +219,8 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     try{
       // The trip can change while the saved-route lookup or the router is answering. A request that no longer
       // matches the trip sends nothing, saves nothing and changes nothing on screen.
-      const route=await KampTrailRoutes.calculate(points.map(([lat,lng])=>[lng,lat]),{refresh,valid:()=>requestedKey===routeKey()});
+      // 2.62.0: the router checks every stop again (origin, stops between, end) before anything is sent or read.
+      const route=await KampTrailRoutes.calculate(points.map(([lat,lng])=>[lng,lat]),{refresh,valid:()=>requestedKey===routeKey(),places:st.stops.map(getSite).filter(Boolean)});
       if(requestedKey!==routeKey()){info(t("Your stops changed while routing. Calculate the updated trip."));return;}
       st.drive={legs:route.legs.map(l=>({s:l.duration,m:l.distance/1609.344})),s:route.duration,m:route.distance/1609.344,raw:route};st.driveKey=requestedKey;st.showRoute=true;
       window.dispatchEvent(new Event('kamptrail:routechanged'));
