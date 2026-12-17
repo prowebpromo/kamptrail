@@ -1,0 +1,520 @@
+{
+  "version": 1,
+  "status": "evidence, not verified for publication",
+  "retrieved": "2026-12-17",
+  "parking": {
+    "moraine_fallen_leaf_overflow": {
+      "name": "Moraine Trail parking, overflow lot inside Fallen Leaf Campground",
+      "operator": "USFS Lake Tahoe Basin Management Unit (campground run by a concessionaire per the EDW sites layer)",
+      "hikes": [
+        "hike:usfs:ltbmu-moraine-trail"
+      ],
+      "point": {
+        "point": "not verified"
+      },
+      "restrictions": [
+        {
+          "kind": "fee",
+          "value": "No day-use fee for the trail",
+          "quote": "There is no fee for day use.",
+          "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/moraine-trail",
+          "legal_or_advisory": "advisory"
+        },
+        {
+          "kind": "seasonal",
+          "value": "Winter: campground closed, park beyond the campground on Fallen Leaf Lake Road and walk",
+          "quote": "In the winter, when the campground is closed, you must park just beyond Fallen Leaf Campground off of Fallen Leaf Lake Road and walk to the trailhead.",
+          "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/moraine-trail",
+          "legal_or_advisory": "advisory"
+        },
+        {
+          "kind": "other",
+          "value": "Parking spot is a campground lot, exact spot named by campsite number",
+          "quote": "Drive through the campground and park just before campsite #75 on the right.",
+          "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/moraine-trail",
+          "legal_or_advisory": "advisory"
+        }
+      ],
+      "walk_from": [
+        {
+          "campground": "ridb:232769",
+          "quote": "Hikers can access the 1-mile Moraine Trail from the campground.",
+          "source_url": "https://www.recreation.gov/api/camps/campgrounds/232769 (public page https://www.recreation.gov/camping/campgrounds/232769)",
+          "distance_mi_stated": null,
+          "also": {
+            "quote": "Loop trail going from overflow parking lot in campground and accessing Fallen Leaf Lake and Taylor Creek",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/moraine-trail"
+          }
+        }
+      ],
+      "notes": "No point for the overflow lot exists in any agency source found. Agency points exist only for the campground as a whole. The USFS EDW sites layer record FALLEN LEAF CAMPGROUND (objectid 5081312) is 38.92560735, -120.0509111. The RIDB point is 38.926376, -120.046995. They differ by about 0.22 mi, so a campground-to-lot walk cannot be computed from points. USFS gives 1.1 miles as a loop. Recreation.gov says 1-mile. Keep the USFS figure as the hike source. The campsite-to-trailhead walking distance is not stated anywhere. The current USFS page quotes elevation gain: \"Featuring just 35-72 feet of elevation gain\" (page last updated May 29, 2026). The earlier ledger dropped that range for lack of a quote. It can return with this quote. EDW record: https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0/query?where=objectid%3D5081312&outFields=objectid,site_id,site_name,site_type,operated_by,latitude,longitude,fee_description,directions,rec1stop_url&returnGeometry=true&outSR=4326&f=json"
+    },
+    "bayview_trailhead": {
+      "name": "Bayview Trailhead and Day-Use Area (Cascade Falls parking)",
+      "operator": "USFS Lake Tahoe Basin Management Unit (concessionaire operated per the EDW sites layer)",
+      "hikes": [
+        "hike:usfs:ltbmu-cascade-falls-trail"
+      ],
+      "point": {
+        "lat": 38.94387276,
+        "lng": -120.0999657,
+        "source": "USFS EDW_RecInfraRecreationSites_02 layer 0, record objectid 5070918, site_id 9310, BAYVIEW TRAILHEAD (type TRAILHEAD). Query: https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0/query?where=objectid%3D5070918&outFields=objectid,site_id,site_name,site_type,operated_by,latitude,longitude,fee_charged,fee_description,directions,usda_portal_url&returnGeometry=true&outSR=4326&f=json"
+      },
+      "restrictions": [
+        {
+          "kind": "fee",
+          "value": "$10 per vehicle per day (EDW record). USFS pages say only that a parking fee applies",
+          "quote": "Day Use: $10 per vehicle per day",
+          "source_url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0/query?where=objectid%3D5070918&outFields=objectid,site_id,site_name,site_type,operated_by,latitude,longitude,fee_charged,fee_description,directions,usda_portal_url&returnGeometry=true&outSR=4326&f=json",
+          "legal_or_advisory": "advisory"
+        },
+        {
+          "kind": "seasonal",
+          "value": "Typically open mid-May through mid-October, weather dependent",
+          "quote": "Opening and closing dates are dependent on weather, but the area is typically open from mid-May through mid-October.",
+          "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/bayview-trailhead-and-day-use-area",
+          "legal_or_advisory": "advisory"
+        },
+        {
+          "kind": "other",
+          "value": "No camping or overnighting at the trailhead",
+          "quote": "No camping or overnighting at the trailhead.",
+          "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/bayview-trailhead-and-day-use-area",
+          "legal_or_advisory": "legal"
+        },
+        {
+          "kind": "other",
+          "value": "Crowding advisory",
+          "quote": "This area can be extremely crowded on weekends.",
+          "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/bayview-trailhead-and-day-use-area",
+          "legal_or_advisory": "advisory"
+        }
+      ],
+      "walk_from": [],
+      "notes": "Parking destination confirmed by the hike page: \"The trail starts at the Bayview Trailhead and Day-Use Area.\" (https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/cascade-falls). No maximum vehicle length, trailer rule or RV rule appears on the Bayview or Cascade Falls pages or in the EDW record. Treat as unverified, not as unrestricted. Three agency points exist within 0.11 mi of each other: sites layer BAYVIEW TRAILHEAD 38.94387276, -120.0999657 (used here), USFS page block 38.94526627, -120.0990406 (same value as the BAYVIEW CAMPGROUND record, objectid 5056507, so likely a campground point), and EDW_RecreationOpportunities_01 objectid 4396 at 38.9446, -120.1005. The earlier ledger used the page block point. Use the trailhead record. Straight-line miles from this point: Fallen Leaf 3.09, Nevada Beach 8.39, William Kent 13.85. Route is SR 89 only (see approach.beyond_campground)."
+    },
+    "vikingsholm_lot": {
+      "name": "Vikingsholm Parking Lot (Emerald Bay Overlook lot, also called the Harvey West lot on the park page)",
+      "operator": "California State Parks, Emerald Bay State Park",
+      "hikes": [
+        "hike:ca-parks:emerald-bay-vikingsholm-trail"
+      ],
+      "point": {
+        "lat": 38.95423694218038,
+        "lng": -120.11054818630123,
+        "source": "California State Parks ParkingPoints feature service layer 0, FID 60507, NAME Vikingsholm Parking, USETYPE Day Use (Fee), TRAILHEAD Yes. Query: https://services2.arcgis.com/AhxrK3F6WM8ECvDi/ArcGIS/rest/services/ParkingPoints/FeatureServer/0/query?where=FID%3D60507&outFields=FID,NAME,GISID,TYPE,SUBTYPE,UNITNBR,USETYPE,TRAILHEAD,SHARE&returnGeometry=true&outSR=4326&f=json"
+      },
+      "restrictions": [
+        {
+          "kind": "max_vehicle_length",
+          "value": "18 ft maximum vehicle length",
+          "quote": "Maximum vehicle length is 18 feet.",
+          "source_url": "https://www.parks.ca.gov/?page_id=506",
+          "legal_or_advisory": "legal",
+          "scope": "Vikingsholm Parking Lot section of the Emerald Bay State Park page, mirror https://parks.ca.gov/?page_id=506"
+        },
+        {
+          "kind": "no_trailers",
+          "value": "No trailers",
+          "quote": "No Motorhomes over 18'. No trailers.",
+          "source_url": "https://www.parks.ca.gov/?page_id=506",
+          "legal_or_advisory": "legal"
+        },
+        {
+          "kind": "no_rv",
+          "value": "Motorhomes over 18 ft not allowed. A fifth wheel is a trailer, so it is excluded by the trailer rule",
+          "quote": "No Motorhomes over 18'. No trailers.",
+          "source_url": "https://www.parks.ca.gov/?page_id=506",
+          "legal_or_advisory": "legal"
+        },
+        {
+          "kind": "fee",
+          "value": "$10 per vehicle per day or $3 per hour, self pay. Federal passes not accepted",
+          "quote": "$10 per vehicle for the day or $3 for one hour.",
+          "source_url": "https://www.parks.ca.gov/?page_id=506",
+          "legal_or_advisory": "legal"
+        },
+        {
+          "kind": "seasonal",
+          "value": "Park and lot open sunrise to sunset. No overnight parking",
+          "quote": "Overnight parking is not allowed, even with a valid USFS backcountry permit, or a Boat Camp reservation.",
+          "source_url": "https://www.parks.ca.gov/?page_id=506",
+          "legal_or_advisory": "legal"
+        },
+        {
+          "kind": "other",
+          "value": "Lot can close and gate when full in peak season",
+          "quote": "During peak season, the vikingsholm lot may become closed and gated when it is full to keep highway traffic safely moving.",
+          "source_url": "https://www.parks.ca.gov/?page_id=506",
+          "legal_or_advisory": "advisory"
+        },
+        {
+          "kind": "other",
+          "value": "Shuttle suggested mid June to Sept 7, no year stated on the page. Shuttle operator is not a state agency and was not verified",
+          "quote": "Avoid parking hassles with the shuttle Mid June-Sept7!",
+          "source_url": "https://www.parks.ca.gov/?page_id=506",
+          "legal_or_advisory": "advisory"
+        }
+      ],
+      "walk_from": [],
+      "notes": "Vikingsholm lot restriction is quoted from California State Parks, Emerald Bay State Park page: \"Vikingsholm Parking Lot. Maximum vehicle length is 18 feet. No Motorhomes over 18'. No trailers.\" A CONFLICTING block sits higher on the same page, in the day use fee box: \"Max trailer: 15 feet\" and \"Max camper/motorhome: 18 feet\". That block is not labeled with a location and matches the D.L. Bliss infosheet campground text (\"will accommodate trailers up to 15 feet or motor homes up to 18 feet\"). The lot-specific section says no trailers at all. Use the lot-specific section. The conflict needs a state parks confirmation before publication. The 18 ft limit applies to any vehicle, so an unhitched tow vehicle must be 18 ft or less. Unknown excursion vehicle length must not return an unconditional recommendation. The park page also states the walk: \"Vikingsholm can be reached by parking in the Harvey West parking lot by Highway 89 at Emerald Bay. Take the trail, which is one mile in length and drops 500 feet in elevation to the house.\" and, separately, \"Round-trip to Vikingsholm and back is 2 miles with 400 feet elevation gain.\" The two gain figures conflict (500 down versus 400 round trip gain). Do not publish gain. Layer lot size: the companion polygon record (Parking_viewpublic OBJECTID 17656) lists TOT_SPACES 50 with NOTES 'expanding lot, under construction' (source date 2016). Not used. Query: https://services2.arcgis.com/AhxrK3F6WM8ECvDi/ArcGIS/rest/services/Parking_viewpublic/FeatureServer/0/query?where=OBJECTID%3D17656&outFields=OBJECTID,UNIT_NBR,NAME,TOT_SPACES,ADA_SPACES,TH,NOTES&returnGeometry=false&f=json. Straight-line miles from the point: Fallen Leaf 3.92, Nevada Beach 8.75, William Kent 13.03. Route is SR 89 only."
+    },
+    "mt_tallac_trailhead": {
+      "name": "Mt. Tallac Trailhead parking (shared by Floating Island Lake, Cathedral Lake and Mount Tallac)",
+      "operator": "USFS Lake Tahoe Basin Management Unit",
+      "hikes": [
+        "hike:usfs:ltbmu-cathedral-lake-trail",
+        "hike:usfs:ltbmu-mount-tallac-trail",
+        "hike:usfs:ltbmu-floating-island-lake-trail"
+      ],
+      "point": {
+        "lat": 38.9275,
+        "lng": -120.0641,
+        "source": "USFS EDW_RecreationOpportunities_01 layer 0, objectid 4468, recareaid 11798, Mt. Tallac Trailhead (geometry 38.927505, -120.064113). Query: https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0/query?where=objectid%3D4468&outFields=objectid,recareaid,recareaname,latitude,longitude,recareaurl,forestname&returnGeometry=true&outSR=4326&f=json. The EDW_RecInfraRecreationSites_02 layer has no Tallac trailhead record"
+      },
+      "restrictions": [
+        {
+          "kind": "seasonal",
+          "value": "Seasonal parking, snow season not stated. Page showed Site Closed on 2026-12-17",
+          "quote": "Seasonal parking",
+          "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/mt-tallac-trailhead",
+          "legal_or_advisory": "advisory"
+        },
+        {
+          "kind": "other",
+          "value": "No camping or overnighting at the trailhead",
+          "quote": "No camping or overnighting at the trailhead",
+          "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/mt-tallac-trailhead",
+          "legal_or_advisory": "legal"
+        },
+        {
+          "kind": "other",
+          "value": "Access road is dirt. No length, trailer or RV limit is stated",
+          "quote": "Turn left down the dirt road and continue to the trailhead parking.",
+          "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/mt-tallac-trailhead",
+          "legal_or_advisory": "advisory"
+        }
+      ],
+      "walk_from": [],
+      "notes": "Shared parking confirmed from one USFS page for one trailhead: \"There are three main trails:\" then Floating Island Lake (one-way mileage is 1.7 miles), Cathedral Lake (one-way mileage is 2.5 miles) and Mount Tallac (one-way mileage is 5 miles). The page is titled Mt. Tallac Trailhead and has one parking description, one directions block and no second lot. Reuse one campground-to-parking route for all three hikes. No fee is stated on the page or in the EDW record. No vehicle length, trailer or RV rule is stated. Both are unverified, not confirmed absent. The page does not mention a Desolation Wilderness permit. The earlier ledger noted one, so confirm from the wilderness permit page before publishing. Directions quote: \"Look for the Mt. Tallac Trailhead sign directly across from the entrance to Baldwin Beach.\" Straight-line miles from the EDW point: Fallen Leaf 0.92, Nevada Beach 7.10, William Kent 15.45. The page elevation field reads 9735 feet. That is the summit figure used for Mount Tallac on the Fallen Leaf listing, not a trailhead elevation. Do not publish it as parking elevation."
+    }
+  },
+  "approach": {
+    "campgrounds": [
+      {
+        "campground": "ridb:232769",
+        "name": "Fallen Leaf Campground",
+        "route": "SR 89 north from the Y (US 50 and SR 89 junction), then Fallen Leaf Road to the campground",
+        "findings": [
+          {
+            "kind": "directions",
+            "quote": "In 3 miles, turn left on Fallen Leaf Road. The campground is about half a mile on the right.",
+            "source_url": "https://www.recreation.gov/camping/campgrounds/232769",
+            "legal_or_advisory": "advisory"
+          },
+          {
+            "kind": "seasonal",
+            "quote": "The campground is typically open beginning in mid-May through mid-October.",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/fallen-leaf-campground",
+            "legal_or_advisory": "advisory"
+          },
+          {
+            "kind": "campground_vehicle_limit",
+            "value": "No maximum vehicle length stated on the USFS page or the Recreation.gov listing. Site-level limits come from campsite equipment data, which the suitability engine owns",
+            "quote": "Maximum of six people per site and 1 RV per site.",
+            "source_url": "https://www.recreation.gov/camping/campgrounds/232769",
+            "legal_or_advisory": "advisory"
+          },
+          {
+            "kind": "road_advisory",
+            "value": "SR 89 between the Y and Homewood carries a Caltrans KPRA advisory of 30 ft on the District 3 truck map. See beyond_campground item sr89_west_south_shore. No legal 35 ft limit found",
+            "source_url": "https://dot.ca.gov/-/media/dot-media/programs/traffic-operations/documents/trucks/truckmap-d03-a11y.pdf",
+            "legal_or_advisory": "advisory"
+          }
+        ],
+        "status": "No agency source states a length or trailer ban on the approach. Fallen Leaf Road width on the 0.5 mile campground segment is not separately described"
+      },
+      {
+        "campground": "ridb:232768",
+        "name": "Nevada Beach Campground",
+        "route": "US 50 to Elks Point Road, Nevada side",
+        "findings": [
+          {
+            "kind": "directions",
+            "quote": "Take U.S. Highway 50 to Elks Point Road and the beach is on the lake side of the highway.",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/nevada-beach-campground-and-day-use-pavilion",
+            "legal_or_advisory": "advisory"
+          },
+          {
+            "kind": "campground_vehicle_limit",
+            "value": "45 ft maximum vehicle length at the campground",
+            "quote": "Maximum vehicle length is 45 feet and maximum length of stay is 14 days.",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/nevada-beach-campground-and-day-use-pavilion",
+            "legal_or_advisory": "legal"
+          },
+          {
+            "kind": "seasonal",
+            "quote": "Seasonal camping/parking",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/nevada-beach-campground-and-day-use-pavilion",
+            "legal_or_advisory": "advisory"
+          }
+        ],
+        "status": "No length or trailer restriction found on US 50 near the Y or on the Nevada side. NDOT was not checked and is unverified. The Caltrans District 3 map shows US 50 from the Y to the state line in the Terminal Access color, with no KPRA advisory color. That map covers California only"
+      },
+      {
+        "campground": "ridb:232874",
+        "name": "William Kent Campground",
+        "route": "SR 89, 2 miles south of Tahoe City",
+        "findings": [
+          {
+            "kind": "directions",
+            "quote": "William Kent Campground is located on the west shore of Lake Tahoe on Highway 89, approximately two miles south of Tahoe City, California.",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/william-kent-campground",
+            "legal_or_advisory": "advisory"
+          },
+          {
+            "kind": "seasonal",
+            "quote": "Seasonal camping",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/william-kent-campground",
+            "legal_or_advisory": "advisory"
+          },
+          {
+            "kind": "campground_vehicle_limit",
+            "value": "No maximum vehicle length stated on the USFS page. Site limits come from campsite equipment data",
+            "quote": "Maximum of six people per site and 1 RV per site.",
+            "source_url": "https://www.recreation.gov/camping/campgrounds/232874",
+            "legal_or_advisory": "advisory"
+          },
+          {
+            "kind": "road_advisory",
+            "value": "Arriving from Tahoe City or Truckee does not cross the Caltrans KPRA advisory segment on the District 3 map, which starts at Fawn St in Homewood. Arriving from the south shore through Emerald Bay does cross it",
+            "source_url": "https://dot.ca.gov/-/media/dot-media/programs/traffic-operations/documents/trucks/truckmap-d03-a11y.pdf",
+            "legal_or_advisory": "advisory"
+          }
+        ],
+        "status": "No agency length or trailer ban found for the SR 89 approach from the north. Map reading only, no post miles"
+      }
+    ],
+    "beyond_campground": [
+      {
+        "id": "sr89_west_south_shore",
+        "road": "SR 89 along the west shore and Emerald Bay, from Fawn St in Homewood to the south shore near the Y",
+        "serves": [
+          "vikingsholm_lot",
+          "bayview_trailhead",
+          "approach to ridb:232769 from the south",
+          "approach to ridb:232874 from the south"
+        ],
+        "legal": [
+          {
+            "kind": "statewide_length",
+            "value": "40 ft per vehicle, trailer included",
+            "quote": "\"A vehicle may not exceed a length of 40 feet.\"",
+            "source_url": "https://dot.ca.gov/programs/traffic-operations/legal-truck-access/vehicle-lengths",
+            "legal_or_advisory": "legal",
+            "scope": "all California highways, not specific to SR 89"
+          },
+          {
+            "kind": "statewide_length",
+            "value": "65 ft total for a vehicle combination",
+            "quote": "No vehicle combinations may exceed a total length of 65 feet.",
+            "source_url": "https://dot.ca.gov/programs/traffic-operations/legal-truck-access/vehicle-lengths",
+            "legal_or_advisory": "legal",
+            "scope": "all California highways, not specific to SR 89"
+          },
+          {
+            "kind": "chain_controls",
+            "value": "When chain controls are posted, vehicles towing trailers need chains on one drive axle. Winter and storm condition only",
+            "quote": "All vehicles towing trailers must have chains on one drive axle.",
+            "source_url": "https://dot.ca.gov/travel/winter-driving-tips/chain-controls",
+            "legal_or_advisory": "legal",
+            "scope": "only when controls are posted"
+          }
+        ],
+        "advisory": [
+          {
+            "kind": "kpra_advisory",
+            "value": "30 ft kingpin to rearmost axle advisory, yellow route, Fawn St in Homewood (PM 2.2) to the south shore",
+            "quote": "travel not advised if KPRA length is over posted value. KPRA advisories range from 30 to 38 feet.",
+            "source_url": "https://dot.ca.gov/-/media/dot-media/programs/traffic-operations/documents/trucks/truck-legend-a11y-.pdf",
+            "map_source_url": "https://dot.ca.gov/-/media/dot-media/programs/traffic-operations/documents/trucks/truckmap-d03-a11y.pdf",
+            "legal_or_advisory": "advisory",
+            "map_note": "District 3 map revised June 2, 2023. Yellow route labeled 30 on SR 89. The map callout reads Fawn St. in Homewood (PM 2.2). The southern end of the yellow segment was read visually near the south shore. No post mile for that end was found"
+          },
+          {
+            "kind": "kpra_advisory_text",
+            "quote": "we advise you not to travel on an advisory route unless your KPRA is no more than the posted length, which is 30 feet on most routes.",
+            "source_url": "https://dot.ca.gov/programs/traffic-operations/legal-truck-access/quick-guide",
+            "legal_or_advisory": "advisory"
+          },
+          {
+            "kind": "winter_closure",
+            "value": "SR 89 around Emerald Bay has closed for snow removal in past winters. No standing seasonal closure date found on a Caltrans page",
+            "quote": "the section of State Highway 89 around Emerald Bay remains closed for snow removal operations.",
+            "source_url": "https://dot.ca.gov/caltrans-near-me/district-3/d3-news/d3-news-release-23-003",
+            "legal_or_advisory": "advisory",
+            "scope": "2023 release, not a standing schedule"
+          },
+          {
+            "kind": "secondary_news",
+            "value": "News report that quotes CHP: big rigs have a 30 ft KPRA advisory here and a 65 ft overall maximum. Secondary source, not agency text",
+            "quote": "Big rigs have a length advisory of 30 feet from hitch/kingpin to the rear axle (a KPRA Advisory) in this area, with an overall maximum length of 65 feet.",
+            "source_url": "https://southtahoenow.com/11/21/2024/big-rig-driver-cited-after-getting-stuck-emerald-bay",
+            "legal_or_advisory": "advisory",
+            "secondary": true
+          }
+        ],
+        "finding": "No authoritative source found that sets a 35 ft legal limit on CA-89. The only SR 89 specific item is a Caltrans advisory for truck tractor semitrailers measured by kingpin to rearmost axle. The Caltrans legend labels these routes as for CA Legal trucks only. Caltrans pages do not say whether the advisory applies to a pickup towed fifth wheel. The rig KPRA is not in My rig data. Do not hard-code 35 ft. Model as advisory with rig KPRA unknown unless owner data supplies it"
+      },
+      {
+        "id": "mt_tallac_road",
+        "road": "Dirt road from SR 89 to the Mt. Tallac Trailhead parking",
+        "serves": [
+          "mt_tallac_trailhead"
+        ],
+        "legal": [],
+        "advisory": [
+          {
+            "kind": "surface",
+            "quote": "Turn left down the dirt road and continue to the trailhead parking.",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/mt-tallac-trailhead",
+            "legal_or_advisory": "advisory"
+          }
+        ],
+        "finding": "Surface is dirt. No length, trailer or RV limit stated. Road length and condition not stated. Unverified for a 35 ft fifth wheel. For the day trip the unhitched tow vehicle is the likely vehicle"
+      },
+      {
+        "id": "fallen_leaf_road_beyond_campground",
+        "road": "Fallen Leaf Road past the campground, toward Glen Alpine and Angora Ridge",
+        "serves": [
+          "later: angora_lakes",
+          "glen_alpine (not in scope)"
+        ],
+        "legal": [],
+        "advisory": [
+          {
+            "kind": "width",
+            "quote": "Watch for bicyclists, pedestrians and other cars on this narrow, one-lane road.",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/glen-alpine-trailhead",
+            "legal_or_advisory": "advisory",
+            "scope": "Page describes the Fallen Leaf Road route to Glen Alpine. It does not say how much of the road is narrow"
+          },
+          {
+            "kind": "seasonal",
+            "value": "Winter closure of Fallen Leaf, Angora Ridge and Tahoe Mountain roads. Access typically mid-May to mid-November",
+            "quote": "Please be aware that Angora Ridge, Fallen Leaf and Tahoe Mountain roads are closed in the winter.",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/angora-ridge-road",
+            "legal_or_advisory": "advisory"
+          }
+        ],
+        "finding": "Moraine winter parking is the one place where the closure matters for this pilot. No length limit stated"
+      },
+      {
+        "id": "emerald_bay_lot_capacity",
+        "road": "Highway 89 shoulder at Emerald Bay",
+        "serves": [
+          "vikingsholm_lot"
+        ],
+        "legal": [
+          {
+            "kind": "no_highway_parking",
+            "quote": "Please park in allowed parking areas and do not park on the Highway 89 roadway.",
+            "source_url": "https://www.parks.ca.gov/?page_id=506",
+            "legal_or_advisory": "legal",
+            "scope": "Illegally parked vehicles are towed per the same page"
+          }
+        ],
+        "advisory": [],
+        "finding": "Overflow parking on the highway is not allowed"
+      }
+    ]
+  },
+  "later": {
+    "eagle_falls": {
+      "hike_id": "hike:usfs:ltbmu-eagle-falls-trail",
+      "status": "later candidate, not verified",
+      "parking": {
+        "name": "Eagle Falls Picnic Area and Trailhead",
+        "operator": "USFS Lake Tahoe Basin Management Unit",
+        "point": {
+          "lat": 38.95188888,
+          "lng": -120.1129649,
+          "source": "USFS EDW_RecInfraRecreationSites_02 objectid 5071707, EAGLE FALLS PICNIC AREA AND TRAILHEAD. Query: https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0/query?where=objectid%3D5071707&outFields=objectid,site_id,site_name,site_type,operated_by,latitude,longitude,fee_charged,fee_description,directions,usda_portal_url&returnGeometry=true&outSR=4326&f=json. Same value as the USFS page Latitude/Longitude block"
+        },
+        "restrictions": [
+          {
+            "kind": "fee",
+            "value": "$5 per vehicle per day",
+            "quote": "$5 per vehicle per day",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/eagle-falls-picnic-area-and-trailhead",
+            "legal_or_advisory": "advisory"
+          },
+          {
+            "kind": "seasonal",
+            "value": "Typically open mid-May through mid-October",
+            "quote": "the trailhead is typically open from mid-May through mid-October.",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/eagle-falls-picnic-area-and-trailhead",
+            "legal_or_advisory": "advisory"
+          }
+        ]
+      },
+      "missing": [
+        "Agency hike length. The USFS page gives none and names no trail",
+        "Route identity: Eagle Falls only versus Eagle Lake or Desolation Wilderness routes",
+        "Vehicle length, trailer and RV rules for the lot",
+        "Whether the lot is the same lot users call the Eagle Falls lot across SR 89 from Emerald Bay. The page says it is across the highway from Emerald Bay",
+        "Desolation Wilderness permit rule is not on this page. The page says Eagle Falls serves as a trailhead for Desolation Wilderness",
+        "Straight-line miles from the point: Fallen Leaf 3.96, Nevada Beach 8.91, William Kent 13.17"
+      ]
+    },
+    "angora_lakes": {
+      "hike_id": "hike:usfs:ltbmu-angora-lakes-hike",
+      "status": "later candidate, not verified",
+      "parking": {
+        "name": "Angora Lakes Resort parking area",
+        "operator": "USFS LTBMU with a concessionaire (resort)",
+        "point": {
+          "point": "not verified"
+        },
+        "restrictions": [
+          {
+            "kind": "fee",
+            "value": "$12 per vehicle per day on the USFS page. The EDW sites layer parking record says $10 per vehicle per day. Conflict",
+            "quote": "$12 parking fee (bring exact cash)",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/angora-lakes-resort",
+            "legal_or_advisory": "advisory"
+          },
+          {
+            "kind": "seasonal",
+            "value": "Mid-June through mid-September",
+            "quote": "Mid-June Through Mid-September",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/angora-lakes-resort",
+            "legal_or_advisory": "advisory"
+          },
+          {
+            "kind": "other",
+            "value": "Road access seasonal. Angora Ridge, Fallen Leaf and Tahoe Mountain roads closed in winter",
+            "quote": "Please be aware that Angora Ridge, Fallen Leaf and Tahoe Mountain roads are closed in the winter.",
+            "source_url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/angora-ridge-road",
+            "legal_or_advisory": "advisory"
+          }
+        ]
+      },
+      "missing": [
+        "Agency hike length. The page says the hike is a bit steep and gives no miles",
+        "Which point is the parking lot. USFS page block 38.86404153, -120.067 is the resort. The EDW record ANGORA RESORT/DAY USE PARKING (objectid 5059148, type TRAILHEAD) is 38.87139376, -120.0630958, about 0.5 mi away. Query: https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0/query?where=objectid%3D5059148&outFields=objectid,site_id,site_name,site_type,operated_by,latitude,longitude,fee_charged,fee_description,directions,usda_portal_url&returnGeometry=true&outSR=4326&f=json",
+        "Fee conflict ($12 versus $10)",
+        "Vehicle length, trailer and RV rules for the lot and for Angora Ridge Road (Forest Road 12N14)",
+        "Route identity: trail from the parking lot to the lower and upper lakes versus the resort",
+        "Straight-line miles from the resort point: Fallen Leaf 4.44, Nevada Beach 10.21, William Kent 19.62"
+      ]
+    }
+  },
+  "_shared_parking": {
+    "mt_tallac_trailhead": [
+      "hike:usfs:ltbmu-cathedral-lake-trail",
+      "hike:usfs:ltbmu-mount-tallac-trail",
+      "hike:usfs:ltbmu-floating-island-lake-trail"
+    ]
+  }
+}
