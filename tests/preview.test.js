@@ -25,7 +25,7 @@ function productionFixture() {
   fs.cpSync(path.join(root, 'api'), path.join(dir, 'api'), {recursive: true});
   write(dir, 'api/_data/permissions/00.json', '{}');
   write(dir, '.htaccess', read(root, 'hosting.htaccess'));
-  const page = title => `<!doctype html>\n<html lang="en">\n<head>\n<meta name="robots" content="index">\n<link rel="canonical" href="${P.PREVIEW_ORIGIN}">\n<title>${title}</title></head>\n<body class="x">\n<p>${title}</p>\n</body>\n</html>\n`;
+  const page = title => `<!doctype html>\n<html lang="en">\n<head>\n<meta name="robots" content="index">\n<link rel="canonical" href="${P.PREVIEW_ORIGIN}">\n<link rel="manifest" href="manifest.json?v=2.62.1">\n<title>${title}</title></head>\n<body class="x">\n<p>${title}</p>\n</body>\n</html>\n`;
   write(dir, 'index.html', page('KampTrail'));
   write(dir, 'free-camping/utah.html', page('Utah'));
   write(dir, 'service-worker.js', read(root, 'service-worker.js'));
@@ -58,6 +58,8 @@ test('preview package: banner, noindex, password block, analytics off, read-only
     assert.match(html, /<div id="kt-preview-banner"[^>]*>Preview build, not the live app\. Version 2\.62\.1, commit aaaaaaa, PR #77\.<\/div>/);
     assert.equal((html.match(/<meta name="robots"/g) || []).length, 1);
     assert.ok(html.includes('<meta name="robots" content="noindex, nofollow">'));
+    // Behind basic auth the manifest is fetched with credentials (Gemini task 8d).
+    if (page === 'index.html') assert.match(html, /<link rel="manifest" crossorigin="use-credentials"/);
   }
   const htaccess = read(site, '.htaccess');
   assert.ok(htaccess.startsWith(P.HTACCESS_BLOCK));
@@ -143,6 +145,7 @@ test('main rejects a pull request build that weakens the password, PHP isolation
     ['nested folder opens itself', s => write(s, 'data/.htaccess', 'Require all granted\n'), /data\/\.htaccess:1 grants access/],
     ['nested auth override', s => write(s, 'media/.htaccess', 'Satisfy Any\n'), /changes authentication/],
     ['other files run as PHP', s => write(s, 'media/.htaccess', 'AddHandler application/x-httpd-php .txt\n'), /changes handlers/],
+    ['manifest fetched without credentials', s => write(s, 'index.html', read(s, 'index.html').replace(' crossorigin="use-credentials"', '')), /fetches the manifest without credentials/],
     ['open_basedir widened', s => write(s, '.user.ini', 'open_basedir = "/home/"\n'), /\.user\.ini is missing or not/],
     ['nested PHP settings', s => write(s, 'api/.user.ini', 'open_basedir = none\n'), /nested PHP settings/],
     ['extra PHP endpoint', s => write(s, 'api/peek.php', '<?php echo 1;'), /unexpected PHP file api\/peek\.php/],

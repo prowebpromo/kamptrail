@@ -7,7 +7,7 @@ Target: `https://preview.kamptrail.com/`. One reviewed pull request head at a ti
 | Piece | What it is |
 |---|---|
 | Hostinger website | `preview.kamptrail.com`, its own website with its own folder: `/home/<account>/domains/preview.kamptrail.com/public_html`. Not a folder inside the production site. |
-| Deployment repository | Private `prowebpromo/kamptrail-preview`, branch `hostinger-preview`. Hostinger Git pulls it with its own read-only deploy key. |
+| Deployment repository | Private `prowebpromo/kamptrail-preview`, branch `hostinger-preview`. Hostinger pulls it through its GitHub App, limited to this one repository. |
 | Preview build | `.github/workflows/preview-build.yml`. Runs on every pull request to main. Checks out the exact PR head, runs `npm run build` for the preview origin, then `scripts/preview/build-preview.js`. Uploads `kamptrail-preview-<sha>` with a SHA-256 manifest. Read-only token, no secrets, no cache. |
 | Publish preview | `.github/workflows/publish-preview.yml`. Manual dispatch on main only, in the `preview` environment (main only, owner approval). Checks out main, runs only `scripts/preview/*.js` from main, downloads the artifact as data, verifies it, writes the site root, and pushes to `hostinger-preview` with the `PREVIEW_DEPLOY_KEY` secret. |
 
@@ -77,9 +77,9 @@ Residual risks:
 
 ## Password protection
 
-1. In hPanel, open the preview website's File Manager. Create the folder `private` beside `public_html` (not inside it), permissions 700.
-2. On your Mac, run `openssl passwd -apr1` and type the new preview password twice. Copy the output.
-3. Create `private/.htpasswd` with one line: `preview:<the output>`. Permissions 600.
+1. In hPanel, open the preview website's File Manager. Create the folder `private` beside `public_html` (not inside it), permissions 711.
+2. On your Mac, run `htpasswd -nB preview` and type the new preview password twice. It prints one line starting `preview:$2y$` (bcrypt). LiteSpeed documents bcrypt support. APR1 (`openssl passwd -apr1`) is reported to work but is not documented by Hostinger or LiteSpeed (Gemini task 8a, 2026-12-17).
+3. Create `private/.htpasswd` containing that line. Permissions 644. LiteSpeed reads the file as the web server user, and 600 can make every request fail (Gemini task 8a).
 4. Do not use hPanel's "Password protect directories". It edits `public_html/.htaccess`, which the Git deployment replaces.
 
 Verify after each deployment:
@@ -131,10 +131,10 @@ Needs Chuck's account access:
 9. GitHub, `kamptrail`, Settings, Environments: create `preview`. Deployment branches: selected branches, `main` only. Required reviewers: you. Add the secret `PREVIEW_DEPLOY_KEY` with the full contents of the private key file `kamptrail-preview-publish`. Add the variable `PREVIEW_SITE_ROOT` with the folder from step 2. Then delete both key files from your Mac.
 10. Merge this pull request after its checks pass. (Claude reports what the merge does to production first.)
 11. Approve the bootstrap run from step B.
-12. Hostinger, preview website, Git: connect `git@github.com:prowebpromo/kamptrail-preview.git`, branch `hostinger-preview`, directory `public_html` (empty). Copy the SSH key Hostinger shows.
-13. GitHub, `kamptrail-preview`, Settings, Deploy keys: add Hostinger's key with "Allow write access" unchecked. This key is separate from the publishing key, and neither is a production key.
-14. Hostinger: deploy once, turn on auto deployment, and add Hostinger's webhook URL to `kamptrail-preview`, Settings, Webhooks (push events).
-15. Approve the first preview run from step C. Then sign in at `https://preview.kamptrail.com/api/health.php` and confirm `"ok": true`, `"open_basedir": "set"` and `"production_site_visible": false`. If not, stop and tell Claude.
+12. Hostinger, preview website, Advanced, GIT: choose Connect with GitHub. In the GitHub App prompt, grant access to `prowebpromo/kamptrail-preview` only, never `kamptrail`. Branch `hostinger-preview`, deploy directory `public_html` (empty). Since Hostinger's December 2026 Git update, new connections use its GitHub App with automatic deployments. The SSH deploy-key flow is kept only for websites that already use it (Gemini task 9a).
+13. GitHub, Settings, Applications, Hostinger: confirm the app's repository access lists `kamptrail-preview` only.
+14. Hostinger: run the first deployment. The GitHub App manages the push webhook, so add no webhook by hand (Gemini task 9b).
+15. Approve the first preview run from step C. Hostinger documents that a deployment replaces files. It does not promise to delete files that a later release removed (Gemini task 9c), so every preview release ships the same file set, with disabled endpoints as 404 stubs. Then sign in at `https://preview.kamptrail.com/api/health.php` and confirm `"ok": true`, `"open_basedir": "set"` and `"production_site_visible": false`. If not, stop and tell Claude.
 
 Claude can do without account access:
 
@@ -145,3 +145,9 @@ Claude can do without account access:
 - E. Any time: roll back with `mode: rollback`, after your approval.
 
 Never reuse production credentials. The production `hostinger` branch, Hostinger's production Git key and the production `private/kamptrail-config.php` stay untouched.
+
+## Hosting findings applied (Gemini tasks 7 to 9, 2026-12-17, proposed)
+
+- open_basedir is set by `php_value` in `.htaccess`, which LiteSpeed honors. LiteSpeed says `.user.ini` is not intended for it, so the `.user.ini` copy is a fallback only. The health check proves the setting on the live server.
+- open_basedir scopes PHP to the preview folder. PHP's maintainers say it is not a hard security boundary against hostile PHP, so the owner's review of each PR diff before approving a publish stays the real gate.
+- The web app manifest link carries `crossorigin="use-credentials"`, so it loads behind basic auth. Service worker fetches are same-origin, so credentials go with them.

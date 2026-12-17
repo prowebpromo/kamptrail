@@ -16,6 +16,8 @@ function injectHtml(html, release) {
   if (!head || !body) throw new Error('A page has no <head> or <body> tag');
   let out = html.replace(/[ \t]*<meta\s+name=["']robots["'][^>]*>\s*\n?/gi, '');
   out = out.replace(/<head(?:\s[^>]*)?>/i, m => `${m}\n${P.ROBOTS_META}`);
+  // Behind basic auth the browser fetches the web app manifest without credentials unless told to (Gemini task 8d).
+  out = out.replace(/<link\s+rel="manifest"(?![^>]*crossorigin)/gi, '<link rel="manifest" crossorigin="use-credentials"');
   return out.replace(/<body(?:\s[^>]*)?>/i, m => `${m}\n${P.bannerFor(release)}`);
 }
 
