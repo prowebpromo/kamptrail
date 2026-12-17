@@ -36,7 +36,7 @@
     return feature;}
   function indexRow(row){const m=row.m||{};return{type:'Feature',geometry:{type:'Point',coordinates:[row.lng,row.lat]},properties:{forecastStates:Array.isArray(row.states)?row.states:[],elevation:m.e||null,id:row.id,legacy_ids:Array.isArray(row.legacy_ids)?row.legacy_ids:[],name:row.name,fee_status:m.f||'unknown',type:m.t||'unknown',amenities:Array.isArray(m.a)?m.a:[],amenity_filter:{g:Array.isArray(m.a)?m.a:[],s:Array.isArray(m.s)?m.s:[]},rig_friendly:Array.isArray(m.r)?m.r:[],road_difficulty:m.d||null,open_status:typeof m.o==='string'?m.o.trim().toLowerCase():null,rating:Number.isFinite(m.q)?m.q:null,...(Array.isArray(m.g)&&m.g.length&&!m.c?{site_evidence_legacy:true}:{}),access_kinds:Array.isArray(m.x)?m.x:[]}};}
   function find(sites,route,radius,filters={},exclude=[],table=global.KampTrailData?.getSiteDetails?.()){const near=corridor(route,radius),skip=new Set(exclude),out=[];for(const row of sites){if(skip.has(row.id)||!Number.isFinite(row.lng)||!Number.isFinite(row.lat))continue;const hit=near([row.lng,row.lat]);if(!hit)continue;const feature=indexFeature(row,table);out.push({row,feature,...hit});}const accepted=global.DataQuality?new Set(DataQuality.applyFilters(out.map(x=>x.feature),filters)):null;return out.filter(x=>!accepted||accepted.has(x.feature)).sort((a,b)=>a.leg-b.leg||a.progress-b.progress||a.distance-b.distance||a.row.name.localeCompare(b.row.name));}
-  const cacheName=()=>`kamptrail:${new URL('./',location.href).href}:routes-v1`;
+  const cacheName=()=>`kamptrail:${new URL('./',location.href).href}:routes-v1:${provider().id}`;
   const key=points=>points.map(p=>p.map(v=>+v.toFixed(5)).join(',')).join(';');
   const cacheURL=points=>new URL('__saved_road_route__?points='+encodeURIComponent(key(points)),new URL('./',location.href)).href;
   async function cached(points){try{const c=await caches.open(cacheName()),r=await c.match(cacheURL(points));if(r){const d=await r.json();if(validRoute(d)&&Number.isFinite(Date.parse(d.calculated_at)))return d;}}catch{}return null;}
@@ -45,7 +45,17 @@
   // still stands. It is read after the saved-route lookup, which can take time: before a saved route is returned,
   // before anything is sent to the router, and before a late answer is saved. A stale request sends nothing.
   const invalidated=()=>Object.assign(new Error(t("Your stops changed. Calculate the new route first.")),{name:'RouteInvalidated',invalidated:true});
-  async function calculate(points,{refresh=false,valid=null}={}){
+  // 2.62.0: the routing provider in use. Part of every cache key, so a provider change starts fresh.
+  const provider=()=>{const p=global.KampTrailProviders?.routing_provider;return{id:typeof p?.id==='string'&&p.id?p.id:'fossgis-osrm-car',name:p?.name||'FOSSGIS OSRM car routing',profile:p?.profile||'passenger car',
+    attribution:p?.attribution||'Routing © OpenStreetMap contributors, FOSSGIS routing server',fix_map:p?.fix_map||'https://www.openstreetmap.org/fixthemap'};};
+  const notRouted=blocked=>Object.assign(new Error(t("{name} is not routed: {why}",{name:blocked.name||blocked.id||t("A place"),why:whyNot(blocked)})),{name:'NotRoutable',blocked});
+  function whyNot(d){return d.state==='disputed'?t("its location is under review."):d.state==='map_point'?t("it is not reached by car."):t("checking which places can be routed. Try again in a moment.");}
+  async function calculate(points,{refresh=false,valid=null,places=null}={}){
+    // Every place on the route is checked before anything is read from the cache or sent: origin, stops, end.
+    if(Array.isArray(places)){
+      if(!global.DataQuality?.destinationGeneration?.())await global.KampTrailData?.ensureDestinations?.();
+      for(const f of places){const d=global.DataQuality.destination(f?.properties,f?.geometry?.coordinates);if(!d.routable)throw notRouted({...d,id:f?.properties?.id,name:f?.properties?.name});}
+    }
     const current=()=>typeof valid!=='function'||valid()===true;
     if(location.hostname==='prowebpromo.github.io')throw new Error(t("Road routing runs at kamptrail.com. Export your saved stops as GPX here, then import them at the current address."));
     if(!Array.isArray(points)||points.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)||Math.abs(p[0])>180||Math.abs(p[1])>85)||points.length<2||points.length>26||new Set(points.map(p=>p.join(','))).size<2)throw new Error(t("Choose at least two different locations, with at most 25 saved stops."));
@@ -183,5 +193,70 @@
     global.addEventListener?.('kamptrail:discoveryupdated',search);st.dialog.addEventListener('close',()=>global.removeEventListener?.('kamptrail:discoveryupdated',search),{once:true});if(global.KampTrailDiscovery?.active(filters))global.KampTrailDiscovery.load();
     radius.onchange=search;use.onchange=search;sort.onchange=search;let timer;terms.oninput=()=>{clearTimeout(timer);timer=setTimeout(search,200);};await load();
   }
-  global.KampTrailRoutes={version:'2.61.0',calculate,open,validRoute,indexFeature,find,serviceOrder,corridor,simplify,segmentDistance,miles,key,MAX_STOPS};
+  // 2.62.0: road drive times between one place and several. Passenger-car routing. One request for every
+  // routable place (OSRM table). Places that may not be routed are reported, never sent. No road route is
+  // reported as such, never replaced by a straight-line estimate.
+  const driveSettings=()=>{const d=global.KampTrailProviders?.drive_times||{},n=(v,f)=>Number.isFinite(v)&&v>0?v:f;
+    return{warn:n(d.gap_warn_m,400),withhold:n(d.gap_withhold_m,1609),tableMax:Math.min(25,n(d.table_max_destinations,25)),fallbackMax:Math.min(5,n(d.fallback_max_destinations,5))};};
+  const pt=p=>p.map(v=>+v.toFixed(5));
+  const driveCacheName=()=>`kamptrail:${new URL('./',location.href).href}:drive-times-v1:${provider().id}`;
+  // One entry per pair: both points, both destination states, the ledger generation, the provider and the direction.
+  const driveKey=(o,d,direction)=>new URL(`drive-cache/${encodeURIComponent([provider().id,global.DataQuality.destinationGeneration(),direction,o.state,pt(o.point).join(','),d.state,pt(d.point).join(',')].join('|'))}`,location.href).href;
+  async function driveCached(key){try{const c=await caches.open(driveCacheName()),r=await c.match(key);if(r){const v=await r.json();if(Number.isFinite(Date.parse(v.calculated_at)))return v;}}catch{}return null;}
+  async function driveRemember(key,value){try{const c=await caches.open(driveCacheName());await c.put(key,new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json'}}));const keys=await c.keys();for(const k of keys.slice(0,Math.max(0,keys.length-500)))await c.delete(k);}catch{}}
+  const offline=()=>globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false;
+  async function driveTimes(origin,destinations,{direction='from',valid=null,refresh=false}={}){
+    const current=()=>typeof valid!=='function'||valid()===true,settings=driveSettings();
+    if(!['from','to'].includes(direction))throw new Error('direction');
+    if(!global.DataQuality?.destinationGeneration?.())await global.KampTrailData?.ensureDestinations?.();
+    const o=global.DataQuality.destination(origin?.properties,origin?.geometry?.coordinates);
+    if(!o.routable)throw notRouted({...o,id:origin?.properties?.id,name:origin?.properties?.name});
+    const calcId=`${direction}|${o.state}|${pt(o.point).join(',')}|${global.DataQuality.destinationGeneration()}|${Date.now()}`;
+    const results=(destinations||[]).map(f=>{const d=global.DataQuality.destination(f?.properties,f?.geometry?.coordinates);
+      const base={id:f?.properties?.id||null,name:f?.properties?.name||'',state:d.state,verified:d.verified,reason:d.reason,
+        straight_miles:d.point?Math.round(miles(o.point,d.point)*10)/10:null,duration:null,distance:null,gap_m:null,warn:false,from_cache:false,calculated_at:null};
+      return d.routable?{...base,status:'pending',_d:d}:{...base,status:'withheld'};});
+    const finish=(r,v)=>{const gap=Number.isFinite(v.origin_gap_m)&&Number.isFinite(v.destination_gap_m)?Math.max(v.origin_gap_m,v.destination_gap_m):null;
+      Object.assign(r,{gap_m:gap,calculated_at:v.calculated_at});
+      if(v.duration==null)r.status='no_route';
+      else if(gap!=null&&gap>settings.withhold)r.status='withheld_gap';
+      else Object.assign(r,{status:'ok',duration:v.duration,distance:v.distance,warn:gap!=null&&gap>settings.warn,gap_unknown:gap==null});};
+    const pending=results.filter(r=>r.status==='pending');
+    for(const r of pending){const saved=await driveCached(driveKey(o,r._d,direction));if(!saved)continue;
+      if(offline()||(!refresh&&Date.now()-Date.parse(saved.calculated_at)<86400000)){finish(r,saved);r.from_cache=true;}}
+    if(!current())throw invalidated();
+    let todo=results.filter(r=>r.status==='pending');
+    if(todo.length&&offline()){todo.forEach(r=>{r.status='offline';});todo=[];}
+    if(todo.length>settings.tableMax)throw new Error(t("Choose up to {n} places for drive times.",{n:settings.tableMax}));
+    if(todo.length){
+      if(location.hostname==='prowebpromo.github.io')throw new Error(t("Road routing runs at kamptrail.com. Export your saved stops as GPX here, then import them at the current address."));
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+      let response,data;
+      try{response=await fetch('api/drive-times.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({origin:pt(o.point),destinations:todo.map(r=>pt(r._d.point)),direction}),signal:controller.signal});
+        data=await response.json().catch(()=>({}));}finally{clearTimeout(timer);}
+      if(!current())throw invalidated();
+      if(response.status===501&&data.table_unavailable){
+        // Without the table service, only a few explicitly chosen places, one route request each, spaced out.
+        if(todo.length>settings.fallbackMax)throw new Error(t("Drive times for many places at once are unavailable right now. Choose up to five places."));
+        for(const r of todo){
+          const pair=direction==='to'?[r._d.point,o.point]:[o.point,r._d.point];
+          const route=await calculate(pair.map(pt),{valid,refresh});
+          const g=Array.isArray(route.waypoint_gaps_m)?route.waypoint_gaps_m:null;
+          const v={duration:route.duration,distance:route.distance,calculated_at:route.calculated_at,origin_gap_m:g?g[direction==='to'?1:0]:null,destination_gap_m:g?g[direction==='to'?0:1]:null};
+          finish(r,v);if(!route.from_cache)await driveRemember(driveKey(o,r._d,direction),v);
+          if(!route.from_cache)await new Promise(res=>setTimeout(res,1200));
+        }
+      }else{
+        if(!response.ok||!data.ok||!Array.isArray(data.results)||data.results.length!==todo.length)throw new Error((data.message?t(data.message):null)||t("Road routing is unavailable. Try again later."));
+        for(let i=0;i<todo.length;i++){const x=data.results[i];
+          const v=x?{duration:x.duration,distance:x.distance,destination_gap_m:x.destination_gap_m,origin_gap_m:data.origin_gap_m,calculated_at:data.calculated_at}:{duration:null,distance:null,destination_gap_m:null,origin_gap_m:data.origin_gap_m,calculated_at:data.calculated_at};
+          finish(todo[i],v);await driveRemember(driveKey(o,todo[i]._d,direction),v);}
+      }
+    }
+    if(!current())throw invalidated();
+    // Checked again just before the answer is used: a place that changed state meanwhile is withheld.
+    for(const r of results){const f=(destinations||[]).find(x=>x?.properties?.id===r.id);const d=f&&global.DataQuality.destination(f.properties,f.geometry?.coordinates);if(d&&!d.routable)Object.assign(r,{status:'withheld',state:d.state,reason:d.reason,duration:null,distance:null});delete r._d;}
+    return{id:calcId,direction,results,provider:provider(),settings};
+  }
+  global.KampTrailRoutes={version:'2.61.0',driveTimes,provider,calculate,open,validRoute,indexFeature,find,serviceOrder,corridor,simplify,segmentDistance,miles,key,MAX_STOPS};
 })(typeof window!=='undefined'?window:globalThis);

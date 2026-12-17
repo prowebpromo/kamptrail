@@ -450,7 +450,10 @@
             const target = head ? [head.lng, head.lat] : area.center;
             // A campground at the target needs no route, and the router rejects identical points.
             const same = camp.lng === target[0] && camp.lat === target[1];
-            const route = same ? {duration: 0} : await global.KampTrailRoutes.calculate([[camp.lng, camp.lat], target]);
+            // 2.62.0: both places pass the destination rule before anything is sent or read from the cache.
+            const places = [{properties:{id:camp.id, name:camp.name, access_kinds:camp.access}, geometry:{coordinates:[camp.lng, camp.lat]}},
+              {properties:{id:head?.id || null, name:head?.name || ''}, geometry:{coordinates:target}}];
+            const route = same ? {duration: 0} : await global.KampTrailRoutes.calculate([[camp.lng, camp.lat], target], {places});
             const minutes = Math.max(1, Math.round(route.duration / 60));
             driveTimes.set(key, {minutes, head:head?.name || ''});
             if (!closed && selected === area && selectedHead === origin) { show(minutes, head?.name || ''); check.remove(); }
@@ -460,7 +463,7 @@
           }
         }, 'kt-trail-area-drive-check');
         // No car route is offered to a campsite BLM describes as reached by river or on foot.
-        const noVehicle = !global.DataQuality.drivable({access_kinds:camp.access});
+        const noVehicle = !global.DataQuality.drivable({id:camp.id, access_kinds:camp.access});
         if (noVehicle) drive.textContent = t('BLM describes arrival by river or on foot. No drive time is offered. Open the listing for BLM’s wording.');
         else if (driveTimes.has(key)) show(driveTimes.get(key).minutes, driveTimes.get(key).head); else item.append(check);
         if (!noVehicle && Array.isArray(camp.access)) item.append(element('span', 'kt-trail-area-fit', t('BLM names four-wheel drive for this site. Open the listing for BLM’s wording.')));

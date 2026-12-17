@@ -1,0 +1,153 @@
+{
+ "version": 1,
+ "description": "Reviewed destination ledger for 2.62.0 (docs/DESIGN_2.62.0_DESTINATIONS.md). Claude proposes entries with evidence. Only entries Codex has verified (verified_by and verified_at set) are published to data/campsites/destinations.json.",
+ "entries": {
+  "usfs:36913": {
+   "state": "disputed",
+   "reason": "Location under review: the published pin is about 44 km from the Forest Service reference for Cascade River and is shared with Wilson Lake.",
+   "evidence": [
+    "Codex validation addendum 2026-12-16 (claude/kamptrail-post247-validation-addendum-2026-12-16.md): Cascade River usfs:36913 and Wilson Lake usfs:36965 share one index pin; their Forest Service references are about 44,191 m and 25 m from the common source point.",
+    "Index 2026-12-17: usfs:36913 and usfs:36965 both at 47.660324, -91.062733."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "",
+   "verified_at": "",
+   "related": {
+    "usfs:36965": "Wilson Lake: its reference is 25 m from the shared pin. No entry proposed."
+   }
+  },
+  "usfs:66330": {
+   "state": "disputed",
+   "reason": "Location under review: the published pin is about 23 km from the Forest Service reference for Devil Creek.",
+   "evidence": [
+    "Codex validation addendum 2026-12-16: Devil Creek usfs:66330 differs by 23,303 m from its keyed reference. Devil's Corkscrew usfs:66336 is about 42 m from the shared source geometry.",
+    "Index 2026-12-17: usfs:66330 at 48.110547, -113.696133."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "",
+   "verified_at": ""
+  },
+  "usfs:13388": {
+   "state": "disputed",
+   "reason": "Location under review: the published pin is about 15 km from the Forest Service reference for Red Bridge.",
+   "evidence": [
+    "Codex validation addendum 2026-12-16: Red Bridge usfs:13388 differs by 15,301 m. Brady's Camp and Long Point Group in the same cluster are preserved.",
+    "Index 2026-12-17: usfs:13388 at 39.992688, -120.80396."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "",
+   "verified_at": ""
+  },
+  "ridb:247012": {
+   "state": "disputed",
+   "reason": "Location under review: the published pin is about 2.7 km from the Forest Service site record for Wood Camp, which a third-party listing supports.",
+   "evidence": [
+    "Recomputed 2026-12-17 against the merged host. Wood Camp usfs:9835 merged into ridb:247012 in 2.60.4. Host pin 41.773639, -111.654881.",
+    "Recreation.gov facility 247012 (export 2026-12-16) and the Forest Service recreation-area record usfs:9835 agree with the host pin (1 m apart).",
+    "Forest Service INFRA site 5149.003441 (data/sources/usfs-infra-keys.json, key for recreation area 9835) is at 41.7968, -111.6447, 2,710 m from the host pin, and names Recreation.gov listing 10049551, not facility 247012.",
+    "Campendium lists Wood Camp at GPS 41.797, -111.644 (https://www.campendium.com/wood-camp), matching the INFRA site point.",
+    "Descriptions place it on the Logan River beside the Jardine Juniper Trail (https://thedyrt.com/camping/wyoming/utah-wood-camp)."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "",
+   "verified_at": "",
+   "note": "No pin is moved. If Codex confirms the INFRA point, a later reviewed 'arrival' entry can carry it."
+  },
+  "ridb:234055": {
+   "state": "disputed",
+   "reason": "Arrival under review: the reachable entrance on the common access road is not yet verified.",
+   "evidence": [
+    "Codex validation addendum 2026-12-16: keep Stevens Creek pending. The US 50 junction is a turn reference. Loop C branches before the A/B junction. Verify actual arrival on the common access road before enabling a destination.",
+    "OSM way 369742932 (Stevens Creek Campground) is 642 m from facility 234055 and stays a separate listing (Tier 2 pending)."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "",
+   "verified_at": ""
+  },
+  "ridb:233263": {
+   "state": "map_point",
+   "reason": "Boat-in only. Recreation.gov: all sites are only reachable by boat.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16, Facilities_API_v1.csv, FacilityDescription and FacilityDirections: \"All sites are only reachable by boat.\" \"Bartoo Island can only be access by boat.\""
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "",
+   "verified_at": "",
+   "related": {
+    "usfs:6773": "Bartoo Island Group Site/Campgrounds, a separate Forest Service listing. Check its own record before any entry."
+   }
+  },
+  "ridb:233264": {
+   "state": "map_point",
+   "reason": "Boat-in only. Recreation.gov: all sites are only reachable by boat.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16, Facilities_API_v1.csv, FacilityDescription and FacilityDirections: \"All sites are only reachable by boat.\" \"Kalispell Island can only be accessed by boat.\""
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "",
+   "verified_at": "",
+   "related": {
+    "usfs:6772": "Kalispell Island Group Site and other Campgrounds, a separate Forest Service listing. Check its own record before any entry."
+   }
+  },
+  "ridb:231906": {
+   "state": "map_point",
+   "reason": "Boat-in or hike-in only. Recreation.gov: the campground is 2 miles from the nearest road.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16, Facilities_API_v1.csv, FacilityDescription and FacilityDirections: \"2 miles from the nearest road\" and \"only accessible to visitors who boat or hike-in\". Hikers use the Hideout/Carter Creek Trailhead."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "",
+   "verified_at": ""
+  },
+  "ridb:233995": {
+   "state": "map_point",
+   "reason": "Boat-in only. Recreation.gov: Jarvies Canyon is only accessed by boat.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16, Facilities_API_v1.csv, FacilityDescription and FacilityDirections: Jarvies Canyon \"is only accessed by boat\". Nearest ramp: Cedar Springs Marina."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "",
+   "verified_at": "",
+   "related": {
+    "usfs:72189": "Jarvies Canyon Boat-In Campground, a separate Forest Service listing.",
+    "osm:node:2344691858": "Jarvies Canyon Campground, OpenStreetMap."
+   }
+  },
+  "ridb:233996": {
+   "state": "map_point",
+   "reason": "Boat-in only. Recreation.gov: campers must boat in.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16, Facilities_API_v1.csv, FacilityDescription and FacilityDirections: \"Campers must boat-in to the facility\". Jarvies Canyon \"is only accessed by boat\"."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "",
+   "verified_at": ""
+  },
+  "ridb:233993": {
+   "state": "map_point",
+   "reason": "Hike-in only. Recreation.gov: reached by a 2.5-mile hike.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16, Facilities_API_v1.csv, FacilityDescription and FacilityDirections: \"This campground is Hike In only.\" Reached \"by a 2.5-mile hike\"."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "",
+   "verified_at": "",
+   "related": {
+    "usfs:26273": "Member of ridb:233993, so the entry applies to it.",
+    "osm:node:4958504258": "Fisherman's Group Camp, OpenStreetMap, a separate listing 30 m away."
+   }
+  }
+ }
+}
