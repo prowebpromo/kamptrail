@@ -2,7 +2,7 @@
 
 Release A of the four-release MVP sequence (owner approval 2026-12-16). Design: `docs/DESIGN_2.61.0_SUITABILITY.md`, with Codex's review decisions of 2026-12-16 at the end of that note. Version 2.61.0, service worker cache `kt-v116`.
 
-Rebased onto 2.60.5 (`1510c25`, #247) with every dependent data file regenerated. Codex verified the rebase and catalogue identity in both orders at `9987990`. The corrections authorized on 2026-12-17 (filter performance, status provenance, Elk Creek identification) follow it on this branch, with this report.
+Rebased onto 2.60.5 (`1510c25`, #247) with every dependent data file regenerated. Codex verified the rebase and catalogue identity in both orders at `9987990`. The corrections authorized on 2026-12-17 (filter performance, status provenance, Elk Creek identification) follow at `8efefeb`, then the note scoping Codex required in its review of `8efefeb`.
 
 ## What changes for a camper
 - My rig and Filters offer Any, Tent, Travel trailer, Fifth wheel, Motorhome, Truck camper, Pop-up camper and Camper van.
@@ -12,6 +12,7 @@ Rebased onto 2.60.5 (`1510c25`, #247) with every dependent data file regenerated
 - Host, payment and placeholder rows are not campsites. Sites typed electric count as electric with unknown amperage.
 - A reviewed campground limit shorter than the rig excludes it even when a site lists more. Where a campground publishes restriction wording with no reviewed limit, the answer carries a warning.
 - Every fit line reads one resolved rig: the active filters when they hold a length or hookups, otherwise the saved My rig profile. Only the map's own filtering requires the filters.
+- Notes describe the sites that fit. When some sites match, a note about particular sites (amperage, driveway, walk-in, a shorter vehicle length) comes only from the matching sites. A campground-wide note (a reviewed limit, combined length, published restriction wording, a site over the campground limit) always stays. When nothing matches, the reasons for the exclusion stay and amperage, which never excludes, is not mentioned. When matching sites with electric include some with a listed amperage and some without, the note says so: "Some of these sites list electric amperage and some do not." (Codex review, 2026-12-17.)
 
 ## Data
 - `scripts/build_ridb_sites.py` writes site classes (`v`) and reviewed limits (`lim`) per facility, a `generation` hash, and keeps the old `t`, `r`, `L`, `g` fields for one release. Campsite ids for every left-out row are in `data/sources/ridb-site-audit.json` (not published).
@@ -66,7 +67,7 @@ Baseline: 2.60.5 code and data at `1510c25`, 34,668 listings. The baseline index
 | Id | `ridb:234505` | `ridb:234053` |
 | State, location | Idaho, 46.7919, -116.1731 | Colorado, 38.4678, -107.1758 |
 | Managed by (RIDB export) | USDA Forest Service, Nez Perce-Clearwater National Forests | National Park Service, Curecanti National Recreation Area |
-| 35 ft, any rig, electric | 13 sites: 11 fit, 2 fit with a driveway caveat. Amperage not listed | 28 sites fit, every one listing 50 amps |
+| 35 ft, any rig, electric | 13 sites: 11 fit, 2 fit with a driveway caveat. Notes: amperage not listed, driveway shorter than the vehicle length | 28 sites fit, every one listing 50 amps. No amperage note (until 2026-12-17 four non-matching sites without an amperage produced "Electric amperage is not listed") |
 | 35 ft fifth wheel | 0 fits. Other equipment only | 0 fits. 36 other equipment, 37 conflict, 61 unknown |
 
   The 13-site electric and length test case in the 2.61.0 requirements is the Clearwater campground.
@@ -82,7 +83,7 @@ Corrected on 2026-12-17 at Codex's request:
 
 Every timed pass below uses a different rig length from the one before (35 and 36 ft in turn), so no cached verdict is reused. This is the first pass after a filter change, the worst case. "List render" is what the list runs on a filter change: 2.60.5 ran matches and the hidden-unknown count, the first 2.61.0 head added the group pass, the correction runs matches plus one `filterBuckets` pass.
 
-Node, full catalogue (`docs/acceptance/suitability-2.61.0-measure.json`, 41 passes, median of three runs): 11.9 ms for 2.60.5, 6.6 ms now (45 percent faster).
+Node, full catalogue (`docs/acceptance/suitability-2.61.0-measure.json`, 41 passes, median of three runs): 11.9 ms for 2.60.5 and 6.6 ms at `8efefeb` in one session. 12.5 ms and 8.8 ms with note scoping in a later, slower session. The previous head measured 8.0 to 10.9 ms back to back in that same session, so note scoping costs nothing measurable. About 30 to 45 percent faster than 2.60.5 either way.
 
 Chromium (`docs/acceptance/suitability-2.61.0-bench.json`): three runs, each the median of 30 passes. Median of the three, then the range, in ms. Phone is 390x844 with CPU throttled 4x.
 
@@ -98,12 +99,14 @@ Chromium (`docs/acceptance/suitability-2.61.0-bench.json`): three runs, each the
 
 Budget, against 2.60.5:
 - Within budget: every phone pass (any rig +0 percent, unknown included -2 percent, list render -81 percent), desktop any rig (-38 percent), desktop list render (-90 percent).
-- One remaining exception: desktop, unknown listings included, 5.5 ms against 4.1 ms (+34 percent, 1.4 ms). Node shows the same pass 41 percent faster than 2.60.5, and 2.60.5's own desktop range on this pass is 3.9 to 7.0 ms, so this is near the noise floor of the browser measurement. Reported for review.
+- One exception, approved by Codex on 2026-12-17: desktop, unknown listings included, 5.5 ms against 4.1 ms (+34 percent, 1.4 ms). Node shows the same pass 41 percent faster than 2.60.5, and 2.60.5's own desktop range on this pass is 3.9 to 7.0 ms, so this is near the noise floor of the browser measurement. Optimization for this release stops here.
 - Run-to-run spread on this machine is wide (2.60.5's phone any-rig pass ranged 20.0 to 36.3 ms across runs). Treat single figures as approximate.
 
 ## Tests
 - First 2.61.0 head `9987990` (CI): Node 930 of 930, Python 551 OK, browser 433 passed, 0 failed, 0 retries. Catalogue identity default and reversed: 0 differences (Codex verified both independently).
-- Corrections, locally: Node 938 of 938, Python 556 OK (12 skipped for local tools). CI on the final head is recorded in the PR.
+- Corrections at `8efefeb` (CI): Node 938 of 938, MySQL 25, backup 1, Python 556 OK, browser 433 passed, Catalogue default and reversed green.
+- Note scoping, locally: Node 945 of 945. CI on the final head is recorded in the PR.
+- New with note scoping: `tests/suitability-notes.test.js` (5: mixed amperage, warnings from non-matching sites left out, campground-wide restrictions kept with and without matches, exclusion reasons kept and amperage dropped when nothing matches, counts unaffected) and two Elk Creek cases (no amperage warning for `ridb:234053`, the Clearwater campground keeps its own notes).
 - New with the corrections: `tests/suitability-single-pass.test.js` (5: single pass against a fresh engine over the full catalogue and 216 filter combinations, cache equality, cache invalidation by criteria, evidence and generation, frozen results, other filters still applied), `tests/suitability-elk-creek.test.js` (3), `scripts/tests/test_fetch_ridb_site_status.py` (5: per-facility response time, run-start label, incomplete list keeps the previous entry, 403 stops and keeps what was stored, the builder reads both labels).
 - Upgrade (`tests/browser/upgrade-2610.spec.js`): saved rig, filters and trip from 2.60.x survive the 2.61.0 service worker upgrade, desktop and phone.
 - From the first head: `tests/suitability.test.js` (14), `tests/rig-profile-v2.test.js` (4), `scripts/tests/test_ridb_suitability.py` (11), `scripts/tests/test_ridb_administrative.py` (5), `tests/nearest-match-fixtures.test.js` (2).
@@ -117,7 +120,5 @@ Recorded in PR #251, merged 2026-12-17 as `6754993`. Production at `1510c25`, de
 - Campsite ids on the card. They are in the audit report only, to stay inside the size budget.
 
 ## Open for review
-1. Desktop filter time with unknown listings included is 34 percent over 2.60.5 in Chromium (1.4 ms), within noise and faster in Node. Every other pass is within budget.
-2. A note can come from sites that do not qualify. Gunnison's Elk Creek (`ridb:234053`) reads "Electric amperage is not listed" because four electric sites without an amperage do not qualify, while all 28 qualifying sites list 50 amps. The engine collects notes from every class, as reviewed. Limiting notes to qualifying classes changes reviewed wording, so it is left for Codex's decision.
-3. 25 rows are nonvisitor by name while the API calls them "Open". The name rule wins. Codex may want to see the list (`ridb-site-audit.json`, reason `name`).
-4. The saved profile drives fit wording when the filters hold no rig. The map list is filtered only by the filters.
+1. 25 rows are nonvisitor by name while the API calls them "Open". The name rule wins. Codex may want to see the list (`ridb-site-audit.json`, reason `name`).
+2. The saved profile drives fit wording when the filters hold no rig. The map list is filtered only by the filters.

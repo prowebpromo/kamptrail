@@ -42,3 +42,18 @@ test('Elk Creek, Curecanti NRA (ridb:234053, CO, Gunnison pilot): 28 sites for a
   assert.deepEqual([fifth.qualifying, fifth.counts.alternative, fifth.counts.conflict, fifth.counts.unknown], [0, 36, 37, 61]);
   assert.equal(fifth.state, 'alternative');
 });
+
+// Notes describe the sites that qualify, when any do (Codex review, 2026-12-17).
+test('Elk Creek, Curecanti NRA (ridb:234053): no amperage warning, because every qualifying site lists 50 amps', () => {
+  const any = judge('ridb:234053', {rigLength: 35, hookups: ['electric']});
+  assert.equal(any.qualifying, 28);
+  assert.ok(!any.notes.includes('amperage_unknown') && !any.notes.includes('amperage_mixed'), any.notes.join());
+  // A conflict elsewhere in the campground is not a note about the qualifying sites.
+  assert.ok(!any.notes.includes('vehicle_shorter'), any.notes.join());
+  assert.ok(!/amperage/i.test(DQ.suitabilityText(any, DQ.rigCriteria({rigLength: 35, hookups: ['electric']}))));
+});
+
+test('Elk Creek, Clearwater NF (ridb:234505): the qualifying sites keep their own amperage and driveway notes', () => {
+  const any = judge('ridb:234505', {rigLength: 35, hookups: ['electric']});
+  assert.deepEqual(any.notes, ['amperage_unknown', 'driveway_below_vehicle']);
+});

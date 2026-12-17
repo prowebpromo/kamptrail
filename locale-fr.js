@@ -2480,6 +2480,7 @@
   "Campsite details are unavailable. Reconnect to update.": "Les détails des emplacements sont indisponibles. Reconnectez-vous pour mettre à jour.",
   "No campsite details from Recreation.gov.": "Aucun détail d'emplacement de Recreation.gov.",
   "Electric amperage is not listed.": "L'ampérage électrique n'est pas indiqué.",
+  "Some of these sites list electric amperage and some do not.": "Certains de ces emplacements indiquent l'ampérage électrique, d'autres non.",
   "Some driveways are shorter than the listed vehicle length.": "Certaines entrées sont plus courtes que la longueur de véhicule indiquée.",
   "Some driveways are shorter than your rig.": "Certaines entrées sont plus courtes que votre véhicule.",
   "This campground limits combined length with the tow vehicle. Add your travel length in My rig to check.": "Ce camping limite la longueur totale avec le véhicule tracteur. Ajoutez votre longueur de convoi dans Mon véhicule pour vérifier.",
