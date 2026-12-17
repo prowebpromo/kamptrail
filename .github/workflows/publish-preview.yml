@@ -1,0 +1,122 @@
+name: Publish preview
+# Publishes one pull request head to https://preview.kamptrail.com/ through the private repository
+# prowebpromo/kamptrail-preview, branch hostinger-preview. Hostinger pulls that branch read-only.
+# This job holds the preview deploy key. It runs main's scripts only and never executes pull request code:
+# the package was built by the credential-free "Preview build" workflow and is checked here as data.
+# Details: docs/preview/PREVIEW.md
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: publish a PR head, roll back to an earlier preview release, or bootstrap the empty branch once
+        type: choice
+        options: [publish, rollback, bootstrap]
+        default: publish
+      pr:
+        description: Pull request number (publish)
+        type: string
+        default: ''
+      sha:
+        description: Exact pull request head commit, 40 characters (publish)
+        type: string
+        default: ''
+      rollback_to:
+        description: Earlier hostinger-preview release commit (rollback)
+        type: string
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: kamptrail-preview-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    # Only from main. The preview environment also allows main only and requires the owner's approval.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment:
+      name: preview
+      url: https://preview.kamptrail.com/
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      pull-requests: read
+    env:
+      PREVIEW_REMOTE: git@github.com:prowebpromo/kamptrail-preview.git
+      PREVIEW_BRANCH: hostinger-preview
+      MODE: ${{ inputs.mode }}
+      PR: ${{ inputs.pr }}
+      SHA: ${{ inputs.sha }}
+      ROLLBACK_TO: ${{ inputs.rollback_to }}
+      PREVIEW_SITE_ROOT: ${{ vars.PREVIEW_SITE_ROOT }}
+    steps:
+      - name: Main's scripts only
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - name: Check the request
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          case "$MODE" in
+            publish) [[ "$PR" =~ ^[1-9][0-9]{0,6}$ ]] && [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo 'publish needs pr and a full sha'; exit 1; } ;;
+            rollback) [[ "$ROLLBACK_TO" =~ ^[0-9a-f]{40}$ ]] || { echo 'rollback needs a full release commit'; exit 1; } ;;
+            bootstrap) ;;
+            *) exit 1 ;;
+          esac
+          [[ "$PREVIEW_SITE_ROOT" =~ ^/home/[a-z0-9_]{1,32}/domains/preview\.kamptrail\.com$ ]] || { echo 'Set the PREVIEW_SITE_ROOT variable on the preview environment'; exit 1; }
+      - name: Revalidate the pull request head, its checks and its build
+        id: first
+        if: inputs.mode == 'publish'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/preview/revalidate.js --repo "$GITHUB_REPOSITORY" --pr "$PR" --sha "$SHA"
+      - name: Download the preview package from its build run
+        if: inputs.mode == 'publish'
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: ${{ steps.first.outputs.artifact_name }}
+          run-id: ${{ steps.first.outputs.build_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/preview-artifact
+      - name: Verify the package with main's rules
+        if: inputs.mode == 'publish'
+        run: node scripts/preview/verify-artifact.js "$RUNNER_TEMP/preview-artifact" --sha "$SHA" --pr "$PR"
+      - name: Write the preview site root into the password and PHP settings
+        if: inputs.mode == 'publish'
+        run: node scripts/preview/render-site.js "$RUNNER_TEMP/preview-artifact/site" --site-root "$PREVIEW_SITE_ROOT"
+      - name: Load the preview deploy key
+        env:
+          PREVIEW_DEPLOY_KEY: ${{ secrets.PREVIEW_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$PREVIEW_DEPLOY_KEY" || { echo 'The PREVIEW_DEPLOY_KEY secret is not set on the preview environment'; exit 1; }
+          umask 077
+          mkdir -p "$RUNNER_TEMP/preview-ssh"
+          printf '%s\n' "$PREVIEW_DEPLOY_KEY" > "$RUNNER_TEMP/preview-ssh/key"
+          cp scripts/preview/github-known-hosts "$RUNNER_TEMP/preview-ssh/known_hosts"
+          echo "GIT_SSH_COMMAND=ssh -i $RUNNER_TEMP/preview-ssh/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/preview-ssh/known_hosts" >> "$GITHUB_ENV"
+      - name: Revalidate again immediately before publication
+        if: inputs.mode == 'publish'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.first.outputs.artifact_id }}
+        run: node scripts/preview/revalidate.js --repo "$GITHUB_REPOSITORY" --pr "$PR" --sha "$SHA" --expect-artifact "$ARTIFACT_ID"
+      - name: Publish to hostinger-preview
+        if: inputs.mode == 'publish'
+        run: node scripts/preview/publish-preview.js --site "$RUNNER_TEMP/preview-artifact/site" --remote "$PREVIEW_REMOTE" --branch "$PREVIEW_BRANCH" --sha "$SHA" --pr "$PR"
+      - name: Roll back to an earlier preview release
+        if: inputs.mode == 'rollback'
+        run: node scripts/preview/publish-preview.js --rollback "$ROLLBACK_TO" --remote "$PREVIEW_REMOTE" --branch "$PREVIEW_BRANCH"
+      - name: Bootstrap the empty branch with a placeholder
+        if: inputs.mode == 'bootstrap'
+        run: node scripts/preview/publish-preview.js --bootstrap --site-root "$PREVIEW_SITE_ROOT" --remote "$PREVIEW_REMOTE" --branch "$PREVIEW_BRANCH"
+      - name: Remove the deploy key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/preview-ssh"
