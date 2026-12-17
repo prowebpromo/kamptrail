@@ -1,6 +1,6 @@
 {
   "generated": "2026-11-29T14:29:02.076Z",
-  "total_sites": 45355,
+  "total_sites": 45228,
   "states": [
     {
       "state": "AK",
@@ -16,15 +16,15 @@
     },
     {
       "state": "AZ",
-      "count": 1155
+      "count": 1154
     },
     {
       "state": "CA",
-      "count": 4314
+      "count": 4290
     },
     {
       "state": "CO",
-      "count": 1792
+      "count": 1759
     },
     {
       "state": "CT",
@@ -52,7 +52,7 @@
     },
     {
       "state": "ID",
-      "count": 2144
+      "count": 2142
     },
     {
       "state": "IL",
@@ -80,7 +80,7 @@
     },
     {
       "state": "MD",
-      "count": 513
+      "count": 512
     },
     {
       "state": "ME",
@@ -88,11 +88,11 @@
     },
     {
       "state": "MI",
-      "count": 2182
+      "count": 2178
     },
     {
       "state": "MN",
-      "count": 1975
+      "count": 1970
     },
     {
       "state": "MO",
@@ -104,7 +104,7 @@
     },
     {
       "state": "MT",
-      "count": 1066
+      "count": 1063
     },
     {
       "state": "NC",
@@ -128,11 +128,11 @@
     },
     {
       "state": "NM",
-      "count": 821
+      "count": 820
     },
     {
       "state": "NV",
-      "count": 980
+      "count": 966
     },
     {
       "state": "NY",
@@ -148,7 +148,7 @@
     },
     {
       "state": "OR",
-      "count": 3011
+      "count": 2997
     },
     {
       "state": "PA",
@@ -176,11 +176,11 @@
     },
     {
       "state": "UT",
-      "count": 1609
+      "count": 1602
     },
     {
       "state": "VA",
-      "count": 832
+      "count": 831
     },
     {
       "state": "VT",
@@ -188,19 +188,19 @@
     },
     {
       "state": "WA",
-      "count": 2374
+      "count": 2369
     },
     {
       "state": "WI",
-      "count": 1464
+      "count": 1455
     },
     {
       "state": "WV",
-      "count": 640
+      "count": 639
     },
     {
       "state": "WY",
-      "count": 831
+      "count": 829
     }
   ],
   "source": "saved-merged-snapshots",

@@ -529,7 +529,7 @@
   }
   function popupOptions(){return {maxWidth:popupLayout().width,autoPanPaddingTopLeft:[12,80],autoPanPaddingBottomRight:[12,28]};}
   // What a merged agency record says about opening, season, restrictions or fee, kept as that record's statement
-  // with its source and date. It never sets this listing's own status (2.60.4).
+  // with its source and date. It never sets this listing's own status (2.60.5).
   function memberNotices(p){
     return (Array.isArray(p.member_notices)?p.member_notices:[]).map(n=>{
       const parts=[];
@@ -733,7 +733,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.60.4',
+    version:'2.60.5',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
