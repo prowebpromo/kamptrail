@@ -461,7 +461,9 @@
     const F=window.KampTrailFilters,rig=F?.rigCriteria?F.rigCriteria():DataQuality.rigCriteria(window.kamptrailFilters||{});
     const fit=rig.siteActive?(F?.rigFitText?F.rigFitText(DataQuality.suitability(p,rig),rig):DataQuality.suitabilityText(DataQuality.suitability(p,rig),rig)):'';
     const h=p.hookups||{},hk=[['electric','electric'],['water','water'],['sewer','sewer']].filter(([k])=>h[k]>0).map(([k,l])=>t("{0} at {1}", {"0":(uiLabel('hookup',l)),"1":(h[k])}));
-    return `<div><strong>${t("RV sites (Recreation.gov):")}</strong> ${esc(parts.join(' · '))}</div>${fit?`<div class="kt-rig-fit"><strong>${t("For your rig:")}</strong> ${esc(fit)}${rig.source==='profile'?` <button type="button" class="kt-linkbtn kt-apply-rig" data-kt-action="apply-rig">${t('Apply My rig to filters')}</button>`:''}</div>`:''}${hk.length?`<div><strong>${t("Hookups reported:")}</strong> ${esc(hk.join(', '))}${t(' sites')}</div>`:''}`;
+    // Road and approach limits: their own line, apart from the fit line, never part of the fit.
+    const road=Array.isArray(p.approach_restrictions)&&p.approach_restrictions.length?`<div class="kt-approach-restriction"><strong>${t("Road access limits:")}</strong> ${p.approach_restrictions.map(r=>`${t('“{text}”',{text:esc(r.text)})} <span class="kt-fine">(${esc(t(r.source))})</span>`).join(' ')}</div>`:'';
+    return road+`<div><strong>${t("RV sites (Recreation.gov):")}</strong> ${esc(parts.join(' · '))}</div>${fit?`<div class="kt-rig-fit"><strong>${t("For your rig:")}</strong> ${esc(fit)}${rig.source==='profile'?` <button type="button" class="kt-linkbtn kt-apply-rig" data-kt-action="apply-rig">${t('Apply My rig to filters')}</button>`:''}</div>`:''}${hk.length?`<div><strong>${t("Hookups reported:")}</strong> ${esc(hk.join(', '))}${t(' sites')}</div>`:''}`;
   }
   function ridbAmenitiesText(p){
     const data=p.ridb_amenity_evidence;
@@ -758,7 +760,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.61.0',
+    version:'2.62.1',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){

@@ -28,7 +28,7 @@
     p.querySelector('#f-rig').value=state.filters.rigSize;
     p.querySelectorAll('[name="f-amenity"]').forEach(el=>{el.checked=state.filters.amenities.includes(el.value);});
     p.querySelectorAll('[data-camper-filter]').forEach(n=>{n.value=String(state.filters[n.dataset.camperFilter]??'');});
-    p.querySelector('#f-length').value=state.filters.rigLength>0?String(state.filters.rigLength):'';
+    p.querySelector('#f-length').value=state.filters.rigLength>0?String(Number(state.filters.rigLength.toFixed(2))):'';
     p.querySelector('#f-length-unknown').checked=!!state.filters.rigIncludeUnknown;
     p.querySelectorAll('[name="f-hookup"]').forEach(el=>{el.checked=state.filters.hookups.includes(el.value);});
   }
@@ -86,7 +86,7 @@
     return metric?t('{length} m',{length:Number((feet*0.3048).toFixed(3))}):t('{length} ft',{length:window.DataQuality.lengthFeetLabel(feet)});
   }
   window.KampTrailFilters={
-    version:'2.61.0',rigCriteria,rigLengthText,rigFitText,applyMyRig,applyMyRigButton,
+    version:'2.62.1',rigCriteria,rigLengthText,rigFitText,applyMyRig,applyMyRigButton,
     init(map){
       const p=document.createElement('dialog');p.id='kt-filter-panel';p.style.cssText='display:none;position:absolute;left:12px;width:300px;border-radius:10px;box-shadow:0 4px 20px #0003';
       p.setAttribute('aria-label',t("Campsite filters"));

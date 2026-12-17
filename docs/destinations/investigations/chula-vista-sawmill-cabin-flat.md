@@ -1,6 +1,6 @@
 # Investigation: Chula Vista, Sawmill and Cabin Flat
 
-Opened 2026-12-17 at Codex's request after Gemini's audit. Status: open. No coordinate is changed. Chula Vista and Sawmill are still routed as listed points. Cabin Flat is withheld as disputed since 2026-12-17 at Codex's direction (usfs:41728, with its OSM twin osm:node:4225912097 proposed) until current access is verified. Parking arrivals: walk-in-parking-arrivals.md.
+Opened 2026-12-17 at Codex's request after Gemini's audit. Status: open. No coordinate is changed. Chula Vista and Sawmill vehicle arrivals remain under review. Cabin Flat and its OSM twin (usfs:41728 and osm:node:4225912097) are disputed until current access is verified. Parking arrivals: walk-in-parking-arrivals.md.
 
 ## usfs:10982 Chula Vista Walk-in Campground (Los Padres NF)
 - Published point 34.813305, -119.122812, equal to the Forest Service record.
@@ -21,5 +21,11 @@ Opened 2026-12-17 at Codex's request after Gemini's audit. Status: open. No coor
 - The destination rule has no seasonal state. A drive time in summer would still send a car down an overgrown road the agency calls very hard to follow.
 - Options for review: (a) map_point year-round with the agency's wording, because the agency describes the access road as overgrown in any season; (b) an arrival entry at Lupine Campground, the hike start, with the 3-mile hike stated; (c) a seasonal state in a later release. Recommended for 2.62.0: (b) if an agency point for Lupine Campground is verified, otherwise (a). The owner or Codex decides.
 
-## Not changed
-No coordinates, identities or published classifications. These three are listed as candidates in the geographic anomaly report.
+## Scope
+Coordinates and identities remain unchanged. These three are listed as candidates in the geographic anomaly report.
+
+## 2026-12-17 update (Tahoe handoff v2, Gate 5)
+
+Codex directed blocking usfs:10982 and usfs:20610 pending vehicle arrival review. Both are now disputed in the ledger.
+- [OpenStreetMap way 227076661](https://www.openstreetmap.org/way/227076661) is a separate published listing. Its own record in `data/campsites/CA_merged.geojson` carries `access=foot`, `caravans=no`, and "Walk in from Chula Vista Parking." Its website points at Forest Service recid 10982. Codex verified these fields against the 2026-11-29 snapshot. The campground way is map-only on its own evidence. The separate Forest Service entry remains disputed. Neither pin represents verified parking.
+- Withhold both campsite coordinates for saved point-only stops. Mount Pinos retains its own routing decision. A future reviewed parking arrival requires separate evidence.

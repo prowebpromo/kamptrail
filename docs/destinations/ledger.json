@@ -81,8 +81,8 @@
    "source": "RIDB export 2026-12-16 Facilities_API_v1.csv facility 247012; data/sources/usfs-infra-keys.json site 5149.003441; https://www.campendium.com/wood-camp; https://www.recreation.gov/camping/campgrounds/10049551",
    "related": {
     "ridb:247316": {
-     "disposition": "investigation",
-     "note": "Preston Valley (host of usfs:9598) sits exactly on Wood Camp's host pin; its Forest Service reference agrees with that point. Covered by the separate Wood Camp / Preston Valley / Recreation.gov 10049551 investigation. Identities and coordinates preserved."
+     "disposition": "member",
+     "note": "Preston Valley now has its own disputed entry (Codex, Tahoe handoff v2, Gate 5). Its shared pin is blocked by position."
     },
     "osm:way:1073135441": {
      "disposition": "proposed",
@@ -1081,6 +1081,123 @@
    },
    "verified_by": "Codex",
    "verified_at": "2026-12-17"
+  },
+  "ridb:247316": {
+   "state": "disputed",
+   "reason": "Location under review: Preston Valley publishes the same point as Wood Camp and two other facilities. The shared pin is not a verified vehicle arrival.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16 (Facilities_API_v1.csv): 247316 Preston Valley Campground at 41.773639, -111.654881, the same point published for Wood Camp ridb:247012. See docs/destinations/investigations/wood-camp-preston-valley.md."
+   ],
+   "source": "docs/destinations/investigations/wood-camp-preston-valley.md",
+   "directed": "Codex, Tahoe handoff v2, Gate 5, 2026-12-17: block the unresolved shared pin even when accessed through Preston Valley instead of Wood Camp.",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "block_pin": true
+  },
+  "usfs:10982": {
+   "state": "disputed",
+   "reason": "Access under review: a walk-in campground. Its parking or vehicle arrival is not verified.",
+   "evidence": [
+    "Forest Service record usfs:10982 Chula Vista Walk-in Campground. Its description says only \"Jeffery pine shaded camp\". \"Walk-in\" appears in the name. No parking point is published. See docs/destinations/investigations/chula-vista-sawmill-cabin-flat.md and walk-in-parking-arrivals.md."
+   ],
+   "source": "docs/destinations/investigations/chula-vista-sawmill-cabin-flat.md",
+   "directed": "Codex, Tahoe handoff v2, Gate 5, 2026-12-17: withhold direct driving directions pending vehicle arrival review. Do not infer a parking location from the name.",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "related": {
+    "osm:way:85211453": {
+     "disposition": "independent",
+     "note": "Mount Pinos Campground, OpenStreetMap, 1,310 m away. A different campground."
+    },
+    "usfs:10990": {
+     "disposition": "independent",
+     "note": "Mt. Pinos Campground, Forest Service, 1,469 m away. A different campground."
+    }
+   },
+   "block_pin": true
+  },
+  "usfs:20610": {
+   "state": "disputed",
+   "reason": "Access under review: a walk-in campground. The listed point is the campsite, not a verified entrance parking point.",
+   "evidence": [
+    "Forest Service record usfs:20610 Sawmill Walk-in Campground (Inyo NF). See docs/destinations/investigations/chula-vista-sawmill-cabin-flat.md and walk-in-parking-arrivals.md."
+   ],
+   "source": "docs/destinations/investigations/chula-vista-sawmill-cabin-flat.md",
+   "directed": "Codex, Tahoe handoff v2, Gate 5, 2026-12-17: block the campsite pin. Only a separately verified entrance parking point may support driving directions.",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "related": {
+    "osm:way:42486347": {
+     "disposition": "independent",
+     "note": "Saddlebag Lake Campground, OpenStreetMap, 1,038 m away. A different, drive-in campground."
+    },
+    "ridb:232422": {
+     "disposition": "independent",
+     "note": "Saddlebag Lake Trailhead Group Camp, Recreation.gov, 1,054 m away. A different campground."
+    },
+    "osm:way:42486403": {
+     "disposition": "independent",
+     "note": "Trailhead Group Campground, OpenStreetMap, 1,057 m away. A different campground."
+    }
+   }
+  },
+  "osm:node:2330847223": {
+   "state": "disputed",
+   "reason": "Location under review: an OpenStreetMap group-site listing in an open investigation. Its identity with the Forest Service listing is unresolved.",
+   "evidence": [
+    "OpenStreetMap node 2330847223 Long Point Group Campground at 40.1784514, -120.578378, 13 m from usfs:11234 and 14 m from ridb:232914, 28.2 km from the Red Bridge and Brady's Camp shared pin. See docs/destinations/investigations/red-bridge-cluster.md."
+   ],
+   "source": "https://www.openstreetmap.org/node/2330847223",
+   "directed": "Codex, Tahoe handoff v2, Gate 5, 2026-12-17: block the unresolved OSM listing independently of the Forest Service listing.",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "related": {
+    "usfs:11234": {
+     "disposition": "independent",
+     "note": "Long Point Campground, Forest Service, 13 m away. Not blocked: Codex directs blocking the OSM listing independently of the Forest Service listing."
+    },
+    "ridb:232914": {
+     "disposition": "independent",
+     "note": "LONG POINT (CA), Recreation.gov, 14 m away. Not blocked, for the same reason."
+    },
+    "osm:node:2330847222": {
+     "disposition": "independent",
+     "note": "Long Point Campground, OpenStreetMap, 446 m away. A separate listing."
+    },
+    "usfs:13389": {
+     "disposition": "independent",
+     "note": "Antelope Lake Recreation Area, Forest Service, 1,111 m away. A recreation area, not this group site."
+    }
+   }
+  },
+  "osm:way:227076661": {
+   "state": "map_point",
+   "reason": "Walk-in only. Walk from Chula Vista Parking. The parking location is not verified.",
+   "evidence": [
+    "OpenStreetMap way 227076661 in data/campsites/CA_merged.geojson (retrieved 2026-11-29) has access=foot, caravans=no and the description \"First come, first serve. Walk in from Chula Vista Parking.\" Its website links directly to Forest Service recid=10982. The way denotes the campground, not the parking lot."
+   ],
+   "source": "https://www.openstreetmap.org/way/227076661",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "block_pin": true,
+   "related": {
+    "osm:way:85211453": {
+     "disposition": "independent",
+     "note": "Mount Pinos Campground, OpenStreetMap, 1,310 m away. A different campground."
+    },
+    "usfs:10990": {
+     "disposition": "independent",
+     "note": "Mt. Pinos Campground, Forest Service, 1,469 m away. A different campground."
+    }
+   }
   }
  },
  "verification": "Codex independently verified all 11 entries on 2026-12-17 (review relayed 08:52 ET). No coordinate changes authorized."

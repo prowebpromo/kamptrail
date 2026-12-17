@@ -23,7 +23,10 @@ try{
   }
   const source=git(['rev-parse','HEAD']);
   if(expectSource&&source!==expectSource)throw new Error(`Checked-out commit ${source} is not the validated commit ${expectSource}; publication stopped`);
-  fs.writeFileSync(path.join(out,'release.json'),JSON.stringify({source_commit:source})+'\n');
+  // 2.62.1: the manifest names the app version and worker cache it ships, and they must agree with the package.
+  const stampsNow=require('./release-stamps.js').packageStamps(out);
+  if(stampsNow.problem)throw new Error(stampsNow.problem+'; publication stopped');
+  fs.writeFileSync(path.join(out,'release.json'),JSON.stringify({source_commit:source,version:stampsNow.version,cache:stampsNow.cache})+'\n');
   const remote=spawnSync('git',['ls-remote','--exit-code','origin',branch],{cwd:root,env,encoding:'utf8'});
   if(![0,2].includes(remote.status))throw new Error('Unable to inspect the previous release; publication stopped');
   let parent;
@@ -46,6 +49,17 @@ try{
   git(['read-tree','--empty']);
   git([`--work-tree=${out}`,'add','--all','--force']);
   const tree=git(['write-tree']);
+  // 2.62.1: changed app code must carry a new app version and a new worker cache name. 2.62.0 shipped without
+  // either, so returning visitors could be served a mix of old and new shell files while the worker installed.
+  if(parent&&tree!==git(['rev-parse',`${parent}^{tree}`])){
+    const stamps=require('./release-stamps.js');
+    const before=spawnSync('git',['show',`${parent}:index.html`],{cwd:root,env,encoding:'utf8'}).stdout||'';
+    const beforeWorker=spawnSync('git',['show',`${parent}:service-worker.js`],{cwd:root,env,encoding:'utf8'}).stdout||'';
+    const changed=git(['diff-tree','-r','--name-only',`${parent}^{tree}`,tree]).split('\n').filter(Boolean);
+    const problem=stamps.check({changed,before:{index:before,worker:beforeWorker},
+      after:{index:fs.readFileSync(path.join(out,'index.html'),'utf8'),worker:fs.readFileSync(path.join(out,'service-worker.js'),'utf8')}});
+    if(problem)throw new Error(problem+'; publication stopped');
+  }
   if(parent&&tree===git(['rev-parse',`${parent}^{tree}`])){
     console.log(`Release unchanged: ${parent}`);
   }else{

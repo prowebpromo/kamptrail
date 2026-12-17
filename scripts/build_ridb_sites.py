@@ -35,7 +35,9 @@ The fields above are kept unchanged for one release, for pages cached before 2.6
        Host, payment and placeholder rows are left out and listed in the audit report.
        Campsite ids stay in the build audit report (data/sources/ridb-site-audit.json), not in the published file.
   lim  cap (reviewed feet), combined (1 when the reviewed limit includes the tow vehicle),
-       warn (1 when the facility text mentions a length or turnaround limit and no reviewed entry exists)
+       warn (1 when the facility text states a campground-wide length or turnaround limit and no reviewed entry exists)
+  ar   2.62.1: road or approach size limits quoted from the facility text or a campground notice, kept apart from
+       campsite fit: [[sentence, where it was read], ...] (at most two)
 The payload carries a generation hash of v and lim. The search index carries the same hash.
 """
 import argparse
@@ -230,6 +232,46 @@ def read_sites(source, wanted):
     return sites
 
 
+LENGTH_MAX_AGE_DAYS = 120
+
+
+def apply_lengths(sites, lengths, now=None):
+    """Merge the campsite API's lengths into the export's, keeping the stricter value (2.62.1).
+
+    The export stays primary. The API can only narrow: it never names equipment the export does not name, and it
+    never raises a length. A site whose sources disagree is returned in the conflict list with both values, so the
+    disagreement stays visible in the audit report. Entries older than LENGTH_MAX_AGE_DAYS are ignored."""
+    conflicts = []
+    if not isinstance(lengths, dict) or lengths.get('version') != 1:
+        return conflicts
+    now = now or dt.datetime.now(dt.timezone.utc)
+    for fid, entry in (lengths.get('facilities') or {}).items():
+        try:
+            if (now - dt.datetime.fromisoformat(entry['retrieved_at'])).days >= LENGTH_MAX_AGE_DAYS:
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        for cid, row in (entry.get('sites') or {}).items():
+            site = sites.get(cid)
+            if not site or site['f'] != fid or not isinstance(row, list) or len(row) != 3:
+                continue
+            veh, drv, eq = row
+            before = {'vehicle_ft': site['attr_len'], 'driveway_ft': site['drv'], 'equipment': list(site['eq'])}
+            narrow = lambda a, b: a if not b else (b if not a else min(a, b))
+            site['attr_len'], site['drv'] = narrow(site['attr_len'], veh), narrow(site['drv'], drv)
+            for i, e in enumerate(site['eq']):
+                live = eq[i] if isinstance(eq, list) and i < len(eq) else -1
+                if e < 0:
+                    continue  # the API never names equipment the export does not
+                site['eq'][i] = 0 if live < 0 or e == 0 or live == 0 else min(e, live)
+            after = {'vehicle_ft': site['attr_len'], 'driveway_ft': site['drv'], 'equipment': list(site['eq'])}
+            if after != before:
+                conflicts.append({'facility_id': fid, 'campsite_id': cid, 'name': site['name'], 'export': before,
+                                  'api': {'vehicle_ft': veh, 'driveway_ft': drv, 'equipment': eq}, 'used': after,
+                                  'api_retrieved_at': entry['retrieved_at']})
+    return sorted(conflicts, key=lambda r: (int(r['facility_id']), r['campsite_id']))
+
+
 def site_class(site):
     tokens = site['type'].split()
     typed_yes, typed_no = 'ELECTRIC' in tokens, 'NONELECTRIC' in tokens
@@ -237,6 +279,32 @@ def site_class(site):
     electric = combine(positive, site['en'] or typed_no, max(site['ep']) if site['ep'] else 1)
     return (tuple(site['eq']), site['attr_len'], site['drv'], electric,
             combine(site['wp'], site['wn'], 1), combine(site['sp'], site['sn'], 1), type_flags(site['type']))
+
+
+# 2.62.1: size-limit sentences about roads beyond the campground (a highway, tunnel, state route, bridge or park
+# entrance) are approach restrictions. They are quoted apart from campsite fit and never a suitability caveat
+# (Codex, 2026-12-17). Every other size or turnaround sentence keeps the 2.61.0 campground-wide caveat, so no
+# campground loses a warning about its own loops, sites or internal roads.
+FEET = r"(?:\b\d{2}\s*(?:ft|feet|foot)\b|\b\d{2}\s*['\u2019]\s*-?\s*\d{0,2}\s*[\"\u201d]?)"
+SIZE_SENTENCE = re.compile(r"(?:rv|trailer|vehicle|motorhome|camper|rig|fifth)s?[^.]{0,60}?" + FEET + r"|" + FEET + r"[^.]{0,40}?(?:rv|trailer|vehicle|motorhome|length|long|wide|tall|width|height)", re.I)
+LIMIT_PHRASE = re.compile(r"(?:vehicles?|rvs?|trailers?|motorhomes?|rigs?)\b[^.]{0,80}?\b(?:over|exceeding|longer than|taller than|wider than|up to|under|limit(?:s|ed)?)\b|\blimits?\b[^.]{0,60}?\b(?:length|height|width)\b", re.I)
+SITE_WORDS = re.compile(r"\b(?:sites?|campsites?|loops?|pads?|spurs?|driveways?)\b", re.I)
+ROAD_SCOPE = re.compile(r"\b(?:highway|hwy|tunnel|state route|sr[\s-]?\d+|us[\s-]?\d+|interstate|bridge|park entrance|entrance station|(?:north|south|east|west) entrance)\b", re.I)
+
+
+def restriction_scopes(text):
+    """Size-limit sentences in a text: road (beyond the campground) and campground (everything else, as in 2.61.0)."""
+    plain = re.sub(r'\s+', ' ', re.sub(r'&nbsp;|&#160;|\u00a0', ' ', re.sub(r'<[^>]+>', ' ', text or ''))).strip()
+    out = {'road': [], 'campground': []}
+    # Split at sentence ends, not after common abbreviations (Mt., lbs., St., No., ft.).
+    for sentence in re.split(r'(?<!\bMt\.)(?<!\blbs\.)(?<!\bSt\.)(?<!\bNo\.)(?<!\bft\.)(?<=[.!?])\s+(?=[A-Z])', plain):
+        # A sentence that also speaks of sites, loops or pads stays a campground caveat, even beside a highway name.
+        road = SIZE_SENTENCE.search(sentence) and LIMIT_PHRASE.search(sentence) and ROAD_SCOPE.search(sentence) and not SITE_WORDS.search(sentence)
+        if road:
+            out['road'].append(sentence[:300])
+        elif RESTRICTION_TEXT.search(sentence):
+            out['campground'].append(sentence[:300])
+    return out
 
 
 def restriction_entry(fid, restrictions, text):
@@ -249,13 +317,12 @@ def restriction_entry(fid, restrictions, text):
             lim['combined'] = 1
         if lim:
             return lim
-    plain = re.sub(r'<[^>]+>', ' ', text or '')
-    return {'warn': 1} if RESTRICTION_TEXT.search(plain) else None
+    return {'warn': 1} if restriction_scopes(text)['campground'] else None
 
 
 def generation(facilities):
     """One hash over the decision evidence. The index carries the same value."""
-    evidence = {fid: {k: rec[k] for k in ('v', 'lim') if k in rec} for fid, rec in sorted(facilities.items())}
+    evidence = {fid: {k: rec[k] for k in ('v', 'lim', 'ar') if k in rec} for fid, rec in sorted(facilities.items())}
     return hashlib.sha256(json.dumps(evidence, sort_keys=True, separators=(',', ':')).encode()).hexdigest()[:16]
 
 
@@ -270,8 +337,11 @@ def audit_rows(source, wanted, status=None, now=None):
     return sorted(out, key=lambda r: (int(r['facility_id']), r['campsite_id']))
 
 
-def build(source, wanted, status=None, restrictions=None, now=None):
+def build(source, wanted, status=None, restrictions=None, now=None, lengths=None, conflicts=None, notices=None):
     sites = read_sites(source, wanted)
+    found = apply_lengths(sites, lengths, now)
+    if conflicts is not None:
+        conflicts.extend(found)
     cached = fresh_status(status, now or dt.datetime.now(dt.timezone.utc))
     facility_info, facility_text = {}, {}
     for row in open_table(source, 'Facilities_API_v1.csv'):
@@ -317,11 +387,40 @@ def build(source, wanted, status=None, restrictions=None, now=None):
         out[fid] = rec
     for fid, info in facility_info.items():
         out.setdefault(fid, {'t': 0, 'r': 0, 'L': 0, 'v': []}).update(info)
+    notice_text = {}
+    for fid, entry in ((notices or {}).get('facilities') or {}).items() if isinstance(notices, dict) else []:
+        if isinstance(entry, dict) and isinstance(entry.get('notices'), list):
+            notice_text[fid] = ' '.join(str(n) for n in entry['notices'])
     for fid, rec in out.items():
-        lim = restriction_entry(fid, restrictions, facility_text.get(fid, ''))
+        text = facility_text.get(fid, '') + ' ' + notice_text.get(fid, '')
+        lim = restriction_entry(fid, restrictions, text)
         if lim:
             rec['lim'] = lim
+        # Road and approach limits stay apart from campsite fit. Quoted, at most two, with where they were read.
+        road = []
+        for sentence in restriction_scopes(facility_text.get(fid, ''))['road']:
+            road.append([sentence, 'Recreation.gov facility description'])
+        for sentence in restriction_scopes(notice_text.get(fid, ''))['road']:
+            if all(sentence != r[0] for r in road):
+                road.append([sentence, 'Recreation.gov campground notice'])
+        if road:
+            rec['ar'] = road[:2]
     return out
+
+
+def write_conflicts(path, conflicts):
+    import csv
+    tmp = path.with_suffix('.csv.tmp')
+    with tmp.open('w', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['facility_id', 'campsite_id', 'site', 'export_vehicle_ft', 'export_driveway_ft', 'export_equipment',
+                    'api_vehicle_ft', 'api_driveway_ft', 'api_equipment', 'used_vehicle_ft', 'used_driveway_ft', 'used_equipment', 'api_retrieved_at'])
+        for c in sorted(conflicts, key=lambda c: (int(c['facility_id']), str(c['campsite_id']))):
+            e, a, u = c['export'], c['api'], c['used']
+            w.writerow([c['facility_id'], c['campsite_id'], c['name'], e['vehicle_ft'], e['driveway_ft'], ' '.join(map(str, e['equipment'])),
+                        a['vehicle_ft'], a['driveway_ft'], ' '.join(map(str, a['equipment'])), u['vehicle_ft'], u['driveway_ft'],
+                        ' '.join(map(str, u['equipment'])), c['api_retrieved_at']])
+    tmp.replace(path)
 
 
 def main(argv=None):
@@ -332,11 +431,14 @@ def main(argv=None):
     parser.add_argument('--status', default=str(ROOT / 'data' / 'sources' / 'ridb-site-status.json'))
     parser.add_argument('--restrictions', default=str(ROOT / 'data' / 'campsites' / 'facility-restrictions.json'))
     parser.add_argument('--audit', default=str(ROOT / 'data' / 'sources' / 'ridb-site-audit.json'))
+    parser.add_argument('--lengths', default=str(ROOT / 'data' / 'sources' / 'ridb-site-lengths.json'))
+    parser.add_argument('--notices', default=str(ROOT / 'data' / 'sources' / 'ridb-facility-notices.json'))
     args = parser.parse_args(argv)
     wanted = catalogue_facilities(args.index)
     read = lambda path: json.loads(Path(path).read_text()) if path and Path(path).exists() else None
     status, restrictions = read(args.status), read(args.restrictions)
-    facilities = build(args.source, wanted, status=status, restrictions=restrictions)
+    conflicts = []
+    facilities = build(args.source, wanted, status=status, restrictions=restrictions, lengths=read(args.lengths), conflicts=conflicts, notices=read(args.notices))
     previous = 0
     out = Path(args.out)
     if out.exists():
@@ -355,11 +457,15 @@ def main(argv=None):
     if args.audit:
         rows = audit_rows(args.source, wanted, status=status)
         report = {'version': 1, 'generation': payload['generation'], 'rows': rows,
-                  'counts': {k: sum(1 for r in rows if r['role'] == k) for k in ('nonvisitor', 'unknown')}}
+                  'counts': {**{k: sum(1 for r in rows if r['role'] == k) for k in ('nonvisitor', 'unknown')}, 'length_conflicts': len(conflicts)},
+                  'length_conflicts_file': 'ridb-length-conflicts.csv'}
         audit = Path(args.audit)
         audit.parent.mkdir(parents=True, exist_ok=True)
         audit.with_suffix('.json.tmp').write_text(json.dumps(report, indent=1) + '\n')
         audit.with_suffix('.json.tmp').replace(audit)
+        # 2.62.1: one row per site where the campsite API and the export disagree. Equipment order:
+        # rv, trailer, fifth_wheel, motorhome, truck_camper, pop_up, camper_van (-1 not named, 0 named without length).
+        write_conflicts(audit.parent / 'ridb-length-conflicts.csv', conflicts)
     with_len = sum(1 for f in facilities.values() if f['L'])
     fees = {k: sum(1 for f in facilities.values() if f.get('f') == k) for k in ('free', 'conditional', 'paid')}
     print(f'ridb-sites.json: {len(facilities)} of {len(wanted)} catalogue campgrounds, {with_len} with a reported RV length, fee text evidence {fees}')

@@ -25,7 +25,7 @@ test('a profile length entered in whole feet matches a site listed at exactly th
     assert.equal(fit(site(feet).properties.site_classes,f),2,feet+' ft exact');
     assert.equal(fit(site(feet-1).properties.site_classes,f),0,feet+' ft undersized');
     assert.equal(DQ.lengthFeetLabel(f.rigLength),feet);
-    assert.deepEqual(DQ.suitability({site_classes:[cls(feet,1,0),cls(feet-1,4,0),cls(0,7,0)]},DQ.rigCriteria(f)).counts,{fits:1,caveat:0,alternative:0,conflict:0,unknown:7,no:4});
+    assert.deepEqual(DQ.suitability({site_classes:[cls(feet,1,0),cls(feet-1,4,0),cls(0,7,0)]},DQ.rigCriteria(f)).counts,{fits:1,caveat:0,confirm:0,alternative:0,conflict:0,unknown:7,no:4});
   }
   // Metric stays strict: 10,669 mm is longer than a 35 ft (10,668 mm) site, and its label keeps the fraction.
   const f=P.toFilters(profile());
@@ -37,4 +37,13 @@ test('a profile length entered in whole feet matches a site listed at exactly th
   assert.equal(fit([cls(22,1,0)],{rigLength:22.5}),0);
   assert.equal(fit([cls(23,1,0)],{rigLength:22.5}),1);
   assert.equal(DQ.lengthFeetLabel(22.5),22.5);
+});
+test('2.62.1: measurements display rounded, while stored millimetres and matching stay exact',()=>{
+  const mm=P.toCanonical('22','campsiteFitLengthMm','ft');
+  assert.equal(mm,6706);
+  assert.equal(P.fromCanonical(mm,'campsiteFitLengthMm','ft'),'22.001312336');
+  assert.equal(P.displayCanonical(mm,'campsiteFitLengthMm','ft'),'22');
+  for(const[k,v,u,shown]of [['travelLengthMm',7706,'ft','25.28'],['heightMm',3500,'ft','11.48'],['widthMm',2500,'ft','8.2'],['campsiteFitLengthMm',9144,'m','9.144'],['weightKg',4536,'lb','10000.2'],['campsiteFitLengthMm',1,'ft','0.00328084']])
+    assert.equal(P.displayCanonical(v,k,u),shown,k+' '+u);
+  assert.equal(P.displayCanonical(null,'heightMm','ft'),'');
 });

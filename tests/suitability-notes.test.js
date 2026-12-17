@@ -30,13 +30,16 @@ test('warnings from sites that do not qualify are left out when other sites matc
     site(5, {rv: 40}, {e: 50}),                       // qualifies
     site(2, {rv: 40}, {e: 50, flags: 1}),             // walk-in
     site(1, {rv: 40}, {veh: 30, e: 50}),              // vehicle shorter than equipment: conflict
-    site(1, {rv: 40}, {e: 1, drv: 20}),               // amperage unknown, short driveway, qualifies as a caveat
+    site(1, {rv: 40}, {e: 1, veh: 40, drv: 38}),             // amperage unknown, driveway below the vehicle limit: a caveat
+    site(1, {rv: 40}, {e: 50, drv: 20}),              // driveway shorter than the rig: needs confirmation (2.62.1)
   ]);
   const r = run(p, ELECTRIC);
   assert.equal(r.qualifying, 6);
+  assert.equal(r.counts.confirm, 1);
   assert.ok(!r.notes.includes('access') && !r.notes.includes('vehicle_shorter'), r.notes.join());
   // The caveat site qualifies, so its own notes stay, and amperage is mixed across the qualifying sites.
-  assert.deepEqual(r.notes, ['amperage_mixed', 'driveway_short']);
+  // The short driveway is not a match, so its note is not one of the match's notes.
+  assert.deepEqual(r.notes, ['amperage_mixed', 'driveway_below_vehicle']);
 });
 
 test('campground-wide restrictions stay with the answer whether or not sites match', () => {
@@ -65,6 +68,6 @@ test('with no match, the reasons for the exclusion stay and amperage is not ment
 test('the counts and states do not depend on the notes', () => {
   const p = camp([site(5, {rv: 40}, {e: 50}), site(2, {rv: 40}, {e: 1, flags: 1}), site(1, {rv: 40}, {veh: 30})]);
   const r = run(p, ELECTRIC);
-  assert.deepEqual(r.counts, {fits: 5, caveat: 0, alternative: 0, conflict: 1, unknown: 0, no: 2});
+  assert.deepEqual(r.counts, {fits: 5, caveat: 0, confirm: 0, alternative: 0, conflict: 1, unknown: 0, no: 2});
   assert.equal(r.state, 'fits');
 });

@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.61.0',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.62.1',messages:{
   "Fewer false offline messages and easier trail selection": "Menos avisos falsos de sin conexión y senderos más fáciles de elegir",
   "KampTrail now checks the connection itself when a browser reports offline, so live features keep working behind some VPNs and proxies. Map buttons stay visible on larger screens while a popup is open, and popups slide clear of them. Trail lines are easier to select by mouse or touch. The Offline panel has one scroll bar and a Close button.": "KampTrail ahora comprueba la conexión por su cuenta cuando el navegador indica que no hay conexión, así las funciones en vivo siguen funcionando detrás de algunas VPN y proxies. Los botones del mapa siguen visibles en pantallas grandes mientras hay una ficha abierta, y las fichas se apartan de ellos. Las líneas de sendero son más fáciles de elegir con ratón o al tocar. El panel Sin conexión tiene una sola barra de desplazamiento y un botón Cerrar.",
   "Close offline maps": "Cerrar mapas sin conexión",
@@ -2474,6 +2474,16 @@
   "No documented {type} length or hookups for this search.": "No hay longitud ni conexiones documentadas para {type} en esta búsqueda.",
   "No documented length or hookups for this search.": "No hay longitud ni conexiones documentadas para esta búsqueda.",
   "No site lists {length} or more for a {type}.": "Ninguna parcela indica {length} o más para {type}.",
+  "{n} more site needs confirmation: its driveway is shorter than your rig.": "{n} parcela más necesita confirmación: su entrada es más corta que su vehículo.",
+  "{n} more sites need confirmation: their driveways are shorter than your rig.": "{n} parcelas más necesitan confirmación: sus entradas son más cortas que su vehículo.",
+  "{n} site lists {length} or more for a {type}, but its driveway is shorter than your rig. Confirm with the campground.": "{n} parcela indica {length} o más para {type}, pero su entrada es más corta que su vehículo. Confírmelo con el campamento.",
+  "{n} sites list {length} or more for a {type}, but their driveways are shorter than your rig. Confirm with the campground.": "{n} parcelas indican {length} o más para {type}, pero sus entradas son más cortas que su vehículo. Confírmelo con el campamento.",
+  "{n} site lists {length} or more, but its driveway is shorter than your rig. Confirm with the campground.": "{n} parcela indica {length} o más, pero su entrada es más corta que su vehículo. Confírmelo con el campamento.",
+  "{n} sites list {length} or more, but their driveways are shorter than your rig. Confirm with the campground.": "{n} parcelas indican {length} o más, pero sus entradas son más cortas que su vehículo. Confírmelo con el campamento.",
+  "Road access limits:": "Límites de acceso por carretera:",
+  "“{text}”": "«{text}»",
+  "Recreation.gov campground notice": "Aviso del campamento en Recreation.gov",
+  "Recreation.gov facility description": "Descripción de la instalación en Recreation.gov",
   "No site lists {length} or more.": "Ninguna parcela indica {length} o más.",
   "No site lists {hookups}.": "Ninguna parcela indica {hookups}.",
   "Campsite details are unavailable. Reconnect to update.": "Los detalles de las parcelas no están disponibles. Vuelva a conectarse para actualizar.",
