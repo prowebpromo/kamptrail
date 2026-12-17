@@ -162,6 +162,37 @@ class PackedPublication(unittest.TestCase):
             self.assertEqual(packed.read(site / "manifest.json")["release"], A)
             self.assertEqual(len(list(site.rglob("*.pmtiles"))), 144)
 
+    def test_an_outstanding_adoption_request_never_reaches_a_release_package(self):
+        """A pending, failed or unqualified adoption request on main changes nothing a site release packages.
+
+        The Hostinger release build packages FCC coverage only from the verified data branch, which only the
+        FCC workflow writes after qualification. An application or documentation push released while an
+        adoption is outstanding therefore ships the last adopted generation (Codex review, 2026-12-17).
+        """
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            remote, repo = root / "origin", root / "repo"
+            run(root, "git", "init", "--bare", str(remote))
+            run(root, "git", "init", str(repo))
+            run(repo, "git", "remote", "add", "origin", str(remote))
+            run(repo, "git", "-c", "user.name=fixture", "-c", "user.email=fixture@localhost", "commit", "--allow-empty", "-m", "fixture")
+            publisher.publish(repo, stage(root / "legacy", A))
+            path, report, adopted, _ = make_candidate(root / "adopted", packed.CONTIGUOUS)
+            packed.edit(publisher, repo, "publish", path=path, report=report)
+            head = publisher.remote_head(repo)
+            # A later candidate is requested on main but never qualified (pending, or its workflow failed).
+            _, _, requested, _ = make_candidate(root / "requested", packed.CONTIGUOUS, revision="2")
+            self.assertNotEqual(requested["release"], adopted["release"])
+            (repo / ".github").mkdir()
+            (repo / ".github" / "fcc-conus48-adoption.json").write_text(json.dumps({"release": requested["release"], "run": 1, "artifact": 2}))
+            run(repo, "git", "add", "-A")
+            run(repo, "git", "-c", "user.name=fixture", "-c", "user.email=fixture@localhost", "commit", "-m", "application push after an adoption request")
+            for release in ("app-push", "docs-push"):
+                publisher.package(repo, root / release, require_contiguous=True)
+                self.assertEqual(packed.read(root / release / "manifest-v2.json")["release"], adopted["release"])
+                self.assertFalse((root / release / requested["release"]).exists())
+            self.assertEqual(publisher.remote_head(repo), head)
+
     def test_lease_conflicts_retry_and_ordinary_failures_propagate(self):
         failure = subprocess.CalledProcessError(1, ["git", "push"])
         with patch.object(publisher, "git", side_effect=failure), patch.object(publisher, "remote_head", return_value="new"):

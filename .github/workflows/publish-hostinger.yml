@@ -4,6 +4,19 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Run every check and build the release commit, but do not push it
+        type: boolean
+        default: false
+      sha:
+        description: Dry run only. Commit to validate instead of the branch head
+        type: string
+        default: ''
+      compare_from:
+        description: Dry run only. Classify the change against this commit in place of the live release
+        type: string
+        default: ''
   # Bot data commits do not trigger push workflows. Completion of every refresh
   # entry point does, so refreshed data goes through the same validation gate.
   workflow_run:
@@ -23,67 +36,132 @@ on:
 permissions:
   contents: read
 
+# One release at a time. A newer queued run replaces an older queued one. A dry run (any ref but main, or a
+# dispatch asking for one) gets a group of its own, so it can never displace or delay a real release.
 concurrency:
-  group: kamptrail-hostinger-release
+  group: kamptrail-hostinger-release${{ (github.ref != 'refs/heads/main' || inputs.dry_run) && format('-dry-run-{0}', github.run_id) || '' }}
   cancel-in-progress: false
 
 jobs:
-  gate:
+  # Pin the one commit this run validates, builds and publishes, and decide whether it deploys at all.
+  resolve:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     outputs:
-      deploy: ${{ steps.gate.outputs.deploy }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: github.event_name == 'push'
-        with:
-          fetch-depth: 2
-          sparse-checkout: .github/fcc-conus48-adoption.json
-          sparse-checkout-cone-mode: false
-      - name: Let a newly requested FCC adoption qualify before deploying its app
-        id: gate
-        env:
-          PREVIOUS_SHA: ${{ github.event.before }}
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = push ]; then
-            if ! git cat-file -e "$PREVIOUS_SHA^{commit}" 2>/dev/null; then
-              git fetch --no-tags --depth=1 origin "$PREVIOUS_SHA"
-            fi
-            changed=$(git diff --name-only "$PREVIOUS_SHA" "$GITHUB_SHA" -- .github/fcc-conus48-adoption.json)
-            if [ -n "$changed" ]; then
-              echo 'deploy=false' >> "$GITHUB_OUTPUT"
-              echo 'The verified FCC adoption workflow will trigger this deployment.' >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-          fi
-          echo 'deploy=true' >> "$GITHUB_OUTPUT"
-  release:
-    needs: gate
-    if: needs.gate.outputs.deploy == 'true'
-    permissions:
-      contents: write
-    runs-on: ubuntu-24.04
-    env:
-      CHROMIUM_PATH: /usr/bin/google-chrome
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ROOT_PASSWORD: test-only
-          MYSQL_DATABASE: kamptrail_test
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd="mysqladmin ping -h localhost -ptest-only"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=10
-    # Match regression coverage while allowing setup, packaging and publication.
-    timeout-minutes: 50
+      sha: ${{ steps.pin.outputs.sha }}
+      deploy: ${{ steps.pin.outputs.deploy }}
+      docs_only: ${{ steps.pin.outputs.docs_only }}
+      dry_run: ${{ steps.pin.outputs.dry_run }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: main
+          fetch-depth: 0
+      - name: Pin the commit and classify the change
+        id: pin
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          DISPATCH_DRY_RUN: ${{ inputs.dry_run }}
+          DISPATCH_SHA: ${{ inputs.sha }}
+          DISPATCH_FROM: ${{ inputs.compare_from }}
+        run: |
+          set -euo pipefail
+          classified="$RUNNER_TEMP/classify.txt"
+          rm -f "$classified"
+          # Only a run on main can publish. Anything else is a dry run, whatever was asked.
+          dry=false
+          if [ "$REF" != refs/heads/main ] || [ "$DISPATCH_DRY_RUN" = true ]; then dry=true; fi
+          case "$EVENT" in
+            push) sha="$GITHUB_SHA"; before="$PUSH_BEFORE" ;;
+            # A refresh commits its data after the run that triggered this one started, so take main's head now.
+            workflow_run) git fetch --no-tags origin main; sha=$(git rev-parse FETCH_HEAD); before='' ;;
+            *) sha="$GITHUB_SHA"; before='' ;;
+          esac
+          if [ "$dry" = true ] && [ -n "$DISPATCH_SHA" ]; then sha=$(git rev-parse --verify "$DISPATCH_SHA^{commit}"); fi
+          baseline=''
+          if [ "$dry" = true ] && [ -n "$DISPATCH_FROM" ]; then baseline=$(git rev-parse --verify "$DISPATCH_FROM^{commit}"); fi
+          deploy=true; docs_only=false
+          # A newly requested FCC adoption qualifies first. Its own workflow triggers the deployment.
+          if [ -n "$before" ] && git cat-file -e "$before^{commit}" 2>/dev/null && [ -n "$(git diff --name-only "$before" "$sha" -- .github/fcc-conus48-adoption.json)" ]; then
+            deploy=false
+            echo 'The verified FCC adoption workflow will trigger this deployment.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          # Only a push can be documentation only, and only when everything since the live release is documentation.
+          # This runs inside the release queue, so a replaced or failed application release is still counted.
+          if [ "$deploy" = true ] && [ -n "$baseline" ]; then
+            node scripts/ci/classify-change.js --base "$baseline" "$sha" | tee "$classified"
+          elif [ "$deploy" = true ] && [ "$EVENT" = push ]; then
+            if git fetch --no-tags origin '+refs/heads/hostinger:refs/remotes/origin/hostinger' 2>/dev/null; then
+              node scripts/ci/classify-change.js --published refs/remotes/origin/hostinger "$sha" | tee "$classified"
+            else
+              printf 'docs_only=false\nbaseline=none\nreason=The live release branch could not be read\n' | tee "$classified"
+            fi
+          fi
+          if [ -f "$classified" ] && grep -qx 'docs_only=true' "$classified"; then docs_only=true; fi
+          {
+            echo "sha=$sha"; echo "deploy=$deploy"; echo "docs_only=$docs_only"; echo "dry_run=$dry"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "Commit: \`$sha\`"; echo "Deploy: $deploy. Documentation only: $docs_only. Dry run: $dry."
+            if [ -f "$classified" ]; then sed -n 's/^reason=/Classification: /p; s/^baseline=/Compared with: /p' "$classified"; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Documentation-only change: nothing reaches the production package. Check the docs and stop.
+  docs:
+    needs: resolve
+    if: needs.resolve.outputs.deploy == 'true' && needs.resolve.outputs.docs_only == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.resolve.outputs.sha }}
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, pdo_mysql, gd, mbstring, fileinfo, exif, curl, zlib
+          coverage: none
+      - name: Parse every documentation data file
+        run: |
+          node -e '
+            const fs = require("fs"), path = require("path"); let n = 0;
+            const walk = d => fs.readdirSync(d, {withFileTypes: true}).forEach(e => { const p = path.join(d, e.name);
+              if (e.isDirectory()) walk(p); else if (p.endsWith(".json")) { JSON.parse(fs.readFileSync(p, "utf8")); n++; } });
+            walk("docs"); console.log(n + " JSON files parse");'
+      # Unit tests read several docs. They run here so a docs change cannot break them unseen.
+      - run: npm test
+        env:
+          KT_REQUIRE_PHP: '1'
+      - run: echo 'Documentation only. No production deployment.' >> "$GITHUB_STEP_SUMMARY"
+
+  # The full validation suite, once, for the pinned commit.
+  validate:
+    needs: resolve
+    if: needs.resolve.outputs.deploy == 'true' && needs.resolve.outputs.docs_only != 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/test.yml
+    with:
+      ref: ${{ needs.resolve.outputs.sha }}
+
+  # The production package, built from the same pinned commit beside the tests. Nothing publishes it unless
+  # every validation job passes.
+  build:
+    needs: resolve
+    if: needs.resolve.outputs.deploy == 'true' && needs.resolve.outputs.docs_only != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.resolve.outputs.sha }}
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
@@ -92,38 +170,62 @@ jobs:
         with:
           python-version: '3.11'
       - run: npm ci
-      - run: pip install -r requirements.txt pyyaml
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.3'
-          extensions: pdo_sqlite, pdo_mysql, gd, mbstring, fileinfo, exif, curl, zlib
-          coverage: none
-      - run: npm test
-        env:
-          KT_REQUIRE_PHP: '1'
-      - name: Verify community and routing APIs on MySQL
-        run: node --test --test-concurrency=1 tests/community.test.js tests/routing-api.test.js tests/permissions-api.test.js
-        env:
-          KT_REQUIRE_PHP: '1'
-          KT_TEST_MYSQL_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=kamptrail_test;charset=utf8mb4'
-      - name: Restore a disposable MySQL backup including photos
-        run: node --test tests/mysql-backup.test.js
-        env:
-          KT_MYSQL_CONTAINER: ${{ job.services.mysql.id }}
-      - run: npm run test:python
-      - name: Verify runner Chrome
-        run: |
-          test -x /usr/bin/google-chrome
-          /usr/bin/google-chrome --version
+      - run: pip install -r requirements.txt
       - run: npm run build:search
-      - run: npm run test:browser
       - run: npm run build
         env:
           KAMPTRAIL_PUBLIC_URL: https://kamptrail.com/
       - name: Package the current verified mobile coverage generation
         run: python3 scripts/publish_fcc_tiles.py package dist/kamptrail/data/fcc-coverage --require-contiguous
+      - name: Record the commit this package was built from
+        env:
+          SHA: ${{ needs.resolve.outputs.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SHA"
+          printf '{"source_commit":"%s"}\n' "$SHA" > dist/build-source.json
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: kamptrail-hostinger-build
+          path: |
+            dist/kamptrail
+            dist/build-source.json
+          include-hidden-files: true
+          retention-days: 7
+
+  # The only job with write access. It runs no npm install and no project tests, only the publisher.
+  publish:
+    needs: [resolve, validate, build]
+    if: needs.resolve.outputs.deploy == 'true' && needs.resolve.outputs.docs_only != 'true' && needs.validate.result == 'success' && needs.build.result == 'success'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.resolve.outputs.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: kamptrail-hostinger-build
+          path: dist
+      - name: Confirm the package is from the validated commit
+        env:
+          SHA: ${{ needs.resolve.outputs.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SHA"
+          test "$(node -p 'require("./dist/build-source.json").source_commit')" = "$SHA"
+          rm dist/build-source.json
       - name: Publish tested static files with release history
-        run: node scripts/publish-hostinger.js
+        env:
+          SHA: ${{ needs.resolve.outputs.sha }}
+          DRY_RUN: ${{ needs.resolve.outputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = true ]; then node scripts/publish-hostinger.js dist/kamptrail --expect-source "$SHA" --dry-run
+          else node scripts/publish-hostinger.js dist/kamptrail --expect-source "$SHA"; fi
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: kamptrail-hostinger
