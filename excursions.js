@@ -68,13 +68,13 @@
     const dated = all.filter(s => s.year === year); return dated.length ? dated : all.filter(s => s.year == null); };
   function scheduleState(schedule, date) {
     const today = md(date), entries = entriesFor(schedule, dateYear(date));
-    let known = false, open = true, approximate = false;
+    let known = false, open = false, approximate = false;
     for (const s of entries) {
       const from = parseMd(s.from), to = parseMd(s.to);
       if (today === null) continue;
       known = true; approximate = approximate || !!s.approximate;
       const inside = from <= to ? today >= from && today <= to : today >= from || today <= to;
-      if (!inside) open = false;
+      if (inside) open = true;
     }
     return known ? {state: open ? 'in_season' : 'out_of_season', approximate} : {state: 'unknown', approximate: false};
   }
@@ -82,13 +82,23 @@
   // Without a published opening it stays in force. No reopening date is invented.
   function nextOpening(schedule, fromMs) {
     const f = new Date(fromMs), y = f.getUTCFullYear();
-    for (const year of [y, y + 1, y + 2]) {
-      const starts = entriesFor(schedule, year).map(s => parseMd(s.from));
-      if (!starts.length) continue;
-      const start = Math.min(...starts), at = Date.UTC(year, Math.floor(start / 100) - 1, start % 100);
-      if (at > fromMs) return at;
+    if (!Number.isFinite(y)) return Infinity;
+    const years = new Set([y, y + 1]);
+    for (const s of schedule || []) {
+      if (Number.isInteger(s.year) && s.year >= y) {
+        years.add(s.year);
+        years.add(s.year + 1);
+      }
     }
-    return Infinity;
+    let next = Infinity;
+    for (const year of years) {
+      for (const s of entriesFor(schedule, year)) {
+        const start = parseMd(s.from);
+        const at = Date.UTC(year, Math.floor(start / 100) - 1, start % 100);
+        if (at > fromMs && md(at) === start) next = Math.min(next, at);
+      }
+    }
+    return next;
   }
   function conditionsOn(conditions, date, schedule) {
     const d = date instanceof Date ? date : new Date(date);

@@ -124,7 +124,14 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
       const d = await fill(page, {length: '18'});
       await d.locator('[data-act="save"]').click();
       await expect(d.locator('#kt-stay-status')).toContainText('saved');
-      const link = await page.evaluate(() => location.origin + location.pathname + '#' + KampTrailStay.encode(KampTrailStay.plan()));
+      await page.evaluate(() => {
+        history.replaceState(null, '', '?source=fixture');
+        Object.defineProperty(navigator, 'share', {configurable: true, value: async ({url}) => { window.sharedURL = url; }});
+      });
+      await d.locator('[data-act="share"]').click();
+      const link = await page.evaluate(() => window.sharedURL);
+      expect(new URL(link).search).toBe('');
+      expect(new URL(link).hash).toMatch(/^#stay=/);
       await page.reload({waitUntil: 'domcontentloaded'});
       await page.locator('#kt-stay-open').click();
       await expect(page.locator('#kt-stay #kt-stay-hikes input:checked')).toHaveCount(5, {timeout: 60000});
@@ -132,12 +139,21 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
       // Second device: a new context shares nothing with the first.
       const phone = await browser.newContext({viewport: {width: 390, height: 844}});
       const p2 = await phone.newPage();
-      const sent2 = await setup(p2, phone);
+      const sent2 = await setup(p2, phone, {delay: 1200});
       expect(await p2.goto('/', {waitUntil: 'domcontentloaded'}).then(() => p2.evaluate(() => localStorage.getItem('kt_stay_v1')))).toBe(null);
+      let releaseEvidence;
+      const ready = new Promise(resolve => { releaseEvidence = resolve; });
+      await p2.route('**/data/hikes/hikes.json', async route => {
+        await ready;
+        await route.fulfill({json: hikes});
+      });
       await p2.goto(link, {waitUntil: 'domcontentloaded'});
       const d2 = p2.locator('#kt-stay');
       await expect(d2).toBeVisible({timeout: 60000});
-      await expect(d2.locator('#kt-stay-origin')).toContainText('Checking restrictions and drive times again', {timeout: 1000}).catch(() => {});
+      await expect(d2.locator('#kt-stay-origin')).toContainText('Checking restrictions and drive times again', {timeout: 10000});
+      releaseEvidence();
+      await expect(d2.locator('#kt-stay-origin')).toContainText(hikes.generation, {timeout: 30000});
+      await expect(d2.locator('#kt-stay-origin')).not.toContainText('Drive times checked');
       await expect(d2.locator('#kt-stay-origin')).toContainText('Drive times checked', {timeout: 30000});
       await expect(d2.locator('#kt-stay-origin')).toContainText('current evidence');
       await expect(d2.locator('#kt-stay-rig-length')).toHaveValue('35');
@@ -148,6 +164,23 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
       await expect(d2.locator('.kt-stay-cell[data-status="drive"]').first()).toContainText('min', {timeout: 20000});
       expect(sent2.length).toBe(2);
       expect(new URL(p2.url()).hash).toBe('');
+      expect(await p2.evaluate(() => localStorage.getItem('kt_stay_v1'))).toBeNull();
+      await p2.evaluate(() => {
+        localStorage.setItem('kt_stay_v1', '{"existing":true}');
+        KampTrailRoutes.driveTimes = async () => { throw new Error('unavailable'); };
+      });
+      await p2.evaluate(hash => KampTrailStay.open(hash), new URL(link).hash);
+      await expect(d2.locator('#kt-stay-origin')).toContainText('unavailable');
+      await expect(d2.locator('#kt-stay-origin')).not.toContainText('Drive times checked');
+      await p2.evaluate(() => {
+        KampTrailRoutes.driveTimes = async (_, destinations) => ({results: destinations.map(d => ({
+          id: d.id ?? d.properties.id, from_cache: true, status: 'ok', duration: 900, distance: 12000, calculated_at: '2027-07-14'
+        }))});
+      });
+      await p2.evaluate(hash => KampTrailStay.open(hash), new URL(link).hash);
+      await expect(d2.locator('#kt-stay-origin')).toContainText('saved drive times');
+      await expect(d2.locator('#kt-stay-origin')).not.toContainText('Drive times checked');
+      expect(await p2.evaluate(() => localStorage.getItem('kt_stay_v1'))).toBe('{"existing":true}');
       await phone.close();
     });
   });
