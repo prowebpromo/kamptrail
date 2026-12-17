@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
 const digest=raw=>createHash('sha256').update(raw).digest('hex');
 const allStates='AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
-async function bindCampsiteFixture(page,{states=['NY'],features=[],search=null,index=null}={}){
+async function bindCampsiteFixture(page,{states=['NY'],features=[],search=null,index=null,ridbSites=search?.ridbSites||null}={}){
   const historyRaw=JSON.stringify({version:1,listings:[]})+'\n',history_sha256=digest(historyRaw);
   const raw=JSON.stringify({type:'FeatureCollection',features}),agencyRaw=JSON.stringify({type:'FeatureCollection',features:[]});
   const source_sha256=Object.fromEntries(allStates.flatMap(code=>[
@@ -19,6 +19,8 @@ async function bindCampsiteFixture(page,{states=['NY'],features=[],search=null,i
   await page.route('**/data/campsites/search-index.json',r=>json(r,boundSearch));
   await page.route('**/data/campsites/identity-hosts.json',r=>json(r,{version:1,index_sites:Math.max(1,boundSearch.sites.length),index_sha256:digest(JSON.stringify(boundSearch)),history_sha256,hosts}));
   await page.route('**/data/campsites/agency/index.json',r=>json(r,{version:1,states:[]}));
+  // 2.61.0: site evidence for index rows that name a facility (m.c).
+  if(ridbSites)await page.route('**/data/campsites/ridb-sites.json',r=>json(r,ridbSites));
   return {history_sha256,source_sha256};
 }
 function boundSearchFixture(search){

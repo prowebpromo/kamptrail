@@ -1,0 +1,215 @@
+{
+ "measured_at": [
+  "2026-12-17T11:57:00.855Z",
+  "2026-12-17T11:57:33.415Z",
+  "2026-12-17T11:57:57.652Z"
+ ],
+ "method": "median of 30 passes over the full published catalogue in Chromium, each pass with a different rig length from the one before (no cached verdicts); phone = 390x844, CPU throttled 4x; three runs, median of the three run medians, range shown",
+ "versions": {
+  "old": "2.60.5 (1510c25) code and data, 34,668 listings",
+  "first": "first 2.61.0 head (9987990) code, 2.61.0 data",
+  "new": "this correction, 2.61.0 data"
+ },
+ "results": {
+  "desktop_new": {
+   "listings": 34668,
+   "filter_any_35_electric_ms": {
+    "median": 4.3,
+    "range": [
+     3.8,
+     4.6
+    ]
+   },
+   "filter_unknown_included_ms": {
+    "median": 5.5,
+    "range": [
+     5.5,
+     5.9
+    ]
+   },
+   "filter_fifth_wheel_35_electric_ms": {
+    "median": 5.2,
+    "range": [
+     4.4,
+     5.5
+    ]
+   },
+   "other_equipment_group_ms": {
+    "median": 4.2,
+    "range": [
+     3,
+     4.7
+    ]
+   },
+   "list_render_ms": {
+    "median": 4.3,
+    "range": [
+     3.3,
+     5.2
+    ]
+   }
+  },
+  "desktop_old": {
+   "listings": 34668,
+   "filter_any_35_electric_ms": {
+    "median": 6.9,
+    "range": [
+     5.4,
+     7.2
+    ]
+   },
+   "filter_unknown_included_ms": {
+    "median": 4.1,
+    "range": [
+     3.9,
+     7
+    ]
+   },
+   "list_render_ms": {
+    "median": 41.3,
+    "range": [
+     28.6,
+     43.5
+    ]
+   }
+  },
+  "desktop_first": {
+   "listings": 34668,
+   "filter_any_35_electric_ms": {
+    "median": 4.1,
+    "range": [
+     3.6,
+     5
+    ]
+   },
+   "filter_unknown_included_ms": {
+    "median": 7.8,
+    "range": [
+     6.1,
+     10.1
+    ]
+   },
+   "filter_fifth_wheel_35_electric_ms": {
+    "median": 3.9,
+    "range": [
+     3.4,
+     4.2
+    ]
+   },
+   "other_equipment_group_ms": {
+    "median": 3.7,
+    "range": [
+     3.5,
+     4.8
+    ]
+   },
+   "list_render_ms": {
+    "median": 18.4,
+    "range": [
+     18.1,
+     24.1
+    ]
+   }
+  },
+  "phone_new": {
+   "listings": 34668,
+   "filter_any_35_electric_ms": {
+    "median": 21.3,
+    "range": [
+     19.3,
+     26
+    ]
+   },
+   "filter_unknown_included_ms": {
+    "median": 25.2,
+    "range": [
+     22.3,
+     30.2
+    ]
+   },
+   "filter_fifth_wheel_35_electric_ms": {
+    "median": 19.3,
+    "range": [
+     17.7,
+     29.8
+    ]
+   },
+   "other_equipment_group_ms": {
+    "median": 19.5,
+    "range": [
+     18.4,
+     29
+    ]
+   },
+   "list_render_ms": {
+    "median": 22.9,
+    "range": [
+     21,
+     29.9
+    ]
+   }
+  },
+  "phone_old": {
+   "listings": 34668,
+   "filter_any_35_electric_ms": {
+    "median": 21.2,
+    "range": [
+     20,
+     36.3
+    ]
+   },
+   "filter_unknown_included_ms": {
+    "median": 25.6,
+    "range": [
+     20.9,
+     40.5
+    ]
+   },
+   "list_render_ms": {
+    "median": 118.5,
+    "range": [
+     112,
+     214.3
+    ]
+   }
+  },
+  "phone_first": {
+   "listings": 34668,
+   "filter_any_35_electric_ms": {
+    "median": 25.3,
+    "range": [
+     21.6,
+     36.6
+    ]
+   },
+   "filter_unknown_included_ms": {
+    "median": 41.4,
+    "range": [
+     35.9,
+     57.9
+    ]
+   },
+   "filter_fifth_wheel_35_electric_ms": {
+    "median": 22.8,
+    "range": [
+     21.4,
+     31.5
+    ]
+   },
+   "other_equipment_group_ms": {
+    "median": 21,
+    "range": [
+     20.5,
+     21.4
+    ]
+   },
+   "list_render_ms": {
+    "median": 100,
+    "range": [
+     95.2,
+     178.3
+    ]
+   }
+  }
+ }
+}
