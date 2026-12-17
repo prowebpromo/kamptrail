@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.61.0', messages:{
+  global.KampTrailI18nFr = {version:'2.62.1', messages:{
   "Fewer false offline messages and easier trail selection": "Moins de faux messages hors ligne et des sentiers plus faciles à sélectionner",
   "KampTrail now checks the connection itself when a browser reports offline, so live features keep working behind some VPNs and proxies. Map buttons stay visible on larger screens while a popup is open, and popups slide clear of them. Trail lines are easier to select by mouse or touch. The Offline panel has one scroll bar and a Close button.": "KampTrail vérifie désormais lui-même la connexion lorsqu’un navigateur se déclare hors ligne, afin que les fonctions en direct continuent de fonctionner derrière certains VPN et proxys. Les boutons de la carte restent visibles sur les grands écrans lorsqu’une fiche est ouverte, et les fiches s’en écartent. Les tracés de sentier sont plus faciles à sélectionner à la souris ou au toucher. Le panneau Hors ligne n’a plus qu’une barre de défilement et dispose d’un bouton Fermer.",
   "Close offline maps": "Fermer les cartes hors ligne",
@@ -2475,6 +2475,16 @@
   "No documented {type} length or hookups for this search.": "Aucune longueur ni branchement documenté pour {type} dans cette recherche.",
   "No documented length or hookups for this search.": "Aucune longueur ni branchement documenté pour cette recherche.",
   "No site lists {length} or more for a {type}.": "Aucun emplacement n'indique {length} ou plus pour {type}.",
+  "{n} more site needs confirmation: its driveway is shorter than your rig.": "{n} emplacement de plus doit être confirmé : son allée est plus courte que votre véhicule.",
+  "{n} more sites need confirmation: their driveways are shorter than your rig.": "{n} emplacements de plus doivent être confirmés : leurs allées sont plus courtes que votre véhicule.",
+  "{n} site lists {length} or more for a {type}, but its driveway is shorter than your rig. Confirm with the campground.": "{n} emplacement indique {length} ou plus pour {type}, mais son allée est plus courte que votre véhicule. Vérifiez auprès du camping.",
+  "{n} sites list {length} or more for a {type}, but their driveways are shorter than your rig. Confirm with the campground.": "{n} emplacements indiquent {length} ou plus pour {type}, mais leurs allées sont plus courtes que votre véhicule. Vérifiez auprès du camping.",
+  "{n} site lists {length} or more, but its driveway is shorter than your rig. Confirm with the campground.": "{n} emplacement indique {length} ou plus, mais son allée est plus courte que votre véhicule. Vérifiez auprès du camping.",
+  "{n} sites list {length} or more, but their driveways are shorter than your rig. Confirm with the campground.": "{n} emplacements indiquent {length} ou plus, mais leurs allées sont plus courtes que votre véhicule. Vérifiez auprès du camping.",
+  "Road access limits:": "Limites d’accès routier :",
+  "“{text}”": "« {text} »",
+  "Recreation.gov campground notice": "Avis du camping sur Recreation.gov",
+  "Recreation.gov facility description": "Description de l’installation sur Recreation.gov",
   "No site lists {length} or more.": "Aucun emplacement n'indique {length} ou plus.",
   "No site lists {hookups}.": "Aucun emplacement n'indique {hookups}.",
   "Campsite details are unavailable. Reconnect to update.": "Les détails des emplacements sont indisponibles. Reconnectez-vous pour mettre à jour.",

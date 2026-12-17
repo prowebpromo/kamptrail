@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.61.0' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.61.0')) {
+  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.62.1' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.62.1')) {
     showToast(t("Updating KampTrail. This page will reload automatically when the update is ready."),'info',0);
     document.getElementById('result-summary').textContent=t("Updating the saved app…");
     return;
@@ -427,6 +427,7 @@
     const button = document.createElement('button'); button.type = 'button'; button.textContent = label;
     button.onclick = async event => {
       if(searchResults.hidden||!searchResults.contains(button))return;
+      if(event.detail===0)destination.focus({preventScroll:true});
       dismissSearch();guardMap(event?.timeStamp);
       try{await action();}catch{showToast(t("The selected location could not load. Please try again."), 'error');}
     };
@@ -438,6 +439,7 @@
   function dismissSearch(){
     clearTimeout(typeTimer);
     searchResults.hidden=true;
+    choices=[];
     return ++searchRun;
   }
   // One pin marks the last place searched, so the spot stays findable after zooming or panning.
@@ -492,6 +494,7 @@
     typeTimer=setTimeout(async()=>{
       const query=destination.value.trim();
       if(query.length<2||/^-?\d/.test(query))return;
+      searchResults.textContent=t('Loading…');searchResults.hidden=false;
       await placeLoad;
       if(run!==searchRun||destination.value.trim()!==query)return;
       listMatches(findMatches(query,true));
@@ -500,7 +503,12 @@
       searchResults.append(hint);searchResults.hidden=false;
     },140);
   }
+  window.KampTrailMapLoader?.searchReady?.();
   destination.addEventListener('input',suggest);
+  destination.addEventListener('focus',()=>{
+    if(searchResults.hidden&&destination.value.trim())suggest();
+  });
+  destination.addEventListener('keydown',e=>{if(e.key==='Tab')dismissSearch();});
   // A first-time visitor may already have typed while the map scripts were loading.
   if(document.activeElement===destination&&destination.value.trim())suggest();
   // Arrow keys move between the box and its matches. Enter on a match opens it.
@@ -539,7 +547,14 @@
     if(unique){await unique.action();showToast(t('Opened {name}',{name:unique.label}));}
     else {searchResults.hidden=false;if(choices.length>1)showToast(t('Several places match. Choose a result.'));}
   };
-  document.addEventListener('keydown', e => {if(e.key === 'Escape') dismissSearch();});
+  document.addEventListener('keydown', e => {
+    if(e.key!=='Escape')return;
+    if(!searchResults.hidden){
+      if(searchResults.contains(document.activeElement))destination.focus({preventScroll:true});
+      if(document.activeElement===destination)e.preventDefault();
+    }
+    dismissSearch();
+  });
   document.addEventListener('click', e => {if (!e.target.closest('.search-bar')) dismissSearch();});
 
   // Initialize controls before requesting data. Slow sources cannot disable tools.

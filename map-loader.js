@@ -1,5 +1,5 @@
 /* Start the map near the workspace, or immediately for a returning/deep-linked visit. */
-(function(){'use strict';const VERSION='2.61.0';let pending=null,started=false;
+(function(){'use strict';const VERSION='2.62.1';let pending=null,started=false;
   function script(src){return new Promise((resolve,reject)=>{const node=document.createElement('script');node.src=src;node.onload=resolve;node.onerror=()=>{node.remove();reject(Error(src));};document.head.append(node);});}
   async function start(){
     if(pending)return pending;
@@ -21,7 +21,32 @@
     return pending;
   }
   window.KampTrailMapLoader={version:VERSION,start};
-  const explore=document.getElementById('explore');
+  // The real planner is the saved stops drawer. Reuse its lazy-load handler
+  // so an in-page visit does not reset the map, filters or scroll position.
+  document.getElementById('kt-plan-trip')?.addEventListener('click',event=>{
+    if(event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+    event.preventDefault();
+    document.getElementById('trip').click();
+  });
+  // Show feedback before the map bundle has installed its search handlers.
+  const box=document.getElementById('destination'), results=document.getElementById('search-results');
+  function earlySearch(){
+    const query=box.value.trim();
+    results.hidden=query.length<2||/^-?\d/.test(query);
+    if(!results.hidden){
+      results.textContent=window.KampTrailI18n?.t('Loading…')||'Loading…';
+      start().then(()=>{if(!started)results.hidden=true;});
+    }
+  }
+  function hideEarlySearch(){ results.hidden=true; }
+  box.addEventListener('input',earlySearch);
+  box.addEventListener('focus',earlySearch);
+  box.addEventListener('blur',hideEarlySearch);
+  window.KampTrailMapLoader.searchReady=()=>{
+    box.removeEventListener('input',earlySearch);
+    box.removeEventListener('focus',earlySearch);
+    box.removeEventListener('blur',hideEarlySearch);
+  };
   document.addEventListener('click',event=>{const link=event.target.closest('a[href="#explore"],#explore,#about-data');if(link&&!started){const control=event.target.closest('button');if(control?.id==='install-kamptrail')return;if(control){event.preventDefault();event.stopImmediatePropagation();start().then(()=>{if(started)control.click();});}else start();}},true);
   document.getElementById('search-form')?.addEventListener('submit',event=>{if(!started){event.preventDefault();event.stopImmediatePropagation();start().then(()=>{if(started)document.getElementById('search-form').requestSubmit();});}},true);
   let returning=false;try{returning=!!localStorage.getItem('kt_last_position')||!!localStorage.getItem('kt_trip');}catch{}

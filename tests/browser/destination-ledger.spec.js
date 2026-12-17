@@ -112,8 +112,8 @@ test('no routing request reaches any published restricted destination, in any po
   });
   expect(out.rows.filter(r=>r.missing)).toEqual([]);
   for(const r of out.rows)expect([r.id,r.origin,r.middle,r.destination,r.table_origin,r.table_destination]).toEqual([r.id,true,true,true,true,'withheld']);
-  expect(out.count).toBe(54);
-  for(const id of ['osm:node:3608364006','osm:node:4225912097'])expect(out.rows.find(r=>r.id===id)).toBeTruthy();
+  expect(out.count).toBe(59);
+  for(const id of ['osm:node:3608364006','osm:node:4225912097','ridb:247316','usfs:10982','usfs:20610','osm:node:2330847223','osm:way:227076661'])expect(out.rows.find(r=>r.id===id)).toBeTruthy();
   expect(requests).toEqual([]);
 });
 

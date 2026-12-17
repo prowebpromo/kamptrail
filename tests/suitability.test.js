@@ -120,9 +120,13 @@ test('equipment columns: motorhome reads its own entry, then generic RV. Other t
 });
 
 test('the campground answer is its best class, with every count kept', () => {
-  const r = run(camp([site(2, {fifth_wheel: 30}), site(1, {fifth_wheel: 40}, {drv: 32}), site(3, {trailer: 40})]), FW35);
+  const r = run(camp([site(2, {fifth_wheel: 30}), site(1, {fifth_wheel: 40}, {veh: 40, drv: 38}), site(3, {trailer: 40})]), FW35);
   assert.equal(r.state, 'caveat');
-  assert.deepEqual(r.counts, {fits: 0, caveat: 1, alternative: 3, conflict: 0, unknown: 0, no: 2});
+  assert.deepEqual(r.counts, {fits: 0, caveat: 1, confirm: 0, alternative: 3, conflict: 0, unknown: 0, no: 2});
+  // 2.62.1: a driveway shorter than the rig is not a match. It needs confirmation and ranks below a caveat.
+  const short = run(camp([site(2, {fifth_wheel: 30}), site(1, {fifth_wheel: 40}, {drv: 32}), site(3, {trailer: 40})]), FW35);
+  assert.equal(short.state, 'confirm');
+  assert.deepEqual(short.counts, {fits: 0, caveat: 0, confirm: 1, alternative: 3, conflict: 0, unknown: 0, no: 2});
 });
 
 test('no site data, old data and a mismatched evidence generation are never a fit', () => {
@@ -158,7 +162,8 @@ test('applyFilters uses the engine: fits and caveats listed, alternatives and un
   const f = (id, p) => ({properties: {id, type: 'established', fee_status: 'paid', ...p}});
   const rows = [
     f('fit', camp([site(1, {fifth_wheel: 40})])),
-    f('caveat', camp([site(1, {fifth_wheel: 40}, {drv: 30})])),
+    f('caveat', camp([site(1, {fifth_wheel: 40}, {veh: 40, drv: 36})])),
+    f('confirm', camp([site(1, {fifth_wheel: 40}, {drv: 30})])),
     f('alt', camp([site(1, {trailer: 40})])),
     f('unknown', camp([site(1, {fifth_wheel: 0})])),
     f('conflict', camp([site(1, {fifth_wheel: 37}, {veh: 34})])),
@@ -166,10 +171,10 @@ test('applyFilters uses the engine: fits and caveats listed, alternatives and un
   ];
   const ids = filters => DQ.applyFilters(rows, filters).map(r => r.properties.id);
   assert.deepEqual(ids(FW35), ['fit', 'caveat']);
-  assert.deepEqual(ids({...FW35, rigIncludeUnknown: true}), ['fit', 'caveat', 'unknown', 'conflict', 'none']);
+  assert.deepEqual(ids({...FW35, rigIncludeUnknown: true}), ['fit', 'caveat', 'confirm', 'unknown', 'conflict', 'none']);
   assert.deepEqual(DQ.suitabilityAlternatives(rows, FW35).map(r => r.properties.id), ['alt']);
   // Type only, no length: the equipment must be named on a visitor site.
-  assert.deepEqual(ids({rigSize: 'fifth_wheel'}), ['fit', 'caveat', 'unknown', 'conflict']);
+  assert.deepEqual(ids({rigSize: 'fifth_wheel'}), ['fit', 'caveat', 'confirm', 'unknown', 'conflict']);
 });
 
 test('one label function: the same result reads the same everywhere', () => {

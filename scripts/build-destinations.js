@@ -63,7 +63,8 @@ function build(ledger, index, {radius = neighbourRadius()} = {}) {
   if (!ledger || ledger.version !== 1 || !ledger.entries || typeof ledger.entries !== 'object') throw new Error('Ledger must be version 1 with entries');
   const ids = new Map();
   for (const row of index.sites || []) for (const id of [row.id, ...(row.legacy_ids || [])]) ids.set(id, row.id);
-  const published = {}, proposed = [], hosts = new Map();
+  const published = {}, proposed = [], hosts = new Map(), aliases = {}, pins = [];
+  const rows = new Map((index.sites || []).map(r => [r.id, r]));
   for (const [id, e] of Object.entries(ledger.entries).sort(([a], [b]) => a.localeCompare(b))) {
     if (!STATES.has(e?.state)) throw new Error(`${id}: unknown state ${e?.state}`);
     if (typeof e.reason !== 'string' || !e.reason.trim()) throw new Error(`${id}: no reason`);
@@ -79,11 +80,17 @@ function build(ledger, index, {radius = neighbourRadius()} = {}) {
     if (host !== id) out.ledger_key = id;
     // Published under the listing's current id, so every surface finds it without the member list.
     published[host] = out;
+    // 2.62.1 (Gate 5): a stop saved under a legacy id resolves to the same entry. A Codex-directed shared pin is
+    // blocked by its coordinates too, so a stop saved only as that point is withheld.
+    const row = rows.get(host);
+    for (const alias of [id, ...(row?.legacy_ids || [])]) if (alias !== host) aliases[alias] = host;
+    if (e.block_pin === true && row) pins.push({id: host, point: [row.lng, row.lat]});
   }
   const {missing, pending} = review(ledger, index, radius);
   if (missing.length) throw new Error(`Listings near a restricted destination need review before publishing:\n  ${missing.join('\n  ')}`);
-  const generation = crypto.createHash('sha256').update(JSON.stringify(published)).digest('hex').slice(0, 16);
-  const file = {version: 1, generation, entries: published};
+  const extra = {...(Object.keys(aliases).length ? {aliases: Object.fromEntries(Object.entries(aliases).sort())} : {}), ...(pins.length ? {pins} : {})};
+  const generation = crypto.createHash('sha256').update(JSON.stringify({published, ...extra})).digest('hex').slice(0, 16);
+  const file = {version: 1, generation, entries: published, ...extra};
   // The app's own validator must accept exactly what is published.
   if (!DQ.setDestinationLedger(file)) throw new Error('The published ledger does not pass the app validator');
   DQ.setDestinationLedger(null);

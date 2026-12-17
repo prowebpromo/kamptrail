@@ -61,7 +61,18 @@
       if (e.state === 'arrival' ? !validPoint(e.point) : e.point != null) return false;
       entries.set(id, Object.freeze({state: e.state, reason: e.reason, source: typeof e.source === 'string' ? e.source : null, point: e.point ? [...e.point] : null}));
     }
-    destinationLedger = {generation: d.generation, entries};
+    // 2.62.1: legacy ids of restricted listings, and Codex-directed shared pins blocked by position.
+    const aliases = new Map();
+    if (d.aliases != null) {
+      if (typeof d.aliases !== 'object' || Array.isArray(d.aliases)) return false;
+      for (const [a, host] of Object.entries(d.aliases)) { if (!entries.has(host)) return false; aliases.set(a, host); }
+    }
+    const pins = [];
+    if (d.pins != null) {
+      if (!Array.isArray(d.pins)) return false;
+      for (const pin of d.pins) { if (!pin || !entries.has(pin.id) || !validPoint(pin.point)) return false; pins.push({id: pin.id, point: [pin.point[0], pin.point[1]]}); }
+    }
+    destinationLedger = {generation: d.generation, entries, aliases, pins};
     return true;
   }
   const destinationGeneration = () => destinationLedger?.generation || null;
@@ -71,8 +82,14 @@
     const out = (state, extra = {}) => ({state, routable: state === 'arrival' || state === 'listed_point', verified: state === 'arrival', point: own, reason: null, source: null, access, ...extra});
     if (!destinationLedger) return out('unchecked');
     for (const id of [p?.id, ...(Array.isArray(p?.legacy_ids) ? p.legacy_ids : [])]) {
-      const e = typeof id === 'string' ? destinationLedger.entries.get(id) : null;
+      if (typeof id !== 'string') continue;
+      const e = destinationLedger.entries.get(id) || destinationLedger.entries.get(destinationLedger.aliases.get(id));
       if (e) return out(e.state, {reason: e.reason, source: e.source, point: e.point || own});
+    }
+    // About 2 m: a stop at a blocked shared pin, whatever id it carries, is withheld like the pin's entry.
+    if (own) for (const pin of destinationLedger.pins) if (Math.abs(pin.point[0] - own[0]) < 2e-5 && Math.abs(pin.point[1] - own[1]) < 2e-5) {
+      const e = destinationLedger.entries.get(pin.id);
+      return out(e.state, {reason: e.reason, source: e.source, point: own});
     }
     if (access?.vehicle === 'not_by_vehicle') return out('map_point', {reason: 'access'});
     return out(own ? 'listed_point' : 'unchecked');
@@ -1182,6 +1199,11 @@
     else { delete p.site_classes; p.rv_sigs = Array.isArray(rec.g) ? rec.g.filter(g => Array.isArray(g) && g.length === 3 && g.every(v => Number.isInteger(v) && v >= 0) && g[1] < 8 && g[2] > 0).map(g => [...g]) : []; }
     const limits = validSiteLimits(rec.lim);
     if (limits) p.site_limits = limits; else delete p.site_limits;
+    // 2.62.1: size limits on roads to or beyond the campground, quoted. Shown apart from campsite fit and never
+    // read by the suitability engine.
+    const road = Array.isArray(rec.ar) ? rec.ar.filter(r => Array.isArray(r) && r.length === 2 && typeof r[0] === 'string' && r[0].trim() && r[0].length <= 300 && typeof r[1] === 'string')
+      .slice(0, 2).map(r => ({text: r[0].trim(), source: r[1]})) : [];
+    if (road.length) p.approach_restrictions = road; else delete p.approach_restrictions;
     if (classes && typeof rec._gen === 'string') p.site_evidence_gen = rec._gen; else delete p.site_evidence_gen;
     p.hookups = {electric: int(rec.e), water: int(rec.w), sewer: int(rec.s)};
     if (rec.rs === 1) p.reservable = true;
@@ -1217,7 +1239,9 @@
   // Water and sewer -2, -1, 0, 1. Flags 1 walk-in, 2 boat-in, 4 hike-in, 8 tent-only, 16 group, 32 role unknown.
   const RIG_TYPES = ['all', 'tent', 'trailer', 'fifth_wheel', 'motorhome', 'truck_camper', 'pop_up', 'camper_van'];
   const SITE_EQUIPMENT = ['rv', 'trailer', 'fifth_wheel', 'motorhome', 'truck_camper', 'pop_up', 'camper_van'];
-  const SUITABILITY_ORDER = ['fits', 'caveat', 'alternative', 'conflict', 'unknown', 'no'];
+  // 2.62.1: 'confirm' sites name the rig's own equipment at its length, but their driveway is shorter than the rig.
+  // They are a possible physical-access conflict, counted apart and never in the documented-match count.
+  const SUITABILITY_ORDER = ['fits', 'caveat', 'confirm', 'alternative', 'conflict', 'unknown', 'no'];
   const HOOKUP_NAMES = ['electric', 'water', 'sewer'];
   const ACCESS_FLAGS = 1 | 2 | 4 | 8, GROUP_FLAG = 16, ROLE_UNKNOWN_FLAG = 32;
   const int = v => Number.isInteger(v);
@@ -1268,7 +1292,7 @@
   // from those sites. Amperage is decided over the qualifying sites alone.
   const NOTES_CAMPGROUND = NOTE.site_exceeds_cap | NOTE.cap_excludes | NOTE.verify_combined | NOTE.restriction_text;
   const NOTES_EXCLUSION = NOTE.access | NOTE.vehicle_shorter | NOTE.cap_excludes | NOTE.site_exceeds_cap;
-  const V_NONE = -1, V_FITS = 0, V_CAVEAT = 1, V_ALTERNATIVE = 2, V_CONFLICT = 3, V_UNKNOWN = 4, V_NO = 5;
+  const V_NONE = -1, V_FITS = 0, V_CAVEAT = 1, V_CONFIRM = 2, V_ALTERNATIVE = 3, V_CONFLICT = 4, V_UNKNOWN = 5, V_NO = 6;
   // One class of sites against one rig. Returns the verdict index; notes go into state.notes. No allocation.
   function classVerdict(cls, c, limits, state) {
     const eq = cls[1], veh = cls[2], drv = cls[3], e = cls[4], w = cls[5], s = cls[6], flags = cls[7];
@@ -1312,8 +1336,9 @@
       if (v === -1) no = true; else if (v === -2) conflict = true; else if (v === 0) unknown = true;
       else if (h === 'electric') { if (v === 1) state.ampUnknown = true; else if (v > 1) state.ampKnown = true; }
     }
-    const verdict = no ? V_NO : conflict ? V_CONFLICT : alternative && !unknown ? V_ALTERNATIVE : unknown ? V_UNKNOWN : caveats ? V_CAVEAT : V_FITS;
-    if (verdict === V_CAVEAT) state.notes |= caveats;
+    const verdict = no ? V_NO : conflict ? V_CONFLICT : alternative && !unknown ? V_ALTERNATIVE : unknown ? V_UNKNOWN
+      : caveats & NOTE.driveway_short ? V_CONFIRM : caveats ? V_CAVEAT : V_FITS;
+    if (verdict === V_CAVEAT || verdict === V_CONFIRM) state.notes |= caveats;
     return verdict;
   }
   const EMPTY_NOTES = Object.freeze([]);
@@ -1325,11 +1350,11 @@
   // so one surface cannot change another's answer.
   const suitabilityCache = typeof WeakMap === 'function' ? new WeakMap() : null;
   function judge(p, c) {
-    const counts = {fits: 0, caveat: 0, alternative: 0, conflict: 0, unknown: 0, no: 0};
+    const counts = {fits: 0, caveat: 0, confirm: 0, alternative: 0, conflict: 0, unknown: 0, no: 0};
     if (!p || !Array.isArray(p.site_classes)) return suitabilityResult((Array.isArray(p?.rv_sigs) && p.rv_sigs.length) || p?.site_evidence_legacy ? 'unavailable' : 'no_data', counts, 0);
     if (siteEvidenceGeneration && p.site_evidence_gen && p.site_evidence_gen !== siteEvidenceGeneration) return suitabilityResult('unavailable', counts, 0);
-    const limits = p.site_limits || {}, state = {notes: 0, ampKnown: false, ampUnknown: false}, tally = [0, 0, 0, 0, 0, 0];
-    let group = 0, roleUnknown = 0, allNotes = 0, qualifyingNotes = 0, qualifyingAmpKnown = false, qualifyingAmpUnknown = false;
+    const limits = p.site_limits || {}, state = {notes: 0, ampKnown: false, ampUnknown: false}, tally = [0, 0, 0, 0, 0, 0, 0];
+    let group = 0, roleUnknown = 0, allNotes = 0, qualifyingNotes = 0, confirmNotes = 0, qualifyingAmpKnown = false, qualifyingAmpUnknown = false;
     for (const cls of p.site_classes) {
       if (cls[7] & ROLE_UNKNOWN_FLAG) { roleUnknown += cls[0]; continue; }
       if (cls[7] & GROUP_FLAG) { group += cls[0]; continue; }
@@ -1338,6 +1363,7 @@
       if (v === V_NONE) continue;
       tally[v] += cls[0];
       allNotes |= state.notes;
+      if (v === V_CONFIRM) confirmNotes |= state.notes;
       if (v === V_FITS || v === V_CAVEAT) {
         qualifyingNotes |= state.notes;
         if (state.ampKnown) qualifyingAmpKnown = true;
@@ -1350,7 +1376,8 @@
     if (tally[V_FITS] + tally[V_CAVEAT] > 0) {
       notes = qualifyingNotes | (allNotes & NOTES_CAMPGROUND);
       if (qualifyingAmpUnknown) notes |= qualifyingAmpKnown ? NOTE.amperage_mixed : NOTE.amperage_unknown;
-    } else notes = allNotes & (NOTES_EXCLUSION | NOTES_CAMPGROUND);
+    } else if (tally[V_CONFIRM] > 0) notes = (confirmNotes | (allNotes & NOTES_CAMPGROUND)) & ~NOTE.driveway_short;
+    else notes = allNotes & (NOTES_EXCLUSION | NOTES_CAMPGROUND);
     return suitabilityResult(first < 0 ? 'no_data' : SUITABILITY_ORDER[first], counts, notes, {group, roleUnknown});
   }
   // One answer for one listing and one rig. Missing or contradictory evidence is never "fits".
@@ -1367,7 +1394,7 @@
   function suitabilityIncluded(r, c) {
     if (!c?.siteActive) return true;
     if (r.state === 'fits' || r.state === 'caveat') return true;
-    return !!c.includeUnknown && ['unknown', 'conflict', 'no_data', 'unavailable'].includes(r.state);
+    return !!c.includeUnknown && ['confirm', 'unknown', 'conflict', 'no_data', 'unavailable'].includes(r.state);
   }
   // A type chosen without a length or hookups: the equipment is named on a visitor site, or the listing's own
   // OpenStreetMap element names the category. Tent searches keep their OpenStreetMap meaning.
@@ -1405,6 +1432,12 @@
         : t(n === 1 ? '{n} site lists {hookups}' : '{n} sites list {hookups}', {n, hookups});
       if (length && hookups) text += ' ' + t('with {hookups}, on the same site', {hookups});
       text += '.';
+      // Sites whose driveway is shorter than the rig are counted apart, never in the documented count.
+      if (r.counts.confirm) text += ' ' + t(r.counts.confirm === 1 ? '{n} more site needs confirmation: its driveway is shorter than your rig.' : '{n} more sites need confirmation: their driveways are shorter than your rig.', {n: r.counts.confirm});
+    } else if (r.state === 'confirm') {
+      const m = r.counts.confirm;
+      text = typeName ? t(m === 1 ? '{n} site lists {length} or more for a {type}, but its driveway is shorter than your rig. Confirm with the campground.' : '{n} sites list {length} or more for a {type}, but their driveways are shorter than your rig. Confirm with the campground.', {n: m, length, type: typeName})
+        : t(m === 1 ? '{n} site lists {length} or more, but its driveway is shorter than your rig. Confirm with the campground.' : '{n} sites list {length} or more, but their driveways are shorter than your rig. Confirm with the campground.', {n: m, length});
     } else if (r.state === 'alternative') text = t('Lists {length} for other equipment. {type} limits unknown.', {length, type: typeName ? typeName[0].toUpperCase() + typeName.slice(1) : t('Rig')});
     else if (r.state === 'conflict') text = t('Sources disagree for this rig. Confirm with the campground.');
     else if (r.state === 'unknown') text = typeName ? t('No documented {type} length or hookups for this search.', {type: typeName}) : t('No documented length or hookups for this search.');
@@ -1526,7 +1559,7 @@
       }
       const state = suitability(p, rig).state;
       if (state === 'fits' || state === 'caveat') matches.push(site);
-      else if (state === 'unknown' || state === 'conflict' || state === 'no_data' || state === 'unavailable') {
+      else if (state === 'confirm' || state === 'unknown' || state === 'conflict' || state === 'no_data' || state === 'unavailable') {
         if (rig.includeUnknown) matches.push(site); else if (!matchesOnly) unknown.push(site);
       }
       else if (state === 'alternative' && !matchesOnly) alternatives.push(site);
@@ -1564,6 +1597,6 @@
     const runFailed = !!h.run && !c.fresh && (c.failed || 0) > 0;
     return {degraded: runFailed || rows.some(r => r.status === 'failing' || r.status === 'stale'), runFailed, lastRun: h.run ? day(h.run.started) : null, runCounts: c, rows, issues};
   }
-  global.DataQuality={filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.61.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.62.1',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

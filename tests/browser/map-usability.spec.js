@@ -530,3 +530,55 @@ test('a reused popup pans into view again after an earlier opening was moved by 
   await expect(page.locator('.leaflet-popup')).toHaveCount(0);
   expect(await page.evaluate(()=>__pinned.getPopup().options.autoPan)).toBe(false);
 });
+
+test('early search shows loading and resumes after focus returns',async({page})=>{
+  let release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  await page.route(/\/app\.js(?:\?|$)/,async route=>{await gate;await route.continue();});
+  await page.goto('/#explore',{waitUntil:'domcontentloaded'});
+  const box=page.locator('#destination'),results=page.locator('#search-results');
+  try{
+    await box.fill('gunni');
+    await expect(results).toHaveText('Loading…');
+    await box.press('Tab');
+    await expect(results).toBeHidden();
+  }finally{release();}
+  await page.waitForFunction(()=>!!window.KampTrailSearchPin);
+  await expect(results).toBeHidden();
+  await box.focus();
+  await expect(results.getByRole('button',{name:'Gunnison, CO · City'})).toBeVisible();
+  await box.press('ArrowDown');
+  await page.keyboard.press('Escape');
+  await expect(box).toBeFocused();
+  await expect(results).toBeHidden();
+});
+
+test('saved preferences and stops preserve keyboard search and return focus after a choice',async({page})=>{
+  await page.addInitScript(()=>{
+    localStorage.setItem('kt_trip',JSON.stringify([{id:'ridb:232769',name:'Fallen Leaf',lat:38.926,lng:-120.047}]));
+    localStorage.setItem('kt_filters_mvp',JSON.stringify({rigIncludeUnknown:false}));
+  });
+  await ready(page);
+  const box=page.locator('#destination'),results=page.locator('#search-results');
+  await box.fill('gunni');
+  const match=results.getByRole('button',{name:'Gunnison, CO · City'});
+  await expect(match).toBeVisible();
+  await match.press('Enter');
+  await expect(box).toBeFocused();
+  await expect(box).toHaveValue('Gunnison, CO');
+  await expect(results).toBeHidden();
+  await expect(page.locator('#trip-count')).toHaveText('(1)');
+});
+
+for(const viewport of [{width:390,height:844},{width:1280,height:937}]){
+  test('home Plan a trip opens the planner in one step at '+viewport.width+'px',async({page})=>{
+    await page.setViewportSize(viewport);
+    await page.goto('/',{waitUntil:'domcontentloaded'});
+    const link=page.getByRole('link',{name:'Plan a trip',exact:true});
+    await expect(link).toBeInViewport();
+    await link.click();
+    await expect(page.locator('#kt-trip-drawer')).toBeVisible({timeout:30000});
+    await expect(page.locator('#kt-trip-close')).toBeVisible();
+    await expect(page.locator('#trip-count')).toHaveText('(0)');
+  });
+}

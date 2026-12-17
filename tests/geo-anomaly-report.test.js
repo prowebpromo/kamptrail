@@ -22,5 +22,15 @@ test('the report flags the known cases and changes no catalogue, ledger or sourc
   assert.equal(access('osm:node:8866470068').restriction, 'map_point');
   assert.ok(r.shared_pin.some(g => g.listings.some(l => l.id === 'ridb:251835') && g.listings.some(l => l.id === 'ridb:255118')), 'PIN-38 Onion Creek');
   assert.equal(r.area_vs_site.find(x => x.id === 'usfs:9835').metres, 2710, 'Wood Camp');
-  assert.ok(r.restricted_twin.some(x => x.restricted === 'usfs:11236' && x.id === 'osm:node:2330847223'), 'Long Point Group OSM');
+  // Both Long Point records are now disputed. The queue is for unprotected twins only.
+  const ledger = JSON.parse(fs.readFileSync('data/campsites/destinations.json', 'utf8')).entries;
+  for (const id of ['usfs:11236', 'osm:node:2330847223']) {
+    assert.equal(ledger[id].state, 'disputed');
+    assert.equal(r.restricted_twin.some(x => x.id === id), false, id);
+  }
+  assert.ok(r.restricted_twin.length > 0, 'unresolved twins are still reported');
+  for (const pair of r.restricted_twin) {
+    assert.ok(ledger[pair.restricted]);
+    assert.equal(ledger[pair.id], undefined);
+  }
 });
