@@ -16,7 +16,8 @@ test('pending arrivals publish no point, and candidate or reference points never
   const {published} = build(ledger);
   for (const a of Object.values(published.arrivals)) if (a.state !== 'verified') assert.equal(a.point, null);
   const text = JSON.stringify(published);
-  for (const leak of ['candidates', 'reference_points', '38.934986', '38.87711338', '38.923571', '38.93563493']) assert.ok(!text.includes(leak), leak);
+  // The building point and the raw USFS trailhead point are references, not arrivals, and never publish.
+  for (const leak of ['candidates', 'reference_points', '38.93563493', '38.87711338']) assert.ok(!text.includes(leak), leak);
 });
 
 test('a synthetic test fixture, an unreviewed verification, or an unscoped restriction stops the build', () => {

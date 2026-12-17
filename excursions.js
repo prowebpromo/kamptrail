@@ -74,12 +74,26 @@
     return known ? {state: open ? 'in_season' : 'out_of_season', approximate} : {state: 'unknown', approximate: false};
   }
   // A dated condition counts only between its own dates. Outside them the published schedule stands.
-  function conditionsOn(conditions, date) {
+  // A dated closure without an end date (ends: 'schedule_reopens') lasts until the published schedule next opens.
+  // Without a published opening it stays in force. No reopening date is invented.
+  function nextOpening(schedule, fromMs) {
+    const starts = (schedule || []).map(s => parseMd(s.from)).filter(x => x !== null);
+    if (!starts.length) return Infinity;
+    const f = new Date(fromMs), y = f.getUTCFullYear(), fmd = (f.getUTCMonth() + 1) * 100 + f.getUTCDate();
+    const start = Math.min(...starts), year = start > fmd ? y : y + 1;
+    return Date.UTC(year, Math.floor(start / 100) - 1, start % 100);
+  }
+  function conditionsOn(conditions, date, schedule) {
     const d = date instanceof Date ? date : new Date(date);
-    return (conditions || []).filter(c => { const a = Date.parse(c.from), b = Date.parse(c.to); return Number.isFinite(a) && Number.isFinite(b) && +d >= a && +d <= b + 86399999; });
+    return (conditions || []).filter(c => {
+      const a = Date.parse(c.from);
+      if (!Number.isFinite(a) || +d < a) return false;
+      if (c.to) { const b = Date.parse(c.to); return Number.isFinite(b) && +d <= b + 86399999; }
+      return c.ends === 'schedule_reopens' && +d < nextOpening(schedule, a);
+    });
   }
   function seasonFor(arrival, date) {
-    const base = scheduleState(arrival?.schedule, date), dated = conditionsOn(arrival?.conditions, date);
+    const base = scheduleState(arrival?.schedule, date), dated = conditionsOn(arrival?.conditions, date, arrival?.schedule);
     const closed = dated.find(c => c.status === 'closed'), opened = dated.find(c => c.status === 'open');
     if (closed) return {...base, state: 'closed_condition', condition: closed};
     if (opened && base.state === 'out_of_season') return {...base, state: 'open_condition', condition: opened};

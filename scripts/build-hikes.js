@@ -49,7 +49,8 @@ function build(ledger) {
       elevation_note: h.elevation_note, access: h.access, permits: h.permits || [], evidence: h.evidence || [], review: h.review}));
   }
   const regions = JSON.parse(JSON.stringify(ledger.regions || {}));
-  const body = {regions, arrivals, hikes};
+  const campgrounds = JSON.parse(JSON.stringify(ledger.campgrounds || {}));
+  const body = {regions, campgrounds, arrivals, hikes};
   const generation = crypto.createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 16);
   return {problems, published: {version: 1, generation, source: 'docs/hikes/ledger.json (reviewed)', ...body}};
 }
