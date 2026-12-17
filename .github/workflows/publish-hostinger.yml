@@ -36,9 +36,10 @@ on:
 permissions:
   contents: read
 
-# One release at a time. A newer queued run replaces an older queued one.
+# One release at a time. A newer queued run replaces an older queued one. A dry run (any ref but main, or a
+# dispatch asking for one) gets a group of its own, so it can never displace or delay a real release.
 concurrency:
-  group: kamptrail-hostinger-release
+  group: kamptrail-hostinger-release${{ (github.ref != 'refs/heads/main' || inputs.dry_run) && format('-dry-run-{0}', github.run_id) || '' }}
   cancel-in-progress: false
 
 jobs:
