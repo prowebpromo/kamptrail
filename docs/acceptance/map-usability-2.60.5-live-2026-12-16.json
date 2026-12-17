@@ -1,0 +1,165 @@
+{
+  "origin": "https://kamptrail.com",
+  "checkedAt": "2026-12-17T01:57:58.243Z",
+  "runs": [
+    {
+      "size": "desktop",
+      "viewport": [
+        1728,
+        1000
+      ],
+      "version": "2.60.5",
+      "suggestionBeforeSearch": true,
+      "pin": {
+        "lat": 38.54582,
+        "lng": -106.92532,
+        "zoom": 10,
+        "label": "Gunnison, CO"
+      },
+      "sidewaysScroll": false,
+      "expandButtons": 1,
+      "offline": false,
+      "restAreaNote": true,
+      "mapBox": [
+        1288,
+        800
+      ],
+      "feeKeyHidden": true,
+      "popupRestore": {
+        "movedByDegrees": 0.2639,
+        "restored": true
+      },
+      "expandedMapBox": [
+        1418,
+        848
+      ],
+      "expandedSearchVisible": true,
+      "trail": {
+        "status": "Select a purple trail for details. Choose a TH marker to find camps near that trailhead, or select a cell to browse the area. Searched area: the four outlined cells, about 22 by 28 miles.",
+        "summary": "Different named trails in this search: 43. Each cell counts the trail names that cross it. The total counts each name once. A trail can cross a cell without a trailhead there. Planning 5 days? Check access and route length before counting a name as a hike.",
+        "heading": "Named trails in the searched area: 43",
+        "trailheads": "Trailheads listed in the searched area: 7. They are the TH markers on the map. Sources: Forest Service and BLM. Other trailheads may exist.",
+        "trailheadMarkers": 7,
+        "zoom": 11,
+        "detailsOverflow": "visible",
+        "firstTrail": "South Rim",
+        "popup": [
+          "South Rim",
+          "",
+          "5.3 mapped mi inside the searched area"
+        ],
+        "popupBox": {
+          "map": [
+            310,
+            125,
+            1728,
+            973
+          ],
+          "popup": [
+            812,
+            377,
+            1119,
+            551
+          ],
+          "close": [
+            1095,
+            377,
+            1119,
+            401
+          ]
+        },
+        "popupInsideMap": true,
+        "selectedHead": "Bambi's Trailhead · BLM",
+        "origin": "Campgrounds near Bambi's Trailhead",
+        "cell": {
+          "heading": "Named trails in the Southeast cell: 30",
+          "trailheads": "Trailheads listed in this cell: 5. Drive times go to the one nearest each campground.",
+          "camps": "Campgrounds within 5 mi: 43"
+        },
+        "closedLeavesNothing": true
+      },
+      "pageErrors": []
+    },
+    {
+      "size": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "version": "2.60.5",
+      "suggestionBeforeSearch": true,
+      "pin": {
+        "lat": 38.54582,
+        "lng": -106.92532,
+        "zoom": 10,
+        "label": "Gunnison, CO"
+      },
+      "sidewaysScroll": false,
+      "expandButtons": 1,
+      "offline": false,
+      "restAreaNote": true,
+      "mapBox": [
+        390,
+        574
+      ],
+      "feeKeyHidden": true,
+      "popupRestore": {
+        "movedByDegrees": 0.2639,
+        "restored": true
+      },
+      "expandedMapBox": [
+        390,
+        576
+      ],
+      "expandedSearchVisible": true,
+      "trail": {
+        "status": "Select a purple trail for details. Choose a TH marker to find camps near that trailhead, or select a cell to browse the area. Searched area: the four outlined cells, about 22 by 28 miles.",
+        "summary": "Different named trails in this search: 43. Each cell counts the trail names that cross it. The total counts each name once. A trail can cross a cell without a trailhead there. Planning 5 days? Check access and route length before counting a name as a hike.",
+        "heading": "Named trails in the searched area: 43",
+        "trailheads": "Trailheads listed in the searched area: 7. They are the TH markers on the map. Sources: Forest Service and BLM. Other trailheads may exist.",
+        "trailheadMarkers": 7,
+        "zoom": 10,
+        "detailsOverflow": "visible",
+        "firstTrail": "South Rim",
+        "popup": [
+          "South Rim",
+          "",
+          "5.3 mapped mi inside the searched area"
+        ],
+        "popupBox": {
+          "map": [
+            0,
+            224,
+            390,
+            800
+          ],
+          "popup": [
+            78,
+            333,
+            385,
+            507
+          ],
+          "close": [
+            361,
+            333,
+            385,
+            357
+          ]
+        },
+        "popupInsideMap": true,
+        "selectedHead": "Bambi's Trailhead · BLM",
+        "origin": "Campgrounds near Bambi's Trailhead",
+        "cell": {
+          "heading": "Named trails in the Southeast cell: 30",
+          "trailheads": "Trailheads listed in this cell: 5. Drive times go to the one nearest each campground.",
+          "camps": "Campgrounds within 5 mi: 43"
+        },
+        "closedLeavesNothing": true
+      },
+      "pageErrors": []
+    }
+  ],
+  "release": {
+    "source_commit": "1510c2599a645721997767a3b194438dcf87e760"
+  }
+}

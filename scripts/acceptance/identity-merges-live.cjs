@@ -1,4 +1,4 @@
-/* Read-only acceptance for the merge ledger on the deployed site (2.60.4). It changes nothing and asks the
+/* Read-only acceptance for the merge ledger on the deployed site (2.60.4, Tier 2 in 2.60.5). It changes nothing and asks the
    routing service for nothing. */
 'use strict';
 const assert = require('node:assert/strict');
@@ -33,14 +33,29 @@ async function catalogue() {
     const host = rows.get(row.host);
     assert.ok(host && host.legacy_ids.includes(row.absorbed) && !rows.has(row.absorbed), `${row.absorbed} is not a member of ${row.host}`);
     assert.equal(hosts.merges[row.absorbed], row.host);
-    assert.equal([host.id, ...host.legacy_ids].filter(id => id.startsWith('ridb:')).length, 1);
+    // Tier 1 joins a USFS record to its RIDB facility. Tier 2 can join USFS and OSM records with no RIDB
+    // facility. No merged listing may ever hold two RIDB facilities.
+    const ridb = [host.id, ...host.legacy_ids].filter(id => id.startsWith('ridb:')).length;
+    assert.ok(row.tier === 1 ? ridb === 1 : ridb <= 1, `${row.host} holds ${ridb} RIDB facilities`);
     applied++;
     if (host.m.o) withStatus++;
   }
   const points = index.sites.filter(site => site.id.startsWith('blm-site:'));
   assert.ok(points.every(site => site.legacy_ids.length === 0) && !index.sites.some(site => site.legacy_ids.some(id => id.startsWith('blm-site:'))));
   for (const hold of holds) assert.ok(rows.has(hold.usfs_record) && rows.has(hold.ridb_record), `${hold.usfs_record} and ${hold.ridb_record} are not separate listings`);
-  assert.ok(rows.has(OSM) && rows.has('ridb:234055') && rows.has('osm:way:369742932'));
+  // 2.60.5 merged One Mile's OpenStreetMap outline into the host: three ids, one listing. Stevens Creek stays pending.
+  assert.ok(!rows.has(OSM) && rows.get(RIDB)?.legacy_ids.includes(OSM) && rows.get(RIDB)?.legacy_ids.includes(USFS));
+  assert.ok(rows.has('ridb:234055') && rows.has('osm:way:369742932'));
+  // 2.60.5: two deferred Tier 2 pairs stay apart, and each group camp keeps its own listing beside its merged parent.
+  const apart = [['osm:node:3430546635', 'usfs:71304'], ['osm:way:980370706', 'usfs:31682']];
+  for (const pair of apart) assert.ok(pair.every(id => rows.has(id)), `${pair.join(' and ')} are not separate listings`);
+  const parents = [['ridb:232248', 'osm:way:330968086', ['usfs:11426']], ['ridb:233895', 'osm:relation:12797522', ['usfs:77527']],
+    ['usfs:5626', 'osm:way:1163080802', ['usfs:5627']], ['usfs:4216', 'osm:way:702606109', ['usfs:4217', 'osm:node:6598179957']]];
+  for (const [host, member, separate] of parents) {
+    assert.ok(rows.get(host)?.legacy_ids.includes(member) && !rows.has(member), `${member} is not merged into ${host}`);
+    for (const id of separate) assert.ok(rows.has(id), `${id} lost its own listing`);
+  }
+  result.deferred_pairs_separate = apart.length; result.group_camps_separate = parents.reduce((n, p) => n + p[2].length, 0);
   Object.assign(result, {listings: index.sites.length, ledger_merges: ledger.length, applied, host_map_merges: Object.keys(hosts.merges).length, blm_points: points.length,
     review_holds_separate: holds.length, merged_hosts_with_a_status_of_their_own: withStatus});
   assert.equal(result.host_map_merges, ledger.length);
@@ -85,7 +100,7 @@ async function run(browser, size) {
       published: window.KampTrailData.publishedId(usfs), osm_still_separate: all.some(f => f.properties.id === osm), saved_stops: window.KampTrailTrip.getStops().length,
       own_status: p.open_status ?? null, own_season: p.season ?? null, fee: p.fee_status, fee_from: p.fee_source_record_id ?? null, review: p.declared_review ?? null};
   }, [USFS, RIDB, OSM]);
-  assert.deepEqual(row.state, {resolved: RIDB, members: [USFS], own_listing_for_old_id: false, host_count: 1, published: RIDB, osm_still_separate: true, saved_stops: 1,
+  assert.deepEqual(row.state, {resolved: RIDB, members: [OSM, USFS].sort(), own_listing_for_old_id: false, host_count: 1, published: RIDB, osm_still_separate: false, saved_stops: 1,
     own_status: null, own_season: null, fee: 'paid', fee_from: USFS, review: null});
   row.router_requests = routed.length;
   assert.equal(routed.length, 0);
