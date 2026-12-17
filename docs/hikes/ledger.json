@@ -1,0 +1,678 @@
+{
+ "version": 1,
+ "note": "Reviewed hike evidence. Only entries whose status is verified publish to data/hikes/hikes.json. An arrival is a place a vehicle stops. Its state decides routing: only verified arrivals are ever sent to a router. Restrictions carry scope (campground, campground_approach, road_segment, trailhead_parking, hiking_access) and kind (enforceable, advisory, unknown, disputed). A missing limit is unknown, never a fit. Schedules are kept apart from dated conditions.",
+ "regions": {
+  "south-lake-tahoe": {
+   "name": "South Lake Tahoe",
+   "center": [
+    38.92,
+    -120.04
+   ],
+   "radius_mi": 25,
+   "note": "Search area only. Campgrounds come from the catalogue and the shared suitability engine, never from this file."
+  }
+ },
+ "arrivals": {
+  "arrival:usfs:fallen-leaf-moraine-parking": {
+   "name": "Moraine Trail parking, Fallen Leaf Campground overflow lot (before site 75)",
+   "kind": "parking",
+   "operator": "USFS Lake Tahoe Basin Management Unit",
+   "point": null,
+   "state": "pending",
+   "pending_reason": "OpenStreetMap way 126325798 is not yet tied to the overflow lot before site 75. No agency point exists for the lot.",
+   "candidates": [
+    {
+     "point": [
+      38.923571,
+      -120.054802
+     ],
+     "source": "OpenStreetMap way 126325798 (amenity=parking inside Fallen Leaf Campground), proposed by Gemini audit row 23",
+     "state": "proposed"
+    }
+   ],
+   "fees": [
+    {
+     "kind": "unknown_amount",
+     "text": "The campground page lists a day-use parking fee without an amount. Trail day use is free, but parking here may not be.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/fallen-leaf-campground",
+       "quote": "Day-Use Parking Fee",
+       "retrieved": "2026-12-17",
+       "note": "Heading on the campground page, no amount given."
+      },
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/moraine-trail",
+       "quote": "There is no fee for day use.",
+       "retrieved": "2026-12-17"
+      }
+     ]
+    }
+   ],
+   "schedule": [
+    {
+     "text": "Campground typically open mid-May through mid-October.",
+     "from": "05-15",
+     "to": "10-15",
+     "approximate": true,
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/fallen-leaf-campground",
+       "quote": "The campground is typically open beginning in mid-May through mid-October.",
+       "retrieved": "2026-12-17"
+      }
+     ]
+    }
+   ],
+   "restrictions": [
+    {
+     "scope": "trailhead_parking",
+     "kind": "unknown",
+     "measure": "single_length",
+     "text": "No published vehicle length or trailer limit for this lot."
+    }
+   ],
+   "notes": [
+    "In winter, when the campground is closed, the trail page says to park just beyond the campground on Fallen Leaf Lake Road and walk. That winter location is a different arrival and is not modelled."
+   ],
+   "evidence": [
+    {
+     "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/moraine-trail",
+     "quote": "Drive through the campground and park just before campsite #75 on the right.",
+     "retrieved": "2026-12-17"
+    }
+   ]
+  },
+  "arrival:usfs:bayview-trailhead": {
+   "name": "Bayview Trailhead and Day-Use Area",
+   "kind": "parking",
+   "operator": "USFS Lake Tahoe Basin Management Unit (concessionaire)",
+   "point": [
+    38.94387276,
+    -120.0999657
+   ],
+   "point_source": "USFS EDW sites layer, objectid 5070918, site 9310, BAYVIEW TRAILHEAD",
+   "state": "verified",
+   "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-17"
+   },
+   "superseded_points": [
+    {
+     "point": [
+      38.94526627,
+      -120.0990406
+     ],
+     "source": "USFS trail page latitude and longitude block, used inline by the earlier ledger",
+     "why": "Codex 2026-12-17: the linked parking record supersedes the older hike coordinates."
+    }
+   ],
+   "fees": [
+    {
+     "kind": "parking",
+     "amount": "$10 per vehicle per day",
+     "evidence": [
+      {
+       "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0/query?where=objectid%3D5070918&outFields=objectid,site_id,site_name,site_type,operated_by,latitude,longitude,fee_charged,fee_description,directions,usda_portal_url&returnGeometry=true&outSR=4326&f=json",
+       "quote": "Day Use: $10 per vehicle per day",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17"
+     }
+    }
+   ],
+   "schedule": [
+    {
+     "text": "Typically open mid-May through mid-October, weather dependent.",
+     "from": "05-15",
+     "to": "10-15",
+     "approximate": true,
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/bayview-trailhead-and-day-use-area",
+       "quote": "Opening and closing dates are dependent on weather, but the area is typically open from mid-May through mid-October.",
+       "retrieved": "2026-12-17"
+      }
+     ]
+    }
+   ],
+   "restrictions": [
+    {
+     "scope": "trailhead_parking",
+     "kind": "unknown",
+     "measure": "single_length",
+     "text": "No published vehicle length, trailer or RV limit."
+    },
+    {
+     "scope": "trailhead_parking",
+     "kind": "enforceable",
+     "measure": "overnight",
+     "text": "No camping or overnighting at the trailhead.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/bayview-trailhead-and-day-use-area",
+       "quote": "No camping or overnighting at the trailhead.",
+       "retrieved": "2026-12-17"
+      }
+     ]
+    },
+    {
+     "scope": "trailhead_parking",
+     "kind": "advisory",
+     "measure": "crowding",
+     "text": "Can be extremely crowded on weekends.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/bayview-trailhead-and-day-use-area",
+       "quote": "This area can be extremely crowded on weekends.",
+       "retrieved": "2026-12-17"
+      }
+     ]
+    }
+   ]
+  },
+  "arrival:ca-parks:vikingsholm-lot": {
+   "name": "Vikingsholm Parking Lot, Emerald Bay State Park",
+   "kind": "parking",
+   "operator": "California State Parks",
+   "point": [
+    38.95423694,
+    -120.11054819
+   ],
+   "point_source": "California State Parks ParkingPoints FID 60507, Vikingsholm Parking, Day Use (Fee), trailhead",
+   "state": "verified",
+   "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-17"
+   },
+   "fees": [
+    {
+     "kind": "parking",
+     "amount": "$10 per vehicle per day or $3 for one hour",
+     "evidence": [
+      {
+       "url": "https://www.parks.ca.gov/?page_id=506",
+       "quote": "$10 per vehicle for the day or $3 for one hour.",
+       "retrieved": "2026-12-17"
+      }
+     ]
+    }
+   ],
+   "schedule": [
+    {
+     "text": "Sunrise to sunset. No overnight parking.",
+     "evidence": [
+      {
+       "url": "https://www.parks.ca.gov/?page_id=506",
+       "quote": "Overnight parking is not allowed, even with a valid USFS backcountry permit, or a Boat Camp reservation.",
+       "retrieved": "2026-12-17"
+      }
+     ]
+    }
+   ],
+   "restrictions": [
+    {
+     "scope": "trailhead_parking",
+     "kind": "enforceable",
+     "measure": "single_length",
+     "max_ft": 18,
+     "text": "Maximum vehicle length is 18 feet.",
+     "evidence": [
+      {
+       "url": "https://www.parks.ca.gov/?page_id=506",
+       "quote": "Maximum vehicle length is 18 feet.",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "scope": "trailhead_parking",
+     "kind": "enforceable",
+     "measure": "trailer",
+     "prohibited": true,
+     "text": "No trailers.",
+     "evidence": [
+      {
+       "url": "https://www.parks.ca.gov/?page_id=506",
+       "quote": "No Motorhomes over 18'. No trailers.",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "scope": "trailhead_parking",
+     "kind": "disputed",
+     "measure": "trailer_length",
+     "max_ft": 15,
+     "text": "A day-use box on the park page lists a 15 ft trailer maximum. It conflicts with the lot rule and is kept as unresolved evidence. It never permits a trailer here.",
+     "evidence": [
+      {
+       "url": "https://www.parks.ca.gov/EmeraldBay",
+       "quote": "Max trailer: 15 feet",
+       "retrieved": "2026-12-17",
+       "note": "Quoted by the Gemini audit row 26. Not re-fetched in this session."
+      }
+     ]
+    },
+    {
+     "scope": "trailhead_parking",
+     "kind": "advisory",
+     "measure": "closure",
+     "text": "The lot may close and be gated when full in peak season.",
+     "evidence": [
+      {
+       "url": "https://www.parks.ca.gov/?page_id=506",
+       "quote": "During peak season, the vikingsholm lot may become closed and gated when it is full to keep highway traffic safely moving.",
+       "retrieved": "2026-12-17"
+      }
+     ]
+    }
+   ]
+  },
+  "arrival:usfs:taylor-creek-visitor-center-parking": {
+   "name": "Taylor Creek Visitor Center parking",
+   "kind": "parking",
+   "operator": "USFS Lake Tahoe Basin Management Unit",
+   "point": null,
+   "state": "pending",
+   "pending_reason": "Codex 2026-12-17: verify vehicle arrival before driving directions. The agency point is the visitor center building, not the lot.",
+   "reference_points": [
+    {
+     "point": [
+      38.93563493,
+      -120.0534906
+     ],
+     "source": "USFS EDW sites layer objectid 5079355, LAKE TAHOE VISITOR CENTER (TAYLOR CREEK), building point",
+     "role": "building, not parking"
+    }
+   ],
+   "candidates": [
+    {
+     "point": [
+      38.934986,
+      -120.052754
+     ],
+     "source": "OpenStreetMap way 234742177 (parking, fee=no), proposed by Gemini audit row 24",
+     "state": "proposed"
+    }
+   ],
+   "fees": [
+    {
+     "kind": "none",
+     "text": "No fees are required for this site.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/taylor-creek-visitor-center",
+       "quote": "No fees are required for this site.",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "notes": [
+      "A fee proposal dated October 2026 is reported by the Gemini audit. It is not current and is not shown as a fee."
+     ]
+    }
+   ],
+   "schedule": [
+    {
+     "text": "Seasonal parking. Seasons of use May or June to October.",
+     "approximate": true,
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/taylor-creek-visitor-center",
+       "quote": "Seasonal parking",
+       "retrieved": "2026-12-17"
+      },
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/taylor-creek-visitor-center",
+       "quote": "May/June - October",
+       "retrieved": "2026-12-17"
+      }
+     ]
+    }
+   ],
+   "restrictions": [
+    {
+     "scope": "trailhead_parking",
+     "kind": "unknown",
+     "measure": "single_length",
+     "text": "No published vehicle length, trailer or RV limit."
+    }
+   ]
+  },
+  "arrival:usfs:glen-alpine-trailhead": {
+   "name": "Glen Alpine Trailhead",
+   "kind": "parking",
+   "operator": "USFS Lake Tahoe Basin Management Unit",
+   "point": null,
+   "state": "pending",
+   "pending_reason": "Codex 2026-12-17: confirm the routing endpoint before publication.",
+   "candidates": [
+    {
+     "point": [
+      38.87711338,
+      -120.0802252
+     ],
+     "source": "USFS EDW sites layer objectid 5074890, site 9314, GLEN ALPINE TRAILHEAD, and the USFS page latitude and longitude",
+     "state": "proposed",
+     "agrees_with": "Gemini audit row 31 point 38.877123, -120.080247, about 3 m away"
+    }
+   ],
+   "fees": [
+    {
+     "kind": "none",
+     "text": "No fees are required for this site.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/glen-alpine-trailhead",
+       "quote": "No fees are required for this site.",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17"
+     }
+    }
+   ],
+   "schedule": [
+    {
+     "text": "Seasonal parking.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/glen-alpine-trailhead",
+       "quote": "Seasonal Parking",
+       "retrieved": "2026-12-17"
+      }
+     ]
+    }
+   ],
+   "restrictions": [
+    {
+     "scope": "road_segment",
+     "kind": "advisory",
+     "measure": "narrow_road",
+     "road": "Fallen Leaf Lake Road beyond Fallen Leaf Campground",
+     "text": "Narrow, one-lane road shared with bicyclists and pedestrians.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/glen-alpine-trailhead",
+       "quote": "Watch for bicyclists, pedestrians and other cars on this narrow, one-lane road.",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "scope": "trailhead_parking",
+     "kind": "unknown",
+     "measure": "single_length",
+     "text": "No published vehicle length, trailer or RV limit."
+    }
+   ]
+  }
+ },
+ "hikes": {
+  "hike:usfs:ltbmu-moraine-trail": {
+   "name": "Moraine Trail",
+   "agency": "USFS Lake Tahoe Basin Management Unit",
+   "region": "south-lake-tahoe",
+   "status": "verified",
+   "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-17"
+   },
+   "distance": {
+    "value": 1.1,
+    "unit": "mi",
+    "type": "loop",
+    "text": "1.1-mile loop",
+    "evidence": [
+     {
+      "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/moraine-trail",
+      "quote": "an easy, 1.1-mile loop",
+      "retrieved": "2026-12-17"
+     }
+    ]
+   },
+   "elevation_gain": {
+    "text": "35 to 72 ft",
+    "min_ft": 35,
+    "max_ft": 72,
+    "evidence": [
+     {
+      "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/moraine-trail",
+      "quote": "Featuring just 35-72 feet of elevation gain",
+      "retrieved": "2026-12-17"
+     }
+    ],
+    "review": {
+     "reviewer": "Codex",
+     "date": "2026-12-17"
+    }
+   },
+   "access": [
+    {
+     "mode": "walk_from_camp",
+     "campground": "ridb:232769",
+     "text": "Walk from Fallen Leaf Campground.",
+     "evidence": [
+      {
+       "url": "https://www.recreation.gov/camping/campgrounds/232769",
+       "quote": "Hikers can access the 1-mile Moraine Trail from the campground.",
+       "retrieved": "2026-12-17"
+      },
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/moraine-trail",
+       "quote": "Loop trail going from overflow parking lot in campground and accessing Fallen Leaf Lake and Taylor Creek",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17"
+     },
+     "schedule_from": "arrival:usfs:fallen-leaf-moraine-parking"
+    },
+    {
+     "mode": "drive_unhitched",
+     "arrival": "arrival:usfs:fallen-leaf-moraine-parking"
+    }
+   ],
+   "permits": [],
+   "evidence": [
+    {
+     "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/moraine-trail",
+     "quote": "There is no fee for day use.",
+     "retrieved": "2026-12-17"
+    }
+   ]
+  },
+  "hike:usfs:ltbmu-cascade-falls-trail": {
+   "name": "Cascade Falls",
+   "agency": "USFS Lake Tahoe Basin Management Unit",
+   "region": "south-lake-tahoe",
+   "status": "verified",
+   "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-17"
+   },
+   "distance": {
+    "value": 2,
+    "unit": "mi",
+    "type": "round_trip",
+    "text": "2 mi round trip",
+    "evidence": [
+     {
+      "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/cascade-falls",
+      "quote": "The trail is approximately one-mile each way, for a total of a two-mile round-trip.",
+      "retrieved": "2026-12-17"
+     }
+    ]
+   },
+   "elevation_gain": null,
+   "access": [
+    {
+     "mode": "drive_unhitched",
+     "arrival": "arrival:usfs:bayview-trailhead"
+    }
+   ],
+   "permits": [
+    {
+     "kind": "none",
+     "text": "No wilderness permit needed for the round trip to the falls.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/opportunities/hiking",
+       "quote": "The round-trip to the falls is not in Desolation Wilderness, so no permit is needed.",
+       "retrieved": "2026-12-17"
+      }
+     ]
+    }
+   ]
+  },
+  "hike:ca-parks:emerald-bay-vikingsholm-trail": {
+   "name": "Vikingsholm",
+   "agency": "California State Parks",
+   "region": "south-lake-tahoe",
+   "status": "verified",
+   "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-17"
+   },
+   "distance": {
+    "value": 2,
+    "unit": "mi",
+    "type": "round_trip",
+    "text": "2 mi round trip",
+    "evidence": [
+     {
+      "url": "https://www.parks.ca.gov/?page_id=506",
+      "quote": "Round-trip to Vikingsholm and back is 2 miles",
+      "retrieved": "2026-12-17"
+     }
+    ]
+   },
+   "elevation_gain": null,
+   "elevation_note": "Omitted: the park pages give 400 ft and 500 ft in different places (Codex: omit disputed elevation).",
+   "access": [
+    {
+     "mode": "drive_unhitched",
+     "arrival": "arrival:ca-parks:vikingsholm-lot"
+    }
+   ],
+   "permits": []
+  },
+  "hike:usfs:ltbmu-lake-of-the-sky-trail": {
+   "name": "Lake of the Sky Trail",
+   "agency": "USFS Lake Tahoe Basin Management Unit",
+   "region": "south-lake-tahoe",
+   "status": "verified",
+   "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-17"
+   },
+   "distance": {
+    "value": 0.375,
+    "unit": "mi",
+    "type": "unstated",
+    "text": "⅜ mi to the lake",
+    "evidence": [
+     {
+      "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/lake-sky-trail",
+      "quote": "It is an easy 3/8-mile walk to the south shore of Lake Tahoe.",
+      "retrieved": "2026-12-17"
+     }
+    ],
+    "conflicts": [
+     {
+      "text": "0.5 mi on the USFS national accessibility page, per the Gemini audit row 24. Not adopted."
+     }
+    ]
+   },
+   "elevation_gain": null,
+   "access": [
+    {
+     "mode": "drive_unhitched",
+     "arrival": "arrival:usfs:taylor-creek-visitor-center-parking"
+    }
+   ],
+   "permits": []
+  },
+  "hike:usfs:ltbmu-glen-alpine-to-grass-lake": {
+   "name": "Glen Alpine to Grass Lake",
+   "agency": "USFS Lake Tahoe Basin Management Unit",
+   "region": "south-lake-tahoe",
+   "status": "verified",
+   "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-17"
+   },
+   "distance": {
+    "value": 3,
+    "unit": "mi",
+    "type": "unstated",
+    "text": "3 mi to Grass Lake",
+    "evidence": [
+     {
+      "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/glen-alpine-trailhead",
+      "quote": "take the southern spur three miles to Grass Lake",
+      "retrieved": "2026-12-17"
+     }
+    ],
+    "conflicts": [
+     {
+      "text": "Visit Lake Tahoe gives 2 miles one way. Not adopted. Lake Aloha mileage is not assigned to this hike."
+     }
+    ]
+   },
+   "elevation_gain": null,
+   "access": [
+    {
+     "mode": "drive_unhitched",
+     "arrival": "arrival:usfs:glen-alpine-trailhead"
+    }
+   ],
+   "permits": [
+    {
+     "kind": "wilderness",
+     "text": "A Desolation Wilderness permit is required to enter. Day hikers self-issue at the trailhead kiosk.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r05/laketahoebasin/recreation/glen-alpine-trailhead",
+       "quote": "A wilderness permit is required to enter Desolation Wilderness. Day hikers may pick up permits at the trailhead kiosk.",
+       "retrieved": "2026-12-17"
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17"
+     },
+     "notes": [
+      "A winter exception reported in other sources is under review and not applied."
+     ]
+    }
+   ]
+  }
+ },
+ "candidates_later": [
+  "Mount Tallac",
+  "Cathedral Lake",
+  "Floating Island Lake",
+  "Eagle Falls",
+  "Angora Lakes"
+ ]
+}

@@ -1,0 +1,158 @@
+// 2.63.0 MVP acceptance: South Lake Tahoe on a phone and a desktop. The router is intercepted. Every request body
+// is recorded so the tests can prove what was sent and what never was.
+const {test, expect} = require('@playwright/test');
+const fs = require('node:fs'), path = require('node:path');
+const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=', 'base64');
+const hikes = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/hikes/hikes.json'), 'utf8'));
+const FALLEN = 'ridb:232769', NEVADA = 'ridb:232768', KENT = 'ridb:232874';
+const point = id => hikes.arrivals[id].point;
+// Synthetic, test-only: the two pending Tahoe arrivals marked verified at their ledger candidate points.
+const validated = () => { const h = structuredClone(hikes); h.arrivals['arrival:usfs:taylor-creek-visitor-center-parking'] = {...h.arrivals['arrival:usfs:taylor-creek-visitor-center-parking'], state: 'verified', point: [38.934986, -120.052754]};
+  h.arrivals['arrival:usfs:glen-alpine-trailhead'] = {...h.arrivals['arrival:usfs:glen-alpine-trailhead'], state: 'verified', point: [38.87711338, -120.0802252]}; return h; };
+const NEVER = [[38.923571, -120.054802], [38.934986, -120.052754], [38.87711338, -120.0802252], [38.93563493, -120.0534906]];
+
+// Documented open-season fixture: 15 July 2027. Bayview and Fallen Leaf publish mid-May to mid-October.
+const SUMMER = new Date('2027-07-15T17:00:00Z'), WINTER = new Date('2027-01-15T17:00:00Z');
+async function setup(page, context, {fixture = null, delay = 0, when = SUMMER} = {}) {
+  const sent = [];
+  await page.clock.setFixedTime(when);
+  await context.route(/^https:\/\//, r => r.fulfill({contentType: 'image/png', body: pixel}));
+  await page.route('**/api/drive-times.php', async r => {
+    const body = JSON.parse(r.request().postData()); sent.push(body);
+    if (delay) await new Promise(x => setTimeout(x, delay));
+    await r.fulfill({contentType: 'application/json', body: JSON.stringify({ok: true, origin_gap_m: 12, calculated_at: new Date().toISOString(),
+      results: body.destinations.map((d, i) => ({duration: 900 + i * 300, distance: 12000 + i * 4000, destination_gap_m: 20}))})});
+  });
+  if (fixture) await page.route('**/data/hikes/hikes.json', r => r.fulfill({contentType: 'application/json', body: JSON.stringify(fixture)}));
+  return sent;
+}
+const near = (a, b) => Math.abs(a[0] - b[0]) < 1e-4 && Math.abs(a[1] - b[1]) < 1e-4;
+async function fill(page, {length = '17', towing = false} = {}) {
+  await page.goto('/', {waitUntil: 'domcontentloaded'});
+  await page.locator('#kt-stay-open').click();
+  const d = page.locator('#kt-stay');
+  await expect(d).toBeVisible({timeout: 60000});
+  await d.locator('#kt-stay-rig-type').selectOption('fifth_wheel');
+  await d.locator('#kt-stay-rig-length').fill('35'); await d.locator('#kt-stay-rig-length').dispatchEvent('change');
+  for (const box of await d.locator('[name="kt-stay-hookup"]').all()) if (await box.isChecked()) await box.uncheck();
+  await d.locator('#kt-stay-day-kind').selectOption('pickup');
+  await d.locator('#kt-stay-day-length').fill(length);
+  if (towing) await d.locator('#kt-stay-day-towing').check();
+  await expect(d.locator(`[data-camp="${FALLEN}"]`)).toBeVisible({timeout: 60000});
+  await d.locator(`[data-camp="${FALLEN}"] [data-act="primary"]`).click();
+  await d.locator(`[data-camp="${NEVADA}"] [data-act="backup"]`).click();
+  for (const box of await d.locator('#kt-stay-hikes input').all()) await box.check();
+  return d;
+}
+const statuses = (d, campground) => d.locator(`.kt-stay-cell[data-campground="${campground}"]`).evaluateAll(n => n.map(x => [x.closest('[data-hike]').dataset.hike.split(':').pop(), x.dataset.status]));
+
+for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', width: 1280, height: 900}]) {
+  test.describe(size.name, () => {
+    test.beforeEach(async ({page}) => { await page.setViewportSize(size); });
+
+    test('published ledger: counts from the engine, one batch per base, nothing sent to a pending arrival', async ({page, context}) => {
+      const errors = []; page.on('pageerror', e => errors.push(e.message));
+      const sent = await setup(page, context);
+      const d = await fill(page);
+      await expect(d.locator(`[data-camp="${FALLEN}"]`)).toContainText('51 sites');
+      await expect(d.locator(`[data-camp="${NEVADA}"]`)).toContainText('6 sites');
+      await expect(d.locator('.kt-stay-hikecard')).toHaveCount(5);
+      await expect(d.locator('.kt-stay-cell')).toHaveCount(10);
+      await expect(d.locator('.kt-stay-cell[data-status="drive"]').first()).not.toContainText('Getting drive time', {timeout: 20000});
+      expect(Object.fromEntries(await statuses(d, FALLEN))).toEqual({'ltbmu-moraine-trail': 'walk', 'ltbmu-cascade-falls-trail': 'drive', 'emerald-bay-vikingsholm-trail': 'drive', 'ltbmu-lake-of-the-sky-trail': 'pending', 'ltbmu-glen-alpine-to-grass-lake': 'pending'});
+      expect(Object.fromEntries(await statuses(d, NEVADA))['ltbmu-moraine-trail']).toBe('pending');
+      expect(sent.length).toBe(2);
+      for (const b of sent) { expect(b.destinations.length).toBe(2); for (const p of b.destinations) for (const n of NEVER) expect(near([p[1], p[0]], n)).toBe(false); }
+      await expect(d.locator('.kt-stay-cell[data-status="drive"]').first()).toContainText('min');
+      await expect(d.locator('[data-hike$="vikingsholm-trail"] .kt-stay-cell').first()).toContainText('does not guarantee');
+      await expect(d.locator('[data-hike$="glen-alpine-to-grass-lake"]')).toContainText('wilderness permit');
+      await expect(d.locator('[data-hike$="lake-of-the-sky-trail"]')).toContainText('⅜ mi to the lake');
+      await expect(d.locator('#kt-stay-credit')).toBeVisible();
+      // No sideways scrolling on a phone.
+      expect(await page.evaluate(() => document.querySelector('#kt-stay').scrollWidth <= document.querySelector('#kt-stay').clientWidth + 1)).toBe(true);
+      expect(errors).toEqual([]);
+    });
+
+    test('validated arrivals (test fixture): eight drive pairs, one walk, one pending; 20 ft and towing drop Vikingsholm before sending', async ({page, context}) => {
+      const sent = await setup(page, context, {fixture: validated()});
+      const d = await fill(page);
+      await expect(d.locator('.kt-stay-cell[data-status="drive"]')).toHaveCount(8);
+      await expect(d.locator('.kt-stay-cell[data-status="walk"]')).toHaveCount(1);
+      await expect(d.locator('.kt-stay-cell[data-status="pending"]')).toHaveCount(1);
+      await expect(d.locator('.kt-stay-cell[data-status="drive"]').last()).toContainText('min', {timeout: 20000});
+      expect(sent.map(b => b.destinations.length)).toEqual([4, 4]);
+      const vik = point('arrival:ca-parks:vikingsholm-lot');
+      // 20 ft: both Vikingsholm pairs blocked, nothing new sent to Vikingsholm.
+      const before = sent.length;
+      await d.locator('#kt-stay-day-length').fill('20');
+      await expect(d.locator('.kt-stay-cell[data-status="blocked"]')).toHaveCount(2);
+      await expect(d.locator('[data-hike$="vikingsholm-trail"]')).toContainText('longer than the 18 ft limit');
+      await expect(d.locator('[data-hike$="vikingsholm-trail"]')).not.toContainText('min ·');
+      for (const b of sent.slice(before)) for (const p of b.destinations) expect(near([p[1], p[0]], vik)).toBe(false);
+      // Unknown length: allowed to route, with an advisory.
+      await d.locator('#kt-stay-day-length').fill('');
+      await expect(d.locator('[data-hike$="vikingsholm-trail"]')).toContainText('Add your day vehicle length');
+      await expect(d.locator('.kt-stay-cell[data-status="blocked"]')).toHaveCount(0);
+      // Towing: prohibited.
+      await d.locator('#kt-stay-day-towing').check();
+      await expect(d.locator('[data-hike$="vikingsholm-trail"]')).toContainText('Trailers are not allowed');
+      await expect(d.locator('.kt-stay-cell[data-status="blocked"]')).toHaveCount(2);
+    });
+
+    test('switching base keeps the hikes, changing the day vehicle keeps the campgrounds, a slow answer for an old choice is dropped', async ({page, context}) => {
+      const sent = await setup(page, context, {delay: 1500});
+      const d = await fill(page);
+      await expect(d.locator('.kt-stay-cell[data-status="drive"]').first()).toContainText('Getting drive time');
+      // Switch base before the first answers arrive.
+      await d.locator(`[data-camp="${KENT}"] [data-act="primary"]`).click();
+      await expect(d.locator('#kt-stay-hikes input:checked')).toHaveCount(5);
+      await expect(d.locator(`.kt-stay-cell[data-campground="${FALLEN}"]`)).toHaveCount(0);
+      await expect(d.locator(`.kt-stay-cell[data-campground="${KENT}"][data-status="drive"]`).first()).toContainText('min', {timeout: 20000});
+      await d.locator('#kt-stay-day-kind').selectOption('car');
+      expect(await page.evaluate(() => [KampTrailStay.plan().primary, KampTrailStay.plan().backup, KampTrailStay.plan().rig.lengthFt, KampTrailStay.plan().hikes.length])).toEqual([KENT, NEVADA, 35, 5]);
+      expect(sent.length).toBeGreaterThan(0);
+    });
+
+    test('save, reload, then open the link on a second device with empty storage', async ({page, context, browser}) => {
+      await setup(page, context);
+      const d = await fill(page, {length: '18'});
+      await d.locator('[data-act="save"]').click();
+      await expect(d.locator('#kt-stay-status')).toContainText('saved');
+      const link = await page.evaluate(() => location.origin + location.pathname + '#' + KampTrailStay.encode(KampTrailStay.plan()));
+      await page.reload({waitUntil: 'domcontentloaded'});
+      await page.locator('#kt-stay-open').click();
+      await expect(page.locator('#kt-stay #kt-stay-hikes input:checked')).toHaveCount(5, {timeout: 60000});
+      await expect(page.locator('#kt-stay-day-length')).toHaveValue('18');
+      // Second device: a new context shares nothing with the first.
+      const phone = await browser.newContext({viewport: {width: 390, height: 844}});
+      const p2 = await phone.newPage();
+      const sent2 = await setup(p2, phone);
+      expect(await p2.goto('/', {waitUntil: 'domcontentloaded'}).then(() => p2.evaluate(() => localStorage.getItem('kt_stay_v1')))).toBe(null);
+      await p2.goto(link, {waitUntil: 'domcontentloaded'});
+      const d2 = p2.locator('#kt-stay');
+      await expect(d2).toBeVisible({timeout: 60000});
+      await expect(d2.locator('#kt-stay-origin')).toContainText('checked again');
+      await expect(d2.locator('#kt-stay-rig-length')).toHaveValue('35');
+      await expect(d2.locator('#kt-stay-day-length')).toHaveValue('18');
+      await expect(d2.locator(`[data-camp="${FALLEN}"]`)).toHaveClass(/is-primary/, {timeout: 60000});
+      await expect(d2.locator(`[data-camp="${NEVADA}"]`)).toHaveClass(/is-backup/);
+      await expect(d2.locator('#kt-stay-hikes input:checked')).toHaveCount(5);
+      await expect(d2.locator('.kt-stay-cell[data-status="drive"]').first()).toContainText('min', {timeout: 20000});
+      expect(sent2.length).toBe(2);
+      expect(new URL(p2.url()).hash).toBe('');
+      await phone.close();
+    });
+  });
+}
+
+test('out of season (15 January): Moraine and Cascade Falls are closed, nothing is sent for them', async ({page, context}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  const sent = await setup(page, context, {when: WINTER});
+  const d = await fill(page);
+  const fallen = Object.fromEntries(await statuses(d, FALLEN));
+  expect([fallen['ltbmu-moraine-trail'], fallen['ltbmu-cascade-falls-trail']]).toEqual(['closed', 'closed']);
+  await expect(d.locator('[data-hike$="cascade-falls-trail"]')).toContainText('Closed for the season');
+  await expect(d.locator('.kt-stay-cell[data-status="drive"]').first()).toContainText('min', {timeout: 20000});
+  const bay = point('arrival:usfs:bayview-trailhead');
+  for (const b of sent) for (const p of b.destinations) expect(near([p[1], p[0]], bay)).toBe(false);
+});
