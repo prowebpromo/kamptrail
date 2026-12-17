@@ -1,0 +1,411 @@
+{
+ "measured_at": "2026-12-17T22:21:55.654Z",
+ "pilot": {
+  "name": "Gunnison, CO",
+  "center": [
+   -106.925,
+   38.5458
+  ],
+  "miles": 50
+ },
+ "searches": [
+  {
+   "search": "35 ft, any rig",
+   "scope": "national",
+   "listings_before": 0,
+   "listings_after": 830,
+   "by_state_after": {
+    "no_data": 33554,
+    "unknown": 65,
+    "conflict": 97,
+    "no": 122,
+    "caveat": 75,
+    "fits": 755
+   }
+  },
+  {
+   "search": "35 ft, any rig",
+   "scope": "Gunnison pilot",
+   "listings_before": 0,
+   "listings_after": 9,
+   "by_state_after": {
+    "no_data": 292,
+    "fits": 9,
+    "conflict": 2,
+    "unknown": 2
+   }
+  },
+  {
+   "search": "35 ft, any rig, electric",
+   "scope": "national",
+   "listings_before": 0,
+   "listings_after": 312,
+   "by_state_after": {
+    "no_data": 33554,
+    "no": 775,
+    "fits": 297,
+    "unknown": 18,
+    "conflict": 9,
+    "caveat": 15
+   }
+  },
+  {
+   "search": "35 ft, any rig, electric",
+   "scope": "Gunnison pilot",
+   "listings_before": 0,
+   "listings_after": 3,
+   "by_state_after": {
+    "no_data": 292,
+    "no": 10,
+    "fits": 3
+   }
+  },
+  {
+   "search": "35 ft travel trailer",
+   "scope": "national",
+   "listings_before": 0,
+   "listings_after": 762,
+   "by_state_after": {
+    "no_data": 33554,
+    "unknown": 72,
+    "conflict": 151,
+    "no": 105,
+    "caveat": 60,
+    "fits": 702,
+    "alternative": 24
+   }
+  },
+  {
+   "search": "35 ft travel trailer",
+   "scope": "Gunnison pilot",
+   "listings_before": 0,
+   "listings_after": 8,
+   "by_state_after": {
+    "no_data": 292,
+    "conflict": 3,
+    "unknown": 2,
+    "fits": 8
+   }
+  },
+  {
+   "search": "35 ft fifth wheel",
+   "scope": "national",
+   "listings_before": 0,
+   "listings_after": 85,
+   "by_state_after": {
+    "no_data": 33554,
+    "unknown": 75,
+    "conflict": 244,
+    "alternative": 705,
+    "fits": 72,
+    "confirm": 1,
+    "no": 4,
+    "caveat": 13
+   }
+  },
+  {
+   "search": "35 ft fifth wheel",
+   "scope": "Gunnison pilot",
+   "listings_before": 0,
+   "listings_after": 0,
+   "by_state_after": {
+    "no_data": 292,
+    "conflict": 3,
+    "unknown": 2,
+    "alternative": 8
+   }
+  },
+  {
+   "search": "35 ft fifth wheel, electric",
+   "scope": "national",
+   "listings_before": 0,
+   "listings_after": 29,
+   "by_state_after": {
+    "no_data": 33554,
+    "no": 769,
+    "alternative": 263,
+    "unknown": 27,
+    "fits": 26,
+    "conflict": 25,
+    "confirm": 1,
+    "caveat": 3
+   }
+  },
+  {
+   "search": "35 ft fifth wheel, electric",
+   "scope": "Gunnison pilot",
+   "listings_before": 0,
+   "listings_after": 0,
+   "by_state_after": {
+    "no_data": 292,
+    "no": 10,
+    "alternative": 3
+   }
+  }
+ ],
+ "size": {
+  "old index": {
+   "bytes": 9051290,
+   "gzip9": 1899826
+  },
+  "new index": {
+   "bytes": 9050994,
+   "gzip9": 1899709
+  },
+  "old ridb-sites": {
+   "bytes": 1113253,
+   "gzip9": 152492
+  },
+  "new ridb-sites": {
+   "bytes": 1135324,
+   "gzip9": 156520
+  }
+ },
+ "time_ms": {
+  "before": {
+   "median_full_catalogue_filter": 2.8,
+   "listings": 34668,
+   "passes": 41,
+   "uncached": true
+  },
+  "after": {
+   "median_full_catalogue_filter": 5.9,
+   "listings": 34668,
+   "passes": 41,
+   "uncached": true
+  }
+ },
+ "gunnison_fifth_wheel_35": [
+  {
+   "id": "ridb:231866",
+   "name": "CASCADE (COLORADO)",
+   "state": "conflict",
+   "qualifying": 0,
+   "counts": {
+    "fits": 0,
+    "caveat": 0,
+    "confirm": 0,
+    "alternative": 0,
+    "conflict": 11,
+    "unknown": 10,
+    "no": 0
+   },
+   "notes": [
+    "vehicle_shorter"
+   ]
+  },
+  {
+   "id": "ridb:231867",
+   "name": "CHALK LAKE",
+   "state": "conflict",
+   "qualifying": 0,
+   "counts": {
+    "fits": 0,
+    "caveat": 0,
+    "confirm": 0,
+    "alternative": 0,
+    "conflict": 1,
+    "unknown": 11,
+    "no": 0
+   },
+   "notes": [
+    "vehicle_shorter"
+   ]
+  },
+  {
+   "id": "ridb:231868",
+   "name": "COLLEGIATE PEAKS",
+   "state": "unknown",
+   "qualifying": 0,
+   "counts": {
+    "fits": 0,
+    "caveat": 0,
+    "confirm": 0,
+    "alternative": 0,
+    "conflict": 0,
+    "unknown": 56,
+    "no": 0
+   },
+   "notes": []
+  },
+  {
+   "id": "ridb:234053",
+   "name": "ELK CREEK CAMPGROUND",
+   "state": "alternative",
+   "qualifying": 0,
+   "counts": {
+    "fits": 0,
+    "caveat": 0,
+    "confirm": 0,
+    "alternative": 36,
+    "conflict": 37,
+    "unknown": 61,
+    "no": 0
+   },
+   "notes": [
+    "vehicle_shorter"
+   ]
+  },
+  {
+   "id": "ridb:234054",
+   "name": "LAKE FORK CAMPGROUND",
+   "state": "conflict",
+   "qualifying": 0,
+   "counts": {
+    "fits": 0,
+    "caveat": 0,
+    "confirm": 0,
+    "alternative": 0,
+    "conflict": 23,
+    "unknown": 55,
+    "no": 5
+   },
+   "notes": [
+    "access",
+    "vehicle_shorter"
+   ]
+  },
+  {
+   "id": "ridb:232153",
+   "name": "LAKE IRWIN",
+   "state": "alternative",
+   "qualifying": 0,
+   "counts": {
+    "fits": 0,
+    "caveat": 0,
+    "confirm": 0,
+    "alternative": 6,
+    "conflict": 10,
+    "unknown": 0,
+    "no": 0
+   },
+   "notes": [
+    "vehicle_shorter"
+   ]
+  },
+  {
+   "id": "ridb:232067",
+   "name": "LAKEVIEW CAMPGROUND",
+   "state": "alternative",
+   "qualifying": 0,
+   "counts": {
+    "fits": 0,
+    "caveat": 0,
+    "confirm": 0,
+    "alternative": 34,
+    "conflict": 17,
+    "unknown": 0,
+    "no": 0
+   },
+   "notes": [
+    "vehicle_shorter"
+   ]
+  },
+  {
+   "id": "ridb:232154",
+   "name": "Lakeview Gunnison",
+   "state": "alternative",
+   "qualifying": 0,
+   "counts": {
+    "fits": 0,
+    "caveat": 0,
+    "confirm": 0,
+    "alternative": 32,
+    "conflict": 11,
+    "unknown": 0,
+    "no": 0
+   },
+   "notes": [
+    "vehicle_shorter"
+   ]
+  },
+  {
+   "id": "ridb:232155",
+   "name": "Lodgepole (Taylor River Canyon near Gunnison, COLORADO)",
+   "state": "alternative",
+   "qualifying": 0,
+   "counts": {
+    "fits": 0,
+    "caveat": 0,
+    "confirm": 0,
+    "alternative": 2,
+    "conflict": 9,
+    "unknown": 0,
+    "no": 0
+   },
+   "notes": [
+    "vehicle_shorter"
+   ]
+  },
+  {
+   "id": "ridb:231870",
+   "name": "OHAVER LAKE",
+   "state": "unknown",
+   "qualifying": 0,
+   "counts": {
+    "fits": 0,
+    "caveat": 0,
+    "confirm": 0,
+    "alternative": 0,
+    "conflict": 0,
+    "unknown": 29,
+    "no": 0
+   },
+   "notes": []
+  },
+  {
+   "id": "ridb:232156",
+   "name": "ONE MILE",
+   "state": "alternative",
+   "qualifying": 0,
+   "counts": {
+    "fits": 0,
+    "caveat": 0,
+    "confirm": 0,
+    "alternative": 15,
+    "conflict": 3,
+    "unknown": 0,
+    "no": 0
+   },
+   "notes": [
+    "vehicle_shorter"
+   ]
+  },
+  {
+   "id": "ridb:234055",
+   "name": "STEVENS CREEK CAMPGROUND",
+   "state": "alternative",
+   "qualifying": 0,
+   "counts": {
+    "fits": 0,
+    "caveat": 0,
+    "confirm": 0,
+    "alternative": 33,
+    "conflict": 20,
+    "unknown": 1,
+    "no": 0
+   },
+   "notes": [
+    "vehicle_shorter"
+   ]
+  },
+  {
+   "id": "ridb:232387",
+   "name": "WHITE STAR",
+   "state": "alternative",
+   "qualifying": 0,
+   "counts": {
+    "fits": 0,
+    "caveat": 0,
+    "confirm": 0,
+    "alternative": 26,
+    "conflict": 20,
+    "unknown": 0,
+    "no": 0
+   },
+   "notes": [
+    "vehicle_shorter"
+   ]
+  }
+ ]
+}
