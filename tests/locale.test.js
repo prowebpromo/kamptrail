@@ -34,7 +34,7 @@ test('only explicitly marked first-party elements change; html lang is set befor
   assert.deepEqual(Array.from(api.supported),['en','es','fr']);
 });
 test('locale asset is present in early boot, offline shell and release package',()=>{
-  const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');const index=read('index.html');assert.ok(index.indexOf('src="locale.js?v=')<index.indexOf('src="app.js?v='));assert.match(index,/id="kt-language"/);assert.match(read('service-worker.js'),/'locale\.js'/);assert.match(read('scripts/build-release.js'),/'locale\.js'/);assert.match(read('playwright.config.js'),/'locale\.spec\.js'/);
+  const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');const index=read('index.html');assert.ok(index.indexOf('src="locale.js?v=')<index.indexOf('src="app.js?v='));assert.match(index,/id="kt-language"/);assert.match(read('service-worker.js'),/'locale\.js'/);assert.match(read('scripts/build-release.js'),/'locale\.js'/);assert.match(read('playwright.config.js'),/testMatch: '\*\.spec\.js'/);assert.ok(fs.existsSync(path.join(__dirname,'browser','locale.spec.js')));
 });
 test('explicit selector changes reload only after successful storage and recover accessibly from denial',async()=>{
   for(const blocked of [false,true]){
