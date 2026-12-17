@@ -489,3 +489,73 @@ class WorkflowSafetyTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ReleasePinStepTests(unittest.TestCase):
+    """Run the release workflow's own pin script for every event that can start a release."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        root = Path(self.temp.name)
+        self.remote, self.repo = root / 'remote.git', root / 'repo'
+        run = lambda *a, cwd=None: subprocess.check_output(a, cwd=cwd or self.repo, text=True, stderr=subprocess.DEVNULL).strip()
+        self.run_cmd = run
+        run('git', 'init', '-q', '--bare', str(self.remote), cwd=root)
+        run('git', 'init', '-q', str(self.repo), cwd=root)
+        run('git', 'config', 'user.name', 'Test'); run('git', 'config', 'user.email', 'test@example.com')
+        run('git', 'remote', 'add', 'origin', str(self.remote))
+        (self.repo / 'scripts' / 'ci').mkdir(parents=True)
+        (self.repo / 'scripts' / 'ci' / 'classify-change.js').write_text((ROOT / 'scripts' / 'ci' / 'classify-change.js').read_text())
+        (self.repo / 'app.js').write_text('1')
+        self.base = self.commit('base')
+        (self.repo / 'docs').mkdir()
+        (self.repo / 'docs' / 'NOTE.md').write_text('note')
+        self.docs = self.commit('docs')
+        (self.repo / 'app.js').write_text('2')
+        self.code = self.commit('code')
+        (self.repo / '.github').mkdir()
+        (self.repo / '.github' / 'fcc-conus48-adoption.json').write_text('{}')
+        self.fcc = self.commit('fcc')
+        run('git', 'push', '-q', 'origin', 'HEAD:refs/heads/main')
+        jobs = yaml.safe_load((WORKFLOWS / 'publish-hostinger.yml').read_text())['jobs']
+        self.script = next(s for s in jobs['resolve']['steps'] if s.get('id') == 'pin')['run']
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def commit(self, message):
+        self.run_cmd('git', 'add', '-A'); self.run_cmd('git', 'commit', '-q', '-m', message)
+        return self.run_cmd('git', 'rev-parse', 'HEAD')
+
+    def pin(self, event, ref='refs/heads/main', sha=None, before='', dry='', dispatch_sha='', compare_from=''):
+        out, summary = Path(self.temp.name) / 'out', Path(self.temp.name) / 'summary'
+        for f in (out, summary): f.write_text('')
+        env = {**os.environ, 'EVENT': event, 'REF': ref, 'PUSH_BEFORE': before, 'DISPATCH_DRY_RUN': dry, 'DISPATCH_SHA': dispatch_sha,
+               'DISPATCH_FROM': compare_from, 'GITHUB_SHA': sha or self.code, 'GITHUB_OUTPUT': str(out), 'GITHUB_STEP_SUMMARY': str(summary)}
+        self.run_cmd('git', 'checkout', '-q', '--detach', sha or self.code)
+        result = subprocess.run(['bash', '-e', '-c', self.script], cwd=self.repo, env=env, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        return dict(line.split('=', 1) for line in out.read_text().splitlines())
+
+    def test_a_code_push_on_main_validates_and_publishes_that_commit(self):
+        self.assertEqual(self.pin('push', sha=self.code, before=self.docs), {'sha': self.code, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
+
+    def test_a_documentation_push_does_not_deploy(self):
+        self.assertEqual(self.pin('push', sha=self.docs, before=self.base), {'sha': self.docs, 'deploy': 'true', 'docs_only': 'true', 'dry_run': 'false'})
+
+    def test_a_new_fcc_adoption_waits_for_its_own_workflow(self):
+        self.assertEqual(self.pin('push', sha=self.fcc, before=self.code)['deploy'], 'false')
+
+    def test_a_refresh_release_takes_mains_head_and_is_never_docs_only(self):
+        self.assertEqual(self.pin('workflow_run', sha=self.base), {'sha': self.fcc, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
+
+    def test_a_manual_release_on_main_publishes(self):
+        self.assertEqual(self.pin('workflow_dispatch', sha=self.code, dry='false'), {'sha': self.code, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
+
+    def test_any_other_ref_is_a_dry_run_and_only_dry_runs_take_a_chosen_commit(self):
+        pinned = self.pin('workflow_dispatch', ref='refs/heads/feature', sha=self.code, dry='false', dispatch_sha=self.base, compare_from=self.base)
+        self.assertEqual(pinned, {'sha': self.base, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'true'})
+        self.assertEqual(self.pin('workflow_dispatch', ref='refs/heads/feature', sha=self.docs, dispatch_sha=self.docs, compare_from=self.base)['docs_only'], 'true')
+        # On main without asking for a dry run, the chosen commit and comparison are ignored.
+        self.assertEqual(self.pin('workflow_dispatch', sha=self.code, dry='false', dispatch_sha=self.base, compare_from=self.base),
+                         {'sha': self.code, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
