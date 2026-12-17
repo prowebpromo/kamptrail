@@ -730,6 +730,224 @@
     }
    },
    "basis": "BLM-operated OSM listing with the same name as a Codex-directed disputed entry"
+  },
+  "usfs:6478": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: a boat access only facility.",
+   "evidence": [
+    "Forest Service record usfs:6478 description: \"This is a boat access only facility with 3 campsites.\"",
+    "usfs:6478 is a member of the published listing osm:node:8866470068 (identity merge), so the entry is published under osm:node:8866470068."
+   ],
+   "access": "boat_only",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=6478 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description."
+  },
+  "usfs:6488": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: a boat access only campground on Trinity Lake.",
+   "evidence": [
+    "Forest Service record usfs:6488 description: \"Mariners Roost is a boat access only campground located on the Stuart Fork Arm of Trinity Lake.\""
+   ],
+   "access": "boat_only",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=6488 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description.",
+   "related": {
+    "osm:node:8866395140": {
+     "disposition": "proposed",
+     "note": "Mariners Roost Boat-In Campground, OpenStreetMap, 958 m away. Its own website tag is the Forest Service page for recid 6488, which says boat access only."
+    },
+    "osm:node:12015917669": {
+     "disposition": "proposed",
+     "note": "Miners Roost Boat-in Campground, OpenStreetMap, 96 m away. Its own website tag is the Forest Service page for recid 6488."
+    }
+   }
+  },
+  "usfs:38802": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: one of three boat-in campgrounds on Cultus Lake, reached from the Cultus Lake Day Use ramp.",
+   "evidence": [
+    "Forest Service record usfs:38802 description: boat-in campground users launch at the Cultus Lake Day Use boat ramp and park in the designated boat-in camping lot inside Cultus Lake Campground. The Little Cove record (usfs:38904) names the three boat-in only campgrounds on the north side of Cultus Lake.",
+    "usfs:38802 is a member of the published listing osm:node:6936039497 (identity merge), so the entry is published under osm:node:6936039497."
+   ],
+   "access": "boat_only",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=38802 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description."
+  },
+  "usfs:38904": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: one of three boat-in only campgrounds on Cultus Lake.",
+   "evidence": [
+    "Forest Service record usfs:38904 description: \"Little Cove is one of the three boat-in only campgrounds on the north side of Cultus Lake.\"",
+    "usfs:38904 is a member of the published listing osm:node:6936039420 (identity merge), so the entry is published under osm:node:6936039420."
+   ],
+   "access": "boat_only",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=38904 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description.",
+   "related": {
+    "osm:way:740850295": {
+     "disposition": "independent",
+     "note": "Cultus Lake Campground, the drive-in campground (its website tag is recid 38836) that holds the boat-in parking lot, 1,313 m away. No entry proposed."
+    }
+   }
+  },
+  "usfs:39028": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: a boat-in only campground on Cultus Lake.",
+   "evidence": [
+    "Forest Service record usfs:39028 description: \"West Cultus Boat-In is a boat-in only campground on the west side of Cultus Lake.\"",
+    "usfs:39028 is a member of the published listing osm:node:6936039419 (identity merge), so the entry is published under osm:node:6936039419."
+   ],
+   "access": "boat_only",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=39028 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description."
+  },
+  "usfs:39338": {
+   "state": "map_point",
+   "reason": "Boat or walk-in. Forest Service: entered by boat or a half-mile walk from the Claylick Boat Ramp parking lot.",
+   "evidence": [
+    "Forest Service record usfs:39338 description: \"The campground must be entered by boat or by walking in from the nearby Claylick Boat Ramp parking lot. The walk is approximately 1/2-mile.\"",
+    "usfs:39338 is a member of the published listing osm:node:8903530476 (identity merge), so the entry is published under osm:node:8903530476."
+   ],
+   "access": "boat_or_trail",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=39338 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description."
+  },
+  "usfs:39580": {
+   "state": "map_point",
+   "reason": "Boat or trail. Forest Service: reached by boat from Laurel River Lake or by trail from Grove Drive-In Campground.",
+   "evidence": [
+    "Forest Service record usfs:39580 description: \"Grove Boat-In Campground is accessible by boat from Laurel River Lake or by trail from Grove Drive-In Campground.\"",
+    "usfs:39580 is a member of the published listing osm:way:1414640761 (identity merge), so the entry is published under osm:way:1414640761."
+   ],
+   "access": "boat_or_trail",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=39580 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description.",
+   "related": {
+    "ridb:232258": {
+     "disposition": "independent",
+     "note": "GROVE, Recreation.gov, 1,284 m away: the drive-in campground on the ridge above Laurel River Lake. No entry proposed."
+    },
+    "usfs:39576": {
+     "disposition": "independent",
+     "note": "Grove Drive-in Campground, Forest Service, 1,390 m away: the trail start for the boat-in sites. No entry proposed."
+    }
+   }
+  },
+  "usfs:39602": {
+   "state": "map_point",
+   "reason": "Boat or trail. Forest Service: reached by boat or the 3-mile Cold Rock School Trail from near the Marsh Branch Boat Ramp.",
+   "evidence": [
+    "Forest Service record usfs:39602 description: \"The area is accessible by boat or by Cold Rock School Trail (3 miles) that begins near the Marsh Branch Boat Ramp.\""
+   ],
+   "access": "boat_or_trail",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.fs.usda.gov/recarea/?recid=39602 (data/sources/usfs.json)",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of Gemini's audit, 2026-12-17: map-only restriction approved from the agency description.",
+   "related": {
+    "osm:node:11006503589": {
+     "disposition": "proposed",
+     "note": "White Oak Campground, OpenStreetMap, 397 m away, name only. Withholding proposed pending identity review."
+    }
+   }
+  },
+  "osm:node:8866395140": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: a boat access only campground on Trinity Lake.",
+   "evidence": [
+    "OSM osm:node:8866395140: name Mariners Roost Boat-In Campground, website https://www.fs.usda.gov/recarea/stnf/recarea/?recid=6488.",
+    "That page's record (usfs:6488) says Mariners Roost is a boat access only campground.",
+    "958 m from usfs:6488."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/8866395140",
+   "related": {
+    "usfs:6488": {
+     "disposition": "member",
+     "note": "The Forest Service listing this record links to."
+    },
+    "osm:node:12015917669": {
+     "disposition": "proposed",
+     "note": "The other OSM record of the same campground."
+    }
+   }
+  },
+  "osm:node:12015917669": {
+   "state": "map_point",
+   "reason": "Boat-in only. Forest Service: a boat access only campground on Trinity Lake.",
+   "evidence": [
+    "OSM osm:node:12015917669: name Miners Roost Boat-in Campground, website https://www.fs.usda.gov/recarea/stnf/recarea/?recid=6488.",
+    "That page's record (usfs:6488) says Mariners Roost is a boat access only campground.",
+    "96 m from usfs:6488."
+   ],
+   "basis": "own record links the agency page that names it",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/12015917669",
+   "related": {
+    "usfs:6488": {
+     "disposition": "member",
+     "note": "The Forest Service listing this record links to."
+    },
+    "osm:node:8866395140": {
+     "disposition": "proposed",
+     "note": "The other OSM record of the same campground."
+    },
+    "osm:node:8866395138": {
+     "disposition": "independent",
+     "note": "Ridgeville Island Boat-In Campground (host of usfs:6496), 1,573 m away: a separate campground. Its own name says boat-in; listed as a candidate in the geographic anomaly report, not restricted here."
+    }
+   }
+  },
+  "osm:node:11006503589": {
+   "state": "disputed",
+   "reason": "Location under review: this map listing may be White Oak Boat-In Campground, reached by boat or a 3-mile trail.",
+   "evidence": [
+    "OSM node 11006503589: name White Oak Campground, tourism camp_site, no operator, access or website tags.",
+    "397 m from usfs:39602 White Oak Boat-In Campground (boat or Cold Rock School Trail, 3 miles)."
+   ],
+   "basis": "name and proximity only; identity review",
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/node/11006503589",
+   "related": {
+    "usfs:39602": {
+     "disposition": "member",
+     "note": "The restricted listing it may duplicate."
+    }
+   }
   }
  },
  "verification": "Codex independently verified all 11 entries on 2026-12-17 (review relayed 08:52 ET). No coordinate changes authorized."
