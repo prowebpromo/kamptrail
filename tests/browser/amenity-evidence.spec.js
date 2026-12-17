@@ -28,7 +28,7 @@ async function open(page,context){
   const usfs={version:1,source:{...usfsSource,retrieved:'2026-10-31'},facilities:{'602':{conflicts:[],records:[{cn:'1',name:'Site Record Campground',type:'CAMPGROUND',toilet:{text:'Vault toilet(s)',class:'vault_or_pit'},updated:null,edw_modified:null}]},'603':{conflicts:[],records:[{cn:'2',name:'North Lake Recreation Area',type:'SWIMMING SITE',toilet:{text:'Flush toilets',class:'flush'},updated:'2026-05-01',edw_modified:null}]}}};
   await page.route('**/data/campsites/index.json',r=>json(r,{states:[{state:'NY',count:5}],total_sites:5}));
   await page.route('**/data/campsites/agency/index.json',r=>json(r,{version:1,states:[]}));
-  await page.route('**/data/campsites/ridb-sites.json',r=>json(r,{version:2,facilities:{'601':{t:40,r:40,L:40,g:[[40,1,1],[20,0,39]],e:1},'602':{t:10,r:10,L:40,g:[[40,0,10]]}}}));
+  await page.route('**/data/campsites/ridb-sites.json',r=>json(r,{version:2,evidence:3,generation:'fixture-gen',facilities:{'601':{t:40,r:40,L:40,g:[[40,1,1],[20,0,39]],e:1,v:[[1,[40,-1,-1,-1,-1,-1,-1],0,0,30,0,0,0],[39,[20,-1,-1,-1,-1,-1,-1],0,0,-1,0,0,0]]},'602':{t:10,r:10,L:40,g:[[40,0,10]],v:[[10,[40,-1,-1,-1,-1,-1,-1],0,0,-1,0,0,0]]}}}));
   await page.route('**/data/campsites/ridb-amenities.json',r=>json(r,ridb));
   await page.route('**/data/campsites/usfs-site-amenities.json',r=>json(r,usfs));
   await page.route('**/data/campsites/*_merged.geojson',r=>json(r,{type:'FeatureCollection',features}));
