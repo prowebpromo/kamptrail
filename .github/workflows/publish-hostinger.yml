@@ -176,6 +176,9 @@ jobs:
       # Production ships only when every restriction is verified and the published list is the ledger's build.
       - name: Destination restrictions are release-ready
         run: node scripts/build-destinations.js --check-release
+      # 2.63.0: only reviewed hikes publish, pending arrivals ship without points, and the file is the ledger's build.
+      - name: Hikes are release-ready
+        run: node scripts/build-hikes.js --check-release
       - run: npm run build
         env:
           KAMPTRAIL_PUBLIC_URL: https://kamptrail.com/
