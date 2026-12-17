@@ -94,3 +94,11 @@
 .kt-trail-area-popup h2 { font-size: 15px; margin: 0 0 6px; }
 .kt-trail-area-popup p { margin: 4px 0; font-size: 12px; line-height: 1.45; }
 #map .leaflet-top.leaflet-right:has(>.kt-trail-areas)>:is(.kt-off,.leaflet-control-layers) { flex-shrink: 0; }
+
+/* 2.62.0 Trail-first drive times: the destination named once above the list, with its disclosure and credit. */
+.kt-trail-area-drive-box { margin: 6px 0; padding: 6px; border: 1px solid #d3ded4; border-radius: 6px; }
+.kt-trail-area-drive-box p { margin: 0 0 4px; font-size: 12px; overflow-wrap: anywhere; }
+.kt-trail-area-drive-target { font-weight: 600; }
+.kt-trail-area-drive-credit:empty, .kt-trail-area-drive-status:empty { display: none; }
+.kt-trail-area-drive-credit a { color: inherit; }
+.kt-trail-area-shown { margin: 5px 0 0; font-size: 12px; }

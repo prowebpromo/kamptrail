@@ -232,7 +232,7 @@
     if(!current())throw invalidated();
     let todo=results.filter(r=>r.status==='pending');
     if(todo.length&&offline()){todo.forEach(r=>{r.status='offline';});todo=[];}
-    if(todo.length>settings.tableMax)throw new Error(t("Choose up to {n} places for drive times.",{n:settings.tableMax}));
+    if(todo.length>settings.tableMax)throw Object.assign(new Error(t("Choose up to {n} places for drive times.",{n:settings.tableMax})),{code:'choose_fewer',max:settings.tableMax});
     if(todo.length){
       if(location.hostname==='prowebpromo.github.io')throw new Error(t("Road routing runs at kamptrail.com. Export your saved stops as GPX here, then import them at the current address."));
       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
@@ -242,7 +242,7 @@
       if(!current())throw invalidated();
       if(response.status===501&&data.table_unavailable){
         // Without the table service, only a few explicitly chosen places, one route request each, spaced out.
-        if(todo.length>settings.fallbackMax)throw new Error(t("Drive times for many places at once are unavailable right now. Choose up to five places."));
+        if(todo.length>settings.fallbackMax)throw Object.assign(new Error(t("Drive times for many places at once are unavailable right now. Choose up to five places.")),{code:'choose_fewer',max:settings.fallbackMax});
         for(const r of todo){
           const pair=direction==='to'?[r._d.point,o.point]:[o.point,r._d.point];
           let route=await calculate(pair.map(pt),{valid,refresh});
@@ -265,5 +265,5 @@
     for(const r of results){const f=(destinations||[]).find(x=>x?.properties?.id===r.id);const d=f&&global.DataQuality.destination(f.properties,f.geometry?.coordinates);if(d&&!d.routable)Object.assign(r,{status:'withheld',state:d.state,reason:d.reason,duration:null,distance:null});delete r._d;}
     return{id:calcId,direction,results,provider:provider(),settings};
   }
-  global.KampTrailRoutes={version:'2.61.0',driveTimes,provider,calculate,open,validRoute,indexFeature,find,serviceOrder,corridor,simplify,segmentDistance,miles,key,MAX_STOPS};
+  global.KampTrailRoutes={version:'2.61.0',driveTimes,driveSettings,provider,calculate,open,validRoute,indexFeature,find,serviceOrder,corridor,simplify,segmentDistance,miles,key,MAX_STOPS};
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,0 +1,401 @@
+{
+ "checked_at": "2026-12-17T14:19:59.433Z",
+ "provider": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+ "table_requests": 5,
+ "route_requests": 0,
+ "report": [
+  {
+   "pilot": "Gunnison",
+   "trailheads_listed": 18,
+   "bases": [
+    {
+     "id": "ridb:232156",
+     "name": "ONE MILE",
+     "state": "listed_point",
+     "routable": true,
+     "reason": null,
+     "point": [
+      -106.7591667,
+      38.7272222
+     ],
+     "calculation": "from|listed_point|-106.75917,38.72722|ae0ddf492024b990|1797517158352",
+     "results": [
+      {
+       "name": "Summerville",
+       "status": "ok",
+       "minutes": 14,
+       "road_miles": 5.2,
+       "straight_miles": 4.8,
+       "gap_m": 25,
+       "warn": false
+      },
+      {
+       "name": "South Lottis",
+       "status": "ok",
+       "minutes": 26,
+       "road_miles": 9.2,
+       "straight_miles": 8,
+       "gap_m": 25,
+       "warn": false
+      },
+      {
+       "name": "Walrod",
+       "status": "ok",
+       "minutes": 41,
+       "road_miles": 14.9,
+       "straight_miles": 8.3,
+       "gap_m": 25,
+       "warn": false
+      },
+      {
+       "name": "Deadman",
+       "status": "ok",
+       "minutes": 57,
+       "road_miles": 18.9,
+       "straight_miles": 9.5,
+       "gap_m": 25,
+       "warn": false
+      },
+      {
+       "name": "Star",
+       "status": "ok",
+       "minutes": 71,
+       "road_miles": 18.6,
+       "straight_miles": 12.6,
+       "gap_m": 25,
+       "warn": false
+      }
+     ]
+    },
+    {
+     "id": "usfs:33434",
+     "name": "North Bank Campground - Gunnison RD",
+     "state": "listed_point",
+     "routable": true,
+     "reason": null,
+     "point": [
+      -106.758368,
+      38.730266
+     ],
+     "calculation": "from|listed_point|-106.75837,38.73027|ae0ddf492024b990|1797517159727",
+     "results": [
+      {
+       "name": "Summerville",
+       "status": "ok",
+       "minutes": 17,
+       "road_miles": 6,
+       "straight_miles": 4.6,
+       "gap_m": 9,
+       "warn": false
+      },
+      {
+       "name": "South Lottis",
+       "status": "ok",
+       "minutes": 29,
+       "road_miles": 10,
+       "straight_miles": 7.9,
+       "gap_m": 9,
+       "warn": false
+      },
+      {
+       "name": "Walrod",
+       "status": "ok",
+       "minutes": 40,
+       "road_miles": 14.3,
+       "straight_miles": 8.2,
+       "gap_m": 9,
+       "warn": false
+      },
+      {
+       "name": "Deadman",
+       "status": "ok",
+       "minutes": 55,
+       "road_miles": 18.3,
+       "straight_miles": 9.3,
+       "gap_m": 9,
+       "warn": false
+      },
+      {
+       "name": "Star",
+       "status": "ok",
+       "minutes": 70,
+       "road_miles": 18,
+       "straight_miles": 12.4,
+       "gap_m": 18,
+       "warn": false
+      }
+     ]
+    }
+   ],
+   "review": [
+    {
+     "id": "ridb:234055",
+     "name": "STEVENS CREEK CAMPGROUND",
+     "state": "disputed",
+     "routable": false,
+     "reason": "Arrival under review: the reachable entrance on the common access road is not yet verified.",
+     "point": [
+      -107.0969444,
+      38.4911111
+     ]
+    },
+    {
+     "id": "osm:way:369742932",
+     "name": "Stevens Creek Campground",
+     "state": "listed_point",
+     "routable": true,
+     "reason": null,
+     "point": [
+      -107.0920087,
+      38.4868189
+     ]
+    }
+   ],
+   "refused": [
+    {
+     "id": "ridb:234055",
+     "as": "origin",
+     "refused": true
+    },
+    {
+     "id": "ridb:234055",
+     "as": "destination",
+     "status": "withheld"
+    }
+   ],
+   "blm_within_25_mi": 45,
+   "blm_no_vehicle": [],
+   "hartman_to_bambi": {
+    "hartman": "blm-site:d261e7f8-41a1-4356-aa54-fbefc717dec9",
+    "bambi": "Bambi's Trailhead (BLM)",
+    "result": {
+     "status": "ok",
+     "minutes": 48,
+     "road_miles": 5.4,
+     "straight_miles": 1.3,
+     "gap_m": 123
+    }
+   },
+   "table_requests": 3
+  },
+  {
+   "pilot": "Moab",
+   "trailheads_listed": 9,
+   "bases": [
+    {
+     "id": "ridb:10040993",
+     "name": "Ken's Lake Campground",
+     "state": "listed_point",
+     "routable": true,
+     "reason": null,
+     "point": [
+      -109.42353,
+      38.478029
+     ],
+     "calculation": "from|listed_point|-109.42353,38.47803|ae0ddf492024b990|1797517179852",
+     "results": [
+      {
+       "name": "Tukuhnikivatz Spring Trailhead",
+       "status": "ok",
+       "minutes": 29,
+       "road_miles": 14,
+       "straight_miles": 7.2,
+       "gap_m": 30,
+       "warn": false
+      },
+      {
+       "name": "Hazard County Trailhead",
+       "status": "ok",
+       "minutes": 46,
+       "road_miles": 18.6,
+       "straight_miles": 8.4,
+       "gap_m": 30,
+       "warn": false
+      },
+      {
+       "name": "Miners Basin Trailhead",
+       "status": "ok",
+       "minutes": 91,
+       "road_miles": 22.8,
+       "straight_miles": 9.8,
+       "gap_m": 30,
+       "warn": false
+      },
+      {
+       "name": "Moonlight Meadows Trailhead",
+       "status": "ok",
+       "minutes": 45,
+       "road_miles": 19,
+       "straight_miles": 10.3,
+       "gap_m": 202,
+       "warn": false
+      },
+      {
+       "name": "Geyser Pass Trailhead",
+       "status": "ok",
+       "minutes": 45,
+       "road_miles": 19,
+       "straight_miles": 10.3,
+       "gap_m": 189,
+       "warn": false
+      }
+     ]
+    },
+    {
+     "id": "ridb:251841",
+     "name": "Goose Island Group Sites",
+     "state": "listed_point",
+     "routable": true,
+     "reason": null,
+     "point": [
+      -109.5578194,
+      38.6096694
+     ],
+     "calculation": "from|listed_point|-109.55782,38.60967|ae0ddf492024b990|1797517189171",
+     "results": [
+      {
+       "name": "Fisher Towers Hiking Trail",
+       "status": "ok",
+       "minutes": 56,
+       "road_miles": 21.7,
+       "straight_miles": 15.6,
+       "gap_m": 5,
+       "warn": false
+      },
+      {
+       "name": "Hazard County Trailhead",
+       "status": "ok",
+       "minutes": 67,
+       "road_miles": 31.8,
+       "straight_miles": 16,
+       "gap_m": 8,
+       "warn": false
+      },
+      {
+       "name": "Miners Basin Trailhead",
+       "status": "ok",
+       "minutes": 107,
+       "road_miles": 32.2,
+       "straight_miles": 16.8,
+       "gap_m": 5,
+       "warn": false
+      },
+      {
+       "name": "Tukuhnikivatz Spring Trailhead",
+       "status": "ok",
+       "minutes": 50,
+       "road_miles": 27.2,
+       "straight_miles": 17.1,
+       "gap_m": 9,
+       "warn": false
+      },
+      {
+       "name": "Fisher Mesa Trailhead",
+       "status": "ok",
+       "minutes": 62,
+       "road_miles": 30.5,
+       "straight_miles": 17.8,
+       "gap_m": 6,
+       "warn": false
+      }
+     ]
+    }
+   ],
+   "review": [
+    {
+     "id": "ridb:255118",
+     "name": "Lower Onion Creek Group Sites",
+     "state": "listed_point",
+     "routable": true,
+     "reason": null,
+     "point": [
+      -109.3517694,
+      38.7382889
+     ]
+    },
+    {
+     "id": "ridb:251835",
+     "name": "Upper Onion Creek Group Site",
+     "state": "listed_point",
+     "routable": true,
+     "reason": null,
+     "point": [
+      -109.3517694,
+      38.7382889
+     ]
+    },
+    {
+     "id": "ridb:255308",
+     "name": "Upper Onion Creek Campground",
+     "state": "listed_point",
+     "routable": true,
+     "reason": null,
+     "point": [
+      -109.20704,
+      38.43353
+     ]
+    }
+   ],
+   "refused": [],
+   "blm_within_25_mi": 1,
+   "blm_no_vehicle": [],
+   "table_requests": 5
+  }
+ ],
+ "gunnison_fixtures": [
+  {
+   "id": "ridb:10165500",
+   "host": null
+  },
+  {
+   "id": "usfs:33434",
+   "host": "usfs:33434",
+   "name": "North Bank Campground - Gunnison RD",
+   "state": "listed_point"
+  },
+  {
+   "id": "ridb:232156",
+   "host": "ridb:232156",
+   "name": "ONE MILE",
+   "state": "listed_point"
+  },
+  {
+   "id": "usfs:33452",
+   "host": "ridb:232156",
+   "name": "ONE MILE",
+   "state": "listed_point"
+  },
+  {
+   "id": "ridb:10165651",
+   "host": null
+  },
+  {
+   "id": "usfs:33534",
+   "host": "usfs:33534",
+   "name": "Soap Creek Campground - Gunnison RD",
+   "state": "listed_point"
+  },
+  {
+   "id": "usfs:33536",
+   "host": "usfs:33536",
+   "name": "Soap Creek Corral / Coal Mesa Horse Camp",
+   "state": "listed_point"
+  },
+  {
+   "id": "usfs:33290",
+   "host": "usfs:33290",
+   "name": "Granite Tent Campground - Gunnison RD",
+   "state": "listed_point"
+  }
+ ],
+ "blm_river_case": {
+  "found": true,
+  "id": "blm-site:06fca027-ee72-462a-988d-c01818643738",
+  "access": [
+   "river"
+  ],
+  "state": "map_point",
+  "status": "withheld",
+  "requests": 0
+ }
+}

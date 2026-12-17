@@ -230,9 +230,19 @@
     const campStatus = statusNode('kt-trail-camp-status');
     const camps = element('ol', 'kt-trail-area-camps');
     const more = button(t('Show more campgrounds'), () => appendCamps(), 'kt-trail-area-more');
+    const shownNote = element('p', 'kt-trail-area-shown');
+    // 2.62.0 Trail-first drive times: one destination, named once, and one calculation for the campgrounds shown.
+    const driveBox = element('div', 'kt-trail-area-drive-box');
+    const driveTarget = element('p', 'kt-trail-area-drive-target');
+    const driveNote = element('p', 'kt-trail-area-drive-note', t('Passenger-car estimates to each campground’s listed location, which is not a verified entrance. RV access and road conditions are not checked.'));
+    const driveAll = button(t('Check drive times'), () => checkDrives(null), 'kt-trail-area-drive-all');
+    const driveStatus = statusNode('kt-trail-area-drive-status');
+    const driveCredit = element('p', 'kt-trail-area-drive-credit');
+    driveBox.append(driveTarget, driveNote, driveAll, driveStatus, driveCredit);
+    driveBox.hidden = true;
     const retry = button(t('Retry campground search'), loadCamps);
     more.hidden = retry.hidden = true;
-    campSection.append(campHeading, centerNote, headsNote, changeOrigin, filters, rigBox, campStatus, camps, rigTip, more, retry);
+    campSection.append(campHeading, centerNote, headsNote, changeOrigin, filters, rigBox, campStatus, driveBox, camps, rigTip, shownNote, more, retry);
     body.append(intro, search, status, places, days.label, summary2, grid, shortcuts, blockHeads, headPicker.label, trailSection, climb, rating, sourceLine, campSection);
     disclosure.append(summary, body);
     box.append(closePanel, disclosure);
@@ -258,7 +268,12 @@
     let shown = 0;
     let closed = false;
     let lastResult = null;
-    const driveTimes = new Map();
+    // Results for the current drive-time destination only, by campground id. Cleared when the destination changes.
+    const driveResults = new Map();
+    const driveRows = new Map();
+    let driveKey = '';
+    let driveCalc = null;
+    let driveFallback = false;
     let heads = [];
     let headsState = 'none';
     let headsCut = false;
@@ -290,7 +305,9 @@
       grid.replaceChildren();
       camps.replaceChildren();
       choices.clear();
-      driveTimes.clear();
+      resetDrives();
+      driveBox.hidden = true;
+      shownNote.textContent = '';
       shapes.clear();
       lines.clear();
       halos.length = 0;
@@ -371,6 +388,7 @@
       trailSection.hidden = false;
     }
     function updateHeadNotes() {
+      if (selected) syncDriveTarget();
       const count = heads.length;
       const available = headsState === 'ready' || headsState === 'partial';
       for (const area of lastResult.areas) {
@@ -402,7 +420,7 @@
       const incomplete = headsState === 'partial' || headsCut;
       headsNote.textContent = headsState === 'loading' ? t('Checking Forest Service and BLM trailheads…')
         : headsState === 'failed' ? t('Trailhead data unavailable. Drive times go to the cell center.')
-        : inCell ? t('Trailheads listed in this cell: {count}. Drive times go to the one nearest each campground.', {count:inCell})
+        : inCell ? t('Trailheads listed in this cell: {count}. Drive times go to the one nearest the cell center.', {count:inCell})
         : incomplete ? t('No trailheads returned for this cell. The list may be incomplete. Drive times go to the cell center.')
         : t('No trailheads listed in this cell by the Forest Service or BLM. Drive times go to the cell center.');
     }
@@ -427,50 +445,126 @@
         }
         const drive = element('span', 'kt-trail-area-drive');
         drive.setAttribute('role', 'status');
-        const origin = selectedHead;
-        const key = JSON.stringify([selected.id, origin?.lng, origin?.lat, camp.id]);
-        const show = (minutes, head) => {
-          drive.dataset.band = minutes <= 30 ? 'near' : minutes <= 45 ? 'ok' : 'far';
-          const band = minutes <= 30 ? t('{minutes} min drive. 30 min or less.', {minutes})
-            : minutes <= 45 ? t('{minutes} min drive. Within 45 min.', {minutes}) : t('{minutes} min drive. Over 45 min.', {minutes});
-          drive.textContent = head ? t('To {name} trailhead: {band}', {name:head, band}) : band;
-        };
-        const check = button(t('Check drive time'), async () => {
-          check.disabled = true;
-          drive.textContent = t('Calculating a car route…');
-          const area = selected;
-          try {
-            await headsReady;
-            if (closed || selected !== area || selectedHead !== origin) return;
-            // Route to the trailhead nearest this campground in a straight line. Fall back to the cell center.
-            const head = origin || cellHeads(area).reduce((best, h) => {
-              const miles = global.KampTrailRoutes.miles([camp.lng, camp.lat], [h.lng, h.lat]);
-              return !best || miles < best.miles ? {...h, miles} : best;
-            }, null);
-            const target = head ? [head.lng, head.lat] : area.center;
-            // A campground at the target needs no route, and the router rejects identical points.
-            const same = camp.lng === target[0] && camp.lat === target[1];
-            // 2.62.0: both places pass the destination rule before anything is sent or read from the cache.
-            const places = [{properties:{id:camp.id, name:camp.name, access_kinds:camp.access}, geometry:{coordinates:[camp.lng, camp.lat]}},
-              {properties:{id:head?.id || null, name:head?.name || ''}, geometry:{coordinates:target}}];
-            const route = same ? {duration: 0} : await global.KampTrailRoutes.calculate([[camp.lng, camp.lat], target], {places});
-            const minutes = Math.max(1, Math.round(route.duration / 60));
-            driveTimes.set(key, {minutes, head:head?.name || ''});
-            if (!closed && selected === area && selectedHead === origin) { show(minutes, head?.name || ''); check.remove(); }
-          } catch (error) {
-            drive.textContent = error?.message || t('Drive time unavailable.');
-            check.disabled = false;
-          }
-        }, 'kt-trail-area-drive-check');
-        // No car route is offered to a campsite BLM describes as reached by river or on foot.
-        const noVehicle = !global.DataQuality.drivable({id:camp.id, access_kinds:camp.access});
-        if (noVehicle) drive.textContent = t('BLM describes arrival by river or on foot. No drive time is offered. Open the listing for BLM’s wording.');
-        else if (driveTimes.has(key)) show(driveTimes.get(key).minutes, driveTimes.get(key).head); else item.append(check);
-        if (!noVehicle && Array.isArray(camp.access)) item.append(element('span', 'kt-trail-area-fit', t('BLM names four-wheel drive for this site. Open the listing for BLM’s wording.')));
-        item.append(drive);
+        const check = button(t('Check drive time'), () => checkDrives([camp]), 'kt-trail-area-drive-check');
+        check.hidden = true;
+        driveRows.set(camp.id, {camp, drive, check});
+        if (Array.isArray(camp.access) && global.DataQuality.drivable(campFeature(camp).properties)) item.append(element('span', 'kt-trail-area-fit', t('BLM names four-wheel drive for this site. Open the listing for BLM’s wording.')));
+        item.append(check, drive);
         camps.append(item);
       }
       more.hidden = shown >= matches.length;
+      shownNote.textContent = matches.length ? t('Showing {shown} of {total}', {shown, total:matches.length}) : '';
+      paintDrives();
+    }
+    const campFeature = camp => ({properties:{id:camp.id, name:camp.name, access_kinds:camp.access}, geometry:{coordinates:[camp.lng, camp.lat]}});
+    function driveOrigin() {
+      if (!selected) return null;
+      const head = selectedHead || cellHeads(selected).reduce((best, h) => {
+        const miles = global.KampTrailRoutes.miles(selected.center, [h.lng, h.lat]);
+        return !best || miles < best.miles ? {...h, miles} : best;
+      }, null);
+      const point = head ? [head.lng, head.lat] : selected.center;
+      return {head, point, key:JSON.stringify([selected.id, point]),
+        feature:{properties:{id:head?.id || null, name:head?.name || ''}, geometry:{coordinates:point}}};
+    }
+    function resetDrives() {
+      driveResults.clear();
+      driveRows.clear();
+      driveCalc = null;
+      driveFallback = false;
+      driveStatus.textContent = '';
+      driveCredit.replaceChildren();
+    }
+    // Called whenever the trailhead list or the choice changes. A different destination discards every time shown.
+    function syncDriveTarget() {
+      const origin = driveOrigin();
+      if (!origin) return;
+      if (origin.key !== driveKey) { driveKey = origin.key; driveResults.clear(); driveCalc = null; driveStatus.textContent = ''; driveCredit.replaceChildren(); }
+      driveTarget.textContent = origin.head
+        ? t('Drive times go to {name} trailhead.', {name:origin.head.name})
+        : t('Drive times go to the center of this cell. No listed trailhead is used.');
+      paintDrives();
+    }
+    function showCredit() {
+      const p = global.KampTrailRoutes?.provider?.() || {};
+      const link = (text, href) => { const a = element('a', '', text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+      driveCredit.replaceChildren(global.document.createTextNode(t('Car routes: {credit}.', {credit:p.attribution || 'OpenStreetMap contributors'}) + ' '),
+        link(t('Fix the map'), p.fix_map || 'https://www.openstreetmap.org/fixthemap'));
+    }
+    function driveText(r) {
+      if (r.status === 'ok') {
+        const minutes = Math.max(1, Math.round(r.duration / 60));
+        const band = minutes <= 30 ? t('30 min or less.') : minutes <= 45 ? t('Within 45 min.') : t('Over 45 min.');
+        const gap = r.warn ? ' ' + t('The listed location is {gap} mi from the nearest road the router knows.', {gap:number(r.gap_m / 1609.344)}) : '';
+        return {band:minutes <= 30 ? 'near' : minutes <= 45 ? 'ok' : 'far',
+          text:t('{minutes} min, {road} road mi ({straight} mi straight line).', {minutes, road:number(r.distance / 1609.344), straight:number(r.straight_miles)}) + ' ' + band + gap};
+      }
+      if (r.status === 'withheld') return {text:r.state === 'map_point'
+        ? (r.reason === 'access' ? t('BLM describes arrival by river or on foot. No drive time is offered. Open the listing for BLM’s wording.') : (r.reason ? r.reason + ' ' : '') + t('No drive time is offered.'))
+        : t('Location under review. No drive time is shown.') + (r.reason ? ' ' + r.reason : '')};
+      if (r.status === 'withheld_gap') return {text:t('The listed location is more than a mile from the nearest road the router knows. No drive time is shown until it is reviewed.')};
+      if (r.status === 'withheld_gap_unknown') return {text:t('The router did not report how far the listed location is from a road. No drive time is shown.')};
+      if (r.status === 'no_route') return {text:t('No road route found to the listed location.')};
+      if (r.status === 'offline') return {text:t('Offline. No saved drive time for this campground.')};
+      return {text:''};
+    }
+    // A place the destination rule refuses is answered at once, with no request.
+    function refused(camp) {
+      const d = global.DataQuality.destination(campFeature(camp).properties, [camp.lng, camp.lat]);
+      return d.routable ? null : {id:camp.id, status:'withheld', state:d.state, reason:d.reason};
+    }
+    function pendingCamps() {
+      return matches.slice(0, shown).filter(camp => !driveResults.has(camp.id) && !refused(camp));
+    }
+    function paintDrives() {
+      if (!selected) return;
+      driveBox.hidden = !shown;
+      for (const {camp, drive, check} of driveRows.values()) {
+        const r = driveResults.get(camp.id) || refused(camp);
+        if (r) { const {text, band} = driveText(r); drive.textContent = text; if (band) drive.dataset.band = band; else delete drive.dataset.band; }
+        else if (!drive.dataset.busy) { drive.textContent = ''; delete drive.dataset.band; }
+        check.hidden = !driveFallback || !!r;
+      }
+      const max = Math.min(25, global.KampTrailRoutes?.driveSettings?.().tableMax || 25);
+      const count = Math.min(pendingCamps().length, max);
+      driveAll.hidden = driveFallback || !count;
+      driveAll.textContent = count === 1 ? t('Check drive time for 1 campground') : t('Check drive times for {count} campgrounds', {count});
+    }
+    async function checkDrives(only) {
+      await headsReady;
+      if (closed || !selected) return;
+      syncDriveTarget();
+      const origin = driveOrigin(), area = selected, head = selectedHead;
+      const max = Math.min(25, global.KampTrailRoutes?.driveSettings?.().tableMax || 25);
+      const targets = (only || pendingCamps()).filter(camp => !driveResults.has(camp.id) && !refused(camp)).slice(0, max);
+      if (!targets.length) return;
+      const calc = driveCalc = {};
+      const valid = () => !closed && driveCalc === calc && selected === area && selectedHead === head && driveOrigin()?.key === origin.key;
+      driveAll.disabled = true;
+      driveStatus.textContent = t('Calculating car routes…');
+      for (const camp of targets) { const row = driveRows.get(camp.id); if (row) { row.drive.dataset.busy = '1'; row.drive.textContent = t('Calculating a car route…'); row.check.disabled = true; } }
+      try {
+        // Campgrounds at the destination need no route.
+        const here = targets.filter(camp => camp.lng === origin.point[0] && camp.lat === origin.point[1]);
+        const away = targets.filter(camp => !here.includes(camp));
+        const answer = away.length ? await global.KampTrailRoutes.driveTimes(origin.feature, away.map(campFeature), {direction:'to', valid}) : {results:[]};
+        if (!valid()) return;
+        for (const camp of here) driveResults.set(camp.id, {id:camp.id, status:'ok', duration:0, distance:0, straight_miles:0, warn:false});
+        for (const r of answer.results) driveResults.set(r.id, r);
+        driveStatus.textContent = '';
+        if (answer.results.some(r => r.status === 'ok' || r.status === 'no_route')) showCredit();
+      } catch (error) {
+        if (!valid()) return;
+        // Without the table service only a few places, each chosen by the camper, are routed one at a time.
+        if (error?.code === 'choose_fewer') driveFallback = true;
+        driveStatus.textContent = error?.code === 'choose_fewer'
+          ? t('Drive times for many campgrounds at once are unavailable right now. Check up to five, one at a time.')
+          : error?.message || t('Drive time unavailable.');
+      } finally {
+        for (const camp of targets) { const row = driveRows.get(camp.id); if (row) { delete row.drive.dataset.busy; row.check.disabled = false; } }
+        if (driveCalc === calc) driveAll.disabled = false;
+        paintDrives();
+      }
     }
     async function loadCamps() {
       campRequest?.abort();
@@ -481,7 +575,10 @@
       matches = [];
       shown = 0;
       camps.replaceChildren();
+      driveRows.clear();
+      shownNote.textContent = '';
       retry.hidden = more.hidden = rigTip.hidden = true;
+      syncDriveTarget();
       syncRig();
       const fit = rig && rigFit.input.checked ? {rigLength:rig.rigLength, travelLength:rig.travelLength, rigIncludeUnknown:rigUnknown.input.checked, rigSize:rig.rigSize, hookups:rig.hookups} : {};
       campStatus.textContent = t('Finding nearby campgrounds…');
@@ -610,7 +707,7 @@
       campHeading.textContent = head ? t('Campgrounds near {name}', {name:head.name}) : t('Campgrounds near the {cell} cell', {cell:choices.get(area.id).name});
       centerNote.textContent = head
         ? t('Distances are straight-line miles from this trailhead ({point}). Drive times go from each campground to this trailhead.', {point:pointLabel([head.lng, head.lat])})
-        : t('Straight-line miles from cell center ({point}). Drive times are car routes to a listed trailhead in the cell when there is one, otherwise to the cell center.', {point:pointLabel(area.center)});
+        : t('Straight-line miles from cell center ({point}). Drive times are car routes to the listed trailhead nearest the cell center when there is one, otherwise to the cell center.', {point:pointLabel(area.center)});
       campSection.hidden = false;
       climbRun++;
       climbList.replaceChildren();
