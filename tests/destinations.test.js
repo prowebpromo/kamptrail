@@ -110,9 +110,9 @@ test('every Codex-verified restriction of 2026-12-17 holds on the published cata
       // 8 approved from Gemini's audit, published under their current hosts.
       'osm:node:8866470068', 'usfs:6488', 'osm:node:6936039497', 'osm:node:6936039420', 'osm:node:6936039419', 'osm:node:8903530476', 'osm:way:1414640761', 'usfs:39602',
       // Approved at e165c61, then Gemini's second audit.
-      'osm:node:8866395140', 'osm:node:12015917669', 'usfs:72261', 'usfs:14839', 'osm:node:3608364006'],
+      'osm:node:8866395140', 'osm:node:12015917669', 'usfs:72261', 'usfs:14839', 'osm:node:3608364006', 'osm:way:227076661'],
   };
-  assert.deepEqual([expected.disputed.length, expected.map_point.length], [22, 36]);
+  assert.deepEqual([expected.disputed.length, expected.map_point.length], [22, 37]);
   assert.equal(DQ.setDestinationLedger(published), true);
   try {
     assert.equal(Object.keys(published.entries).length, expected.disputed.length + expected.map_point.length);
