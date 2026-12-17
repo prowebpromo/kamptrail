@@ -99,7 +99,7 @@ test('every Codex-verified restriction of 2026-12-17 holds on the published cata
       'osm:way:225260682', 'osm:node:2344691858', 'osm:way:369742932', 'usfs:13394', 'usfs:11236', 'osm:way:1073135441',
       'ridb:255308', 'ridb:251835', 'ridb:255118',
       // Approved at e165c61, and Cabin Flat withheld at Codex's direction.
-      'osm:way:778020775', 'osm:node:11006503589', 'usfs:41728'],
+      'osm:way:778020775', 'osm:node:11006503589', 'usfs:41728', 'osm:node:4225912097'],
     map_point: ['ridb:233263', 'ridb:233264', 'ridb:231906', 'ridb:233995', 'ridb:233996', 'ridb:233993',
       // 17 of the 23 approved at dde2bed.
       'usfs:6773', 'usfs:6772', 'usfs:72187', 'usfs:72189', 'osm:node:4958504258',
@@ -108,9 +108,9 @@ test('every Codex-verified restriction of 2026-12-17 holds on the published cata
       // 8 approved from Gemini's audit, published under their current hosts.
       'osm:node:8866470068', 'usfs:6488', 'osm:node:6936039497', 'osm:node:6936039420', 'osm:node:6936039419', 'osm:node:8903530476', 'osm:way:1414640761', 'usfs:39602',
       // Approved at e165c61, then Gemini's second audit.
-      'osm:node:8866395140', 'osm:node:12015917669', 'usfs:72261', 'usfs:14839'],
+      'osm:node:8866395140', 'osm:node:12015917669', 'usfs:72261', 'usfs:14839', 'osm:node:3608364006'],
   };
-  assert.deepEqual([expected.disputed.length, expected.map_point.length], [17, 35]);
+  assert.deepEqual([expected.disputed.length, expected.map_point.length], [18, 36]);
   assert.equal(DQ.setDestinationLedger(published), true);
   try {
     assert.equal(Object.keys(published.entries).length, expected.disputed.length + expected.map_point.length);

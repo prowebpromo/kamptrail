@@ -1039,7 +1039,9 @@
      "disposition": "independent",
      "note": "A separate campground near Lake Alpine; see usfs:14839."
     }
-   }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "usfs:41728": {
    "state": "disputed",
@@ -1076,7 +1078,9 @@
      "disposition": "member",
      "note": "The withheld Forest Service listing it duplicates."
     }
-   }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   }
  },
  "verification": "Codex independently verified all 11 entries on 2026-12-17 (review relayed 08:52 ET). No coordinate changes authorized."

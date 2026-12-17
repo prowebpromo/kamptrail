@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-17T17:30:29.633Z",
+ "checked_at": "2026-12-17T18:33:29.104Z",
  "provider": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
  "table_requests": 5,
  "route_requests": 0,
@@ -18,7 +18,7 @@
       -106.7591667,
       38.7272222
      ],
-     "calculation": "from|listed_point|-106.75917,38.72722|db97dfaca70afefe|1797528588717",
+     "calculation": "from|listed_point|-106.75917,38.72722|f645a85576aca0a3|1797532368260",
      "results": [
       {
        "name": "Summerville",
@@ -77,7 +77,7 @@
       -106.758368,
       38.730266
      ],
-     "calculation": "from|listed_point|-106.75837,38.73027|db97dfaca70afefe|1797528589365",
+     "calculation": "from|listed_point|-106.75837,38.73027|f645a85576aca0a3|1797532368836",
      "results": [
       {
        "name": "Summerville",
@@ -202,7 +202,7 @@
       -109.42353,
       38.478029
      ],
-     "calculation": "from|listed_point|-109.42353,38.47803|db97dfaca70afefe|1797528610247",
+     "calculation": "from|listed_point|-109.42353,38.47803|f645a85576aca0a3|1797532389472",
      "results": [
       {
        "name": "Tukuhnikivatz Spring Trailhead",
@@ -261,7 +261,7 @@
       -109.5578194,
       38.6096694
      ],
-     "calculation": "from|listed_point|-109.55782,38.60967|db97dfaca70afefe|1797528619382",
+     "calculation": "from|listed_point|-109.55782,38.60967|f645a85576aca0a3|1797532398850",
      "results": [
       {
        "name": "Fisher Towers Hiking Trail",
@@ -348,9 +348,9 @@
     {
      "id": "osm:way:778020775",
      "name": "Upper Onion Creek Camping Area",
-     "state": "listed_point",
-     "routable": true,
-     "reason": null,
+     "state": "disputed",
+     "routable": false,
+     "reason": "Location under review: Upper Onion Creek has two published positions 34 km apart.",
      "point": [
       -109.3442155,
       38.7206884
@@ -407,6 +407,16 @@
     },
     {
      "id": "ridb:255308",
+     "as": "destination",
+     "status": "withheld"
+    },
+    {
+     "id": "osm:way:778020775",
+     "as": "origin",
+     "refused": true
+    },
+    {
+     "id": "osm:way:778020775",
      "as": "destination",
      "status": "withheld"
     }
