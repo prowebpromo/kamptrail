@@ -46,7 +46,11 @@
   }
   function create(){const now=new Date().toISOString();return {format:'kamptrail-rig-profile',schemaVersion:2,id:uuid(),name:t('My rig'),createdAt:now,updatedAt:now,displayUnits:{length:'ft',weight:'lb'},rig:{category:'all',travelLengthMm:null,campsiteFitLengthMm:null,heightMm:null,widthMm:null,weightKg:null},campsite:{cost:'all',type:'all',amenities:[],hookups:[],includeUnknownLength:false}};}
   function factor(field,unit){return field==='weightKg'?(unit==='lb'?0.45359237:1):(unit==='ft'?304.8:1000);}
+  // 2.62.1: shown to 0.01 ft, 0.001 m and 0.1 lb or kg. Whole millimetres stored from feet read back as 22.001312336 ft
+  // otherwise. Display only: an untouched field keeps its stored value, and matching uses the stored value.
+  const DISPLAY_PLACES={ft:2,m:3,lb:1,kg:1};
   function fromCanonical(value,field,unit){return value===null?'':String(Number((value/factor(field,unit)).toFixed(9)));}
+  function displayCanonical(value,field,unit){if(value===null)return '';const shown=Number((value/factor(field,unit)).toFixed(DISPLAY_PLACES[unit]??9));return String(shown>0?shown:Number((value/factor(field,unit)).toFixed(9)));}
   function toCanonical(value,field,unit){
     if(!Object.hasOwn(DIMENSIONS,field))fail('Unknown measurement.');
     choice(unit,field==='weightKg'?['kg','lb']:['m','ft'],'measurement unit');
@@ -137,7 +141,7 @@
     $('#kt-rig-confirm-delete').onclick=()=>{const result=store.remove();if(!result.ok){error(result.error);return;}unlink('Profile deleted.');draft=create();render();status(store.status().notice);};
   }
   function error(text){$('#kt-rig-error').textContent=t(text);}
-  function renderDimensions(){for(const k of Object.keys(DIMENSIONS)){const unit=draft.displayUnits[k==='weightKg'?'weight':'length'],n=$('#kt-rig-'+k);n.value=fromCanonical(draft.rig[k],k,unit);n.dataset.dirty='false';n.max=String(DIMENSIONS[k]/factor(k,unit));dialog.querySelector('[data-unit="'+k+'"]').textContent='('+unit+')';}}
+  function renderDimensions(){for(const k of Object.keys(DIMENSIONS)){const unit=draft.displayUnits[k==='weightKg'?'weight':'length'],n=$('#kt-rig-'+k);n.value=displayCanonical(draft.rig[k],k,unit);n.dataset.dirty='false';n.max=String(DIMENSIONS[k]/factor(k,unit));dialog.querySelector('[data-unit="'+k+'"]').textContent='('+unit+')';}}
   function readDimensions(){const values={};for(const k of Object.keys(DIMENSIONS)){const n=$('#kt-rig-'+k);if(n.validity.badInput)fail(t('Enter a valid {field}.',{field:t(labels[k]).toLowerCase()}));values[k]=n.dataset.dirty==='true'?toCanonical(n.value,k,draft.displayUnits[k==='weightKg'?'weight':'length']):draft.rig[k];}Object.assign(draft.rig,values);}
   function readDraft(){readDimensions();const p=clone(draft);p.name=$('#kt-rig-name').value.trim();p.updatedAt=new Date().toISOString();p.rig.category=$('#kt-rig-category').value;p.campsite.cost=$('#kt-rig-cost').value;p.campsite.type=$('#kt-rig-type').value;p.campsite.includeUnknownLength=$('#kt-rig-unknown').checked;for(const k of ['amenities','hookups'])p.campsite[k]=[...dialog.querySelectorAll('[name="rig-'+k+'"]:checked')].map(n=>n.value);return validate(p);}
   function render(){
@@ -151,10 +155,10 @@
   }
   function summary(p){
     const lines=[p.name,t('Saved: {date}',{date:root.KampTrailI18n?.date?root.KampTrailI18n.date(p.updatedAt,{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'})+' UTC':p.updatedAt}),t('Source category: {category}',{category:enumLabel('rig',p.rig.category)})];
-    for(const k of Object.keys(DIMENSIONS)){const unit=p.displayUnits[k==='weightKg'?'weight':'length'];lines.push(t(labels[k])+': '+(p.rig[k]===null?t('Not set'):fromCanonical(p.rig[k],k,unit)+' '+unit));}
+    for(const k of Object.keys(DIMENSIONS)){const unit=p.displayUnits[k==='weightKg'?'weight':'length'];lines.push(t(labels[k])+': '+(p.rig[k]===null?t('Not set'):displayCanonical(p.rig[k],k,unit)+' '+unit));}
     lines.push(t('Fee: {fee}',{fee:enumLabel('fee',p.campsite.cost)}),t('Type: {type}',{type:enumLabel('type',p.campsite.type)}),t('Hookups: {hookups}',{hookups:p.campsite.hookups.map(v=>enumLabel('hookup',v)).join(', ')||t('Any')}),t('Amenities: {amenities}',{amenities:p.campsite.amenities.map(v=>enumLabel('amenity',v)).join(', ')||t('Any')}),t('Include unknown length: {value}',{value:t(p.campsite.includeUnknownLength?'Yes':'No')}));return lines.join('\n');
   }
   function download(p){const blob=new Blob([JSON.stringify(validate(p),null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=root.document.createElement('a');a.href=url;a.download='kamptrail-rig-profile.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   function open(){init();if(!dialog)build();opener=root.document.activeElement;draft=store.get()||create();render();status(store.status().notice||'Measurements stay on this device. Save a profile to enable matching.');if(!dialog.open)dialog.showModal();$('#kt-rig-name').focus();}
-  return {version:'2.61.0',schemaVersion:2,CATEGORIES,MAX_BYTES,KEY,validate,parse,create,fromCanonical,toCanonical,toFilters,createStore,init,open,unlink,getProfile:()=>{init();return store.get();},isLinked:()=>linked};
+  return {version:'2.62.1',schemaVersion:2,CATEGORIES,MAX_BYTES,KEY,validate,parse,create,fromCanonical,displayCanonical,toCanonical,toFilters,createStore,init,open,unlink,getProfile:()=>{init();return store.get();},isLinked:()=>linked};
 });
