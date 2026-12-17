@@ -68,3 +68,6 @@ The repository is public. Standard GitHub-hosted runners are free for public rep
 - `tests/ci-pipeline.test.js`: grouping, verification failures, declared skips, the docs allowlist, and that every root Markdown file the release package copies is never exempt.
 - `scripts/tests/test_hostinger_publish.py`: older and off-history commits refused, descendants published with history, dry runs push nothing, the validated commit enforced.
 - `scripts/tests/test_workflow_safety.py`: the job graph, write permissions, checkout refs, artifact source, concurrency, and the release pin script run for push, docs-only push, FCC adoption, refresh, manual and dry-run dispatches. The docs-only cases run against a real `hostinger` branch: a docs push after a replaced queued application release, a docs push after a failed application release, a docs push with production current, and every way the live release record can be missing or unreadable.
+
+## Branch preview
+`Preview build` (`.github/workflows/preview-build.yml`) builds a password-protected preview package for every pull request, with no credentials. `Publish preview` (`.github/workflows/publish-preview.yml`) publishes one approved PR head to `preview.kamptrail.com` through the private `kamptrail-preview` repository. Neither touches the `hostinger` branch or production. Details: `docs/preview/PREVIEW.md`.
