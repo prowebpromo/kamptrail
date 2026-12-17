@@ -24,13 +24,19 @@ const SAME_NAME_M = 10000;
 const NAME_NOISE = /\b(campgrounds?|camps?|campsites?|camping|group|sites?|boat|in|the|and|other|family|rustic|area|ut|co|ca|id|wa|mn)\b/g;
 const nameKey = n => String(n || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(NAME_NOISE, ' ').replace(/\s+/g, ' ').trim();
 
+const isVerified = e => typeof e?.verified_by === 'string' && !!e.verified_by.trim() && typeof e.verified_at === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.verified_at);
+
 // Every other listing on a restricted entry's exact pin or within the radius must be accounted for:
 // its own ledger entry, or a related disposition on the restricted entry. Unreviewed neighbours stop the build.
-function unaccounted(ledger, index, radius) {
+// A proposed (unverified) entry accounts for a listing in review, but it is not enforced: the listing stays
+// routable. Those are returned in pending, and a production release refuses to ship while any remain.
+function review(ledger, index, radius) {
   const rows = index.sites || [], byId = new Map(rows.map(r => [r.id, r])), host = new Map();
   for (const r of rows) for (const id of [r.id, ...(r.legacy_ids || [])]) host.set(id, r.id);
   const covered = new Set(Object.keys(ledger.entries).map(id => host.get(id)));
-  const missing = [];
+  const enforced = new Set(Object.entries(ledger.entries).filter(([, e]) => isVerified(e)).map(([id]) => host.get(id)));
+  const missing = [], pending = new Set();
+  for (const [id, e] of Object.entries(ledger.entries)) if (!isVerified(e)) pending.add(`${id}: proposed ${e.state}, not verified, so the listing is still routed`);
   for (const [id, e] of Object.entries(ledger.entries)) {
     if (e.state === 'arrival') continue;
     const h = byId.get(host.get(id)); if (!h || !Number.isFinite(h.lat) || !Number.isFinite(h.lng)) continue;
@@ -38,16 +44,20 @@ function unaccounted(ledger, index, radius) {
     for (const [rid, d] of Object.entries(related)) {
       if (!d || !DISPOSITIONS.has(d.disposition) || typeof d.note !== 'string' || !d.note.trim()) throw new Error(`${id}: related ${rid} needs a disposition (${[...DISPOSITIONS].join(', ')}) and a note`);
       if (d.disposition === 'proposed' && !covered.has(host.get(rid))) throw new Error(`${id}: related ${rid} is marked proposed but has no ledger entry`);
+      if (d.disposition === 'proposed' && !enforced.has(host.get(rid))) pending.add(`${id}: neighbour ${rid} is covered only by a proposal and is still routed`);
     }
     const noted = new Set(Object.keys(related).map(rid => host.get(rid)));
     for (const r of rows) {
-      if (r.id === h.id || covered.has(r.id) || noted.has(r.id) || !Number.isFinite(r.lat) || !Number.isFinite(r.lng)) continue;
+      if (r.id === h.id || noted.has(r.id) || !Number.isFinite(r.lat) || !Number.isFinite(r.lng)) continue;
       const d = metres(h, r), key = nameKey(h.name);
-      if ((r.lat === h.lat && r.lng === h.lng) || d <= radius || (key && d <= SAME_NAME_M && nameKey(r.name) === key)) missing.push(`${id}: ${r.id} "${r.name}" ${Math.round(metres(h, r))} m`);
+      if (!((r.lat === h.lat && r.lng === h.lng) || d <= radius || (key && d <= SAME_NAME_M && nameKey(r.name) === key))) continue;
+      if (!covered.has(r.id)) missing.push(`${id}: ${r.id} "${r.name}" ${Math.round(d)} m`);
+      else if (!enforced.has(r.id)) pending.add(`${id}: neighbour ${r.id} is covered only by a proposal and is still routed`);
     }
   }
-  return missing;
+  return {missing, pending: [...pending].sort()};
 }
+const unaccounted = (ledger, index, radius) => review(ledger, index, radius).missing;
 
 function build(ledger, index, {radius = neighbourRadius()} = {}) {
   if (!ledger || ledger.version !== 1 || !ledger.entries || typeof ledger.entries !== 'object') throw new Error('Ledger must be version 1 with entries');
@@ -70,25 +80,37 @@ function build(ledger, index, {radius = neighbourRadius()} = {}) {
     // Published under the listing's current id, so every surface finds it without the member list.
     published[host] = out;
   }
-  const missing = unaccounted(ledger, index, radius);
+  const {missing, pending} = review(ledger, index, radius);
   if (missing.length) throw new Error(`Listings near a restricted destination need review before publishing:\n  ${missing.join('\n  ')}`);
   const generation = crypto.createHash('sha256').update(JSON.stringify(published)).digest('hex').slice(0, 16);
   const file = {version: 1, generation, entries: published};
   // The app's own validator must accept exactly what is published.
   if (!DQ.setDestinationLedger(file)) throw new Error('The published ledger does not pass the app validator');
   DQ.setDestinationLedger(null);
-  return {file, proposed};
+  return {file, proposed, pending};
 }
 
-module.exports = {build, unaccounted};
+module.exports = {build, unaccounted, review};
 
+// --check-release: write nothing. Fail when the committed destinations.json is not exactly what the ledger builds,
+// or when any restriction is only proposed (its listing would still be routed in production).
 if (require.main === module) {
+  const args = process.argv.slice(2), check = args.includes('--check-release');
   const [ledgerPath = path.join(root, 'docs/destinations/ledger.json'), indexPath = path.join(root, 'data/campsites/search-index.json'),
-    outPath = path.join(root, 'data/campsites/destinations.json')] = process.argv.slice(2);
+    outPath = path.join(root, 'data/campsites/destinations.json')] = args.filter(a => !a.startsWith('--'));
   try {
-    const {file, proposed} = build(JSON.parse(fs.readFileSync(ledgerPath, 'utf8')), JSON.parse(fs.readFileSync(indexPath, 'utf8')));
-    fs.writeFileSync(outPath + '.tmp', JSON.stringify(file) + '\n');
-    fs.renameSync(outPath + '.tmp', outPath);
-    console.log(`Published ${Object.keys(file.entries).length} verified entries, generation ${file.generation}. Awaiting verification: ${proposed.length}${proposed.length ? ' (' + proposed.join(', ') + ')' : ''}.`);
+    const {file, proposed, pending} = build(JSON.parse(fs.readFileSync(ledgerPath, 'utf8')), JSON.parse(fs.readFileSync(indexPath, 'utf8')));
+    const summary = `${Object.keys(file.entries).length} verified entries, generation ${file.generation}. Awaiting verification: ${proposed.length}${proposed.length ? ' (' + proposed.join(', ') + ')' : ''}.`;
+    if (pending.length) console.log(`Not release-ready. Proposed restrictions not yet enforced:\n  ${pending.join('\n  ')}`);
+    if (check) {
+      const committed = fs.readFileSync(outPath, 'utf8');
+      if (committed !== JSON.stringify(file) + '\n') throw new Error('data/campsites/destinations.json is not the build of the ledger. Run node scripts/build-destinations.js.');
+      if (pending.length) throw new Error('Release blocked: verify or withdraw the proposed restrictions above.');
+      console.log(`Release-ready: ${summary}`);
+    } else {
+      fs.writeFileSync(outPath + '.tmp', JSON.stringify(file) + '\n');
+      fs.renameSync(outPath + '.tmp', outPath);
+      console.log(`Published ${summary}`);
+    }
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }

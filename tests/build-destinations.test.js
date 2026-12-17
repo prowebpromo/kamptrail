@@ -2,7 +2,8 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path');
-const {build, unaccounted} = require('../scripts/build-destinations.js');
+const {build, unaccounted, review} = require('../scripts/build-destinations.js');
+const {spawnSync} = require('node:child_process'), os = require('node:os');
 
 const index = {sites: [{id: 'ridb:1', legacy_ids: ['usfs:9']}, {id: 'ridb:2'}]};
 const e = (state, extra = {}) => ({state, reason: 'Why', evidence: ['A source'], verified_by: 'Codex', verified_at: '2026-12-17', ...extra});
@@ -66,4 +67,48 @@ test('the proposed ledger in the repository builds against the published catalog
   const published = JSON.parse(fs.readFileSync(path.join(root, 'data/campsites/destinations.json'), 'utf8'));
   assert.deepEqual(published, file, 'data/campsites/destinations.json is rebuilt from the ledger');
   assert.equal(proposed.length + Object.keys(file.entries).length, Object.keys(ledger.entries).length);
+});
+
+// Codex review 2026-12-17: a proposed entry must not pass for an enforced restriction.
+test('a neighbour covered only by a proposal is reported as pending, and is cleared once verified', () => {
+  const near = {sites: [{id: 'ridb:1', name: 'Boat-in', lat: 48, lng: -116.8}, {id: 'osm:node:2', name: 'Close', lat: 48.01, lng: -116.8}]};
+  const related = {'osm:node:2': {disposition: 'proposed', note: 'Same campground.'}};
+  const back = {related: {'ridb:1': {disposition: 'member', note: 'The restricted host.'}}};
+  const proposedOnly = {version: 1, entries: {'ridb:1': e('map_point', {related}), 'osm:node:2': e('disputed', {verified_by: '', ...back})}};
+  const {pending, proposed} = build(proposedOnly, near);
+  assert.deepEqual(proposed, ['osm:node:2']);
+  assert.ok(pending.some(p => p.startsWith('osm:node:2: proposed disputed')));
+  assert.ok(pending.some(p => p.startsWith('ridb:1: neighbour osm:node:2 is covered only by a proposal')));
+  // A proposal never counts as enforced, even when its listing sits inside the radius with no disposition.
+  const silent = {version: 1, entries: {'ridb:1': e('map_point'), 'osm:node:2': e('disputed', {verified_by: '', ...back})}};
+  assert.ok(review(silent, near, 1609).pending.some(p => p.startsWith('ridb:1: neighbour osm:node:2')));
+  const verified = {version: 1, entries: {'ridb:1': e('map_point', {related}), 'osm:node:2': e('disputed', back)}};
+  assert.deepEqual(build(verified, near).pending, []);
+});
+
+test('the release check fails on a proposal or a stale published file, and passes when both are clean', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kt-dest-'));
+  const near = {sites: [{id: 'ridb:1', name: 'Boat-in', lat: 48, lng: -116.8}, {id: 'osm:node:2', name: 'Close', lat: 48.01, lng: -116.8}]};
+  const back = {related: {'ridb:1': {disposition: 'member', note: 'The restricted host.'}}};
+  const write = (name, value) => { const f = path.join(dir, name); fs.writeFileSync(f, typeof value === 'string' ? value : JSON.stringify(value)); return f; };
+  const index = write('index.json', near), out = path.join(dir, 'destinations.json');
+  const run = (ledger, ...flags) => spawnSync(process.execPath, [path.join(__dirname, '../scripts/build-destinations.js'), write('ledger.json', ledger), index, out, ...flags], {encoding: 'utf8'});
+  const related = {'osm:node:2': {disposition: 'proposed', note: 'Same campground.'}};
+  const pendingLedger = {version: 1, entries: {'ridb:1': e('map_point', {related}), 'osm:node:2': e('disputed', {verified_by: '', ...back})}};
+  assert.equal(run(pendingLedger).status, 0, 'a draft build still writes the verified entries');
+  const blocked = run(pendingLedger, '--check-release');
+  assert.equal(blocked.status, 1);
+  assert.match(blocked.stderr, /Release blocked/);
+  const clean = {version: 1, entries: {'ridb:1': e('map_point', {related}), 'osm:node:2': e('disputed', back)}};
+  assert.match(run(clean, '--check-release').stderr, /not the build of the ledger/, 'the published file still holds the earlier build');
+  assert.equal(run(clean).status, 0);
+  const ok = run(clean, '--check-release');
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.match(ok.stdout, /Release-ready: 2 verified entries/);
+});
+
+test('the release workflow runs the destination release check before building the package', () => {
+  const workflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/publish-hostinger.yml'), 'utf8');
+  const check = workflow.indexOf('node scripts/build-destinations.js --check-release'), pack = workflow.indexOf('- run: npm run build\n');
+  assert.ok(check > 0 && pack > check);
 });

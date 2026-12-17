@@ -35,7 +35,7 @@ const PILOTS = [
   {name: 'Gunnison', bounds: [-107.25, 38.4, -106.6, 38.95], base: 'ridb:232156', backup: 'usfs:33434',
     review: ['ridb:234055', 'osm:way:369742932']},
   {name: 'Moab', bounds: [-109.75, 38.45, -109.2, 38.85], base: 'ridb:10040993', backup: 'ridb:251841',
-    review: ['ridb:255118', 'ridb:251835', 'ridb:255308']},
+    review: ['ridb:255118', 'ridb:251835', 'ridb:255308', 'osm:way:778020775', 'ridb:255307', 'osm:way:778020774']},
 ];
 
 (async () => {
@@ -145,13 +145,18 @@ const PILOTS = [
     river.requests = calls.length - before;
     assert.ok(river.found && river.state === 'map_point' && river.status === 'withheld' && river.requests === 0, JSON.stringify(river));
     assert.equal(routeCalls, 0, 'no single-route request while the table service answers');
+    // No request ever carried a refused place, as origin or destination.
+    const refusedPoints = report.flatMap(p => p.review.filter(r => !r.routable).map(r => r.point.map(v => +v.toFixed(5)).join(',')));
+    const sent = calls.flatMap(c => [c.origin, ...c.destinations]).map(pt => pt.join(','));
+    const leaked = refusedPoints.filter(pt => sent.includes(pt));
+    assert.deepEqual(leaked, [], 'a refused place was sent to the router');
     assert.deepEqual(errors, []);
     for (const p of report) {
       for (const b of p.bases) assert.ok(b.missing || b.results.every(r => r.status !== 'pending'), `${p.pilot} ${b.id}`);
       for (const s of p.blm_no_vehicle_statuses || []) assert.equal(s, 'withheld', p.pilot);
       for (const r of p.refused) assert.ok(r.as === 'origin' ? r.refused : r.status === 'withheld', `${p.pilot} ${r.id} ${r.as}`);
     }
-    console.log(JSON.stringify({checked_at: new Date().toISOString(), provider: FOSSGIS, table_requests: calls.length, route_requests: routeCalls, report, gunnison_fixtures: fixtures, blm_river_case: river}, null, 1));
+    console.log(JSON.stringify({checked_at: new Date().toISOString(), provider: FOSSGIS, table_requests: calls.length, route_requests: routeCalls, report, gunnison_fixtures: fixtures, blm_river_case: river, refused_points_sent: 0}, null, 1));
     await context.close();
   } finally {
     await browser.close();

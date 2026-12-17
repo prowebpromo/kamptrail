@@ -87,18 +87,29 @@ test('a route is allowed only when every place on it is routable, origin and int
   }
 });
 
-test('the 11 Codex-verified restrictions of 2026-12-17 hold on the published catalogue', () => {
+test('the 37 Codex-verified restrictions of 2026-12-17 hold on the published catalogue', () => {
   const fs = require('node:fs'), path = require('node:path');
   const root = path.join(__dirname, '..');
   const published = JSON.parse(fs.readFileSync(path.join(root, 'data/campsites/destinations.json'), 'utf8'));
   const sites = JSON.parse(fs.readFileSync(path.join(root, 'data/campsites/search-index.json'), 'utf8')).sites;
   const expected = {
-    disputed: ['usfs:36913', 'usfs:66330', 'usfs:13388', 'ridb:247012', 'ridb:234055'],
-    map_point: ['ridb:233263', 'ridb:233264', 'ridb:231906', 'ridb:233995', 'ridb:233996', 'ridb:233993'],
+    // First 11 (review relayed 08:52 ET).
+    disputed: ['usfs:36913', 'usfs:66330', 'usfs:13388', 'ridb:247012', 'ridb:234055',
+      // 6 of the 23 approved at dde2bed, then the three Onion Creek entries Codex directed.
+      'osm:way:225260682', 'osm:node:2344691858', 'osm:way:369742932', 'usfs:13394', 'usfs:11236', 'osm:way:1073135441',
+      'ridb:255308', 'ridb:251835', 'ridb:255118'],
+    map_point: ['ridb:233263', 'ridb:233264', 'ridb:231906', 'ridb:233995', 'ridb:233996', 'ridb:233993',
+      // 17 of the 23 approved at dde2bed.
+      'usfs:6773', 'usfs:6772', 'usfs:72187', 'usfs:72189', 'osm:node:4958504258',
+      'osm:node:13036664412', 'osm:node:13036664414', 'osm:node:5724167562', 'osm:node:13036664408', 'osm:node:5724167558', 'osm:node:5724167560',
+      'osm:node:13036664411', 'osm:node:13036664413', 'osm:node:5724167561', 'osm:node:13036664410', 'osm:node:5724167568', 'osm:node:13036664409'],
   };
+  assert.deepEqual([expected.disputed.length, expected.map_point.length], [14, 23]);
   assert.equal(DQ.setDestinationLedger(published), true);
   try {
-    assert.equal(Object.keys(published.entries).length, 11);
+    assert.equal(Object.keys(published.entries).length, 37);
+    // The BLM-operated Upper Onion Creek way is proposed only, so it is not published.
+    assert.equal(published.entries['osm:way:778020775'], undefined);
     for (const [state, ids] of Object.entries(expected)) for (const id of ids) {
       const e = published.entries[id];
       assert.ok(e && e.state === state && e.verified_by === 'Codex' && e.verified_at === '2026-12-17' && e.source, id);
