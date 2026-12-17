@@ -48,3 +48,17 @@ test('the app validator refuses aliases or pins that point at no entry', () => {
   assert.equal(DQ.setDestinationLedger({...ledger, pins: [{id: 'nope', point: [0, 0]}]}), false);
   DQ.setDestinationLedger(null);
 });
+
+test('both Chula Vista campsite pins stay blocked after losing the listing ID, without blocking Mount Pinos', () => {
+  assert.equal(DQ.setDestinationLedger(ledger), true);
+  try {
+    for (const [id, state] of [['usfs:10982', 'disputed'], ['osm:way:227076661', 'map_point']]) {
+      const [, point] = at(id);
+      assert.equal(DQ.destination({id}, [-100, 40]).state, state);
+      const saved = DQ.destination({id: 'spot'}, point);
+      assert.deepEqual([saved.state, saved.routable, saved.point], [state, false, point]);
+      assert.doesNotMatch(DQ.routingAction({}, point[1], point[0]).href, /\/dir\/|destination=/);
+    }
+    assert.equal(DQ.destination(...at('usfs:10990')).routable, true);
+  } finally { DQ.setDestinationLedger(null); }
+});
