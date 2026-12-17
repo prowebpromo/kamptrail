@@ -59,7 +59,9 @@
     const applied = {cost: filters.cost, type: filters.type, rigSize: rig.type, rigLength: rig.lengthFt, travelLength: rig.travelFt,
       hookups: rig.hookups, rigIncludeUnknown: rig.includeUnknown};
     const features = candidates.map(item => item.feature);
-    const matched = new Set(DQ.applyFilters(features, applied));
+    // One pass: matches, listings left out only for unknown evidence, and the other-equipment group.
+    const buckets = DQ.filterBuckets(features, applied);
+    const matched = new Set(buckets.matches);
     const sites = candidates.filter(item => matched.has(item.feature)).map(({feature, miles}) => {
       const {id, name, fee_status: cost, type} = feature.properties;
       const [lng, lat] = feature.geometry.coordinates;
@@ -77,10 +79,8 @@
     // Counts for on-screen notes. Kept off the enumerable list so the result still compares as a plain array of sites.
     const note = (name, value) => Object.defineProperty(sites, name, {value});
     // Listings left out only because their evidence is unknown, and campgrounds that list the length for other equipment.
-    const left = rig.siteActive && !rig.includeUnknown
-      ? DQ.applyFilters(features, {...applied, rigIncludeUnknown: true}).filter(feature => !matched.has(feature)) : [];
-    note('undocumented', left.length);
-    note('alternatives', rig.siteActive ? DQ.suitabilityAlternatives(features, applied).map(feature => ({id: feature.properties.id, name: feature.properties.name,
+    note('undocumented', rig.siteActive && !rig.includeUnknown ? buckets.unknown.length : 0);
+    note('alternatives', rig.siteActive ? buckets.alternatives.map(feature => ({id: feature.properties.id, name: feature.properties.name,
       text: DQ.suitabilityText(DQ.suitability(feature.properties, rig), rig, {lengthText: root.KampTrailFilters?.rigLengthText?.(rig.lengthFt)})})) : []);
     return sites;
   }

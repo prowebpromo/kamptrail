@@ -75,7 +75,7 @@ Missing or contradictory evidence never yields "fits".
 ## Acceptance
 Fixtures first, failing on main, before the engine is written.
 - Fifth wheel: a site with trailer 40 and fifth wheel 30 does not fit a 35 ft fifth wheel. A site with trailer 40 and no fifth-wheel entry is "length fits, fifth wheel not documented".
-- Elk Creek: 13 sites for 35 ft with electric, amperage unknown, as a length and electric test with rig type Any. For a fifth wheel the answer is whatever its fifth-wheel entries say. Sites 005 and 011 carry the 35 ft driveway caveat.
+- Elk Creek, Clearwater NF (`ridb:234505`, Idaho; not the Gunnison pilot's Elk Creek, `ridb:234053`, Colorado): 13 sites for 35 ft with electric, amperage unknown, as a length and electric test with rig type Any. For a fifth wheel the answer is whatever its fifth-wheel entries say. Sites 005 and 011 carry the 35 ft driveway caveat.
 - Positive: One Mile 26642 at 15 amp. Matterhorn 9166 at 30 amp with water and sewer. A visitor first-come site counts.
 - Negative: Electricity Hookup 0. Full Hookup False, 0, None. STANDARD NONELECTRIC. A management, host, ScanPay or XXX row with RV equipment. A tent-only row with RV equipment. A zero maximum.
 - Conflict, never "fits": Riverside's 30 ft cap. Soldier Creek vehicle against equipment lengths, both directions. Quaking Aspen. Wolf Creek's 99 ft group sites stay group scope.
@@ -115,7 +115,7 @@ Answers to the open points
 Corrections
 1. All constraints are evaluated on the same visitor site. An explicit no beats an unknown. A different clean site can still qualify the campground. Counts per class are kept and qualifying site counts are shown.
 2. Limits resolve before a clean answer. A reviewed cap excludes a longer rig even when a site lists more, and the discrepancy is named. With a combined-length rule the travel combination is compared with the vehicle limit and the trailer with its equipment limit. A missing combination length needs verification. Unreviewed restriction text warns only.
-3. Any type plus a length is a documented-length search with no equipment approval. Tent searches keep their meaning. Group sites stay out of individual results. Elk Creek at 35 ft with electric shows 13 candidates with unknown amperage and a driveway note on 005 and 011, and never 13 fifth-wheel fits. A saved generic trailer stays generic.
+3. Any type plus a length is a documented-length search with no equipment approval. Tent searches keep their meaning. Group sites stay out of individual results. Elk Creek, Clearwater NF (`ridb:234505`, Idaho), at 35 ft with electric shows 13 candidates with unknown amperage and a driveway note on 005 and 011, and never 13 fifth-wheel fits. A saved generic trailer stays generic.
 4. One criteria object from the active filters feeds every surface. `toFilters` carries the travel length. Trail-first reads the active filters, not the saved profile directly.
 5. Decision evidence is offline and bound to one generation. `ridb-sites.json` keeps `version: 2` with its old fields for one release and adds `v`, `lim` and a top-level `generation`. The index carries the same classes and the same generation. A listing whose generation differs from the loaded file is "unavailable", not a fit. Opening a card never changes a verdict.
 
