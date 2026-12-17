@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-17T12:08:04.654Z",
+ "measured_at": "2026-12-17T12:59:03.078Z",
  "pilot": {
   "name": "Gunnison, CO",
   "center": [
@@ -161,13 +161,13 @@
  },
  "time_ms": {
   "before": {
-   "median_full_catalogue_filter": 11.8,
+   "median_full_catalogue_filter": 12.7,
    "listings": 34668,
    "passes": 41,
    "uncached": true
   },
   "after": {
-   "median_full_catalogue_filter": 6.6,
+   "median_full_catalogue_filter": 8.8,
    "listings": 34668,
    "passes": 41,
    "uncached": true

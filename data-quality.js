@@ -1211,8 +1211,14 @@
     return eq[SITE_EQUIPMENT.indexOf(type)];
   }
   // Notes are bits while a listing is judged, then one sorted list. NOTE_KEYS is alphabetical, so the list is sorted.
-  const NOTE_KEYS = ['access', 'amperage_unknown', 'cap_excludes', 'driveway_below_vehicle', 'driveway_short', 'restriction_text', 'site_exceeds_cap', 'vehicle_shorter', 'verify_combined'];
+  const NOTE_KEYS = ['access', 'amperage_mixed', 'amperage_unknown', 'cap_excludes', 'driveway_below_vehicle', 'driveway_short', 'restriction_text', 'site_exceeds_cap', 'vehicle_shorter', 'verify_combined'];
   const NOTE = Object.fromEntries(NOTE_KEYS.map((k, i) => [k, 1 << i]));
+  // Which notes an answer carries (Codex review, 2026-12-17). Campground-wide: they come from the campground's
+  // reviewed limit or restriction wording and always stay. Exclusion: they explain why sites do not count and
+  // stay when nothing matches. Everything else describes particular sites and, when sites match, is taken only
+  // from those sites. Amperage is decided over the qualifying sites alone.
+  const NOTES_CAMPGROUND = NOTE.site_exceeds_cap | NOTE.cap_excludes | NOTE.verify_combined | NOTE.restriction_text;
+  const NOTES_EXCLUSION = NOTE.access | NOTE.vehicle_shorter | NOTE.cap_excludes | NOTE.site_exceeds_cap;
   const V_NONE = -1, V_FITS = 0, V_CAVEAT = 1, V_ALTERNATIVE = 2, V_CONFLICT = 3, V_UNKNOWN = 4, V_NO = 5;
   // One class of sites against one rig. Returns the verdict index; notes go into state.notes. No allocation.
   function classVerdict(cls, c, limits, state) {
@@ -1255,7 +1261,7 @@
     for (const h of c.hookups) {
       const v = h === 'electric' ? e : h === 'water' ? w : s;
       if (v === -1) no = true; else if (v === -2) conflict = true; else if (v === 0) unknown = true;
-      else if (h === 'electric' && v === 1) state.notes |= NOTE.amperage_unknown;
+      else if (h === 'electric') { if (v === 1) state.ampUnknown = true; else if (v > 1) state.ampKnown = true; }
     }
     const verdict = no ? V_NO : conflict ? V_CONFLICT : alternative && !unknown ? V_ALTERNATIVE : unknown ? V_UNKNOWN : caveats ? V_CAVEAT : V_FITS;
     if (verdict === V_CAVEAT) state.notes |= caveats;
@@ -1273,17 +1279,30 @@
     const counts = {fits: 0, caveat: 0, alternative: 0, conflict: 0, unknown: 0, no: 0};
     if (!p || !Array.isArray(p.site_classes)) return suitabilityResult((Array.isArray(p?.rv_sigs) && p.rv_sigs.length) || p?.site_evidence_legacy ? 'unavailable' : 'no_data', counts, 0);
     if (siteEvidenceGeneration && p.site_evidence_gen && p.site_evidence_gen !== siteEvidenceGeneration) return suitabilityResult('unavailable', counts, 0);
-    const limits = p.site_limits || {}, state = {notes: 0}, tally = [0, 0, 0, 0, 0, 0];
-    let group = 0, roleUnknown = 0;
+    const limits = p.site_limits || {}, state = {notes: 0, ampKnown: false, ampUnknown: false}, tally = [0, 0, 0, 0, 0, 0];
+    let group = 0, roleUnknown = 0, allNotes = 0, qualifyingNotes = 0, qualifyingAmpKnown = false, qualifyingAmpUnknown = false;
     for (const cls of p.site_classes) {
       if (cls[7] & ROLE_UNKNOWN_FLAG) { roleUnknown += cls[0]; continue; }
       if (cls[7] & GROUP_FLAG) { group += cls[0]; continue; }
+      state.notes = 0; state.ampKnown = false; state.ampUnknown = false;
       const v = classVerdict(cls, c, limits, state);
-      if (v !== V_NONE) tally[v] += cls[0];
+      if (v === V_NONE) continue;
+      tally[v] += cls[0];
+      allNotes |= state.notes;
+      if (v === V_FITS || v === V_CAVEAT) {
+        qualifyingNotes |= state.notes;
+        if (state.ampKnown) qualifyingAmpKnown = true;
+        if (state.ampUnknown) qualifyingAmpUnknown = true;
+      }
     }
     SUITABILITY_ORDER.forEach((k, i) => { counts[k] = tally[i]; });
     const first = tally.findIndex(n => n > 0);
-    return suitabilityResult(first < 0 ? 'no_data' : SUITABILITY_ORDER[first], counts, state.notes, {group, roleUnknown});
+    let notes;
+    if (tally[V_FITS] + tally[V_CAVEAT] > 0) {
+      notes = qualifyingNotes | (allNotes & NOTES_CAMPGROUND);
+      if (qualifyingAmpUnknown) notes |= qualifyingAmpKnown ? NOTE.amperage_mixed : NOTE.amperage_unknown;
+    } else notes = allNotes & (NOTES_EXCLUSION | NOTES_CAMPGROUND);
+    return suitabilityResult(first < 0 ? 'no_data' : SUITABILITY_ORDER[first], counts, notes, {group, roleUnknown});
   }
   // One answer for one listing and one rig. Missing or contradictory evidence is never "fits".
   function suitability(p, c = rigCriteria()) {
@@ -1312,6 +1331,7 @@
   const RIG_TYPE_NAMES = {all: 'rig', tent: 'tent', trailer: 'travel trailer', fifth_wheel: 'fifth wheel', motorhome: 'motorhome', truck_camper: 'truck camper', pop_up: 'pop-up camper', camper_van: 'camper van'};
   const SUITABILITY_NOTES = {
     amperage_unknown: 'Electric amperage is not listed.',
+    amperage_mixed: 'Some of these sites list electric amperage and some do not.',
     driveway_below_vehicle: 'Some driveways are shorter than the listed vehicle length.',
     driveway_short: 'Some driveways are shorter than your rig.',
     verify_combined: 'This campground limits combined length with the tow vehicle. Add your travel length in My rig to check.',
