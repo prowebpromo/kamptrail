@@ -290,6 +290,9 @@ class WorkflowSafetyTests(unittest.TestCase):
         writers = [name for name, job in jobs.items() if (job.get('permissions') or {}).get('contents') == 'write']
         self.assertEqual(writers, ['publish'])
         self.assertEqual(yaml.safe_load(release)['permissions'], {'contents': 'read'})
+        group = yaml.safe_load(release)['concurrency']
+        self.assertEqual(group['group'], "kamptrail-hostinger-release${{ (github.ref != 'refs/heads/main' || inputs.dry_run) && format('-dry-run-{0}', github.run_id) || '' }}")
+        self.assertFalse(group['cancel-in-progress'])
         publish = jobs['publish']
         self.assertEqual(set(publish['needs']), {'resolve', 'validate', 'build'})
         self.assertIn("needs.validate.result == 'success' && needs.build.result == 'success'", publish['if'])
