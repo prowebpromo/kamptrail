@@ -4,7 +4,7 @@
    - Upgrade: a 2.60.x saved rig, filters and trip load unchanged, and an older shell cache is removed when the
      2.61.0 worker activates.
    - The deployed engine and catalogue give the recorded Gunnison and Elk Creek answers
-     (docs/acceptance/suitability-2.61.0-measure.json, tests/suitability-elk-creek.test.js).
+     (docs/acceptance/suitability-2.62.1-measure.json, tests/suitability-elk-creek.test.js).
      KT_EXPECT_SHA=<sha> node scripts/acceptance/suitability-live.cjs */
 'use strict';
 const {chromium} = require('playwright');
@@ -14,7 +14,7 @@ const root = path.resolve(__dirname, '../..');
 const {version} = require('../../package.json');
 const origin = process.env.KT_ORIGIN || 'https://kamptrail.com';
 const expectSha = process.env.KT_EXPECT_SHA || '';
-const measured = JSON.parse(fs.readFileSync(path.join(root, 'docs/acceptance/suitability-2.61.0-measure.json'), 'utf8'));
+const measured = JSON.parse(fs.readFileSync(path.join(root, 'docs/acceptance/suitability-2.62.1-measure.json'), 'utf8'));
 const shellVersion = /const VERSION = '([^']+)'/.exec(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'))[1];
 const sha = p => crypto.createHash('sha256').update(fs.readFileSync(path.join(root, p))).digest('hex');
 const CATALOGUE = ['data/campsites/search-index.json', 'data/campsites/ridb-sites.json'];
