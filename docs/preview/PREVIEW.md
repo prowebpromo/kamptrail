@@ -125,7 +125,7 @@ Needs Chuck's account access:
 3. Hostinger DNS: confirm `preview.kamptrail.com` points to the preview website.
 4. Hostinger: issue the SSL certificate for `preview.kamptrail.com` and turn on force HTTPS.
 5. Hostinger PHP configuration for the preview website: PHP 8.3 with curl, openssl, pdo_sqlite, mbstring.
-6. Hostinger File Manager: create `private` beside `public_html` with permissions 700, then `private/.htpasswd` as described under Password protection. Keep the password in your password manager.
+6. Hostinger File Manager: create `private` beside `public_html` with permissions 711, then `private/.htpasswd` with permissions 644, as described under Password protection. Keep the password in your password manager.
 7. Your Mac: create the publishing key with `ssh-keygen -t ed25519 -N '' -C kamptrail-preview-publish -f kamptrail-preview-publish`. Use it for nothing else.
 8. GitHub, `kamptrail-preview`, Settings, Deploy keys: add `kamptrail-preview-publish.pub` with "Allow write access" checked.
 9. GitHub, `kamptrail`, Settings, Environments: create `preview`. Deployment branches: selected branches, `main` only. Required reviewers: you. Add the secret `PREVIEW_DEPLOY_KEY` with the full contents of the private key file `kamptrail-preview-publish`. Add the variable `PREVIEW_SITE_ROOT` with the folder from step 2. Then delete both key files from your Mac.
