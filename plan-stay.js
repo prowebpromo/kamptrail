@@ -61,17 +61,17 @@
   }
 
   // ---- UI ----
-  let checkedNote = '', dialog = null, plan = null, data = null, index = null, details = null, camps = [], times = {}, generation = 0, fromLink = false, requests = 0;
+  let checkedNote = '', dialog = null, plan = null, data = null, index = null, details = null, camps = [], times = {}, generation = 0, opening = 0, requests = 0;
   const $ = s => dialog.querySelector(s);
   const store = {get() { try { return JSON.parse(global.localStorage.getItem(KEY) || 'null'); } catch { return null; } },
     set(p) { try { global.localStorage.setItem(KEY, JSON.stringify({...clean(p), savedAt: new Date().toISOString()})); return true; } catch { return false; } }};
 
-  async function loadHikes(force = false) {
-    if (data && !force) return data;
-    const r = await fetch('data/hikes/hikes.json', {cache: force ? 'reload' : 'default'});
+  async function loadHikes() {
+    const r = await fetch('data/hikes/hikes.json', {cache: 'reload'});
+    if (!r.ok) throw new Error('hikes unavailable');
     const j = await r.json();
     if (j?.version !== 1 || !j.hikes || !j.arrivals || !j.regions) throw new Error('bad hikes file');
-    data = j; return data;
+    return j;
   }
   const hikeList = () => Object.entries(data?.hikes || {}).filter(([, h]) => h.region === plan.region).map(([hid, h]) => ({id: hid, ...h}));
   const chosenHikes = () => plan.hikes.map(hid => data.hikes[hid] ? {id: hid, ...data.hikes[hid]} : null).filter(Boolean);
@@ -187,6 +187,7 @@
   function compare() {
     const box = $('#kt-stay-compare'), my = ++generation;
     clearTimeout(settle);
+    if (checkedNote) $('#kt-stay-origin').textContent = checkedNote;
     const bases = [plan.primary, plan.backup].filter(Boolean).map(camp).filter(Boolean), hikes = chosenHikes();
     if (!bases.length || !hikes.length) { box.innerHTML = `<p>${esc(t('Choose a base campground and at least one hike.'))}</p>`; return; }
     const grid = global.KampTrailExcursions.compare({campgrounds: bases, hikes, arrivals: data.arrivals, vehicle: dayVehicle(plan), date: new Date()});
@@ -194,15 +195,17 @@
     settle = setTimeout(() => fetchTimes(my, grid, bases, hikes), SETTLE_MS);
   }
   async function fetchTimes(my, grid, bases, hikes) {
+    let fresh = 0;
     await Promise.all(grid.batches.map(async (batch, i) => {
       const known = times[batch.campground] || (times[batch.campground] = {results: {}, error: ''});
       const todo = batch.arrivals.filter(a => !known.results[a] || known.results[a].status === 'offline');
       if (!todo.length) return;
       try {
         requests++;
-        const res = await global.KampTrailRoutes.driveTimes(bases[i].feature, todo.map(arrivalFeature), {direction: 'from', valid: () => my === generation});
+        const res = await global.KampTrailRoutes.driveTimes(bases[i].feature, todo.map(arrivalFeature), {direction: 'from', refresh: !!checkedNote, valid: () => my === generation});
         if (my !== generation) return;
         for (const r of res.results) known.results[r.id] = r;
+        fresh += todo.filter(id => known.results[id]?.status === 'ok' && !known.results[id].from_cache).length;
         known.error = '';
       } catch (e) {
         if (my !== generation) return;
@@ -211,7 +214,13 @@
     }));
     if (my === generation) {
       render(grid, bases, hikes);
-      if (checkedNote && grid.batches.some(b => b.arrivals.length)) $('#kt-stay-origin').textContent = checkedNote + ' ' + t('Drive times checked {time}.', {time: new Date().toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})});
+      const rows = grid.batches.flatMap(b => b.arrivals.map(id => times[b.campground]?.results[id]));
+      if (checkedNote && rows.length) {
+        const note = rows.some(r => r?.status !== 'ok') ? t('Some drive times are unavailable.')
+          : fresh !== rows.length ? t('Includes saved drive times. Check again before leaving.')
+          : t('Drive times checked {time}.', {time: new Date().toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})});
+        $('#kt-stay-origin').textContent = checkedNote + ' ' + note;
+      }
     }
   }
   function timeFor(grid, cell, baseIndex) {
@@ -254,7 +263,7 @@
   function status(text) { $('#kt-stay-status').textContent = text; }
   function save() { status(store.set(plan) ? t('Plan saved on this device.') : t('This browser would not save the plan. Use Send to my phone to keep it.')); }
   async function share() {
-    const url = location.href.split('#')[0] + '#' + encode(plan);
+    const url = location.origin + location.pathname + '#' + encode(plan);
     try { if (navigator.share) { await navigator.share({title: t('My KampTrail stay'), url}); status(t('Link shared. Anyone with it can see the campgrounds, hikes and vehicle sizes in this plan.')); return url; } } catch (e) { if (e?.name === 'AbortError') return url; }
     try { await navigator.clipboard.writeText(url); status(t('Link copied. Anyone with this link can see the campgrounds, hikes and vehicle sizes in this plan. It holds nothing else: no name, location history or account.')); }
     catch { global.prompt?.(t('Copy this link:'), url); }
@@ -262,28 +271,53 @@
   }
 
   async function open(fromHash) {
+    const turn = ++opening;
+    ++generation;
+    clearTimeout(settle);
     await global.KampTrailMapLoader?.start?.();
+    if (turn !== opening) return;
     if (!dialog) build();
     const linked = decode(fromHash ?? location.hash);
-    fromLink = !!linked;
+    checkedNote = '';
+    times = {};
+    camps = [];
+    index = details = data = null;
+    status('');
+    for (const id of ['hikes', 'compare']) $('#kt-stay-' + id).replaceChildren();
+    $('#kt-stay-credit').hidden = true;
+    const controls = dialog.querySelectorAll('select, input, button:not([data-act="close"])');
+    controls.forEach(el => { el.disabled = true; });
     plan = linked || clean(store.get() || {});
     if (!linked && !store.get()) fromProfile();
     // Said only after the checks have run: restrictions when the plan is rebuilt, drive times when they return.
     $('#kt-stay-origin').textContent = linked ? t('Opened from a link. Checking restrictions and drive times again…') : '';
     if (!dialog.open) dialog.showModal();
     $('#kt-stay-camps').textContent = t('Loading campgrounds…');
-    try { await loadHikes(); } catch { $('#kt-stay-camps').textContent = t('Hike details are unavailable. Reconnect and try again.'); return; }
-    syncInputs(); renderHikes();
-    if (!global.DataQuality.destinationGeneration?.()) await global.KampTrailData?.ensureDestinations?.();
-    try { index = await global.KampTrailData.loadSearchIndex(); } catch { $('#kt-stay-camps').textContent = t('The campsite catalogue is unavailable. Reconnect or retry.'); return; }
-    for (let i = 0; i < 100 && !global.KampTrailData.getSiteDetails?.(); i++) await new Promise(r => setTimeout(r, 100));
-    details = global.KampTrailData.getSiteDetails?.();
-    refreshCamps();
-    if (linked) {
-      store.set(plan); history.replaceState(null, '', location.pathname + location.search);
+    try {
+      const evidence = await loadHikes();
+      if (turn !== opening) return;
+      if (!global.DataQuality.destinationGeneration?.()) await global.KampTrailData?.ensureDestinations?.();
+      const catalogue = await global.KampTrailData.loadSearchIndex();
+      for (let i = 0; i < 100 && turn === opening && !global.KampTrailData.getSiteDetails?.(); i++) await new Promise(r => setTimeout(r, 100));
+      if (turn !== opening) return;
+      details = global.KampTrailData.getSiteDetails?.();
+      if (!details || !catalogue || !evidence.generation) throw new Error('Incomplete evidence');
+      data = evidence;
+      index = catalogue;
+    } catch {
+      if (turn !== opening) return;
+      $('#kt-stay-origin').textContent = '';
+      $('#kt-stay-camps').textContent = t('Could not verify the plan. Reconnect and try again.');
+      return;
+    }
+    controls.forEach(el => { el.disabled = false; });
+    syncInputs();
+    renderHikes();
+    if (linked) { history.replaceState(null, '', location.pathname + location.search);
       checkedNote = t('Opened from a link. Restrictions were checked again against the current evidence ({generation}).', {generation: data.generation});
       $('#kt-stay-origin').textContent = checkedNote;
     }
+    refreshCamps();
   }
 
   const api = {version: VERSION, open, clean, encode, decode, campgroundsIn, criteria, dayVehicle, requests: () => requests, plan: () => plan && clean(plan), KEY};

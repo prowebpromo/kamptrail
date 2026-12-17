@@ -155,3 +155,14 @@ test('Codex review of 2e3d432: unknown limits are reported, and each measure kee
   assert.match(X.vehicleText(X.checkVehicle(height, {kind: 'pickup', heightFt: 12})), /12 ft\) is over the 11\.33 ft height limit/);
   assert.match(X.vehicleText(X.checkVehicle(VIK.restrictions, pickup(20))), /20 ft\) is over the 18 ft length limit/);
 });
+
+test('a closure between two windows ends at the next published opening', () => {
+  const windows = [{from: '09-01', to: '10-31'}, {from: '03-01', to: '04-30'}];
+  const closure = [{from: '2027-05-01', ends: 'schedule_reopens'}];
+  assert.equal(X.scheduleState(windows, '2027-03-01').state, 'in_season');
+  assert.equal(X.scheduleState(windows, '2027-08-31').state, 'out_of_season');
+  assert.equal(X.conditionsOn(closure, '2027-08-31', windows).length, 1);
+  assert.equal(X.conditionsOn(closure, '2027-09-01', windows).length, 0);
+  assert.equal(X.scheduleState(windows, '2027-09-02').state, 'in_season');
+  assert.equal(X.conditionsOn(closure, '2031-09-01', [{...windows[0], year: 2031}]).length, 0);
+});
