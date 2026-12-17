@@ -552,6 +552,10 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
       const backupFile=st.el.querySelector('#kt-trip-backup-json-file');
       st.el.querySelector('#kt-trip-backup-json-import').onclick=()=>backupFile.click();
       backupFile.onchange=()=>{importBackup(backupFile.files[0]);backupFile.value='';};
+      // 2.62.0: the reviewed destination list decides which stops can be routed. Load it now, and redraw when it arrives,
+      // so a status written while it was loading never stays on screen.
+      window.addEventListener('kamptrail:destinations',()=>{render();drawRoute();});
+      window.KampTrailData?.ensureDestinations?.();
       window.addEventListener('kamptrail:dataupdated',()=>{if(window.KampTrailData?.getLoadStatus?.().history==='ready')for(const[id,result]of listingResolutions)if(result.kind==='unavailable')listingResolutions.delete(id);const before=st.topologyKey;if(captureMissingSnapshots())save();syncRevision();render();if(st.topologyKey!==before)drawRoute();recoverLegacyStops();});
     },
     addStop(id,snapshot) {
