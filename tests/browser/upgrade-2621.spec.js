@@ -5,9 +5,10 @@ const {test, expect} = require('@playwright/test');
 const http = require('node:http'), fs = require('node:fs/promises'), path = require('node:path');
 const root = path.resolve(__dirname, '../..');
 const NEW = require('../../package.json').version;
+const CACHE = require('node:fs').readFileSync(path.join(root, 'service-worker.js'), 'utf8').match(/const VERSION = '([^']+)'/)[1];
 const types = {'.js': 'application/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.geojson': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png'};
 
-test('kt-v116 to kt-v117: an interrupted install keeps the old shell offline, and the retry completes the upgrade', async ({page, context}) => {
+test('kt-v116 to the current worker: an interrupted install keeps the old shell offline, and the retry completes the upgrade', async ({page, context}) => {
   test.setTimeout(180000);
   let phase = 'old';
   const server = http.createServer(async (req, res) => {
@@ -16,7 +17,7 @@ test('kt-v116 to kt-v117: an interrupted install keeps the old shell offline, an
       const file = path.join(root, pathname === '/' ? 'index.html' : pathname), ext = path.extname(file);
       if (phase === 'broken' && pathname === '/routes.js') { res.statusCode = 500; res.end(); return; }
       let body = await fs.readFile(file);
-      if (phase === 'old' && ['.js', '.html'].includes(ext)) body = Buffer.from(body.toString('utf8').replaceAll(`'kt-v117'`, `'kt-v116'`).replaceAll(NEW, '2.61.0'));
+      if (phase === 'old' && ['.js', '.html'].includes(ext)) body = Buffer.from(body.toString('utf8').replaceAll(`'${CACHE}'`, `'kt-v116'`).replaceAll(NEW, '2.61.0'));
       res.setHeader('Content-Type', types[ext] || 'application/octet-stream'); res.setHeader('Cache-Control', 'no-store'); res.end(body);
     } catch { res.statusCode = 404; res.end(); }
   });
@@ -48,7 +49,7 @@ test('kt-v116 to kt-v117: an interrupted install keeps the old shell offline, an
     // The retry completes: kt-v117 takes over, kt-v116 is removed, and 2.62.1 opens offline.
     phase = 'new';
     await page.evaluate(async () => { const reg = await navigator.serviceWorker.getRegistration(); await reg.update(); });
-    await expect.poll(shells, {timeout: 90000}).toEqual(['kt-v117']);
+    await expect.poll(shells, {timeout: 90000}).toEqual([CACHE]);
     await page.reload({waitUntil: 'domcontentloaded'});
     await expect.poll(version, {timeout: 30000}).toBe(NEW);
     await context.setOffline(true);

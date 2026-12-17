@@ -61,7 +61,18 @@
       if (e.state === 'arrival' ? !validPoint(e.point) : e.point != null) return false;
       entries.set(id, Object.freeze({state: e.state, reason: e.reason, source: typeof e.source === 'string' ? e.source : null, point: e.point ? [...e.point] : null}));
     }
-    destinationLedger = {generation: d.generation, entries};
+    // 2.62.1: legacy ids of restricted listings, and Codex-directed shared pins blocked by position.
+    const aliases = new Map();
+    if (d.aliases != null) {
+      if (typeof d.aliases !== 'object' || Array.isArray(d.aliases)) return false;
+      for (const [a, host] of Object.entries(d.aliases)) { if (!entries.has(host)) return false; aliases.set(a, host); }
+    }
+    const pins = [];
+    if (d.pins != null) {
+      if (!Array.isArray(d.pins)) return false;
+      for (const pin of d.pins) { if (!pin || !entries.has(pin.id) || !validPoint(pin.point)) return false; pins.push({id: pin.id, point: [pin.point[0], pin.point[1]]}); }
+    }
+    destinationLedger = {generation: d.generation, entries, aliases, pins};
     return true;
   }
   const destinationGeneration = () => destinationLedger?.generation || null;
@@ -71,8 +82,14 @@
     const out = (state, extra = {}) => ({state, routable: state === 'arrival' || state === 'listed_point', verified: state === 'arrival', point: own, reason: null, source: null, access, ...extra});
     if (!destinationLedger) return out('unchecked');
     for (const id of [p?.id, ...(Array.isArray(p?.legacy_ids) ? p.legacy_ids : [])]) {
-      const e = typeof id === 'string' ? destinationLedger.entries.get(id) : null;
+      if (typeof id !== 'string') continue;
+      const e = destinationLedger.entries.get(id) || destinationLedger.entries.get(destinationLedger.aliases.get(id));
       if (e) return out(e.state, {reason: e.reason, source: e.source, point: e.point || own});
+    }
+    // About 2 m: a stop at a blocked shared pin, whatever id it carries, is withheld like the pin's entry.
+    if (own) for (const pin of destinationLedger.pins) if (Math.abs(pin.point[0] - own[0]) < 2e-5 && Math.abs(pin.point[1] - own[1]) < 2e-5) {
+      const e = destinationLedger.entries.get(pin.id);
+      return out(e.state, {reason: e.reason, source: e.source, point: own});
     }
     if (access?.vehicle === 'not_by_vehicle') return out('map_point', {reason: 'access'});
     return out(own ? 'listed_point' : 'unchecked');

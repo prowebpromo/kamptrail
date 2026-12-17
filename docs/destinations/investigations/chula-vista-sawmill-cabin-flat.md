@@ -23,3 +23,7 @@ Opened 2026-12-17 at Codex's request after Gemini's audit. Status: open. No coor
 
 ## Not changed
 No coordinates, identities or published classifications. These three are listed as candidates in the geographic anomaly report.
+
+## 2026-12-17 update (Tahoe handoff v2, Gate 5)
+
+Codex directed blocking usfs:10982 and usfs:20610 pending vehicle arrival review. Both are now disputed in the ledger. Open: OpenStreetMap way 227076661 "Chula Vista Campground", 110 m from usfs:10982, is very likely the same walk-in campground and is still routed as a listed point. It needs its own Codex decision.
