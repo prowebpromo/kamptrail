@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // Push a verified, rendered preview site to the private deployment repository. Each release keeps the previous
-// one as its Git parent, so any earlier preview can be restored. Never force-pushes: if the branch moved since it
+// one as its Git parent, so compatible earlier previews can be restored. Never force-pushes: if the branch moved since it
 // was read, the push fails and nothing changes.
 //
 //   publish:   node scripts/preview/publish-preview.js --site <dir> --remote <url> --sha <40 hex> --pr <n> [--dry-run]
@@ -67,6 +67,13 @@ function publish(opts) {
       message = `Preview PR #${pr} from ${sha}`;
     }
     if (parent && tree === git(['rev-parse', `${parent}^{tree}`])) { log.push(`Preview unchanged: ${parent}`); return {commit: parent, unchanged: true, log}; }
+    // Hostinger may retain removed files. Compare actual Git paths, including
+    // dotfiles and nested assets. A rename also leaves the old path behind.
+    if (parent) {
+      const removed = git(['diff-tree', '-r', '--no-commit-id', '--no-renames', '--diff-filter=D',
+        '--name-only', '-z', parent, tree], {maxBuffer: 32 * 1024 * 1024});
+      if (removed) throw new Error('Refusing preview release: missing previous path ' + JSON.stringify(removed.split('\0')[0]));
+    }
     const commit = git(['commit-tree', tree, ...(parent ? ['-p', parent] : []), '-m', message]);
     if (dryRun) log.push(`Dry run: would push ${commit} to ${branch}. Nothing was pushed.`);
     else { git(['push', '--quiet', remote, `${commit}:${ref}`]); log.push(`Published ${commit} to ${branch}: ${message}`); }

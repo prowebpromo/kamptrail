@@ -105,7 +105,7 @@ On the live server, the same `api/health.php` is the proof (checklist step 15).
 
 ## Rollback
 
-Each publication adds one commit to `hostinger-preview` with the previous release as its parent. To restore an earlier preview, run Publish preview with `mode: rollback` and `rollback_to: <earlier release commit>`. It adds a new commit on top with that release's exact files, so history is kept and the rollback can itself be rolled forward. It refuses a commit that is not an earlier release on the branch. You can also redeploy an earlier commit in hPanel's Git deployment screen.
+Each publication adds one commit to `hostinger-preview` with the previous release as its parent. To restore an earlier preview, run Publish preview with `mode: rollback` and `rollback_to: <earlier release commit>`. It adds a new commit on top with that release's exact files, so history is kept and the rollback can itself be rolled forward. It refuses a commit that is not an earlier release on the branch. Publish and rollback both refuse any tree missing a path from the current release. Additions are allowed. To revert after adding files, prepare a new reviewed release retaining those paths with safe replacement content. Do not bypass this check by redeploying directly in hPanel.
 
 ## Publishing a PR
 
@@ -134,7 +134,7 @@ Needs Chuck's account access:
 12. Hostinger, preview website, Advanced, GIT: choose Connect with GitHub. In the GitHub App prompt, grant access to `prowebpromo/kamptrail-preview` only, never `kamptrail`. Branch `hostinger-preview`, deploy directory `public_html` (empty). Since Hostinger's December 2026 Git update, new connections use its GitHub App with automatic deployments. The SSH deploy-key flow is kept only for websites that already use it (Gemini task 9a).
 13. GitHub, Settings, Applications, Hostinger: confirm the app's repository access lists `kamptrail-preview` only.
 14. Hostinger: run the first deployment. The GitHub App manages the push webhook, so add no webhook by hand (Gemini task 9b).
-15. Approve the first preview run from step C. Hostinger documents that a deployment replaces files. It does not promise to delete files that a later release removed (Gemini task 9c), so every preview release ships the same file set, with disabled endpoints as 404 stubs. Then sign in at `https://preview.kamptrail.com/api/health.php` and confirm `"ok": true`, `"open_basedir": "set"` and `"production_site_visible": false`. If not, stop and tell Claude.
+15. Approve the first preview run from step C. Hostinger documents that a deployment replaces files. It does not promise to delete files that a later release removed (Gemini task 9c), so each release must retain every previous path, with disabled endpoints as 404 stubs. Then sign in at `https://preview.kamptrail.com/api/health.php` and confirm `"ok": true`, `"open_basedir": "set"` and `"production_site_visible": false`. If not, stop and tell Claude.
 
 Claude can do without account access:
 
