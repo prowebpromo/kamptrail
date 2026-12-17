@@ -527,12 +527,39 @@ class ReleasePinStepTests(unittest.TestCase):
         self.run_cmd('git', 'add', '-A'); self.run_cmd('git', 'commit', '-q', '-m', message)
         return self.run_cmd('git', 'rev-parse', 'HEAD')
 
+    def publish(self, source=None, raw=None):
+        """Put a release on the remote hostinger branch, as scripts/publish-hostinger.js does."""
+        work = Path(self.temp.name) / 'release'
+        if work.exists():
+            subprocess.run(['rm', '-rf', str(work)], check=True)
+        work.mkdir()
+        run = lambda *a: subprocess.check_output(a, cwd=work, text=True, stderr=subprocess.DEVNULL).strip()
+        run('git', 'init', '-q'); run('git', 'config', 'user.name', 'T'); run('git', 'config', 'user.email', 't@e.com')
+        (work / 'index.html').write_text('site')
+        if raw is not None:
+            (work / 'release.json').write_text(raw)
+        elif source:
+            (work / 'release.json').write_text(json.dumps({'source_commit': source}))
+        run('git', 'add', '-A'); run('git', 'commit', '-q', '-m', 'release')
+        run('git', 'push', '-q', '-f', str(self.remote), 'HEAD:refs/heads/hostinger')
+
+    def change(self, path, text, message):
+        target = self.repo / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text)
+        sha = self.commit(message)
+        self.run_cmd('git', 'push', '-q', 'origin', 'HEAD:refs/heads/main')
+        return sha
+
     def pin(self, event, ref='refs/heads/main', sha=None, before='', dry='', dispatch_sha='', compare_from=''):
         out, summary = Path(self.temp.name) / 'out', Path(self.temp.name) / 'summary'
         for f in (out, summary): f.write_text('')
         env = {**os.environ, 'EVENT': event, 'REF': ref, 'PUSH_BEFORE': before, 'DISPATCH_DRY_RUN': dry, 'DISPATCH_SHA': dispatch_sha,
-               'DISPATCH_FROM': compare_from, 'GITHUB_SHA': sha or self.code, 'GITHUB_OUTPUT': str(out), 'GITHUB_STEP_SUMMARY': str(summary)}
+               'DISPATCH_FROM': compare_from, 'GITHUB_SHA': sha or self.code, 'GITHUB_OUTPUT': str(out), 'GITHUB_STEP_SUMMARY': str(summary),
+               'RUNNER_TEMP': self.temp.name}
         self.run_cmd('git', 'checkout', '-q', '--detach', sha or self.code)
+        # The release workflow checks out with full history; drop any hostinger ref a previous case fetched.
+        subprocess.run(['git', 'update-ref', '-d', 'refs/remotes/origin/hostinger'], cwd=self.repo)
         result = subprocess.run(['bash', '-e', '-c', self.script], cwd=self.repo, env=env, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         return dict(line.split('=', 1) for line in out.read_text().splitlines())
@@ -540,8 +567,58 @@ class ReleasePinStepTests(unittest.TestCase):
     def test_a_code_push_on_main_validates_and_publishes_that_commit(self):
         self.assertEqual(self.pin('push', sha=self.code, before=self.docs), {'sha': self.code, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
 
-    def test_a_documentation_push_does_not_deploy(self):
+    def test_a_documentation_push_does_not_deploy_when_production_is_current(self):
+        # Case 3: the live release is the commit just before the documentation change.
+        self.publish(self.base)
         self.assertEqual(self.pin('push', sha=self.docs, before=self.base), {'sha': self.docs, 'deploy': 'true', 'docs_only': 'true', 'dry_run': 'false'})
+        # A run of documentation-only pushes since the live release is still documentation only.
+        self.run_cmd('git', 'checkout', '-q', '--detach', self.fcc)
+        a = self.change('docs/A.md', 'a', 'docs a')
+        b = self.change('README.md', 'b', 'docs b')
+        self.publish(self.fcc)
+        self.assertEqual(self.pin('push', sha=b, before=a)['docs_only'], 'true')
+
+    def test_a_docs_push_after_a_replaced_queued_application_release_deploys_everything(self):
+        # Case 1: release A is running; B (application) queues; documentation push C replaces the queued run.
+        # When C's run starts, A is live and B never was. C must deploy B's application change.
+        self.run_cmd('git', 'checkout', '-q', '--detach', self.fcc)
+        a = self.change('app.js', 'A', 'application A')
+        b = self.change('app.js', 'B', 'application B')
+        c = self.change('docs/C.md', 'c', 'docs C')
+        self.publish(a)
+        self.assertEqual(self.pin('push', sha=c, before=b), {'sha': c, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
+
+    def test_a_docs_push_after_a_failed_application_release_deploys_everything(self):
+        # Case 2: application release A failed, so the live release is still P. Documentation push C follows.
+        self.run_cmd('git', 'checkout', '-q', '--detach', self.fcc)
+        p = self.run_cmd('git', 'rev-parse', 'HEAD')
+        self.publish(p)
+        a = self.change('data/campsites/x.json', '{}', 'application data A, release failed')
+        c = self.change('docs/C.md', 'c', 'docs C')
+        self.assertEqual(self.pin('push', sha=c, before=a)['docs_only'], 'false')
+
+    def test_without_a_readable_published_baseline_a_docs_push_deploys(self):
+        # Case 4: missing or unreadable published source metadata always means a full deployment.
+        cases = {
+            'no hostinger branch': None,
+            'no release.json': '',
+            'not JSON': '{source_commit:',
+            'no source_commit': json.dumps({'commit': self.base}),
+            'malformed commit': json.dumps({'source_commit': 'main'}),
+            'unknown commit': json.dumps({'source_commit': 'f' * 40}),
+        }
+        for name, raw in cases.items():
+            with self.subTest(name):
+                if raw is None:
+                    subprocess.run(['git', 'update-ref', '-d', 'refs/heads/hostinger'], cwd=self.remote)
+                elif raw == '':
+                    self.publish()
+                else:
+                    self.publish(raw=raw)
+                self.assertEqual(self.pin('push', sha=self.docs, before=self.base)['docs_only'], 'false')
+        # A live release that is not behind this commit (a later or unrelated commit) is not a baseline either.
+        self.publish(self.code)
+        self.assertEqual(self.pin('push', sha=self.docs, before=self.base)['docs_only'], 'false')
 
     def test_a_new_fcc_adoption_waits_for_its_own_workflow(self):
         self.assertEqual(self.pin('push', sha=self.fcc, before=self.code)['deploy'], 'false')
@@ -555,6 +632,7 @@ class ReleasePinStepTests(unittest.TestCase):
     def test_any_other_ref_is_a_dry_run_and_only_dry_runs_take_a_chosen_commit(self):
         pinned = self.pin('workflow_dispatch', ref='refs/heads/feature', sha=self.code, dry='false', dispatch_sha=self.base, compare_from=self.base)
         self.assertEqual(pinned, {'sha': self.base, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'true'})
+        # A dry run may name its baseline in place of the live release, to demonstrate the exemption.
         self.assertEqual(self.pin('workflow_dispatch', ref='refs/heads/feature', sha=self.docs, dispatch_sha=self.docs, compare_from=self.base)['docs_only'], 'true')
         # On main without asking for a dry run, the chosen commit and comparison are ignored.
         self.assertEqual(self.pin('workflow_dispatch', sha=self.code, dry='false', dispatch_sha=self.base, compare_from=self.base),

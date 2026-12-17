@@ -46,15 +46,15 @@ Unchanged: the refresh triggers, the FCC adoption hold, one release at a time (`
 `scripts/publish-hostinger.js` reads the live `release.json` from the `hostinger` branch before it publishes. It refuses a commit that is older than the live release or that does not descend from it. A rerun of an old workflow run therefore cannot replace newer files. `--expect-source` refuses a checkout that is not the validated commit.
 
 ### Documentation-only pushes
-`scripts/ci/classify-change.js` compares the push with the previous main commit. It exempts a push only when every changed path is one of:
+`scripts/ci/classify-change.js` compares the push with the commit the live release was built from: `source_commit` in `release.json` on the `hostinger` branch. It does not compare with the previous push. A queued application release can be replaced by a later push (one release at a time, newest queued run wins), and a failed release publishes nothing. Either way the application change is still unpublished, so the next push must deploy it. The check runs inside the release queue, after any running release has finished. It exempts a push only when every path changed since the live release is one of:
 - a Markdown file under `docs/`
 - a `.md`, `.json`, `.csv` or `.txt` file under `docs/acceptance/`
 - a Markdown file at the repository root, except `DATA_SOURCES.md`, which the release package ships
 
-Anything else deploys in full: scripts (acceptance scripts included), data, workflows, configuration, application files, and docs JSON that builders read (identity decisions, tourism ledgers, proofs). So does anything uncertain: a force push, a first push, a missing previous commit, a refresh release or a manual release. Renames list both paths. Pull requests always run the full suite, so required checks are unchanged.
+Anything else deploys in full: scripts (acceptance scripts included), data, workflows, configuration, application files, and docs JSON that builders read (identity decisions, tourism ledgers, proofs). So does anything uncertain: no `hostinger` branch, a missing or unreadable `release.json`, a record with no valid commit, a commit not in the repository's history, a live release that is not an ancestor of the push, no change since the live release, a refresh release or a manual release. The FCC adoption hold still compares the push with the previous main commit and still comes first. Renames list both paths. Pull requests always run the full suite, so required checks are unchanged.
 
 ### Dry runs
-Any run whose ref is not main is a dry run, whatever was asked. A dispatch on main can ask for one. A dry run does every step, builds the release commit and stops before the push. Dry runs have their own concurrency group, so they never displace or delay a real release. Only a dry run honours the `sha` and `compare_from` inputs.
+Any run whose ref is not main is a dry run, whatever was asked. A dispatch on main can ask for one. A dry run does every step, builds the release commit and stops before the push. Dry runs have their own concurrency group, so they never displace or delay a real release. Only a dry run honours the `sha` and `compare_from` inputs. `compare_from` stands in for the live release as the documentation baseline.
 
 ## Cost and limits
 The repository is public. Standard GitHub-hosted runners are free for public repositories. A release now runs up to eight jobs at once (four browser groups, checks, plan, build, then verify and publish). The account's concurrent-job limit is shared across its repositories: 20 on GitHub Free, 40 on Pro. A release and a pull request run at the same time stay under 20. Beyond the limit, jobs queue. They do not fail.
@@ -62,4 +62,4 @@ The repository is public. Standard GitHub-hosted runners are free for public rep
 ## Tests for the pipeline
 - `tests/ci-pipeline.test.js`: grouping, verification failures, declared skips, the docs allowlist, and that every root Markdown file the release package copies is never exempt.
 - `scripts/tests/test_hostinger_publish.py`: older and off-history commits refused, descendants published with history, dry runs push nothing, the validated commit enforced.
-- `scripts/tests/test_workflow_safety.py`: the job graph, write permissions, checkout refs, artifact source, concurrency, and the release pin script run for push, docs-only push, FCC adoption, refresh, manual and dry-run dispatches.
+- `scripts/tests/test_workflow_safety.py`: the job graph, write permissions, checkout refs, artifact source, concurrency, and the release pin script run for push, docs-only push, FCC adoption, refresh, manual and dry-run dispatches. The docs-only cases run against a real `hostinger` branch: a docs push after a replaced queued application release, a docs push after a failed application release, a docs push with production current, and every way the live release record can be missing or unreadable.

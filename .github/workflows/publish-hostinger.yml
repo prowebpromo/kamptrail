@@ -14,7 +14,7 @@ on:
         type: string
         default: ''
       compare_from:
-        description: Dry run only. Classify the change from this commit, as a push would
+        description: Dry run only. Classify the change against this commit in place of the live release
         type: string
         default: ''
   # Bot data commits do not trigger push workflows. Completion of every refresh
@@ -68,6 +68,8 @@ jobs:
           DISPATCH_FROM: ${{ inputs.compare_from }}
         run: |
           set -euo pipefail
+          classified="$RUNNER_TEMP/classify.txt"
+          rm -f "$classified"
           # Only a run on main can publish. Anything else is a dry run, whatever was asked.
           dry=false
           if [ "$REF" != refs/heads/main ] || [ "$DISPATCH_DRY_RUN" = true ]; then dry=true; fi
@@ -78,23 +80,32 @@ jobs:
             *) sha="$GITHUB_SHA"; before='' ;;
           esac
           if [ "$dry" = true ] && [ -n "$DISPATCH_SHA" ]; then sha=$(git rev-parse --verify "$DISPATCH_SHA^{commit}"); fi
-          if [ "$dry" = true ] && [ -n "$DISPATCH_FROM" ]; then before=$(git rev-parse --verify "$DISPATCH_FROM^{commit}"); fi
+          baseline=''
+          if [ "$dry" = true ] && [ -n "$DISPATCH_FROM" ]; then baseline=$(git rev-parse --verify "$DISPATCH_FROM^{commit}"); fi
           deploy=true; docs_only=false
-          if [ -n "$before" ]; then
-            # A newly requested FCC adoption qualifies first. Its own workflow triggers the deployment.
-            if git cat-file -e "$before^{commit}" 2>/dev/null && [ -n "$(git diff --name-only "$before" "$sha" -- .github/fcc-conus48-adoption.json)" ]; then
-              deploy=false
-              echo 'The verified FCC adoption workflow will trigger this deployment.' >> "$GITHUB_STEP_SUMMARY"
-            fi
-            node scripts/ci/classify-change.js "$before" "$sha" | tee classify.txt
-            if grep -qx 'docs_only=true' classify.txt; then docs_only=true; fi
+          # A newly requested FCC adoption qualifies first. Its own workflow triggers the deployment.
+          if [ -n "$before" ] && git cat-file -e "$before^{commit}" 2>/dev/null && [ -n "$(git diff --name-only "$before" "$sha" -- .github/fcc-conus48-adoption.json)" ]; then
+            deploy=false
+            echo 'The verified FCC adoption workflow will trigger this deployment.' >> "$GITHUB_STEP_SUMMARY"
           fi
+          # Only a push can be documentation only, and only when everything since the live release is documentation.
+          # This runs inside the release queue, so a replaced or failed application release is still counted.
+          if [ "$deploy" = true ] && [ -n "$baseline" ]; then
+            node scripts/ci/classify-change.js --base "$baseline" "$sha" | tee "$classified"
+          elif [ "$deploy" = true ] && [ "$EVENT" = push ]; then
+            if git fetch --no-tags origin '+refs/heads/hostinger:refs/remotes/origin/hostinger' 2>/dev/null; then
+              node scripts/ci/classify-change.js --published refs/remotes/origin/hostinger "$sha" | tee "$classified"
+            else
+              printf 'docs_only=false\nbaseline=none\nreason=The live release branch could not be read\n' | tee "$classified"
+            fi
+          fi
+          if [ -f "$classified" ] && grep -qx 'docs_only=true' "$classified"; then docs_only=true; fi
           {
             echo "sha=$sha"; echo "deploy=$deploy"; echo "docs_only=$docs_only"; echo "dry_run=$dry"
           } >> "$GITHUB_OUTPUT"
           {
             echo "Commit: \`$sha\`"; echo "Deploy: $deploy. Documentation only: $docs_only. Dry run: $dry."
-            if [ -f classify.txt ]; then sed -n 's/^reason=/Classification: /p' classify.txt; fi
+            if [ -f "$classified" ]; then sed -n 's/^reason=/Classification: /p; s/^baseline=/Compared with: /p' "$classified"; fi
           } >> "$GITHUB_STEP_SUMMARY"
 
   # Documentation-only change: nothing reaches the production package. Check the docs and stop.
