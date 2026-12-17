@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-17T14:19:59.433Z",
+ "checked_at": "2026-12-17T17:03:54.646Z",
  "provider": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
  "table_requests": 5,
  "route_requests": 0,
@@ -18,7 +18,7 @@
       -106.7591667,
       38.7272222
      ],
-     "calculation": "from|listed_point|-106.75917,38.72722|ae0ddf492024b990|1797517158352",
+     "calculation": "from|listed_point|-106.75917,38.72722|e7412db7ab6e3442|1797526993763",
      "results": [
       {
        "name": "Summerville",
@@ -77,7 +77,7 @@
       -106.758368,
       38.730266
      ],
-     "calculation": "from|listed_point|-106.75837,38.73027|ae0ddf492024b990|1797517159727",
+     "calculation": "from|listed_point|-106.75837,38.73027|e7412db7ab6e3442|1797526994841",
      "results": [
       {
        "name": "Summerville",
@@ -142,9 +142,9 @@
     {
      "id": "osm:way:369742932",
      "name": "Stevens Creek Campground",
-     "state": "listed_point",
-     "routable": true,
-     "reason": null,
+     "state": "disputed",
+     "routable": false,
+     "reason": "Arrival under review: the reachable entrance on the common access road is not yet verified.",
      "point": [
       -107.0920087,
       38.4868189
@@ -159,6 +159,16 @@
     },
     {
      "id": "ridb:234055",
+     "as": "destination",
+     "status": "withheld"
+    },
+    {
+     "id": "osm:way:369742932",
+     "as": "origin",
+     "refused": true
+    },
+    {
+     "id": "osm:way:369742932",
      "as": "destination",
      "status": "withheld"
     }
@@ -192,7 +202,7 @@
       -109.42353,
       38.478029
      ],
-     "calculation": "from|listed_point|-109.42353,38.47803|ae0ddf492024b990|1797517179852",
+     "calculation": "from|listed_point|-109.42353,38.47803|e7412db7ab6e3442|1797527015098",
      "results": [
       {
        "name": "Tukuhnikivatz Spring Trailhead",
@@ -251,7 +261,7 @@
       -109.5578194,
       38.6096694
      ],
-     "calculation": "from|listed_point|-109.55782,38.60967|ae0ddf492024b990|1797517189171",
+     "calculation": "from|listed_point|-109.55782,38.60967|e7412db7ab6e3442|1797527024444",
      "results": [
       {
        "name": "Fisher Towers Hiking Trail",
@@ -305,9 +315,9 @@
     {
      "id": "ridb:255118",
      "name": "Lower Onion Creek Group Sites",
-     "state": "listed_point",
-     "routable": true,
-     "reason": null,
+     "state": "disputed",
+     "routable": false,
+     "reason": "Location under review: this pin is shared with Upper Onion Creek Group Site, and the two sets of directions describe different places.",
      "point": [
       -109.3517694,
       38.7382889
@@ -316,9 +326,9 @@
     {
      "id": "ridb:251835",
      "name": "Upper Onion Creek Group Site",
-     "state": "listed_point",
-     "routable": true,
-     "reason": null,
+     "state": "disputed",
+     "routable": false,
+     "reason": "Location under review: this pin is shared with Lower Onion Creek Group Sites, and the two sets of directions describe different places.",
      "point": [
       -109.3517694,
       38.7382889
@@ -327,16 +337,80 @@
     {
      "id": "ridb:255308",
      "name": "Upper Onion Creek Campground",
-     "state": "listed_point",
-     "routable": true,
-     "reason": null,
+     "state": "disputed",
+     "routable": false,
+     "reason": "Location under review: the published pin is about 34 km from the Onion Creek road that the campground's own directions describe.",
      "point": [
       -109.20704,
       38.43353
      ]
+    },
+    {
+     "id": "osm:way:778020775",
+     "name": "Upper Onion Creek Camping Area",
+     "state": "listed_point",
+     "routable": true,
+     "reason": null,
+     "point": [
+      -109.3442155,
+      38.7206884
+     ]
+    },
+    {
+     "id": "ridb:255307",
+     "name": "Lower Onion Creek Campground",
+     "state": "listed_point",
+     "routable": true,
+     "reason": null,
+     "point": [
+      -109.359,
+      38.737
+     ]
+    },
+    {
+     "id": "osm:way:778020774",
+     "name": "Lower Onion Creek Camping Area",
+     "state": "listed_point",
+     "routable": true,
+     "reason": null,
+     "point": [
+      -109.3589024,
+      38.7370864
+     ]
     }
    ],
-   "refused": [],
+   "refused": [
+    {
+     "id": "ridb:255118",
+     "as": "origin",
+     "refused": true
+    },
+    {
+     "id": "ridb:255118",
+     "as": "destination",
+     "status": "withheld"
+    },
+    {
+     "id": "ridb:251835",
+     "as": "origin",
+     "refused": true
+    },
+    {
+     "id": "ridb:251835",
+     "as": "destination",
+     "status": "withheld"
+    },
+    {
+     "id": "ridb:255308",
+     "as": "origin",
+     "refused": true
+    },
+    {
+     "id": "ridb:255308",
+     "as": "destination",
+     "status": "withheld"
+    }
+   ],
    "blm_within_25_mi": 1,
    "blm_no_vehicle": [],
    "table_requests": 5
@@ -397,5 +471,6 @@
   "state": "map_point",
   "status": "withheld",
   "requests": 0
- }
+ },
+ "refused_points_sent": 0
 }

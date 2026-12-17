@@ -211,11 +211,11 @@
    "related": {
     "usfs:72187": {
      "disposition": "proposed",
-     "note": "Hideout Boat-In Campground, Forest Service, 96 m away. Its own record says it is only accessible by boat or hike-in."
+     "note": "Hideout Boat-In Campground, Forest Service, 96 m from this host. Its own record says it is only accessible by boat or hike-in."
     },
     "osm:way:225260682": {
      "disposition": "proposed",
-     "note": "Hideout Campground, OpenStreetMap, 140 m away. Its own record has no access or identity evidence. Withholding proposed pending identity review."
+     "note": "Hideout Campground, OpenStreetMap, 140 m from this host and 107 m from usfs:72187. Its own record has no access or identity evidence."
     }
    }
   },
@@ -232,11 +232,11 @@
    "related": {
     "usfs:72189": {
      "disposition": "proposed",
-     "note": "Jarvies Canyon Boat-In Campground, Forest Service. Its own record says campers must boat in."
+     "note": "Jarvies Canyon Boat-In Campground, Forest Service, 81 m from this host. Its own record says campers must boat in."
     },
     "osm:node:2344691858": {
      "disposition": "proposed",
-     "note": "Jarvies Canyon Campground, OpenStreetMap. Its own record has no access evidence. Withholding proposed pending identity review."
+     "note": "Jarvies Canyon Campground, OpenStreetMap, 82 m from this host and 6 m from usfs:72189. Its own record has no access evidence."
     }
    },
    "source": "RIDB export 2026-12-16 Facilities_API_v1.csv facility 233995 (FacilityDescription, FacilityDirections); https://www.recreation.gov/camping/campgrounds/233995"
@@ -300,8 +300,14 @@
     "osm:way:1059628477": {
      "disposition": "investigation",
      "note": "Brady's Camp, OpenStreetMap, 5,684 m from the shared pin, with no other tags. A possible second position for Brady's Camp. Record for the Red Bridge cluster review; no entry proposed."
+    },
+    "osm:node:2330847223": {
+     "disposition": "investigation",
+     "note": "Long Point Group Campground, OpenStreetMap, 28,195 m from the shared pin. See the Red Bridge cluster investigation."
     }
-   }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "usfs:11236": {
    "state": "disputed",
@@ -312,7 +318,15 @@
    "basis": "shared exact pin with a verified disputed listing",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "claude/kamptrail-post247-shared-pins-2026-12-16.csv PIN-02"
+   "source": "claude/kamptrail-post247-shared-pins-2026-12-16.csv PIN-02",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "related": {
+    "osm:node:2330847223": {
+     "disposition": "investigation",
+     "note": "Long Point Group Campground, OpenStreetMap, operator USFS, group_only yes, at 40.1784514, -120.578378: 28,195 m from this shared pin (Codex: 28.2 km). Beside Long Point Campground usfs:11234 (13 m) and ridb:232914 (14 m) at Antelope Lake. Part of the Red Bridge cluster investigation."
+    }
+   }
   },
   "osm:way:369742932": {
    "state": "disputed",
@@ -330,7 +344,9 @@
      "disposition": "independent",
      "note": "Gunnison Lakeside RV Park & Cabins, 947 m away. A different, named business. No entry proposed."
     }
-   }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "usfs:6773": {
    "state": "map_point",
@@ -341,7 +357,9 @@
    "basis": "own record",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.fs.usda.gov/recarea/ipnf/recarea/?recid=6773"
+   "source": "https://www.fs.usda.gov/recarea/ipnf/recarea/?recid=6773",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "usfs:6772": {
    "state": "map_point",
@@ -352,7 +370,9 @@
    "basis": "own record",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.fs.usda.gov/recarea/ipnf/recarea/?recid=6772"
+   "source": "https://www.fs.usda.gov/recarea/ipnf/recarea/?recid=6772",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:13036664412": {
    "state": "map_point",
@@ -364,7 +384,9 @@
    "basis": "own record links the agency page that names it",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/node/13036664412"
+   "source": "https://www.openstreetmap.org/node/13036664412",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:13036664414": {
    "state": "map_point",
@@ -376,7 +398,9 @@
    "basis": "own record links the agency page that names it",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/node/13036664414"
+   "source": "https://www.openstreetmap.org/node/13036664414",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:5724167562": {
    "state": "map_point",
@@ -388,7 +412,9 @@
    "basis": "own record links the agency page that names it",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/node/5724167562"
+   "source": "https://www.openstreetmap.org/node/5724167562",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:13036664408": {
    "state": "map_point",
@@ -400,7 +426,9 @@
    "basis": "own record links the agency page that names it",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/node/13036664408"
+   "source": "https://www.openstreetmap.org/node/13036664408",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:5724167558": {
    "state": "map_point",
@@ -412,7 +440,9 @@
    "basis": "own record links the agency page that names it",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/node/5724167558"
+   "source": "https://www.openstreetmap.org/node/5724167558",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:5724167560": {
    "state": "map_point",
@@ -424,7 +454,9 @@
    "basis": "own record links the agency page that names it",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/node/5724167560"
+   "source": "https://www.openstreetmap.org/node/5724167560",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:13036664411": {
    "state": "map_point",
@@ -436,7 +468,9 @@
    "basis": "own record links the agency page that names it",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/node/13036664411"
+   "source": "https://www.openstreetmap.org/node/13036664411",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:13036664413": {
    "state": "map_point",
@@ -448,7 +482,9 @@
    "basis": "own record links the agency page that names it",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/node/13036664413"
+   "source": "https://www.openstreetmap.org/node/13036664413",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:5724167561": {
    "state": "map_point",
@@ -460,7 +496,9 @@
    "basis": "own record links the agency page that names it",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/node/5724167561"
+   "source": "https://www.openstreetmap.org/node/5724167561",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:13036664410": {
    "state": "map_point",
@@ -472,7 +510,9 @@
    "basis": "own record links the agency page that names it",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/node/13036664410"
+   "source": "https://www.openstreetmap.org/node/13036664410",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:5724167568": {
    "state": "map_point",
@@ -484,7 +524,9 @@
    "basis": "own record links the agency page that names it",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/node/5724167568"
+   "source": "https://www.openstreetmap.org/node/5724167568",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:13036664409": {
    "state": "map_point",
@@ -496,7 +538,9 @@
    "basis": "own record links the agency page that names it",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/node/13036664409"
+   "source": "https://www.openstreetmap.org/node/13036664409",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "usfs:72187": {
    "state": "map_point",
@@ -507,19 +551,23 @@
    "basis": "own record",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.fs.usda.gov/recarea/ashley/recarea/?recid=72187"
+   "source": "https://www.fs.usda.gov/recarea/ashley/recarea/?recid=72187",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:way:225260682": {
    "state": "disputed",
    "reason": "Location under review: this map listing may be the boat-in Hideout Canyon campground.",
    "evidence": [
     "OSM way 225260682: name Hideout Campground, tourism camp_site, no operator, access or website tags.",
-    "140 m from ridb:231906 (boat or hike-in only) and 96 m from usfs:72187 (same)."
+    "Distances between index pins, which equal the agency GeoJSON points (reconciled 2026-12-17 with Codex): 107 m from usfs:72187 (Hideout Boat-In), 140 m from ridb:231906. Both boat or hike-in only. The earlier '96 m from usfs:72187' was the ridb:231906 to usfs:72187 distance, misattributed."
    ],
    "basis": "name and proximity only; identity review",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/way/225260682"
+   "source": "https://www.openstreetmap.org/way/225260682",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "usfs:72189": {
    "state": "map_point",
@@ -530,19 +578,23 @@
    "basis": "own record",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.fs.usda.gov/recarea/ashley/recarea/?recid=72189"
+   "source": "https://www.fs.usda.gov/recarea/ashley/recarea/?recid=72189",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:2344691858": {
    "state": "disputed",
    "reason": "Location under review: this map listing may be the boat-in Jarvies Canyon campground.",
    "evidence": [
     "OSM node 2344691858: name Jarvies Canyon Campground, operator USFS, no access or website tags.",
-    "82 m from ridb:233995 and 81 m from usfs:72189, both boat-in only."
+    "Distances between index pins, which equal the agency GeoJSON points (reconciled 2026-12-17 with Codex): 6 m from usfs:72189 (Jarvies Canyon Boat-In), 82 m from ridb:233995, 305 m from ridb:233996. Both boat-in only. The earlier '81 m from usfs:72189' was the ridb:233995 to usfs:72189 distance, misattributed."
    ],
    "basis": "name and proximity only; identity review",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/node/2344691858"
+   "source": "https://www.openstreetmap.org/node/2344691858",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:node:4958504258": {
    "state": "map_point",
@@ -554,7 +606,9 @@
    "basis": "own record names the reservation listing; identity needs verification",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/node/4958504258"
+   "source": "https://www.openstreetmap.org/node/4958504258",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
   },
   "osm:way:1073135441": {
    "state": "disputed",
@@ -567,7 +621,115 @@
    "basis": "own record names Recreation.gov 10049551; identity and location under investigation",
    "proposed_by": "Claude",
    "proposed_at": "2026-12-17",
-   "source": "https://www.openstreetmap.org/way/1073135441; docs/destinations/investigations/wood-camp-preston-valley.md"
+   "source": "https://www.openstreetmap.org/way/1073135441; docs/destinations/investigations/wood-camp-preston-valley.md",
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17"
+  },
+  "ridb:255308": {
+   "state": "disputed",
+   "reason": "Location under review: the published pin is about 34 km from the Onion Creek road that the campground's own directions describe.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16 (Facilities_API_v1.csv): facility 255308 Upper Onion Creek Campground at 38.43353, -109.20704. Directions: from the Hwy 191 and Hwy 128 junction, drive east 22 miles along the Colorado River, turn left across from the Fisher Towers sign, 1.5 miles up the gravel road.",
+    "That road is near 38.72, -109.35, where OpenStreetMap maps Upper Onion Creek Camping Area (osm:way:778020775, operator BLM), 34,085 m from this pin."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.recreation.gov/camping/campgrounds/255308",
+   "related": {
+    "osm:way:778020775": {
+     "disposition": "proposed",
+     "note": "Upper Onion Creek Camping Area, OpenStreetMap, operator BLM, 34,085 m away near the road the directions describe. A second position for this campground. Withholding proposed while the location is reviewed."
+    }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of #254 at dde2bed, 2026-12-17: add a disputed restriction for this id."
+  },
+  "ridb:251835": {
+   "state": "disputed",
+   "reason": "Location under review: this pin is shared with Lower Onion Creek Group Sites, and the two sets of directions describe different places.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16 (Facilities_API_v1.csv): facility 251835 directions: Highway 128, turn right on the Onion Creek road between mile markers 21 and 22, about half a mile.",
+    "ridb:251835 Upper Onion Creek Group Site and ridb:255118 Lower Onion Creek Group Sites share 38.738289, -109.351769 in the export and in the index (PIN-38)."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.recreation.gov/camping/campgrounds/251835",
+   "related": {
+    "ridb:255118": {
+     "disposition": "member",
+     "note": "Shares this exact pin. Has its own verified entry."
+    },
+    "ridb:255307": {
+     "disposition": "independent",
+     "note": "Lower Onion Creek Campground, 643 m away. Its own directions (22 miles on Hwy 128, left, 1.5 miles of gravel) agree with its own point. No entry proposed."
+    },
+    "osm:way:778020774": {
+     "disposition": "independent",
+     "note": "Lower Onion Creek Camping Area, OpenStreetMap, operator BLM, 633 m away and about 10 m from ridb:255307: the campground, not the group sites. No entry proposed."
+    },
+    "osm:way:778020775": {
+     "disposition": "proposed",
+     "note": "Upper Onion Creek Camping Area, OpenStreetMap, operator BLM, 2,064 m away with the same name stem. Covered by the proposed entry under ridb:255308."
+    }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of #254 at dde2bed, 2026-12-17: add a disputed restriction for this id."
+  },
+  "ridb:255118": {
+   "state": "disputed",
+   "reason": "Location under review: this pin is shared with Upper Onion Creek Group Site, and the two sets of directions describe different places.",
+   "evidence": [
+    "Recreation.gov bulk export 2026-12-16 (Facilities_API_v1.csv): facility 255118 directions: 22 miles on Highway 128 to the Lower Onion Creek campground entrance, then 1.5 miles north on the gravel road; the sites are along the Colorado River.",
+    "ridb:251835 Upper Onion Creek Group Site and ridb:255118 Lower Onion Creek Group Sites share 38.738289, -109.351769 in the export and in the index (PIN-38)."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.recreation.gov/camping/campgrounds/255118",
+   "related": {
+    "ridb:251835": {
+     "disposition": "member",
+     "note": "Shares this exact pin. Has its own verified entry."
+    },
+    "ridb:255307": {
+     "disposition": "independent",
+     "note": "Lower Onion Creek Campground, 643 m away, its own directions agree with its own point. No entry proposed."
+    },
+    "osm:way:778020774": {
+     "disposition": "independent",
+     "note": "Lower Onion Creek Camping Area, OpenStreetMap, 633 m away, about 10 m from ridb:255307. No entry proposed."
+    },
+    "osm:way:778020775": {
+     "disposition": "proposed",
+     "note": "Upper Onion Creek Camping Area, 2,064 m away. Covered by the proposed entry under ridb:255308."
+    }
+   },
+   "verified_by": "Codex",
+   "verified_at": "2026-12-17",
+   "directed": "Codex review of #254 at dde2bed, 2026-12-17: add a disputed restriction for this id."
+  },
+  "osm:way:778020775": {
+   "state": "disputed",
+   "reason": "Location under review: Upper Onion Creek has two published positions 34 km apart.",
+   "evidence": [
+    "OSM way 778020775: name Upper Onion Creek Camping Area, operator BLM, tourism camp_site, at 38.7206884, -109.3442155.",
+    "Recreation.gov 255308 Upper Onion Creek Campground is pinned 34,085 m away; its directions describe the Onion Creek road near this way. The BLM equivalent of a Codex-directed disputed entry; identity proposed by Claude."
+   ],
+   "proposed_by": "Claude",
+   "proposed_at": "2026-12-17",
+   "source": "https://www.openstreetmap.org/way/778020775",
+   "related": {
+    "osm:way:778020774": {
+     "disposition": "independent",
+     "note": "Lower Onion Creek Camping Area, a different campground. No entry proposed."
+    },
+    "ridb:255307": {
+     "disposition": "independent",
+     "note": "Lower Onion Creek Campground, a different campground. No entry proposed."
+    }
+   },
+   "basis": "BLM-operated OSM listing with the same name as a Codex-directed disputed entry"
   }
  },
  "verification": "Codex independently verified all 11 entries on 2026-12-17 (review relayed 08:52 ET). No coordinate changes authorized."

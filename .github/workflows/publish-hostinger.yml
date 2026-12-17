@@ -172,6 +172,10 @@ jobs:
       - run: npm ci
       - run: pip install -r requirements.txt
       - run: npm run build:search
+      # 2.62.0: a proposed destination restriction is not enforced, so its listing would still be routed.
+      # Production ships only when every restriction is verified and the published list is the ledger's build.
+      - name: Destination restrictions are release-ready
+        run: node scripts/build-destinations.js --check-release
       - run: npm run build
         env:
           KAMPTRAIL_PUBLIC_URL: https://kamptrail.com/
