@@ -61,7 +61,7 @@
   }
 
   // ---- UI ----
-  let dialog = null, plan = null, data = null, index = null, details = null, camps = [], times = {}, generation = 0, fromLink = false, requests = 0;
+  let checkedNote = '', dialog = null, plan = null, data = null, index = null, details = null, camps = [], times = {}, generation = 0, fromLink = false, requests = 0;
   const $ = s => dialog.querySelector(s);
   const store = {get() { try { return JSON.parse(global.localStorage.getItem(KEY) || 'null'); } catch { return null; } },
     set(p) { try { global.localStorage.setItem(KEY, JSON.stringify({...clean(p), savedAt: new Date().toISOString()})); return true; } catch { return false; } }};
@@ -209,7 +209,10 @@
         known.error = e?.message || t('Road routing is unavailable. Try again later.');
       }
     }));
-    if (my === generation) render(grid, bases, hikes);
+    if (my === generation) {
+      render(grid, bases, hikes);
+      if (checkedNote && grid.batches.some(b => b.arrivals.length)) $('#kt-stay-origin').textContent = checkedNote + ' ' + t('Drive times checked {time}.', {time: new Date().toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})});
+    }
   }
   function timeFor(grid, cell, baseIndex) {
     const entry = times[grid.batches[baseIndex].campground], r = entry?.results[cell.arrivalId];
@@ -223,6 +226,8 @@
     const v = cell.vehicle ? `<p class="kt-stay-vehicle kt-stay-${esc(cell.vehicle.status)}">${esc(global.KampTrailExcursions.vehicleText(cell.vehicle))}</p>` : '';
     const adv = (cell.vehicle?.advisories || []).concat((cell.arrival?.restrictions || []).filter(r => r.kind === 'advisory' && r.scope === 'road_segment' && !(cell.vehicle?.advisories || []).includes(r))).map(r => `<p class="kt-stay-warn">${esc(r.text)}</p>`).join('');
     const disputed = (cell.vehicle?.disputed || []).map(r => `<p class="kt-fine">${esc(t('Disputed: {text}', {text: r.text}))}</p>`).join('');
+    // Unknown limits are said in every view, restored plans included, and never shown as a pass.
+    const unknown = cell.vehicle && cell.vehicle.status !== 'no_published_limit' ? (cell.vehicle.unknowns || []).map(r => `<p class="kt-fine kt-stay-unknown">${esc(t('Unknown: {text}', {text: r.text}))}</p>`).join('') : '';
     const fee = (cell.fees || []).map(f => `<p>${esc(f.amount ? t('Parking: {amount}', {amount: f.amount}) : f.text)}</p>`).join('');
     let head;
     if (cell.status === 'walk') head = `<strong>${esc(t('Walk from camp'))}</strong>`;
@@ -231,7 +236,7 @@
     else if (cell.status === 'closed') head = `<strong>${esc(t('Closed for the season'))}</strong>`;
     else if (cell.status === 'pending') head = `<strong>${esc(t('Parking location not verified yet'))}</strong> <span class="kt-fine">${esc(t('No drive time until it is.'))}</span>`;
     else head = `<strong>${esc(t('No access record'))}</strong>`;
-    return `<div class="kt-stay-cell" data-status="${esc(cell.status)}" data-campground="${esc(cell.campground)}"><p class="kt-stay-base">${esc(baseIndex === 0 ? t('From base') : t('From backup'))}</p><p>${head}</p>${v}${adv}${fee}${disputed}</div>`;
+    return `<div class="kt-stay-cell" data-status="${esc(cell.status)}" data-campground="${esc(cell.campground)}"><p class="kt-stay-base">${esc(baseIndex === 0 ? t('From base') : t('From backup'))}</p><p>${head}</p>${v}${unknown}${adv}${fee}${disputed}</div>`;
   }
   function render(grid, bases, hikes) {
     const box = $('#kt-stay-compare');
@@ -250,8 +255,8 @@
   function save() { status(store.set(plan) ? t('Plan saved on this device.') : t('This browser would not save the plan. Use Send to my phone to keep it.')); }
   async function share() {
     const url = location.href.split('#')[0] + '#' + encode(plan);
-    try { if (navigator.share) { await navigator.share({title: t('My KampTrail stay'), url}); status(t('Link shared.')); return url; } } catch (e) { if (e?.name === 'AbortError') return url; }
-    try { await navigator.clipboard.writeText(url); status(t('Link copied. Open it on your phone. It holds your choices and measurements only.')); }
+    try { if (navigator.share) { await navigator.share({title: t('My KampTrail stay'), url}); status(t('Link shared. Anyone with it can see the campgrounds, hikes and vehicle sizes in this plan.')); return url; } } catch (e) { if (e?.name === 'AbortError') return url; }
+    try { await navigator.clipboard.writeText(url); status(t('Link copied. Anyone with this link can see the campgrounds, hikes and vehicle sizes in this plan. It holds nothing else: no name, location history or account.')); }
     catch { global.prompt?.(t('Copy this link:'), url); }
     return url;
   }
@@ -263,7 +268,8 @@
     fromLink = !!linked;
     plan = linked || clean(store.get() || {});
     if (!linked && !store.get()) fromProfile();
-    $('#kt-stay-origin').textContent = linked ? t('Opened from a link. Restrictions and drive times were checked again just now.') : '';
+    // Said only after the checks have run: restrictions when the plan is rebuilt, drive times when they return.
+    $('#kt-stay-origin').textContent = linked ? t('Opened from a link. Checking restrictions and drive times again…') : '';
     if (!dialog.open) dialog.showModal();
     $('#kt-stay-camps').textContent = t('Loading campgrounds…');
     try { await loadHikes(); } catch { $('#kt-stay-camps').textContent = t('Hike details are unavailable. Reconnect and try again.'); return; }
@@ -273,7 +279,11 @@
     for (let i = 0; i < 100 && !global.KampTrailData.getSiteDetails?.(); i++) await new Promise(r => setTimeout(r, 100));
     details = global.KampTrailData.getSiteDetails?.();
     refreshCamps();
-    if (linked) { store.set(plan); history.replaceState(null, '', location.pathname + location.search); }
+    if (linked) {
+      store.set(plan); history.replaceState(null, '', location.pathname + location.search);
+      checkedNote = t('Opened from a link. Restrictions were checked again against the current evidence ({generation}).', {generation: data.generation});
+      $('#kt-stay-origin').textContent = checkedNote;
+    }
   }
 
   const api = {version: VERSION, open, clean, encode, decode, campgroundsIn, criteria, dayVehicle, requests: () => requests, plan: () => plan && clean(plan), KEY};

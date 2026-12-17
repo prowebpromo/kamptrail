@@ -29,7 +29,7 @@
   // status: prohibited | exceeds | within_limit | unknown | no_published_limit
   // within_limit means only that the published number is met. It is never a guarantee of space or safe access.
   function checkVehicle(restrictions, input) {
-    const v = vehicle(input), reasons = [], advisories = [], disputed = [];
+    const v = vehicle(input), reasons = [], advisories = [], disputed = [], unknowns = [];
     let status = 'no_published_limit', anyEnforceableLength = false;
     const rank = {no_published_limit: 0, within_limit: 1, unknown: 2, exceeds: 3, prohibited: 4};
     const raise = s => { if (rank[s] > rank[status]) status = s; };
@@ -37,7 +37,8 @@
       if (!r || !KINDS.includes(r.kind)) continue;
       if (r.kind === 'advisory') { advisories.push(r); continue; }
       if (r.kind === 'disputed') { disputed.push(r); continue; }
-      if (r.kind === 'unknown') continue;
+      // A restriction known to be unpublished is kept, so every view can say the limit is unknown.
+      if (r.kind === 'unknown') { unknowns.push(r); continue; }
       // Enforceable.
       if (r.measure === 'trailer' && r.prohibited) {
         if (v.towing) { raise('prohibited'); reasons.push({code: 'trailer_prohibited', restriction: r}); }
@@ -55,33 +56,39 @@
       else { raise('within_limit'); reasons.push({code: 'within', measure: r.measure, max, value, restriction: r}); }
     }
     if (status === 'no_published_limit' && anyEnforceableLength) status = 'within_limit';
-    return {status, blocked: status === 'prohibited' || status === 'exceeds', reasons, advisories, disputed, vehicle: v};
+    return {status, blocked: status === 'prohibited' || status === 'exceeds', reasons, advisories, disputed, unknowns, vehicle: v};
   }
 
   // Month-day schedules ('05-15' to '10-15'). Approximate schedules are reported as such.
   function md(date) { const d = date instanceof Date ? date : new Date(date); return Number.isNaN(+d) ? null : (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); }
   const parseMd = s => /^\d{2}-\d{2}$/.test(s || '') ? Number(s.slice(0, 2)) * 100 + Number(s.slice(3)) : null;
+  // A schedule entry with a year applies only in that year and replaces undated (typical) entries for that year.
+  const dateYear = date => { const d = date instanceof Date ? date : new Date(date); return Number.isNaN(+d) ? null : d.getUTCFullYear(); };
+  const entriesFor = (schedule, year) => { const all = (schedule || []).filter(s => parseMd(s.from) !== null && parseMd(s.to) !== null);
+    const dated = all.filter(s => s.year === year); return dated.length ? dated : all.filter(s => s.year == null); };
   function scheduleState(schedule, date) {
-    const today = md(date);
+    const today = md(date), entries = entriesFor(schedule, dateYear(date));
     let known = false, open = true, approximate = false;
-    for (const s of schedule || []) {
+    for (const s of entries) {
       const from = parseMd(s.from), to = parseMd(s.to);
-      if (from === null || to === null || today === null) continue;
+      if (today === null) continue;
       known = true; approximate = approximate || !!s.approximate;
       const inside = from <= to ? today >= from && today <= to : today >= from || today <= to;
       if (!inside) open = false;
     }
     return known ? {state: open ? 'in_season' : 'out_of_season', approximate} : {state: 'unknown', approximate: false};
   }
-  // A dated condition counts only between its own dates. Outside them the published schedule stands.
   // A dated closure without an end date (ends: 'schedule_reopens') lasts until the published schedule next opens.
   // Without a published opening it stays in force. No reopening date is invented.
   function nextOpening(schedule, fromMs) {
-    const starts = (schedule || []).map(s => parseMd(s.from)).filter(x => x !== null);
-    if (!starts.length) return Infinity;
-    const f = new Date(fromMs), y = f.getUTCFullYear(), fmd = (f.getUTCMonth() + 1) * 100 + f.getUTCDate();
-    const start = Math.min(...starts), year = start > fmd ? y : y + 1;
-    return Date.UTC(year, Math.floor(start / 100) - 1, start % 100);
+    const f = new Date(fromMs), y = f.getUTCFullYear();
+    for (const year of [y, y + 1, y + 2]) {
+      const starts = entriesFor(schedule, year).map(s => parseMd(s.from));
+      if (!starts.length) continue;
+      const start = Math.min(...starts), at = Date.UTC(year, Math.floor(start / 100) - 1, start % 100);
+      if (at > fromMs) return at;
+    }
+    return Infinity;
   }
   function conditionsOn(conditions, date, schedule) {
     const d = date instanceof Date ? date : new Date(date);
@@ -149,15 +156,19 @@
   }
 
   // Plain wording for a vehicle result. Never a green confirmation.
+  const UNIT = {single_length: 'ft', combined_length: 'ft', kingpin_rear_axle: 'ft', width: 'ft', height: 'ft', weight: 'lb'};
+  const LABEL = {single_length: 'length', combined_length: 'combined length', kingpin_rear_axle: 'kingpin-to-rear-axle', width: 'width', height: 'height', weight: 'weight'};
+  const amount = (x, m) => `${Number(x).toLocaleString('en-US')} ${t(UNIT[m] || 'ft')}`;
   function vehicleText(check) {
     const v = check.vehicle;
     if (check.status === 'prohibited') return t('Trailers are not allowed in this lot. Unhitch and drive the day vehicle.');
-    if (check.status === 'exceeds') { const r = check.reasons.find(x => x.code === 'exceeds'); return t('Your {vehicle} ({value} ft) is longer than the {max} ft limit here.', {vehicle: v.towing ? t('rig') : t('day vehicle'), value: r.value, max: r.max}); }
-    if (check.status === 'unknown') { const r = check.reasons.find(x => x.code === 'measure_unknown'); return t('This lot allows vehicles up to {max} ft. Add your day vehicle length to check it.', {max: r.max}); }
-    if (check.status === 'within_limit') { const r = check.reasons.find(x => x.code === 'within'); return t('Within the published {max} ft limit. That does not guarantee a space or safe access.', {max: r.max}); }
+    if (check.status === 'exceeds') { const r = check.reasons.find(x => x.code === 'exceeds'); return t('Your {vehicle} ({value}) is over the {max} {measure} limit here.', {vehicle: v.towing ? t('rig') : t('day vehicle'), value: amount(r.value, r.measure), max: amount(r.max, r.measure), measure: t(LABEL[r.measure] || 'length')}); }
+    if (check.status === 'unknown') { const r = check.reasons.find(x => x.code === 'measure_unknown'); return r.measure === 'single_length'
+      ? t('This lot allows vehicles up to {max}. Add your day vehicle length to check it.', {max: amount(r.max, r.measure)})
+      : t('A {max} {measure} limit applies here. Add your vehicle {measure} to check it.', {max: amount(r.max, r.measure), measure: t(LABEL[r.measure] || r.measure)}); }
+    if (check.status === 'within_limit') { const r = check.reasons.find(x => x.code === 'within'); return t('Within the published {max} {measure} limit. That does not guarantee a space or safe access.', {max: amount(r.max, r.measure), measure: t(LABEL[r.measure] || 'length')}); }
     return t('No published vehicle length limit found. That is not a confirmation that your vehicle fits.');
   }
-
   const api = {version: '2.63.0', VEHICLE_KINDS, SCOPES, KINDS, vehicle, checkVehicle, scheduleState, conditionsOn, seasonFor, pairing, compare, vehicleText};
   global.KampTrailExcursions = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
