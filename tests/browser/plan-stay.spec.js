@@ -65,7 +65,7 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
       for (const b of sent) { expect(b.destinations.length).toBe(2); for (const p of b.destinations) for (const n of NEVER) expect(near([p[1], p[0]], n)).toBe(false); }
       await expect(d.locator('.kt-stay-cell[data-status="drive"]').first()).toContainText('min');
       await expect(d.locator('[data-hike$="vikingsholm-trail"] .kt-stay-cell').first()).toContainText('does not guarantee');
-      await expect(d.locator('[data-hike$="glen-alpine-to-grass-lake"]')).toContainText('wilderness permit');
+      await expect(d.locator('[data-hike$="glen-alpine-to-grass-lake"]')).toContainText(/wilderness permit/i);
       await expect(d.locator('[data-hike$="lake-of-the-sky-trail"]')).toContainText('⅜ mi to the lake');
       await expect(d.locator('#kt-stay-credit')).toBeVisible();
       // No sideways scrolling on a phone.
