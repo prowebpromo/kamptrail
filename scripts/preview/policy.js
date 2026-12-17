@@ -178,6 +178,7 @@ function verifySite(dir, expect) {
     if (/\.html$/i.test(rel) && release) {
       if (!text.includes(ROBOTS_META)) add(`${rel} has no robots noindex meta tag`);
       if (!text.includes(bannerFor(release))) add(`${rel} has no preview banner`);
+      if (/<link\s+rel="manifest"(?![^>]*crossorigin="use-credentials")/i.test(text)) add(`${rel} fetches the manifest without credentials`);
     }
   }
   if (has.has('service-worker.js') && !read('service-worker.js').includes(`const PREFIX = \`${CACHE_PREFIX}\${self.registration.scope}:\`;`)) add('service-worker.js does not use the preview cache prefix');
