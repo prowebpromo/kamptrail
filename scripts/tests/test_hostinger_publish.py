@@ -8,6 +8,15 @@ import unittest
 SCRIPT = Path(__file__).resolve().parents[1] / 'publish-hostinger.js'
 
 
+
+# 2.62.1: a package carries an app version, matching asset stamps and a worker cache name. A changed build carries a
+# new version (scripts/release-stamps.js), so the fixtures stamp each build.
+def stamp(out, version, body=''):
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'index.html').write_text(f'<meta name="kamptrail-version" content="{version}"><a href="x">v{version}</a>{body}')
+    (out / 'service-worker.js').write_text(f"const VERSION = 'kt-{version}';")
+    (out / 'locale.js').write_text(f"const FR_VERSION = '{version}';")
+
 class HostingerPublishTests(unittest.TestCase):
     def test_built_branch_is_repeatable_and_retains_previous_release(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -25,10 +34,11 @@ class HostingerPublishTests(unittest.TestCase):
             git('commit', '-m', 'source')
             source = git('rev-parse', 'HEAD')
             out = root / 'build'
-            for name in ['index.html', 'service-worker.js', 'data/campsites/index.json', 'data/campsites/agency/index.json']:
+            for name in ['data/campsites/index.json', 'data/campsites/agency/index.json']:
                 target = out / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text('first')
+            stamp(out, '1.0.0', 'first')
             def publish():
                 return subprocess.run(['node', str(SCRIPT), str(out)], cwd=repo, text=True, capture_output=True)
             first = publish()
@@ -38,10 +48,16 @@ class HostingerPublishTests(unittest.TestCase):
             self.assertNotIn('source.txt', git('ls-tree', '--name-only', release, cwd=remote))
             self.assertEqual(publish().returncode, 0)
             self.assertEqual(git('rev-parse', 'refs/heads/hostinger', cwd=remote), release)
-            (out / 'index.html').write_text('second')
+            # Changed app files without a new version are refused, then the stamped build publishes.
+            (out / 'index.html').write_text((out / 'index.html').read_text().replace('first', 'second'))
+            refused = publish()
+            self.assertNotEqual(refused.returncode, 0)
+            self.assertIn('app version is still 1.0.0', refused.stderr)
+            stamp(out, '1.0.1', 'second')
             self.assertEqual(publish().returncode, 0)
             self.assertEqual(git('rev-parse', 'refs/heads/hostinger^', cwd=remote), release)
-            self.assertEqual(git('show', 'hostinger:index.html', cwd=remote), 'second')
+            self.assertIn('second', git('show', 'hostinger:index.html', cwd=remote))
+            self.assertEqual(json.loads(git('show', 'hostinger:release.json', cwd=remote))['version'], '1.0.1')
             (out / '.env').write_text('must never publish')
             self.assertNotEqual(publish().returncode, 0)
             self.assertNotIn('.env', git('ls-tree', '--name-only', 'hostinger', cwd=remote))
@@ -59,10 +75,11 @@ class HostingerPublishGuardTests(unittest.TestCase):
         self.git('config', 'user.name', 'Test')
         self.git('config', 'user.email', 'test@example.com')
         self.git('remote', 'add', 'origin', str(self.remote))
-        for name in ['index.html', 'service-worker.js', 'data/campsites/index.json', 'data/campsites/agency/index.json']:
+        for name in ['data/campsites/index.json', 'data/campsites/agency/index.json']:
             target = self.out / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text('build')
+        stamp(self.out, '1.0.0', 'build')
         self.commits = []
         for n in range(3):
             (self.repo / 'source.txt').write_text(f'source {n}')
@@ -79,7 +96,8 @@ class HostingerPublishGuardTests(unittest.TestCase):
 
     def publish(self, commit, *flags, content=None):
         self.git('checkout', '-q', '--detach', commit)
-        (self.out / 'index.html').write_text(content or f'build of {commit}')
+        n = self.commits.index(commit) if commit in self.commits else 9
+        stamp(self.out, f'1.0.{n}', content or f'build of {commit}')
         return subprocess.run(['node', str(SCRIPT), str(self.out), *flags], cwd=self.repo, text=True, capture_output=True)
 
     def live_source(self):
@@ -125,7 +143,10 @@ class HostingerPublishGuardTests(unittest.TestCase):
         self.assertIn('Dry run: would publish', dry.stdout)
         self.assertEqual(self.git('rev-parse', 'refs/heads/hostinger', cwd=self.remote), release)
         self.assertEqual(self.publish(old, '--dry-run').returncode, 0)  # same commit: allowed, unchanged
-        self.assertEqual(self.publish(self.commits[0], '--dry-run', content='other').returncode, 0)
+        # 2.62.1: the same commit rebuilt with different app files but the same version is refused.
+        other = self.publish(self.commits[0], '--dry-run', content='other')
+        self.assertNotEqual(other.returncode, 0)
+        self.assertIn('app version is still', other.stderr)
 
     def test_dry_run_still_refuses_an_older_commit(self):
         _, _, new = self.commits

@@ -29,3 +29,13 @@ test('a built package agrees with itself, and a stale asset query is caught',()=
   assert.match(S.packageStamps(dir).problem,/2\.61\.0/);
   fs.rmSync(dir,{recursive:true,force:true});
 });
+
+test('a data refresh that regenerates state pages keeps its version, app code does not',()=>{
+  const worker=c=>`const VERSION = '${c}';\nconst SHELL = [\n  './','index.html','app.js','plan.html'\n];`;
+  const before={index:page('2.62.1'),worker:worker('kt-v117')};
+  assert.equal(S.check({changed:['camping/colorado/index.html','sitemap.xml','data/campsites/CO_merged.geojson','release.json'],before,after:before}),null);
+  assert.match(S.check({changed:['plan.html'],before,after:before}),/app version is still/);
+  assert.match(S.check({changed:['app.bundle.js'],before,after:before}),/app version is still/);
+  assert.equal(S.check({changed:['vendor/x.js'],before,after:before}),null,'not in this shell list');
+  assert.deepEqual(S.shellList(worker('kt-v117')),['index.html','app.js','plan.html']);
+});

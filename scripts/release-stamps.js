@@ -3,9 +3,12 @@
 // change both, so a returning visitor's worker installs a fresh shell instead of rewriting the one in use.
 const appVersion=html=>(String(html).match(/<meta name="kamptrail-version" content="([^"]+)">/)||[])[1]||null;
 const cacheName=worker=>(String(worker).match(/const VERSION = '([^']+)';/)||[])[1]||null;
-const SHELL_CODE=/\.(?:js|css|html)$/;
+// App code: the worker's shell list plus root-level scripts and styles. Pages generated from data (state, service and
+// rest-area pages) change with every data refresh and are not app code, so a data-only refresh keeps its version.
+const shellList=worker=>{const m=String(worker).match(/const SHELL = \[([\s\S]*?)\];/);return m?[...m[1].matchAll(/'([^']+)'/g)].map(x=>x[1].replace(/^\.\//,'')).filter(Boolean):[];};
 function check({changed,before,after}){
-  const code=(changed||[]).filter(f=>SHELL_CODE.test(f)&&!f.startsWith('data/')&&!f.startsWith('docs/'));
+  const shell=new Set([...shellList(after.worker),'index.html','service-worker.js']);
+  const code=(changed||[]).filter(f=>shell.has(f)||/^[^/]+\.(?:js|css)$/.test(f));
   if(!code.length)return null;
   const v0=appVersion(before.index),v1=appVersion(after.index),c0=cacheName(before.worker),c1=cacheName(after.worker);
   if(!v1||!c1)return 'The release has no app version or worker cache name';
@@ -26,4 +29,4 @@ function packageStamps(dir){
   if(!locale.includes(`const FR_VERSION = '${version}'`))return{problem:'locale.js requests another French catalogue version',version,cache};
   return{problem:null,version,cache};
 }
-module.exports={check,appVersion,cacheName,packageStamps};
+module.exports={check,appVersion,cacheName,packageStamps,shellList};
