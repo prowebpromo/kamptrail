@@ -3,15 +3,16 @@
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
   const AMENITIES=[['toilet',t("Toilets")],['water',t("Drinking water")],['dump',t("Dump station")],['shower',t("Showers")]];
-  const RIGS=[['all',t("Any")],['tent',t("Tents")],['trailer',t("Trailers and caravans")]];
+  // 2.61.0: the equipment types Recreation.gov names per campsite. "Travel trailer" keeps the old "trailer" value.
+  const RIGS=[['all',t("Any")],['tent',t("Tent")],['trailer',t("Travel trailer")],['fifth_wheel',t("Fifth wheel")],['motorhome',t("Motorhome")],['truck_camper',t("Truck camper")],['pop_up',t("Pop-up camper")],['camper_van',t("Camper van")]];
   const HOOKUPS=[['electric',t("Electric")],['water',t("Water")],['sewer',t("Sewer")]];
-  const defaults=()=>({cost:'all',type:'all',rigSize:'all',roadDifficulty:'all',amenities:[],minRating:0,rigLength:0,rigIncludeUnknown:false,hookups:[],minReviews:1,scoreSeason:'',minScore_quietness:0,minScore_shade:0,minScore_comfort:0,observedDays:365,elevationMin:null,elevationMax:null,elevationUnit:'ft',forecastMinC:null,forecastMaxC:null,forecastHours:24,forecastUnit:'F'});
+  const defaults=()=>({cost:'all',type:'all',rigSize:'all',roadDifficulty:'all',amenities:[],minRating:0,rigLength:0,travelLength:0,rigIncludeUnknown:false,hookups:[],minReviews:1,scoreSeason:'',minScore_quietness:0,minScore_shade:0,minScore_comfort:0,observedDays:365,elevationMin:null,elevationMax:null,elevationUnit:'ft',forecastMinC:null,forecastMaxC:null,forecastHours:24,forecastUnit:'F'});
   const state={filters:defaults(),panel:null,button:null};
   function close(){if(!state.panel.open)return;state.panel.close();state.panel.style.display='none';document.body.classList.remove('kt-filter-sheet-open');state.button.setAttribute('aria-expanded','false');state.button.focus();}
   function count(f){return Number(f.cost!=='all')+Number(f.type!=='all')+Number(f.rigSize!=='all')+f.amenities.length+Number(f.rigLength>0)+f.hookups.length+Number(f.minRating>0)+Number(f.minReviews>1)+(window.KampTrailDiscovery?.scoreFilterCount(f)||0)+Object.keys(window.KampTrailDiscovery?.AXES||{}).filter(k=>f['observed_'+k]).length+Number(!!f.observed_carrier)+Number(!!f.observed_signal)+Number(!!f.observed_radio)+Number(DataQuality.elevationRange(f).active)+Number(window.KampTrailForecast?.active(f));}
   function apply(origin='manual'){
     const f=state.filters;
-    try{localStorage.setItem('kt_filters_mvp',JSON.stringify({cost:f.cost,type:f.type,rigSize:f.rigSize,amenities:f.amenities,rigLength:f.rigLength,rigIncludeUnknown:f.rigIncludeUnknown,hookups:f.hookups,minRating:f.minRating,minReviews:f.minReviews,scoreSeason:f.scoreSeason,...Object.fromEntries((window.KampTrailDiscovery?.FILTER_SCORES||Object.keys(window.KampTrailDiscovery?.SCORES||{})).map(k=>['minScore_'+k,f['minScore_'+k]||0])),observedDays:f.observedDays,elevationMin:f.elevationMin,elevationMax:f.elevationMax,elevationUnit:f.elevationUnit,forecastMinC:f.forecastMinC,forecastMaxC:f.forecastMaxC,forecastHours:f.forecastHours,forecastUnit:f.forecastUnit,...Object.fromEntries(Object.keys(window.KampTrailDiscovery?.AXES||{}).map(k=>['observed_'+k,f['observed_'+k]||''])),observed_carrier:f.observed_carrier||'',observed_signal:f.observed_signal||'',observed_radio:f.observed_radio||''}));}catch{}
+    try{localStorage.setItem('kt_filters_mvp',JSON.stringify({cost:f.cost,type:f.type,rigSize:f.rigSize,amenities:f.amenities,rigLength:f.rigLength,travelLength:f.travelLength,rigIncludeUnknown:f.rigIncludeUnknown,hookups:f.hookups,minRating:f.minRating,minReviews:f.minReviews,scoreSeason:f.scoreSeason,...Object.fromEntries((window.KampTrailDiscovery?.FILTER_SCORES||Object.keys(window.KampTrailDiscovery?.SCORES||{})).map(k=>['minScore_'+k,f['minScore_'+k]||0])),observedDays:f.observedDays,elevationMin:f.elevationMin,elevationMax:f.elevationMax,elevationUnit:f.elevationUnit,forecastMinC:f.forecastMinC,forecastMaxC:f.forecastMaxC,forecastHours:f.forecastHours,forecastUnit:f.forecastUnit,...Object.fromEntries(Object.keys(window.KampTrailDiscovery?.AXES||{}).map(k=>['observed_'+k,f['observed_'+k]||''])),observed_carrier:f.observed_carrier||'',observed_signal:f.observed_signal||'',observed_radio:f.observed_radio||''}));}catch{}
     window.kamptrailFilters=f;
     window.KampTrailData?.updateFilters(f);
     if(window.KampTrailDiscovery?.active(f))window.KampTrailDiscovery.load();
@@ -57,8 +58,35 @@
     const f=window.KampTrailRigProfile?.toFilters(profile);if(!f)return false;
     Object.assign(state.filters,f);sync();apply('profile');return true;
   }
+  // 2.61.0: the one resolved rig for every fit line. The active filters when they hold a length or hookups,
+  // otherwise the saved My rig profile. Only the map's own filtering requires the filters.
+  // An equipment type chosen in Filters wins: the saved profile is used only when its type is the same, or when
+  // Filters names no type. A type chosen alone never inherits another type's saved wording (Codex, 2026-12-16).
+  function rigCriteria(filters=state.filters,profile=window.KampTrailRigProfile?.getProfile?.()){
+    const DQ=window.DataQuality,fromFilters=DQ.rigCriteria(filters);
+    if(fromFilters.siteActive)return Object.assign(fromFilters,{source:'filters'});
+    const f=profile&&window.KampTrailRigProfile?.toFilters(profile),fromProfile=f?DQ.rigCriteria(f):null;
+    const compatible=fromProfile&&(fromFilters.type==='all'||fromProfile.type===fromFilters.type);
+    return fromProfile?.siteActive&&compatible?Object.assign(fromProfile,{source:'profile'}):Object.assign(fromFilters,{source:'none'});
+  }
+  // The wording for a fit line, labelled when it comes from the saved profile and not from the filters.
+  function rigFitText(result,criteria){
+    const text=window.DataQuality.suitabilityText(result,criteria,{lengthText:rigLengthText(criteria.lengthFt)});
+    return criteria.source==='profile'?t('Based on My rig: {text}',{text}):text;
+  }
+  // One action for every surface that shows profile-based wording.
+  function applyMyRig(){const profile=window.KampTrailRigProfile?.getProfile?.();return !!profile&&applyProfile(profile);}
+  function applyMyRigButton(){
+    const b=document.createElement('button');b.type='button';b.className='kt-linkbtn kt-apply-rig';b.textContent=t('Apply My rig to filters');
+    b.onclick=()=>{applyMyRig();};return b;
+  }
+  function rigLengthText(feet){
+    if(!(feet>0))return '';
+    const metric=window.KampTrailRigProfile?.getProfile?.()?.displayUnits?.length==='m';
+    return metric?t('{length} m',{length:Number((feet*0.3048).toFixed(3))}):t('{length} ft',{length:window.DataQuality.lengthFeetLabel(feet)});
+  }
   window.KampTrailFilters={
-    version:'2.60.5',
+    version:'2.61.0',rigCriteria,rigLengthText,rigFitText,applyMyRig,applyMyRigButton,
     init(map){
       const p=document.createElement('dialog');p.id='kt-filter-panel';p.style.cssText='display:none;position:absolute;left:12px;width:300px;border-radius:10px;box-shadow:0 4px 20px #0003';
       p.setAttribute('aria-label',t("Campsite filters"));
@@ -85,7 +113,7 @@
         <label class="kt-inline"><input type="checkbox" id="f-length-unknown"> ${t("Include listings with no documented RV length")}</label>
         <fieldset class="amenity-options"><legend><strong>${t("Hookups reported")}</strong></legend>${HOOKUPS.map(([v,l])=>`<label><input type="checkbox" name="f-hookup" value="${v}"> ${l}</label>`).join('')}</fieldset>
         <p class="filter-note">${t("Rig length and hookups use Recreation.gov site details, so only those campgrounds can match. A match means at least one site reports it. Book or confirm the exact site.")}</p>
-        <label for="f-rig"><strong>${t("Source says it allows")}</strong></label><select id="f-rig">${RIGS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select><p class="filter-note" id="f-rig-note">${t("Tents and Trailers filters match only the rig types each popup reports from the listing's own sources. Sources that disagree never match.")}</p>
+        <label for="f-rig"><strong>${t("Rig type")}</strong></label><select id="f-rig">${RIGS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select><p class="filter-note" id="f-rig-note">${t("A rig type is checked against the limit Recreation.gov lists for that equipment on the same site. A campground that lists the length only for other equipment is shown apart, not as a match. Tent uses the listing's own OpenStreetMap tags.")}</p>
         <fieldset class="amenity-options"><legend><strong>${t("Amenities reported")}</strong></legend>${AMENITIES.map(([v,l])=>`<label><input type="checkbox" name="f-amenity" value="${v}"> ${l}</label>`).join('')}</fieldset>
         <p class="filter-note" id="f-amenity-scope">${t("Amenity filters use only the evidence each popup shows: the listing's own OpenStreetMap element, Forest Service site records and Recreation.gov campsite records. With a length or hookup filter on, campsite-record amenities count only if tied to the fitting campsite, which these records are not.")}</p>
         <p class="filter-note">${t("Rig and amenity filters show only listings whose source reports them. Many listings have no data, so these filters hide a lot. Unknown fees remain unknown. Confirm with the operator.")}</p></div>`;
@@ -99,6 +127,7 @@
         const forecast={forecastMinC:saved.forecastMinC??null,forecastMaxC:saved.forecastMaxC??null,forecastHours:saved.forecastHours??24,forecastUnit:saved.forecastUnit==='C'?'C':'F'};if(window.KampTrailForecast?.range(forecast).valid)Object.assign(state.filters,forecast);
         const e={elevationMin:saved.elevationMin??null,elevationMax:saved.elevationMax??null};if(DataQuality.elevationRange(e).valid)Object.assign(state.filters,e);state.filters.elevationUnit=saved.elevationUnit==='m'?'m':'ft';
         if(Number.isFinite(saved.rigLength)&&saved.rigLength>0&&saved.rigLength<=80)state.filters.rigLength=saved.rigLength;
+        if(Number.isFinite(saved.travelLength)&&saved.travelLength>0&&saved.travelLength<=200)state.filters.travelLength=saved.travelLength;
         state.filters.rigIncludeUnknown=saved.rigIncludeUnknown===true;
         if(Array.isArray(saved.hookups))state.filters.hookups=saved.hookups.filter(h=>HOOKUPS.some(([v])=>v===h));
         if(Array.isArray(saved.amenities))state.filters.amenities=saved.amenities.filter(a=>AMENITIES.some(([v])=>v===a));

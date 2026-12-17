@@ -20,8 +20,12 @@
     });
   }
 
+  // Documented fits first, then fits with a caveat, then the rest. Distance orders each group.
+  const FIT_RANK = {fits: 0, caveat: 1};
+  const fitRank = site => site.fit ? (FIT_RANK[site.fit] ?? 2) : 0;
+
   async function nearby(center, radiusMiles, filters = {}, {
-    signal, loadIndex = () => root.KampTrailData.loadSearchIndex()
+    signal, loadIndex = () => root.KampTrailData.loadSearchIndex(), siteDetails = root.KampTrailData?.getSiteDetails?.()
   } = {}) {
     if (!Array.isArray(center) || center.length !== 2 || !validLocation(...center) ||
         !Number.isFinite(radiusMiles) || radiusMiles <= 0) {
@@ -44,20 +48,16 @@
       if (!campingTypes.has(row.m.t) || Math.abs(row.lat - center[1]) > latSpan) continue;
       const miles = routes.miles(center, [row.lng, row.lat]);
       if (miles <= radiusMiles) {
-        const feature = routes.indexFeature(row);
+        const feature = routes.indexFeature(row, siteDetails);
         candidates.push({feature, miles});
       }
     }
 
-    // Use the same normalized properties and predicates as the map's cost, type and rig selectors.
-    const rigLength = +filters.rigLength > 0 ? +filters.rigLength : 0;
-    const hookups = Array.isArray(filters.hookups) ? filters.hookups : [];
-    const applied = {cost: filters.cost, type: filters.type};
-    if (rigLength) {
-      Object.assign(applied, {rigLength, hookups, rigIncludeUnknown: filters.rigIncludeUnknown === true});
-      if (filters.rigSize && filters.rigSize !== 'all') applied.rigSize = filters.rigSize;
-    }
+    // Use the same normalized properties, the same criteria and the same engine as the map, the card and route discovery.
     const DQ = root.DataQuality;
+    const rig = DQ.rigCriteria(filters);
+    const applied = {cost: filters.cost, type: filters.type, rigSize: rig.type, rigLength: rig.lengthFt, travelLength: rig.travelFt,
+      hookups: rig.hookups, rigIncludeUnknown: rig.includeUnknown};
     const features = candidates.map(item => item.feature);
     const matched = new Set(DQ.applyFilters(features, applied));
     const sites = candidates.filter(item => matched.has(item.feature)).map(({feature, miles}) => {
@@ -66,30 +66,22 @@
       const site = {id, name, miles, lng, lat, cost, type};
       // Access wording kinds from the listing's own agency record. Callers do not offer a drive time for these.
       if (feature.properties.access_kinds?.length) site.access = feature.properties.access_kinds;
-      if (rigLength) {
-        // Sites whose own record lists the length. An undocumented length never counts as a fit.
-        site.fitSites = DQ.matchingSites(feature.properties, rigLength, hookups, false);
-        // A campground with shorter documented sites and others with no length is not the same as one with no lengths.
-        // Counted among the sites that report every required hookup.
-        const gaps = DQ.siteLengthGaps(feature.properties, rigLength, hookups);
-        site.shorterSites = gaps.shorter;
-        site.unknownSites = gaps.unknown;
+      if (rig.siteActive) {
+        const result = DQ.suitability(feature.properties, rig);
+        site.fit = result.state;
+        site.fitSites = result.qualifying;
+        site.fitText = DQ.suitabilityText(result, rig, {lengthText: root.KampTrailFilters?.rigLengthText?.(rig.lengthFt)});
       }
       return site;
-    }).sort((a, b) => a.miles - b.miles || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+    }).sort((a, b) => fitRank(a) - fitRank(b) || a.miles - b.miles || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
     // Counts for on-screen notes. Kept off the enumerable list so the result still compares as a plain array of sites.
     const note = (name, value) => Object.defineProperty(sites, name, {value});
-    // Listings left out only because a site length is missing, and how many of those also list shorter sites.
-    const left = rigLength && !applied.rigIncludeUnknown
+    // Listings left out only because their evidence is unknown, and campgrounds that list the length for other equipment.
+    const left = rig.siteActive && !rig.includeUnknown
       ? DQ.applyFilters(features, {...applied, rigIncludeUnknown: true}).filter(feature => !matched.has(feature)) : [];
     note('undocumented', left.length);
-    note('undocumentedWithShorter', left.filter(feature => DQ.siteLengthGaps(feature.properties, rigLength, hookups).shorter > 0).length);
-    // Rig type and site length come from different sources. Callers explain an empty overlap and offer length alone.
-    const typed = rigLength && applied.rigSize;
-    // The preview counts documented matches only, so it reads the same whether or not unknown lengths are included.
-    note('lengthOnly', typed ? DQ.applyFilters(features, {...applied, rigSize: 'all', rigIncludeUnknown: false}).length : 0);
-    note('typedWithLength', typed ? index.sites.reduce((n, row) => n + (Array.isArray(row.m?.r) && row.m.r.length &&
-      Array.isArray(row.m.g) && row.m.g.some(sig => sig[0] > 0) ? 1 : 0), 0) : 0);
+    note('alternatives', rig.siteActive ? DQ.suitabilityAlternatives(features, applied).map(feature => ({id: feature.properties.id, name: feature.properties.name,
+      text: DQ.suitabilityText(DQ.suitability(feature.properties, rig), rig, {lengthText: root.KampTrailFilters?.rigLengthText?.(rig.lengthFt)})})) : []);
     return sites;
   }
 
