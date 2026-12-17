@@ -255,6 +255,14 @@ test('publication keeps history, refuses unrendered or mismatched sites, and rol
   assert.equal(git(remote, 'rev-parse', 'hostinger-preview^{tree}'), git(remote, 'rev-parse', `${first.commit}^{tree}`));
   assert.match(git(remote, 'log', '-1', '--format=%s', 'hostinger-preview'), /Roll back KampTrail preview to .* \(source a{40}, PR #77\)/);
   assert.throws(() => publish({remote, rollback: back.commit}), /already the live preview/);
+  write(site, 'assets/old.css', 'body{}');
+  const expanded = publish({remote, site, sha: SHA, pr: PR});
+  fs.renameSync(path.join(site, 'assets/old.css'), path.join(site, 'assets/new.css'));
+  const missing = /missing previous path "assets\/old\.css"/;
+  assert.throws(() => publish({remote, site, sha: SHA, pr: PR}), missing);
+  assert.throws(() => publish({remote, rollback: first.commit}), missing);
+  assert.throws(() => publish({remote, rollback: boot.commit, dryRun: true}), /missing previous path/);
+  assert.equal(git(remote, 'rev-parse', 'hostinger-preview'), expanded.commit);
   const stray = git(remote, 'commit-tree', git(remote, 'rev-parse', `${first.commit}^{tree}`), '-m', 'not on the branch');
   assert.throws(() => publish({remote, rollback: stray}), /not an earlier release/);
 });
