@@ -60,12 +60,25 @@
   }
   // 2.61.0: the one resolved rig for every fit line. The active filters when they hold a length or hookups,
   // otherwise the saved My rig profile. Only the map's own filtering requires the filters.
-  function rigCriteria(){
-    const DQ=window.DataQuality,fromFilters=DQ.rigCriteria(state.filters);
+  // An equipment type chosen in Filters wins: the saved profile is used only when its type is the same, or when
+  // Filters names no type. A type chosen alone never inherits another type's saved wording (Codex, 2026-12-16).
+  function rigCriteria(filters=state.filters,profile=window.KampTrailRigProfile?.getProfile?.()){
+    const DQ=window.DataQuality,fromFilters=DQ.rigCriteria(filters);
     if(fromFilters.siteActive)return Object.assign(fromFilters,{source:'filters'});
-    const profile=window.KampTrailRigProfile?.getProfile?.(),f=profile&&window.KampTrailRigProfile.toFilters(profile);
-    const fromProfile=f?DQ.rigCriteria(f):null;
-    return fromProfile?.siteActive?Object.assign(fromProfile,{source:'profile'}):Object.assign(fromFilters,{source:'none'});
+    const f=profile&&window.KampTrailRigProfile?.toFilters(profile),fromProfile=f?DQ.rigCriteria(f):null;
+    const compatible=fromProfile&&(fromFilters.type==='all'||fromProfile.type===fromFilters.type);
+    return fromProfile?.siteActive&&compatible?Object.assign(fromProfile,{source:'profile'}):Object.assign(fromFilters,{source:'none'});
+  }
+  // The wording for a fit line, labelled when it comes from the saved profile and not from the filters.
+  function rigFitText(result,criteria){
+    const text=window.DataQuality.suitabilityText(result,criteria,{lengthText:rigLengthText(criteria.lengthFt)});
+    return criteria.source==='profile'?t('Based on My rig: {text}',{text}):text;
+  }
+  // One action for every surface that shows profile-based wording.
+  function applyMyRig(){const profile=window.KampTrailRigProfile?.getProfile?.();return !!profile&&applyProfile(profile);}
+  function applyMyRigButton(){
+    const b=document.createElement('button');b.type='button';b.className='kt-linkbtn kt-apply-rig';b.textContent=t('Apply My rig to filters');
+    b.onclick=()=>{applyMyRig();};return b;
   }
   function rigLengthText(feet){
     if(!(feet>0))return '';
@@ -73,7 +86,7 @@
     return metric?t('{length} m',{length:Number((feet*0.3048).toFixed(3))}):t('{length} ft',{length:window.DataQuality.lengthFeetLabel(feet)});
   }
   window.KampTrailFilters={
-    version:'2.61.0',rigCriteria,rigLengthText,
+    version:'2.61.0',rigCriteria,rigLengthText,rigFitText,applyMyRig,applyMyRigButton,
     init(map){
       const p=document.createElement('dialog');p.id='kt-filter-panel';p.style.cssText='display:none;position:absolute;left:12px;width:300px;border-radius:10px;box-shadow:0 4px 20px #0003';
       p.setAttribute('aria-label',t("Campsite filters"));

@@ -188,3 +188,19 @@ test('no other file computes a rig fit', () => {
   const dq = fs.readFileSync(path.join(root, 'data-quality.js'), 'utf8');
   assert.ok(!/function matchingSites|function siteLengthGaps/.test(dq));
 });
+
+// Codex review of #250 (2026-12-16): the rig alone over a combined limit is excluded, even with no travel length.
+test('a rig longer than a combined limit is excluded without a travel length', () => {
+  const combined = {combined: true};
+  // Vehicle maximum 32 ft including the tow vehicle, a 35 ft fifth wheel, no travel length saved.
+  assert.equal(run(camp([site(1, {fifth_wheel: 40}, {veh: 32})], combined), FW35).state, 'no');
+  // A reviewed combined cap shorter than the rig alone.
+  assert.equal(run(camp([site(1, {fifth_wheel: 40}, {veh: 60})], {cap: 30, combined: true}), FW35).state, 'no');
+  // The rig fits under the limit alone, and the travel length is unknown: verify, never a clean fit.
+  const verify = run(camp([site(1, {fifth_wheel: 40}, {veh: 45})], combined), FW35);
+  assert.deepEqual([verify.state, verify.notes.includes('verify_combined')], ['caveat', true]);
+  assert.equal(run(camp([site(1, {fifth_wheel: 40}, {veh: 45})], {cap: 45, combined: true}), FW35).state, 'caveat');
+  // With the travel length known, it decides.
+  assert.equal(run(camp([site(1, {fifth_wheel: 40}, {veh: 45})], combined), {...FW35, travelLength: 50}).state, 'no');
+  assert.equal(run(camp([site(1, {fifth_wheel: 40}, {veh: 60})], combined), {...FW35, travelLength: 55}).state, 'fits');
+});
