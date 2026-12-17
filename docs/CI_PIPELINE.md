@@ -53,6 +53,11 @@ Unchanged: the refresh triggers, the FCC adoption hold, one release at a time (`
 
 Anything else deploys in full: scripts (acceptance scripts included), data, workflows, configuration, application files, and docs JSON that builders read (identity decisions, tourism ledgers, proofs). So does anything uncertain: no `hostinger` branch, a missing or unreadable `release.json`, a record with no valid commit, a commit not in the repository's history, a live release that is not an ancestor of the push, no change since the live release, a refresh release or a manual release. The FCC adoption hold still compares the push with the previous main commit and still comes first. Renames list both paths. Pull requests always run the full suite, so required checks are unchanged.
 
+### FCC adoption
+A push that changes `.github/fcc-conus48-adoption.json` is held. The adoption workflow (`Refresh lower 48 FCC mobile coverage`) checks the request, publishes the qualified data to the `fcc-mobile-data` branch, and its completion triggers the release. No other workflow publishes, adopts or rolls back FCC data.
+
+A later push cannot bypass an outstanding adoption, whether it is pending or failed. The request file is outside the documentation allowlist, and the comparison is with the live release, so a later documentation push deploys in full. Every release build packages FCC coverage only from the verified data branch, with `--require-contiguous`. The request on `main` never reaches a package, so a release made while an adoption is outstanding ships the last adopted generation. Tests: `test_an_outstanding_fcc_adoption_is_not_bypassed_by_later_pushes` and `test_the_fcc_adoption_workflow_alone_publishes_fcc_data_and_its_completion_releases` (`scripts/tests/test_workflow_safety.py`), and `test_an_outstanding_adoption_request_never_reaches_a_release_package` (`scripts/tests/test_fcc_packed_publication.py`).
+
 ### Dry runs
 Any run whose ref is not main is a dry run, whatever was asked. A dispatch on main can ask for one. A dry run does every step, builds the release commit and stops before the push. Dry runs have their own concurrency group, so they never displace or delay a real release. Only a dry run honours the `sha` and `compare_from` inputs. `compare_from` stands in for the live release as the documentation baseline.
 

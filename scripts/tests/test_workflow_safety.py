@@ -623,6 +623,46 @@ class ReleasePinStepTests(unittest.TestCase):
     def test_a_new_fcc_adoption_waits_for_its_own_workflow(self):
         self.assertEqual(self.pin('push', sha=self.fcc, before=self.code)['deploy'], 'false')
 
+    def test_an_outstanding_fcc_adoption_is_not_bypassed_by_later_pushes(self):
+        # The adoption push is held for the FCC workflow, which qualifies the data and then triggers the release.
+        # While that adoption is pending, or after it failed, a later push cannot treat the request as
+        # documentation and skip validation: the request file is outside the allowlist and the comparison is
+        # with the live release. The release it makes packages only the verified FCC data branch
+        # (test_an_outstanding_adoption_request_never_reaches_a_release_package).
+        self.run_cmd('git', 'checkout', '-q', '--detach', self.fcc)
+        live = self.fcc
+        self.publish(live)
+        request = self.change('.github/fcc-conus48-adoption.json', '{"release": "pending"}', 'request adoption')
+        self.assertEqual(self.pin('push', sha=request, before=live)['deploy'], 'false')
+        docs = self.change('docs/AFTER.md', 'later docs', 'docs after the request')
+        self.assertEqual(self.pin('push', sha=docs, before=request), {'sha': docs, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
+        app = self.change('app.js', 'later application', 'application after the request')
+        self.assertEqual(self.pin('push', sha=app, before=docs), {'sha': app, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
+        # A push that changes the request again is held again, whatever else it carries.
+        again = self.change('.github/fcc-conus48-adoption.json', '{"release": "retry"}', 'retry adoption')
+        self.assertEqual(self.pin('push', sha=again, before=app)['deploy'], 'false')
+
+    def test_the_fcc_adoption_workflow_alone_publishes_fcc_data_and_its_completion_releases(self):
+        workflows = {path.name: path.read_text() for path in WORKFLOWS.glob('*.yml')}
+        fcc = yaml.safe_load(workflows['refresh-fcc-packed.yml'])
+        release = yaml.safe_load(workflows['publish-hostinger.yml'])
+        # Its completion is one of the release triggers, and a refresh release always deploys in full.
+        self.assertIn(fcc['name'], release[True]['workflow_run']['workflows'])
+        # It publishes only after its own qualification or adoption check succeeded.
+        self.assertIn("needs.aggregate.result == 'success' || needs.adoption.result == 'success'", fcc['jobs']['publish']['if'])
+        self.assertTrue(any('publish-packed' in (step.get('run') or '') for step in fcc['jobs']['publish']['steps']))
+        # No other workflow publishes, adopts or rolls back FCC data.
+        for name, text in workflows.items():
+            if name != 'refresh-fcc-packed.yml':
+                for command in ('publish-packed', 'fcc_packed_refresh.py adopt', 'rollback-packed'):
+                    self.assertNotIn(command, text, name)
+        # The site release reads the adoption request only to hold the push that changes it, and packages FCC
+        # coverage only from the verified data branch.
+        text = workflows['publish-hostinger.yml']
+        self.assertEqual(text.count('fcc-conus48-adoption.json'), 1)
+        build = '\n'.join(step.get('run') or '' for step in release['jobs']['build']['steps'])
+        self.assertIn('scripts/publish_fcc_tiles.py package dist/kamptrail/data/fcc-coverage --require-contiguous', build)
+
     def test_a_refresh_release_takes_mains_head_and_is_never_docs_only(self):
         self.assertEqual(self.pin('workflow_run', sha=self.base), {'sha': self.fcc, 'deploy': 'true', 'docs_only': 'false', 'dry_run': 'false'})
 
