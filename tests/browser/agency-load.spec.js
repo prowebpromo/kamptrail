@@ -26,6 +26,7 @@ for(const [name,options] of Object.entries(VIEWPORTS)){
       await context.route('**/api/**',r=>r.fulfill({status:404,body:'{}'}));
     });
 
+    test('CI DEMONSTRATION ONLY: this branch fails one group on purpose', () => { expect(1).toBe(2); });
     test('a missing agency index is named, other listings stay, and Retry restores the agency listings',async({page})=>{
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
       await page.route('**/data/campsites/agency/index.json*',r=>r.fulfill({status:404,body:'not found'}));
