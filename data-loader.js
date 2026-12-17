@@ -437,9 +437,9 @@
     }else parts.push(t("Campsite details are unavailable. Reconnect to update."));
     // The same engine and the same words as the list, Trail-first and route discovery.
     const F=window.KampTrailFilters,rig=F?.rigCriteria?F.rigCriteria():DataQuality.rigCriteria(window.kamptrailFilters||{});
-    const fit=rig.siteActive?DataQuality.suitabilityText(DataQuality.suitability(p,rig),rig,{lengthText:F?.rigLengthText?.(rig.lengthFt)}):'';
+    const fit=rig.siteActive?(F?.rigFitText?F.rigFitText(DataQuality.suitability(p,rig),rig):DataQuality.suitabilityText(DataQuality.suitability(p,rig),rig)):'';
     const h=p.hookups||{},hk=[['electric','electric'],['water','water'],['sewer','sewer']].filter(([k])=>h[k]>0).map(([k,l])=>t("{0} at {1}", {"0":(uiLabel('hookup',l)),"1":(h[k])}));
-    return `<div><strong>${t("RV sites (Recreation.gov):")}</strong> ${esc(parts.join(' · '))}</div>${fit?`<div class="kt-rig-fit"><strong>${t("For your rig:")}</strong> ${esc(fit)}</div>`:''}${hk.length?`<div><strong>${t("Hookups reported:")}</strong> ${esc(hk.join(', '))}${t(' sites')}</div>`:''}`;
+    return `<div><strong>${t("RV sites (Recreation.gov):")}</strong> ${esc(parts.join(' · '))}</div>${fit?`<div class="kt-rig-fit"><strong>${t("For your rig:")}</strong> ${esc(fit)}${rig.source==='profile'?` <button type="button" class="kt-linkbtn kt-apply-rig" data-kt-action="apply-rig">${t('Apply My rig to filters')}</button>`:''}</div>`:''}${hk.length?`<div><strong>${t("Hookups reported:")}</strong> ${esc(hk.join(', '))}${t(' sites')}</div>`:''}`;
   }
   function ridbAmenitiesText(p){
     const data=p.ridb_amenity_evidence;
@@ -914,6 +914,7 @@
     if(action){
       const id=action.dataset.siteid,kind=action.dataset.ktAction;
       if(kind==='trip'){api.addToTrip(id);return;}
+      if(kind==='apply-rig'){window.KampTrailFilters?.applyMyRig?.();return;}
       const site=api.getCampsiteById(id);if(!site)return;
       const [lng,lat]=site.geometry.coordinates;
       if(kind==='copycoords'){const text=`${lat.toFixed(5)}, ${lng.toFixed(5)}`,status=action.parentElement?.querySelector('.kt-copy-status');

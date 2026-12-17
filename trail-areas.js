@@ -188,7 +188,10 @@
     const rigFit = check('', 'kt-trail-area-rig');
     const rigUnknown = check(t('Include listings with no documented RV length'), 'kt-trail-area-rig-unknown');
     const rigAlso = element('p', 'kt-trail-area-rig-also');
-    rigBox.append(rigFit.label, rigUnknown.label, rigAlso);
+    // Shown when the rig comes from the saved profile and not from Filters (2.61.0).
+    const rigSourceNote = element('p', 'kt-trail-area-rig-source');
+    rigSourceNote.append(element('span', '', t('Based on My rig. The map is not filtered by it.')), ' ', global.KampTrailFilters?.applyMyRigButton?.() || '');
+    rigBox.append(rigFit.label, rigUnknown.label, rigAlso, rigSourceNote);
     rigBox.hidden = true;
     let rig = null;
     // 2.61.0: the one resolved rig every surface reads (KampTrailFilters.rigCriteria): the active filters when they
@@ -217,6 +220,7 @@
       const also = rig.hookups.map(name => t({electric:'Electric', water:'Water', sewer:'Sewer'}[name] || name));
       rigAlso.textContent = on && also.length ? t('Also required from your rig settings: {list}.', {list:also.join(', ')}) : '';
       rigAlso.hidden = !rigAlso.textContent;
+      rigSourceNote.hidden = rig.source !== 'profile';
       return change;
     }
     const rigTip = element('div', 'kt-trail-area-rig-tip');

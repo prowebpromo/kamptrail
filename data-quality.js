@@ -1215,12 +1215,20 @@
     if (limits.cap) {
       const siteMax = own > 0 ? own : Math.max(0, ...eq);
       if (siteMax > limits.cap) notes.add('site_exceeds_cap');
-      const compared = limits.combined ? c.travelFt : c.lengthFt;
-      if (need && limits.combined && !c.travelFt) caveats.push('verify_combined');
+      // With a combined rule the cap covers rig and tow vehicle together. The rig alone over the cap is excluded
+      // even when the travel length is missing; otherwise a missing travel length needs verification.
+      const compared = limits.combined ? (c.travelFt || 0) : c.lengthFt;
+      if (need && lengthMm(c.lengthFt) > lengthMm(limits.cap)) { no = true; notes.add('cap_excludes'); }
       else if (compared && lengthMm(compared) > lengthMm(limits.cap)) { no = true; notes.add('cap_excludes'); }
+      else if (need && limits.combined && !c.travelFt) caveats.push('verify_combined');
     }
     if (need && veh > 0) {
-      if (limits.combined) { if (c.travelFt) { if (lengthMm(c.travelFt) > lengthMm(veh)) no = true; } else caveats.push('verify_combined'); }
+      if (limits.combined) {
+        // The vehicle maximum includes the tow vehicle. The rig alone over it is excluded, travel length or not.
+        if (need > lengthMm(veh)) no = true;
+        else if (c.travelFt) { if (lengthMm(c.travelFt) > lengthMm(veh)) no = true; }
+        else caveats.push('verify_combined');
+      }
       else if (lengthMm(veh) < need) { conflict = true; notes.add('vehicle_shorter'); }
     }
     if (need && drv > 0) {
