@@ -106,6 +106,22 @@ Walk-in camping follows the no-route rule. A `map_point` base cannot be an origi
 - Climb: the agency figure when stated. Otherwise an "Estimate" button runs `trail-elevation.js` on that hike's own geometry. The result reads "about N ft, estimate from N samples N ft apart" and never a difficulty.
 - Below 760 px the table becomes one card per hike, with base and backup times on two lines.
 
+## 6a. Parking destinations and the day-trip vehicle (owner and Codex decision 2026-12-17)
+
+A hike's drive destination is its parking area, not the trail start. Parking areas are reviewed ledger records of their own, linked to the hikes that use them.
+
+- Parking record: id, name, operator, point (agency source only, never invented), restrictions with quoted source, and the hikes it serves. A hike with no verified parking point gets no drive time and no comparison slot.
+- Shared parking: one route per campground to each parking area. When two hikes share a lot (Cathedral Lake and Mount Tallac at the Mount Tallac trailhead), the drive time is calculated once and shown on both rows, with the same calculation id. The table request carries each parking point once.
+- Walking access: when an agency source confirms a hike starts in or is reached on foot from the campground (Moraine Trail from Fallen Leaf, if confirmed), the row reads "Walk from camp" with the stated distance, and no drive time is requested.
+- Restrictions are kept in two separate groups. Campground approach: what the full rig must pass to reach the campground. Beyond the campground: what the excursion vehicle meets on the way to and at the parking area. Neither group changes campground suitability.
+- No blanket legal limit is coded for a highway (for example CA-89) without an authoritative legal source. Advisories are shown as advisories, with their source.
+
+My rig gains an optional day-trip vehicle: type (tow vehicle, car, pickup, van, other) and length. It describes the unhitched vehicle a fifth-wheel camper drives from camp, apart from the complete fifth-wheel combination used for campground fit.
+- Parking compatibility compares the parking restriction with the day-trip vehicle. Vikingsholm's lot (18 ft maximum, no trailers, independently verified by Codex) shows "Fits your day-trip vehicle" only when its stated length is 18 ft or less. Longer reads "Too long for this lot".
+- An unknown day-trip vehicle never gets an unconditional fit. The row reads "Parking limit 18 ft, no trailers. Add your day-trip vehicle in My rig to check." The drive time is still shown.
+- Trailer prohibitions apply to the day-trip vehicle, which is unhitched by definition. They are shown, never silently satisfied.
+- The day-trip vehicle is stored in the rig profile (schema bump with migration, existing profiles unchanged until edited) and never alters the fit engine's criteria.
+
 ## 7. Offline and phone
 
 - `hikes.json` is a static file in the service worker cache, versioned by generation. A cached page with an old generation shows hikes as "unavailable" until the new file loads, as the 2.61.0 site evidence does.
@@ -126,9 +142,10 @@ Suitability rules do not change to make a pilot pass. Engine results below are f
 
 1. Gunnison, 35 ft fifth wheel: honest zero. Within 50 miles of Gunnison no campground documents a 35 ft fifth-wheel site. Elk Creek (`ridb:234053`) lists 35 ft only for other equipment. Lake Fork (`ridb:234054`) has conflicting evidence. The comparison shows zero bases, names the other-equipment and conflicting groups, never counts unknowns, and offers no base it cannot support. Hikes can still be discovered, labelled as having no qualifying base for this rig.
 2. Gunnison, 30 ft travel trailer: base-and-backup comparison of five hikes. Engine candidates: Elk Creek (45 qualifying sites, note: some driveways shorter than the listed vehicle length), Lake Fork (68, note: some driveways shorter than the rig), One Mile (18, no notes). Five hikes with reviewed trailheads and agency lengths, drive times from both bases in two table requests.
-3. A verified market with two qualifying individual campgrounds for a 35 ft fifth wheel: the full MVP. Engine candidates: Lake Tahoe South, Fallen Leaf (`ridb:232769`, 51 sites) with Nevada Beach (`ridb:232768`, 6) or William Kent (`ridb:232874`, 16); Yosemite, Lower Pines (`ridb:232450`, 6) with Wawona (`ridb:232446`, 5). Group sites never count. The market is chosen after site-level verification.
+3. South Lake Tahoe, 35 ft fifth wheel, no required hookups: the primary MVP demonstration (approved 2026-12-17). Fallen Leaf (`ridb:232769`, 51 documented sites) base, Nevada Beach (`ridb:232768`, 6) backup, William Kent (`ridb:232874`, 16) alternative. Counts reproduced independently by Codex. Five hikes, agency distance types kept: Moraine Trail 1.1 mi loop, Cascade Falls 2 mi round trip, Vikingsholm 2 mi round trip, Cathedral Lake 2.5 mi one way, Mount Tallac 5 mi one way. Each needs a verified parking destination before its ledger entry is published. No elevation figure is published without an agency source. Acceptance: Moraine shown as walk from camp where confirmed, Cathedral Lake and Mount Tallac share one route per campground, Vikingsholm checked against the day-trip vehicle (18 ft, no trailers), an unknown day-trip vehicle gets no unconditional parking fit. Eagle Falls and Angora Lakes stay for a later round, pending route identity and distance evidence.
+4. Zion supplemental validation: Watchman (`ridb:232445`, 92 candidates) and South (`ridb:272266`, 83). Campground suitability stays independent of highway access and seasonal shuttle rules. Access modes are modelled separately: drive, shuttle only (no drive time during the shuttle period), walking, seasonal vehicle, high clearance, unverified.
 
-Moab stays the trailhead and hiking evidence pilot. No Moab campground documents a 35 ft fifth-wheel site, so Moab joins scenario 1's honest-zero behavior for that rig. PIN-38 Onion Creek stays `disputed`, with zero routing requests to it.
+Moab stays the trailhead and hiking evidence pilot. No Moab campground, public or private, has published evidence of a 35 ft fifth-wheel fit, so Moab joins scenario 1's honest-zero behavior for that rig. The strict rule stays. PIN-38 Onion Creek stays `disputed`, with zero routing requests to it.
 
 All scenarios, at 1280x900 and 390x844: every hike shows name, trailhead, length with kind, climb or estimate, and source. Two table requests per comparison. Changing the backup discards the old column. Offline replay shows cached times with dates.
 
@@ -146,6 +163,13 @@ Each fails on main before any code.
 - Climb estimate uses only that hike's geometry and never shows a difficulty.
 - Phone layout: cards, no horizontal scroll, 44 px targets.
 - Old generation reads "unavailable".
+
+- Parking: a hike without a verified parking point gets no drive time. Two hikes sharing one lot produce one destination in the table request and identical times with one calculation id.
+- Walk from camp: Moraine Trail from Fallen Leaf shows the stated walk and sends no request.
+- Day-trip vehicle: Vikingsholm (18 ft, no trailers) with no vehicle set, with a 17 ft car, with an 18 ft vehicle and with a 20 ft pickup. Only the 17 and 18 ft cases read as fitting. The unknown case is conditional, never a fit.
+- Profile migration: a saved schema 2 rig profile loads unchanged, the day-trip vehicle is optional, and campground fit results are identical with and without it.
+- Restriction groups: a beyond-campground restriction never changes campground suitability, and a campground approach restriction is never shown as a parking limit.
+- Zion: a shuttle-only trailhead inside the shuttle period sends no request and says so. Outside it, it is a normal destination.
 
 ## 11. Decisions requested from the owner
 
