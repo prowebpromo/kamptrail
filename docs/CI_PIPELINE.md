@@ -28,7 +28,7 @@ The one validation suite. Pull requests run it. The release workflow and the dat
 
 Nothing was disabled, relaxed or retried. `retries: 0` and `workers: 1` are unchanged. `playwright.config.js` now matches `*.spec.js`, the same 431 tests as the former explicit list, so a new spec file cannot be left out. A file never splits across groups, so each file keeps its own test order.
 
-Balancing reads `tests/browser/durations.json` (seconds per file, averaged over the runs above). A file with no history counts as the median. Each verified run uploads `browser-durations` with fresh numbers. Copy it over the history file when the groups drift.
+Balancing reads `tests/browser/durations.json` (seconds per file, from the verified run 49961917111 on this PR). The first history, averaged from the older runs above, left one group 45 percent heavy: `identity-merges.spec.js` grew from 17 to 70 seconds with 2.60.5 and `map-usability.spec.js` from 154 to 200 with #249. A file with no history counts as the median. Each verified run uploads `browser-durations` with fresh numbers. Copy it over the history file when the groups drift.
 
 ### Publish Hostinger release (`.github/workflows/publish-hostinger.yml`)
 
