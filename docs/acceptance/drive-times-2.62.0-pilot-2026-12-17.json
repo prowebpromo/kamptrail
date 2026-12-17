@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-17T17:03:54.646Z",
+ "checked_at": "2026-12-17T17:30:29.633Z",
  "provider": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
  "table_requests": 5,
  "route_requests": 0,
@@ -18,7 +18,7 @@
       -106.7591667,
       38.7272222
      ],
-     "calculation": "from|listed_point|-106.75917,38.72722|e7412db7ab6e3442|1797526993763",
+     "calculation": "from|listed_point|-106.75917,38.72722|db97dfaca70afefe|1797528588717",
      "results": [
       {
        "name": "Summerville",
@@ -77,7 +77,7 @@
       -106.758368,
       38.730266
      ],
-     "calculation": "from|listed_point|-106.75837,38.73027|e7412db7ab6e3442|1797526994841",
+     "calculation": "from|listed_point|-106.75837,38.73027|db97dfaca70afefe|1797528589365",
      "results": [
       {
        "name": "Summerville",
@@ -202,7 +202,7 @@
       -109.42353,
       38.478029
      ],
-     "calculation": "from|listed_point|-109.42353,38.47803|e7412db7ab6e3442|1797527015098",
+     "calculation": "from|listed_point|-109.42353,38.47803|db97dfaca70afefe|1797528610247",
      "results": [
       {
        "name": "Tukuhnikivatz Spring Trailhead",
@@ -261,7 +261,7 @@
       -109.5578194,
       38.6096694
      ],
-     "calculation": "from|listed_point|-109.55782,38.60967|e7412db7ab6e3442|1797527024444",
+     "calculation": "from|listed_point|-109.55782,38.60967|db97dfaca70afefe|1797528619382",
      "results": [
       {
        "name": "Fisher Towers Hiking Trail",
