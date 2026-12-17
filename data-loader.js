@@ -242,6 +242,27 @@
     } else scheduleIdentityRetry();
     return !!identity;
   }
+  // 2.62.0: the reviewed destination ledger. Until it loads nothing is routed (DataQuality.destination is
+  // "unchecked"), so a place under review is never routed by accident. Retried like the identity hosts.
+  let destinationsTask=null,destinationsTimer=null;
+  async function loadDestinations(){
+    try{
+      const data=await fetchJSON('data/campsites/destinations.json');
+      if(!DataQuality.setDestinationLedger(data))throw new Error('Invalid destination ledger');
+      clearTimeout(destinationsTimer);
+      window.dispatchEvent?.(new CustomEvent('kamptrail:destinations',{detail:{generation:DataQuality.destinationGeneration()}}));
+      return true;
+    }catch(err){
+      console.warn('Destination review list unavailable; routing waits until it loads.',err.message);
+      clearTimeout(destinationsTimer);destinationsTimer=setTimeout(()=>ensureDestinations(true),30000);destinationsTimer?.unref?.();
+      return false;
+    }finally{destinationsTask=null;}
+  }
+  function ensureDestinations(force=false){
+    if(DataQuality.destinationGeneration()&&!force)return Promise.resolve(true);
+    return destinationsTask||(destinationsTask=loadDestinations());
+  }
+  window.addEventListener?.('online',()=>{if(!DataQuality.destinationGeneration())ensureDestinations(true);});
   function ensureIdentity(force=false){
     if(identity)return Promise.resolve(true);
     if(!identityTask&&(force||Date.now()-identityTried>=15000))identityTask=loadIdentityHosts();
@@ -371,6 +392,7 @@
   async function loadState(code,{retry=false}={}) {
     if(!STATE_BOUNDS[code])return;
     ensureIdentity(retry);
+    ensureDestinations();
     if(state.loadedStates.has(code))return loadElevation(code,retry);
     if(state.loading.has(code))return state.loading.get(code);
     const last=state.failed.get(code);
@@ -813,6 +835,8 @@
     getHistoricalById:id=>historyIds.get(String(id)),
     async retryHistory(){catalogueGeneration++;resolvedRedirects.clear();history=null;historyTask=null;indexTask=null;historyDigest=null;historyIds=new Map();state.historyMismatch=false;state.index=null;state.searchIndexPromise=null;identity=null;identityTask=null;stateInputs.clear();mergedRaw.clear();agencyRaw.clear();agencyFailed.clear();state.agencyStates=new Set();state.agencyCounts={};state.agencyIndex='pending';delete state.agencyIndexError;state.agencyRetry=null;state.loading.clear();state.loadedStates.clear();state.failed.clear();state.allCampsites=[];updateMarkers();await ensureAdmission();await loadAgencyIndex();state.historyStatus='ready';ensureIdentity(true);await onView();notify();return api.getLoadStatus();},
     getIdentityStatus:()=>({hosts:identity?'published':'fallback',shown:shownIds.size}),
+    getDestinationStatus:()=>({ledger:DataQuality.destinationGeneration()?'loaded':'pending',generation:DataQuality.destinationGeneration()}),
+    ensureDestinations,
     // Retry the published host file now (also retried every 30 s, on reconnect and on state loads).
     async retryIdentity(){if(identityTask)await identityTask;return ensureIdentity(true);},
     getLoadedStates:()=>[...state.loadedStates],
