@@ -87,14 +87,14 @@ jobs:
               echo 'The verified FCC adoption workflow will trigger this deployment.' >> "$GITHUB_STEP_SUMMARY"
             fi
             node scripts/ci/classify-change.js "$before" "$sha" | tee classify.txt
-            grep -qx 'docs_only=true' classify.txt && docs_only=true
+            if grep -qx 'docs_only=true' classify.txt; then docs_only=true; fi
           fi
           {
             echo "sha=$sha"; echo "deploy=$deploy"; echo "docs_only=$docs_only"; echo "dry_run=$dry"
           } >> "$GITHUB_OUTPUT"
           {
             echo "Commit: \`$sha\`"; echo "Deploy: $deploy. Documentation only: $docs_only. Dry run: $dry."
-            [ -f classify.txt ] && sed -n 's/^reason=/Classification: /p' classify.txt
+            if [ -f classify.txt ]; then sed -n 's/^reason=/Classification: /p' classify.txt; fi
           } >> "$GITHUB_STEP_SUMMARY"
 
   # Documentation-only change: nothing reaches the production package. Check the docs and stop.
