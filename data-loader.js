@@ -351,7 +351,7 @@
     return state.agencyRetry;
   }
   async function loadSiteDetails() {
-    try{const data=await fetchJSON('data/campsites/ridb-sites.json');if(data&&typeof data.facilities==='object')state.siteDetails=data.facilities;}
+    try{const data=await fetchJSON('data/campsites/ridb-sites.json');if(data&&typeof data.facilities==='object'){const gen=data.evidence===3&&typeof data.generation==='string'?data.generation:null;if(gen)for(const rec of Object.values(data.facilities))if(rec&&typeof rec==='object')rec._gen=gen;state.siteDetails=data.facilities;DataQuality.setSiteEvidenceGeneration(gen);}}
     catch(err){console.warn('Campsite RV details unavailable; listings still load.',err.message);}
   }
   async function loadAmenityDetails(){
@@ -428,15 +428,18 @@
   }
   function rvText(p) {
     if(!p.site_count)return '';
-    const parts=[];
-    const rig=+(window.kamptrailFilters?.rigLength||0);
-    if(p.rv_sites)parts.push(t("{0} of {1} sites allow RVs or trailers", {"0":(p.rv_sites),"1":(p.site_count)}));
-    else parts.push(t("{0} sites listed, none list RV or trailer use", {"0":(p.site_count)}));
-    if(p.rv_max_length)parts.push(t("longest reported {0} ft", {"0":(p.rv_max_length)}));
-    const hooks=(window.kamptrailFilters?.hookups)||[];
-    if(rig>0||hooks.length){const n=DataQuality.matchingSites(p,rig,hooks,false);parts.push(t("{0} {1} {2} on the same site", {"0":(n),"1":(n===1?t("site lists"):t("sites list")),"2":([rig>0?t('{0} ft or more',{'0':DataQuality.lengthFeetLabel(rig)}):'',hooks.length?t('{types} hookups',{types:hooks.map(value=>uiLabel('hookup',value)).join(' + ')}):''].filter(Boolean).join(t(" with ")))}));}
+    const parts=[],sum=DataQuality.siteSummary(p);
+    if(sum){
+      parts.push(sum.rv?t(sum.rv===1?"{0} RV site listed":"{0} RV sites listed",{"0":sum.rv}):t("{0} sites listed, none list RV or trailer use",{"0":p.site_count}));
+      if(sum.longest)parts.push(t("longest reported {0} ft",{"0":sum.longest}));
+      if(sum.roleUnknown)parts.push(t("{0} more rows not confirmed as campsites",{"0":sum.roleUnknown}));
+      if(sum.group)parts.push(t("{0} group sites",{"0":sum.group}));
+    }else parts.push(t("Campsite details are unavailable. Reconnect to update."));
+    // The same engine and the same words as the list, Trail-first and route discovery.
+    const F=window.KampTrailFilters,rig=F?.rigCriteria?F.rigCriteria():DataQuality.rigCriteria(window.kamptrailFilters||{});
+    const fit=rig.siteActive?(F?.rigFitText?F.rigFitText(DataQuality.suitability(p,rig),rig):DataQuality.suitabilityText(DataQuality.suitability(p,rig),rig)):'';
     const h=p.hookups||{},hk=[['electric','electric'],['water','water'],['sewer','sewer']].filter(([k])=>h[k]>0).map(([k,l])=>t("{0} at {1}", {"0":(uiLabel('hookup',l)),"1":(h[k])}));
-    return `<div><strong>${t("RV sites (Recreation.gov):")}</strong> ${esc(parts.join(' · '))}</div>${hk.length?`<div><strong>${t("Hookups reported:")}</strong> ${esc(hk.join(', '))}${t(' sites')}</div>`:''}`;
+    return `<div><strong>${t("RV sites (Recreation.gov):")}</strong> ${esc(parts.join(' · '))}</div>${fit?`<div class="kt-rig-fit"><strong>${t("For your rig:")}</strong> ${esc(fit)}${rig.source==='profile'?` <button type="button" class="kt-linkbtn kt-apply-rig" data-kt-action="apply-rig">${t('Apply My rig to filters')}</button>`:''}</div>`:''}${hk.length?`<div><strong>${t("Hookups reported:")}</strong> ${esc(hk.join(', '))}${t(' sites')}</div>`:''}`;
   }
   function ridbAmenitiesText(p){
     const data=p.ridb_amenity_evidence;
@@ -733,7 +736,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.60.5',
+    version:'2.61.0',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
@@ -775,6 +778,7 @@
     getCurrentFilters:()=>window.kamptrailFilters || defaults(),
     updateFilters(filters){window.kamptrailFilters={...defaults(),...filters};updateMarkers();requestForecast();},
     getAllCampsites:()=>state.allCampsites,
+    getSiteDetails:()=>state.siteDetails||null,
     // Any id ever published (canonical or legacy) finds its listing, also while only some of its states are loaded.
     // Every published id of one listing: its index id first, then its legacy ids.
     identityIds(id){const key=String(id);if(historyIds.has(key))return [key];const host=api.publishedId(key);return [...new Set([host,...(identity?.aliases[host]||[]),...(identity?.savedAliases.get(host)||[]),key])].filter(alias=>!historyIds.has(alias));},
@@ -910,6 +914,7 @@
     if(action){
       const id=action.dataset.siteid,kind=action.dataset.ktAction;
       if(kind==='trip'){api.addToTrip(id);return;}
+      if(kind==='apply-rig'){window.KampTrailFilters?.applyMyRig?.();return;}
       const site=api.getCampsiteById(id);if(!site)return;
       const [lng,lat]=site.geometry.coordinates;
       if(kind==='copycoords'){const text=`${lat.toFixed(5)}, ${lng.toFixed(5)}`,status=action.parentElement?.querySelector('.kt-copy-status');
