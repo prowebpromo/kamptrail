@@ -86,3 +86,36 @@ test('a route is allowed only when every place on it is routable, origin and int
     assert.deepEqual(e.blocked.map(b => b.id), ['usfs:13388']);
   }
 });
+
+test('the 11 Codex-verified restrictions of 2026-12-17 hold on the published catalogue', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const root = path.join(__dirname, '..');
+  const published = JSON.parse(fs.readFileSync(path.join(root, 'data/campsites/destinations.json'), 'utf8'));
+  const sites = JSON.parse(fs.readFileSync(path.join(root, 'data/campsites/search-index.json'), 'utf8')).sites;
+  const expected = {
+    disputed: ['usfs:36913', 'usfs:66330', 'usfs:13388', 'ridb:247012', 'ridb:234055'],
+    map_point: ['ridb:233263', 'ridb:233264', 'ridb:231906', 'ridb:233995', 'ridb:233996', 'ridb:233993'],
+  };
+  assert.equal(DQ.setDestinationLedger(published), true);
+  try {
+    assert.equal(Object.keys(published.entries).length, 11);
+    for (const [state, ids] of Object.entries(expected)) for (const id of ids) {
+      const e = published.entries[id];
+      assert.ok(e && e.state === state && e.verified_by === 'Codex' && e.verified_at === '2026-12-17' && e.source, id);
+      const row = sites.find(s => s.id === id);
+      assert.ok(row, `${id} is a published listing`);
+      const p = {id: row.id, legacy_ids: row.legacy_ids || []}, at = [row.lng, row.lat];
+      const d = DQ.destination(p, at);
+      assert.deepEqual([d.state, d.routable], [state, false], id);
+      // No coordinate change: the map link points at the listing's own published coordinates.
+      assert.deepEqual(d.point, at, id);
+      const link = DQ.routingAction(p, row.lat, row.lng);
+      assert.equal(link.kind, state === 'disputed' ? 'location_under_review' : 'map_point', id);
+      assert.doesNotMatch(link.href, /maps\/dir\//, id);
+      assert.equal(DQ.routeEligibility([{properties: {id: 'ridb:1'}, geometry: {coordinates: [-106.9, 38.5]}}, {properties: p, geometry: {coordinates: at}}]).ok, false, id);
+    }
+    // Wood Camp's merged member id leads to the same restriction.
+    assert.equal(DQ.destination({id: 'usfs:9835'}, [-111.654881, 41.773639]).state, 'listed_point', 'a bare member id is not a listing');
+    assert.equal(DQ.destination({id: 'ridb:247012', legacy_ids: ['usfs:9835']}, [-111.654881, 41.773639]).state, 'disputed');
+  } finally { DQ.setDestinationLedger(null); }
+});

@@ -9,8 +9,47 @@ const fs = require('node:fs'), path = require('node:path'), crypto = require('no
 const DQ = require('../data-quality.js');
 const root = path.resolve(__dirname, '..');
 const STATES = new Set(['arrival', 'map_point', 'disputed']);
+const DISPOSITIONS = new Set(['proposed', 'independent', 'investigation', 'member']);
+const metres = (a, b) => {
+  const r = Math.PI / 180, h = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2;
+  return 12742000 * Math.asin(Math.sqrt(h));
+};
+// The neighbour radius is the drive-time withholding distance, so no other listing can carry a route to a restricted place.
+function neighbourRadius() {
+  try { return JSON.parse(fs.readFileSync(path.join(root, 'provider-config.json'), 'utf8')).drive_times.gap_withhold_m; } catch { return 1609; }
+}
 
-function build(ledger, index) {
+// A listing with the same name within this distance may be the same place mapped elsewhere (Wood Camp, 2.7 km).
+const SAME_NAME_M = 10000;
+const NAME_NOISE = /\b(campgrounds?|camps?|campsites?|camping|group|sites?|boat|in|the|and|other|family|rustic|area|ut|co|ca|id|wa|mn)\b/g;
+const nameKey = n => String(n || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(NAME_NOISE, ' ').replace(/\s+/g, ' ').trim();
+
+// Every other listing on a restricted entry's exact pin or within the radius must be accounted for:
+// its own ledger entry, or a related disposition on the restricted entry. Unreviewed neighbours stop the build.
+function unaccounted(ledger, index, radius) {
+  const rows = index.sites || [], byId = new Map(rows.map(r => [r.id, r])), host = new Map();
+  for (const r of rows) for (const id of [r.id, ...(r.legacy_ids || [])]) host.set(id, r.id);
+  const covered = new Set(Object.keys(ledger.entries).map(id => host.get(id)));
+  const missing = [];
+  for (const [id, e] of Object.entries(ledger.entries)) {
+    if (e.state === 'arrival') continue;
+    const h = byId.get(host.get(id)); if (!h || !Number.isFinite(h.lat) || !Number.isFinite(h.lng)) continue;
+    const related = e.related || {};
+    for (const [rid, d] of Object.entries(related)) {
+      if (!d || !DISPOSITIONS.has(d.disposition) || typeof d.note !== 'string' || !d.note.trim()) throw new Error(`${id}: related ${rid} needs a disposition (${[...DISPOSITIONS].join(', ')}) and a note`);
+      if (d.disposition === 'proposed' && !covered.has(host.get(rid))) throw new Error(`${id}: related ${rid} is marked proposed but has no ledger entry`);
+    }
+    const noted = new Set(Object.keys(related).map(rid => host.get(rid)));
+    for (const r of rows) {
+      if (r.id === h.id || covered.has(r.id) || noted.has(r.id) || !Number.isFinite(r.lat) || !Number.isFinite(r.lng)) continue;
+      const d = metres(h, r), key = nameKey(h.name);
+      if ((r.lat === h.lat && r.lng === h.lng) || d <= radius || (key && d <= SAME_NAME_M && nameKey(r.name) === key)) missing.push(`${id}: ${r.id} "${r.name}" ${Math.round(metres(h, r))} m`);
+    }
+  }
+  return missing;
+}
+
+function build(ledger, index, {radius = neighbourRadius()} = {}) {
   if (!ledger || ledger.version !== 1 || !ledger.entries || typeof ledger.entries !== 'object') throw new Error('Ledger must be version 1 with entries');
   const ids = new Map();
   for (const row of index.sites || []) for (const id of [row.id, ...(row.legacy_ids || [])]) ids.set(id, row.id);
@@ -31,6 +70,8 @@ function build(ledger, index) {
     // Published under the listing's current id, so every surface finds it without the member list.
     published[host] = out;
   }
+  const missing = unaccounted(ledger, index, radius);
+  if (missing.length) throw new Error(`Listings near a restricted destination need review before publishing:\n  ${missing.join('\n  ')}`);
   const generation = crypto.createHash('sha256').update(JSON.stringify(published)).digest('hex').slice(0, 16);
   const file = {version: 1, generation, entries: published};
   // The app's own validator must accept exactly what is published.
@@ -39,7 +80,7 @@ function build(ledger, index) {
   return {file, proposed};
 }
 
-module.exports = {build};
+module.exports = {build, unaccounted};
 
 if (require.main === module) {
   const [ledgerPath = path.join(root, 'docs/destinations/ledger.json'), indexPath = path.join(root, 'data/campsites/search-index.json'),

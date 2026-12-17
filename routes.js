@@ -219,10 +219,15 @@
     const finish=(r,v)=>{const gap=Number.isFinite(v.origin_gap_m)&&Number.isFinite(v.destination_gap_m)?Math.max(v.origin_gap_m,v.destination_gap_m):null;
       Object.assign(r,{gap_m:gap,calculated_at:v.calculated_at});
       if(v.duration==null)r.status='no_route';
-      else if(gap!=null&&gap>settings.withhold)r.status='withheld_gap';
-      else Object.assign(r,{status:'ok',duration:v.duration,distance:v.distance,warn:gap!=null&&gap>settings.warn,gap_unknown:gap==null});};
+      // An unknown gap at either end is withheld like a gap over the limit: it could be one.
+      else if(gap==null)r.status='withheld_gap_unknown';
+      else if(gap>settings.withhold)r.status='withheld_gap';
+      else Object.assign(r,{status:'ok',duration:v.duration,distance:v.distance,warn:gap>settings.warn});};
     const pending=results.filter(r=>r.status==='pending');
+    const gapsKnown=v=>Number.isFinite(v?.origin_gap_m)&&Number.isFinite(v?.destination_gap_m);
     for(const r of pending){const saved=await driveCached(driveKey(o,r._d,direction));if(!saved)continue;
+      // A saved time without both road gaps is never shown: online it is calculated again, offline it is withheld.
+      if(!gapsKnown(saved)&&saved.duration!=null&&!offline())continue;
       if(offline()||(!refresh&&Date.now()-Date.parse(saved.calculated_at)<86400000)){finish(r,saved);r.from_cache=true;}}
     if(!current())throw invalidated();
     let todo=results.filter(r=>r.status==='pending');
@@ -240,17 +245,19 @@
         if(todo.length>settings.fallbackMax)throw new Error(t("Drive times for many places at once are unavailable right now. Choose up to five places."));
         for(const r of todo){
           const pair=direction==='to'?[r._d.point,o.point]:[o.point,r._d.point];
-          const route=await calculate(pair.map(pt),{valid,refresh});
-          const g=Array.isArray(route.waypoint_gaps_m)?route.waypoint_gaps_m:null;
+          let route=await calculate(pair.map(pt),{valid,refresh});
+          // A route saved before snapping distances were recorded is calculated once more to get them.
+          if(!Array.isArray(route.waypoint_gaps_m)&&route.from_cache&&!offline())route=await calculate(pair.map(pt),{valid,refresh:true});
+          const g=Array.isArray(route.waypoint_gaps_m)&&route.waypoint_gaps_m.length===2?route.waypoint_gaps_m:null;
           const v={duration:route.duration,distance:route.distance,calculated_at:route.calculated_at,origin_gap_m:g?g[direction==='to'?1:0]:null,destination_gap_m:g?g[direction==='to'?0:1]:null};
-          finish(r,v);if(!route.from_cache)await driveRemember(driveKey(o,r._d,direction),v);
+          finish(r,v);if(!route.from_cache&&gapsKnown(v))await driveRemember(driveKey(o,r._d,direction),v);
           if(!route.from_cache)await new Promise(res=>setTimeout(res,1200));
         }
       }else{
         if(!response.ok||!data.ok||!Array.isArray(data.results)||data.results.length!==todo.length)throw new Error((data.message?t(data.message):null)||t("Road routing is unavailable. Try again later."));
         for(let i=0;i<todo.length;i++){const x=data.results[i];
           const v=x?{duration:x.duration,distance:x.distance,destination_gap_m:x.destination_gap_m,origin_gap_m:data.origin_gap_m,calculated_at:data.calculated_at}:{duration:null,distance:null,destination_gap_m:null,origin_gap_m:data.origin_gap_m,calculated_at:data.calculated_at};
-          finish(todo[i],v);await driveRemember(driveKey(o,todo[i]._d,direction),v);}
+          finish(todo[i],v);if(gapsKnown(v)||v.duration==null)await driveRemember(driveKey(o,todo[i]._d,direction),v);}
       }
     }
     if(!current())throw invalidated();
