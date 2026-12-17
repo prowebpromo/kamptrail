@@ -172,35 +172,40 @@
   const minutes = s => { const m = Math.round(s / 60); return m < 60 ? t('{m} min', {m}) : t('{h} h {m} min', {h: Math.floor(m / 60), m: m % 60}); };
   const miles = m => t('{n} mi by road', {n: Math.round(m / 160.934) / 10});
   function arrivalFeature(aid) { const a = data.arrivals[aid]; return {type: 'Feature', properties: {id: aid, name: a.name}, geometry: {type: 'Point', coordinates: [a.point[1], a.point[0]]}}; }
-  async function compare() {
+  // Results are kept per campground and arrival. A batch asks only for pairs not already known, and only once the
+  // selection has been still for SETTLE_MS, so picks made on the way to a choice send nothing.
+  const SETTLE_MS = 700;
+  let settle = null;
+  function compare() {
     const box = $('#kt-stay-compare'), my = ++generation;
+    clearTimeout(settle);
     const bases = [plan.primary, plan.backup].filter(Boolean).map(camp).filter(Boolean), hikes = chosenHikes();
     if (!bases.length || !hikes.length) { box.innerHTML = `<p>${esc(t('Choose a base campground and at least one hike.'))}</p>`; return; }
     const grid = global.KampTrailExcursions.compare({campgrounds: bases, hikes, arrivals: data.arrivals, vehicle: dayVehicle(plan), date: new Date()});
     render(grid, bases, hikes);
-    // One request per campground for its verified, eligible arrivals. Nothing else is sent.
+    settle = setTimeout(() => fetchTimes(my, grid, bases, hikes), SETTLE_MS);
+  }
+  async function fetchTimes(my, grid, bases, hikes) {
     await Promise.all(grid.batches.map(async (batch, i) => {
-      if (!batch.arrivals.length) return;
-      const key = b => `${b.campground}|${b.arrivals.join(',')}`;
-      if (times[key(batch)]?.done) return;
+      const known = times[batch.campground] || (times[batch.campground] = {results: {}, error: ''});
+      const todo = batch.arrivals.filter(a => !known.results[a] || known.results[a].status === 'offline');
+      if (!todo.length) return;
       try {
         requests++;
-        const res = await global.KampTrailRoutes.driveTimes(bases[i].feature, batch.arrivals.map(arrivalFeature), {direction: 'from', valid: () => my === generation});
+        const res = await global.KampTrailRoutes.driveTimes(bases[i].feature, todo.map(arrivalFeature), {direction: 'from', valid: () => my === generation});
         if (my !== generation) return;
-        times[key(batch)] = {done: true, at: new Date().toISOString(), results: Object.fromEntries(res.results.map(r => [r.id, r]))};
+        for (const r of res.results) known.results[r.id] = r;
+        known.error = '';
       } catch (e) {
         if (my !== generation) return;
-        times[key(batch)] = {done: false, error: e?.message || t('Road routing is unavailable. Try again later.')};
+        known.error = e?.message || t('Road routing is unavailable. Try again later.');
       }
     }));
     if (my === generation) render(grid, bases, hikes);
   }
   function timeFor(grid, cell, baseIndex) {
-    const b = grid.batches[baseIndex], entry = times[`${b.campground}|${b.arrivals.join(',')}`];
-    if (!entry) return {kind: 'waiting'};
-    if (!entry.done) return {kind: 'error', text: entry.error};
-    const r = entry.results[cell.arrivalId];
-    if (!r) return {kind: 'error', text: t('No drive time returned.')};
+    const entry = times[grid.batches[baseIndex].campground], r = entry?.results[cell.arrivalId];
+    if (!r) return entry?.error ? {kind: 'error', text: entry.error} : {kind: 'waiting'};
     if (r.status === 'ok') return {kind: 'ok', text: `${minutes(r.duration)} · ${miles(r.distance)}${r.warn ? ' · ' + t('the road ends a little short of the lot') : ''}`, cached: r.from_cache, at: r.calculated_at};
     if (r.status === 'offline') return {kind: 'error', text: t('Offline. No saved drive time for this pair.')};
     if (r.status === 'no_route') return {kind: 'error', text: t('No road route found.')};
