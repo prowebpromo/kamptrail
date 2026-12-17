@@ -131,3 +131,27 @@ test('vehicle input is cleaned: kinds limited, blanks and negatives are unknown'
   assert.deepEqual(X.vehicle({kind: 'spaceship', lengthFt: '', towing: 'yes'}), {kind: 'other', towing: false, lengthFt: null, combinedFt: null, kingpinToRearAxleFt: null, widthFt: null, heightFt: null, weightLb: null, label: ''});
   assert.equal(X.vehicle({kind: 'pickup', lengthFt: -3}).lengthFt, null);
 });
+
+test('Codex review of 2e3d432: a year-specific schedule wins, so the Moraine lot reopens with Fallen Leaf on May 21, 2027', () => {
+  const m = ledger.arrivals['arrival:usfs:fallen-leaf-moraine-parking'];
+  assert.equal(X.seasonFor(m, '2027-05-16T12:00:00Z').state, 'closed_condition', 'the typical mid-May start no longer reopens it early');
+  assert.equal(X.seasonFor(m, '2027-05-20T12:00:00Z').state, 'closed_condition');
+  assert.equal(X.seasonFor(m, '2027-05-21T12:00:00Z').state, 'in_season');
+  assert.equal(X.seasonFor(m, '2027-10-12T12:00:00Z').state, 'out_of_season', 'the 2027 close date, not mid-October');
+  // A year without its own entry falls back to the typical schedule.
+  assert.equal(X.scheduleState(m.schedule, '2028-05-16T12:00:00Z').state, 'in_season');
+  assert.equal(X.scheduleState(m.schedule, '2027-05-16T12:00:00Z').state, 'out_of_season');
+});
+
+test('Codex review of 2e3d432: unknown limits are reported, and each measure keeps its own unit', () => {
+  const bay = ledger.arrivals['arrival:usfs:bayview-trailhead'];
+  const r = X.checkVehicle(bay.restrictions, pickup(17));
+  assert.equal(r.unknowns.length, 1);
+  assert.equal(r.unknowns[0].scope, 'trailhead_parking');
+  const weight = [{scope: 'road_segment', kind: 'enforceable', measure: 'weight', max: 50000}];
+  assert.match(X.vehicleText(X.checkVehicle(weight, {kind: 'pickup', weightLb: 60000})), /60,000 lb\) is over the 50,000 lb weight limit/);
+  assert.match(X.vehicleText(X.checkVehicle(weight, {kind: 'pickup'})), /50,000 lb weight limit applies here. Add your vehicle weight/);
+  const height = [{scope: 'road_segment', kind: 'enforceable', measure: 'height', max_ft: 11.33}];
+  assert.match(X.vehicleText(X.checkVehicle(height, {kind: 'pickup', heightFt: 12})), /12 ft\) is over the 11\.33 ft height limit/);
+  assert.match(X.vehicleText(X.checkVehicle(VIK.restrictions, pickup(20))), /20 ft\) is over the 18 ft length limit/);
+});

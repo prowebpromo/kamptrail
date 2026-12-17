@@ -59,6 +59,25 @@
        "retrieved": "2026-12-17"
       }
      ]
+    },
+    {
+     "text": "2027: the lot is inside Fallen Leaf Campground, which opens May 21 and closes October 11, 2027 (Recreation.gov calendar).",
+     "from": "05-21",
+     "to": "10-11",
+     "year": 2027,
+     "evidence": [
+      {
+       "url": "https://www.recreation.gov/camping/campgrounds/232769",
+       "quote": "Recreation.gov availability calendar",
+       "retrieved": "2026-12-17",
+       "note": "Campground season confirmed by Codex 2026-12-17. Applied to this lot because it is inside the campground (Codex review of 2e3d432)."
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17",
+      "note": "Independent verification of Gemini Tahoe MVP research at db9717f"
+     }
     }
    ],
    "restrictions": [

@@ -92,7 +92,7 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
       const before = sent.length;
       await d.locator('#kt-stay-day-length').fill('20');
       await expect(d.locator('.kt-stay-cell[data-status="blocked"]')).toHaveCount(2);
-      await expect(d.locator('[data-hike$="vikingsholm-trail"]')).toContainText('longer than the 18 ft limit');
+      await expect(d.locator('[data-hike$="vikingsholm-trail"]')).toContainText('over the 18 ft length limit');
       await expect(d.locator('[data-hike$="vikingsholm-trail"]')).not.toContainText('min ·');
       for (const b of sent.slice(before)) for (const p of b.destinations) expect(near([p[1], p[0]], vik)).toBe(false);
       // Unknown length: allowed to route, with an advisory.
@@ -137,7 +137,9 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
       await p2.goto(link, {waitUntil: 'domcontentloaded'});
       const d2 = p2.locator('#kt-stay');
       await expect(d2).toBeVisible({timeout: 60000});
-      await expect(d2.locator('#kt-stay-origin')).toContainText('checked again');
+      await expect(d2.locator('#kt-stay-origin')).toContainText('Checking restrictions and drive times again', {timeout: 1000}).catch(() => {});
+      await expect(d2.locator('#kt-stay-origin')).toContainText('Drive times checked', {timeout: 30000});
+      await expect(d2.locator('#kt-stay-origin')).toContainText('current evidence');
       await expect(d2.locator('#kt-stay-rig-length')).toHaveValue('35');
       await expect(d2.locator('#kt-stay-day-length')).toHaveValue('18');
       await expect(d2.locator(`[data-camp="${FALLEN}"]`)).toHaveClass(/is-primary/, {timeout: 60000});
