@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-16T23:26:06.231Z",
+ "measured_at": "2026-12-17T02:01:08.880Z",
  "pilot": {
   "name": "Gunnison, CO",
   "center": [
@@ -15,7 +15,7 @@
    "listings_before": 1019,
    "listings_after": 833,
    "by_state_after": {
-    "no_data": 33649,
+    "no_data": 33554,
     "unknown": 67,
     "conflict": 92,
     "no": 122,
@@ -29,7 +29,7 @@
    "listings_before": 11,
    "listings_after": 9,
    "by_state_after": {
-    "no_data": 313,
+    "no_data": 292,
     "fits": 9,
     "conflict": 2,
     "unknown": 2
@@ -41,7 +41,7 @@
    "listings_before": 337,
    "listings_after": 313,
    "by_state_after": {
-    "no_data": 33649,
+    "no_data": 33554,
     "no": 775,
     "fits": 307,
     "unknown": 18,
@@ -55,7 +55,7 @@
    "listings_before": 3,
    "listings_after": 3,
    "by_state_after": {
-    "no_data": 313,
+    "no_data": 292,
     "no": 10,
     "fits": 3
    }
@@ -66,7 +66,7 @@
    "listings_before": 0,
    "listings_after": 766,
    "by_state_after": {
-    "no_data": 33649,
+    "no_data": 33554,
     "unknown": 74,
     "conflict": 145,
     "no": 105,
@@ -81,7 +81,7 @@
    "listings_before": 0,
    "listings_after": 8,
    "by_state_after": {
-    "no_data": 313,
+    "no_data": 292,
     "conflict": 3,
     "unknown": 2,
     "fits": 8
@@ -93,7 +93,7 @@
    "listings_before": 0,
    "listings_after": 88,
    "by_state_after": {
-    "no_data": 33649,
+    "no_data": 33554,
     "unknown": 77,
     "conflict": 238,
     "alternative": 707,
@@ -108,7 +108,7 @@
    "listings_before": 0,
    "listings_after": 0,
    "by_state_after": {
-    "no_data": 313,
+    "no_data": 292,
     "conflict": 3,
     "unknown": 2,
     "alternative": 8
@@ -120,7 +120,7 @@
    "listings_before": 0,
    "listings_after": 30,
    "by_state_after": {
-    "no_data": 33649,
+    "no_data": 33554,
     "no": 769,
     "alternative": 264,
     "unknown": 29,
@@ -135,7 +135,7 @@
    "listings_before": 0,
    "listings_after": 0,
    "by_state_after": {
-    "no_data": 313,
+    "no_data": 292,
     "no": 10,
     "alternative": 3
    }
@@ -143,12 +143,12 @@
  ],
  "size": {
   "old index": {
-   "bytes": 9017451,
-   "gzip9": 1893849
+   "bytes": 8993994,
+   "gzip9": 1890572
   },
   "new index": {
-   "bytes": 9074747,
-   "gzip9": 1903143
+   "bytes": 9051290,
+   "gzip9": 1899826
   },
   "old ridb-sites": {
    "bytes": 220794,
@@ -161,12 +161,12 @@
  },
  "time_ms": {
   "before": {
-   "median_full_catalogue_filter": 9.5,
-   "listings": 34763
+   "median_full_catalogue_filter": 12.3,
+   "listings": 34668
   },
   "after": {
-   "median_full_catalogue_filter": 13.7,
-   "listings": 34763
+   "median_full_catalogue_filter": 14.8,
+   "listings": 34668
   }
  },
  "gunnison_fifth_wheel_35": [
