@@ -26,6 +26,51 @@ function placeholderSite(dir, siteRoot) {
   renderSite(dir, siteRoot);
 }
 
+// build-release.js fingerprints root scripts and styles before preview rewriting.
+// Compare Git blobs with the rewritten plain file, not a digest of the deployed bytes.
+function rotateAssets(git, parent, tree, rollback, log) {
+  const list = rev => new Map(git(['ls-tree', '-z', rev]).split('\0').flatMap(row => {
+    const match = /^100644 blob ([a-f0-9]+)\t([A-Za-z0-9_.-]+)$/.exec(row);
+    return match ? [[match[2], match[1]]] : [];
+  }));
+  const before = list(parent), after = list(tree);
+  const fingerprint = /^([A-Za-z0-9][A-Za-z0-9_.-]*)\.([0-9a-f]{10})\.(js|css)$/;
+  const missing = git(['diff-tree', '-r', '--no-commit-id', '--no-renames', '--diff-filter=D',
+    '--name-only', '-z', parent, tree], {maxBuffer: 32 * 1024 * 1024}).split('\0').filter(Boolean);
+  for (const [name, id] of before) {
+    if (fingerprint.test(name) && after.has(name) && after.get(name) !== id)
+      throw new Error('Preview asset collision: ' + name);
+  }
+  if (!missing.length) return tree;
+  if (!after.has('service-worker.js') || !after.has('index.html'))
+    throw new Error('Refusing preview release: missing previous path ' + JSON.stringify(missing[0]));
+  const read = (rev, file) => git(['show', rev + ':' + file], {maxBuffer: 16 * 1024 * 1024});
+  const html = read(tree, 'index.html'), worker = read(tree, 'service-worker.js');
+  const outgoing = read(parent, 'index.html');
+  const replacements = new Set();
+  for (const [name, id] of after) {
+    const match = fingerprint.exec(name);
+    if (!match) continue;
+    const plain = match[1] + '.' + match[3];
+    if (id === after.get(plain) && html.includes('="' + name + '?v=') && worker.includes("'" + name + '?v='))
+      replacements.add(plain);
+  }
+  let retained = false;
+  for (const name of missing) {
+    const match = fingerprint.exec(name);
+    if (!match || !before.has(name) || !replacements.has(match[1] + '.' + match[3]) ||
+        html.includes(name) || worker.includes(name))
+      throw new Error('Refusing preview release: missing previous path ' + JSON.stringify(name));
+    // Carry one outgoing generation from the trusted branch. Rollbacks use the exact target tree.
+    if (!rollback && (outgoing.includes('="' + name + '?v=') || before.get('release.json') === after.get('release.json'))) {
+      git(['update-index', '--add', '--cacheinfo', '100644', before.get(name), name]);
+      retained = true;
+      log.push('Retaining outgoing preview asset ' + name);
+    } else log.push('Pruning obsolete preview asset ' + name);
+  }
+  return retained ? git(['write-tree']) : tree;
+}
+
 function publish(opts) {
   const {remote, branch = 'hostinger-preview', dryRun = false} = opts;
   if (!remote) throw new Error('--remote is required');
@@ -66,14 +111,8 @@ function publish(opts) {
       git(['read-tree', '--empty']); git([`--work-tree=${site}`, 'add', '--all', '--force']); tree = git(['write-tree']);
       message = `Preview PR #${pr} from ${sha}`;
     }
+    if (parent) tree = rotateAssets(git, parent, tree, opts.rollback, log);
     if (parent && tree === git(['rev-parse', `${parent}^{tree}`])) { log.push(`Preview unchanged: ${parent}`); return {commit: parent, unchanged: true, log}; }
-    // Hostinger may retain removed files. Compare actual Git paths, including
-    // dotfiles and nested assets. A rename also leaves the old path behind.
-    if (parent) {
-      const removed = git(['diff-tree', '-r', '--no-commit-id', '--no-renames', '--diff-filter=D',
-        '--name-only', '-z', parent, tree], {maxBuffer: 32 * 1024 * 1024});
-      if (removed) throw new Error('Refusing preview release: missing previous path ' + JSON.stringify(removed.split('\0')[0]));
-    }
     const commit = git(['commit-tree', tree, ...(parent ? ['-p', parent] : []), '-m', message]);
     if (dryRun) log.push(`Dry run: would push ${commit} to ${branch}. Nothing was pushed.`);
     else { git(['push', '--quiet', remote, `${commit}:${ref}`]); log.push(`Published ${commit} to ${branch}: ${message}`); }
