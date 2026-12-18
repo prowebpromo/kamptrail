@@ -10,6 +10,8 @@ function worker(fetcher=async()=>new Response('shell asset')) {
   return {handlers,stores,caches,now:()=>time,skipCount:()=>skipCount};
 }
 const good={type:'FeatureCollection',features:[]};
+// The shell cache is named by the worker generation and its asset digest ('source' until the release build stamps it).
+const SHELL_NAME=(()=>{const src=fs.readFileSync('service-worker.js','utf8');return src.match(/const VERSION = '([^']+)'/)[1]+'-'+src.match(/const SHELL_DIGEST = '([^']+)'/)[1];})();
 
 test('historical identity registry bypasses generic caches for exact-byte page validation',()=>{
   const w=worker();let intercepted=false;
@@ -58,10 +60,10 @@ test('the current release installs a fresh shell and retires its preceding gener
   const previous='kt-v'+(Number(current[2])-1);assert.ok(Number(current[2])>42,'This release advances beyond the shipped 2.15.1 shell');
   await w.caches.open(prefix+previous);await w.caches.open(prefix+'data-v1');
   let installed;w.handlers.install({waitUntil:p=>installed=p});await installed;
-  assert.equal(w.stores.has(prefix+current[1]),true);
+  assert.equal(w.stores.has(prefix+SHELL_NAME),true);
   let activated;w.handlers.activate({waitUntil:p=>activated=p});await activated;
   assert.equal(w.stores.has(prefix+previous),false);
-  assert.equal(w.stores.has(prefix+current[1]),true);
+  assert.equal(w.stores.has(prefix+SHELL_NAME),true);
   assert.equal(w.stores.has(prefix+'data-v1'),true);
 });
 test('worker does not intercept external basemap tiles or neighboring apps',()=>{
@@ -147,7 +149,7 @@ test('height-tag pilot bypasses generic caching and its validated offline snapsh
 test('visiting the how-to page never replaces the cached offline app shell',async()=>{
  let online=true;const w=worker(async request=>{if(!online)throw new Error('offline');return new Response(request.url.endsWith('how-to.html')?'<p>how-to</p>':'<p>app</p>',{status:200});});
  const current=fs.readFileSync('service-worker.js','utf8').match(/const VERSION = '(kt-v\d+)'/);assert.ok(current,'Worker declares its shell identity');
- const shell='kamptrail:https://example.test/kamptrail/:'+current[1];
+ const shell='kamptrail:https://example.test/kamptrail/:'+SHELL_NAME;
  async function navigate(url){let result;w.handlers.fetch({request:{method:'GET',url,mode:'navigate'},respondWith:p=>result=p});return (await result).text();}
  assert.equal(await navigate('https://example.test/kamptrail/'),'<p>app</p>');
  assert.equal(await navigate('https://example.test/kamptrail/how-to.html'),'<p>how-to</p>');
@@ -160,7 +162,7 @@ test('saved app navigation retains dated land care guidance when offline',async(
   const w=worker(async()=>{throw new Error('offline');});
   const shell=fs.readFileSync('index.html','utf8');
   const shellVersion=fs.readFileSync('service-worker.js','utf8').match(/const VERSION = '([^']+)'/)[1];
-  const cache=await w.caches.open('kamptrail:https://example.test/kamptrail/:'+shellVersion);
+  const cache=await w.caches.open('kamptrail:https://example.test/kamptrail/:'+SHELL_NAME);
   await cache.put('index.html',new Response(shell,{headers:{'Content-Type':'text/html'}}));
   let answer;
   w.handlers.fetch({request:{url:'https://example.test/kamptrail/',method:'GET',mode:'navigate'},respondWith:p=>answer=p});
@@ -174,7 +176,7 @@ test('saved app navigation retains dated land care guidance when offline',async(
 test('legal navigation returns each versioned document offline without replacing the app shell',async()=>{
   let fetched=0;const w=worker(async()=>{fetched++;throw Error('offline');});
   const version=fs.readFileSync('service-worker.js','utf8').match(/const VERSION = '([^']+)'/)[1];
-  const cache=await w.caches.open('kamptrail:https://example.test/kamptrail/:'+version);
+  const cache=await w.caches.open('kamptrail:https://example.test/kamptrail/:'+SHELL_NAME);
   await cache.put('index.html',new Response('APP'));
   for(const page of ['terms.html','safety.html','privacy.html']){
     await cache.put(page,new Response('DOCUMENT '+page));let result;
@@ -187,7 +189,7 @@ test('legal navigation returns each versioned document offline without replacing
 test('uncached legal navigation fails explicitly on network errors or non-OK responses, never with app HTML',async()=>{
   for(const fetcher of [async()=>{throw Error('offline');},async()=>new Response('upstream error',{status:500})]){
     const w=worker(fetcher),version=fs.readFileSync('service-worker.js','utf8').match(/const VERSION = '([^']+)'/)[1];
-    const cache=await w.caches.open('kamptrail:https://example.test/kamptrail/:'+version);await cache.put('index.html',new Response('APP'));
+    const cache=await w.caches.open('kamptrail:https://example.test/kamptrail/:'+SHELL_NAME);await cache.put('index.html',new Response('APP'));
     for(const page of ['terms.html','safety.html','privacy.html']){let result;w.handlers.fetch({request:{url:'https://example.test/kamptrail/'+page,method:'GET',mode:'navigate'},respondWith:p=>result=p});const response=await result;assert.equal(response.status,503);assert.notEqual(await response.text(),'APP');}
     assert.equal(await(await cache.match('index.html')).text(),'APP');
   }
@@ -289,7 +291,7 @@ test('a long Retry-After applies to a later installation attempt without a secon
 
 test('a quota error during shell publication restores the prior contents',async()=>{
   const w=worker(),version=fs.readFileSync('service-worker.js','utf8').match(/const VERSION = '([^']+)'/)[1];
-  const key='kamptrail:https://example.test/kamptrail/:'+version;
+  const key='kamptrail:https://example.test/kamptrail/:'+SHELL_NAME;
   const previous=await w.caches.open(key), home='https://example.test/kamptrail/index.html';
   await previous.put(home,new Response('previous complete home'));
   const open=w.caches.open.bind(w.caches);

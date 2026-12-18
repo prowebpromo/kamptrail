@@ -634,4 +634,12 @@ body.kt-map-guard #map{pointer-events:none}
 .kt-stay-warn{color:#7a4b00}
 .kt-stay-vehicle.kt-stay-prohibited,.kt-stay-vehicle.kt-stay-exceeds{color:#9b1c1c;font-weight:600}
 .kt-stay-actions{display:flex;gap:.5rem;flex-wrap:wrap;padding-top:.75rem;padding-bottom:.25rem}
+.kt-stay .kt-fine,.kt-stay-small{font-size:14px;line-height:1.45;color:#4a5a40}
+.kt-stay .btn{min-height:44px;min-width:44px}
+.kt-stay .kt-linkbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem}
+.kt-stay .kt-inline,.kt-stay-row label.kt-inline{display:flex;flex-direction:row;align-items:center;gap:.5rem;min-height:44px;flex:0 0 auto;min-width:0;padding-right:.75rem;cursor:pointer}
+.kt-stay .kt-inline input{width:22px;height:22px;margin:0;flex:none}
+.kt-stay-hikecard a,.kt-stay-camp a{display:inline-flex;align-items:center;min-height:44px}
+.kt-stay-copybox{display:block;padding:0 1rem}.kt-stay-copybox input{width:100%;min-height:44px;font-size:16px;box-sizing:border-box}
+#kt-stay-retry{padding:0;margin:.5rem 0}
 @media (max-width:600px){.kt-stay{width:100vw;height:100dvh;border-radius:0;margin:0}}

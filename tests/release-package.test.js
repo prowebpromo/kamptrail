@@ -53,8 +53,11 @@ test('built release contains agency index dependencies and supports a custom-dom
     assert.ok(fs.statSync(path.join(out,file)).size > 0, 'Release must include '+file);
     assert.ok(!shell.includes(file) && !html.includes(file), 'Load '+file+' only after activation');
   }
-  for(const [,src]of html.matchAll(/<script\b[^>]*\b(?:data-)?src="([^"]+)"/g))assert.ok(shell.includes(src.split('?')[0]),`Offline shell must cache the script actually requested by packaged HTML: ${src}`);
-  assert.match(html,/data-src="app\.bundle\.js\?v=/);assert.match(html,/src="analytics\.bundle\.js\?v=/);
+  for(const [,src]of html.matchAll(/<script\b[^>]*\b(?:data-)?src="([^"]+)"/g))assert.ok(shell.includes(src)||shell.includes(src.split('?')[0]),`Offline shell must cache the script actually requested by packaged HTML: ${src}`);
+  // Asset generations (PR #259 P0-1): routing code is loaded under content-addressed names that the worker shell lists
+  // exactly, and the worker carries the digest that names its caches.
+  for(const name of ['app\\.bundle','plan-stay','excursions','app']){const m=html.match(new RegExp(`(?:src|href)="(${name}\\.[0-9a-f]{10}\\.(?:js|css)\\?v=[0-9.]+)"`));assert.ok(m,`${name} is fingerprinted`);if(!m[1].includes('.css?'))assert.ok(shell.includes(m[1]),`${m[1]} is in the shell exactly`);}
+  assert.match(fs.readFileSync(path.join(out,'service-worker.js'),'utf8'),/const SHELL_DIGEST = '[0-9a-f]{12}';/);assert.match(html,/src="analytics\.bundle\.js\?v=/);
   // Every other public page loads the consent-gated bundle exactly once so a saved choice applies site-wide.
   for(const rel of ['about.html','guides.html','how-to.html','plan.html','privacy.html','safety.html','terms.html','tools.html','updates.html','free-camping/index.html','free-camping/colorado.html','rv-dump-stations/index.html','rv-water-fill/index.html','rest-areas/index.html']){
     const page=fs.readFileSync(path.join(out,rel),'utf8'),tags=page.match(/<script defer src="\/?analytics\.bundle\.js\?v=[0-9.]+"><\/script>/g)||[];

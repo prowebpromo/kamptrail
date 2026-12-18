@@ -14,7 +14,8 @@ SCRIPT = Path(__file__).resolve().parents[1] / 'publish-hostinger.js'
 def stamp(out, version, body=''):
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(f'<meta name="kamptrail-version" content="{version}"><a href="x">v{version}</a>{body}')
-    (out / 'service-worker.js').write_text(f"const VERSION = 'kt-{version}';")
+    # A built worker carries its asset generation (SHELL_DIGEST) as stamped by scripts/build-release.js.
+    (out / 'service-worker.js').write_text(f"const VERSION = 'kt-{version}';\nconst SHELL_DIGEST = '{version.replace('.', '').ljust(12, '0')[:12]}';")
     (out / 'locale.js').write_text(f"const FR_VERSION = '{version}';")
 
 class HostingerPublishTests(unittest.TestCase):

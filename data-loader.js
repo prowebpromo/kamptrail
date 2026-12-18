@@ -371,6 +371,12 @@
     })();
     return state.agencyRetry;
   }
+  // One shared load of campsite details for the map and Plan a stay, whichever asks first.
+  let siteDetailsTask=null;
+  function ensureSiteDetails(){
+    if(state.siteDetails)return Promise.resolve(state.siteDetails);
+    return siteDetailsTask||(siteDetailsTask=loadSiteDetails().then(()=>state.siteDetails||null).finally(()=>{siteDetailsTask=null;}));
+  }
   async function loadSiteDetails() {
     try{const data=await fetchJSON('data/campsites/ridb-sites.json');if(data&&typeof data.facilities==='object'){const gen=data.evidence===3&&typeof data.generation==='string'?data.generation:null;if(gen)for(const rec of Object.values(data.facilities))if(rec&&typeof rec==='object')rec._gen=gen;state.siteDetails=data.facilities;DataQuality.setSiteEvidenceGeneration(gen);}}
     catch(err){console.warn('Campsite RV details unavailable; listings still load.',err.message);}
@@ -786,7 +792,7 @@
       // Identity hosts are awaited at most 3 s beside the other metadata. A slow or failed file never
       // blocks the map: listings load in the no-merge fallback and reconcile when the file arrives.
       const hosts=ensureIdentity(true);
-      await Promise.all([ensureHistory().catch(()=>{}),loadIndex().catch(()=>{}),loadSiteDetails(),loadAgencyIndex(),Promise.race([hosts,new Promise(r=>{const t=setTimeout(r,3000);t?.unref?.();})])]);
+      await Promise.all([ensureHistory().catch(()=>{}),loadIndex().catch(()=>{}),ensureSiteDetails(),loadAgencyIndex(),Promise.race([hosts,new Promise(r=>{const t=setTimeout(r,3000);t?.unref?.();})])]);
       if(state.overview&&map.hasLayer(state.overview))map.removeLayer(state.overview);state.overview=null;
       await onView();
     },
@@ -803,6 +809,7 @@
     updateFilters(filters){window.kamptrailFilters={...defaults(),...filters};updateMarkers();requestForecast();},
     getAllCampsites:()=>state.allCampsites,
     getSiteDetails:()=>state.siteDetails||null,
+    ensureSiteDetails,
     // Any id ever published (canonical or legacy) finds its listing, also while only some of its states are loaded.
     // Every published id of one listing: its index id first, then its legacy ids.
     identityIds(id){const key=String(id);if(historyIds.has(key))return [key];const host=api.publishedId(key);return [...new Set([host,...(identity?.aliases[host]||[]),...(identity?.savedAliases.get(host)||[]),key])].filter(alias=>!historyIds.has(alias));},

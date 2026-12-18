@@ -1,9 +1,11 @@
 // Versioned local assets, persistent visited data, and saved USGS Topo tiles chosen by the visitor.
 const VERSION = 'kt-v118';
+// The release build replaces 'source' with a hash of every shell file (scripts/build-release.js).
+const SHELL_DIGEST = 'source';
 const TOPO_TILES = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/';
 const PREFIX = `kamptrail:${self.registration.scope}:`;
-const SHELL_CACHE = `${PREFIX}${VERSION}`;
-const LOCALE_CACHE = `${PREFIX}locales-v1`;
+const SHELL_CACHE = `${PREFIX}${VERSION}-${SHELL_DIGEST}`;
+const LOCALE_CACHE = `${PREFIX}locales-${SHELL_DIGEST}`;
 const DATA_CACHE = `${PREFIX}data-v1`;
 const TILE_CACHE = `${PREFIX}tiles-v1`;
 const MVUM_CACHE = `${PREFIX}mvum-v1`;
@@ -123,7 +125,7 @@ async function installShell() {
 self.addEventListener('install',event=>event.waitUntil(installShell()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
   const keys=await caches.keys();
-  await Promise.all(keys.filter(key=>key.startsWith(PREFIX) && key!==SHELL_CACHE && key!==LOCALE_CACHE && key!==DATA_CACHE && key!==TILE_CACHE && key!==ROUTE_CACHE && key!==MVUM_CACHE && key!==CAMPER_CACHE && key!==ELEVATION_CACHE && key!==SERVICES_CACHE && key!==COVERAGE_CACHE && key!==PACKED_CACHE && key!==CLEARANCE_CACHE).map(key=>caches.delete(key)));
+  await Promise.all(keys.filter(key=>key.startsWith(PREFIX) && !key.startsWith(PREFIX+'drive-times-') && key!==SHELL_CACHE && key!==LOCALE_CACHE && key!==DATA_CACHE && key!==TILE_CACHE && key!==ROUTE_CACHE && key!==MVUM_CACHE && key!==CAMPER_CACHE && key!==ELEVATION_CACHE && key!==SERVICES_CACHE && key!==COVERAGE_CACHE && key!==PACKED_CACHE && key!==CLEARANCE_CACHE).map(key=>caches.delete(key)));
   await self.clients.claim();
 })()));
 self.addEventListener('fetch',event=>{
@@ -237,14 +239,16 @@ async function navigation(request) {
     return await cache.match('index.html') || new Response('KampTrail is unavailable offline. Open it once with a connection.',{status:503,headers:{'Content-Type':'text/plain'}});
   }
 }
+// Exact URL first, query included, so a changed ?v= is never answered by another version's file. Only when the
+// network fails does a file of the same path from this worker's own shell stand in.
 async function asset(request) {
-  const cache=await caches.open(SHELL_CACHE),cached=await cache.match(request,{ignoreSearch:true});
+  const cache=await caches.open(SHELL_CACHE),cached=await cache.match(request);
   if(cached)return cached;
   try {
     const response=await fetch(request);
     if(response.ok)await cache.put(request,response.clone());
     return response;
-  } catch {return new Response('',{status:503,statusText:'Unavailable offline'});}
+  } catch {return await cache.match(request,{ignoreSearch:true}) || new Response('',{status:503,statusText:'Unavailable offline'});}
 }
 async function visitedData(request,event) {
   const cache=await caches.open(DATA_CACHE),cached=await cache.match(request,{ignoreSearch:true});

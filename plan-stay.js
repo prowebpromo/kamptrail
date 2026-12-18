@@ -7,6 +7,8 @@
   'use strict';
   const VERSION = '2.63.0', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
   const doc = global.document;
+  // Resolves once every script in the page has run (DOMContentLoaded), or at once if the page has fully loaded.
+  const domReady = doc ? new Promise(r => { if (doc.readyState === 'complete') return r(); doc.addEventListener('DOMContentLoaded', r, {once: true}); global.addEventListener?.('load', r, {once: true}); }) : Promise.resolve();
   const t = (key, params) => (global.KampTrailI18n?.t ? global.KampTrailI18n.t(key, params) : String(key).replace(/\{(\w+)\}/g, (m, k) => params && Object.hasOwn(params, k) ? String(params[k]) : m));
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const RIG_TYPES = ['fifth_wheel', 'trailer', 'motorhome', 'truck_camper', 'pop_up', 'camper_van', 'rv'];
@@ -61,7 +63,7 @@
   }
 
   // ---- UI ----
-  let checkedNote = '', dialog = null, plan = null, data = null, index = null, details = null, camps = [], times = {}, generation = 0, opening = 0, requests = 0;
+  let checkedNote = '', linkedHash = '', inflight = new Set(), retryAt = 0, retryTimer = null, dialog = null, plan = null, data = null, index = null, details = null, camps = [], times = {}, generation = 0, opening = 0, requests = 0;
   const $ = s => dialog.querySelector(s);
   const store = {get() { try { return JSON.parse(global.localStorage.getItem(KEY) || 'null'); } catch { return null; } },
     set(p) { try { global.localStorage.setItem(KEY, JSON.stringify({...clean(p), savedAt: new Date().toISOString()})); return true; } catch { return false; } }};
@@ -76,6 +78,11 @@
   const hikeList = () => Object.entries(data?.hikes || {}).filter(([, h]) => h.region === plan.region).map(([hid, h]) => ({id: hid, ...h}));
   const chosenHikes = () => plan.hikes.map(hid => data.hikes[hid] ? {id: hid, ...data.hikes[hid]} : null).filter(Boolean);
   const camp = cid => camps.find(c => c.id === cid);
+  // The plan date. Seasons are read on the area's own calendar (its published IANA zone), wherever the planner is.
+  // ?plan-date=YYYY-MM-DD checks another date (for testing a summer plan in winter) and is always said on screen.
+  const testDate = () => { const v = new URLSearchParams(location.search).get('plan-date'); return /^\d{4}-\d{2}-\d{2}$/.test(v || '') && !Number.isNaN(Date.parse(v + 'T12:00:00Z')) ? v : ''; };
+  const planDate = () => testDate() || new Date();
+  const zone = () => data?.regions?.[plan?.region]?.timezone;
 
   function build() {
     dialog = doc.createElement('dialog');
@@ -95,10 +102,13 @@
       <section class="kt-stay-step"><h3>3. ${esc(t('Area'))}</h3><select id="kt-stay-region"></select></section>
       <section class="kt-stay-step"><h3>4. ${esc(t('Base and backup campground'))}</h3><div id="kt-stay-camps" aria-live="polite"></div></section>
       <section class="kt-stay-step"><h3>5. ${esc(t('Hikes (up to five)'))}</h3><div id="kt-stay-hikes"></div></section>
-      <section class="kt-stay-step"><h3>6. ${esc(t('Compare'))}</h3><div id="kt-stay-compare" aria-live="polite"></div>
+      <section class="kt-stay-step"><h3>6. ${esc(t('Compare'))}</h3><p class="kt-stay-warn" id="kt-stay-date" hidden></p><div id="kt-stay-compare" aria-live="polite"></div>
+        <p id="kt-stay-retry" hidden><button type="button" class="btn" data-act="retry-times">${esc(t('Try drive times again'))}</button> <span class="kt-stay-small" role="status" aria-live="polite"></span></p>
         <p class="kt-fine" id="kt-stay-credit" hidden>${t('Drive times: passenger-car routing by <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener noreferrer">OSRM (FOSSGIS)</a>, map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">fix the map</a>. Not checked for RV height, weight or length.')}</p></section>
-      <div class="kt-stay-actions"><button type="button" class="btn" data-act="save">${esc(t('Save plan'))}</button><button type="button" class="btn" data-act="share">${esc(t('Send to my phone'))}</button></div>
-      <p class="kt-fine" id="kt-stay-status" role="status" aria-live="polite"></p>`;
+      <div class="kt-stay-actions"><button type="button" class="btn" data-act="save">${esc(t('Save plan'))}</button><button type="button" class="btn" data-act="copy">${esc(t('Copy link'))}</button><button type="button" class="btn" data-act="share"${global.navigator?.share ? '' : ' hidden'}>${esc(t('Share…'))}</button></div>
+      <p class="kt-stay-small">${esc(t('The link holds the campgrounds, hikes and vehicle sizes in this plan. Nothing else: no name, location history or account.'))}</p>
+      <label class="kt-stay-copybox" hidden>${esc(t('Copy this link:'))} <input type="text" id="kt-stay-link" readonly></label>
+      <p class="kt-stay-small" id="kt-stay-status" role="status" aria-live="polite"></p>`;
     doc.body.append(dialog);
     dialog.addEventListener('click', e => {
       const b = e.target.closest('[data-act]'); if (!b) return;
@@ -106,6 +116,9 @@
       if (act === 'close') dialog.close();
       else if (act === 'save') save();
       else if (act === 'share') share();
+      else if (act === 'copy') copyLink();
+      else if (act === 'retry-times') retryTimes();
+      else if (act === 'retry-open') open(linkedHash);
       else if (act === 'from-profile') { fromProfile(); syncInputs(); refreshCamps(); }
       else if (act === 'primary' || act === 'backup') choose(act, b.dataset.id);
       else if (act === 'more-camps') { b.closest('#kt-stay-camps').classList.add('kt-show-all'); b.remove(); }
@@ -154,9 +167,10 @@
   // A campground's own published season and dated closures, kept apart from campsite fit.
   function seasonNote(cid) {
     const rec = data.campgrounds?.[cid]; if (!rec) return '';
-    const s = global.KampTrailExcursions.seasonFor(rec, new Date());
+    const s = global.KampTrailExcursions.seasonFor(rec, planDate(), zone());
     if (s.state === 'closed_condition') return `<p class="kt-stay-warn">${esc(t('Closed now: {text}', {text: s.condition.text}))}</p>`;
     if (s.state === 'out_of_season') return `<p class="kt-stay-warn">${esc(t('Out of season now. {text}', {text: rec.schedule.map(x => x.text).join(' ')}))}</p>`;
+    if (s.state === 'season_unknown') return `<p class="kt-stay-warn">${esc(t('Season not published for this date. The last published season: {text}', {text: rec.schedule.map(x => x.text).join(' ')}))}</p>`;
     return rec.schedule?.length ? `<p class="kt-fine">${esc(rec.schedule.map(x => x.text).join(' '))}</p>` : '';
   }
   function choose(role, cid) {
@@ -185,21 +199,31 @@
   const SETTLE_MS = 700;
   let settle = null;
   function compare() {
-    const box = $('#kt-stay-compare'), my = ++generation;
+    const box = $('#kt-stay-compare'), my = ++generation, test = testDate();
     clearTimeout(settle);
+    $('#kt-stay-date').hidden = !test;
+    if (test) $('#kt-stay-date').textContent = t('Checking seasons for {date}, set in the page address, not today.', {date: test});
     if (checkedNote) $('#kt-stay-origin').textContent = checkedNote;
     const bases = [plan.primary, plan.backup].filter(Boolean).map(camp).filter(Boolean), hikes = chosenHikes();
     if (!bases.length || !hikes.length) { box.innerHTML = `<p>${esc(t('Choose a base campground and at least one hike.'))}</p>`; return; }
-    const grid = global.KampTrailExcursions.compare({campgrounds: bases, hikes, arrivals: data.arrivals, vehicle: dayVehicle(plan), date: new Date(), campgroundSeasons: data.campgrounds});
+    const grid = global.KampTrailExcursions.compare({campgrounds: bases, hikes, arrivals: data.arrivals, vehicle: dayVehicle(plan), date: planDate(), campgroundSeasons: data.campgrounds, timeZone: zone()});
     render(grid, bases, hikes);
     settle = setTimeout(() => fetchTimes(my, grid, bases, hikes), SETTLE_MS);
   }
+  // One batch per campground, sent one after another (never in parallel) so a plan never bursts the shared routing
+  // service. A batch already in flight is not sent again. A failed batch keeps the other campground's results. After
+  // HTTP 429 or 503 nothing retries on its own: a Try again button appears, held until any Retry-After has passed,
+  // and a retry rebuilds the comparison first so eligibility is checked again before anything is sent.
   async function fetchTimes(my, grid, bases, hikes) {
-    let fresh = 0;
-    await Promise.all(grid.batches.map(async (batch, i) => {
+    let fresh = 0, failed = null;
+    for (let i = 0; i < grid.batches.length; i++) {
+      const batch = grid.batches[i];
+      if (my !== generation) return;
       const known = times[batch.campground] || (times[batch.campground] = {results: {}, error: ''});
       const todo = batch.arrivals.filter(a => !known.results[a] || known.results[a].status === 'offline');
-      if (!todo.length) return;
+      const key = batch.campground + '>' + todo.join(',');
+      if (!todo.length || inflight.has(key)) continue;
+      inflight.add(key);
       try {
         requests++;
         const res = await global.KampTrailRoutes.driveTimes(bases[i].feature, todo.map(arrivalFeature), {direction: 'from', refresh: !!checkedNote, valid: () => my === generation});
@@ -209,19 +233,36 @@
         known.error = '';
       } catch (e) {
         if (my !== generation) return;
-        known.error = e?.message || t('Road routing is unavailable. Try again later.');
-      }
-    }));
-    if (my === generation) {
-      render(grid, bases, hikes);
-      const rows = grid.batches.flatMap(b => b.arrivals.map(id => times[b.campground]?.results[id]));
-      if (checkedNote && rows.length) {
-        const note = rows.some(r => r?.status !== 'ok') ? t('Some drive times are unavailable.')
-          : fresh !== rows.length ? t('Includes saved drive times. Check again before leaving.')
-          : t('Drive times checked {time}.', {time: new Date().toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})});
-        $('#kt-stay-origin').textContent = checkedNote + ' ' + note;
-      }
+        known.error = e?.code === 'rate_limited' ? t('The routing service asked KampTrail to slow down. No drive time yet.') : e?.code === 'unavailable' ? t('The routing service is busy. No drive time yet.') : e?.message || t('Road routing is unavailable. Try again later.');
+        failed = failed || e || {};
+      } finally { inflight.delete(key); }
     }
+    if (my !== generation) return;
+    render(grid, bases, hikes);
+    retryControl(failed);
+    const rows = grid.batches.flatMap(b => b.arrivals.map(id => times[b.campground]?.results[id]));
+    if (checkedNote && rows.length) {
+      const note = failed || rows.some(r => r?.status !== 'ok') ? t('Some drive times are unavailable.')
+        : fresh !== rows.length ? t('Includes saved drive times. Check again before leaving.')
+        : t('Drive times checked {time}.', {time: new Date().toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})});
+      $('#kt-stay-origin').textContent = checkedNote + ' ' + note;
+    }
+  }
+  function retryControl(failed) {
+    const box = $('#kt-stay-retry');
+    clearInterval(retryTimer);
+    if (!failed) { box.hidden = true; return; }
+    const wait = Number.isFinite(failed.retryAfter) ? Math.min(300, Math.max(0, failed.retryAfter)) : 0;
+    retryAt = Date.now() + wait * 1000;
+    const button = box.querySelector('button'), note = box.querySelector('span');
+    const tick = () => { const left = Math.ceil((retryAt - Date.now()) / 1000); button.disabled = left > 0; note.textContent = left > 0 ? t('You can try again in {n} s.', {n: left}) : ''; if (left <= 0) clearInterval(retryTimer); };
+    box.hidden = false; tick(); if (wait) retryTimer = setInterval(tick, 1000);
+  }
+  function retryTimes() {
+    if (Date.now() < retryAt) return;
+    for (const entry of Object.values(times)) entry.error = '';
+    $('#kt-stay-retry').hidden = true;
+    compare();
   }
   function timeFor(grid, cell, baseIndex) {
     const entry = times[grid.batches[baseIndex].campground], r = entry?.results[cell.arrivalId];
@@ -231,6 +272,8 @@
     if (r.status === 'no_route') return {kind: 'error', text: t('No road route found.')};
     return {kind: 'error', text: t('Drive time withheld: the road could not be matched to the lot.')};
   }
+  // A saved time's date in the planner's own calendar. The stored UTC timestamp is kept as it is.
+  function savedDate(at) { const d = new Date(at); if (Number.isNaN(+d)) return ''; try { return d.toLocaleDateString(doc.documentElement.lang || undefined, {year: 'numeric', month: 'short', day: 'numeric'}); } catch { return d.toDateString(); } }
   function cellHtml(grid, cell, baseIndex) {
     const v = cell.vehicle ? `<p class="kt-stay-vehicle kt-stay-${esc(cell.vehicle.status)}">${esc(global.KampTrailExcursions.vehicleText(cell.vehicle))}</p>` : '';
     const adv = (cell.vehicle?.advisories || []).concat((cell.arrival?.restrictions || []).filter(r => r.kind === 'advisory' && r.scope === 'road_segment' && !(cell.vehicle?.advisories || []).includes(r))).map(r => `<p class="kt-stay-warn">${esc(r.text)}</p>`).join('');
@@ -240,9 +283,11 @@
     const fee = (cell.fees || []).map(f => `<p>${esc(f.amount ? t('Parking: {amount}', {amount: f.amount}) : f.text)}</p>`).join('');
     let head;
     if (cell.status === 'walk') head = `<strong>${esc(t('Walk from camp'))}</strong>`;
-    else if (cell.status === 'drive' || cell.status === 'shuttle') { const x = timeFor(grid, cell, baseIndex); head = `<strong>${esc(cell.status === 'shuttle' ? t('Drive to the shuttle') : t('Drive'))}:</strong> ${esc(x.kind === 'waiting' ? t('Getting drive time…') : x.text)}${x.cached ? ` <span class="kt-fine">${esc(t('(saved {date})', {date: String(x.at).slice(0, 10)}))}</span>` : ''}`; }
+    else if (cell.status === 'drive' || cell.status === 'shuttle') { const x = timeFor(grid, cell, baseIndex); head = `<strong>${esc(cell.status === 'shuttle' ? t('Drive to the shuttle') : t('Drive'))}:</strong> ${esc(x.kind === 'waiting' ? t('Getting drive time…') : x.text)}${x.cached ? ` <span class="kt-stay-small">${esc(t('(saved {date})', {date: savedDate(x.at)}))}</span>` : ''}`; }
     else if (cell.status === 'blocked') head = `<strong>${esc(t('Not with this vehicle'))}</strong>`;
     else if (cell.status === 'base_closed') head = `<strong>${esc(t('This campground is closed for the season'))}</strong> <span class="kt-fine">${esc(cell.season?.condition && !cell.season.condition.to && !(data.campgrounds?.[cell.campground]?.schedule || []).length ? t('Its reopening date is not published yet. No drive time from a closed campground.') : t('No drive time from a closed campground.'))}</span>`;
+    else if (cell.status === 'base_season_unknown') head = `<strong>${esc(t('Season not published for this date'))}</strong> <span class="kt-stay-small">${esc(t('The campground has not published its season for this date, so it may be closed. No drive time until it does.'))}</span>`;
+    else if (cell.status === 'season_unknown') head = `<strong>${esc(t('Season not published for this date'))}</strong> <span class="kt-stay-small">${esc(t('This parking area has not published its season for this date. No drive time until it does.'))}</span>`;
     else if (cell.status === 'closed') head = `<strong>${esc(t('Closed for the season'))}</strong>`;
     else if (cell.status === 'pending') head = `<strong>${esc(t('Parking location not verified yet'))}</strong> <span class="kt-fine">${esc(t('No drive time until it is.'))}</span>`;
     else head = `<strong>${esc(t('No access record'))}</strong>`;
@@ -262,12 +307,20 @@
   }
 
   function status(text) { $('#kt-stay-status').textContent = text; }
-  function save() { status(store.set(plan) ? t('Plan saved on this device.') : t('This browser would not save the plan. Use Send to my phone to keep it.')); }
+  function save() { status(store.set(plan) ? t('Plan saved on this device.') : t('This browser would not save the plan. Use Copy link to keep it.')); }
+  const shareUrl = () => location.origin + location.pathname + '#' + encode(plan);
+  // The browser reports only that its share sheet opened or was dismissed, never that a link reached anyone.
   async function share() {
-    const url = location.origin + location.pathname + '#' + encode(plan);
-    try { if (navigator.share) { await navigator.share({title: t('My KampTrail stay'), url}); status(t('Link shared. Anyone with it can see the campgrounds, hikes and vehicle sizes in this plan.')); return url; } } catch (e) { if (e?.name === 'AbortError') return url; }
-    try { await navigator.clipboard.writeText(url); status(t('Link copied. Anyone with this link can see the campgrounds, hikes and vehicle sizes in this plan. It holds nothing else: no name, location history or account.')); }
-    catch { global.prompt?.(t('Copy this link:'), url); }
+    const url = shareUrl();
+    if (!navigator.share) { status(t('Sharing is not available in this browser. Use Copy link.')); return url; }
+    try { await navigator.share({title: t('My KampTrail stay'), url}); status(t('Share sheet closed. KampTrail cannot tell whether the link was sent. Use Copy link to be sure you have it.')); }
+    catch (e) { status(e?.name === 'AbortError' ? t('Sharing canceled. The link was not sent.') : t('Sharing failed. Use Copy link.')); }
+    return url;
+  }
+  async function copyLink() {
+    const url = shareUrl(), box = dialog.querySelector('.kt-stay-copybox'), input = $('#kt-stay-link');
+    try { await navigator.clipboard.writeText(url); box.hidden = true; status(t('Link copied to the clipboard.')); }
+    catch { input.value = url; box.hidden = false; input.focus(); input.select(); status(t('Copying was blocked. The link is selected below: copy it yourself.')); }
     return url;
   }
 
@@ -275,10 +328,16 @@
     const turn = ++opening;
     ++generation;
     clearTimeout(settle);
-    await global.KampTrailMapLoader?.start?.();
+    // A link can be the first page ever opened: this script runs before the map loader has even been parsed.
+    // Wait for the document's scripts, then for the map modules, and check each dependency by name.
+    // Deferred scripts run while readyState is already 'interactive', so the event itself is awaited.
+    await domReady;
     if (turn !== opening) return;
     if (!dialog) build();
-    const linked = decode(fromHash ?? location.hash);
+    dialog.querySelector('[data-act="share"]').hidden = !global.navigator?.share;
+    dialog.querySelector('.kt-stay-copybox').hidden = true;
+    linkedHash = fromHash ?? location.hash;
+    const linked = decode(linkedHash);
     checkedNote = '';
     times = {};
     camps = [];
@@ -295,20 +354,27 @@
     if (!dialog.open) dialog.showModal();
     $('#kt-stay-camps').textContent = t('Loading campgrounds…');
     try {
-      const evidence = await loadHikes();
+      if (!global.KampTrailMapLoader?.start) throw new Error('map loader');
+      // Hike evidence and the map modules load side by side; either may finish first.
+      const [evidence] = await Promise.all([loadHikes(), global.KampTrailMapLoader.start()]);
       if (turn !== opening) return;
-      if (!global.DataQuality.destinationGeneration?.()) await global.KampTrailData?.ensureDestinations?.();
-      const catalogue = await global.KampTrailData.loadSearchIndex();
-      for (let i = 0; i < 100 && turn === opening && !global.KampTrailData.getSiteDetails?.(); i++) await new Promise(r => setTimeout(r, 100));
+      const missing = ['DataQuality', 'KampTrailData', 'KampTrailRoutes', 'KampTrailExcursions'].filter(n => !global[n]);
+      if (missing.length) throw new Error('missing ' + missing.join(', '));
+      // Nothing is routed or judged without the reviewed destination ledger.
+      if (!global.DataQuality.destinationGeneration()) await global.KampTrailData.ensureDestinations();
+      if (!global.DataQuality.destinationGeneration()) throw new Error('destination evidence');
+      const [catalogue, siteDetails] = await Promise.all([global.KampTrailData.loadSearchIndex(), global.KampTrailData.ensureSiteDetails()]);
       if (turn !== opening) return;
-      details = global.KampTrailData.getSiteDetails?.();
-      if (!details || !catalogue || !evidence.generation) throw new Error('Incomplete evidence');
+      if (!siteDetails || !catalogue || !evidence.generation) throw new Error('Incomplete evidence');
+      details = siteDetails;
       data = evidence;
       index = catalogue;
-    } catch {
+    } catch (e) {
       if (turn !== opening) return;
+      if (global.console) console.warn('Plan a stay: evidence unavailable', e?.message);
       $('#kt-stay-origin').textContent = '';
-      $('#kt-stay-camps').textContent = t('Could not verify the plan. Reconnect and try again.');
+      $('#kt-stay-camps').innerHTML = `<p>${esc(t('Could not verify the plan. Reconnect and try again.'))}</p><button type="button" class="btn" data-act="retry-open">${esc(t('Try again'))}</button>`;
+      $('#kt-stay-camps').querySelector('button').disabled = false;
       return;
     }
     controls.forEach(el => { el.disabled = false; });

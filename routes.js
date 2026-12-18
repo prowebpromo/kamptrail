@@ -240,6 +240,9 @@
       try{response=await fetch('api/drive-times.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({origin:pt(o.point),destinations:todo.map(r=>pt(r._d.point)),direction}),signal:controller.signal});
         data=await response.json().catch(()=>({}));}finally{clearTimeout(timer);}
       if(!current())throw invalidated();
+      // Slow-down and busy answers carry their code and any Retry-After (seconds or a date) for the caller. No retry here.
+      if(response.status===429||response.status===503){const ra=response.headers.get('Retry-After');let sec=ra==null||ra===''?NaN:Number(ra);if(ra&&!Number.isFinite(sec)){const at=Date.parse(ra);if(Number.isFinite(at))sec=Math.max(0,(at-Date.now())/1000);}
+        throw Object.assign(new Error(t("Road routing is unavailable. Try again later.")),{code:response.status===429?'rate_limited':'unavailable',status:response.status,retryAfter:Number.isFinite(sec)?Math.ceil(sec):undefined});}
       if(response.status===501&&data.table_unavailable){
         // Without the table service, only a few explicitly chosen places, one route request each, spaced out.
         if(todo.length>settings.fallbackMax)throw Object.assign(new Error(t("Drive times for many places at once are unavailable right now. Choose up to five places.")),{code:'choose_fewer',max:settings.fallbackMax});

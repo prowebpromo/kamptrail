@@ -178,3 +178,63 @@ test('Codex: a base campground closed for the season is not a routing origin', (
   const other = X.compare({campgrounds: [{id: 'ridb:1'}], hikes, arrivals: ledger.arrivals, vehicle: pickup(17), date: SUMMER, campgroundSeasons: seasons});
   assert.equal(other.cells[0].some(c => c.status === 'base_closed'), false);
 });
+
+// PR #259 retest P1-1 and P1-2: the published evidence, read on the Tahoe calendar whatever the planner's zone.
+const published = require('../data/hikes/hikes.json');
+const ZONE = published.regions['south-lake-tahoe'].timezone;
+const pubHikes = Object.entries(published.hikes).map(([id, h]) => ({id, ...h}));
+function counts(date, tz = ZONE, bases = [FALLEN, NEVADA]) {
+  const g = X.compare({campgrounds: bases.map(id => ({id})), hikes: pubHikes, arrivals: published.arrivals, vehicle: pickup(17), date, campgroundSeasons: published.campgrounds, timeZone: tz});
+  return g.cells.map(row => ({drive: row.filter(c => c.routable).length, walk: row.filter(c => c.status === 'walk').length, statuses: [...new Set(row.map(c => c.status))].sort().join(',')}));
+}
+const BOUNDARIES = [
+  ['2027-05-20T18:00:00-07:00', [0, 0], 'base_closed'], ['2027-05-20T23:59:59-07:00', [0, 0], 'base_closed'],
+  // Opening day: Taylor Creek parking (Lake of the Sky) opens June 1, so it is the one closed pair.
+  ['2027-05-21T00:00:00-07:00', [3, 4]], ['2027-07-15T12:00:00-07:00', [4, 5]],
+  ['2027-10-11T18:00:00-07:00', [4, 5]], ['2027-10-11T23:59:59-07:00', [4, 5]],
+  ['2027-10-12T00:00:00-07:00', [0, 0], 'base_closed'],
+  // 2028 has no published season: neither open nor confirmed closed, and nothing is routed.
+  ['2028-01-15T12:00:00-08:00', [0, 0], 'base_season_unknown'],
+];
+test('P1-2: seasons change at Tahoe local midnight, not UTC midnight', () => {
+  for (const [at, [fl, nb], only] of BOUNDARIES) {
+    const [a, b] = counts(at);
+    assert.deepEqual([a.drive, b.drive], [fl, nb], at);
+    if (only) assert.deepEqual([a.statuses, b.statuses], [only, only], at);
+    else assert.equal(a.walk, 1, `${at}: Moraine is a walk from Fallen Leaf`);
+  }
+  // A calendar date from the plan is already local and is not shifted.
+  assert.deepEqual(counts('2027-05-20').map(x => x.drive), [0, 0]);
+  assert.deepEqual(counts('2027-05-21').map(x => x.drive), [3, 4]);
+});
+test('P1-2: equivalent instants give the same Tahoe decision in Pacific, Eastern and UTC browsers', () => {
+  const {execFileSync} = require('node:child_process');
+  const script = `const X=require('./excursions.js'),d=require('./data/hikes/hikes.json');const tz=d.regions['south-lake-tahoe'].timezone;
+    const at=${JSON.stringify(BOUNDARIES.map(b => b[0]))};
+    console.log(JSON.stringify(at.map(a=>X.compare({campgrounds:[{id:'${FALLEN}'},{id:'${NEVADA}'}],hikes:Object.entries(d.hikes).map(([id,h])=>({id,...h})),arrivals:d.arrivals,vehicle:{kind:'pickup',lengthFt:17},date:new Date(a),campgroundSeasons:d.campgrounds,timeZone:tz}).cells.map(r=>r.map(c=>c.status).join()))));`;
+  const runs = ['America/Los_Angeles', 'America/New_York', 'UTC'].map(TZ => execFileSync(process.execPath, ['-e', script], {env: {...process.env, TZ}, encoding: 'utf8'}));
+  assert.equal(runs[1], runs[0]); assert.equal(runs[2], runs[0]);
+});
+test('P1-1: William Kent follows its published 2027 season', () => {
+  const wk = published.campgrounds['ridb:232874'];
+  assert.equal(wk.schedule[0].evidence[0].url, 'https://www.recreation.gov/camping/campgrounds/232874');
+  assert.equal(wk.schedule[0].review.reviewer, 'Codex');
+  assert.equal(wk.conditions[0].from, '2026-10-12', 'the winter closure history is kept');
+  const state = at => X.seasonFor(wk, at, ZONE).state;
+  assert.equal(state('2027-01-15T12:00:00-08:00'), 'closed_condition');
+  assert.equal(state('2027-05-20T23:59:59-07:00'), 'closed_condition');
+  assert.equal(state('2027-05-21T00:00:00-07:00'), 'in_season');
+  assert.equal(state('2027-07-15T12:00:00-07:00'), 'in_season');
+  assert.equal(state('2027-10-11T23:59:59-07:00'), 'in_season');
+  assert.equal(state('2027-10-12T00:00:00-07:00'), 'out_of_season');
+  // A summer base: William Kent with Nevada Beach routes in July 2027.
+  assert.ok(counts('2027-07-15T12:00:00-07:00', ZONE, ['ridb:232874', NEVADA])[0].drive > 0);
+});
+test('P1-2: expired seasonal evidence is unknown, never open; records without seasonal evidence are not held back', () => {
+  const s = X.seasonFor(published.campgrounds[FALLEN], '2028-07-15T12:00:00-07:00', ZONE);
+  assert.equal(s.state, 'season_unknown');
+  assert.equal(X.seasonFor({schedule: [{text: 'Open year round.'}]}, '2028-07-15T12:00:00-07:00', ZONE).state, 'unknown');
+  // Vikingsholm lot (sunrise to sunset, no dated season) stays routable in July 2027.
+  const vik = X.pairing({campgroundId: NEVADA, hike: pubHikes.find(h => h.id.includes('vikingsholm')), arrivals: published.arrivals, vehicle: pickup(17), date: '2027-07-15', timeZone: ZONE});
+  assert.equal(vik.routable, true);
+});

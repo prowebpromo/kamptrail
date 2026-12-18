@@ -49,3 +49,15 @@ test('South Lake Tahoe from the release data: 35 ft fifth wheel, no hookups, cou
   assert.equal(by['ridb:232874']?.qualifying, 16, 'William Kent');
   assert.equal(camps[0].result.state === 'fits' || camps[0].result.state === 'caveat', true, 'documented matches first');
 });
+
+test('every Plan a stay and excursion string has Spanish and French text', () => {
+  const fs = require('node:fs'), vm = require('node:vm');
+  const src = fs.readFileSync('plan-stay.js', 'utf8') + fs.readFileSync('excursions.js', 'utf8');
+  const keys = new Set([...src.matchAll(/\bt\('((?:[^'\\]|\\.)*)'/g)].map(m => m[1].replace(/\\'/g, "'")));
+  const ctx = {}; ctx.window = ctx; vm.createContext(ctx);
+  for (const f of ['locale-es.js', 'locale-fr.js']) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx);
+  for (const [name, pack] of [['es', ctx.KampTrailI18nEs], ['fr', ctx.KampTrailI18nFr]]) {
+    const missing = [...keys].filter(k => !Object.hasOwn(pack.messages, k));
+    assert.deepEqual(missing, [], `${name} is missing planner strings`);
+  }
+});
