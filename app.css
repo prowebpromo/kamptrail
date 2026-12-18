@@ -607,3 +607,42 @@ body.kt-map-guard #map{pointer-events:none}
 .kt-alternatives>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .kt-alternatives ul{margin:.25rem 0 0;padding-left:1.1rem}
 .kt-alternatives li{margin:.2rem 0}
+
+/* 2.63.0 Plan a stay. Phone first: one column, no wide tables. */
+.kt-stay{width:min(720px,100vw);max-width:100vw;max-height:100dvh;padding:0;border:0;border-radius:12px}
+.kt-stay::backdrop{background:rgba(0,0,0,.45)}
+.kt-stay-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.75rem 1rem;background:#fff;border-bottom:1px solid #ddd;z-index:1}
+.kt-stay-head h2{margin:0;font-size:1.2rem}
+.kt-stay-step,.kt-stay-note,.kt-stay-actions,#kt-stay-status{padding:0 1rem}
+.kt-stay-step{border-bottom:1px solid #eee;padding-bottom:.75rem}
+.kt-stay-step h3{font-size:1rem;margin:.75rem 0 .5rem}
+.kt-stay-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;border:0;padding:0;margin:.25rem 0}
+.kt-stay-row label{display:flex;flex-direction:column;font-size:.9rem;min-width:9rem;flex:1}
+.kt-stay-row input,.kt-stay-row select,#kt-stay-region{min-height:44px;font-size:16px}
+.kt-stay-camp,.kt-stay-hikecard{border:1px solid #ccd;border-radius:8px;padding:.6rem .75rem;margin:.5rem 0;background:#fafbfd}
+.kt-stay-camp h4,.kt-stay-hikecard h4{margin:0 0 .25rem}
+.kt-stay-camp p,.kt-stay-hikecard p,.kt-stay-cell p{margin:.2rem 0}
+.kt-stay-camp.is-primary{border-color:#1b6e3a;box-shadow:inset 4px 0 #1b6e3a}
+.kt-stay-camp.is-backup{border-color:#3a5a9b;box-shadow:inset 4px 0 #3a5a9b}
+#kt-stay-camps [data-extra]{display:none}
+#kt-stay-camps.kt-show-all [data-extra]{display:block}
+.kt-stay-camp .btn,.kt-stay-actions .btn{min-height:44px}
+.kt-stay-hike{display:flex;gap:.5rem;align-items:flex-start;padding:.5rem 0;min-height:44px}
+.kt-stay-hike input{width:22px;height:22px;flex:none}
+.kt-stay-cell{border-top:1px dashed #ccd;margin-top:.4rem;padding-top:.4rem}
+.kt-stay-base{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:#555}
+.kt-stay-warn{color:#7a4b00}
+.kt-stay-vehicle.kt-stay-prohibited,.kt-stay-vehicle.kt-stay-exceeds{color:#9b1c1c;font-weight:600}
+.kt-stay-actions{display:flex;gap:.5rem;flex-wrap:wrap;padding-top:.75rem;padding-bottom:.25rem}
+#kt-stay-status:not(:empty){margin:.5rem 1rem;padding:.65rem .8rem;font-weight:700;background:#eff7f0;color:#203e2e;border-left:4px solid currentColor;scroll-margin-bottom:1rem}
+#kt-stay-status[data-tone="cancel"]:not(:empty){background:#fff4d6;color:#704500}
+#kt-stay-status[data-tone="error"]:not(:empty){background:#fff0ef;color:#90251d}
+.kt-stay .kt-fine,.kt-stay-small{font-size:14px;line-height:1.45;color:#4a5a40}
+.kt-stay .btn{min-height:44px;min-width:44px}
+.kt-stay .kt-linkbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem}
+.kt-stay .kt-inline,.kt-stay-row label.kt-inline{display:flex;flex-direction:row;align-items:center;gap:.5rem;min-height:44px;flex:0 0 auto;min-width:0;padding-right:.75rem;cursor:pointer}
+.kt-stay .kt-inline input{width:22px;height:22px;margin:0;flex:none}
+.kt-stay-hikecard a,.kt-stay-camp a{display:inline-flex;align-items:center;min-height:44px}
+.kt-stay-copybox{display:block;padding:0 1rem}.kt-stay-copybox input{width:100%;min-height:44px;font-size:16px;box-sizing:border-box}
+#kt-stay-retry{padding:0;margin:.5rem 0}
+@media (max-width:600px){.kt-stay{width:100vw;height:100dvh;border-radius:0;margin:0}}
