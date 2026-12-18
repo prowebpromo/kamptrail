@@ -59,31 +59,44 @@ function builtPreview() {
   const result = build({source: productionFixture(), out, sha: SHA, pr: PR, version: '2.62.1', builtAt: '2026-12-17T00:00:00Z'});
   return {out, site: result.site, manifest: result.manifest};
 }
-test('preview hash rotation preserves the deployed paths without loading stale scripts', () => {
-  const source = productionFixture(), out = tmp();
-  const pack = () => build({source, out, sha: SHA, pr: PR, version: '2.63.0'});
-  const previous = ['app.bundle.353d292fe9.js', 'plan-stay.623981544a.js'];
-  previous.push('app.bundle.ef57644614.js', 'plan-stay.d4b7815fd8.js', 'app.e97978aa07.css');
-  const current = ['app.bundle.1111111111.js', 'plan-stay.2222222222.js', 'app.bundle.1111111111.js', 'plan-stay.2222222222.js', 'app.3333333333.css'];
-  for (const name of current) write(source, name, '/* current fixture */');
-  for (const file of ['index.html', 'service-worker.js']) {
-    const refs = current.map(name => file === 'index.html' ? '<script src="' + name + '"></script>' : '// ' + name);
-    write(source, file, read(source, file) + '\n' + refs.join('\n'));
-  }
-  const {site} = pack();
-  assert.deepEqual(verifyArtifact(out, {sha: SHA, pr: PR}), []);
-  for (const [i, name] of previous.entries()) {
-    const snapshot = fs.readFileSync(path.join(root, 'scripts/preview/retained', name + '.snapshot'));
-    assert.deepEqual(fs.readFileSync(path.join(site, name)), snapshot);
-    for (const file of ['index.html', 'service-worker.js']) {
-      assert.ok(read(site, file).includes(current[i]));
-      assert.ok(!read(site, file).includes(name));
+test('preview publisher rotates only replaced shell assets and preserves the outgoing generation', t => {
+  const dir = tmp(), remote = path.join(dir, 'preview.git'), site = path.join(dir, 'site');
+  t.after(() => fs.rmSync(dir, {recursive: true, force: true}));
+  execFileSync('git', ['init', '--quiet', '--bare', remote]);
+  for (const file of ['.htaccess', '.user.ini']) write(site, file, 'rendered');
+  const send = () => publish({remote, site, sha: SHA, pr: PR});
+  const names = n => ['app.bundle.' + n.repeat(10) + '.js', 'app.' + n.repeat(10) + '.css'];
+  const generation = n => {
+    for (const file of fs.readdirSync(site)) if (/\.[a-f0-9]{10}\./.test(file)) fs.unlinkSync(path.join(site, file));
+    write(site, 'release.json', JSON.stringify({preview: true, source_commit: SHA, pr: PR, built_at: n}));
+    for (const file of names(n)) {
+      write(site, file, n);
+      write(site, file.replace(/\.[a-f0-9]{10}\./, '.'), n);
     }
-    write(source, name, snapshot);
-  }
-  assert.doesNotThrow(pack);
-  write(source, previous[0], '/* different bytes at immutable URL */');
-  assert.throws(pack, /Preview asset collision/);
+    write(site, 'index.html', names(n).map(f => '<script src="' + f + '?v=2"></script>').join(''));
+    write(site, 'service-worker.js', names(n).map(f => "'" + f + "?v=2'").join(','));
+  };
+  generation('a');
+  const first = send();
+  generation('b');
+  write(site, names('a')[0], 'changed');
+  assert.throws(send, /asset collision/);
+  generation('b');
+  write(site, 'app.css', 'different');
+  assert.throws(send, /missing previous path/);
+  generation('b');
+  fs.appendFileSync(path.join(site, 'service-worker.js'), names('a')[1]);
+  assert.throws(send, /missing previous path/);
+  generation('b');
+  send();
+  assert.equal(send().unchanged, true);
+  generation('c');
+  const third = send();
+  const files = git(remote, 'ls-tree', '--name-only', third.commit).split('\n');
+  for (const f of names('a')) assert.ok(!files.includes(f));
+  for (const f of [...names('b'), ...names('c')]) assert.ok(files.includes(f));
+  const back = publish({remote, rollback: first.commit});
+  assert.equal(git(remote, 'rev-parse', back.commit + '^{tree}'), git(remote, 'rev-parse', first.commit + '^{tree}'));
 });
 
 // A malicious build can always write a matching manifest. Policy checks must still catch the change.
