@@ -20,9 +20,11 @@ const write = (dir, rel, data) => { fs.mkdirSync(path.dirname(path.join(dir, rel
 const read = (dir, rel) => fs.readFileSync(path.join(dir, rel), 'utf8');
 
 // A small production build: the real API folder, .htaccess, service worker and client cache code, plus pages.
-function productionFixture() {
+function productionFixture(apiRoot = path.join(root, 'api')) {
   const dir = tmp();
-  fs.cpSync(path.join(root, 'api'), path.join(dir, 'api'), {recursive: true});
+  // Parallel release builds atomically replace permission shards. Never enter that generated directory.
+  const permissions = path.join(apiRoot, '_data', 'permissions');
+  fs.cpSync(apiRoot, path.join(dir, 'api'), {recursive: true, filter: src => src !== permissions});
   write(dir, 'api/_data/permissions/00.json', '{}');
   write(dir, '.htaccess', read(root, 'hosting.htaccess'));
   const page = title => `<!doctype html>\n<html lang="en">\n<head>\n<meta name="robots" content="index">\n<link rel="canonical" href="${P.PREVIEW_ORIGIN}">\n<link rel="manifest" href="manifest.json?v=2.62.1">\n<title>${title}</title></head>\n<body class="x">\n<p>${title}</p>\n</body>\n</html>\n`;
@@ -39,6 +41,18 @@ function productionFixture() {
   write(dir, 'data/campsites/index.json', '{}');
   return dir;
 }
+
+test('preview fixture isolates generated permission shards while copying sibling API files', t => {
+  const api = tmp();
+  t.after(() => fs.rmSync(api, {recursive: true, force: true}));
+  write(api, '_data/permissions/ff.json', '{}');
+  write(api, '_data/permissions/00.tmp', 'pending');
+  write(api, '_lib/example.php', 'fixture');
+  const dir = productionFixture(api);
+  t.after(() => fs.rmSync(dir, {recursive: true, force: true}));
+  assert.deepEqual(fs.readdirSync(path.join(dir, 'api/_data/permissions')), ['00.json']);
+  assert.equal(read(dir, 'api/_lib/example.php'), 'fixture');
+});
 
 function builtPreview() {
   const out = tmp();
