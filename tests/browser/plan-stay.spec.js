@@ -424,3 +424,33 @@ test('Share: Escape while pending keeps the unsaved plan, subsequent Escape clos
   await page.keyboard.press('Escape');
   await expect(d).toBeHidden();
 });
+
+test('weather is opt-in, reports source time and statewide alerts, and fails independently of routing', async ({page, context}) => {
+  const sent = await setup(page, context);
+  let calls = 0;
+  await page.route('**/api/stay-weather.php?*', route => {
+    calls++;
+    const q = new URL(route.request().url()).searchParams;
+    expect(Number(q.get('lat'))).toBeGreaterThan(38);
+    expect(Number(q.get('lon'))).toBeLessThan(-119);
+    if (calls > 1) return route.abort();
+    const fetched_at = '2027-07-15T16:05:00Z';
+    return route.fulfill({json: {ok: true, state: 'CA',
+      forecast: {fetched_at, periods: [{name: 'Today', temperature: 73, temperatureUnit: 'F', shortForecast: 'Mostly sunny'}]},
+      alerts: {fetched_at, items: [{headline: 'Test advisory <em>statewide</em>'}]}}});
+  });
+  const d = await fill(page);
+  await expect.poll(() => sent.length).toBe(2);
+  expect(calls).toBe(0);
+  const camp = d.locator('[data-camp="' + FALLEN + '"] .kt-stay-weather');
+  await camp.locator('button').click();
+  for (const label of ['NOAA', 'Last fetched', '73°F', 'CA statewide alerts', 'Test advisory <em>statewide</em>'])
+    await expect(camp).toContainText(label);
+  await expect(camp.locator('em')).toHaveCount(0);
+  const trail = d.locator('.kt-stay-hikecard .kt-stay-weather').first();
+  await trail.locator('button').click();
+  await expect(trail).toContainText('UNKNOWN');
+  await expect(trail.locator('button')).toBeEnabled();
+  await expect(d).toBeVisible();
+  expect(sent.length).toBe(2);
+});

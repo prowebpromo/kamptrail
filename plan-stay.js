@@ -116,6 +116,7 @@
       const b = e.target.closest('[data-act]'); if (!b) return;
       const act = b.dataset.act;
       if (act === 'close') dialog.close();
+      else if (act === 'weather') loadWeather(b);
       else if (act === 'save') save();
       else if (act === 'share') share();
       else if (act === 'copy') copyLink();
@@ -156,7 +157,7 @@
     const documented = camps.filter(c => ['fits', 'caveat'].includes(c.result.state));
     const rest = camps.length - documented.length;
     const card = c => `<article class="kt-stay-camp${c.id === plan.primary ? ' is-primary' : ''}${c.id === plan.backup ? ' is-backup' : ''}" data-camp="${esc(c.id)}"${['fits', 'caveat'].includes(c.result.state) ? '' : ' data-extra'}>
-        <h4>${esc(c.name)}</h4><p class="kt-fine">${esc(t('{n} mi from the area center', {n: c.miles}))}</p><p>${esc(c.text)}</p>${seasonNote(c.id)}
+        <h4>${esc(c.name)}</h4><p class="kt-fine">${esc(t('{n} mi from the area center', {n: c.miles}))}</p><p>${esc(c.text)}</p>${seasonNote(c.id)}${weatherButton(c.feature.geometry?.coordinates?.slice().reverse())}
         ${c.approach.map(a => `<p class="kt-stay-warn"><strong>${esc(t('Road access limits:'))}</strong> ${esc(t('“{text}”', {text: a.text}))} <span class="kt-fine">(${esc(t(a.source))})</span></p>`).join('')}
         <div class="kt-stay-row"><button type="button" class="btn" data-act="primary" data-id="${esc(c.id)}" aria-pressed="${c.id === plan.primary}">${esc(c.id === plan.primary ? t('Base ✓') : t('Make base'))}</button>
         <button type="button" class="btn" data-act="backup" data-id="${esc(c.id)}" aria-pressed="${c.id === plan.backup}">${esc(c.id === plan.backup ? t('Backup ✓') : t('Make backup'))}</button></div></article>`;
@@ -287,6 +288,40 @@
   }
   // A saved time's date in the planner's own calendar. The stored UTC timestamp is kept as it is.
   function savedDate(at) { const d = new Date(at); if (Number.isNaN(+d)) return ''; try { return d.toLocaleDateString(doc.documentElement.lang || undefined, {year: 'numeric', month: 'short', day: 'numeric'}); } catch { return d.toDateString(); } }
+  // Optional, user-initiated lookups never participate in route or restoration promises.
+  function weatherButton(point) {
+    if (!Array.isArray(point) || point.length !== 2 || !point.every(Number.isFinite)) return '';
+    return `<div class="kt-stay-weather"><button type="button" class="kt-linkbtn" data-act="weather" data-point="${point.map(n => n.toFixed(4)).join(',')}">${esc(t('7-day weather and state alerts'))}</button><div aria-live="polite"></div></div>`;
+  }
+  async function loadWeather(button) {
+    const [lat, lon] = button.dataset.point.split(',');
+    const box = button.nextElementSibling;
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
+    button.disabled = true;
+    box.textContent = t('Checking NOAA / National Weather Service…');
+    const stamp = section => {
+      const time = Date.parse(section?.fetched_at);
+      if (!Number.isFinite(time)) throw new Error('missing fetch time');
+      return esc(t('Last fetched {time}', {time: new Date(time).toLocaleString()}));
+    };
+    try {
+      if (global.navigator.onLine === false) throw new Error('offline');
+      const res = await fetch('api/stay-weather.php?lat=' + lat + '&lon=' + lon, {signal: controller.signal, cache: 'no-store'});
+      if (res.status !== 200) throw new Error('weather unavailable');
+      const {ok, forecast, alerts, state} = await res.json();
+      if (!ok) throw new Error('invalid response');
+      const periods = forecast?.periods, items = alerts?.items;
+      const outlook = periods?.length ? `<p>${stamp(forecast)}</p><ul>${periods.map(p =>
+        `<li><strong>${esc(p.name)}</strong> ${esc(p.temperature)}°${esc(p.temperatureUnit)} · ${esc(p.shortForecast)}</li>`).join('')}</ul>` : `<p>${esc(t('Forecast UNKNOWN.'))}</p>`;
+      const warnings = Array.isArray(items) && /^[A-Z]{2}$/.test(state) ?
+        `<p><strong>${esc(t('{state} statewide alerts', {state}))}</strong> · ${stamp(alerts)}</p>` +
+        (items.length ? `<ul>${items.map(a => `<li>${esc(a.headline || a.event)}</li>`).join('')}</ul>` : `<p>${esc(t('No active alerts returned for this state.'))}</p>`) :
+        `<p>${esc(t('State alerts UNKNOWN.'))}</p>`;
+      box.innerHTML = `<p><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">NOAA / National Weather Service</a></p>${warnings}${outlook}`;
+    } catch {
+      box.textContent = t('Forecast and alerts UNKNOWN. Check your connection and try again.');
+    } finally { clearTimeout(timer); button.disabled = false; }
+  }
   function cellHtml(grid, cell, baseIndex) {
     const v = cell.vehicle ? `<p class="kt-stay-vehicle kt-stay-${esc(cell.vehicle.status)}">${esc(global.KampTrailExcursions.vehicleText(cell.vehicle))}</p>` : '';
     const adv = (cell.vehicle?.advisories || []).concat((cell.arrival?.restrictions || []).filter(r => r.kind === 'advisory' && r.scope === 'road_segment' && !(cell.vehicle?.advisories || []).includes(r))).map(r => `<p class="kt-stay-warn">${esc(r.text)}</p>`).join('');
@@ -313,7 +348,10 @@
       const permits = (h.permits || []).filter(p => p.kind !== 'none').map(p => `<p class="kt-stay-warn">${esc(p.text)}</p>`).join('');
       const nopermit = (h.permits || []).filter(p => p.kind === 'none').map(p => `<p class="kt-fine">${esc(p.text)}</p>`).join('');
       return `<article class="kt-stay-hikecard" data-hike="${esc(h.id)}"><h4>${esc(h.name)}</h4><p>${esc(h.distance.text)}${h.distance.type === 'unstated' ? ` <span class="kt-fine">${esc(t('(the agency does not say one way or round trip)'))}</span>` : ''}${h.elevation_gain?.text ? ' · ' + esc(t('{g} gain', {g: h.elevation_gain.text})) : ''}</p>
-        ${permits}${nopermit}${bases.map((b, i) => cellHtml(grid, grid.cells[i][j], i)).join('')}
+        ${permits}${nopermit}${[...new Set(grid.cells.map(row => row[j]?.arrivalId))].map(id => {
+          const a = data.arrivals[id];
+          return a?.state === 'verified' && a.point ? `<div class="kt-fine">${esc(a.name)}${weatherButton(a.point)}</div>` : '';
+        }).join('')}${bases.map((b, i) => cellHtml(grid, grid.cells[i][j], i)).join('')}
         ${ev ? `<p class="kt-fine">${esc(t('Source: {agency}, retrieved {date}.', {agency: h.agency, date: ev.retrieved}))} <a href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer">${esc(t('Agency page'))}</a></p>` : ''}</article>`;
     }).join('');
     $('#kt-stay-credit').hidden = !grid.batches.some(b => b.arrivals.length);
