@@ -333,8 +333,14 @@
     if (!navigator.share) { status(t('Sharing is not available in this browser. Use Copy link.')); return url; }
     // Some systems (Windows) report success when the sheet takes the link, before anyone picks a recipient.
     status(t('Share sheet opened. KampTrail cannot tell whether the link is sent. Use Copy link to keep a copy.'));
+    // One Escape meant for the share sheet can also reach the modal. Only guard this
+    // pending request, never a later planner session or the explicit Close button.
+    const turn = opening;
+    const guard = event => { if (turn === opening) event.preventDefault(); };
+    dialog.addEventListener('cancel', guard, {once: true});
     try { await navigator.share({title: t('My KampTrail stay'), url}); }
-    catch (e) { status(e?.name === 'AbortError' ? t('Sharing canceled. The link was not sent.') : t('Sharing failed. Use Copy link.'), e?.name === 'AbortError' ? 'cancel' : 'error'); }
+    catch (e) { if (turn === opening && dialog.open) status(e?.name === 'AbortError' ? t('Sharing canceled. The link was not sent.') : t('Sharing failed. Use Copy link.'), e?.name === 'AbortError' ? 'cancel' : 'error'); }
+    finally { dialog.removeEventListener('cancel', guard); }
     return url;
   }
   async function copyLink() {
