@@ -150,10 +150,17 @@
 
   // The comparison grid: every chosen campground against every chosen hike, plus one routing batch per
   // campground with each verified arrival once, however many hikes share it.
-  function compare({campgrounds, hikes, arrivals, vehicle: vin, date}) {
+  // A base campground closed for the season on the plan date is not an origin: its cells say so and nothing is sent.
+  function compare({campgrounds, hikes, arrivals, vehicle: vin, date, campgroundSeasons}) {
     const cells = [], batches = [];
     for (const c of campgrounds || []) {
       const row = [], arrivalIds = [];
+      const rec = campgroundSeasons?.[c.id], season = rec ? seasonFor(rec, date) : null;
+      if (season && (season.state === 'out_of_season' || season.state === 'closed_condition')) {
+        for (const h of hikes || []) row.push({campground: c.id, hike: h.id, mode: null, status: 'base_closed', routable: false, season, reasons: [{code: 'base_closed', text: season.condition?.text || ''}]});
+        cells.push(row); batches.push({campground: c.id, arrivals: []});
+        continue;
+      }
       for (const h of hikes || []) {
         const p = pairing({campgroundId: c.id, hike: h, arrivals, vehicle: vin, date});
         row.push({campground: c.id, hike: h.id, ...p});
