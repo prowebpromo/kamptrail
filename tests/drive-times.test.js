@@ -33,6 +33,30 @@ const ok = results => ({ok: true, status: 200, json: async () => ({ok: true, pro
 const base = place('ridb:1', -106.9, 38.5);
 const heads = [place('th:1', -107, 38.6, {name: 'Bambi'}), place('th:2', -107.1, 38.7), place('th:3', -107.2, 38.8)];
 
+test('a faster second drive batch still leaves the server its admission interval after a slow first hop', async () => {
+  const {ctx, R} = load();
+  const starts = [], arrivals = [];
+  let now = Date.now();
+  ctx.Date = class extends Date { static now() { return now; } };
+  ctx.setTimeout = (fn, ms) => {
+    if (ms < 20000) { now += ms; fn(); } // Leave the fetch abort timer pending.
+    return 1;
+  };
+  ctx.clearTimeout = () => {};
+  ctx.respond = () => {
+    starts.push(now);
+    now += starts.length === 1 ? 350 : 30; // Synthetic cold and warm proxy hops.
+    arrivals.push(now);
+    now += 400;
+    return ok([{duration: 600, distance: 6000, destination_gap_m: 5}]);
+  };
+  await R.driveTimes(base, [heads[0]]);
+  await R.driveTimes(heads[1], [heads[0]]);
+  assert.equal(starts.length, 2);
+  assert.ok(starts[1] - starts[0] >= 1200);
+  assert.ok(arrivals[1] - arrivals[0] >= 1100);
+});
+
 test('one request for every routable destination, with road and straight-line distance kept apart', async () => {
   const {ctx, calls, R} = load();
   ctx.respond = () => ok([{duration: 1080, distance: 9978, destination_gap_m: 20}, {duration: 1500, distance: 15000, destination_gap_m: 450}, null]);

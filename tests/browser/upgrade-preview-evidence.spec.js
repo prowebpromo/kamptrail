@@ -3,6 +3,7 @@
 // (dist/kamptrail) in winter. Opt-in: KT_OLD_PACKAGE=/path/to/old/dist/kamptrail npx playwright test upgrade-preview
 // Both routing endpoints are intercepted; nothing reaches a live router.
 const {test, expect} = require('@playwright/test');
+const {cacheName, shellDigest} = require('../../scripts/release-stamps');
 const http = require('node:http'), fs = require('node:fs/promises'), path = require('node:path');
 const OLD = process.env.KT_OLD_PACKAGE, NEW = process.env.KT_NEW_PACKAGE || path.resolve(__dirname, '../../dist/kamptrail');
 const FALLEN = 'ridb:232769', NEVADA = 'ridb:232768';
@@ -11,6 +12,10 @@ test.skip(!OLD, 'set KT_OLD_PACKAGE to a release build of the previous preview')
 
 test('previous preview with saved summer times, then the new release in winter: ten closed-base cells, nothing sent', async ({page, context}) => {
   test.setTimeout(300000);
+  // A previous preview can also have a valid kt-v118 digest. Only the new build proves takeover.
+  const worker = await fs.readFile(path.join(NEW, 'service-worker.js'), 'utf8');
+  const targetShell = `${cacheName(worker)}-${shellDigest(worker)}`;
+  expect(targetShell).toMatch(/^kt-v118-[0-9a-f]{12}$/);
   let dir = OLD;
   const server = http.createServer(async (req, res) => {
     try { const p = new URL(req.url, 'http://x').pathname, file = path.join(dir, p.endsWith('/') ? p + 'index.html' : p);
@@ -40,6 +45,8 @@ test('previous preview with saved summer times, then the new release in winter: 
     await d.locator('[data-act="save"]').click();
     const oldShell = await page.evaluate(async () => (await caches.keys()).filter(k => /:kt-v\d+/.test(k)));
     console.log('previous preview: shell', oldShell.join(), '| drive-time batches', drive.length);
+    expect(oldShell).toHaveLength(1);
+    expect(oldShell[0].split(':').pop()).not.toBe(targetShell);
     expect(drive.length).toBeGreaterThan(0);
 
     // New release, 15 January 2027. The planner is opened at once, while the previous worker still controls the page.
@@ -55,7 +62,8 @@ test('previous preview with saved summer times, then the new release in winter: 
     await expect(d.locator('#kt-stay-compare')).not.toContainText('min ·');
     // The new worker takes over and the previous shell is removed; the page may reload itself once.
     await expect.poll(async () => { try { return await page.evaluate(async () => (await caches.keys()).filter(k => /:kt-v\d+/.test(k)).map(k => k.split(':').pop())); } catch { return null; } }, {timeout: 120000})
-      .toEqual([expect.stringMatching(/^kt-v118-[0-9a-f]{12}$/)]);
+      .toEqual([targetShell]);
+    console.log('upgraded preview: shell', targetShell);
     for (const step of ['reload', 'offline']) {
       if (step === 'offline') await context.setOffline(true);
       await page.reload({waitUntil: 'domcontentloaded'});

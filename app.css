@@ -634,6 +634,9 @@ body.kt-map-guard #map{pointer-events:none}
 .kt-stay-warn{color:#7a4b00}
 .kt-stay-vehicle.kt-stay-prohibited,.kt-stay-vehicle.kt-stay-exceeds{color:#9b1c1c;font-weight:600}
 .kt-stay-actions{display:flex;gap:.5rem;flex-wrap:wrap;padding-top:.75rem;padding-bottom:.25rem}
+#kt-stay-status:not(:empty){margin:.5rem 1rem;padding:.65rem .8rem;font-weight:700;background:#eff7f0;color:#203e2e;border-left:4px solid currentColor;scroll-margin-bottom:1rem}
+#kt-stay-status[data-tone="cancel"]:not(:empty){background:#fff4d6;color:#704500}
+#kt-stay-status[data-tone="error"]:not(:empty){background:#fff0ef;color:#90251d}
 .kt-stay .kt-fine,.kt-stay-small{font-size:14px;line-height:1.45;color:#4a5a40}
 .kt-stay .btn{min-height:44px;min-width:44px}
 .kt-stay .kt-linkbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem}

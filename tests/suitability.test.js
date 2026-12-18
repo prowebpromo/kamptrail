@@ -211,3 +211,11 @@ test('a rig longer than a combined limit is excluded without a travel length', (
   assert.equal(run(camp([site(1, {fifth_wheel: 40}, {veh: 45})], combined), {...FW35, travelLength: 50}).state, 'no');
   assert.equal(run(camp([site(1, {fifth_wheel: 40}, {veh: 60})], combined), {...FW35, travelLength: 55}).state, 'fits');
 });
+
+test('empty length and hookup filters give a count without implying a fit', () => {
+  const c = criteria({rigSize: 'fifth_wheel', rigLength: 0, hookups: []});
+  for (const n of [1, 2]) {
+    const r = DQ.suitability(camp([site(n, {fifth_wheel: 0})]), c);
+    assert.equal(DQ.suitabilityText(r, c), n === 1 ? '1 site listed.' : '2 sites listed.');
+  }
+});

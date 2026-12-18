@@ -207,8 +207,8 @@
   async function driveRemember(key,value){try{const c=await caches.open(driveCacheName());await c.put(key,new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json'}}));const keys=await c.keys();for(const k of keys.slice(0,Math.max(0,keys.length-500)))await c.delete(k);}catch{}}
   const offline=()=>globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false;
   // The server starts at most one provider request every 1.1 s across all visitors (api/_lib/routing.php kr_reserve)
-  // and answers 429 inside that gap. This page never starts two of its own route or drive-time requests closer than
-  // 1.2 s, so a plan's second batch no longer collides with its first (PR #259 live retest, 2026-12-18).
+  // and answers 429 inside that gap. Space starts by 1.2 s. For sequential drive batches also pace from the
+  // previous successful response headers: unequal network/proxy delays can compress the gap at the server.
   const PROVIDER_GAP_MS=1200;let providerGate=Promise.resolve(),providerLast=-Infinity;
   function paced(){const turn=providerGate.then(async()=>{const wait=providerLast+PROVIDER_GAP_MS-Date.now();if(wait>0)await new Promise(r=>setTimeout(r,Math.min(wait,PROVIDER_GAP_MS)));providerLast=Date.now();});providerGate=turn.catch(()=>{});return turn;}
   async function driveTimes(origin,destinations,{direction='from',valid=null,refresh=false}={}){
@@ -245,6 +245,7 @@
       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
       let response,data;
       try{response=await fetch('api/drive-times.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({origin:pt(o.point),destinations:todo.map(r=>pt(r._d.point)),direction}),signal:controller.signal});
+        if(response.ok)providerLast=Date.now();
         data=await response.json().catch(()=>({}));}finally{clearTimeout(timer);}
       if(!current())throw invalidated();
       // Slow-down and busy answers carry their code and any Retry-After (seconds or a date) for the caller. No retry here.

@@ -93,7 +93,8 @@
       <section class="kt-stay-step"><h3>1. ${esc(t('Camping rig'))}</h3>
         <div class="kt-stay-row"><label>${esc(t('Type'))} <select id="kt-stay-rig-type">${RIG_TYPES.map(k => `<option value="${k}">${esc(t(RIG_LABEL[k]))}</option>`).join('')}</select></label>
         <label>${esc(t('Length (ft)'))} <input id="kt-stay-rig-length" type="number" inputmode="decimal" min="1" max="80" step="any"></label></div>
-        <fieldset class="kt-stay-row"><legend>${esc(t('Hookups you need'))}</legend>${HOOKUPS.map(h => `<label class="kt-inline"><input type="checkbox" name="kt-stay-hookup" value="${h}"> ${esc(t(h[0].toUpperCase() + h.slice(1)))}</label>`).join('')}</fieldset>
+        <fieldset class="kt-stay-row" aria-describedby="kt-stay-hookup-hint"><legend>${esc(t('Hookups you need'))}</legend>${HOOKUPS.map(h => `<label class="kt-inline"><input type="checkbox" name="kt-stay-hookup" value="${h}"> ${esc(t(h[0].toUpperCase() + h.slice(1)))}</label>`).join('')}</fieldset>
+        <p class="kt-fine" id="kt-stay-hookup-hint">${esc(t('Leave all boxes unchecked if you do not need hookups.'))}</p>
         <button type="button" class="kt-linkbtn" data-act="from-profile">${esc(t('Use My rig'))}</button></section>
       <section class="kt-stay-step"><h3>2. ${esc(t('Day vehicle for trailheads'))}</h3>
         <div class="kt-stay-row"><label>${esc(t('Vehicle'))} <select id="kt-stay-day-kind">${Object.keys(DAY_LABEL).map(k => `<option value="${k}">${esc(t(DAY_LABEL[k]))}</option>`).join('')}</select></label>
@@ -107,9 +108,9 @@
         <p id="kt-stay-retry" hidden><button type="button" class="btn" data-act="retry-times">${esc(t('Try drive times again'))}</button> <span class="kt-stay-small" role="status" aria-live="polite"></span></p>
         <p class="kt-fine" id="kt-stay-credit" hidden>${t('Drive times: passenger-car routing by <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener noreferrer">OSRM (FOSSGIS)</a>, map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">fix the map</a>. Not checked for RV height, weight or length.')}</p></section>
       <div class="kt-stay-actions"><button type="button" class="btn" data-act="save">${esc(t('Save plan'))}</button><button type="button" class="btn" data-act="copy">${esc(t('Copy link'))}</button><button type="button" class="btn" data-act="share"${global.navigator?.share ? '' : ' hidden'}>${esc(t('Share…'))}</button></div>
+      <p class="kt-stay-small" id="kt-stay-status" role="status" aria-live="polite"></p>
       <p class="kt-stay-small">${esc(t('The link holds the campgrounds, hikes and vehicle sizes in this plan. Nothing else: no name, location history or account.'))}</p>
-      <label class="kt-stay-copybox" hidden>${esc(t('Copy this link:'))} <input type="text" id="kt-stay-link" readonly></label>
-      <p class="kt-stay-small" id="kt-stay-status" role="status" aria-live="polite"></p>`;
+      <label class="kt-stay-copybox" hidden>${esc(t('Copy this link:'))} <input type="text" id="kt-stay-link" readonly></label>`;
     doc.body.append(dialog);
     dialog.addEventListener('click', e => {
       const b = e.target.closest('[data-act]'); if (!b) return;
@@ -186,7 +187,7 @@
       + `<p class="kt-fine">${esc(t(list.length === 1 ? '{n} reviewed hike in this area.' : '{n} reviewed hikes in this area.', {n: list.length}))}</p>` : `<p>${esc(t('No reviewed hikes in this area yet.'))}</p>`;
     box.querySelectorAll('input').forEach(n => { n.onchange = () => {
       const on = [...box.querySelectorAll('input:checked')].map(x => x.value);
-      if (on.length > MAX_HIKES) { n.checked = false; status(t('Choose up to five hikes.')); return; }
+      if (on.length > MAX_HIKES) { n.checked = false; status(t('Choose up to five hikes.'), 'limit'); return; }
       plan.hikes = on; compare();
     }; });
   }
@@ -318,7 +319,12 @@
     $('#kt-stay-credit').hidden = !grid.batches.some(b => b.arrivals.length);
   }
 
-  function status(text) { $('#kt-stay-status').textContent = text; }
+  function status(text, tone = 'info') {
+    const el = $('#kt-stay-status');
+    el.dataset.tone = tone;
+    el.textContent = text;
+    if (text && dialog.open && tone !== 'limit') el.scrollIntoView({block: 'nearest', behavior: 'instant'});
+  }
   function save() { status(store.set(plan) ? t('Plan saved on this device.') : t('This browser would not save the plan. Use Copy link to keep it.')); }
   const shareUrl = () => location.origin + location.pathname + '#' + encode(plan);
   // The browser reports only that its share sheet opened or was dismissed, never that a link reached anyone.
@@ -328,7 +334,7 @@
     // Some systems (Windows) report success when the sheet takes the link, before anyone picks a recipient.
     status(t('Share sheet opened. KampTrail cannot tell whether the link is sent. Use Copy link to keep a copy.'));
     try { await navigator.share({title: t('My KampTrail stay'), url}); }
-    catch (e) { status(e?.name === 'AbortError' ? t('Sharing canceled. The link was not sent.') : t('Sharing failed. Use Copy link.')); }
+    catch (e) { status(e?.name === 'AbortError' ? t('Sharing canceled. The link was not sent.') : t('Sharing failed. Use Copy link.'), e?.name === 'AbortError' ? 'cancel' : 'error'); }
     return url;
   }
   async function copyLink() {
