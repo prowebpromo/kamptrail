@@ -179,7 +179,7 @@
   function vehicleText(check) {
     const v = check.vehicle;
     if (check.status === 'prohibited') return t('Trailers are not allowed in this lot. Unhitch and drive the day vehicle.');
-    if (check.status === 'exceeds') { const r = check.reasons.find(x => x.code === 'exceeds'); return t('Your {vehicle} ({value}) is over the {max} {measure} limit here.', {vehicle: v.towing ? t('rig') : t('day vehicle'), value: amount(r.value, r.measure), max: amount(r.max, r.measure), measure: t(LABEL[r.measure] || 'length')}); }
+    if (check.status === 'exceeds') { const r = check.reasons.find(x => x.code === 'exceeds'); return t(v.towing ? 'Your rig ({value}) is over the {max} {measure} limit here.' : 'Your day vehicle ({value}) is over the {max} {measure} limit here.', {value: amount(r.value, r.measure), max: amount(r.max, r.measure), measure: t(LABEL[r.measure] || 'length')}); }
     if (check.status === 'unknown') { const r = check.reasons.find(x => x.code === 'measure_unknown'); return r.measure === 'single_length'
       ? t('This lot allows vehicles up to {max}. Add your day vehicle length to check it.', {max: amount(r.max, r.measure)})
       : t('A {max} {measure} limit applies here. Add your vehicle {measure} to check it.', {max: amount(r.max, r.measure), measure: t(LABEL[r.measure] || r.measure)}); }

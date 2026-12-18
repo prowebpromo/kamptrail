@@ -145,10 +145,10 @@
         ${c.approach.map(a => `<p class="kt-stay-warn"><strong>${esc(t('Road access limits:'))}</strong> ${esc(t('“{text}”', {text: a.text}))} <span class="kt-fine">(${esc(t(a.source))})</span></p>`).join('')}
         <div class="kt-stay-row"><button type="button" class="btn" data-act="primary" data-id="${esc(c.id)}" aria-pressed="${c.id === plan.primary}">${esc(c.id === plan.primary ? t('Base ✓') : t('Make base'))}</button>
         <button type="button" class="btn" data-act="backup" data-id="${esc(c.id)}" aria-pressed="${c.id === plan.backup}">${esc(c.id === plan.backup ? t('Backup ✓') : t('Make backup'))}</button></div></article>`;
-    box.innerHTML = `<p>${esc(documented.length ? t('{n} campgrounds list sites for your rig within {r} mi.', {n: documented.length, r: region.radius_mi}) : t('No campground within {r} mi lists sites for your rig. The area is not widened.', {r: region.radius_mi}))}</p>`
+    box.innerHTML = `<p>${esc(documented.length ? t(documented.length === 1 ? '{n} campground lists sites for your rig within {r} mi.' : '{n} campgrounds list sites for your rig within {r} mi.', {n: documented.length, r: region.radius_mi}) : t('No campground within {r} mi lists sites for your rig. The area is not widened.', {r: region.radius_mi}))}</p>`
       + camps.map(card).join('') + (rest ? `<button type="button" class="kt-linkbtn" data-act="more-camps">${esc(t('Show {n} more without a documented match', {n: rest}))}</button>` : '');
     // A saved choice that no longer has a documented match stays chosen and says so.
-    for (const role of ['primary', 'backup']) if (plan[role] && !camp(plan[role])) $('#kt-stay-camps').insertAdjacentHTML('afterbegin', `<p class="kt-stay-warn">${esc(t('Your saved {role} campground is not in this area any more.', {role: t(role === 'primary' ? 'base' : 'backup')}))}</p>`);
+    for (const role of ['primary', 'backup']) if (plan[role] && !camp(plan[role])) $('#kt-stay-camps').insertAdjacentHTML('afterbegin', `<p class="kt-stay-warn">${esc(t(role === 'primary' ? 'Your saved base campground is not in this area any more.' : 'Your saved backup campground is not in this area any more.'))}</p>`);
     compare();
   }
   // A campground's own published season and dated closures, kept apart from campsite fit.
@@ -168,7 +168,7 @@
   function renderHikes() {
     const box = $('#kt-stay-hikes'), list = hikeList();
     box.innerHTML = list.length ? list.map(h => `<label class="kt-stay-hike"><input type="checkbox" value="${esc(h.id)}"${plan.hikes.includes(h.id) ? ' checked' : ''}> <span><strong>${esc(h.name)}</strong> · ${esc(h.distance.text)}</span></label>`).join('')
-      + `<p class="kt-fine">${esc(t('{n} reviewed hikes in this area.', {n: list.length}))}</p>` : `<p>${esc(t('No reviewed hikes in this area yet.'))}</p>`;
+      + `<p class="kt-fine">${esc(t(list.length === 1 ? '{n} reviewed hike in this area.' : '{n} reviewed hikes in this area.', {n: list.length}))}</p>` : `<p>${esc(t('No reviewed hikes in this area yet.'))}</p>`;
     box.querySelectorAll('input').forEach(n => { n.onchange = () => {
       const on = [...box.querySelectorAll('input:checked')].map(x => x.value);
       if (on.length > MAX_HIKES) { n.checked = false; status(t('Choose up to five hikes.')); return; }
