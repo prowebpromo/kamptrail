@@ -166,3 +166,15 @@ test('a closure between two windows ends at the next published opening', () => {
   assert.equal(X.scheduleState(windows, '2027-09-02').state, 'in_season');
   assert.equal(X.conditionsOn(closure, '2031-09-01', [{...windows[0], year: 2031}]).length, 0);
 });
+
+test('Codex: a base campground closed for the season is not a routing origin', () => {
+  const seasons = ledger.campgrounds;
+  const winter = X.compare({campgrounds: [{id: FALLEN}, {id: NEVADA}], hikes, arrivals: ledger.arrivals, vehicle: pickup(17), date: '2026-12-17T17:00:00Z', campgroundSeasons: seasons});
+  assert.ok(winter.cells.flat().every(c => c.status === 'base_closed'));
+  assert.deepEqual(winter.batches.map(b => b.arrivals.length), [0, 0]);
+  const summer = X.compare({campgrounds: [{id: FALLEN}, {id: NEVADA}], hikes, arrivals: ledger.arrivals, vehicle: pickup(17), date: SUMMER, campgroundSeasons: seasons});
+  assert.deepEqual(summer.batches.map(b => b.arrivals.length), [4, 5]);
+  // A campground without a season record is judged by its hikes only, as before.
+  const other = X.compare({campgrounds: [{id: 'ridb:1'}], hikes, arrivals: ledger.arrivals, vehicle: pickup(17), date: SUMMER, campgroundSeasons: seasons});
+  assert.equal(other.cells[0].some(c => c.status === 'base_closed'), false);
+});

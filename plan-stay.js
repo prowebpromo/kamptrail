@@ -190,7 +190,7 @@
     if (checkedNote) $('#kt-stay-origin').textContent = checkedNote;
     const bases = [plan.primary, plan.backup].filter(Boolean).map(camp).filter(Boolean), hikes = chosenHikes();
     if (!bases.length || !hikes.length) { box.innerHTML = `<p>${esc(t('Choose a base campground and at least one hike.'))}</p>`; return; }
-    const grid = global.KampTrailExcursions.compare({campgrounds: bases, hikes, arrivals: data.arrivals, vehicle: dayVehicle(plan), date: new Date()});
+    const grid = global.KampTrailExcursions.compare({campgrounds: bases, hikes, arrivals: data.arrivals, vehicle: dayVehicle(plan), date: new Date(), campgroundSeasons: data.campgrounds});
     render(grid, bases, hikes);
     settle = setTimeout(() => fetchTimes(my, grid, bases, hikes), SETTLE_MS);
   }
@@ -242,6 +242,7 @@
     if (cell.status === 'walk') head = `<strong>${esc(t('Walk from camp'))}</strong>`;
     else if (cell.status === 'drive' || cell.status === 'shuttle') { const x = timeFor(grid, cell, baseIndex); head = `<strong>${esc(cell.status === 'shuttle' ? t('Drive to the shuttle') : t('Drive'))}:</strong> ${esc(x.kind === 'waiting' ? t('Getting drive time…') : x.text)}${x.cached ? ` <span class="kt-fine">${esc(t('(saved {date})', {date: String(x.at).slice(0, 10)}))}</span>` : ''}`; }
     else if (cell.status === 'blocked') head = `<strong>${esc(t('Not with this vehicle'))}</strong>`;
+    else if (cell.status === 'base_closed') head = `<strong>${esc(t('This campground is closed for the season'))}</strong> <span class="kt-fine">${esc(cell.season?.condition && !cell.season.condition.to && !(data.campgrounds?.[cell.campground]?.schedule || []).length ? t('Its reopening date is not published yet. No drive time from a closed campground.') : t('No drive time from a closed campground.'))}</span>`;
     else if (cell.status === 'closed') head = `<strong>${esc(t('Closed for the season'))}</strong>`;
     else if (cell.status === 'pending') head = `<strong>${esc(t('Parking location not verified yet'))}</strong> <span class="kt-fine">${esc(t('No drive time until it is.'))}</span>`;
     else head = `<strong>${esc(t('No access record'))}</strong>`;

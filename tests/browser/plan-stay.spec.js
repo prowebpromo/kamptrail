@@ -110,12 +110,18 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
       const d = await fill(page);
       await expect(d.locator('.kt-stay-cell[data-status="drive"]').first()).toContainText('Getting drive time');
       // Switch base before the first answers arrive.
-      await d.locator(`[data-camp="${KENT}"] [data-act="primary"]`).click();
+      // Swap base and backup twice (Gate 7). William Kent has no published 2027 opening, so it would show closed.
+      await d.locator(`[data-camp="${NEVADA}"] [data-act="primary"]`).click();
+      await d.locator(`[data-camp="${FALLEN}"] [data-act="backup"]`).click();
+      await d.locator(`[data-camp="${FALLEN}"] [data-act="primary"]`).click();
+      await d.locator(`[data-camp="${NEVADA}"] [data-act="backup"]`).click();
+      await d.locator(`[data-camp="${NEVADA}"] [data-act="primary"]`).click();
+      await d.locator(`[data-camp="${FALLEN}"] [data-act="backup"]`).click();
       await expect(d.locator('#kt-stay-hikes input:checked')).toHaveCount(5);
-      await expect(d.locator(`.kt-stay-cell[data-campground="${FALLEN}"]`)).toHaveCount(0);
-      await expect(d.locator(`.kt-stay-cell[data-campground="${KENT}"][data-status="drive"]`).first()).toContainText('min', {timeout: 20000});
+      expect(await page.evaluate(() => KampTrailStay.plan().hikes)).toEqual(await page.evaluate(() => [...document.querySelectorAll('#kt-stay-hikes input')].map(n => n.value)));
+      await expect(d.locator(`.kt-stay-cell[data-campground="${NEVADA}"][data-status="drive"]`).first()).toContainText('min', {timeout: 20000});
       await d.locator('#kt-stay-day-kind').selectOption('car');
-      expect(await page.evaluate(() => [KampTrailStay.plan().primary, KampTrailStay.plan().backup, KampTrailStay.plan().rig.lengthFt, KampTrailStay.plan().hikes.length])).toEqual([KENT, NEVADA, 35, 5]);
+      expect(await page.evaluate(() => [KampTrailStay.plan().primary, KampTrailStay.plan().backup, KampTrailStay.plan().rig.lengthFt, KampTrailStay.plan().hikes.length])).toEqual([NEVADA, FALLEN, 35, 5]);
       expect(sent.length).toBeGreaterThan(0);
     });
 
@@ -186,14 +192,13 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
   });
 }
 
-test('out of season (15 January): Moraine and Cascade Falls are closed, nothing is sent for them', async ({page, context}) => {
+test('out of season (15 January): both bases are closed, every cell says so, and nothing is sent (Codex)', async ({page, context}) => {
   await page.setViewportSize({width: 390, height: 844});
   const sent = await setup(page, context, {when: WINTER});
   const d = await fill(page);
-  const fallen = Object.fromEntries(await statuses(d, FALLEN));
-  expect([fallen['ltbmu-moraine-trail'], fallen['ltbmu-cascade-falls-trail']]).toEqual(['closed', 'closed']);
-  await expect(d.locator('[data-hike$="cascade-falls-trail"]')).toContainText('Closed for the season');
-  await expect(d.locator('.kt-stay-cell[data-status="drive"]').first()).toContainText('min', {timeout: 20000});
-  const bay = point('arrival:usfs:bayview-trailhead');
-  for (const b of sent) for (const p of b.destinations) expect(near([p[1], p[0]], bay)).toBe(false);
+  await expect(d.locator('.kt-stay-cell[data-status="base_closed"]')).toHaveCount(10);
+  await expect(d.locator(`[data-camp="${FALLEN}"]`)).toContainText('Closed now');
+  await expect(d.locator('[data-hike$="cascade-falls-trail"]')).toContainText('This campground is closed for the season');
+  await page.waitForTimeout(1500);
+  expect(sent.length).toBe(0);
 });
