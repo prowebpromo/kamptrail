@@ -26,8 +26,10 @@ function load({offline = false, providers} = {}) {
   }});
   return {ctx, calls, store, R: ctx.KampTrailRoutes, DQ: ctx.DataQuality};
 }
+// Fresh results are reused for 24 hours, so the fixture time is relative to now (a fixed date expired on 2026-12-18).
+const STAMP = new Date(Date.now() - 3600e3).toISOString();
 const place = (id, lng, lat, extra = {}) => ({type: 'Feature', geometry: {type: 'Point', coordinates: [lng, lat]}, properties: {id, name: id, ...extra}});
-const ok = results => ({ok: true, status: 200, json: async () => ({ok: true, provider: 'FOSSGIS OSRM car routing', origin_gap_m: 10, results, calculated_at: '2026-12-17T12:00:00+00:00'})});
+const ok = results => ({ok: true, status: 200, json: async () => ({ok: true, provider: 'FOSSGIS OSRM car routing', origin_gap_m: 10, results, calculated_at: STAMP})});
 const base = place('ridb:1', -106.9, 38.5);
 const heads = [place('th:1', -107, 38.6, {name: 'Bambi'}), place('th:2', -107.1, 38.7), place('th:3', -107.2, 38.8)];
 
@@ -110,7 +112,7 @@ test('offline, a saved time is shown with its date only after eligibility is rec
   online.ctx.navigator.onLine = false;
   const saved = await online.R.driveTimes(base, [heads[0], heads[1]]);
   assert.deepEqual(saved.results.map(r => r.status), ['ok', 'offline']);
-  assert.equal(saved.results[0].calculated_at, '2026-12-17T12:00:00+00:00');
+  assert.equal(saved.results[0].calculated_at, STAMP);
   online.DQ.setDestinationLedger({version: 1, generation: 'g9', entries: {'th:1': {state: 'map_point', reason: 'Trail only', verified_by: 'Codex', verified_at: '2026-12-17'}}});
   assert.equal((await online.R.driveTimes(base, [heads[0]])).results[0].status, 'withheld');
 });
@@ -127,7 +129,7 @@ test('without the table service, at most five chosen places are timed one at a t
   const {ctx, calls, R} = load();
   ctx.respond = url => url === 'api/drive-times.php'
     ? {ok: false, status: 501, json: async () => ({ok: false, table_unavailable: true, message: 'Table unavailable'})}
-    : {ok: true, status: 200, json: async () => ({ok: true, route: {geometry: {type: 'LineString', coordinates: [[-106.9, 38.5], [-107, 38.6]]}, legs: [{distance: 7000, duration: 700}], leg_ends: [1], distance: 7000, duration: 700, waypoint_gaps_m: [12, 30], calculated_at: '2026-12-17T12:00:00+00:00'}})};
+    : {ok: true, status: 200, json: async () => ({ok: true, route: {geometry: {type: 'LineString', coordinates: [[-106.9, 38.5], [-107, 38.6]]}, legs: [{distance: 7000, duration: 700}], leg_ends: [1], distance: 7000, duration: 700, waypoint_gaps_m: [12, 30], calculated_at: STAMP}})};
   ctx.setTimeout = (fn) => fn();
   const two = await R.driveTimes(base, heads.slice(0, 2));
   assert.deepEqual(two.results.map(r => [r.status, r.duration]), [['ok', 700], ['ok', 700]]);
@@ -144,13 +146,13 @@ test('a result with an unknown origin or destination gap is withheld, from the t
   const [t1] = (await table.R.driveTimes(base, [heads[0]])).results;
   assert.deepEqual([t1.status, t1.duration], ['withheld_gap_unknown', null]);
   const noOrigin = load();
-  noOrigin.ctx.respond = () => ({ok: true, status: 200, json: async () => ({ok: true, origin_gap_m: null, results: [{duration: 600, distance: 6000, destination_gap_m: 5}], calculated_at: '2026-12-17T12:00:00+00:00'})});
+  noOrigin.ctx.respond = () => ({ok: true, status: 200, json: async () => ({ok: true, origin_gap_m: null, results: [{duration: 600, distance: 6000, destination_gap_m: 5}], calculated_at: STAMP})});
   assert.equal((await noOrigin.R.driveTimes(base, [heads[0]])).results[0].status, 'withheld_gap_unknown');
 
   // Fallback: a route without snapping distances is refreshed once; if still unknown, withheld.
   const fb = load();
   let withGaps = false;
-  const route = gaps => ({ok: true, status: 200, json: async () => ({ok: true, route: {geometry: {type: 'LineString', coordinates: [[-106.9, 38.5], [-107, 38.6]]}, legs: [{distance: 7000, duration: 700}], leg_ends: [1], distance: 7000, duration: 700, ...(gaps ? {waypoint_gaps_m: [10, 20]} : {}), calculated_at: '2026-12-17T12:00:00+00:00'}})});
+  const route = gaps => ({ok: true, status: 200, json: async () => ({ok: true, route: {geometry: {type: 'LineString', coordinates: [[-106.9, 38.5], [-107, 38.6]]}, legs: [{distance: 7000, duration: 700}], leg_ends: [1], distance: 7000, duration: 700, ...(gaps ? {waypoint_gaps_m: [10, 20]} : {}), calculated_at: STAMP}})});
   fb.ctx.respond = url => url === 'api/drive-times.php' ? {ok: false, status: 501, json: async () => ({ok: false, table_unavailable: true})} : route(withGaps);
   fb.ctx.setTimeout = fn => fn();
   const routeCalls = () => fb.calls.filter(c => c.url === 'api/route.php').length;

@@ -23,7 +23,7 @@ async function setup(page, context, {fixture = null, delay = 0, when = SUMMER, a
   await page.clock.setFixedTime(when);
   await context.route(/^https:\/\//, r => r.fulfill({contentType: 'image/png', body: pixel}));
   await page.route('**/api/drive-times.php', async r => {
-    const body = JSON.parse(r.request().postData()); sent.push(body);
+    const body = JSON.parse(r.request().postData()); sent.push(body); (sent.times ||= []).push(Date.now());
     if (delay) await new Promise(x => setTimeout(x, delay));
     if (answer) { const a = answer(sent.length, body); if (a) return r.fulfill(a); }
     await r.fulfill({contentType: 'application/json', body: JSON.stringify({ok: true, origin_gap_m: 12, calculated_at: new Date().toISOString(),
@@ -245,6 +245,8 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
       await expect(d.locator('.kt-stay-cell[data-status="drive"]')).toHaveCount(9);
       await expect(d.locator('.kt-stay-cell[data-status="walk"]')).toHaveCount(1);
       expect(sent.map(b => b.destinations.length).sort()).toEqual([4, 5]);
+      // The server allows one provider request a second across all visitors; the page spaces its own batches.
+      expect(sent.times[1] - sent.times[0]).toBeGreaterThanOrEqual(1100);
       const verified = Object.values(hikes.arrivals).map(a => a.point);
       for (const b of sent) for (const p of b.destinations) expect(verified.some(v => near(lngLat(p), v))).toBe(true);
       expect(sent.routes.length).toBe(0);
@@ -298,11 +300,13 @@ test('missing evidence fails safely with Try again; malformed and stale links ar
   block = false;
   await d.locator('[data-act="retry-open"]').click();
   await expect(d.locator('#kt-stay-origin')).toContainText('Drive times checked', {timeout: 60000});
-  // Malformed: nothing opens, nothing breaks.
+  // Malformed: the planner opens with a notice, the link is not used and is removed from the address.
   await d.locator('[data-act="close"]').click();
   await page.goto('/#stay=@@not-a-plan', {waitUntil: 'domcontentloaded'});
-  await page.waitForTimeout(500);
-  await expect(d).not.toBeVisible();
+  await expect(d.locator('#kt-stay-linknote')).toBeVisible({timeout: 60000});
+  await expect(d.locator('#kt-stay-linknote')).toContainText('damaged or incomplete');
+  expect(new URL(page.url()).hash).toBe('');
+  await d.locator('[data-act="close"]').click();
   // Stale: a campground and a hike that no longer exist.
   await page.goto(linkFor({primary: 'ridb:999999999', hikes: [HIKE_IDS[0], 'hike:ltbmu:retired-trail']}), {waitUntil: 'domcontentloaded'});
   await expect(d.locator('#kt-stay-camps')).toContainText('Your saved base campground is not in this area any more.', {timeout: 60000});
@@ -314,7 +318,10 @@ test('missing evidence fails safely with Try again; malformed and stale links ar
 
 test('HTTP 429 with Retry-After and HTTP 503: the other base keeps its times, no automatic retry, Try again recovers', async ({page, context}) => {
   await page.setViewportSize({width: 390, height: 844});
-  const sent = await setup(page, context, {answer: n => n === 1 ? {status: 429, headers: {'Retry-After': '2'}, contentType: 'application/json', body: '{}'} : n === 3 ? {status: 503, contentType: 'application/json', body: '{}'} : null});
+  // Calls 1 and 2: Fallen Leaf refused twice (the second is the one waited retry). Call 3: Nevada Beach.
+  // Call 4: after Try again, 503 with no Retry-After (no waited retry). Call 5: success.
+  const busy = {status: 429, headers: {'Retry-After': '2'}, contentType: 'application/json', body: '{}'};
+  const sent = await setup(page, context, {answer: n => n <= 2 ? busy : n === 4 ? {status: 503, contentType: 'application/json', body: '{}'} : null});
   const d = await fill(page);
   await expect(d.locator('#kt-stay-retry')).toBeVisible({timeout: 30000});
   await expect(d.locator('#kt-stay-retry button')).toBeDisabled();
@@ -325,16 +332,17 @@ test('HTTP 429 with Retry-After and HTTP 503: the other base keeps its times, no
   await page.clock.setFixedTime(new Date(SUMMER.getTime() + 3000));
   await expect(d.locator('#kt-stay-retry button')).toBeEnabled({timeout: 5000});
   await page.waitForTimeout(1500);
-  expect(sent.length).toBe(2);
+  expect(sent.length).toBe(3);
+  expect(sent.slice(0, 2).map(b => b.destinations.length)).toEqual([4, 4]);
   await d.locator('#kt-stay-retry button').click();
   await expect(d.locator(`.kt-stay-cell[data-campground="${FALLEN}"][data-status="drive"]`).first()).toContainText('busy', {timeout: 20000});
   await expect(d.locator('#kt-stay-retry button')).toBeEnabled();
   await d.locator('#kt-stay-retry button').click();
   await expect(d.locator(`.kt-stay-cell[data-campground="${FALLEN}"][data-status="drive"]`).first()).toContainText('min', {timeout: 20000});
   await expect(d.locator('#kt-stay-retry')).toBeHidden();
-  expect(sent.length).toBe(4);
+  expect(sent.length).toBe(5);
   // Each retry asked only for the base that had failed.
-  expect(sent.slice(2).map(b => b.destinations.length)).toEqual([4, 4]);
+  expect(sent.slice(3).map(b => b.destinations.length)).toEqual([4, 4]);
 });
 
 test('a saved drive time shows its date in the planner\'s own zone; ?plan-date checks a summer plan in winter and says so', async ({browser}) => {
@@ -374,4 +382,14 @@ test('phone tap targets and readable fine print (P2-5)', async ({page, context})
   console.log('P2-5 smallest explanatory text:', fine, 'px');
   expect(fine).toBeGreaterThanOrEqual(14);
   expect(await page.evaluate(() => document.querySelector('#kt-stay').scrollWidth <= document.querySelector('#kt-stay').clientWidth + 1)).toBe(true);
+});
+
+test('Share: the status never says the link was sent, and cancellation is reported', async ({page, context}) => {
+  await setup(page, context);
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'share', {configurable: true, value: () => new Promise((_, no) => { window.cancelShare = () => no(new DOMException('cancel', 'AbortError')); })}); });
+  const d = await fill(page);
+  await d.locator('[data-act="share"]').click();
+  await expect(d.locator('#kt-stay-status')).toHaveText(/Share sheet opened\. KampTrail cannot tell whether the link is sent/);
+  await page.evaluate(() => window.cancelShare());
+  await expect(d.locator('#kt-stay-status')).toHaveText('Sharing canceled. The link was not sent.');
 });
