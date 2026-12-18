@@ -27,7 +27,7 @@ test('a built package agrees with itself, and a stale asset query is caught',()=
   assert.match(S.packageStamps(dir).problem,/asset generation/);
   fs.writeFileSync(path.join(dir,'service-worker.js'),fs.readFileSync('service-worker.js','utf8').replace("const SHELL_DIGEST = 'source';","const SHELL_DIGEST = 'abc123def456';"));
   const ok=S.packageStamps(dir);
-  assert.deepEqual(ok,{problem:null,version:require('../package.json').version,cache:'kt-v118',shell:'abc123def456'});
+  assert.deepEqual(ok,{problem:null,version:require('../package.json').version,cache:'kt-v119',shell:'abc123def456'});
   fs.writeFileSync(path.join(dir,'index.html'),fs.readFileSync('index.html','utf8').replace('app.css?v='+require('../package.json').version,'app.css?v=2.61.0'));
   assert.match(S.packageStamps(dir).problem,/2\.61\.0/);
   fs.rmSync(dir,{recursive:true,force:true});
