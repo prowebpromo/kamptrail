@@ -49,7 +49,8 @@ test('preview hash rotation preserves the deployed paths without loading stale s
   const source = productionFixture(), out = tmp();
   const pack = () => build({source, out, sha: SHA, pr: PR, version: '2.63.0'});
   const previous = ['app.bundle.353d292fe9.js', 'plan-stay.623981544a.js'];
-  const current = ['app.bundle.ef57644614.js', 'plan-stay.d4b7815fd8.js'];
+  previous.push('app.bundle.ef57644614.js', 'plan-stay.d4b7815fd8.js', 'app.e97978aa07.css');
+  const current = ['app.bundle.1111111111.js', 'plan-stay.2222222222.js', 'app.bundle.1111111111.js', 'plan-stay.2222222222.js', 'app.3333333333.css'];
   for (const name of current) write(source, name, '/* current fixture */');
   for (const file of ['index.html', 'service-worker.js']) {
     const refs = current.map(name => file === 'index.html' ? '<script src="' + name + '"></script>' : '// ' + name);

@@ -385,11 +385,17 @@ test('phone tap targets and readable fine print (P2-5)', async ({page, context})
 });
 
 test('Share: the status never says the link was sent, and cancellation is reported', async ({page, context}) => {
+  await page.setViewportSize({width: 390, height: 844});
   await setup(page, context);
   await page.addInitScript(() => { Object.defineProperty(navigator, 'share', {configurable: true, value: () => new Promise((_, no) => { window.cancelShare = () => no(new DOMException('cancel', 'AbortError')); })}); });
   const d = await fill(page);
   await d.locator('[data-act="share"]').click();
   await expect(d.locator('#kt-stay-status')).toHaveText(/Share sheet opened\. KampTrail cannot tell whether the link is sent/);
+  await expect(d.locator('#kt-stay-status')).toBeInViewport({ratio: 1});
   await page.evaluate(() => window.cancelShare());
   await expect(d.locator('#kt-stay-status')).toHaveText('Sharing canceled. The link was not sent.');
+  await expect(d.locator('.kt-stay-actions + #kt-stay-status')).toBeInViewport({ratio: 1});
+  await expect(d.locator('#kt-stay-status')).toHaveAttribute('data-tone', 'cancel');
+  await expect(d.locator('#kt-stay-hikes input:checked')).toHaveCount(5);
+  await expect(d.locator('#kt-stay-hookup-hint')).toHaveText('Leave all boxes unchecked if you do not need hookups.');
 });

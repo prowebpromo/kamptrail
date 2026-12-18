@@ -1429,7 +1429,8 @@
       text = length
         ? (typeName ? t(n === 1 ? '{n} site lists {length} or more for a {type}' : '{n} sites list {length} or more for a {type}', {n, length, type: typeName})
           : t(n === 1 ? '{n} site lists {length} or more' : '{n} sites list {length} or more', {n, length}))
-        : t(n === 1 ? '{n} site lists {hookups}' : '{n} sites list {hookups}', {n, hookups});
+        : hookups ? t(n === 1 ? '{n} site lists {hookups}' : '{n} sites list {hookups}', {n, hookups})
+          : t(n === 1 ? '{n} site listed' : '{n} sites listed', {n});
       if (length && hookups) text += ' ' + t('with {hookups}, on the same site', {hookups});
       text += '.';
       // Sites whose driveway is shorter than the rig are counted apart, never in the documented count.
@@ -1441,7 +1442,7 @@
     } else if (r.state === 'alternative') text = t('Lists {length} for other equipment. {type} limits unknown.', {length, type: typeName ? typeName[0].toUpperCase() + typeName.slice(1) : t('Rig')});
     else if (r.state === 'conflict') text = t('Sources disagree for this rig. Confirm with the campground.');
     else if (r.state === 'unknown') text = typeName ? t('No documented {type} length or hookups for this search.', {type: typeName}) : t('No documented length or hookups for this search.');
-    else if (r.state === 'no') text = length ? (typeName ? t('No site lists {length} or more for a {type}.', {length, type: typeName}) : t('No site lists {length} or more.', {length})) : t('No site lists {hookups}.', {hookups});
+    else if (r.state === 'no') text = length ? (typeName ? t('No site lists {length} or more for a {type}.', {length, type: typeName}) : t('No site lists {length} or more.', {length})) : hookups ? t('No site lists {hookups}.', {hookups}) : t('No matching sites listed.');
     else if (r.state === 'unavailable') text = t('Campsite details are unavailable. Reconnect to update.');
     else text = t('No campsite details from Recreation.gov.');
     const notes = r.notes.filter(k => SUITABILITY_NOTES[k]).map(k => t(SUITABILITY_NOTES[k]));

@@ -74,12 +74,15 @@ function transformSite(site, release) {
   fs.writeFileSync(path.join(site, 'release.json'), JSON.stringify(release) + '\n');
 }
 
-// Preview commit 0638a522454298b19be3c6b2df8072462b66e6cc (source 243cb3b).
+// Prior preview assets from 243cb3b and 6a25705.
 // The publisher forbids losing paths. Keep old URLs immutable for cached HTML,
 // outside the current HTML and worker shell. Pin the deployed bytes because
 // preview cache-prefix rewriting happens after filename fingerprinting.
 function retainPreviewAssets(site) {
   const assets = [
+    ['app.e97978aa07.css', 'e97978aa071dfb6b65e2c73e79ffce508c3d8e65dee86ad42585f079c7be1278'],
+    ['plan-stay.d4b7815fd8.js', 'd4b7815fd87425df9009e8d9119e6a413b9999df71ba7a8f7050b891028d830a'],
+    ['app.bundle.ef57644614.js', 'a345b718dc890e7dc29e285230ab0cf29fdfe94d6d91b02fc18ea424883cd47f'],
     ['app.bundle.353d292fe9.js', 'fabf7fa72d9baeb32f8650b96431f116444bf00229fd93de1aa0eb5deab53196'],
     ['plan-stay.623981544a.js', '623981544afe78b0ecd894f0db54744594dfc961fa3eec138d113cad5de21e12']
   ];
