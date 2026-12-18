@@ -45,6 +45,32 @@ function builtPreview() {
   const result = build({source: productionFixture(), out, sha: SHA, pr: PR, version: '2.62.1', builtAt: '2026-12-17T00:00:00Z'});
   return {out, site: result.site, manifest: result.manifest};
 }
+test('preview hash rotation preserves the deployed paths without loading stale scripts', () => {
+  const source = productionFixture(), out = tmp();
+  const pack = () => build({source, out, sha: SHA, pr: PR, version: '2.63.0'});
+  const previous = ['app.bundle.353d292fe9.js', 'plan-stay.623981544a.js'];
+  const current = ['app.bundle.ef57644614.js', 'plan-stay.d4b7815fd8.js'];
+  for (const name of current) write(source, name, '/* current fixture */');
+  for (const file of ['index.html', 'service-worker.js']) {
+    const refs = current.map(name => file === 'index.html' ? '<script src="' + name + '"></script>' : '// ' + name);
+    write(source, file, read(source, file) + '\n' + refs.join('\n'));
+  }
+  const {site} = pack();
+  assert.deepEqual(verifyArtifact(out, {sha: SHA, pr: PR}), []);
+  for (const [i, name] of previous.entries()) {
+    const snapshot = fs.readFileSync(path.join(root, 'scripts/preview/retained', name + '.snapshot'));
+    assert.deepEqual(fs.readFileSync(path.join(site, name)), snapshot);
+    for (const file of ['index.html', 'service-worker.js']) {
+      assert.ok(read(site, file).includes(current[i]));
+      assert.ok(!read(site, file).includes(name));
+    }
+    write(source, name, snapshot);
+  }
+  assert.doesNotThrow(pack);
+  write(source, previous[0], '/* different bytes at immutable URL */');
+  assert.throws(pack, /Preview asset collision/);
+});
+
 // A malicious build can always write a matching manifest. Policy checks must still catch the change.
 const remanifest = out => fs.writeFileSync(path.join(out, 'preview-manifest.json'), JSON.stringify(createManifest(path.join(out, 'site'), {sha: SHA, pr: PR, version: '2.62.1'})));
 

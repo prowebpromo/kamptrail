@@ -74,6 +74,26 @@ function transformSite(site, release) {
   fs.writeFileSync(path.join(site, 'release.json'), JSON.stringify(release) + '\n');
 }
 
+// Preview commit 0638a522454298b19be3c6b2df8072462b66e6cc (source 243cb3b).
+// The publisher forbids losing paths. Keep old URLs immutable for cached HTML,
+// outside the current HTML and worker shell. Pin the deployed bytes because
+// preview cache-prefix rewriting happens after filename fingerprinting.
+function retainPreviewAssets(site) {
+  const assets = [
+    ['app.bundle.353d292fe9.js', 'fabf7fa72d9baeb32f8650b96431f116444bf00229fd93de1aa0eb5deab53196'],
+    ['plan-stay.623981544a.js', '623981544afe78b0ecd894f0db54744594dfc961fa3eec138d113cad5de21e12']
+  ];
+  for (const [name, digest] of assets) {
+    const bytes = fs.readFileSync(path.join(__dirname, 'retained', name + '.snapshot'));
+    if (P.sha256(bytes) !== digest) throw new Error('Changed preview snapshot: ' + name);
+    const dest = path.join(site, name);
+    if (!fs.existsSync(dest)) fs.writeFileSync(dest, bytes, {flag: 'wx'});
+    else if (!fs.lstatSync(dest).isFile() || !bytes.equals(fs.readFileSync(dest))) {
+      throw new Error('Preview asset collision: ' + name);
+    }
+  }
+}
+
 function build({source, out, sha, pr, version, builtAt = new Date().toISOString()}) {
   if (!/^[0-9a-f]{40}$/.test(sha || '')) throw new Error('--sha must be a full commit id');
   if (!Number.isSafeInteger(pr) || pr < 1) throw new Error('--pr must be a pull request number');
@@ -88,6 +108,7 @@ function build({source, out, sha, pr, version, builtAt = new Date().toISOString(
   // The cache generation Codex can check against the browser: the worker's cache name and shell digest.
   const release = {preview: true, source_commit: sha, pr, version, built_at: builtAt, cache: stamps.cacheName(worker), shell: stamps.shellDigest(worker)};
   transformSite(site, release);
+  retainPreviewAssets(site);
   const problems = P.verifySite(site, {sha, pr});
   if (problems.length) throw new Error('The preview package fails its own checks:\n' + problems.slice(0, 40).join('\n'));
   const manifest = createManifest(site, {sha, pr, version});
