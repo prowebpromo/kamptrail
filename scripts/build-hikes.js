@@ -49,6 +49,10 @@ function build(ledger) {
       elevation_note: h.elevation_note, access: h.access, permits: h.permits || [], evidence: h.evidence || [], review: h.review}));
   }
   const regions = JSON.parse(JSON.stringify(ledger.regions || {}));
+  // Seasons and closures are read in the region's own time zone, so every region names one (an IANA zone).
+  for (const [id, r] of Object.entries(regions)) {
+    try { if (!r.timezone) throw 0; new Intl.DateTimeFormat('en-US', {timeZone: r.timezone}); } catch { err(`${id}: region needs a valid IANA timezone`); }
+  }
   const campgrounds = JSON.parse(JSON.stringify(ledger.campgrounds || {}));
   const body = {regions, campgrounds, arrivals, hikes};
   const generation = crypto.createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 16);

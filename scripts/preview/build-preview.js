@@ -59,6 +59,10 @@ function transformSite(site, release) {
   fs.writeFileSync(path.join(site, '.user.ini'), P.USER_INI);
   fs.writeFileSync(path.join(site, 'robots.txt'), P.ROBOTS);
   fs.writeFileSync(path.join(site, 'analytics.bundle.js'), P.ANALYTICS_STUB);
+  // Coverage tiles are packaged only by the production publish step, so the preview turns the feature off
+  // instead of requesting manifests that are not there.
+  const providers = path.join(site, 'provider-config.json');
+  if (fs.existsSync(providers)) fs.writeFileSync(providers, JSON.stringify({...JSON.parse(fs.readFileSync(providers, 'utf8')), coverage: false}, null, 2) + '\n');
   for (const rel of P.walk(site)) {
     const file = path.join(site, rel);
     if (rel.endsWith('.html')) fs.writeFileSync(file, rewriteCachePrefix(injectHtml(fs.readFileSync(file, 'utf8'), release)));
@@ -80,7 +84,9 @@ function build({source, out, sha, pr, version, builtAt = new Date().toISOString(
   fs.rmSync(out, {recursive: true, force: true});
   fs.mkdirSync(out, {recursive: true});
   fs.cpSync(source, site, {recursive: true, verbatimSymlinks: true});
-  const release = {preview: true, source_commit: sha, pr, version, built_at: builtAt};
+  const stamps = require('../release-stamps.js'), worker = fs.readFileSync(path.join(source, 'service-worker.js'), 'utf8');
+  // The cache generation Codex can check against the browser: the worker's cache name and shell digest.
+  const release = {preview: true, source_commit: sha, pr, version, built_at: builtAt, cache: stamps.cacheName(worker), shell: stamps.shellDigest(worker)};
   transformSite(site, release);
   const problems = P.verifySite(site, {sha, pr});
   if (problems.length) throw new Error('The preview package fails its own checks:\n' + problems.slice(0, 40).join('\n'));

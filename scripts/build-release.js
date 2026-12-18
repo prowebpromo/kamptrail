@@ -175,6 +175,43 @@ const files=['googled752656373e8ed52.html','consent-analytics.js','consent-contr
   for(const file of mapModules)worker=worker.replaceAll("'"+file+"',",'').replaceAll(",'"+file+"'",'');
   for(const file of analyticsModules)worker=worker.replaceAll("'"+file+"',",'').replaceAll(",'"+file+"'",'');
   worker=worker.replace("'locale.js',","'locale.js','app.bundle.js','analytics.bundle.js',");
+  // 2.63.0 (PR #259 P0-1): asset generations. A same-version candidate must never run an older routing engine.
+  // 1. Every first-party script and style the app page loads gets a content-addressed name (plan-stay.<hash>.js).
+  //    The page itself is always fetched from the network, so even a worker still serving an older shell cannot
+  //    match the new names and fetches the current files. The original names stay for other pages.
+  //    analytics.bundle.js keeps its name: the preview replaces that file with a stub.
+  // 2. The worker's shell list names the same URLs the page requests, query included, so cache lookups match exactly.
+  // 3. SHELL_DIGEST, a hash of every shell file, names the worker's shell and locale caches. Any content change changes
+  //    the worker's bytes, so returning visitors install it and older caches are removed on activation.
+  {
+    const crypto=require('node:crypto'),version=require('../package.json').version,htmlFile=path.join(out,'index.html');
+    let html=await fs.readFile(htmlFile,'utf8');
+    const renamed=new Map();
+    html=html.replace(/(\s(?:src|data-src|href)=")([A-Za-z0-9_.-]+\.(?:js|css))\?v=([0-9][0-9.]*)"/g,(m,attr,file,v)=>{
+      if(file==='analytics.bundle.js'||v!==version)return m;
+      if(!renamed.has(file)){
+        const body=require('node:fs').readFileSync(path.join(out,file));
+        const hashed=file.replace(/\.(js|css)$/,`.${crypto.createHash('sha256').update(body).digest('hex').slice(0,10)}.$1`);
+        require('node:fs').writeFileSync(path.join(out,hashed),body);
+        renamed.set(file,hashed);
+      }
+      return `${attr}${renamed.get(file)}?v=${v}"`;
+    });
+    if(!renamed.has('plan-stay.js')||!renamed.has('excursions.js')||!renamed.has('app.bundle.js'))throw new Error('Asset generations: the routing scripts were not fingerprinted');
+    await fs.writeFile(htmlFile,html);
+    for(const [file,hashed] of renamed){
+      const entry=`'${file}'`;
+      if(!worker.includes(entry))throw new Error(`Asset generations: ${file} is not in the worker shell`);
+      worker=worker.split(entry).join(`'${hashed}?v=${version}'`);
+    }
+    const shell=[...worker.match(/const SHELL = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(x=>x[1].replace(/^\.\//,'').replace(/\?.*$/,'')).filter(f=>f&&f!=='index.html');
+    const digest=crypto.createHash('sha256');
+    for(const f of [...new Set([...shell,'locale-es.js','locale-fr.js'])].sort()){digest.update(f+'\0');digest.update(require('node:fs').readFileSync(path.join(out,f)));}
+    const stamp=digest.digest('hex').slice(0,12);
+    if(!worker.includes("const SHELL_DIGEST = 'source';"))throw new Error('Asset generations: the worker has no SHELL_DIGEST');
+    worker=worker.replace("const SHELL_DIGEST = 'source';",`const SHELL_DIGEST = '${stamp}';`);
+    console.log(`Asset generation ${stamp}: ${renamed.size} fingerprinted files`);
+  }
   await fs.writeFile(swFile,worker);
   // Prefer the app over a hosting provider's default landing page.
   await fs.copyFile(path.join(root,'hosting.htaccess'),path.join(out,'.htaccess'));

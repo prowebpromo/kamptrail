@@ -9,7 +9,8 @@
     -120.04
    ],
    "radius_mi": 25,
-   "note": "Search area only. Campgrounds come from the catalogue and the shared suitability engine, never from this file."
+   "note": "Search area only. Campgrounds come from the catalogue and the shared suitability engine, never from this file.",
+   "timezone": "America/Los_Angeles"
   }
  },
  "arrivals": {
@@ -902,7 +903,27 @@
   },
   "ridb:232874": {
    "name": "William Kent Campground",
-   "schedule": [],
+   "schedule": [
+    {
+     "text": "2027 season May 21 to October 11 (Recreation.gov Seasons & Fees, peak season). Campsite availability varies by site and type.",
+     "from": "05-21",
+     "to": "10-11",
+     "year": 2027,
+     "evidence": [
+      {
+       "url": "https://www.recreation.gov/camping/campgrounds/232874",
+       "quote": "Seasons & Fees: Peak season, May 21, 2027 to October 11, 2027",
+       "retrieved": "2026-12-17",
+       "note": "Verified by Codex on the official Seasons & Fees tab 2026-12-17. Standard campsites shown available from May 21. Scheduled operation only, not availability of every campsite."
+      }
+     ],
+     "review": {
+      "reviewer": "Codex",
+      "date": "2026-12-17",
+      "note": "PR #259 retest of 4a669e3, finding P1-1"
+     }
+    }
+   ],
    "conditions": [
     {
      "from": "2026-10-12",

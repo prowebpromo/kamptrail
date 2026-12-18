@@ -3,6 +3,7 @@
 // change both, so a returning visitor's worker installs a fresh shell instead of rewriting the one in use.
 const appVersion=html=>(String(html).match(/<meta name="kamptrail-version" content="([^"]+)">/)||[])[1]||null;
 const cacheName=worker=>(String(worker).match(/const VERSION = '([^']+)';/)||[])[1]||null;
+const shellDigest=worker=>(String(worker).match(/const SHELL_DIGEST = '([^']+)';/)||[])[1]||null;
 // App code: the worker's shell list plus root-level scripts and styles. Pages generated from data (state, service and
 // rest-area pages) change with every data refresh and are not app code, so a data-only refresh keeps its version.
 const shellList=worker=>{const m=String(worker).match(/const SHELL = \[([\s\S]*?)\];/);return m?[...m[1].matchAll(/'([^']+)'/g)].map(x=>x[1].replace(/^\.\//,'')).filter(Boolean):[];};
@@ -27,6 +28,8 @@ function packageStamps(dir){
   if(!index.includes(`>v${version}</a>`))return{problem:`The page footer does not show v${version}`,version,cache};
   const locale=fs.readFileSync(path.join(dir,'locale.js'),'utf8');
   if(!locale.includes(`const FR_VERSION = '${version}'`))return{problem:'locale.js requests another French catalogue version',version,cache};
-  return{problem:null,version,cache};
+  const shell=shellDigest(worker);
+  if(!shell||shell==='source')return{problem:'The worker has no asset generation (SHELL_DIGEST)',version,cache};
+  return{problem:null,version,cache,shell};
 }
-module.exports={check,appVersion,cacheName,packageStamps,shellList};
+module.exports={check,appVersion,cacheName,shellDigest,packageStamps,shellList};
