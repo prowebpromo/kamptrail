@@ -1,7 +1,7 @@
 const fs=require('node:fs/promises'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),out=path.join(root,'dist','kamptrail');
 const {replaceScriptBlock}=require('./release-script-block.js');
-const files=['googled752656373e8ed52.html','consent-analytics.js','consent-controls.js','analytics-bootstrap.js','analytics-settings.js','beta.js','overnight-guides.js','overnight-parking.js','data/overnight/stops.json','plan.html','about.html','record-overrides.js','provider-config.json','shell.js','map-loader.js','locale-es.js','robots.txt','sitemap.xml','favicon.ico','icon-maskable-192.png','icon-maskable-512.png','media/onboarding/desktop.webp','media/hero/moab-map-preview-small.webp','media/hero/lakeside-mobile.webp','index.html','locale.js','locale-fr.js','how-to.html','app.js','app.css','manifest.json','service-worker.js','data-quality.js','listing-history.js','data-loader.js','filters.js','trip-planner.js','routes.js','spot-info.js','share.js','carrier-coverage.js','trails-data.js','trails.js','ohv-data.js','ohv.js','trail-areas-data.js','trail-area-camps.js','trail-elevation.js','trail-areas.js','trail-areas.css','layers.js','mvum.js','offline-maps.js','contributions.js','feedback.js','install.js','safety.js','updates.html','tools.html','guides.html','resources.css','media/about/chuck-and-cindy.jpg','state-pages.css','media/hero/lakeside-photo.webp','media/hero/moab-map-preview.webp','terms.html','safety.html','privacy.html','legal.css','community.js','permissions.js','rest-areas.js','clearances.js','rig-profile.js','route-elevation.js','route-clearance.js','community-discovery.js','environment.js','firewx.js','forecast.js','services.js','brand-mark.svg','apple-touch-icon.png','favicon-32.png','media/onboarding/browse.jpg','media/onboarding/filters.jpg','media/onboarding/offline.jpg','icon-192.png','icon-512.png','og.png','LICENSE','DATA_SOURCES.md'];
+const files=['googled752656373e8ed52.html','consent-analytics.js','consent-controls.js','analytics-bootstrap.js','analytics-settings.js','beta.js','overnight-guides.js','overnight-parking.js','data/overnight/stops.json','plan.html','about.html','record-overrides.js','provider-config.json','shell.js','map-loader.js','locale-es.js','robots.txt','sitemap.xml','favicon.ico','icon-maskable-192.png','icon-maskable-512.png','media/onboarding/desktop.webp','media/hero/moab-map-preview-small.webp','media/hero/lakeside-mobile.webp','index.html','locale.js','locale-fr.js','how-to.html','app.js','app.css','manifest.json','service-worker.js','data-quality.js','listing-history.js','data-loader.js','filters.js','trip-planner.js','routes.js','spot-info.js','share.js','carrier-coverage.js','trails-data.js','trails.js','ohv-data.js','ohv.js','trail-areas-data.js','trail-area-camps.js','trail-elevation.js','trail-areas.js','trail-areas.css','layers.js','mvum.js','offline-maps.js','contributions.js','feedback.js','install.js','safety.js','updates.html','tools.html','guides.html','resources.css','media/about/chuck-and-cindy.jpg','state-pages.css','media/hero/lakeside-photo.webp','media/hero/moab-map-preview.webp','terms.html','safety.html','privacy.html','legal.css','community.js','permissions.js','rest-areas.js','clearances.js','rig-profile.js','route-elevation.js','route-clearance.js','community-discovery.js','environment.js','firewx.js','excursions.js','plan-stay.js','data/hikes/hikes.json','forecast.js','services.js','brand-mark.svg','apple-touch-icon.png','favicon-32.png','media/onboarding/browse.jpg','media/onboarding/filters.jpg','media/onboarding/offline.jpg','icon-192.png','icon-512.png','og.png','LICENSE','DATA_SOURCES.md'];
 (async()=>{
   require('./build-record-overrides.js').build();
   require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/build-permissions.js')],{cwd:root,stdio:'inherit'});
@@ -175,6 +175,43 @@ const files=['googled752656373e8ed52.html','consent-analytics.js','consent-contr
   for(const file of mapModules)worker=worker.replaceAll("'"+file+"',",'').replaceAll(",'"+file+"'",'');
   for(const file of analyticsModules)worker=worker.replaceAll("'"+file+"',",'').replaceAll(",'"+file+"'",'');
   worker=worker.replace("'locale.js',","'locale.js','app.bundle.js','analytics.bundle.js',");
+  // 2.63.0 (PR #259 P0-1): asset generations. A same-version candidate must never run an older routing engine.
+  // 1. Every first-party script and style the app page loads gets a content-addressed name (plan-stay.<hash>.js).
+  //    The page itself is always fetched from the network, so even a worker still serving an older shell cannot
+  //    match the new names and fetches the current files. The original names stay for other pages.
+  //    analytics.bundle.js keeps its name: the preview replaces that file with a stub.
+  // 2. The worker's shell list names the same URLs the page requests, query included, so cache lookups match exactly.
+  // 3. SHELL_DIGEST, a hash of every shell file, names the worker's shell and locale caches. Any content change changes
+  //    the worker's bytes, so returning visitors install it and older caches are removed on activation.
+  {
+    const crypto=require('node:crypto'),version=require('../package.json').version,htmlFile=path.join(out,'index.html');
+    let html=await fs.readFile(htmlFile,'utf8');
+    const renamed=new Map();
+    html=html.replace(/(\s(?:src|data-src|href)=")([A-Za-z0-9_.-]+\.(?:js|css))\?v=([0-9][0-9.]*)"/g,(m,attr,file,v)=>{
+      if(file==='analytics.bundle.js'||v!==version)return m;
+      if(!renamed.has(file)){
+        const body=require('node:fs').readFileSync(path.join(out,file));
+        const hashed=file.replace(/\.(js|css)$/,`.${crypto.createHash('sha256').update(body).digest('hex').slice(0,10)}.$1`);
+        require('node:fs').writeFileSync(path.join(out,hashed),body);
+        renamed.set(file,hashed);
+      }
+      return `${attr}${renamed.get(file)}?v=${v}"`;
+    });
+    if(!renamed.has('plan-stay.js')||!renamed.has('excursions.js')||!renamed.has('app.bundle.js'))throw new Error('Asset generations: the routing scripts were not fingerprinted');
+    await fs.writeFile(htmlFile,html);
+    for(const [file,hashed] of renamed){
+      const entry=`'${file}'`;
+      if(!worker.includes(entry))throw new Error(`Asset generations: ${file} is not in the worker shell`);
+      worker=worker.split(entry).join(`'${hashed}?v=${version}'`);
+    }
+    const shell=[...worker.match(/const SHELL = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(x=>x[1].replace(/^\.\//,'').replace(/\?.*$/,'')).filter(f=>f&&f!=='index.html');
+    const digest=crypto.createHash('sha256');
+    for(const f of [...new Set([...shell,'locale-es.js','locale-fr.js'])].sort()){digest.update(f+'\0');digest.update(require('node:fs').readFileSync(path.join(out,f)));}
+    const stamp=digest.digest('hex').slice(0,12);
+    if(!worker.includes("const SHELL_DIGEST = 'source';"))throw new Error('Asset generations: the worker has no SHELL_DIGEST');
+    worker=worker.replace("const SHELL_DIGEST = 'source';",`const SHELL_DIGEST = '${stamp}';`);
+    console.log(`Asset generation ${stamp}: ${renamed.size} fingerprinted files`);
+  }
   await fs.writeFile(swFile,worker);
   // Prefer the app over a hosting provider's default landing page.
   await fs.copyFile(path.join(root,'hosting.htaccess'),path.join(out,'.htaccess'));

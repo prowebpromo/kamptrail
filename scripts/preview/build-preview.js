@@ -59,6 +59,10 @@ function transformSite(site, release) {
   fs.writeFileSync(path.join(site, '.user.ini'), P.USER_INI);
   fs.writeFileSync(path.join(site, 'robots.txt'), P.ROBOTS);
   fs.writeFileSync(path.join(site, 'analytics.bundle.js'), P.ANALYTICS_STUB);
+  // Coverage tiles are packaged only by the production publish step, so the preview turns the feature off
+  // instead of requesting manifests that are not there.
+  const providers = path.join(site, 'provider-config.json');
+  if (fs.existsSync(providers)) fs.writeFileSync(providers, JSON.stringify({...JSON.parse(fs.readFileSync(providers, 'utf8')), coverage: false}, null, 2) + '\n');
   for (const rel of P.walk(site)) {
     const file = path.join(site, rel);
     if (rel.endsWith('.html')) fs.writeFileSync(file, rewriteCachePrefix(injectHtml(fs.readFileSync(file, 'utf8'), release)));
@@ -68,6 +72,29 @@ function transformSite(site, release) {
     }
   }
   fs.writeFileSync(path.join(site, 'release.json'), JSON.stringify(release) + '\n');
+}
+
+// Prior preview assets from 243cb3b and 6a25705.
+// The publisher forbids losing paths. Keep old URLs immutable for cached HTML,
+// outside the current HTML and worker shell. Pin the deployed bytes because
+// preview cache-prefix rewriting happens after filename fingerprinting.
+function retainPreviewAssets(site) {
+  const assets = [
+    ['app.e97978aa07.css', 'e97978aa071dfb6b65e2c73e79ffce508c3d8e65dee86ad42585f079c7be1278'],
+    ['plan-stay.d4b7815fd8.js', 'd4b7815fd87425df9009e8d9119e6a413b9999df71ba7a8f7050b891028d830a'],
+    ['app.bundle.ef57644614.js', 'a345b718dc890e7dc29e285230ab0cf29fdfe94d6d91b02fc18ea424883cd47f'],
+    ['app.bundle.353d292fe9.js', 'fabf7fa72d9baeb32f8650b96431f116444bf00229fd93de1aa0eb5deab53196'],
+    ['plan-stay.623981544a.js', '623981544afe78b0ecd894f0db54744594dfc961fa3eec138d113cad5de21e12']
+  ];
+  for (const [name, digest] of assets) {
+    const bytes = fs.readFileSync(path.join(__dirname, 'retained', name + '.snapshot'));
+    if (P.sha256(bytes) !== digest) throw new Error('Changed preview snapshot: ' + name);
+    const dest = path.join(site, name);
+    if (!fs.existsSync(dest)) fs.writeFileSync(dest, bytes, {flag: 'wx'});
+    else if (!fs.lstatSync(dest).isFile() || !bytes.equals(fs.readFileSync(dest))) {
+      throw new Error('Preview asset collision: ' + name);
+    }
+  }
 }
 
 function build({source, out, sha, pr, version, builtAt = new Date().toISOString()}) {
@@ -80,8 +107,11 @@ function build({source, out, sha, pr, version, builtAt = new Date().toISOString(
   fs.rmSync(out, {recursive: true, force: true});
   fs.mkdirSync(out, {recursive: true});
   fs.cpSync(source, site, {recursive: true, verbatimSymlinks: true});
-  const release = {preview: true, source_commit: sha, pr, version, built_at: builtAt};
+  const stamps = require('../release-stamps.js'), worker = fs.readFileSync(path.join(source, 'service-worker.js'), 'utf8');
+  // The cache generation Codex can check against the browser: the worker's cache name and shell digest.
+  const release = {preview: true, source_commit: sha, pr, version, built_at: builtAt, cache: stamps.cacheName(worker), shell: stamps.shellDigest(worker)};
   transformSite(site, release);
+  retainPreviewAssets(site);
   const problems = P.verifySite(site, {sha, pr});
   if (problems.length) throw new Error('The preview package fails its own checks:\n' + problems.slice(0, 40).join('\n'));
   const manifest = createManifest(site, {sha, pr, version});

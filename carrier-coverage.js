@@ -1,7 +1,7 @@
 /* FCC provider-reported mobile coverage. Each selected carrier uses its published tiles only. */
 (function (global) {
   'use strict';
-  const VERSION = '2.62.1';
+  const VERSION = '2.63.0';
   const ROOT = 'data/fcc-coverage/';
   const CARRIERS = {verizon: 'Verizon', att: 'AT&T', 't-mobile': 'T-Mobile'};
   const t = (key, params) => global.KampTrailI18n?.t(key, params) ??
@@ -300,6 +300,8 @@
     }
     async function refresh() {
       const current = ++generation;
+      // A package built without coverage tiles (the preview site) says so in provider-config.json; nothing is requested.
+      if (global.KampTrailProviders?.coverage === false) { data = null; select.replaceChildren(); label.remove(); selectCarrier(); return; }
       const loaded = await preferredManifest(new URL(ROOT, doc.baseURI), storage, !(global.KampTrailNet?global.KampTrailNet.offline():global.navigator.onLine===false));
       if (current !== generation) return;
       const previous = select.value;
