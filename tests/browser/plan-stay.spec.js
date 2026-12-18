@@ -399,3 +399,28 @@ test('Share: the status never says the link was sent, and cancellation is report
   await expect(d.locator('#kt-stay-hikes input:checked')).toHaveCount(5);
   await expect(d.locator('#kt-stay-hookup-hint')).toHaveText('Leave all boxes unchecked if you do not need hookups.');
 });
+
+test('Share: Escape while pending keeps the unsaved plan, subsequent Escape closes normally', async ({page, context}) => {
+  await page.setViewportSize({width: 1280, height: 900});
+  await setup(page, context);
+  // Exercise a real modal cancel event with a deferred Share promise, never a native send.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', {configurable: true, value: () => new Promise((_, reject) => {
+      window.cancelShare = () => reject(new DOMException('cancel', 'AbortError'));
+    })});
+  });
+  const d = await fill(page);
+  const state = () => page.evaluate(() => ({plan: window.KampTrailStay.plan(), saved: localStorage.getItem(window.KampTrailStay.KEY)}));
+  const before = await state();
+  expect(before.plan.hikes).toHaveLength(5);
+  expect(before.saved).toBeNull();
+  await d.locator('[data-act="share"]').click();
+  await page.keyboard.press('Escape');
+  await expect(d).toBeVisible();
+  await page.evaluate(() => window.cancelShare());
+  await expect(d.locator('#kt-stay-status')).toHaveText('Sharing canceled. The link was not sent.');
+  await expect(d).toBeVisible();
+  expect(await state()).toEqual(before);
+  await page.keyboard.press('Escape');
+  await expect(d).toBeHidden();
+});
