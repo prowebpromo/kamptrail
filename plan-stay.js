@@ -89,6 +89,7 @@
     dialog.id = 'kt-stay'; dialog.className = 'kt-stay'; dialog.setAttribute('aria-labelledby', 'kt-stay-title');
     dialog.innerHTML = `<div class="kt-stay-head"><h2 id="kt-stay-title">${esc(t('Plan a stay'))}</h2><button type="button" class="btn" data-act="close">${esc(t('Close'))}</button></div>
       <p class="kt-stay-note" id="kt-stay-origin" role="status" aria-live="polite"></p>
+      <p class="kt-stay-warn" id="kt-stay-linknote" role="status" hidden>${esc(t('This plan link is damaged or incomplete, so it was not opened. Ask for the link again, or plan here.'))}</p>
       <section class="kt-stay-step"><h3>1. ${esc(t('Camping rig'))}</h3>
         <div class="kt-stay-row"><label>${esc(t('Type'))} <select id="kt-stay-rig-type">${RIG_TYPES.map(k => `<option value="${k}">${esc(t(RIG_LABEL[k]))}</option>`).join('')}</select></label>
         <label>${esc(t('Length (ft)'))} <input id="kt-stay-rig-length" type="number" inputmode="decimal" min="1" max="80" step="any"></label></div>
@@ -226,7 +227,18 @@
       inflight.add(key);
       try {
         requests++;
-        const res = await global.KampTrailRoutes.driveTimes(bases[i].feature, todo.map(arrivalFeature), {direction: 'from', refresh: !!checkedNote, valid: () => my === generation});
+        const ask = () => global.KampTrailRoutes.driveTimes(bases[i].feature, todo.map(arrivalFeature), {direction: 'from', refresh: !!checkedNote, valid: () => my === generation});
+        let res;
+        try { res = await ask(); }
+        catch (e) {
+          // The server's shared one-request-a-second gap (busy, with a short Retry-After) gets one waited retry.
+          // Anything else, or a second refusal, goes to the Try again button.
+          if (e?.code !== 'rate_limited' || !(e.retryAfter > 0 && e.retryAfter <= 5)) throw e;
+          await new Promise(r => setTimeout(r, e.retryAfter * 1000));
+          if (my !== generation) return;
+          requests++;
+          res = await ask();
+        }
         if (my !== generation) return;
         for (const r of res.results) known.results[r.id] = r;
         fresh += todo.filter(id => known.results[id]?.status === 'ok' && !known.results[id].from_cache).length;
@@ -313,7 +325,9 @@
   async function share() {
     const url = shareUrl();
     if (!navigator.share) { status(t('Sharing is not available in this browser. Use Copy link.')); return url; }
-    try { await navigator.share({title: t('My KampTrail stay'), url}); status(t('Share sheet closed. KampTrail cannot tell whether the link was sent. Use Copy link to be sure you have it.')); }
+    // Some systems (Windows) report success when the sheet takes the link, before anyone picks a recipient.
+    status(t('Share sheet opened. KampTrail cannot tell whether the link is sent. Use Copy link to keep a copy.'));
+    try { await navigator.share({title: t('My KampTrail stay'), url}); }
     catch (e) { status(e?.name === 'AbortError' ? t('Sharing canceled. The link was not sent.') : t('Sharing failed. Use Copy link.')); }
     return url;
   }
@@ -338,6 +352,9 @@
     dialog.querySelector('.kt-stay-copybox').hidden = true;
     linkedHash = fromHash ?? location.hash;
     const linked = decode(linkedHash);
+    const damaged = !linked && /^#stay=/.test(linkedHash || '');
+    $('#kt-stay-linknote').hidden = !damaged;
+    if (damaged) history.replaceState(null, '', location.pathname + location.search);
     checkedNote = '';
     times = {};
     camps = [];
@@ -392,8 +409,9 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (doc) {
     doc.addEventListener('click', e => { const a = e.target.closest('[data-kt-stay]'); if (!a) return; e.preventDefault(); open(''); });
-    if (decode(location.hash)) open(location.hash);
+    // A damaged #stay= link still opens the planner, with a notice, instead of failing silently.
+    if (/^#stay=/.test(location.hash)) open(location.hash);
     // A link opened in a tab that already shows KampTrail changes only the hash.
-    global.addEventListener('hashchange', () => { if (decode(location.hash)) open(location.hash); });
+    global.addEventListener('hashchange', () => { if (/^#stay=/.test(location.hash)) open(location.hash); });
   }
 })(typeof window !== 'undefined' ? window : globalThis);

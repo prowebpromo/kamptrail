@@ -63,6 +63,7 @@
     if(!current())throw invalidated();
     if(saved&&((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)||(!refresh&&age<86400000)))return{...saved,from_cache:true,offline:(globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)};
     if((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false))throw new Error(t("This road route has not been saved on this device. Reconnect to calculate it."));
+    await paced();if(!current())throw invalidated();
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
     try{const r=await fetch('api/route.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({points}),signal:controller.signal}),d=await r.json().catch(()=>({}));if(!r.ok)throw new Error((d.message?t(d.message):null)||t("Road routing is unavailable. Try again later."));if(!current())throw invalidated();if(!validRoute(d.route))throw new Error(t("The routing service returned incomplete road geometry."));await remember(points,d.route);return d.route;}catch(e){if(e?.invalidated||!current())throw invalidated();if(saved)return{...saved,from_cache:true,source_unavailable:true};if(e.name==='AbortError')throw new Error(t("Road routing timed out. Try again or use external directions."));throw e;}finally{clearTimeout(timer);}
   }
@@ -205,6 +206,11 @@
   async function driveCached(key){try{const c=await caches.open(driveCacheName()),r=await c.match(key);if(r){const v=await r.json();if(Number.isFinite(Date.parse(v.calculated_at)))return v;}}catch{}return null;}
   async function driveRemember(key,value){try{const c=await caches.open(driveCacheName());await c.put(key,new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json'}}));const keys=await c.keys();for(const k of keys.slice(0,Math.max(0,keys.length-500)))await c.delete(k);}catch{}}
   const offline=()=>globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false;
+  // The server starts at most one provider request every 1.1 s across all visitors (api/_lib/routing.php kr_reserve)
+  // and answers 429 inside that gap. This page never starts two of its own route or drive-time requests closer than
+  // 1.2 s, so a plan's second batch no longer collides with its first (PR #259 live retest, 2026-12-18).
+  const PROVIDER_GAP_MS=1200;let providerGate=Promise.resolve(),providerLast=-Infinity;
+  function paced(){const turn=providerGate.then(async()=>{const wait=providerLast+PROVIDER_GAP_MS-Date.now();if(wait>0)await new Promise(r=>setTimeout(r,Math.min(wait,PROVIDER_GAP_MS)));providerLast=Date.now();});providerGate=turn.catch(()=>{});return turn;}
   async function driveTimes(origin,destinations,{direction='from',valid=null,refresh=false}={}){
     const current=()=>typeof valid!=='function'||valid()===true,settings=driveSettings();
     if(!['from','to'].includes(direction))throw new Error('direction');
@@ -235,6 +241,7 @@
     if(todo.length>settings.tableMax)throw Object.assign(new Error(t("Choose up to {n} places for drive times.",{n:settings.tableMax})),{code:'choose_fewer',max:settings.tableMax});
     if(todo.length){
       if(location.hostname==='prowebpromo.github.io')throw new Error(t("Road routing runs at kamptrail.com. Export your saved stops as GPX here, then import them at the current address."));
+      await paced();if(!current())throw invalidated();
       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
       let response,data;
       try{response=await fetch('api/drive-times.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({origin:pt(o.point),destinations:todo.map(r=>pt(r._d.point)),direction}),signal:controller.signal});
