@@ -1,9 +1,11 @@
 // Versioned local assets, persistent visited data, and saved USGS Topo tiles chosen by the visitor.
-const VERSION = 'kt-v117';
+const VERSION = 'kt-v118';
+// The release build replaces 'source' with a hash of every shell file (scripts/build-release.js).
+const SHELL_DIGEST = 'source';
 const TOPO_TILES = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/';
 const PREFIX = `kamptrail:${self.registration.scope}:`;
-const SHELL_CACHE = `${PREFIX}${VERSION}`;
-const LOCALE_CACHE = `${PREFIX}locales-v1`;
+const SHELL_CACHE = `${PREFIX}${VERSION}-${SHELL_DIGEST}`;
+const LOCALE_CACHE = `${PREFIX}locales-${SHELL_DIGEST}`;
 const DATA_CACHE = `${PREFIX}data-v1`;
 const TILE_CACHE = `${PREFIX}tiles-v1`;
 const MVUM_CACHE = `${PREFIX}mvum-v1`;
@@ -19,7 +21,7 @@ const SHELL = [
   'vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css',
   'vendor/leaflet/images/marker-icon.png','vendor/leaflet/images/marker-icon-2x.png','vendor/leaflet/images/marker-shadow.png','vendor/leaflet/images/layers.png','vendor/leaflet/images/layers-2x.png',
   'vendor/markercluster/leaflet.markercluster.js','vendor/markercluster/MarkerCluster.css','vendor/markercluster/MarkerCluster.Default.css',
-  'overnight-guides.js','overnight-parking.js','data/overnight/stops.json','listing-history.js','data-loader.js','data-quality.js','forecast.js','services.js','filters.js','trip-planner.js','routes.js','spot-info.js','share.js','carrier-coverage.js','trails-data.js','trails.js','ohv-data.js','ohv.js','layers.js','mvum.js','offline-maps.js','contributions.js','feedback.js','install.js','safety.js','how-to.html','updates.html','tools.html','guides.html','plan.html','about.html','record-overrides.js','resources.css','terms.html','safety.html','privacy.html','legal.css','community.js','permissions.js','rest-areas.js','clearances.js','rig-profile.js','route-elevation.js','route-clearance.js','community-discovery.js','environment.js','firewx.js'
+  'overnight-guides.js','overnight-parking.js','data/overnight/stops.json','listing-history.js','data-loader.js','data-quality.js','forecast.js','services.js','filters.js','trip-planner.js','routes.js','spot-info.js','share.js','carrier-coverage.js','trails-data.js','trails.js','ohv-data.js','ohv.js','layers.js','mvum.js','offline-maps.js','contributions.js','feedback.js','install.js','safety.js','how-to.html','updates.html','tools.html','guides.html','plan.html','about.html','record-overrides.js','resources.css','terms.html','safety.html','privacy.html','legal.css','community.js','permissions.js','rest-areas.js','clearances.js','rig-profile.js','route-elevation.js','route-clearance.js','community-discovery.js','environment.js','firewx.js','excursions.js','plan-stay.js'
 ];
 // Cold visits also fetch the visible page. Pace all shell requests and pause both
 // workers together if the hosting service asks us to retry later.
@@ -123,7 +125,7 @@ async function installShell() {
 self.addEventListener('install',event=>event.waitUntil(installShell()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
   const keys=await caches.keys();
-  await Promise.all(keys.filter(key=>key.startsWith(PREFIX) && key!==SHELL_CACHE && key!==LOCALE_CACHE && key!==DATA_CACHE && key!==TILE_CACHE && key!==ROUTE_CACHE && key!==MVUM_CACHE && key!==CAMPER_CACHE && key!==ELEVATION_CACHE && key!==SERVICES_CACHE && key!==COVERAGE_CACHE && key!==PACKED_CACHE && key!==CLEARANCE_CACHE).map(key=>caches.delete(key)));
+  await Promise.all(keys.filter(key=>key.startsWith(PREFIX) && !key.startsWith(PREFIX+'drive-times-') && key!==SHELL_CACHE && key!==LOCALE_CACHE && key!==DATA_CACHE && key!==TILE_CACHE && key!==ROUTE_CACHE && key!==MVUM_CACHE && key!==CAMPER_CACHE && key!==ELEVATION_CACHE && key!==SERVICES_CACHE && key!==COVERAGE_CACHE && key!==PACKED_CACHE && key!==CLEARANCE_CACHE).map(key=>caches.delete(key)));
   await self.clients.claim();
 })()));
 self.addEventListener('fetch',event=>{
@@ -161,7 +163,7 @@ self.addEventListener('fetch',event=>{
   if(request.method!=='GET' || url.origin!==self.location.origin || !url.href.startsWith(self.registration.scope))return;
   if(/\/locale-(?:es|fr)\.js$/.test(url.pathname)){event.respondWith(optionalLocale(request));return;}
   if(request.mode==='navigate') {event.respondWith(navigation(request));return;}
-  if(url.pathname.endsWith('.geojson') || url.pathname.endsWith('/data/campsites/index.json') || url.pathname.endsWith('/data/campsites/search-index.json') || url.pathname.endsWith('/data/campsites/identity-hosts.json') || url.pathname.endsWith('/data/campsites/destinations.json') || url.pathname.endsWith('/data/campsites/ridb-sites.json') || url.pathname.endsWith('/data/campsites/agency/index.json') || url.pathname.endsWith('/data/services/services.json') || url.pathname.endsWith('/data/health.json')) {
+  if(url.pathname.endsWith('.geojson') || url.pathname.endsWith('/data/campsites/index.json') || url.pathname.endsWith('/data/campsites/search-index.json') || url.pathname.endsWith('/data/campsites/identity-hosts.json') || url.pathname.endsWith('/data/campsites/destinations.json') || url.pathname.endsWith('/data/hikes/hikes.json') || url.pathname.endsWith('/data/campsites/ridb-sites.json') || url.pathname.endsWith('/data/campsites/agency/index.json') || url.pathname.endsWith('/data/services/services.json') || url.pathname.endsWith('/data/health.json')) {
     event.respondWith(visitedData(request,event));return;
   }
   if(/\.(js|css|png|svg|webp|jpg|jpeg|ico|json)$/.test(url.pathname))event.respondWith(asset(request));
@@ -237,14 +239,16 @@ async function navigation(request) {
     return await cache.match('index.html') || new Response('KampTrail is unavailable offline. Open it once with a connection.',{status:503,headers:{'Content-Type':'text/plain'}});
   }
 }
+// Exact URL first, query included, so a changed ?v= is never answered by another version's file. Only when the
+// network fails does a file of the same path from this worker's own shell stand in.
 async function asset(request) {
-  const cache=await caches.open(SHELL_CACHE),cached=await cache.match(request,{ignoreSearch:true});
+  const cache=await caches.open(SHELL_CACHE),cached=await cache.match(request);
   if(cached)return cached;
   try {
     const response=await fetch(request);
     if(response.ok)await cache.put(request,response.clone());
     return response;
-  } catch {return new Response('',{status:503,statusText:'Unavailable offline'});}
+  } catch {return await cache.match(request,{ignoreSearch:true}) || new Response('',{status:503,statusText:'Unavailable offline'});}
 }
 async function visitedData(request,event) {
   const cache=await caches.open(DATA_CACHE),cached=await cache.match(request,{ignoreSearch:true});
@@ -255,6 +259,7 @@ async function visitedData(request,event) {
     const path=new URL(request.url).pathname;
     const valid=path.endsWith('.geojson') ? data?.type==='FeatureCollection' && Array.isArray(data.features)
       : path.endsWith('search-index.json') ? data?.version===1 && Array.isArray(data.sites)
+      : path.endsWith('hikes.json') ? data?.version===1 && typeof data.generation==='string' && !!data.hikes && !!data.arrivals && !!data.regions
       : path.endsWith('destinations.json') ? data?.version===1 && typeof data.generation==='string' && !!data.entries && typeof data.entries==='object' && !Array.isArray(data.entries)
       : path.endsWith('identity-hosts.json') ? data?.version===1 && !!data.hosts && typeof data.hosts==='object' && !Array.isArray(data.hosts)
       : path.endsWith('agency/index.json') ? data?.version===1 && Array.isArray(data.states)

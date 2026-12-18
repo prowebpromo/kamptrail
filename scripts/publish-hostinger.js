@@ -26,7 +26,7 @@ try{
   // 2.62.1: the manifest names the app version and worker cache it ships, and they must agree with the package.
   const stampsNow=require('./release-stamps.js').packageStamps(out);
   if(stampsNow.problem)throw new Error(stampsNow.problem+'; publication stopped');
-  fs.writeFileSync(path.join(out,'release.json'),JSON.stringify({source_commit:source,version:stampsNow.version,cache:stampsNow.cache})+'\n');
+  fs.writeFileSync(path.join(out,'release.json'),JSON.stringify({source_commit:source,version:stampsNow.version,cache:stampsNow.cache,shell:stampsNow.shell})+'\n');
   const remote=spawnSync('git',['ls-remote','--exit-code','origin',branch],{cwd:root,env,encoding:'utf8'});
   if(![0,2].includes(remote.status))throw new Error('Unable to inspect the previous release; publication stopped');
   let parent;
