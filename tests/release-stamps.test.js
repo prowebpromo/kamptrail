@@ -15,7 +15,7 @@ test('changed app code with the old version or cache name stops publication (the
 test('this release is stamped consistently',()=>{
   const index=fs.readFileSync('index.html','utf8'),pkg=require('../package.json');
   assert.equal(S.appVersion(index),pkg.version);
-  assert.equal(S.cacheName(fs.readFileSync('service-worker.js','utf8')),'kt-v118');
+  assert.equal(S.cacheName(fs.readFileSync('service-worker.js','utf8')),'kt-v119');
   const stale=[...index.matchAll(/\?v=([0-9.]+)/g)].map(m=>m[1]).filter(v=>v!==pkg.version);
   assert.deepEqual(stale,[]);
 });
