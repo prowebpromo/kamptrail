@@ -173,3 +173,16 @@ test('Zion calendar, closure and shuttle rules never promote unverified points',
     assert.equal(r.routable,false);
   }
 });
+
+test('Zion off-season shuttles and beyond-Lodge vehicle restrictions are independent', () => {
+  for (const towing of [true,false]) for (const ft of [18,19,20]) {
+    const dayVehicle = {towing,[towing ? 'combinedIn' : 'lengthIn']:ft*12};
+    const trip = {date:'2026-12-19',dayVehicle};
+    const r = zion.review({...trip,hike:'riverside'});
+    assert.ok(r.issues.includes('private_access_unverified'));
+    assert.equal(r.issues.includes('beyond_lodge_authorization_required'),ft > 19);
+    assert.equal(zion.review({...trip,hike:'grotto'}).issues.includes('lodge_designated_oversize_spaces_only'),ft > 19);
+    assert.equal(zion.review({...trip,hike:'parus'}).issues.includes('visitor_center_large_vehicle_lot_only'),ft > 19);
+  }
+  assert.ok(zion.review({hike:'riverside'}).issues.includes('day_length_unknown'));
+});
