@@ -326,3 +326,23 @@ test('controlled connectivity checks bypass cached assets and preserve HTTP fail
     assert.equal(w.stores.size,0);
   }
 });
+
+test('page-owned fallback distinguishes transport loss from HTTP and payload errors without storing bytes',async()=>{
+  for(const name of ['withdrawn','ridb-amenities','usfs-site-amenities']){
+    for(const status of [0,200,500]){
+      const w=worker(async()=>{
+        if(!status)throw new TypeError('disconnected');
+        return new Response('not JSON',{status});
+      });
+      const request=new Request('https://example.test/kamptrail/data/campsites/'+name+'.json',
+        {headers:{'X-KampTrail-Fallback':'page'}});
+      let result;
+      w.handlers.fetch({request,respondWith:p=>result=p});
+      const response=await result;
+      assert.equal(response.status,status||204);
+      assert.equal(response.headers.get('X-KampTrail-Offline'),status?null:'1');
+      if(status)assert.equal(await response.text(),'not JSON');
+      assert.equal(w.stores.size,0);
+    }
+  }
+});
