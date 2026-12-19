@@ -5,7 +5,7 @@
    to another device as a link that holds only choices and measurements, never names, places visited or tokens. */
 (function (global) {
   'use strict';
-  const VERSION = '2.63.4', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
+  const VERSION = '2.63.5', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
   const doc = global.document;
   // Resolves once every script in the page has run (DOMContentLoaded), or at once if the page has fully loaded.
   const domReady = doc ? new Promise(r => { if (doc.readyState === 'complete') return r(); doc.addEventListener('DOMContentLoaded', r, {once: true}); global.addEventListener?.('load', r, {once: true}); }) : Promise.resolve();
@@ -121,6 +121,7 @@
       const act = b.dataset.act;
       if (act === 'close') dialog.close();
       else if (act === 'fire') loadFire(b);
+      else if (act === 'elevation') compareElevation(b);
       else if (act === 'weather') loadWeather(b);
       else if (act === 'save') save();
       else if (act === 'print') {
@@ -359,6 +360,30 @@
     return `<div class="kt-stay-weather"><button type="button" class="kt-linkbtn" data-act="weather" data-point="${point.map(n => n.toFixed(4)).join(',')}">${esc(t('7-day weather and state alerts'))}</button><div aria-live="polite"></div></div>
       <div class="kt-stay-fire"><button type="button" class="kt-linkbtn" data-act="fire" data-point="${point.map(n => n.toFixed(4)).join(',')}">${esc(t('Fire perimeters within 25 miles'))}</button><div aria-live="polite"></div></div>`;
   }
+  async function compareElevation(button) {
+    const box = button.nextElementSibling, base = camp(plan.primary);
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 12000);
+    button.disabled = true;
+    box.textContent = 'USGS…';
+    async function sample([lat, lon]) {
+      if (![lat, lon].every(Number.isFinite)) throw new Error('unknown point');
+      const response = await fetch('api/stay-elevation.php?lat=' + lat.toFixed(7) + '&lon=' + lon.toFixed(7),
+        {signal: controller.signal, cache: 'no-store'});
+      if (response.status !== 200) throw new Error('unavailable');
+      const value = await response.json();
+      if (value.ok !== true || !Number.isFinite(value.feet)) throw new Error('missing elevation');
+      return value.feet;
+    }
+    try {
+      if (!base || global.navigator.onLine === false) throw new Error('unavailable');
+      const [start, end] = await Promise.all([sample(base.feature.geometry.coordinates.slice().reverse()),
+        sample(button.dataset.point.split(',').map(Number))]);
+      const delta = end - start;
+      box.textContent = t('USGS estimated elevations · {camp}: {start} ft · Trailhead: {end} ft · Difference: {delta} ft. Trail elevation gain is separate.',
+        {camp: base.name, start, end, delta: (delta > 0 ? '+' : '') + delta});
+    } catch { box.textContent = t('Elevation difference UNKNOWN.'); }
+    finally { clearTimeout(timer); button.disabled = false; }
+  }
   async function loadFire(button) {
     const [lat, lon] = button.dataset.point.split(','), box = button.nextElementSibling;
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
@@ -442,7 +467,8 @@
       return `<article class="kt-stay-hikecard" data-hike="${esc(h.id)}"><h4>${esc(h.name)}</h4><p>${esc(h.distance.text)}${h.distance.type === 'unstated' ? ` <span class="kt-fine">${esc(t('(the agency does not say one way or round trip)'))}</span>` : ''}${h.elevation_gain?.text ? ' · ' + esc(t('{g} gain', {g: h.elevation_gain.text})) : ''}</p>
         ${permits}${nopermit}${[...new Set(grid.cells.map(row => row[j]?.arrivalId))].map(id => {
           const a = data.arrivals[id];
-          return a?.state === 'verified' && a.point ? `<div class="kt-fine">${esc(a.name)}${weatherButton(a.point)}</div>` : '';
+          return a?.state === 'verified' && a.point ? `<div class="kt-fine">${esc(a.name)}${weatherButton(a.point)}
+          <div class="kt-stay-elevation"><button type="button" class="kt-linkbtn" data-act="elevation" data-point="${a.point.map(n => n.toFixed(7)).join(',')}">${esc(t('Compare base and trailhead elevations'))}</button><div aria-live="polite"></div></div></div>` : '';
         }).join('')}${bases.map((b, i) => cellHtml(grid, grid.cells[i][j], i)).join('')}
         ${ev ? `<p class="kt-fine">${esc(t('Source: {agency}, retrieved {date}.', {agency: h.agency, date: ev.retrieved}))} <a href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer">${esc(t('Agency page'))}</a></p>` : ''}</article>`;
     }).join('');
