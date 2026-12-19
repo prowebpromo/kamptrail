@@ -503,6 +503,52 @@ test('print packet includes only selected places and preserves unknowns without 
   expect(await snapshot()).toEqual(before);
 });
 
+test('cached winter plan prints offline with dated sources, full advisories and no API or font requests', async ({page, context}) => {
+  test.setTimeout(150000);
+  await setup(page, context, {when: WINTER});
+  await page.goto('/', {waitUntil: 'domcontentloaded'});
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, {timeout: 60000});
+  // The first visit installs the worker. Warm the evidence on a controlled visit.
+  const d = await fill(page);
+  await expect(d.locator('.kt-stay-cell[data-status="base_closed"]')).toHaveCount(10);
+  await d.locator('[data-act="save"]').click();
+  await context.setOffline(true);
+  await page.reload({waitUntil: 'domcontentloaded'});
+  await page.locator('#kt-stay-open').click();
+  await expect(d.locator('.kt-stay-cell[data-status="base_closed"]')).toHaveCount(10, {timeout: 60000});
+  expect(await page.evaluate(() => navigator.onLine)).toBe(false);
+  const requests = [];
+  context.on('request', req => {
+    if (req.resourceType() === 'font' || new URL(req.url()).pathname.includes('/api/')) requests.push(req.url());
+  });
+  await page.evaluate(() => { window.print = () => window.dispatchEvent(new Event('beforeprint')); });
+  await d.locator('[data-act="print"]').click();
+  await page.emulateMedia({media: 'print'});
+  await page.setViewportSize({width: 720, height: 960}); // Letter with half-inch margins.
+  const sheet = page.locator('#kt-field-sheet');
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator('section')).toHaveCount(7);
+  for (const section of await sheet.locator('section').all())
+    await expect(section).toContainText('Retrieved 2026-12-17');
+  await expect(sheet).toContainText('Road status UNKNOWN');
+  await expect(sheet).toContainText('Parking fee applies. Amount unknown.');
+  await expect(sheet).toContainText('Road and gate dates unknown.');
+  await expect(sheet.locator('h2').filter({hasText: 'one way or round trip UNKNOWN'})).toHaveCount(2);
+  for (const lot of Object.values(hikes.arrivals)) {
+    const section = sheet.locator('section').filter({hasText: lot.name});
+    for (const rule of lot.restrictions.filter(r => r.kind === 'unknown'))
+      await expect(section).toContainText('UNKNOWN · ' + rule.text);
+  }
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  expect(await sheet.evaluate(el => [el, ...el.querySelectorAll('section, h2, p, a, table')].filter(n =>
+    n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 1 ||
+    n.getBoundingClientRect().right > innerWidth + 1 || n.getBoundingClientRect().left < -1
+  ).map(n => n.tagName))).toEqual([]);
+  const pdf = await page.pdf({format: 'Letter', margin: {top:'0.5in', right:'0.5in', bottom:'0.5in', left:'0.5in'}});
+  expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
+  expect(requests).toEqual([]);
+});
+
 test('USGS camp and arrival elevations preserve zero and fail closed', async ({page, context}) => {
   const sent = await setup(page, context);
   let fail = false, origin;
