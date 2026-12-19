@@ -120,6 +120,10 @@
     const controller=new AbortController(), target=datasetCacheTarget(url);
     const timer=setTimeout(()=>controller.abort(),12000);
     try {
+      // These three requests bypass the worker. Its own connection to the
+      // origin does not guarantee the page can reach it while disconnected.
+      if (globalThis.navigator?.onLine === false && navigator.serviceWorker?.controller && ['history','amenityEvidence','usfsSiteEvidence'].includes(target?.kind))
+        throw new Error('Offline');
       const response=await fetch(url,{signal:controller.signal});
       if(!response.ok)throw new Error(`HTTP ${response.status}`);
       const copy=target && typeof response.clone==='function' ? response.clone() : null;

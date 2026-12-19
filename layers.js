@@ -209,7 +209,7 @@
     const land = landLayer();
     // Standard, Satellite and land tiles are online-only. Keep saved USGS Topo
     // areas available through the worker even when the device is disconnected.
-    const offline = () => window.KampTrailNet?.offline() ?? (navigator.onLine === false);
+    const offline = () => navigator.onLine === false || window.KampTrailNet?.offline();
     const onlineLayers = [bases.Standard, bases.Satellite, land];
     for (const layer of onlineLayers) {
       const url = layer.getTileUrl;

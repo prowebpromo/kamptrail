@@ -60,7 +60,7 @@ async function copy(browser, origin) {
     return url;
   } finally { await sender.close(); }
 }
-async function run(engine, device, id, origin) {
+async function run(engine, device, id, origin, stopOrigin = false) {
   const dir = path.join(out, id);
   fs.mkdirSync(dir, {recursive:true});
   const report = {release, device, engine:engine.name(), generation:evidence.generation,
@@ -169,22 +169,37 @@ async function run(engine, device, id, origin) {
     await stage('03-offline', async item => {
       // WebKit request interception can affect offline navigations. Leave all requests
       // to the browser and the installed service worker through the offline phase.
-      await context.unrouteAll({behavior:'wait'});
-      await context.setOffline(true);
-      await page.reload(nav);
+      if (stopOrigin) {
+        await new Promise(done => { server.close(done); server.closeAllConnections(); });
+      } else {
+        await context.unrouteAll({behavior:'wait'});
+        await context.setOffline(true);
+      }
+      const response = await page.reload(nav);
+      item.reload = {url:response.url(), status:response.status(), online:await page.evaluate(() => navigator.onLine)};
+      assert.equal(response.status(),200);
       await verifyCache(item);
       await page.locator('#kt-stay-open').tap();
-      assert.equal(await page.evaluate(() => navigator.onLine), false);
+      assert.equal(item.reload.online, stopOrigin);
+      if (stopOrigin) assert.equal(server.listening,false);
       await selections(item);
       await expect(d.locator('[data-status="base_closed"]')).toHaveCount(10);
       await expect(d.locator('[data-hike] h4')).toHaveCount(5);
+      for (const id of plan.hikes) {
+        const ref = evidence.hikes[id].distance.evidence[0];
+        await expect(d.locator('[data-hike="'+id+'"] .kt-fine').filter({hasText:ref.retrieved}).first()).toBeVisible();
+      }
       assert.equal(await page.evaluate(() => DataQuality.destinationGeneration()),item.ledger);
+      // With the origin stopped, WebKit still reports online. Switch off only
+      // after verifying restoration to exercise the offline weather warning.
+      if (stopOrigin) await context.setOffline(true);
       const weather = d.locator('.is-primary .kt-stay-weather');
       await weather.locator('button').tap();
       await expect(weather).toContainText('Forecast and alerts UNKNOWN');
       assert.equal(routes.length, 0);
     });
-    await isolate(context);
+    if (stopOrigin) await new Promise(done => server.listen(Number(new URL(origin).port),'127.0.0.1',done));
+    else await isolate(context);
     await context.setOffline(false);
     await stage('04-summer', async item => {
       await page.goto(origin + '?plan-date=2027-07-15' + new URL(link).hash, nav);
@@ -224,7 +239,7 @@ async function run(engine, device, id, origin) {
     if (!report.passed) process.exitCode = 1;
     fs.writeFileSync(path.join(dir,'report.json'), JSON.stringify(report,null,2));
     console.log(id, JSON.stringify(report.stages.map(s=>[s.name,s.passed,s.cached,s.layout?.widths])));
-    console.log(id, report.passed, report.failures, report.errors.slice(0,15),report.requests?.slice(0,8));
+    console.log(id, report.passed, report.failures, report.errors.slice(0,50),report.requests?.slice(0,8));
   }
 }
 server.listen(0,'127.0.0.1', async () => {
@@ -232,5 +247,6 @@ server.listen(0,'127.0.0.1', async () => {
   try {
     await run(chromium, 'Pixel 7', 'pixel7', origin);
     await run(webkit, 'iPhone 14', 'iphone14', origin);
+    await run(webkit, 'iPhone 14', 'iphone14-origin-down', origin, true);
   } finally { server.close(); }
 });
