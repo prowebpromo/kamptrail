@@ -95,3 +95,81 @@ test('Zion field review cannot supply a routing point or a published finding', (
   assert.ok(source('arrival','canyon-overlook').evidence.some(e => e.scope === 'trailhead_parking' && e.quote.includes('nineteen feet')));
   assert.equal(source('arrival','visitor-center').candidate_point, null);
 });
+
+const zion = require('../scripts/zion-access.js');
+test('Zion overnight rows reconcile to public inventory without reclassifying unknown roles', () => {
+  const data = require('../docs/hikes/candidates/zion-inventory.json');
+  const summary = require('../data/campsites/ridb-sites.json');
+  const audit = require('../data/sources/ridb-site-audit.json');
+  assert.equal(summary.generation, audit.generation);
+  assert.equal(summary.generation, data.generation);
+  for (const id of ['232445','272266']) {
+    const entry = data.facilities[id];
+    const names = Object.values(entry.classes).flat();
+    assert.equal(names.length, new Set(names).size);
+    assert.equal(names.length, entry.npsTotal);
+    const omitted = audit.rows.filter(r => r.facility_id === id);
+    assert.deepEqual(omitted.map(({campsite_id,name,role,reason}) => ({campsite_id,name,role,reason})), entry.excludedFromComparison);
+    assert.equal(summary.facilities[id].t - omitted.length, names.length);
+    for (const r of omitted) assert.ok(!names.includes(r.name));
+    for (const key of ['ridb-site-status','ridb-site-lengths','ridb-facility-notices']) {
+      const original = require('../data/sources/' + key + '.json').facilities[id];
+      assert.equal(entry.sidecars[key].retrieved_at, original.retrieved_at);
+      assert.equal(entry.sidecars[key].url, original.url);
+    }
+  }
+});
+
+test('Zion measured highway dimensions are inclusive and independent of campsite fit', () => {
+  for (const towing of [false,true]) {
+    const limits = {widthIn:94,heightIn:136,weightLb:50000,...towing ?
+      {combinedIn:600,hitchToRearAxleIn:312} : {lengthIn:429}};
+    const rig = {towing,...limits};
+    const trip = {entrance:'east',camp:'watchman',camping:true,rig,siteFits:true};
+    assert.deepEqual(zion.approach(trip), []);
+    for (const [key,limit] of Object.entries(limits)) {
+      const check = value => zion.approach({...trip,rig:{...rig,[key]:value}});
+      assert.deepEqual(check(limit + 0.01), [key + '_exceeded']);
+      for (const bad of [undefined,null,'0',0,-1,NaN,Infinity]) assert.deepEqual(check(bad), [key + '_unknown']);
+    }
+  }
+  for (const camp of ['south','watchman']) {
+    const trip = {camp,entrance:'south',camping:true,crossesHighway:false,rig:{towing:true,combinedIn:620}};
+    assert.deepEqual(zion.approach(trip), []);
+    assert.ok(zion.approach({...trip,crossesHighway:true}).includes('combinedIn_exceeded'));
+    assert.ok(zion.approach({...trip,camping:false}).length);
+  }
+});
+test('Zion north lot applies measured 19 ft boundary to day vehicle and combination', () => {
+  for (const towing of [true,false]) {
+    const field = towing ? 'combinedIn' : 'lengthIn';
+    for (const ft of [18,19,20]) {
+      const dayVehicle = {towing,[field]:ft*12,widthIn:95};
+      const {issues} = zion.review({hike:'canyon-overlook',dayVehicle});
+      assert.equal(issues.includes('north_lot_' + field + '_exceeded'), ft > 19);
+      assert.ok(issues.includes('day_highway_widthIn_exceeded'));
+    }
+  }
+  assert.ok(zion.review({hike:'canyon-overlook'}).issues.includes('north_lot_configuration_unknown'));
+});
+test('Zion calendar, closure and shuttle rules never promote unverified points', () => {
+  for (const date of ['2027-07-15','2027-12-26','2026-11-31','']) {
+    assert.deepEqual(zion.seasonal(date), {shuttle:'UNKNOWN',south:'UNKNOWN'});
+  }
+  assert.ok(zion.review({camp:'south',date:'2026-12-19'}).issues.includes('south_closed'));
+  assert.ok(zion.review({camp:'south',date:'2027-07-15'}).issues.includes('south_dates_unknown'));
+  assert.ok(zion.review({hike:'watchman',date:'2027-07-15'}).issues.includes('trail_closed'));
+  for (const [hike,stop] of [['grotto',5],['riverside',9]]) {
+    for (const date of ['2026-12-26','2027-01-02']) {
+      const r = zion.review({hike,date});
+      assert.ok(r.issues.includes('shuttle_only'));
+      assert.ok(r.guidance.includes('stop ' + stop));
+    }
+    assert.ok(zion.review({hike,date:'2027-07-15'}).issues.includes('shuttle_dates_unknown'));
+  }
+  for (const camp of ['watchman','south']) for (const hike of ['parus','watchman','grotto','riverside','canyon-overlook']) {
+    const r = zion.review({hike,camp,point:[37,-113],verified:true,siteFits:true});
+    assert.equal(r.point,null);
+    assert.equal(r.routable,false);
+  }
+});
