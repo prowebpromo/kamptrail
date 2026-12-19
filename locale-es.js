@@ -1,5 +1,8 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.63.3',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.63.4',messages:{
+  "Parking": "Estacionamiento",
+  "Print field sheet": "Imprimir ficha de viaje",
+  "Offline field sheet": "Ficha de viaje sin conexión",
   "Fire perimeters within 25 miles": "Perímetros de incendios en 25 millas",
   "No active perimeters returned as of {time}": "Sin perímetros activos registrados a fecha de {time}",
   "Fire perimeters UNKNOWN.": "Perímetros de incendio DESCONOCIDOS.",

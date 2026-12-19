@@ -12,10 +12,10 @@ test.skip(!OLD, 'set KT_OLD_PACKAGE to a release build of the previous preview')
 
 test('previous preview with saved summer times, then the new release in winter: ten closed-base cells, nothing sent', async ({page, context}) => {
   test.setTimeout(300000);
-  // A previous preview can also have a valid kt-v121 digest. Only the new build proves takeover.
+  // A previous preview can also have a valid kt-v122 digest. Only the new build proves takeover.
   const worker = await fs.readFile(path.join(NEW, 'service-worker.js'), 'utf8');
   const targetShell = `${cacheName(worker)}-${shellDigest(worker)}`;
-  expect(targetShell).toMatch(/^kt-v121-[0-9a-f]{12}$/);
+  expect(targetShell).toMatch(/^kt-v122-[0-9a-f]{12}$/);
   let dir = OLD;
   const server = http.createServer(async (req, res) => {
     try { const p = new URL(req.url, 'http://x').pathname, file = path.join(dir, p.endsWith('/') ? p + 'index.html' : p);

@@ -475,3 +475,30 @@ test('fire cards distinguish failed, malformed, empty and populated WFIGS result
   await expect(d.locator('.kt-stay-hikecard .kt-stay-fire').first()).toBeVisible();
   expect(sent.length).toBe(2);
 });
+
+
+test('print packet includes only selected places and preserves unknowns without changing the plan', async ({page, context}) => {
+  await setup(page, context, {fixture: withPending()});
+  const d = await fill(page, {length: '20'});
+  const snapshot = () => page.evaluate(() => window.KampTrailStay.plan());
+  const before = await snapshot();
+  await page.evaluate(() => { window.print = () => window.dispatchEvent(new Event('beforeprint')); });
+  await d.locator('[data-act="print"]').click();
+  await page.emulateMedia({media: 'print'});
+  const sheet = page.locator('#kt-field-sheet');
+  await expect(sheet).toBeVisible();
+  await expect(d).toBeHidden();
+  await expect(sheet.locator('section')).toHaveCount(7);
+  for (const name of ['Fallen Leaf', 'Nevada Beach', 'Parking location UNKNOWN', 'Blocked for this vehicle',
+    'Maximum vehicle length is 18 feet.', 'No trailers.', 'Road status UNKNOWN', ...Object.values(hikes.hikes).map(h => h.name)])
+    await expect(sheet).toContainText(name);
+  await expect(sheet).not.toContainText('William Kent');
+  await expect(sheet).not.toContainText(point(PENDING)[0].toFixed(5));
+  await expect(sheet).toContainText(point('arrival:ca-parks:vikingsholm-lot')[0].toFixed(5));
+  await expect(sheet.locator('a[href^="https://www.fs.usda.gov/"]').first()).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await page.emulateMedia({media: 'screen'});
+  await expect(sheet).toHaveCount(0);
+  await expect(d).toBeVisible();
+  expect(await snapshot()).toEqual(before);
+});
