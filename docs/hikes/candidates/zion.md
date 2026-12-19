@@ -11,7 +11,7 @@ node --test tests/region-candidates.test.js
 
 ## Candidate origins
 
-The UT facility export at 933f344 was retrieved 2026-11-29. Coordinates in the intake are latitude first, copied from those facility records only. RIDB site generation 46ac1c9ae8f9d06d has no independent retrieval date in its header. Reconcile active individual sites against current operator inventory before publishing counts.
+The UT facility export at 933f344 was retrieved 2026-11-29. Coordinates in the intake are latitude first, copied from those facility records only. RIDB site generation 46ac1c9ae8f9d06d has no independent retrieval date in its header. See the [dated inventory snapshot](zion-inventory.json) and the reconciliation below. Do not present overnight export totals as reservable inventory.
 
 | Candidate | Facility | RV | Travel trailer | Fifth wheel | Triage only |
 |---|---|---:|---:|---:|---|
@@ -19,6 +19,23 @@ The UT facility export at 933f344 was retrieved 2026-11-29. Coordinates in the i
 | South | [272266](https://www.recreation.gov/camping/campgrounds/272266) | 104 / 85 | 104 / 82 | 104 / 83 | No hookups. [NPS winter closure](https://www.nps.gov/zion/planyourvisit/south-campground.htm) varies annually. Recreation.gov and NPS describe different March boundaries. Require explicit operating dates. |
 
 First number counts positive named equipment lengths, weighted by class multiplicity. Second counts the subset with at least 35 ft, flags equal to zero and no shorter positive vehicle or driveway limit. These overlap across equipment. Unknown secondary measurements, loop rules, road eligibility and availability remain unresolved. Do not use as bookable counts. South's OSM way 524270563 is about 246 m from the facility point. Neither establishes a legal driveway. Check both camps independently.
+
+## Inventory reconciliation · checked 2026-12-19
+
+[Builder](../../../scripts/build_ridb_sites.py) counts distinct overnight campsite IDs in Campsites_API_v1.csv before the visitor-role filters. The [role audit](../../../data/sources/ridb-site-audit.json) and site summary share generation 46ac1c9ae8f9d06d. On the operator pages linked above, count distinct site labels under Available Campsites regardless of vacancy. These are not live booking counts.
+
+- [Watchman](https://www.nps.gov/zion/planyourvisit/watchman-campground.htm) has 192 raw records less five non-reservable management rows (A026, E006, C001, B018b, B053b), two payment entries and A001 (ID 478, MANAGEMENT, Not Available, role UNKNOWN). The latter is missing from the public list, not proven an admin site. That leaves 184 public labels including 92 electric, 68 standard nonelectric, 18 walk-to and six group tent sites. [Earlier reconciliation](../../acceptance/watchman-232445-reconciliation-2026-12-17.md) found 16 shorter conflicting limits and no clean 35 ft fifth-wheel matches. The 76 are caveated.
+- South has 128 raw records less four non-reservable management entries (1 NEW MASTER, A 54, A 10, B 54). The 124 public labels comprise 106 standard nonelectric and 18 walk-to. Do not add separate group capacity to this list without reconciling the booking records.
+
+All twelve excluded names are absent from the respective operator lists. This reconciles aggregate totals, not a one-to-one audit of every active campsite ID. The snapshot preserves the original UTC source times for both facilities' status, length and restriction notice caches. Never substitute this review date for source retrieval. Site status uses the run start. Refresh the generation, audit and dated snapshot together on inventory changes.
+
+## Arrival verification · checked 2026-12-19
+
+- [Watchman map](https://www.nps.gov/zion/planyourvisit/upload/Watchman-Regulations-Handout-8-5x14-2.pdf) and [South map](https://www.nps.gov/zion/planyourvisit/upload/South-Campground-Map-and-Regs-23.pdf) identify access layout but do not certify the two source points as driveway entrances. Obtain a surveyed or independently corroborated vehicle entrance pin. Do not average the South pins.
+- [NPS directions](https://www.nps.gov/zion/planyourvisit/directions.htm) give 37.200190, -112.987139 for the visitor center. This is a landmark only. [Pa'rus](https://www.nps.gov/thingstodo/hike-pa-rus-trail.htm) and [Watchman](https://www.nps.gov/thingstodo/hike-watchman-trail.htm) have separate pedestrian paths. [Watchman alert](https://www.nps.gov/zion/planyourvisit/conditions.htm) posted 2026-08-31 still reports repair closure. No automatic expiration.
+- [Grotto](https://www.nps.gov/thingstodo/hike-grotto-trail.htm) begins at the Lodge at stop 5 for this itinerary, with stop 6 at the other end. [Temple of Sinawava](https://www.nps.gov/places/temple-of-sinawava.htm) is stop 9. Neither bus stop is a private-car pin. [Canyon Overlook](https://www.nps.gov/thingstodo/hike-canyon-overlook.htm) needs a north-lot entrance, not the tunnel portal.
+
+[Draft-only preflight](../../../scripts/zion-access.js) evaluates measured limits and published fall/winter restrictions. It emits no coordinates or route permission. No-service dates do not establish private access. South's 2027 operating window and July shuttle service remain UNKNOWN. This is outside the release bundle. Recheck all time-sensitive sources before connecting to any planner view.
 
 ## Candidate destinations
 
@@ -40,7 +57,7 @@ First number counts positive named equipment lengths, weighted by class multipli
 
 At the baseline, neither facility ID has a dedicated entry in data/campsites/destinations.json (generation 8f76139cbe66df9a). The generic destination fallback can label an ordinary listed point routable without marking it verified. The stay planner also discovers established camps by radius. Do not enable the region by inserting a center alone. Gate every origin by verified arrival and eligibility, including extra nearby camps, and validate each destination independently. Test zero outgoing requests before measuring route times.
 
-## Required release evidence, all pending
+## Required rendered and deployment evidence, all pending
 
 - Confirm legal camp and parking arrivals with independent point evidence. Exercise non-drive-in, walk-in, bad coordinates and unknown dates with zero prohibited network calls. Cover 18, 19 and 20 ft at the north lot and unknown combination measurements.
 - Verify winter and selected summer dates in America/Denver, including carryover, live conditions labels, dual-vehicle switches and stale requests. Require parity across search, map, detail, comparison, itinerary, directions and routing.
