@@ -18,7 +18,7 @@ assert.equal(plan.hikes.length, 5);
 const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=', 'base64');
 const types = {'.html':'text/html', '.js':'application/javascript', '.css':'text/css',
   '.json':'application/json', '.geojson':'application/json', '.png':'image/png', '.svg':'image/svg+xml',
-  '.webp':'image/webp', '.woff2':'font/woff2', '.ico':'image/x-icon'};
+  '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.woff2':'font/woff2', '.ico':'image/x-icon'};
 const routes = [];
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
@@ -144,6 +144,9 @@ async function run(engine, device, id, origin) {
       });
     });
     await stage('03-offline', async item => {
+      // WebKit request interception can affect offline navigations. Leave all requests
+      // to the browser and the installed service worker through the offline phase.
+      await context.unrouteAll({behavior:'wait'});
       await context.setOffline(true);
       await page.reload(nav);
       await page.locator('#kt-stay-open').tap();
@@ -155,6 +158,7 @@ async function run(engine, device, id, origin) {
       await expect(weather).toContainText('Forecast and alerts UNKNOWN');
       assert.equal(routes.length, 0);
     });
+    await isolate(context);
     await context.setOffline(false);
     await stage('04-summer', async item => {
       await page.goto(origin + '?plan-date=2027-07-15' + new URL(link).hash, nav);
@@ -192,6 +196,7 @@ async function run(engine, device, id, origin) {
     report.passed = !report.failures.length && !report.errors.length && report.stages.length === 9;
     if (!report.passed) process.exitCode = 1;
     fs.writeFileSync(path.join(dir,'report.json'), JSON.stringify(report,null,2));
+    console.log(id, JSON.stringify(report.stages.map(s=>[s.name,s.passed,s.cached,s.layout?.widths])));
     console.log(id, report.passed, report.failures, report.errors.slice(0,6));
   }
 }
