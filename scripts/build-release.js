@@ -17,6 +17,10 @@ const files=['googled752656373e8ed52.html','consent-analytics.js','consent-contr
   {
     const statePages=require('./build-state-pages.js'),servicePages=require('./build-service-pages.js'),restPages=require('./build-rest-area-pages.js'),freeSlugs=new Set(statePages.build().rows.map(r=>statePages.slugOf(r.name))),services=servicePages.build({freeSlugs}),restPages_=restPages.build({freeSlugs}),built=statePages.build({services:[...services.rows,...restPages_.rows]});
     const rest=restPages_,hikePages=require('./build-hike-pages.js').build();for(const files of [built.files,services.files,rest.files,hikePages.files])for(const [rel,html] of files){await fs.mkdir(path.dirname(path.join(out,rel)),{recursive:true});await fs.writeFile(path.join(out,rel),html);}
+    // Keep the link and its generated destination in the same release.
+    const guideFile=path.join(out,'guides.html'),guideHtml=await fs.readFile(guideFile,'utf8');
+    if(!hikePages.files.has('hikes/index.html')||!guideHtml.includes('</h1>'))throw new Error('Missing Tahoe hub or guide heading');
+    await fs.writeFile(guideFile,guideHtml.replace('</h1>','</h1>\n  <p><a href="/hikes/">South Lake Tahoe hikes, trailhead parking and RV access</a></p>'));
     await fs.writeFile(path.join(out,'sitemap.xml'),statePages.sitemap(built.rows,[...servicePages.sitemapUrls(services),...restPages.sitemapUrls(rest),...hikePages.urls]));
   }
   await fs.mkdir(path.join(out,'data','campsites'),{recursive:true});
