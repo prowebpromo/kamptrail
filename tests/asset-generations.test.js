@@ -36,8 +36,8 @@ test('the current worker: exact URL first, a changed query is fetched, offline f
   let online = true;
   const stores = new Map(), src = stamp(fs.readFileSync('service-worker.js', 'utf8'), 'aaaaaaaaaaaa');
   const w = run(src, stores, async req => { if (!online) throw new Error('offline'); return new Response('NET ' + new URL(req.url).search); });
-  stores.set(PREFIX + 'kt-v125-aaaaaaaaaaaa', new Map([[SCOPE + 'plan-stay.js?v=2.63.0', new Response('SHELL 2.63.0')]]));
-  stores.set(PREFIX + 'kt-v125-bbbbbbbbbbbb', new Map([[SCOPE + 'plan-stay.js?v=9.9.9', new Response('OTHER GENERATION')]]));
+  stores.set(PREFIX + 'kt-v126-aaaaaaaaaaaa', new Map([[SCOPE + 'plan-stay.js?v=2.63.0', new Response('SHELL 2.63.0')]]));
+  stores.set(PREFIX + 'kt-v126-bbbbbbbbbbbb', new Map([[SCOPE + 'plan-stay.js?v=9.9.9', new Response('OTHER GENERATION')]]));
   assert.equal(await get(w, SCOPE + 'plan-stay.js?v=2.63.0'), 'SHELL 2.63.0');
   assert.equal(await get(w, SCOPE + 'plan-stay.js?v=2.63.1'), 'NET ?v=2.63.1');
   online = false;
@@ -53,7 +53,7 @@ test('a new asset generation retires the previous shell and keeps visited data, 
   w.activate({waitUntil: p => { done = p; }}); await done;
   const left = [...stores.keys()].map(k => k.replace(PREFIX, '').replace('kamptrail:' + SCOPE + ':', ''));
   for (const gone of ['kt-v118', 'kt-v118-aaaaaaaaaaaa', 'locales-v1']) assert.ok(!left.includes(gone), gone + ' retired');
-  for (const kept of ['kt-v125-cccccccccccc', 'data-v1', 'tiles-v1', 'routes-v1', 'drive-times-v1:osrm']) assert.ok(left.includes(kept), kept + ' kept');
+  for (const kept of ['kt-v126-cccccccccccc', 'data-v1', 'tiles-v1', 'routes-v1', 'drive-times-v1:osrm']) assert.ok(left.includes(kept), kept + ' kept');
 });
 
 test('an interrupted upgrade leaves the previous generation in place, and the next attempt completes', async () => {
@@ -64,9 +64,9 @@ test('an interrupted upgrade leaves the previous generation in place, and the ne
   let p; w.install({waitUntil: x => { p = x; }});
   await assert.rejects(p);
   assert.ok(stores.has(PREFIX + 'kt-v118-aaaaaaaaaaaa'), 'the working shell stays');
-  assert.ok(!stores.has(PREFIX + 'kt-v125-dddddddddddd') || stores.get(PREFIX + 'kt-v125-dddddddddddd').size === 0, 'no half-built shell is kept');
+  assert.ok(!stores.has(PREFIX + 'kt-v126-dddddddddddd') || stores.get(PREFIX + 'kt-v126-dddddddddddd').size === 0, 'no half-built shell is kept');
   fail = false;
   const again = run(src, stores, async () => new Response('ok'));
   again.install({waitUntil: x => { p = x; }}); await p;
-  assert.ok(stores.get(PREFIX + 'kt-v125-dddddddddddd').size > 50);
+  assert.ok(stores.get(PREFIX + 'kt-v126-dddddddddddd').size > 50);
 });

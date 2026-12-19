@@ -571,14 +571,48 @@ test('saved preferences and stops preserve keyboard search and return focus afte
 });
 
 for(const viewport of [{width:390,height:844},{width:1280,height:937}]){
-  test('home Plan a trip opens the planner in one step at '+viewport.width+'px',async({page})=>{
+  test('Plan a stay and Saved stops open separate dialogs at '+viewport.width+'px',async({page})=>{
     await page.setViewportSize(viewport);
     await page.goto('/',{waitUntil:'domcontentloaded'});
-    const link=page.getByRole('link',{name:'Plan a trip',exact:true});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    const link=page.getByRole('link',{name:'Plan a stay',exact:true});
+    const stay=page.getByRole('dialog',{name:'Plan a stay',exact:true});
+    const drawer=page.locator('#kt-trip-drawer');
     await expect(link).toBeInViewport();
-    await link.click();
-    await expect(page.locator('#kt-trip-drawer')).toBeVisible({timeout:30000});
-    await expect(page.locator('#kt-trip-close')).toBeVisible();
+    await expect(link).toHaveAttribute('href','plan.html');
+    await expect(link).toHaveAttribute('aria-haspopup','dialog');
+    if(viewport.width===390)await link.click();
+    else await link.press('Enter');
+    await expect(stay).toBeVisible({timeout:30000});
+    expect(errors).toEqual([]);
+    await expect(drawer).toBeHidden();
+    await expect(stay.locator('#kt-stay-rig-type')).toBeEnabled({timeout:60000});
+    await page.keyboard.press('Escape');
+    await expect(stay).toBeHidden();
+    await expect(link).toBeFocused();
+    const saved=page.locator('#trip');
+    await expect(saved).toHaveAttribute('title','Saved stops');
+    await saved.click();
+    await expect(drawer).toBeVisible();
+    await expect(stay).toBeHidden();
     await expect(page.locator('#trip-count')).toHaveText('(0)');
+    await page.locator('#kt-trip-close').click();
+    await expect(drawer).toBeHidden();
+    await page.locator('#kt-stay-open').click();
+    await expect(stay).toBeVisible();
   });
 }
+
+test('saved-stops deep link still opens only the drawer',async({page})=>{
+  await page.goto('/?action=saved#explore',{waitUntil:'domcontentloaded'});
+  await expect(page.locator('#kt-trip-drawer')).toBeVisible({timeout:30000});
+  await expect(page.locator('#kt-stay')).toBeHidden();
+});
+
+test('the static planning guide remains reachable without the stay script',async({page})=>{
+  await page.route(/\/plan-stay\.js(?:\?|$)/,route=>route.abort());
+  await page.goto('/',{waitUntil:'domcontentloaded'});
+  await page.locator('#kt-plan-trip').click();
+  await expect(page).toHaveURL(/\/plan\.html$/);
+});
