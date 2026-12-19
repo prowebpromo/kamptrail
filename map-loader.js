@@ -21,13 +21,17 @@
     return pending;
   }
   window.KampTrailMapLoader={version:VERSION,start};
-  // The real planner is the saved stops drawer. Reuse its lazy-load handler
-  // so an in-page visit does not reset the map, filters or scroll position.
-  document.getElementById('kt-plan-trip')?.addEventListener('click',event=>{
-    if(event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
-    event.preventDefault();
-    document.getElementById('trip').click();
-  });
+  // The stay dialog loads its own map dependencies. Keep the static planning
+  // guide for modified clicks and when the dialog script is unavailable.
+  const stayLink=document.getElementById('kt-plan-trip');
+  if(stayLink && window.KampTrailStay?.open){
+    stayLink.setAttribute('aria-haspopup','dialog');
+    stayLink.addEventListener('click',event=>{
+      if(event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+      event.preventDefault();
+      window.KampTrailStay.open('');
+    });
+  }
   // Show feedback before the map bundle has installed its search handlers.
   const box=document.getElementById('destination'), results=document.getElementById('search-results');
   function earlySearch(){
