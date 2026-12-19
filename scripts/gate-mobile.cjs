@@ -203,7 +203,8 @@ async function run(engine, device, id, origin, stopOrigin = false) {
     await context.setOffline(false);
     await stage('04-summer', async item => {
       await page.goto(origin + '?plan-date=2027-07-15' + new URL(link).hash, nav);
-      await selections(item);
+      await selections(item, {...plan,tripDate:'2027-07-15'});
+      await expect(d.locator('#kt-stay-trip-date')).toHaveValue('2027-07-15');
       await expect(d.locator('#kt-stay-date')).toContainText('2027-07-15');
       await expect(d.locator('[data-status="drive"]')).toHaveCount(9);
       await expect(d.locator('[data-status="walk"]')).toHaveCount(1);
@@ -219,7 +220,7 @@ async function run(engine, device, id, origin, stopOrigin = false) {
       const tow = d.locator('#kt-stay-day-towing');
       if (await tow.isChecked() !== towing) await d.locator('label:has(#kt-stay-day-towing)').tap();
       await d.locator('#kt-stay-day-length').fill(String(lengthFt ?? ''));
-      await selections(item, {...plan,day:{kind:'pickup',lengthFt,towing}});
+      await selections(item, {...plan,tripDate:'2027-07-15',day:{kind:'pickup',lengthFt,towing}});
       for (const id of [plan.primary,plan.backup]) {
         const cell = vik.locator('[data-campground="'+id+'"]');
         await expect(cell).toHaveAttribute('data-status', towing || lengthFt > 18 ? 'blocked' : 'drive');

@@ -1,5 +1,14 @@
 /* Optional Spanish UI catalogue. */
 (function(global){'use strict';global.KampTrailI18nEs={version:'2.63.8',messages:{
+  "Trip date": "Fecha del viaje",
+  "Today": "Hoy",
+  "Calendar for {zone}. Check availability and road conditions before traveling.": "Calendario de {zone}. Comprueba la disponibilidad y el estado de las carreteras antes de viajar.",
+  "Links include campgrounds, hikes, vehicle details and any selected trip date. No name, location history or account.": "Los enlaces incluyen campamentos, rutas, datos de los vehículos y la fecha del viaje si la eliges. No incluyen nombre, historial de ubicaciones ni cuenta.",
+  "Choose a valid trip date to check seasons and drive times.": "Elige una fecha válida para consultar las temporadas y los tiempos de viaje.",
+  "Closed on the selected date. {text}": "Cerrado en la fecha elegida. {text}",
+  "Out of season on the selected date. {text}": "Fuera de temporada en la fecha elegida. {text}",
+  "Checking seasons for {date}. Drive times are estimates, not road forecasts.": "Temporadas para el {date}. Los tiempos de viaje son estimaciones y no predicen el estado de las carreteras.",
+  "Weather, alerts and fires use current reports. Check their dates separately from your trip date.": "El tiempo, las alertas y los incendios se basan en informes actuales. Comprueba sus fechas por separado de la fecha del viaje.",
   "Elevation difference UNKNOWN.": "Diferencia de altitud DESCONOCIDA.",
   "Compare base and trailhead elevations": "Comparar altitudes del campamento y del inicio del sendero",
   "USGS estimated elevations · {camp}: {start} ft · Trailhead: {end} ft · Difference: {delta} ft. Trail elevation gain is separate.": "Altitudes estimadas del USGS · {camp}: {start} ft · Inicio del sendero: {end} ft · Diferencia: {delta} ft. El desnivel del sendero es distinto.",
