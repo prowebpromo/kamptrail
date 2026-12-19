@@ -642,7 +642,7 @@ body.kt-map-guard #map{pointer-events:none}
 .kt-stay .kt-linkbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem}
 .kt-stay .kt-inline,.kt-stay-row label.kt-inline{display:flex;flex-direction:row;align-items:center;gap:.5rem;min-height:44px;flex:0 0 auto;min-width:0;padding-right:.75rem;cursor:pointer}
 .kt-stay .kt-inline input{width:22px;height:22px;margin:0;flex:none}
-.kt-stay-hikecard a,.kt-stay-camp a{display:inline-flex;align-items:center;min-height:44px}
+.kt-stay-hikecard a,.kt-stay-camp a,#kt-stay-credit a{display:inline-flex;align-items:center;min-height:44px}
 .kt-stay-copybox{display:block;padding:0 1rem}.kt-stay-copybox input{width:100%;min-height:44px;font-size:16px;box-sizing:border-box}
 #kt-stay-retry{padding:0;margin:.5rem 0}
 @media (max-width:600px){.kt-stay{width:100vw;height:100dvh;border-radius:0;margin:0}}
