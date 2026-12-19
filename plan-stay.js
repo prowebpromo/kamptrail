@@ -5,7 +5,7 @@
    to another device as a link that holds only choices and measurements, never names, places visited or tokens. */
 (function (global) {
   'use strict';
-  const VERSION = '2.63.8', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
+  const VERSION = '2.63.9', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
   const doc = global.document;
   // Resolves once every script in the page has run (DOMContentLoaded), or at once if the page has fully loaded.
   const domReady = doc ? new Promise(r => { if (doc.readyState === 'complete') return r(); doc.addEventListener('DOMContentLoaded', r, {once: true}); global.addEventListener?.('load', r, {once: true}); }) : Promise.resolve();
@@ -20,9 +20,16 @@
   const blank = () => ({v: 1, region: '', rig: {type: 'fifth_wheel', lengthFt: null, hookups: []}, day: {kind: 'pickup', lengthFt: null, towing: false}, primary: '', backup: '', hikes: []});
   const num = (x, max) => { const n = Number(x); return x !== '' && x !== null && Number.isFinite(n) && n > 0 && n <= max ? Math.round(n * 100) / 100 : null; };
   const id = x => typeof x === 'string' && /^[a-z0-9-]+:[A-Za-z0-9:._-]{1,120}$/.test(x) ? x : '';
+  // Keep a local calendar date, never a UTC instant. Date.parse alone normalizes February 30.
+  function validDate(value) {
+    if (typeof value !== 'string' || !/^[1-9]\d{3}-\d{2}-\d{2}$/.test(value)) return false;
+    const d = new Date(value + 'T12:00:00Z');
+    return Number.isFinite(+d) && d.toISOString().slice(0, 10) === value;
+  }
   function clean(input) {
     const p = input && typeof input === 'object' ? input : {}, out = blank();
     out.region = typeof p.region === 'string' && /^[a-z0-9-]{1,60}$/.test(p.region) ? p.region : '';
+    if (validDate(p.tripDate)) out.tripDate = p.tripDate;
     const r = p.rig || {};
     out.rig = {type: RIG_TYPES.includes(r.type) ? r.type : 'fifth_wheel', lengthFt: num(r.lengthFt, 80), hookups: Array.isArray(r.hookups) ? HOOKUPS.filter(h => r.hookups.includes(h)) : []};
     const d = p.day || {};
@@ -33,14 +40,19 @@
   }
   const b64 = s => (typeof Buffer !== 'undefined' ? Buffer.from(s, 'utf8').toString('base64') : global.btoa(unescape(encodeURIComponent(s)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const unb64 = s => { const x = s.replace(/-/g, '+').replace(/_/g, '/'); return typeof Buffer !== 'undefined' ? Buffer.from(x, 'base64').toString('utf8') : decodeURIComponent(escape(global.atob(x))); };
-  function encode(plan) { const p = clean(plan); return SHARE_PREFIX + b64(JSON.stringify([p.v, p.region, p.rig.type, p.rig.lengthFt, p.rig.hookups, p.day.kind, p.day.lengthFt, p.day.towing ? 1 : 0, p.primary, p.backup, p.hikes])); }
+  function encode(plan) {
+    const p = clean(plan);
+    const fields = [p.v, p.region, p.rig.type, p.rig.lengthFt, p.rig.hookups, p.day.kind, p.day.lengthFt, p.day.towing ? 1 : 0, p.primary, p.backup, p.hikes];
+    if (p.tripDate) fields.push(p.tripDate); // Old links keep their exact encoding.
+    return SHARE_PREFIX + b64(JSON.stringify(fields));
+  }
   function decode(hash) {
     const h = String(hash || '').replace(/^#/, '');
     if (!h.startsWith(SHARE_PREFIX) || h.length > 3000) return null;
     try {
       const a = JSON.parse(unb64(h.slice(SHARE_PREFIX.length)));
-      if (!Array.isArray(a) || a[0] !== 1) return null;
-      return clean({region: a[1], rig: {type: a[2], lengthFt: a[3], hookups: a[4]}, day: {kind: a[5], lengthFt: a[6], towing: a[7] === 1}, primary: a[8], backup: a[9], hikes: a[10]});
+      if (!Array.isArray(a) || a[0] !== 1 || (a.length > 11 && !validDate(a[11]))) return null;
+      return clean({region: a[1], rig: {type: a[2], lengthFt: a[3], hookups: a[4]}, day: {kind: a[5], lengthFt: a[6], towing: a[7] === 1}, primary: a[8], backup: a[9], hikes: a[10], tripDate: a[11]});
     } catch { return null; }
   }
   const criteria = plan => ({rigSize: plan.rig.type, rigLength: plan.rig.lengthFt || 0, hookups: plan.rig.hookups});
@@ -79,10 +91,34 @@
   const chosenHikes = () => plan.hikes.map(hid => data.hikes[hid] ? {id: hid, ...data.hikes[hid]} : null).filter(Boolean);
   const camp = cid => camps.find(c => c.id === cid);
   // The plan date. Seasons are read on the area's own calendar (its published IANA zone), wherever the planner is.
-  // ?plan-date=YYYY-MM-DD checks another date (for testing a summer plan in winter) and is always said on screen.
-  const testDate = () => { const v = new URLSearchParams(location.search).get('plan-date'); return /^\d{4}-\d{2}-\d{2}$/.test(v || '') && !Number.isNaN(Date.parse(v + 'T12:00:00Z')) ? v : ''; };
-  const planDate = () => testDate() || new Date();
   const zone = () => data?.regions?.[plan?.region]?.timezone;
+  const today = () => String(global.KampTrailExcursions.dayOf(new Date(), zone())).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
+  // Keep the displayed day stable through a midnight rollover while the dialog is open.
+  const planDate = () => $('#kt-stay-trip-date').value;
+  function syncDate() {
+    const picker = $('#kt-stay-trip-date');
+    picker.value = plan.tripDate || today();
+    $('#kt-stay-date-hint').textContent = t('Calendar for {zone}. Check availability and road conditions before traveling.', {zone: zone()});
+  }
+  function changeDate() {
+    const picker = $('#kt-stay-trip-date');
+    const date = picker.value;
+    status('');
+    $('.kt-stay-copybox').hidden = true;
+    retryControl(null);
+    times = {};
+    inflight = new Set();
+    if (validDate(date)) plan.tripDate = date;
+    else delete plan.tripDate;
+    // A URL override seeds the picker. Never let an old override supersede a subsequent edit on reload.
+    const url = new URL(location.href);
+    if (url.searchParams.has('plan-date')) {
+      url.searchParams.delete('plan-date');
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+    }
+    refreshCamps();
+  }
+  function hasDate() { return validDate($('#kt-stay-trip-date').value); }
 
   function build() {
     dialog = doc.createElement('dialog');
@@ -101,7 +137,10 @@
         <label>${esc(t('Length (ft)'))} <input id="kt-stay-day-length" type="number" inputmode="decimal" min="1" max="80" step="any" placeholder="${esc(t('Unknown'))}"></label></div>
         <label class="kt-inline"><input type="checkbox" id="kt-stay-day-towing"> ${esc(t('I will tow the rig to trailheads'))}</label>
         <p class="kt-fine">${esc(t('Kept apart from your camping rig. Changing it keeps your campgrounds and hikes.'))}</p></section>
-      <section class="kt-stay-step"><h3>3. ${esc(t('Area'))}</h3><select id="kt-stay-region"></select></section>
+      <section class="kt-stay-step"><h3>3. ${esc(t('Area'))}</h3><select id="kt-stay-region"></select>
+        <div class="kt-stay-row"><label>${esc(t('Trip date'))}<input type="date" required id="kt-stay-trip-date" aria-describedby="kt-stay-date-hint"></label>
+        <button type="button" class="btn" data-act="today">${esc(t('Today'))}</button></div>
+        <p class="kt-fine" id="kt-stay-date-hint"></p></section>
       <section class="kt-stay-step"><h3>4. ${esc(t('Base and backup campground'))}</h3><div id="kt-stay-camps" aria-live="polite"></div></section>
       <section class="kt-stay-step"><h3>5. ${esc(t('Hikes (up to five)'))}</h3><div id="kt-stay-hikes"></div></section>
       <section class="kt-stay-step"><h3>6. ${esc(t('Compare'))}</h3><p class="kt-stay-warn" id="kt-stay-date" hidden></p><div id="kt-stay-compare" aria-live="polite"></div>
@@ -110,7 +149,7 @@
       <div class="kt-stay-actions">
 <button type="button" class="btn" data-act="print">${esc(t('Print field sheet'))}</button><button type="button" class="btn" data-act="save">${esc(t('Save plan'))}</button><button type="button" class="btn" data-act="copy">${esc(t('Copy link'))}</button><button type="button" class="btn" data-act="share"${global.navigator?.share ? '' : ' hidden'}>${esc(t('Share…'))}</button></div>
       <p class="kt-stay-small" id="kt-stay-status" role="status" aria-live="polite"></p>
-      <p class="kt-stay-small">${esc(t('The link holds the campgrounds, hikes and vehicle sizes in this plan. Nothing else: no name, location history or account.'))}</p>
+      <p class="kt-stay-small">${esc(t('Links include campgrounds, hikes, vehicle details and any selected trip date. No name, location history or account.'))}</p>
       <label class="kt-stay-copybox" hidden>${esc(t('Copy this link:'))} <input type="text" id="kt-stay-link" readonly></label>`;
     doc.body.append(dialog);
     global.addEventListener('beforeprint', prepareSheet);
@@ -120,6 +159,7 @@
       const b = e.target.closest('[data-act]'); if (!b) return;
       const act = b.dataset.act;
       if (act === 'close') dialog.close();
+      else if (act === 'today') { $('#kt-stay-trip-date').value = today(); changeDate(); }
       else if (act === 'fire') loadFire(b);
       else if (act === 'elevation') compareElevation(b);
       else if (act === 'weather') loadWeather(b);
@@ -140,7 +180,8 @@
     dialog.querySelectorAll('[name="kt-stay-hookup"]').forEach(n => { n.onchange = () => { readRig(); refreshCamps(); }; });
     // The day vehicle never touches the campground choice or the hikes.
     $('#kt-stay-day-kind').onchange = $('#kt-stay-day-length').oninput = $('#kt-stay-day-towing').onchange = () => { readDay(); compare(); };
-    $('#kt-stay-region').onchange = () => { plan.region = $('#kt-stay-region').value; plan.primary = plan.backup = ''; plan.hikes = []; refreshCamps(); renderHikes(); compare(); };
+    $('#kt-stay-trip-date').oninput = changeDate;
+    $('#kt-stay-region').onchange = () => { plan.region = $('#kt-stay-region').value; plan.primary = plan.backup = ''; plan.hikes = []; syncDate(); refreshCamps(); renderHikes(); };
   }
   function fromProfile() {
     const f = global.KampTrailFilters?.getFilters?.() || {}, c = global.DataQuality.rigCriteria(f);
@@ -156,6 +197,7 @@
     $('#kt-stay-region').innerHTML = regions.map(([rid, r]) => `<option value="${esc(rid)}">${esc(r.name)}</option>`).join('');
     if (!data.regions[plan.region]) plan.region = regions[0]?.[0] || '';
     $('#kt-stay-region').value = plan.region;
+    syncDate();
   }
   function readRig() { plan.rig = clean({...plan, rig: {type: $('#kt-stay-rig-type').value, lengthFt: $('#kt-stay-rig-length').value, hookups: [...dialog.querySelectorAll('[name="kt-stay-hookup"]:checked')].map(n => n.value)}}).rig; }
   function readDay() { plan.day = clean({...plan, day: {kind: $('#kt-stay-day-kind').value, lengthFt: $('#kt-stay-day-length').value, towing: $('#kt-stay-day-towing').checked}}).day; }
@@ -163,6 +205,14 @@
   function refreshCamps() {
     const box = $('#kt-stay-camps'), region = data.regions[plan.region];
     if (!region || !index) { box.textContent = t('Loading campgrounds…'); return; }
+    const ready = hasDate();
+    dialog.querySelectorAll('.kt-stay-actions button').forEach(b => { b.disabled = !ready; });
+    if (!ready) {
+      camps = [];
+      box.textContent = t('Choose a valid trip date to check seasons and drive times.');
+      compare();
+      return;
+    }
     camps = campgroundsIn(region, index, details, plan, {DataQuality: global.DataQuality, Routes: global.KampTrailRoutes});
     const documented = camps.filter(c => ['fits', 'caveat'].includes(c.result.state));
     const rest = camps.length - documented.length;
@@ -180,7 +230,7 @@
   // A campground's own published season and dated closures, kept apart from campsite fit.
   // Snapshot choices only at print time. Never persist the packet or request fresh routes.
   function fieldSheet() {
-    if (!dialog?.open || !data || !camp(plan.primary) || !chosenHikes().length) return '';
+    if (!dialog?.open || !data || !hasDate() || !camp(plan.primary) || !chosenHikes().length) return '';
     const bases = [camp(plan.primary), camp(plan.backup)].filter(Boolean), hikes = chosenHikes();
     const engine = global.KampTrailExcursions, date = planDate(), timeZone = zone();
     const grid = engine.compare({campgrounds: bases, hikes, arrivals: data.arrivals,
@@ -246,8 +296,8 @@
   function seasonNote(cid) {
     const rec = data.campgrounds?.[cid]; if (!rec) return '';
     const s = global.KampTrailExcursions.seasonFor(rec, planDate(), zone());
-    if (s.state === 'closed_condition') return `<p class="kt-stay-warn">${esc(t('Closed now: {text}', {text: s.condition.text}))}</p>`;
-    if (s.state === 'out_of_season') return `<p class="kt-stay-warn">${esc(t('Out of season now. {text}', {text: rec.schedule.map(x => x.text).join(' ')}))}</p>`;
+    if (s.state === 'closed_condition') return `<p class="kt-stay-warn">${esc(t(plan.tripDate ? 'Closed on the selected date. {text}' : 'Closed now: {text}', {text: s.condition.text}))}</p>`;
+    if (s.state === 'out_of_season') return `<p class="kt-stay-warn">${esc(t(plan.tripDate ? 'Out of season on the selected date. {text}' : 'Out of season now. {text}', {text: rec.schedule.map(x => x.text).join(' ')}))}</p>`;
     if (s.state === 'season_unknown') return `<p class="kt-stay-warn">${esc(t('Season not published for this date. The last published season: {text}', {text: rec.schedule.map(x => x.text).join(' ')}))}</p>`;
     return rec.schedule?.length ? `<p class="kt-fine">${esc(rec.schedule.map(x => x.text).join(' '))}</p>` : '';
   }
@@ -277,10 +327,11 @@
   const SETTLE_MS = 700;
   let settle = null;
   function compare() {
-    const box = $('#kt-stay-compare'), my = ++generation, test = testDate();
+    const box = $('#kt-stay-compare'), my = ++generation;
     clearTimeout(settle);
-    $('#kt-stay-date').hidden = !test;
-    if (test) $('#kt-stay-date').textContent = t('Checking seasons for {date}, set in the page address, not today.', {date: test});
+    $('#kt-stay-date').hidden = !hasDate();
+    if (hasDate()) $('#kt-stay-date').textContent = t('Checking seasons for {date}. Drive times are estimates, not road forecasts.', {date: planDate()});
+    else { box.replaceChildren(); $('#kt-stay-credit').hidden = true; return; }
     if (checkedNote) $('#kt-stay-origin').textContent = checkedNote;
     const bases = [plan.primary, plan.backup].filter(Boolean).map(camp).filter(Boolean), hikes = chosenHikes();
     if (!bases.length || !hikes.length) { box.innerHTML = `<p>${esc(t('Choose a base campground and at least one hike.'))}</p>`; return; }
@@ -293,6 +344,7 @@
   // HTTP 429 or 503 nothing retries on its own: a Try again button appears, held until any Retry-After has passed,
   // and a retry rebuilds the comparison first so eligibility is checked again before anything is sent.
   async function fetchTimes(my, grid, bases, hikes) {
+    const pending = inflight;
     let fresh = 0, failed = null;
     for (let i = 0; i < grid.batches.length; i++) {
       const batch = grid.batches[i];
@@ -300,8 +352,8 @@
       const known = times[batch.campground] || (times[batch.campground] = {results: {}, error: ''});
       const todo = batch.arrivals.filter(a => !known.results[a] || known.results[a].status === 'offline');
       const key = batch.campground + '>' + todo.join(',');
-      if (!todo.length || inflight.has(key)) continue;
-      inflight.add(key);
+      if (!todo.length || pending.has(key)) continue;
+      pending.add(key);
       try {
         requests++;
         const ask = () => global.KampTrailRoutes.driveTimes(bases[i].feature, todo.map(arrivalFeature), {direction: 'from', refresh: !!checkedNote, valid: () => my === generation});
@@ -324,7 +376,7 @@
         if (my !== generation) return;
         known.error = e?.code === 'rate_limited' ? t('The routing service asked KampTrail to slow down. No drive time yet.') : e?.code === 'unavailable' ? t('The routing service is busy. No drive time yet.') : e?.message || t('Road routing is unavailable. Try again later.');
         failed = failed || e || {};
-      } finally { inflight.delete(key); }
+      } finally { pending.delete(key); }
     }
     if (my !== generation) return;
     render(grid, bases, hikes);
@@ -366,7 +418,7 @@
   // Optional, user-initiated lookups never participate in route or restoration promises.
   function weatherButton(point) {
     if (!Array.isArray(point) || point.length !== 2 || !point.every(Number.isFinite)) return '';
-    return `<div class="kt-stay-weather"><button type="button" class="kt-linkbtn" data-act="weather" data-point="${point.map(n => n.toFixed(4)).join(',')}">${esc(t('7-day weather and state alerts'))}</button><div aria-live="polite"></div></div>
+    return `<p class="kt-fine">${esc(t('Weather, alerts and fires use current reports. Check their dates separately from your trip date.'))}</p><div class="kt-stay-weather"><button type="button" class="kt-linkbtn" data-act="weather" data-point="${point.map(n => n.toFixed(4)).join(',')}">${esc(t('7-day weather and state alerts'))}</button><div aria-live="polite"></div></div>
       <div class="kt-stay-fire"><button type="button" class="kt-linkbtn" data-act="fire" data-point="${point.map(n => n.toFixed(4)).join(',')}">${esc(t('Fire perimeters within 25 miles'))}</button><div aria-live="polite"></div></div>`;
   }
   async function compareElevation(button) {
@@ -508,7 +560,7 @@
     try {
       await global.KampTrailData.cacheStayEvidence(data);
       if (turn !== opening) return;
-      if (encode(snapshot) !== encode(plan) || !store.set(snapshot)) throw Error('Not saved');
+      if (!hasDate() || encode(snapshot) !== encode(plan) || !store.set(snapshot)) throw Error('Not saved');
       status(t('Plan saved on this device.'));
     } catch {
       if (turn === opening) status(t('This browser would not save the plan. Use Copy link to keep it.'), 'error');
@@ -556,6 +608,7 @@
     $('#kt-stay-linknote').hidden = !damaged;
     if (damaged) history.replaceState(null, '', location.pathname + location.search);
     checkedNote = '';
+    inflight = new Set();
     times = {};
     camps = [];
     index = details = data = null;
@@ -566,6 +619,8 @@
     controls.forEach(el => { el.disabled = true; });
     plan = linked || clean(store.get() || {});
     if (!linked && !store.get()) fromProfile();
+    const queryDate = new URLSearchParams(location.search).get('plan-date');
+    if (!linked?.tripDate && validDate(queryDate)) plan.tripDate = queryDate;
     // Said only after the checks have run: restrictions when the plan is rebuilt, drive times when they return.
     $('#kt-stay-origin').textContent = linked ? t('Opened from a link. Checking restrictions and drive times again…') : '';
     if (!dialog.open) dialog.showModal();
@@ -596,6 +651,7 @@
     }
     controls.forEach(el => { el.disabled = false; });
     syncInputs();
+    if (!linked?.tripDate && queryDate !== null && !validDate(queryDate)) $('#kt-stay-trip-date').value = '';
     renderHikes();
     if (linked) { history.replaceState(null, '', location.pathname + location.search);
       checkedNote = t('Opened from a link. Restrictions were checked again against the current evidence ({generation}).', {generation: data.generation});

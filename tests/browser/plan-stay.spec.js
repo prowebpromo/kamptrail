@@ -352,6 +352,7 @@ test('a saved drive time shows its date in the planner\'s own zone; ?plan-date c
   const sent = await setup(page, context, {when: WINTER});
   const d = await fill(page, {url: '/?plan-date=2027-07-15'});
   await expect(d.locator('#kt-stay-date')).toContainText('2027-07-15');
+  await expect(d.locator('#kt-stay-trip-date')).toHaveValue('2027-07-15');
   await expect(d.locator('.kt-stay-cell[data-status="drive"]')).toHaveCount(9);
   await expect(d.locator('.kt-stay-cell[data-status="drive"]').first()).toContainText('min', {timeout: 20000});
   await page.evaluate(() => { KampTrailRoutes.driveTimes = async (_, ds) => ({results: ds.map(x => ({id: x.properties.id, from_cache: true, status: 'ok', duration: 900, distance: 12000, calculated_at: '2027-07-15T03:30:00Z'}))}); });
@@ -512,6 +513,7 @@ test('cached winter plan prints offline with dated sources, full advisories and 
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, {timeout: 60000});
   // The first visit installs the worker. Warm the evidence on a controlled visit.
   const d = await fill(page);
+  await d.locator('#kt-stay-trip-date').fill('2027-01-19');
   await expect(d.locator('.kt-stay-cell[data-status="base_closed"]')).toHaveCount(10);
   await d.locator('[data-act="save"]').click();
   await expect(d.locator('#kt-stay-status')).toContainText('Plan saved');
@@ -520,6 +522,7 @@ test('cached winter plan prints offline with dated sources, full advisories and 
   await page.locator('#kt-stay-open').click();
   await expect(d.locator('.kt-stay-cell[data-status="base_closed"]')).toHaveCount(10, {timeout: 60000});
   expect(await page.evaluate(() => navigator.onLine)).toBe(false);
+  await expect(d.locator('#kt-stay-trip-date')).toHaveValue('2027-01-19');
   const requests = [];
   context.on('request', req => {
     if (req.resourceType() === 'font' || new URL(req.url()).pathname.includes('/api/')) requests.push(req.url());
@@ -531,6 +534,7 @@ test('cached winter plan prints offline with dated sources, full advisories and 
   const sheet = page.locator('#kt-field-sheet');
   await expect(sheet).toBeVisible();
   await expect(sheet.locator('section')).toHaveCount(7);
+  await expect(sheet).toContainText('2027-01-19');
   for (const section of await sheet.locator('section').all())
     await expect(section).toContainText('Retrieved 2026-12-17');
   await expect(sheet).toContainText('Road status UNKNOWN');
@@ -604,4 +608,56 @@ test('failed or expired stay lookups never supply an all-clear or fabricated ele
   }
   expect(npsCalls).toBe(0);
   expect(sent.length).toBe(2);
+});
+
+test('Tahoe calendar uses destination today, updates both camps, shares the date and withholds unknown years', async ({page, context}) => {
+  test.setTimeout(120000);
+  await page.setViewportSize({width:390, height:844});
+  const sent = await setup(page, context, {when:new Date('2027-01-16T03:00:00Z')});
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText: async url => { window.copiedStay = url; }}});
+    Object.defineProperty(navigator, 'share', {configurable:true, value:async ({url}) => {window.sharedStay = url;}});
+  });
+  const d = await fill(page), picker = d.locator('#kt-stay-trip-date');
+  await expect(picker).toHaveValue('2027-01-15');
+  await expect(d.locator('[data-status="base_closed"]')).toHaveCount(10);
+  await picker.fill('2027-07-15');
+  await expect(d.locator('[data-status="drive"]')).toHaveCount(9);
+  await expect(d.locator('[data-status="walk"]')).toHaveCount(1);
+  await expect(d.locator('.is-primary')).toContainText('use current reports');
+  await expect(d.locator('.kt-stay-hikecard').filter({hasText:'use current reports'}).first()).toBeVisible();
+  await expect.poll(() => sent.length, {timeout:30000}).toBe(2);
+  await d.locator('[data-act="copy"]').click();
+  await d.locator('[data-act="share"]').click();
+  const [copied, shared] = await page.evaluate(() => [window.copiedStay, window.sharedStay]);
+  expect(copied).toBe(shared);
+  expect(Stay.decode(new URL(shared).hash).tripDate).toBe('2027-07-15');
+  await picker.fill('2028-07-15');
+  await expect(d.locator('[data-status="base_season_unknown"]')).toHaveCount(10);
+  await expect(d.locator('#kt-stay-compare')).not.toContainText('Getting drive time');
+  await page.waitForTimeout(1100);
+  expect(sent.length).toBe(2);
+  await picker.fill('');
+  await expect(d.locator('[data-act="save"]')).toBeDisabled();
+  await expect(d.locator('.kt-stay-cell')).toHaveCount(0);
+  await d.locator('[data-act="today"]').click();
+  await expect(picker).toHaveValue('2027-01-15');
+  await expect(d.locator('[data-status="base_closed"]')).toHaveCount(10);
+  await expect(d.locator('#kt-stay-hikes input:checked')).toHaveCount(5);
+  await page.goto(shared, {waitUntil:'domcontentloaded'});
+  await expect(picker).toHaveValue('2027-07-15', {timeout:60000});
+  await expect(d.locator('[data-status="drive"]')).toHaveCount(9);
+});
+
+test('an impossible query date never enables seasonal routing before a valid day is chosen', async ({page, context}) => {
+  const sent = await setup(page, context);
+  await page.goto('/?plan-date=2027-02-30' + linkFor().slice(1), {waitUntil:'domcontentloaded'});
+  const d = page.locator('#kt-stay');
+  await expect(d.locator('#kt-stay-camps')).toContainText('Choose a valid trip date', {timeout:60000});
+  await expect(d.locator('[data-act="save"]')).toBeDisabled();
+  await expect(d.locator('.kt-stay-cell')).toHaveCount(0);
+  expect(sent.length).toBe(0);
+  await d.locator('#kt-stay-trip-date').fill('2027-07-15');
+  await expect(d.locator('[data-status="drive"]')).toHaveCount(9);
+  expect(new URL(page.url()).searchParams.has('plan-date')).toBe(false);
 });
