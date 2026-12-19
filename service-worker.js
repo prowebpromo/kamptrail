@@ -248,7 +248,15 @@ async function asset(request) {
     const response=await fetch(request);
     if(response.ok)await cache.put(request,response.clone());
     return response;
-  } catch {return await cache.match(request,{ignoreSearch:true}) || new Response('',{status:503,statusText:'Unavailable offline'});}
+  } catch {
+    const fallback=await cache.match(request,{ignoreSearch:true});
+    if(fallback)return fallback;
+    // Decorative hero images can load before the first worker controls the page.
+    if(request.destination==='image' && request.url.startsWith(new URL('media/hero/',self.registration.scope).href))
+      return new Response('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>',
+        {headers:{'Content-Type':'image/svg+xml','Cache-Control':'no-store'}});
+    return new Response('',{status:503,statusText:'Unavailable offline'});
+  }
 }
 async function visitedData(request,event) {
   const cache=await caches.open(DATA_CACHE),cached=await cache.match(request,{ignoreSearch:true});
