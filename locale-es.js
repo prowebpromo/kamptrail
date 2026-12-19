@@ -1,5 +1,14 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.63.2',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.63.3',messages:{
+  "Fire perimeters within 25 miles": "Perímetros de incendios en 25 millas",
+  "No active perimeters returned as of {time}": "Sin perímetros activos registrados a fecha de {time}",
+  "Fire perimeters UNKNOWN.": "Perímetros de incendio DESCONOCIDOS.",
+  "Some fires are unmapped. Check local alerts and evacuation orders.": "Algunos incendios no están cartografiados. Consulte las alertas y órdenes de evacuación locales.",
+  "Prescribed fire": "Quema prescrita",
+  "Wildfire": "Incendio forestal",
+  "Inside perimeter": "Dentro del perímetro",
+  "Containment": "Contención",
+  "Source updated": "Fuente actualizada",
   "7-day weather and state alerts": "Tiempo para 7 días y alertas estatales",
   "Checking NOAA / National Weather Service…": "Consultando NOAA / National Weather Service…",
   "Last fetched {time}": "Última consulta {time}",
