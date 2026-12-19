@@ -116,5 +116,5 @@
     if (!d.open) d.showModal();
     d.querySelector(target.kind === 'new_place' ? '[name="campsite_name"]' : '[name="problems"]')?.focus();
   }
-  window.KampTrailContrib = {version: '2.63.8', open, showReports, reports, rememberReport: remember};
+  window.KampTrailContrib = {version: '2.63.9', open, showReports, reports, rememberReport: remember};
 })();
