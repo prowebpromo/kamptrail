@@ -1,5 +1,5 @@
 // Versioned local assets, persistent visited data, and saved USGS Topo tiles chosen by the visitor.
-const VERSION = 'kt-v124';
+const VERSION = 'kt-v125';
 // The release build replaces 'source' with a hash of every shell file (scripts/build-release.js).
 const SHELL_DIGEST = 'source';
 const TOPO_TILES = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/';
@@ -152,12 +152,18 @@ self.addEventListener('fetch',event=>{
   if(url.href.startsWith(new URL('data/services/',self.registration.scope).href) && url.href!==new URL('data/services/services.json',self.registration.scope).href)return;
   // Catalogue identity must accompany fresh weather, never a stale shell response.
   if(url.href===new URL('data/campsites/coordinate-index.json',self.registration.scope).href)return;
-  // Only the page loader may persist validated optional campsite amenity evidence.
-  if(url.href===new URL('data/campsites/ridb-amenities.json',self.registration.scope).href)return;
-  // Forest Service site-record evidence is also persisted only after the page validates it.
-  if(url.href===new URL('data/campsites/usfs-site-amenities.json',self.registration.scope).href)return;
-  // The page alone validates and persists historical identities with their exact-byte digest.
-  if(url.href===new URL('data/campsites/withdrawn.json',self.registration.scope).href)return;
+  // Only the page validates and stores these datasets. An opted-in loader can
+  // distinguish transport loss from HTTP failures without an uncaught resource error.
+  if(['ridb-amenities.json','usfs-site-amenities.json','withdrawn.json'].some(name=>
+    url.href===new URL('data/campsites/'+name,self.registration.scope).href)){
+    if(request.method==='GET' && request.headers?.get('X-KampTrail-Fallback')==='page'){
+      event.respondWith(fetch(request).catch(error=>{
+        if(!['TypeError','NetworkError'].includes(error.name))throw error;
+        return new Response(null,{status:204,headers:{'Cache-Control':'no-store','X-KampTrail-Offline':'1'}});
+      }));
+    }
+    return;
+  }
   // Saved offline map areas: USGS Topo tiles the visitor chose to save. Cache first, network otherwise. Nothing is added here automatically.
   if(request.method==='GET' && request.url.startsWith(TOPO_TILES)) {event.respondWith(savedTile(request));return;}
   if(request.method!=='GET' || url.origin!==self.location.origin || !url.href.startsWith(self.registration.scope))return;
@@ -248,7 +254,15 @@ async function asset(request) {
     const response=await fetch(request);
     if(response.ok)await cache.put(request,response.clone());
     return response;
-  } catch {return await cache.match(request,{ignoreSearch:true}) || new Response('',{status:503,statusText:'Unavailable offline'});}
+  } catch {
+    const fallback=await cache.match(request,{ignoreSearch:true});
+    if(fallback)return fallback;
+    // Decorative hero images can load before the first worker controls the page.
+    if(request.destination==='image' && request.url.startsWith(new URL('media/hero/',self.registration.scope).href))
+      return new Response('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>',
+        {headers:{'Content-Type':'image/svg+xml','Cache-Control':'no-store'}});
+    return new Response('',{status:503,statusText:'Unavailable offline'});
+  }
 }
 async function visitedData(request,event) {
   const cache=await caches.open(DATA_CACHE),cached=await cache.match(request,{ignoreSearch:true});
@@ -274,4 +288,18 @@ async function visitedData(request,event) {
     return cached || new Response(JSON.stringify({error:'This area has not been saved offline.'}),{status:503,headers:{'Content-Type':'application/json'}});
   }
 }
-self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting();});
+self.addEventListener('message',event=>{
+  if(event.data==='SKIP_WAITING')self.skipWaiting();
+  if(event.data!=='CHECK_ORIGIN' || !event.ports?.[0])return;
+  event.waitUntil((async()=>{
+    let status=0;
+    try {
+      // Fixed same-origin endpoint. Never probe a caller-supplied URL or cached asset.
+      const response=await fetch(new URL('release.json?net='+Date.now(),self.registration.scope),
+        {method:'HEAD',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(5000)});
+      status=response.status;
+    } catch(error) {
+      if(!['TypeError','AbortError','NetworkError','TimeoutError'].includes(error.name))throw error;
+    } finally {event.ports[0].postMessage(status);}
+  })());
+});
