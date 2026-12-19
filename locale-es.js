@@ -1,5 +1,13 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.63.1',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.63.2',messages:{
+  "7-day weather and state alerts": "Tiempo para 7 días y alertas estatales",
+  "Checking NOAA / National Weather Service…": "Consultando NOAA / National Weather Service…",
+  "Last fetched {time}": "Última consulta {time}",
+  "Forecast UNKNOWN.": "Pronóstico DESCONOCIDO.",
+  "{state} statewide alerts": "Alertas para todo el estado de {state}",
+  "No active alerts returned for this state.": "No se recibieron alertas activas para este estado.",
+  "State alerts UNKNOWN.": "Alertas estatales DESCONOCIDAS.",
+  "Forecast and alerts UNKNOWN. Check your connection and try again.": "Pronóstico y alertas DESCONOCIDOS. Compruebe su conexión e inténtelo de nuevo.",
   "Fewer false offline messages and easier trail selection": "Menos avisos falsos de sin conexión y senderos más fáciles de elegir",
   "KampTrail now checks the connection itself when a browser reports offline, so live features keep working behind some VPNs and proxies. Map buttons stay visible on larger screens while a popup is open, and popups slide clear of them. Trail lines are easier to select by mouse or touch. The Offline panel has one scroll bar and a Close button.": "KampTrail ahora comprueba la conexión por su cuenta cuando el navegador indica que no hay conexión, así las funciones en vivo siguen funcionando detrás de algunas VPN y proxies. Los botones del mapa siguen visibles en pantallas grandes mientras hay una ficha abierta, y las fichas se apartan de ellos. Las líneas de sendero son más fáciles de elegir con ratón o al tocar. El panel Sin conexión tiene una sola barra de desplazamiento y un botón Cerrar.",
   "Close offline maps": "Cerrar mapas sin conexión",
