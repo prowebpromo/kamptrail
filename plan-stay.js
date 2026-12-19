@@ -412,10 +412,10 @@
       const {ok, items, radius_mi, fetched_at} = result, time = date(fetched_at);
       if (ok !== true || !Array.isArray(items) || radius_mi !== 25 || time === 'UNKNOWN') throw new Error('invalid');
       if (!freshStayResult(result, 15)) {
-        box.textContent = t('Fire perimeters UNKNOWN. Stale data. Last fetched {time}', {time});
+        box.textContent = [t('Fire perimeters UNKNOWN.'), t('Stale.'), t('Last fetched {time}', {time})].join(' ');
         return;
       }
-      box.textContent = 'NIFC WFIGS · 25 mi · ' + (items.length ? t('Last fetched {time}', {time}) : t('No active perimeters returned as of {time}. Local fire risk UNKNOWN.', {time}));
+      box.textContent = 'NIFC WFIGS · 25 mi · ' + (items.length ? t('Last fetched {time}', {time}) : t('No active perimeters returned as of {time}', {time}) + '. ' + t('Unmapped hazards are unknown.'));
       for (const r of items) {
         const line = doc.createElement('p');
         line.textContent = [r.name || 'UNKNOWN', r.type === 'RX' ? t('Prescribed fire') : r.type === 'WF' ? t('Wildfire') : 'UNKNOWN',
@@ -452,7 +452,7 @@
         `<li><strong>${esc(p.name)}</strong> ${esc(p.temperature)}°${esc(p.temperatureUnit)} · ${esc(p.shortForecast)}</li>`).join('')}</ul>` : `<p>${esc(t('Forecast UNKNOWN.'))}</p>`;
       const warnings = Array.isArray(items) && /^[A-Z]{2}$/.test(state) ?
         `<p><strong>${esc(t('{state} statewide alerts', {state}))}</strong> · ${stamp(alerts)}</p>` +
-        (items.length && freshStayResult(alerts, 15) ? `<ul>${items.map(a => `<li>${esc(a.headline || a.event)}</li>`).join('')}</ul>` : `<p>${esc(t('State alerts UNKNOWN. Check the National Weather Service.'))}</p>`) :
+        (items.length && freshStayResult(alerts, 15) ? `<ul>${items.map(a => `<li>${esc(a.headline || a.event)}</li>`).join('')}</ul>` : `<p>${esc(t('State alerts UNKNOWN.'))}</p>`) :
         `<p>${esc(t('State alerts UNKNOWN.'))}</p>`;
       box.innerHTML = `<p><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">NOAA / National Weather Service</a></p>${warnings}${outlook}`;
     } catch {
