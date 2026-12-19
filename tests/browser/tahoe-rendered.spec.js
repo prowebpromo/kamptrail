@@ -109,6 +109,12 @@ test('Tahoe: rendered search, map, detail, comparison, itinerary, directions and
     await page.locator('.leaflet-popup-close-button').click();
     await expect(detail).toHaveCount(0);
     const marker = page.locator('#map .custom-marker[title="'+name+'"]');
+    // Nevada Beach may be clustered with neighboring pins at the search zoom.
+    await page.evaluate(([lng,lat]) => { window.map.setView([lat,lng],window.map.getMaxZoom(),{animate:false}); },point);
+    if (!await marker.isVisible()) {
+      const cluster = page.locator('#map .marker-cluster');
+      if (await cluster.count() === 1) await cluster.click();
+    }
     await expect(marker).toBeVisible();
     await marker.press('Enter');
     await expect(detail.locator('.kt-rig-fit')).toContainText('Based on My rig: '+fit);
