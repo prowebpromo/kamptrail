@@ -52,6 +52,8 @@ function build(ledger = readJson('docs/hikes/ledger.json')) {
       ['When is parking available?', [...lot.conditions, ...lot.schedule].map(x => x.text).join(' ') || 'Season UNKNOWN.'],
       ['Is a permit required for ' + hike.name + '?', hike.permits.map(p => p.text).join(' ') || 'UNKNOWN. Check with ' + hike.agency + ' before your hike.']
     ];
+    // First Tahoe content release (#267, Eastern date). A rebuild alone is not a content change.
+    const modified = ['2026-12-18', ...dates, ...refs.values()].sort().pop();
     const jsonld = {'@context':'https://schema.org','@graph':[
       {'@type':'Place','@id':canonical + '#parking',name:lot.name,
         geo:{'@type':'GeoCoordinates',latitude:lot.point[0],longitude:lot.point[1]}},
@@ -59,7 +61,7 @@ function build(ledger = readJson('docs/hikes/ledger.json')) {
         itinerary:{'@type':'ItemList',itemListElement:[
           {'@type':'ListItem',position:1,item:{'@id':canonical + '#parking'}},
           {'@type':'ListItem',position:2,item:{'@type':'Place',name:hike.name}}]}},
-      {'@type':'FAQPage',url:canonical,mainEntity:faq.map(([name,text]) =>
+      {'@type':'FAQPage',url:canonical,lastReviewed:verified,dateModified:modified,mainEntity:faq.map(([name,text]) =>
         ({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
     ]};
     const sources = [...refs].map(([url, date]) => {
