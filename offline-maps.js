@@ -196,7 +196,7 @@
     };
     addEventListener('offline', nudge); addEventListener('kamptrail:connectivity', nudge); nudge();
   }
-  const api = {version: '2.63.2', init, plan, cacheName, TOPO, readiness, readinessLines};
+  const api = {version: '2.63.3', init, plan, cacheName, TOPO, readiness, readinessLines};
   if (typeof window !== 'undefined') window.KampTrailOffline = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();
