@@ -61,3 +61,16 @@ test('every Plan a stay and excursion string has Spanish and French text', () =>
     assert.deepEqual(missing, [], `${name} is missing planner strings`);
   }
 });
+
+test('an optional real calendar date round-trips in the stay hash without changing legacy links', () => {
+  const raw = [1, plan.region, plan.rig.type, 35, [], 'pickup', 17, 0, plan.primary, plan.backup, plan.hikes];
+  const hash = a => 'stay=' + Buffer.from(JSON.stringify(a)).toString('base64url');
+  assert.equal(S.encode(plan), hash(raw));
+  const dated = {...plan, tripDate:'2028-02-29'};
+  assert.deepEqual(S.decode('#' + S.encode(dated)), S.clean(dated));
+  assert.equal(S.decode(S.encode(dated)).tripDate, dated.tripDate);
+  for (const bad of ['2027-02-29', '2027-13-05', '2027-04-31', 'tomorrow', [], null]) {
+    assert.equal(S.clean({...plan, tripDate: bad}).tripDate, undefined);
+    assert.equal(S.decode(hash([...raw, bad])), null);
+  }
+});

@@ -2,6 +2,15 @@
 (function (global) {
   'use strict';
   global.KampTrailI18nFr = {version:'2.63.8', messages:{
+  "Trip date": "Date du voyage",
+  "Today": "Aujourd’hui",
+  "Calendar for {zone}. Check availability and road conditions before traveling.": "Calendrier de la zone {zone}. Vérifiez les disponibilités et l’état des routes avant de partir.",
+  "Links include campgrounds, hikes, vehicle details and any selected trip date. No name, location history or account.": "Les liens comprennent les campings, les randonnées, les véhicules et la date du voyage si vous en choisissez une. Aucun nom, historique de localisation ou compte.",
+  "Choose a valid trip date to check seasons and drive times.": "Choisissez une date valide pour vérifier les saisons et les temps de trajet.",
+  "Closed on the selected date. {text}": "Fermé à la date choisie. {text}",
+  "Out of season on the selected date. {text}": "Hors saison à la date choisie. {text}",
+  "Checking seasons for {date}. Drive times are estimates, not road forecasts.": "Saisons pour le {date}. Les temps de trajet sont estimatifs et ne prédisent pas l’état des routes.",
+  "Weather, alerts and fires use current reports. Check their dates separately from your trip date.": "La météo, les alertes et les incendies proviennent de rapports actuels. Vérifiez leurs dates indépendamment de celle du voyage.",
   "Elevation difference UNKNOWN.": "Écart d’altitude INCONNU.",
   "Compare base and trailhead elevations": "Comparer les altitudes du camp et du départ du sentier",
   "USGS estimated elevations · {camp}: {start} ft · Trailhead: {end} ft · Difference: {delta} ft. Trail elevation gain is separate.": "Altitudes estimées de l’USGS · {camp} : {start} ft · Départ : {end} ft · Écart : {delta} ft. Le dénivelé du parcours est distinct.",
