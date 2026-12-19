@@ -32,12 +32,12 @@ const HTACCESS_BLOCK = [
 const USER_INI = `; KampTrail preview: PHP may read and write only inside the preview website folder.\nopen_basedir = "${SITE_ROOT_PLACEHOLDER}/:/tmp/"\n`;
 
 // Read-only endpoints that keep their production code, and the preview's own files from scripts/preview/php.
-const KEPT_API = ['api/stay-fire.php','api/_lib/stay-fire.php','api/.htaccess', 'api/_lib/.htaccess', 'api/environment.php', 'api/_lib/environment.php', 'api/forecast.php',
+const KEPT_API = ['api/stay-elevation.php','api/_lib/stay-elevation.php','api/stay-fire.php','api/_lib/stay-fire.php','api/.htaccess', 'api/_lib/.htaccess', 'api/environment.php', 'api/_lib/environment.php', 'api/forecast.php',
   'api/_lib/forecast.php','api/stay-weather.php','api/_lib/stay-weather.php', 'api/route-elevation.php', 'api/_lib/route-elevation.php', 'api/_lib/bootstrap.php'];
 const PREVIEW_PHP = {'api/route.php': 'route.php', 'api/drive-times.php': 'drive-times.php', 'api/health.php': 'health.php',
   'api/_lib/preview-proxy.php': '_lib/preview-proxy.php'};
 // Every endpoint that writes, moderates, holds credentials or needs the database answers 404 in preview.
-const DISABLED_API = ['api/submit.php', 'api/status.php', 'api/admin.php', 'api/fcc-setup.php', 'api/community.php',
+const DISABLED_API = ['api/stay-nps.php','api/submit.php', 'api/status.php', 'api/admin.php', 'api/fcc-setup.php', 'api/community.php',
   'api/community-discovery.php', 'api/photo.php', 'api/permissions.php', 'api/clearance-reports.php'];
 // Analytics modules ship individually beside the bundle in production. Preview ships none of them.
 const REMOVED_FILES = ['googled752656373e8ed52.html', 'sitemap.xml', 'consent-analytics.js', 'consent-controls.js',

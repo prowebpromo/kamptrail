@@ -502,3 +502,23 @@ test('print packet includes only selected places and preserves unknowns without 
   await expect(d).toBeVisible();
   expect(await snapshot()).toEqual(before);
 });
+
+test('USGS camp and arrival elevations preserve zero and fail closed', async ({page, context}) => {
+  const sent = await setup(page, context);
+  let fail = false, origin;
+  await page.route('**/api/stay-elevation.php?*', route => {
+    const q = new URL(route.request().url()).searchParams;
+    const atCamp = Math.abs(Number(q.get('lat')) - origin[1]) < 0.00001 && Math.abs(Number(q.get('lon')) - origin[0]) < 0.00001;
+    return route.fulfill({json: {ok: true, feet: fail ? null : atCamp ? 0 : 100}});
+  });
+  const d = await fill(page);
+  await expect.poll(() => sent.length).toBe(2);
+  origin = sent[0].origin;
+  const panel = d.locator('[data-hike$="vikingsholm-trail"] .kt-stay-elevation').first();
+  await panel.locator('button').click();
+  await expect(panel).toContainText('Difference: +100 ft');
+  fail = true;
+  await panel.locator('button').click();
+  await expect(panel).toContainText('UNKNOWN');
+  expect(sent.length).toBe(2);
+});
