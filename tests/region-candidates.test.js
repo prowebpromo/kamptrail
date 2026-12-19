@@ -64,3 +64,34 @@ test('CLI is all-or-nothing, emits only JSON on success and never writes files',
   }
   assert.deepEqual(fs.readdirSync(cwd), []);
 });
+
+test('Zion field review cannot supply a routing point or a published finding', () => {
+  const input = require('../docs/hikes/candidates/zion.json');
+  const {queue} = stage(input);
+  assert.equal(queue.length, 11);
+  for (const row of queue) {
+    assert.equal(row.region, 'zion');
+    assert.equal(row.routable, false);
+    assert.equal(row.point, null);
+    assert.equal(row.status, 'UNKNOWN');
+    assert.ok(Object.values(row.findings).every(value => value === 'UNKNOWN'));
+    for (const e of row.unreviewed.evidence) {
+      assert.ok(['www.nps.gov','www.recreation.gov'].includes(new URL(e.url).hostname));
+    }
+  }
+  const source = (kind, key) => queue.find(r => r.id === 'candidate:zion:' + kind + ':' + key).unreviewed;
+  for (const key of ['watchman','south']) {
+    const camp = source('campground', key);
+    assert.ok(camp.candidate_point);
+    assert.ok(camp.evidence.some(e => e.scope === 'road_segment' && e.field === 'vehicle_fit'));
+  }
+  for (const key of ['parus','watchman','grotto','riverside','canyon-overlook']) {
+    assert.ok(source('hike', key).evidence.some(e => e.field === 'distance'));
+  }
+  assert.ok(source('hike','watchman').evidence.some(e => e.quote.includes('closed pending repairs')));
+  for (const key of ['zion-lodge','temple-of-sinawava']) {
+    assert.ok(source('arrival',key).evidence.some(e => e.quote.includes('closed to private vehicles')));
+  }
+  assert.ok(source('arrival','canyon-overlook').evidence.some(e => e.scope === 'trailhead_parking' && e.quote.includes('nineteen feet')));
+  assert.equal(source('arrival','visitor-center').candidate_point, null);
+});
