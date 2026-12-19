@@ -1,5 +1,5 @@
 /* Start the map near the workspace, or immediately for a returning/deep-linked visit. */
-(function(){'use strict';const VERSION='2.63.7';let pending=null,started=false;
+(function(){'use strict';const VERSION='2.63.8';let pending=null,started=false;
   function script(src){return new Promise((resolve,reject)=>{const node=document.createElement('script');node.src=src;node.onload=resolve;node.onerror=()=>{node.remove();reject(Error(src));};document.head.append(node);});}
   async function start(){
     if(pending)return pending;
@@ -21,13 +21,17 @@
     return pending;
   }
   window.KampTrailMapLoader={version:VERSION,start};
-  // The real planner is the saved stops drawer. Reuse its lazy-load handler
-  // so an in-page visit does not reset the map, filters or scroll position.
-  document.getElementById('kt-plan-trip')?.addEventListener('click',event=>{
-    if(event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
-    event.preventDefault();
-    document.getElementById('trip').click();
-  });
+  // Reuse the toolbar's lazy-load guard: an unlinked stay reads rig filters
+  // from the map bundle before the dialog opens. Keep plan.html as a fallback.
+  const stayLink=document.getElementById('kt-plan-trip'), stayButton=document.getElementById('kt-stay-open');
+  if(stayLink && stayButton && window.KampTrailStay?.open){
+    stayLink.setAttribute('aria-haspopup','dialog');
+    stayLink.addEventListener('click',event=>{
+      if(event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+      event.preventDefault();
+      stayButton.click();
+    });
+  }
   // Show feedback before the map bundle has installed its search handlers.
   const box=document.getElementById('destination'), results=document.getElementById('search-results');
   function earlySearch(){
