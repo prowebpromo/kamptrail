@@ -188,9 +188,17 @@
     const day = String(engine.dayOf(date, timeZone)).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
     const coords = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)
       ? p.map(n => n.toFixed(5)).join(', ') : 'UNKNOWN';
-    const sources = records => [...new Set(records.flatMap(r => r?.evidence || []).map(e => e.url?.replace('objectid%3D5070918', 'site_id%3D%279310%27%20AND%20site_name%3D%27BAYVIEW%20TRAILHEAD%27'))
-      .filter(url => /^https:\/\/[a-z0-9.-]+\.gov\//i.test(url)))]
-      .map(url => `<a href="${esc(url)}">${esc(url)}</a>`).join('');
+    const sources = records => {
+      const citations = new Map();
+      for (const e of records.flatMap(r => r?.evidence || [])) {
+        const url = e.url?.replace('objectid%3D5070918', 'site_id%3D%279310%27%20AND%20site_name%3D%27BAYVIEW%20TRAILHEAD%27');
+        if (!/^https:\/\/[a-z0-9.-]+\.gov\//i.test(url)) continue;
+        if (!citations.has(url)) citations.set(url, new Set());
+        citations.get(url).add(e.retrieved || 'UNKNOWN');
+      }
+      return [...citations].map(([url, dates]) =>
+        `<a href="${esc(url)}">Retrieved ${esc([...dates].sort().join(', '))} · ${esc(url)}</a>`).join('');
+    };
     const campRows = bases.map((c, i) => {
       const rec = data.campgrounds?.[c.id], point = c.feature.geometry?.coordinates;
       return `<section><h2>${esc(t(i ? 'Backup' : 'Base'))} · ${esc(c.name)}</h2>
@@ -213,9 +221,10 @@
           <p>${esc(t('Parking'))} · ${fees.map(f => esc(f.amount || f.text)).join(' ') || 'UNKNOWN'}</p>
           <p>${esc(engine.vehicleText(vehicle))}</p>
           ${rules.map(r => `<p>${r.kind === 'unknown' ? 'UNKNOWN · ' : r.kind === 'disputed' ? 'Disputed · ' : ''}${esc(r.text)}</p>`).join('')}
-          ${sources([...fees, ...rules])}`;
+          ${(a.schedule || []).map(s => `<p>${esc(s.text)}</p>`).join('')}
+          ${sources([...fees, ...rules, ...(a.schedule || [])])}`;
       }).join('');
-      return `<section><h2>${j + 1}. ${esc(h.name)} · ${esc(h.distance.text)}</h2>
+      return `<section><h2>${j + 1}. ${esc(h.name)} · ${esc(h.distance.text)}${h.distance.type === 'unstated' ? ' (one way or round trip UNKNOWN)' : ''}</h2>
         <p>${access}</p>${(h.permits || []).map(p => `<p>${esc(p.text)}</p>`).join('')}
         ${parking || (cells.every(c => c.status === 'walk') ? '' : '<p>Parking UNKNOWN</p>')}
         ${sources([h.distance, ...(h.permits || [])])}</section>`;
