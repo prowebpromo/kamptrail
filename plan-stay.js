@@ -5,7 +5,7 @@
    to another device as a link that holds only choices and measurements, never names, places visited or tokens. */
 (function (global) {
   'use strict';
-  const VERSION = '2.63.2', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
+  const VERSION = '2.63.3', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
   const doc = global.document;
   // Resolves once every script in the page has run (DOMContentLoaded), or at once if the page has fully loaded.
   const domReady = doc ? new Promise(r => { if (doc.readyState === 'complete') return r(); doc.addEventListener('DOMContentLoaded', r, {once: true}); global.addEventListener?.('load', r, {once: true}); }) : Promise.resolve();
@@ -116,6 +116,7 @@
       const b = e.target.closest('[data-act]'); if (!b) return;
       const act = b.dataset.act;
       if (act === 'close') dialog.close();
+      else if (act === 'fire') loadFire(b);
       else if (act === 'weather') loadWeather(b);
       else if (act === 'save') save();
       else if (act === 'share') share();
@@ -291,7 +292,34 @@
   // Optional, user-initiated lookups never participate in route or restoration promises.
   function weatherButton(point) {
     if (!Array.isArray(point) || point.length !== 2 || !point.every(Number.isFinite)) return '';
-    return `<div class="kt-stay-weather"><button type="button" class="kt-linkbtn" data-act="weather" data-point="${point.map(n => n.toFixed(4)).join(',')}">${esc(t('7-day weather and state alerts'))}</button><div aria-live="polite"></div></div>`;
+    return `<div class="kt-stay-weather"><button type="button" class="kt-linkbtn" data-act="weather" data-point="${point.map(n => n.toFixed(4)).join(',')}">${esc(t('7-day weather and state alerts'))}</button><div aria-live="polite"></div></div>
+      <div class="kt-stay-fire"><button type="button" class="kt-linkbtn" data-act="fire" data-point="${point.map(n => n.toFixed(4)).join(',')}">${esc(t('Fire perimeters within 25 miles'))}</button><div aria-live="polite"></div></div>`;
+  }
+  async function loadFire(button) {
+    const [lat, lon] = button.dataset.point.split(','), box = button.nextElementSibling;
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
+    const date = value => Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleString() : 'UNKNOWN';
+    const amount = (n, unit) => Number.isFinite(n) ? n.toLocaleString() + unit : 'UNKNOWN';
+    button.disabled = true;
+    box.textContent = 'NIFC WFIGS…';
+    try {
+      const res = await fetch('api/stay-fire.php?lat=' + lat + '&lon=' + lon, {signal: controller.signal, cache: 'no-store'});
+      if (res.status !== 200) throw new Error('unavailable');
+      const {ok, items, radius_mi, fetched_at} = await res.json(), time = date(fetched_at);
+      if (ok !== true || !Array.isArray(items) || radius_mi !== 25 || time === 'UNKNOWN') throw new Error('invalid');
+      box.textContent = 'NIFC WFIGS · 25 mi · ' + (items.length ? t('Last fetched {time}', {time}) : t('No active perimeters returned as of {time}', {time}));
+      for (const r of items) {
+        const line = doc.createElement('p');
+        line.textContent = [r.name || 'UNKNOWN', r.type === 'RX' ? t('Prescribed fire') : r.type === 'WF' ? t('Wildfire') : 'UNKNOWN',
+          r.inside ? t('Inside perimeter') : amount(r.distance_mi, ' mi'), amount(r.acres, ' acres'),
+          t('Containment') + ': ' + amount(r.containment_pct, '%'), t('Source updated') + ' ' + date(r.source_at)].join(' · ');
+        box.append(line);
+      }
+    } catch { box.textContent = t('Fire perimeters UNKNOWN.'); }
+    finally {
+      box.append(' ' + t('Some fires are unmapped. Check local alerts and evacuation orders.'));
+      clearTimeout(timer); button.disabled = false;
+    }
   }
   async function loadWeather(button) {
     const [lat, lon] = button.dataset.point.split(',');
