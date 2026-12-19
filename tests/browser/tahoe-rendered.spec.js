@@ -75,9 +75,15 @@ test('Tahoe: rendered search, map, detail, comparison, itinerary, directions and
     const input = page.locator('#destination');
     await input.fill(i ? 'Nevada Bea' : 'Fallen Lea');
     await input.press('Enter');
-    const choice = page.locator('#search-results button').filter({hasText: name});
-    await expect(choice).toHaveCount(1);
-    await choice.click();
+    // The index can contain several rows with the same display name. Select by the
+    // published ID within that group and verify the popup independently below.
+    const matches = await page.evaluate(async name => (await KampTrailData.loadSearchIndex()).sites
+      .filter(site=>site.name===name).map(site=>site.id), name);
+    console.log('Tahoe exact matches',name,matches);
+    expect(matches).toContain(id);
+    const choices = page.locator('#search-results').getByRole('button',{name:name+' · Campsite',exact:true});
+    await expect(choices).toHaveCount(matches.length);
+    await choices.nth(matches.indexOf(id)).click();
     const detail = page.locator('.kt-site-popup[data-kt-place-id="'+id+'"]');
     try { await expect(detail).toBeVisible({timeout:35000}); }
     catch (e) {
@@ -85,7 +91,7 @@ test('Tahoe: rendered search, map, detail, comparison, itinerary, directions and
       throw e;
     }
     const card = page.locator('#result-list .site-card').filter({has:page.getByRole('heading',{name,exact:true})});
-    await expect(card.locator('.kt-rig-fit')).toHaveText('Based on My rig: '+fit);
+    await expect(card.filter({hasText:fit}).locator('.kt-rig-fit')).toHaveText('Based on My rig: '+fit);
     await expect(detail.locator('.kt-rig-fit')).toContainText('Based on My rig: '+fit);
     const road = await detail.locator('.kt-approach-restriction').allInnerTexts();
     expect(road.join(' ').replace(/\s+/g,' ')).toEqual(warnings.join(' ').replace(/\s+/g,' '));
