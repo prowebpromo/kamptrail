@@ -120,7 +120,15 @@
     const controller=new AbortController(), target=datasetCacheTarget(url);
     const timer=setTimeout(()=>controller.abort(),12000);
     try {
-      const response=await fetch(url,{signal:controller.signal});
+      // Ask the worker to signal network loss even if navigator.onLine is still true.
+      // Validation, exact-byte history binding and cache ownership stay here.
+      const pageOwned=['history','amenityEvidence','usfsSiteEvidence'].includes(target?.kind);
+      const options={signal:controller.signal};
+      if(pageOwned && globalThis.navigator?.serviceWorker?.controller)
+        options.headers={'X-KampTrail-Fallback':'page'};
+      const response=await fetch(url,options);
+      if(pageOwned && response.status===204 && response.headers.get('X-KampTrail-Offline')==='1')
+        throw new Error('Offline');
       if(!response.ok)throw new Error(`HTTP ${response.status}`);
       const copy=target && typeof response.clone==='function' ? response.clone() : null;
       const parseTarget=target||(url==='data/campsites/withdrawn.json'?{kind:'history'}:url.endsWith('.geojson')?{kind:'geojson'}:null);
@@ -244,11 +252,12 @@
   }
   // 2.62.0: the reviewed destination ledger. Until it loads nothing is routed (DataQuality.destination is
   // "unchecked"), so a place under review is never routed by accident. Retried like the identity hosts.
-  let destinationsTask=null,destinationsTimer=null;
+  let destinationsTask=null,destinationsTimer=null, reviewedDestinations=null;
   async function loadDestinations(){
     try{
       const data=await fetchJSON('data/campsites/destinations.json');
       if(!DataQuality.setDestinationLedger(data))throw new Error('Invalid destination ledger');
+      reviewedDestinations=data;
       clearTimeout(destinationsTimer);
       window.dispatchEvent?.(new CustomEvent('kamptrail:destinations',{detail:{generation:DataQuality.destinationGeneration()}}));
       return true;
@@ -766,7 +775,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.63.6',
+    version:'2.63.7',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
@@ -846,6 +855,27 @@
     getIdentityStatus:()=>({hosts:identity?'published':'fallback',shown:shownIds.size}),
     getDestinationStatus:()=>({ledger:DataQuality.destinationGeneration()?'loaded':'pending',generation:DataQuality.destinationGeneration()}),
     ensureDestinations,
+    // A cold share link can load both files before the first worker takes control.
+    // Persist only the reviewed versions used by the open planner, never an older
+    // generation over a different one already saved by another tab.
+    async cacheStayEvidence(hikes) {
+      const ledger=reviewedDestinations;
+      if(!ledger || ledger.generation!==DataQuality.destinationGeneration() || !hikes?.generation) throw Error('Evidence unavailable');
+      const target=datasetCacheTarget('data/campsites/search-index.json');
+      if(!target) throw Error('Cache unavailable');
+      const cache=await window.caches.open(target.name);
+      const ensure=async (path,value)=>{
+        const url=new URL(path,window.location.href).href;
+        let saved=await cache.match(url,{ignoreSearch:true});
+        if(!saved){
+          await cache.put(url,new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json'}}));
+          saved=await cache.match(url);
+        }
+        if(!saved?.ok || JSON.stringify(await saved.json())!==JSON.stringify(value)) throw Error('Evidence mismatch');
+      };
+      await Promise.all([ensure('data/hikes/hikes.json',hikes),ensure('data/campsites/destinations.json',ledger)]);
+      if(ledger.generation!==DataQuality.destinationGeneration()) throw Error('Evidence changed');
+    },
     // Retry the published host file now (also retried every 30 s, on reconnect and on state loads).
     async retryIdentity(){if(identityTask)await identityTask;return ensureIdentity(true);},
     getLoadedStates:()=>[...state.loadedStates],

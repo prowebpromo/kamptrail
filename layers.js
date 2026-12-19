@@ -12,7 +12,7 @@
   function basemaps() {
     let errors = 0;
     const osm = L.tileLayer((window.KampTrailProviders?.tiles?.standard || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'), {maxZoom: 19, attribution: (window.KampTrailProviders?.attribution?.standard || '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>')});
-    let lastTileNotice=0;osm.on('tileerror',()=>{if(Date.now()-lastTileNotice>15000){lastTileNotice=Date.now();window.showToast?.(t('Standard map tiles are unavailable. Choose Topo or Satellite in Layers. Saved stops still work.'),'error');}});
+    let lastTileNotice=0;osm.on('tileerror',()=>{if(!window.KampTrailNet?.offline() && Date.now()-lastTileNotice>15000){lastTileNotice=Date.now();window.showToast?.(t('Standard map tiles are unavailable. Choose Topo or Satellite in Layers. Saved stops still work.'),'error');}});
     osm.on('tileerror', () => { if (++errors === 3 && !(globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false)) window.showToast?.(t("Map imagery is temporarily unavailable. Campsite search, lists, and saved stops still work."), 'error'); });
     return {
       Standard: osm,
@@ -72,9 +72,9 @@
       };
       if (style) {
         node.rel = 'stylesheet';
-        node.href = file + '?v=' + encodeURIComponent('2.63.6');
+        node.href = file + '?v=' + encodeURIComponent('2.63.7');
       } else {
-        node.src = file + '?v=' + encodeURIComponent('2.63.6');
+        node.src = file + '?v=' + encodeURIComponent('2.63.7');
       }
       document.head.appendChild(node);
     });
@@ -206,8 +206,23 @@
     const bases = basemaps();
     st.bases = bases;
     st.base = bases[prefs.base] ? prefs.base : 'Standard';
-    bases[st.base].addTo(map);
     const land = landLayer();
+    // Standard, Satellite and land tiles are online-only. Keep saved USGS Topo
+    // areas available through the worker even when the device is disconnected.
+    const offline = () => navigator.onLine === false || window.KampTrailNet?.offline();
+    const onlineLayers = [bases.Standard, bases.Satellite, land];
+    for (const layer of onlineLayers) {
+      const url = layer.getTileUrl;
+      layer.getTileUrl = function(coords) {
+        return offline() ? L.Util.emptyImageUrl : url.call(this, coords);
+      };
+    }
+    const reconnect = () => {
+      if (!offline()) for (const layer of onlineLayers) if (map.hasLayer(layer)) layer.redraw();
+    };
+    window.addEventListener('online', reconnect);
+    window.addEventListener('kamptrail:connectivity', reconnect);
+    bases[st.base].addTo(map);
     const roads = KampTrailMVUM.init(map);
     const environment = KampTrailEnvironment.init(map);
     const fireWeather = window.KampTrailFireWeather?.init(map);
@@ -283,5 +298,5 @@
       st.overnight = null;
     }
   }
-  window.KampTrailLayers = {closableLegend, getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.63.6', init, openSpot, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
+  window.KampTrailLayers = {closableLegend, getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.63.7', init, openSpot, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
 })();
