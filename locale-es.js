@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.63.7',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.63.8',messages:{
   "Elevation difference UNKNOWN.": "Diferencia de altitud DESCONOCIDA.",
   "Compare base and trailhead elevations": "Comparar altitudes del campamento y del inicio del sendero",
   "USGS estimated elevations · {camp}: {start} ft · Trailhead: {end} ft · Difference: {delta} ft. Trail elevation gain is separate.": "Altitudes estimadas del USGS · {camp}: {start} ft · Inicio del sendero: {end} ft · Diferencia: {delta} ft. El desnivel del sendero es distinto.",
