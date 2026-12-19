@@ -1,0 +1,49 @@
+name: Gate 10 preview evidence
+# Builds the password-protected preview package from the exact pull request head. No credentials: read-only
+# token, no deployment key, no cache writes on main's scope (a pull_request run's cache scope is the PR).
+# The trusted "Publish preview" workflow downloads this artifact, re-checks it with main's scripts and publishes.
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: gate10-evidence-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  mobile:
+    if: github.event.pull_request.number == 269
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Build the production package for the preview origin
+        run: npm run build
+        env:
+          KAMPTRAIL_PUBLIC_URL: https://preview.kamptrail.com/
+      - name: Build the preview package and its SHA-256 manifest
+        env:
+          SHA: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SHA"
+          node scripts/preview/build-preview.js --source dist/kamptrail --out dist/preview --sha "$SHA" --pr "$PR"
+          node scripts/preview/verify-artifact.js dist/preview --sha "$SHA" --pr "$PR"
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node scripts/gate-mobile.cjs
+        env:
+          KT_PREVIEW_DIR: dist/preview/site
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: gate-evidence
+          path: gate-evidence/
+          if-no-files-found: error
+          retention-days: 7
