@@ -73,10 +73,17 @@ test('Tahoe: rendered search, map, detail, comparison, itinerary, directions and
   const destinations = [];
   for (const [i,{name,id,fit,warnings}] of camps.entries()) {
     const input = page.locator('#destination');
-    await input.fill(name);
+    await input.fill(i ? 'Nevada Bea' : 'Fallen Lea');
     await input.press('Enter');
+    const choice = page.locator('#search-results button').filter({hasText: name});
+    await expect(choice).toHaveCount(1);
+    await choice.click();
     const detail = page.locator('.kt-site-popup[data-kt-place-id="'+id+'"]');
-    await expect(detail).toBeVisible({timeout:45000});
+    try { await expect(detail).toBeVisible({timeout:35000}); }
+    catch (e) {
+      console.log(await page.locator('#toast,#search-results,.kt-site-popup,#result-list h3').allInnerTexts().then(a=>a.slice(0,10)));
+      throw e;
+    }
     const card = page.locator('#result-list .site-card').filter({has:page.getByRole('heading',{name,exact:true})});
     await expect(card.locator('.kt-rig-fit')).toHaveText('Based on My rig: '+fit);
     await expect(detail.locator('.kt-rig-fit')).toContainText('Based on My rig: '+fit);
