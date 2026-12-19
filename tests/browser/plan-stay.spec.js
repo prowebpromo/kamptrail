@@ -265,6 +265,7 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
       await expect(d.locator('#kt-stay-compare')).not.toContainText('min ·');
       // Save, reload and reopen: still closed, still nothing sent.
       await d.locator('[data-act="save"]').click();
+      await expect(d.locator('#kt-stay-status')).toContainText('Plan saved');
       await page.reload({waitUntil: 'domcontentloaded'});
       await page.locator('#kt-stay-open').click();
       await expect(d.locator('.kt-stay-cell[data-status="base_closed"]')).toHaveCount(10, {timeout: 60000});
@@ -355,6 +356,7 @@ test('a saved drive time shows its date in the planner\'s own zone; ?plan-date c
   await expect(d.locator('.kt-stay-cell[data-status="drive"]').first()).toContainText('min', {timeout: 20000});
   await page.evaluate(() => { KampTrailRoutes.driveTimes = async (_, ds) => ({results: ds.map(x => ({id: x.properties.id, from_cache: true, status: 'ok', duration: 900, distance: 12000, calculated_at: '2027-07-15T03:30:00Z'}))}); });
   await d.locator('[data-act="save"]').click();
+  await expect(d.locator('#kt-stay-status')).toContainText('Plan saved');
   await page.evaluate(() => KampTrailStay.open(''));
   await expect(d.locator('#kt-stay-compare')).toContainText('(saved Jul 14, 2027)', {timeout: 30000});
   expect(sent.routes.length).toBe(0);
@@ -512,6 +514,7 @@ test('cached winter plan prints offline with dated sources, full advisories and 
   const d = await fill(page);
   await expect(d.locator('.kt-stay-cell[data-status="base_closed"]')).toHaveCount(10);
   await d.locator('[data-act="save"]').click();
+  await expect(d.locator('#kt-stay-status')).toContainText('Plan saved');
   await context.setOffline(true);
   await page.reload({waitUntil: 'domcontentloaded'});
   await page.locator('#kt-stay-open').click();

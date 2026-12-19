@@ -308,3 +308,21 @@ test('a quota error during shell publication restores the prior contents',async(
   assert.deepEqual((await previous.keys()).map(req=>req.url),[home]);
   assert.equal(await (await previous.match(home)).text(),'previous complete home');
 });
+
+test('controlled connectivity checks bypass cached assets and preserve HTTP failures',async()=>{
+  for(const status of [0,200,500]){
+    const w=worker(async(url,options)=>{
+      assert.equal(url.pathname,'/kamptrail/release.json');
+      assert.equal(options.method,'HEAD');
+      assert.equal(options.cache,'no-store');
+      assert.equal(options.credentials,'omit');
+      if(!status)throw new TypeError('Network unavailable');
+      return new Response(null,{status});
+    });
+    let done,reply;
+    w.handlers.message({data:'CHECK_ORIGIN',ports:[{postMessage:value=>reply=value}],waitUntil:p=>done=p});
+    await done;
+    assert.equal(reply,status);
+    assert.equal(w.stores.size,0);
+  }
+});

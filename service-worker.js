@@ -274,4 +274,18 @@ async function visitedData(request,event) {
     return cached || new Response(JSON.stringify({error:'This area has not been saved offline.'}),{status:503,headers:{'Content-Type':'application/json'}});
   }
 }
-self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting();});
+self.addEventListener('message',event=>{
+  if(event.data==='SKIP_WAITING')self.skipWaiting();
+  if(event.data!=='CHECK_ORIGIN' || !event.ports?.[0])return;
+  event.waitUntil((async()=>{
+    let status=0;
+    try {
+      // Fixed same-origin endpoint. Never probe a caller-supplied URL or cached asset.
+      const response=await fetch(new URL('release.json?net='+Date.now(),self.registration.scope),
+        {method:'HEAD',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(5000)});
+      status=response.status;
+    } catch(error) {
+      if(!['TypeError','AbortError','NetworkError','TimeoutError'].includes(error.name))throw error;
+    } finally {event.ports[0].postMessage(status);}
+  })());
+});
