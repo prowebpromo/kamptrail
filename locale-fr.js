@@ -1,7 +1,15 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.63.1', messages:{
+  global.KampTrailI18nFr = {version:'2.63.2', messages:{
+  "7-day weather and state alerts": "Prévisions sur 7 jours et alertes de l’État",
+  "Checking NOAA / National Weather Service…": "Consultation de la NOAA / National Weather Service…",
+  "Last fetched {time}": "Dernière consultation {time}",
+  "Forecast UNKNOWN.": "Prévisions INCONNUES.",
+  "{state} statewide alerts": "Alertes pour tout l’État ({state})",
+  "No active alerts returned for this state.": "Aucune alerte active reçue pour cet État.",
+  "State alerts UNKNOWN.": "Alertes de l’État INCONNUES.",
+  "Forecast and alerts UNKNOWN. Check your connection and try again.": "Prévisions et alertes INCONNUES. Vérifiez votre connexion et réessayez.",
   "Fewer false offline messages and easier trail selection": "Moins de faux messages hors ligne et des sentiers plus faciles à sélectionner",
   "KampTrail now checks the connection itself when a browser reports offline, so live features keep working behind some VPNs and proxies. Map buttons stay visible on larger screens while a popup is open, and popups slide clear of them. Trail lines are easier to select by mouse or touch. The Offline panel has one scroll bar and a Close button.": "KampTrail vérifie désormais lui-même la connexion lorsqu’un navigateur se déclare hors ligne, afin que les fonctions en direct continuent de fonctionner derrière certains VPN et proxys. Les boutons de la carte restent visibles sur les grands écrans lorsqu’une fiche est ouverte, et les fiches s’en écartent. Les tracés de sentier sont plus faciles à sélectionner à la souris ou au toucher. Le panneau Hors ligne n’a plus qu’une barre de défilement et dispose d’un bouton Fermer.",
   "Close offline maps": "Fermer les cartes hors ligne",
