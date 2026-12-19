@@ -152,12 +152,18 @@ self.addEventListener('fetch',event=>{
   if(url.href.startsWith(new URL('data/services/',self.registration.scope).href) && url.href!==new URL('data/services/services.json',self.registration.scope).href)return;
   // Catalogue identity must accompany fresh weather, never a stale shell response.
   if(url.href===new URL('data/campsites/coordinate-index.json',self.registration.scope).href)return;
-  // Only the page loader may persist validated optional campsite amenity evidence.
-  if(url.href===new URL('data/campsites/ridb-amenities.json',self.registration.scope).href)return;
-  // Forest Service site-record evidence is also persisted only after the page validates it.
-  if(url.href===new URL('data/campsites/usfs-site-amenities.json',self.registration.scope).href)return;
-  // The page alone validates and persists historical identities with their exact-byte digest.
-  if(url.href===new URL('data/campsites/withdrawn.json',self.registration.scope).href)return;
+  // Only the page validates and stores these datasets. An opted-in loader can
+  // distinguish transport loss from HTTP failures without an uncaught resource error.
+  if(['ridb-amenities.json','usfs-site-amenities.json','withdrawn.json'].some(name=>
+    url.href===new URL('data/campsites/'+name,self.registration.scope).href)){
+    if(request.method==='GET' && request.headers?.get('X-KampTrail-Fallback')==='page'){
+      event.respondWith(fetch(request).catch(error=>{
+        if(!['TypeError','NetworkError'].includes(error.name))throw error;
+        return new Response(null,{status:204,headers:{'Cache-Control':'no-store','X-KampTrail-Offline':'1'}});
+      }));
+    }
+    return;
+  }
   // Saved offline map areas: USGS Topo tiles the visitor chose to save. Cache first, network otherwise. Nothing is added here automatically.
   if(request.method==='GET' && request.url.startsWith(TOPO_TILES)) {event.respondWith(savedTile(request));return;}
   if(request.method!=='GET' || url.origin!==self.location.origin || !url.href.startsWith(self.registration.scope))return;

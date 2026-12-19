@@ -120,11 +120,15 @@
     const controller=new AbortController(), target=datasetCacheTarget(url);
     const timer=setTimeout(()=>controller.abort(),12000);
     try {
-      // These three requests bypass the worker. Its own connection to the
-      // origin does not guarantee the page can reach it while disconnected.
-      if (globalThis.navigator?.onLine === false && navigator.serviceWorker?.controller && ['history','amenityEvidence','usfsSiteEvidence'].includes(target?.kind))
+      // Ask the worker to signal network loss even if navigator.onLine is still true.
+      // Validation, exact-byte history binding and cache ownership stay here.
+      const pageOwned=['history','amenityEvidence','usfsSiteEvidence'].includes(target?.kind);
+      const options={signal:controller.signal};
+      if(pageOwned && globalThis.navigator?.serviceWorker?.controller)
+        options.headers={'X-KampTrail-Fallback':'page'};
+      const response=await fetch(url,options);
+      if(pageOwned && response.status===204 && response.headers.get('X-KampTrail-Offline')==='1')
         throw new Error('Offline');
-      const response=await fetch(url,{signal:controller.signal});
       if(!response.ok)throw new Error(`HTTP ${response.status}`);
       const copy=target && typeof response.clone==='function' ? response.clone() : null;
       const parseTarget=target||(url==='data/campsites/withdrawn.json'?{kind:'history'}:url.endsWith('.geojson')?{kind:'geojson'}:null);
