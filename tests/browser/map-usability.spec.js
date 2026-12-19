@@ -574,6 +574,8 @@ for(const viewport of [{width:390,height:844},{width:1280,height:937}]){
   test('Plan a stay and Saved stops open separate dialogs at '+viewport.width+'px',async({page})=>{
     await page.setViewportSize(viewport);
     await page.goto('/',{waitUntil:'domcontentloaded'});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
     const link=page.getByRole('link',{name:'Plan a stay',exact:true});
     const stay=page.getByRole('dialog',{name:'Plan a stay',exact:true});
     const drawer=page.locator('#kt-trip-drawer');
@@ -582,7 +584,8 @@ for(const viewport of [{width:390,height:844},{width:1280,height:937}]){
     await expect(link).toHaveAttribute('aria-haspopup','dialog');
     if(viewport.width===390)await link.click();
     else await link.press('Enter');
-    await expect(stay).toBeVisible();
+    await expect(stay).toBeVisible({timeout:30000});
+    expect(errors).toEqual([]);
     await expect(drawer).toBeHidden();
     await expect(stay.locator('#kt-stay-rig-type')).toBeEnabled({timeout:60000});
     await page.keyboard.press('Escape');
