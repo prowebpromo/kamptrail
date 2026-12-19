@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.63.7', messages:{
+  global.KampTrailI18nFr = {version:'2.63.8', messages:{
   "Elevation difference UNKNOWN.": "Écart d’altitude INCONNU.",
   "Compare base and trailhead elevations": "Comparer les altitudes du camp et du départ du sentier",
   "USGS estimated elevations · {camp}: {start} ft · Trailhead: {end} ft · Difference: {delta} ft. Trail elevation gain is separate.": "Altitudes estimées de l’USGS · {camp} : {start} ft · Départ : {end} ft · Écart : {delta} ft. Le dénivelé du parcours est distinct.",
