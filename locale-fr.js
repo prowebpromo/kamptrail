@@ -1,7 +1,10 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.63.3', messages:{
+  global.KampTrailI18nFr = {version:'2.63.4', messages:{
+  "Parking": "Stationnement",
+  "Print field sheet": "Imprimer la fiche de terrain",
+  "Offline field sheet": "Fiche de terrain hors ligne",
   "Fire perimeters within 25 miles": "Périmètres des incendies dans un rayon de 25 miles",
   "No active perimeters returned as of {time}": "Aucun périmètre actif reçu à la date du {time}",
   "Fire perimeters UNKNOWN.": "Périmètres des incendies INCONNUS.",
