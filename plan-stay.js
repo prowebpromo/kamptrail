@@ -5,7 +5,7 @@
    to another device as a link that holds only choices and measurements, never names, places visited or tokens. */
 (function (global) {
   'use strict';
-  const VERSION = '2.63.3', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
+  const VERSION = '2.63.4', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
   const doc = global.document;
   // Resolves once every script in the page has run (DOMContentLoaded), or at once if the page has fully loaded.
   const domReady = doc ? new Promise(r => { if (doc.readyState === 'complete') return r(); doc.addEventListener('DOMContentLoaded', r, {once: true}); global.addEventListener?.('load', r, {once: true}); }) : Promise.resolve();
@@ -107,11 +107,15 @@
       <section class="kt-stay-step"><h3>6. ${esc(t('Compare'))}</h3><p class="kt-stay-warn" id="kt-stay-date" hidden></p><div id="kt-stay-compare" aria-live="polite"></div>
         <p id="kt-stay-retry" hidden><button type="button" class="btn" data-act="retry-times">${esc(t('Try drive times again'))}</button> <span class="kt-stay-small" role="status" aria-live="polite"></span></p>
         <p class="kt-fine" id="kt-stay-credit" hidden>${t('Drive times: passenger-car routing by <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener noreferrer">OSRM (FOSSGIS)</a>, map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">fix the map</a>. Not checked for RV height, weight or length.')}</p></section>
-      <div class="kt-stay-actions"><button type="button" class="btn" data-act="save">${esc(t('Save plan'))}</button><button type="button" class="btn" data-act="copy">${esc(t('Copy link'))}</button><button type="button" class="btn" data-act="share"${global.navigator?.share ? '' : ' hidden'}>${esc(t('Share…'))}</button></div>
+      <div class="kt-stay-actions">
+<button type="button" class="btn" data-act="print">${esc(t('Print field sheet'))}</button><button type="button" class="btn" data-act="save">${esc(t('Save plan'))}</button><button type="button" class="btn" data-act="copy">${esc(t('Copy link'))}</button><button type="button" class="btn" data-act="share"${global.navigator?.share ? '' : ' hidden'}>${esc(t('Share…'))}</button></div>
       <p class="kt-stay-small" id="kt-stay-status" role="status" aria-live="polite"></p>
       <p class="kt-stay-small">${esc(t('The link holds the campgrounds, hikes and vehicle sizes in this plan. Nothing else: no name, location history or account.'))}</p>
       <label class="kt-stay-copybox" hidden>${esc(t('Copy this link:'))} <input type="text" id="kt-stay-link" readonly></label>`;
     doc.body.append(dialog);
+    global.addEventListener('beforeprint', prepareSheet);
+    global.addEventListener('afterprint', clearSheet);
+    dialog.addEventListener('close', clearSheet);
     dialog.addEventListener('click', e => {
       const b = e.target.closest('[data-act]'); if (!b) return;
       const act = b.dataset.act;
@@ -119,6 +123,10 @@
       else if (act === 'fire') loadFire(b);
       else if (act === 'weather') loadWeather(b);
       else if (act === 'save') save();
+      else if (act === 'print') {
+        if (!camp(plan.primary) || !chosenHikes().length) status(t('Choose a base campground and at least one hike.'));
+        else global.print();
+      }
       else if (act === 'share') share();
       else if (act === 'copy') copyLink();
       else if (act === 'retry-times') retryTimes();
@@ -169,6 +177,62 @@
     compare();
   }
   // A campground's own published season and dated closures, kept apart from campsite fit.
+  // Snapshot choices only at print time. Never persist the packet or request fresh routes.
+  function fieldSheet() {
+    if (!dialog?.open || !data || !camp(plan.primary) || !chosenHikes().length) return '';
+    const bases = [camp(plan.primary), camp(plan.backup)].filter(Boolean), hikes = chosenHikes();
+    const engine = global.KampTrailExcursions, date = planDate(), timeZone = zone();
+    const grid = engine.compare({campgrounds: bases, hikes, arrivals: data.arrivals,
+      vehicle: dayVehicle(plan), date, timeZone, campgroundSeasons: data.campgrounds});
+    const day = String(engine.dayOf(date, timeZone)).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
+    const coords = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)
+      ? p.map(n => n.toFixed(5)).join(', ') : 'UNKNOWN';
+    const sources = records => [...new Set(records.flatMap(r => r?.evidence || []).map(e => e.url?.replace('objectid%3D5070918', 'site_id%3D%279310%27%20AND%20site_name%3D%27BAYVIEW%20TRAILHEAD%27'))
+      .filter(url => /^https:\/\/[a-z0-9.-]+\.gov\//i.test(url)))]
+      .map(url => `<a href="${esc(url)}">${esc(url)}</a>`).join('');
+    const campRows = bases.map((c, i) => {
+      const rec = data.campgrounds?.[c.id], point = c.feature.geometry?.coordinates;
+      return `<section><h2>${esc(t(i ? 'Backup' : 'Base'))} · ${esc(c.name)}</h2>
+        <p>${coords(point && [point[1], point[0]])} · ${esc(c.text)}</p>
+        ${seasonNote(c.id) || '<p>Season UNKNOWN</p>'}
+        ${c.approach.map(a => `<p>${esc(a.text)}</p>`).join('')}
+        ${sources([...(rec?.schedule || []), ...(rec?.conditions || [])])}</section>`;
+    }).join('');
+    const labels = {walk:'Walk from camp', drive:'Drive', shuttle:'Drive to shuttle', blocked:'Blocked for this vehicle',
+      closed:'Closed', base_closed:'Camp closed', base_season_unknown:'Camp season UNKNOWN',
+      season_unknown:'Parking season UNKNOWN', pending:'Parking location UNKNOWN'};
+    const trails = hikes.map((h, j) => {
+      const cells = grid.cells.map(row => row[j]);
+      const access = cells.map((cell, i) => esc(bases[i].name) + ' · ' + esc(t(labels[cell.status] || 'Access UNKNOWN'))).join(' / ');
+      // Even with both camps closed, print the published lot rules without suggesting a route.
+      const parking = [...new Set((h.access || []).map(x => data.arrivals[x.arrival]).filter(Boolean))].map(a => {
+        const fees = a.fees || [], rules = a.restrictions || [];
+        const vehicle = engine.checkVehicle(rules.filter(r => engine.SCOPES.includes(r.scope)), dayVehicle(plan));
+        return `<p><b>${esc(a.name)}</b> · ${coords(a.state === 'verified' ? a.point : null)}</p>
+          <p>${esc(t('Parking'))} · ${fees.map(f => esc(f.amount || f.text)).join(' ') || 'UNKNOWN'}</p>
+          <p>${esc(engine.vehicleText(vehicle))}</p>
+          ${rules.map(r => `<p>${r.kind === 'unknown' ? 'UNKNOWN · ' : r.kind === 'disputed' ? 'Disputed · ' : ''}${esc(r.text)}</p>`).join('')}
+          ${sources([...fees, ...rules])}`;
+      }).join('');
+      return `<section><h2>${j + 1}. ${esc(h.name)} · ${esc(h.distance.text)}</h2>
+        <p>${access}</p>${(h.permits || []).map(p => `<p>${esc(p.text)}</p>`).join('')}
+        ${parking || (cells.every(c => c.status === 'walk') ? '' : '<p>Parking UNKNOWN</p>')}
+        ${sources([h.distance, ...(h.permits || [])])}</section>`;
+    }).join('');
+    return `<h1>KampTrail · ${esc(t('Offline field sheet'))}</h1><p>${esc(day)} · ${esc(timeZone)} · Latitude, longitude</p>
+      <p><b>UNKNOWN</b> means unverified. Road status UNKNOWN. Check current restrictions with the agency before travel.</p>
+      ${campRows}${bases.length < 2 ? '<p>Backup not selected or unavailable.</p>' : ''}${trails}`;
+  }
+  const clearSheet = () => doc.getElementById('kt-field-sheet')?.remove();
+  function prepareSheet() {
+    clearSheet();
+    const html = fieldSheet();
+    if (!html) return;
+    const sheet = doc.createElement('article');
+    sheet.id = 'kt-field-sheet';
+    sheet.innerHTML = html;
+    doc.body.append(sheet);
+  }
   function seasonNote(cid) {
     const rec = data.campgrounds?.[cid]; if (!rec) return '';
     const s = global.KampTrailExcursions.seasonFor(rec, planDate(), zone());

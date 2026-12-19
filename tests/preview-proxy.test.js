@@ -17,7 +17,10 @@ function layout() {
   const preview = path.join(home, 'domains', 'preview.kamptrail.com'), site = path.join(preview, 'public_html');
   const production = path.join(home, 'domains', 'kamptrail.com', 'private');
   fs.mkdirSync(site, {recursive: true}); fs.mkdirSync(path.join(preview, 'private'), {recursive: true}); fs.mkdirSync(production, {recursive: true});
-  fs.cpSync(path.join(root, 'api'), path.join(site, 'api'), {recursive: true});
+  // The parallel release build rotates these shards. Preview never ships them.
+  const generated = path.join(root, 'api', '_data', 'permissions');
+  fs.cpSync(path.join(root, 'api'), path.join(site, 'api'), {recursive: true, filter: src => src !== generated});
+  assert.equal(fs.existsSync(path.join(site, 'api/_data/permissions')), false);
   assembleApi(site);
   fs.writeFileSync(path.join(site, 'release.json'), JSON.stringify({preview: true, source_commit: 'a'.repeat(40), pr: 7, version: '2.62.1'}));
   const config = path.join(production, 'kamptrail-config.php');
