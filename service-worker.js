@@ -1,7 +1,7 @@
 // Versioned local assets, persistent visited data, and saved USGS Topo tiles chosen by the visitor.
-const VERSION = 'kt-v124';
+const VERSION = 'kt-v125';
 // The release build replaces 'source' with a hash of every shell file (scripts/build-release.js).
-const SHELL_DIGEST = '646a57f235c6';
+const SHELL_DIGEST = '6864dbae310e';
 const TOPO_TILES = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/';
 const PREFIX = `kamptrail:${self.registration.scope}:`;
 const SHELL_CACHE = `${PREFIX}${VERSION}-${SHELL_DIGEST}`;
@@ -17,11 +17,11 @@ const PACKED_CACHE = `${PREFIX}fcc-packed-v1`;
 const COVERAGE_CACHE = `${PREFIX}fcc-tiles-v1`;
 const CLEARANCE_CACHE = `${PREFIX}clearance-v1`;
 const SHELL = [
-  './','index.html','provider-config.json','locale.63fba4e792.js?v=2.63.6','app.bundle.604d90665c.js?v=2.63.6','analytics.bundle.js','shell.e244c4a97b.js?v=2.63.6','beta.c332199167.js?v=2.63.6','map-loader.d8ab0d8819.js?v=2.63.6','app.10f6f555c2.css?v=2.63.6','data/places-us.json','manifest.json','brand-mark.svg','apple-touch-icon.png','favicon-32.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','og.png',
+  './','index.html','provider-config.json','locale.c236681f33.js?v=2.63.7','app.bundle.3365a62923.js?v=2.63.7','analytics.bundle.js','shell.721c2b6119.js?v=2.63.7','beta.334e1e7cb7.js?v=2.63.7','map-loader.bf9ee408fd.js?v=2.63.7','app.e444e796ab.css?v=2.63.7','data/places-us.json','manifest.json','brand-mark.svg','apple-touch-icon.png','favicon-32.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','og.png',
   'vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css',
   'vendor/leaflet/images/marker-icon.png','vendor/leaflet/images/marker-icon-2x.png','vendor/leaflet/images/marker-shadow.png','vendor/leaflet/images/layers.png','vendor/leaflet/images/layers-2x.png',
   'vendor/markercluster/leaflet.markercluster.js','vendor/markercluster/MarkerCluster.css','vendor/markercluster/MarkerCluster.Default.css',
-  'data/overnight/stops.json','feedback.34b430a280.js?v=2.63.6','install.bfd0ffbe67.js?v=2.63.6','safety.93fc5cfa3a.js?v=2.63.6','how-to.html','updates.html','tools.html','guides.html','plan.html','about.html','resources.css','terms.html','safety.html','privacy.html','legal.css','excursions.029fd6e0c8.js?v=2.63.6','plan-stay.9924c6d4db.js?v=2.63.6'
+  'data/overnight/stops.json','feedback.5fe3c64335.js?v=2.63.7','install.de2f74e9e1.js?v=2.63.7','safety.07ebd0ca49.js?v=2.63.7','how-to.html','updates.html','tools.html','guides.html','plan.html','about.html','resources.css','terms.html','safety.html','privacy.html','legal.css','excursions.c6db6cc26a.js?v=2.63.7','plan-stay.83549cfc3a.js?v=2.63.7'
 ];
 // Cold visits also fetch the visible page. Pace all shell requests and pause both
 // workers together if the hosting service asks us to retry later.
@@ -152,12 +152,18 @@ self.addEventListener('fetch',event=>{
   if(url.href.startsWith(new URL('data/services/',self.registration.scope).href) && url.href!==new URL('data/services/services.json',self.registration.scope).href)return;
   // Catalogue identity must accompany fresh weather, never a stale shell response.
   if(url.href===new URL('data/campsites/coordinate-index.json',self.registration.scope).href)return;
-  // Only the page loader may persist validated optional campsite amenity evidence.
-  if(url.href===new URL('data/campsites/ridb-amenities.json',self.registration.scope).href)return;
-  // Forest Service site-record evidence is also persisted only after the page validates it.
-  if(url.href===new URL('data/campsites/usfs-site-amenities.json',self.registration.scope).href)return;
-  // The page alone validates and persists historical identities with their exact-byte digest.
-  if(url.href===new URL('data/campsites/withdrawn.json',self.registration.scope).href)return;
+  // Only the page validates and stores these datasets. An opted-in loader can
+  // distinguish transport loss from HTTP failures without an uncaught resource error.
+  if(['ridb-amenities.json','usfs-site-amenities.json','withdrawn.json'].some(name=>
+    url.href===new URL('data/campsites/'+name,self.registration.scope).href)){
+    if(request.method==='GET' && request.headers?.get('X-KampTrail-Fallback')==='page'){
+      event.respondWith(fetch(request).catch(error=>{
+        if(!['TypeError','NetworkError'].includes(error.name))throw error;
+        return new Response(null,{status:204,headers:{'Cache-Control':'no-store','X-KampTrail-Offline':'1'}});
+      }));
+    }
+    return;
+  }
   // Saved offline map areas: USGS Topo tiles the visitor chose to save. Cache first, network otherwise. Nothing is added here automatically.
   if(request.method==='GET' && request.url.startsWith(TOPO_TILES)) {event.respondWith(savedTile(request));return;}
   if(request.method!=='GET' || url.origin!==self.location.origin || !url.href.startsWith(self.registration.scope))return;
@@ -248,7 +254,15 @@ async function asset(request) {
     const response=await fetch(request);
     if(response.ok)await cache.put(request,response.clone());
     return response;
-  } catch {return await cache.match(request,{ignoreSearch:true}) || new Response('',{status:503,statusText:'Unavailable offline'});}
+  } catch {
+    const fallback=await cache.match(request,{ignoreSearch:true});
+    if(fallback)return fallback;
+    // Decorative hero images can load before the first worker controls the page.
+    if(request.destination==='image' && request.url.startsWith(new URL('media/hero/',self.registration.scope).href))
+      return new Response('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>',
+        {headers:{'Content-Type':'image/svg+xml','Cache-Control':'no-store'}});
+    return new Response('',{status:503,statusText:'Unavailable offline'});
+  }
 }
 async function visitedData(request,event) {
   const cache=await caches.open(DATA_CACHE),cached=await cache.match(request,{ignoreSearch:true});
@@ -274,4 +288,18 @@ async function visitedData(request,event) {
     return cached || new Response(JSON.stringify({error:'This area has not been saved offline.'}),{status:503,headers:{'Content-Type':'application/json'}});
   }
 }
-self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting();});
+self.addEventListener('message',event=>{
+  if(event.data==='SKIP_WAITING')self.skipWaiting();
+  if(event.data!=='CHECK_ORIGIN' || !event.ports?.[0])return;
+  event.waitUntil((async()=>{
+    let status=0;
+    try {
+      // Fixed same-origin endpoint. Never probe a caller-supplied URL or cached asset.
+      const response=await fetch(new URL('release.json?net='+Date.now(),self.registration.scope),
+        {method:'HEAD',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(5000)});
+      status=response.status;
+    } catch(error) {
+      if(!['TypeError','AbortError','NetworkError','TimeoutError'].includes(error.name))throw error;
+    } finally {event.ports[0].postMessage(status);}
+  })());
+});
