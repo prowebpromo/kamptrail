@@ -27,14 +27,37 @@
     updateOnline();
     if (changed && !native) window.dispatchEvent(new CustomEvent('kamptrail:connectivity', {detail:{offline}}));
   }
+  // A failed page fetch is logged by the browser even when caught. A controlled
+  // shell can ask its worker to check the origin without touching its caches.
+  async function probeStatus(signal) {
+    const worker = navigator.serviceWorker?.controller;
+    if (!worker) {
+      const response = await fetch(new URL('release.json?net=' + Date.now(), netSource),
+        {method:'HEAD', cache:'no-store', credentials:'omit', signal});
+      return response.status;
+    }
+    const channel = new MessageChannel();
+    try {
+      return await new Promise(resolve => {
+        signal.addEventListener('abort', () => resolve(0), {once:true});
+        channel.port1.onmessage = event => resolve(event.data);
+        worker.postMessage('CHECK_ORIGIN', [channel.port2]);
+      });
+    } finally { channel.port1.close(); }
+  }
   function probeNetwork() {
     if (net.probe) return net.probe;
     net.checkedAt = Date.now();
     net.probe = (async () => {
       let reached = false;
       const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 5000);
-      // HEAD bypasses the service worker, which answers GET requests only, so a saved copy cannot pass for a connection.
-      try { await fetch(new URL('release.json?net=' + Date.now(), netSource), {method:'HEAD', cache:'no-store', credentials:'omit', signal:stop.signal}); reached = true; } catch (_) {}
+      try {
+        const status = await probeStatus(stop.signal);
+        if (status >= 500) console.error('KampTrail origin check failed: HTTP ' + status);
+        reached = status > 0 && status < 500;
+      } catch (error) {
+        if (!(error instanceof TypeError) && !['AbortError','NetworkError'].includes(error.name)) console.error(error);
+      }
       clearTimeout(timer);
       net.probe = null;
       net.flagWrong = reached && navigator.onLine === false;

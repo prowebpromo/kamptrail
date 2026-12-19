@@ -501,7 +501,19 @@
     el.textContent = text;
     if (text && dialog.open && tone !== 'limit') el.scrollIntoView({block: 'nearest', behavior: 'instant'});
   }
-  function save() { status(store.set(plan) ? t('Plan saved on this device.') : t('This browser would not save the plan. Use Copy link to keep it.')); }
+  async function save() {
+    const snapshot = clean(plan), turn = opening, button = dialog.querySelector('[data-act="save"]');
+    button.disabled = true;
+    status('');
+    try {
+      await global.KampTrailData.cacheStayEvidence(data);
+      if (turn !== opening) return;
+      if (encode(snapshot) !== encode(plan) || !store.set(snapshot)) throw Error('Not saved');
+      status(t('Plan saved on this device.'));
+    } catch {
+      if (turn === opening) status(t('This browser would not save the plan. Use Copy link to keep it.'), 'error');
+    } finally { if (turn === opening) button.disabled = false; }
+  }
   const shareUrl = () => location.origin + location.pathname + '#' + encode(plan);
   // The browser reports only that its share sheet opened or was dismissed, never that a link reached anyone.
   async function share() {

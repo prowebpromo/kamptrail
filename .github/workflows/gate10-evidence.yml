@@ -37,6 +37,7 @@ jobs:
           node scripts/preview/build-preview.js --source dist/kamptrail --out dist/preview --sha "$SHA" --pr "$PR"
           node scripts/preview/verify-artifact.js dist/preview --sha "$SHA" --pr "$PR"
       - run: npx playwright install --with-deps chromium webkit
+      - run: node scripts/gate-webkit-control.cjs
       - run: node scripts/gate-mobile.cjs
         env:
           KT_PREVIEW_DIR: dist/preview/site
@@ -63,3 +64,25 @@ jobs:
       - run: npx playwright test tests/browser/tahoe-rendered.spec.js --reporter=list
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
+  prior-evidence:
+    if: github.event.pull_request.number == 269
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: gate-evidence
+          run-id: 50496841352
+          github-token: ${{ github.token }}
+          path: prior
+      - name: Inspect recorded offline failure from the previous preview
+        run: |
+          python3 - <<'PY'
+          import json,glob,os
+          os.chdir('prior/iphone14')
+          print(sorted(glob.glob('*')))
+          j=json.load(open('report.json'))
+          print(j['failures'],j['errors'][:4])
+          PY
+          for file in prior/iphone14/0{2,3,4}-*.png; do echo "SHOT $(base64 -w0 "$file")"; done

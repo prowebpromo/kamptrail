@@ -84,6 +84,25 @@ async function run(engine, device, id, origin) {
     page.on('pageerror', e => report.errors.push([current, 'page', e.message]));
     page.on('console', m => { if (m.type() === 'error') report.errors.push([current, 'console', m.text(), m.location().url]); });
     const d = page.locator('#kt-stay'), vik = d.locator('[data-hike$="vikingsholm-trail"]');
+    page.on('requestfailed', r => (report.requests ||= []).push([current,r.method(),r.url(),r.failure()?.errorText]));
+    await context.tracing.start({screenshots:true, snapshots:true});
+    async function verifyCache(item) {
+      const snapshot = await page.evaluate(async () => {
+        const docs = {};
+        for (const path of ['data/hikes/hikes.json','data/campsites/destinations.json']) {
+          const r = await caches.match('/'+path, {ignoreSearch:true});
+          docs[path] = r?.ok ? await r.json() : null;
+        }
+        return docs;
+      });
+      for (const [path,value] of Object.entries(snapshot)) assert.deepEqual(value, read(path), 'Incomplete '+path);
+      const h = snapshot['data/hikes/hikes.json'];
+      item.hikes = plan.hikes.filter(id => h.hikes[id]);
+      item.camps = [plan.primary,plan.backup].filter(id => h.campgrounds[id]?.schedule?.some(r=>r.evidence?.some(e=>e.retrieved)));
+      assert.equal(item.camps.length,2);
+      assert.equal(item.hikes.length,5);
+      item.ledger = snapshot['data/campsites/destinations.json'].generation;
+    }
     const shot = name => page.screenshot({path:path.join(dir, name+'.png'), scale:'css'});
     async function stage(name, check) {
       current = name;
@@ -137,11 +156,15 @@ async function run(engine, device, id, origin) {
     await stage('02-save', async item => {
       await d.locator('[data-act="save"]').tap();
       await expect(d.locator('#kt-stay-status')).toContainText('Plan saved');
+      await verifyCache(item);
       await page.waitForFunction(() => !!navigator.serviceWorker?.controller, null, {timeout:45000});
       item.cached = await page.evaluate(async () => {
         const paths = ['/data/hikes/hikes.json','/data/campsites/destinations.json','/data/campsites/search-index.json','/data/campsites/ridb-sites.json'];
         return Promise.all(paths.map(async p => [p, !!(await caches.match(p, {ignoreSearch:true}))]));
       });
+      assert(item.cached.every(([,cached])=>cached));
+      item.controller = await page.evaluate(() => navigator.serviceWorker.controller.state);
+      assert.equal(item.controller, 'activated');
     });
     await stage('03-offline', async item => {
       // WebKit request interception can affect offline navigations. Leave all requests
@@ -149,10 +172,13 @@ async function run(engine, device, id, origin) {
       await context.unrouteAll({behavior:'wait'});
       await context.setOffline(true);
       await page.reload(nav);
+      await verifyCache(item);
       await page.locator('#kt-stay-open').tap();
       assert.equal(await page.evaluate(() => navigator.onLine), false);
       await selections(item);
       await expect(d.locator('[data-status="base_closed"]')).toHaveCount(10);
+      await expect(d.locator('[data-hike] h4')).toHaveCount(5);
+      assert.equal(await page.evaluate(() => DataQuality.destinationGeneration()),item.ledger);
       const weather = d.locator('.is-primary .kt-stay-weather');
       await weather.locator('button').tap();
       await expect(weather).toContainText('Forecast and alerts UNKNOWN');
@@ -190,6 +216,7 @@ async function run(engine, device, id, origin) {
     report.routes = routes.slice();
   } catch (e) { fail(e); }
   finally {
+    try { await context?.tracing.stop({path:path.join(dir,'trace.zip')}); } catch (e) {fail(e);}
     try { await context?.close(); if (video) { await video.saveAs(path.join(dir,'run.webm')); await video.delete(); } }
     catch (e) { fail(e); }
     await browser?.close();
@@ -197,7 +224,7 @@ async function run(engine, device, id, origin) {
     if (!report.passed) process.exitCode = 1;
     fs.writeFileSync(path.join(dir,'report.json'), JSON.stringify(report,null,2));
     console.log(id, JSON.stringify(report.stages.map(s=>[s.name,s.passed,s.cached,s.layout?.widths])));
-    console.log(id, report.passed, report.failures, report.errors.slice(0,6));
+    console.log(id, report.passed, report.failures, report.errors.slice(0,15),report.requests?.slice(0,8));
   }
 }
 server.listen(0,'127.0.0.1', async () => {
