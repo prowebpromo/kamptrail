@@ -21,15 +21,15 @@
     return pending;
   }
   window.KampTrailMapLoader={version:VERSION,start};
-  // The stay dialog loads its own map dependencies. Keep the static planning
-  // guide for modified clicks and when the dialog script is unavailable.
-  const stayLink=document.getElementById('kt-plan-trip');
-  if(stayLink && window.KampTrailStay?.open){
+  // Reuse the toolbar's lazy-load guard: an unlinked stay reads rig filters
+  // from the map bundle before the dialog opens. Keep plan.html as a fallback.
+  const stayLink=document.getElementById('kt-plan-trip'), stayButton=document.getElementById('kt-stay-open');
+  if(stayLink && stayButton && window.KampTrailStay?.open){
     stayLink.setAttribute('aria-haspopup','dialog');
     stayLink.addEventListener('click',event=>{
       if(event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
       event.preventDefault();
-      window.KampTrailStay.open('');
+      stayButton.click();
     });
   }
   // Show feedback before the map bundle has installed its search handlers.
