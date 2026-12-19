@@ -454,3 +454,24 @@ test('weather is opt-in, reports source time and statewide alerts, and fails ind
   await expect(d).toBeVisible();
   expect(sent.length).toBe(2);
 });
+
+test('fire cards distinguish failed, malformed, empty and populated WFIGS results', async ({page, context}) => {
+  const sent = await setup(page, context);
+  const fetched_at = '2027-07-15T16:05:00Z', base = {ok:true, radius_mi:25, fetched_at};
+  const responses = [{status:503, json:{...base,items:[]}}, {json:base}, {json:{...base,items:[]}},
+    {json:{...base,items:[{name:'Fixture fire',type:'WF',distance_mi:4,acres:37,containment_pct:null,source_at:fetched_at}]}}];
+  await page.route('**/api/stay-fire.php?*', r => r.fulfill(responses.shift()));
+  const d = await fill(page);
+  await expect.poll(() => sent.length).toBe(2);
+  const panel = d.locator('[data-camp="' + FALLEN + '"] .kt-stay-fire');
+  for (const expected of ['perimeters UNKNOWN','perimeters UNKNOWN','No active perimeters returned as of','Fixture fire']) {
+    await panel.locator('button').click();
+    await expect(panel.locator('button')).toBeEnabled();
+    await expect(panel).toContainText(expected);
+  }
+  await expect(panel).toContainText('Containment: UNKNOWN');
+  await expect(panel).toContainText('37 acres');
+  await expect(panel).toContainText('4 mi');
+  await expect(d.locator('.kt-stay-hikecard .kt-stay-fire').first()).toBeVisible();
+  expect(sent.length).toBe(2);
+});

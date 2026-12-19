@@ -1,7 +1,16 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.63.2', messages:{
+  global.KampTrailI18nFr = {version:'2.63.3', messages:{
+  "Fire perimeters within 25 miles": "Périmètres des incendies dans un rayon de 25 miles",
+  "No active perimeters returned as of {time}": "Aucun périmètre actif reçu à la date du {time}",
+  "Fire perimeters UNKNOWN.": "Périmètres des incendies INCONNUS.",
+  "Some fires are unmapped. Check local alerts and evacuation orders.": "Certains incendies ne sont pas cartographiés. Consultez les alertes et les ordres d’évacuation locaux.",
+  "Prescribed fire": "Brûlage dirigé",
+  "Wildfire": "Feu de forêt",
+  "Inside perimeter": "Dans le périmètre",
+  "Containment": "Maîtrise",
+  "Source updated": "Source mise à jour",
   "7-day weather and state alerts": "Prévisions sur 7 jours et alertes de l’État",
   "Checking NOAA / National Weather Service…": "Consultation de la NOAA / National Weather Service…",
   "Last fetched {time}": "Dernière consultation {time}",
