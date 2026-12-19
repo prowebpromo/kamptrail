@@ -32,7 +32,7 @@ const HTACCESS_BLOCK = [
 const USER_INI = `; KampTrail preview: PHP may read and write only inside the preview website folder.\nopen_basedir = "${SITE_ROOT_PLACEHOLDER}/:/tmp/"\n`;
 
 // Read-only endpoints that keep their production code, and the preview's own files from scripts/preview/php.
-const KEPT_API = ['api/.htaccess', 'api/_lib/.htaccess', 'api/environment.php', 'api/_lib/environment.php', 'api/forecast.php',
+const KEPT_API = ['api/stay-fire.php','api/_lib/stay-fire.php','api/.htaccess', 'api/_lib/.htaccess', 'api/environment.php', 'api/_lib/environment.php', 'api/forecast.php',
   'api/_lib/forecast.php','api/stay-weather.php','api/_lib/stay-weather.php', 'api/route-elevation.php', 'api/_lib/route-elevation.php', 'api/_lib/bootstrap.php'];
 const PREVIEW_PHP = {'api/route.php': 'route.php', 'api/drive-times.php': 'drive-times.php', 'api/health.php': 'health.php',
   'api/_lib/preview-proxy.php': '_lib/preview-proxy.php'};
