@@ -5,7 +5,7 @@
    to another device as a link that holds only choices and measurements, never names, places visited or tokens. */
 (function (global) {
   'use strict';
-  const VERSION = '2.63.6', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
+  const VERSION = '2.63.7', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
   const doc = global.document;
   // Resolves once every script in the page has run (DOMContentLoaded), or at once if the page has fully loaded.
   const domReady = doc ? new Promise(r => { if (doc.readyState === 'complete') return r(); doc.addEventListener('DOMContentLoaded', r, {once: true}); global.addEventListener?.('load', r, {once: true}); }) : Promise.resolve();
@@ -188,9 +188,17 @@
     const day = String(engine.dayOf(date, timeZone)).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
     const coords = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)
       ? p.map(n => n.toFixed(5)).join(', ') : 'UNKNOWN';
-    const sources = records => [...new Set(records.flatMap(r => r?.evidence || []).map(e => e.url?.replace('objectid%3D5070918', 'site_id%3D%279310%27%20AND%20site_name%3D%27BAYVIEW%20TRAILHEAD%27'))
-      .filter(url => /^https:\/\/[a-z0-9.-]+\.gov\//i.test(url)))]
-      .map(url => `<a href="${esc(url)}">${esc(url)}</a>`).join('');
+    const sources = records => {
+      const citations = new Map();
+      for (const e of records.flatMap(r => r?.evidence || [])) {
+        const url = e.url?.replace('objectid%3D5070918', 'site_id%3D%279310%27%20AND%20site_name%3D%27BAYVIEW%20TRAILHEAD%27');
+        if (!/^https:\/\/[a-z0-9.-]+\.gov\//i.test(url)) continue;
+        if (!citations.has(url)) citations.set(url, new Set());
+        citations.get(url).add(e.retrieved || 'UNKNOWN');
+      }
+      return [...citations].map(([url, dates]) =>
+        `<a href="${esc(url)}">Retrieved ${esc([...dates].sort().join(', '))} · ${esc(url)}</a>`).join('');
+    };
     const campRows = bases.map((c, i) => {
       const rec = data.campgrounds?.[c.id], point = c.feature.geometry?.coordinates;
       return `<section><h2>${esc(t(i ? 'Backup' : 'Base'))} · ${esc(c.name)}</h2>
@@ -213,9 +221,10 @@
           <p>${esc(t('Parking'))} · ${fees.map(f => esc(f.amount || f.text)).join(' ') || 'UNKNOWN'}</p>
           <p>${esc(engine.vehicleText(vehicle))}</p>
           ${rules.map(r => `<p>${r.kind === 'unknown' ? 'UNKNOWN · ' : r.kind === 'disputed' ? 'Disputed · ' : ''}${esc(r.text)}</p>`).join('')}
-          ${sources([...fees, ...rules])}`;
+          ${(a.schedule || []).map(s => `<p>${esc(s.text)}</p>`).join('')}
+          ${sources([...fees, ...rules, ...(a.schedule || [])])}`;
       }).join('');
-      return `<section><h2>${j + 1}. ${esc(h.name)} · ${esc(h.distance.text)}</h2>
+      return `<section><h2>${j + 1}. ${esc(h.name)} · ${esc(h.distance.text)}${h.distance.type === 'unstated' ? ' (one way or round trip UNKNOWN)' : ''}</h2>
         <p>${access}</p>${(h.permits || []).map(p => `<p>${esc(p.text)}</p>`).join('')}
         ${parking || (cells.every(c => c.status === 'walk') ? '' : '<p>Parking UNKNOWN</p>')}
         ${sources([h.distance, ...(h.permits || [])])}</section>`;
@@ -384,6 +393,11 @@
     } catch { box.textContent = t('Elevation difference UNKNOWN.'); }
     finally { clearTimeout(timer); button.disabled = false; }
   }
+  function freshStayResult(section, minutes) {
+    const stamp = section?.fetched_at;
+    const age = Date.now() - Date.parse(stamp);
+    return typeof stamp === 'string' && section.stale !== true && age >= -10000 && age < minutes * 60000;
+  }
   async function loadFire(button) {
     const [lat, lon] = button.dataset.point.split(','), box = button.nextElementSibling;
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
@@ -394,9 +408,14 @@
     try {
       const res = await fetch('api/stay-fire.php?lat=' + lat + '&lon=' + lon, {signal: controller.signal, cache: 'no-store'});
       if (res.status !== 200) throw new Error('unavailable');
-      const {ok, items, radius_mi, fetched_at} = await res.json(), time = date(fetched_at);
+      const result = await res.json();
+      const {ok, items, radius_mi, fetched_at} = result, time = date(fetched_at);
       if (ok !== true || !Array.isArray(items) || radius_mi !== 25 || time === 'UNKNOWN') throw new Error('invalid');
-      box.textContent = 'NIFC WFIGS · 25 mi · ' + (items.length ? t('Last fetched {time}', {time}) : t('No active perimeters returned as of {time}', {time}));
+      if (!freshStayResult(result, 15)) {
+        box.textContent = [t('Fire perimeters UNKNOWN.'), t('Stale.'), t('Last fetched {time}', {time})].join(' ');
+        return;
+      }
+      box.textContent = 'NIFC WFIGS · 25 mi · ' + (items.length ? t('Last fetched {time}', {time}) : t('No active perimeters returned as of {time}', {time}) + '. ' + t('Unmapped hazards are unknown.'));
       for (const r of items) {
         const line = doc.createElement('p');
         line.textContent = [r.name || 'UNKNOWN', r.type === 'RX' ? t('Prescribed fire') : r.type === 'WF' ? t('Wildfire') : 'UNKNOWN',
@@ -425,14 +444,15 @@
       if (global.navigator.onLine === false) throw new Error('offline');
       const res = await fetch('api/stay-weather.php?lat=' + lat + '&lon=' + lon, {signal: controller.signal, cache: 'no-store'});
       if (res.status !== 200) throw new Error('weather unavailable');
-      const {ok, forecast, alerts, state} = await res.json();
-      if (!ok) throw new Error('invalid response');
+      const result = await res.json();
+      const {ok, forecast, alerts, state} = result;
+      if (ok !== true || result.stale === true) throw new Error('invalid response');
       const periods = forecast?.periods, items = alerts?.items;
-      const outlook = periods?.length ? `<p>${stamp(forecast)}</p><ul>${periods.map(p =>
+      const outlook = Array.isArray(periods) && periods.length && freshStayResult(forecast, 60) ? `<p>${stamp(forecast)}</p><ul>${periods.map(p =>
         `<li><strong>${esc(p.name)}</strong> ${esc(p.temperature)}°${esc(p.temperatureUnit)} · ${esc(p.shortForecast)}</li>`).join('')}</ul>` : `<p>${esc(t('Forecast UNKNOWN.'))}</p>`;
       const warnings = Array.isArray(items) && /^[A-Z]{2}$/.test(state) ?
         `<p><strong>${esc(t('{state} statewide alerts', {state}))}</strong> · ${stamp(alerts)}</p>` +
-        (items.length ? `<ul>${items.map(a => `<li>${esc(a.headline || a.event)}</li>`).join('')}</ul>` : `<p>${esc(t('No active alerts returned for this state.'))}</p>`) :
+        (items.length && freshStayResult(alerts, 15) ? `<ul>${items.map(a => `<li>${esc(a.headline || a.event)}</li>`).join('')}</ul>` : `<p>${esc(t('State alerts UNKNOWN.'))}</p>`) :
         `<p>${esc(t('State alerts UNKNOWN.'))}</p>`;
       box.innerHTML = `<p><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">NOAA / National Weather Service</a></p>${warnings}${outlook}`;
     } catch {
@@ -481,7 +501,19 @@
     el.textContent = text;
     if (text && dialog.open && tone !== 'limit') el.scrollIntoView({block: 'nearest', behavior: 'instant'});
   }
-  function save() { status(store.set(plan) ? t('Plan saved on this device.') : t('This browser would not save the plan. Use Copy link to keep it.')); }
+  async function save() {
+    const snapshot = clean(plan), turn = opening, button = dialog.querySelector('[data-act="save"]');
+    button.disabled = true;
+    status('');
+    try {
+      await global.KampTrailData.cacheStayEvidence(data);
+      if (turn !== opening) return;
+      if (encode(snapshot) !== encode(plan) || !store.set(snapshot)) throw Error('Not saved');
+      status(t('Plan saved on this device.'));
+    } catch {
+      if (turn === opening) status(t('This browser would not save the plan. Use Copy link to keep it.'), 'error');
+    } finally { if (turn === opening) button.disabled = false; }
+  }
   const shareUrl = () => location.origin + location.pathname + '#' + encode(plan);
   // The browser reports only that its share sheet opened or was dismissed, never that a link reached anyone.
   async function share() {

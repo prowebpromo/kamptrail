@@ -265,6 +265,7 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
       await expect(d.locator('#kt-stay-compare')).not.toContainText('min ·');
       // Save, reload and reopen: still closed, still nothing sent.
       await d.locator('[data-act="save"]').click();
+      await expect(d.locator('#kt-stay-status')).toContainText('Plan saved');
       await page.reload({waitUntil: 'domcontentloaded'});
       await page.locator('#kt-stay-open').click();
       await expect(d.locator('.kt-stay-cell[data-status="base_closed"]')).toHaveCount(10, {timeout: 60000});
@@ -355,6 +356,7 @@ test('a saved drive time shows its date in the planner\'s own zone; ?plan-date c
   await expect(d.locator('.kt-stay-cell[data-status="drive"]').first()).toContainText('min', {timeout: 20000});
   await page.evaluate(() => { KampTrailRoutes.driveTimes = async (_, ds) => ({results: ds.map(x => ({id: x.properties.id, from_cache: true, status: 'ok', duration: 900, distance: 12000, calculated_at: '2027-07-15T03:30:00Z'}))}); });
   await d.locator('[data-act="save"]').click();
+  await expect(d.locator('#kt-stay-status')).toContainText('Plan saved');
   await page.evaluate(() => KampTrailStay.open(''));
   await expect(d.locator('#kt-stay-compare')).toContainText('(saved Jul 14, 2027)', {timeout: 30000});
   expect(sent.routes.length).toBe(0);
@@ -434,7 +436,7 @@ test('weather is opt-in, reports source time and statewide alerts, and fails ind
     expect(Number(q.get('lat'))).toBeGreaterThan(38);
     expect(Number(q.get('lon'))).toBeLessThan(-119);
     if (calls > 1) return route.abort();
-    const fetched_at = '2027-07-15T16:05:00Z';
+    const fetched_at = '2027-07-15T16:55:00Z';
     return route.fulfill({json: {ok: true, state: 'CA',
       forecast: {fetched_at, periods: [{name: 'Today', temperature: 73, temperatureUnit: 'F', shortForecast: 'Mostly sunny'}]},
       alerts: {fetched_at, items: [{headline: 'Test advisory <em>statewide</em>'}]}}});
@@ -457,7 +459,7 @@ test('weather is opt-in, reports source time and statewide alerts, and fails ind
 
 test('fire cards distinguish failed, malformed, empty and populated WFIGS results', async ({page, context}) => {
   const sent = await setup(page, context);
-  const fetched_at = '2027-07-15T16:05:00Z', base = {ok:true, radius_mi:25, fetched_at};
+  const fetched_at = '2027-07-15T16:55:00Z', base = {ok:true, radius_mi:25, fetched_at};
   const responses = [{status:503, json:{...base,items:[]}}, {json:base}, {json:{...base,items:[]}},
     {json:{...base,items:[{name:'Fixture fire',type:'WF',distance_mi:4,acres:37,containment_pct:null,source_at:fetched_at}]}}];
   await page.route('**/api/stay-fire.php?*', r => r.fulfill(responses.shift()));
@@ -503,6 +505,53 @@ test('print packet includes only selected places and preserves unknowns without 
   expect(await snapshot()).toEqual(before);
 });
 
+test('cached winter plan prints offline with dated sources, full advisories and no API or font requests', async ({page, context}) => {
+  test.setTimeout(150000);
+  await setup(page, context, {when: WINTER});
+  await page.goto('/', {waitUntil: 'domcontentloaded'});
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, {timeout: 60000});
+  // The first visit installs the worker. Warm the evidence on a controlled visit.
+  const d = await fill(page);
+  await expect(d.locator('.kt-stay-cell[data-status="base_closed"]')).toHaveCount(10);
+  await d.locator('[data-act="save"]').click();
+  await expect(d.locator('#kt-stay-status')).toContainText('Plan saved');
+  await context.setOffline(true);
+  await page.reload({waitUntil: 'domcontentloaded'});
+  await page.locator('#kt-stay-open').click();
+  await expect(d.locator('.kt-stay-cell[data-status="base_closed"]')).toHaveCount(10, {timeout: 60000});
+  expect(await page.evaluate(() => navigator.onLine)).toBe(false);
+  const requests = [];
+  context.on('request', req => {
+    if (req.resourceType() === 'font' || new URL(req.url()).pathname.includes('/api/')) requests.push(req.url());
+  });
+  await page.evaluate(() => { window.print = () => window.dispatchEvent(new Event('beforeprint')); });
+  await d.locator('[data-act="print"]').click();
+  await page.emulateMedia({media: 'print'});
+  await page.setViewportSize({width: 720, height: 960}); // Letter with half-inch margins.
+  const sheet = page.locator('#kt-field-sheet');
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator('section')).toHaveCount(7);
+  for (const section of await sheet.locator('section').all())
+    await expect(section).toContainText('Retrieved 2026-12-17');
+  await expect(sheet).toContainText('Road status UNKNOWN');
+  await expect(sheet).toContainText('Parking fee applies. Amount unknown.');
+  await expect(sheet).toContainText('Road and gate dates unknown.');
+  await expect(sheet.locator('h2').filter({hasText: 'one way or round trip UNKNOWN'})).toHaveCount(2);
+  for (const lot of Object.values(hikes.arrivals)) {
+    const section = sheet.locator('section').filter({hasText: lot.name});
+    for (const rule of lot.restrictions.filter(r => r.kind === 'unknown'))
+      await expect(section).toContainText('UNKNOWN · ' + rule.text);
+  }
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  expect(await sheet.evaluate(el => [el, ...el.querySelectorAll('section, h2, p, a, table')].filter(n =>
+    n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 1 ||
+    n.getBoundingClientRect().right > innerWidth + 1 || n.getBoundingClientRect().left < -1
+  ).map(n => n.tagName))).toEqual([]);
+  const pdf = await page.pdf({format: 'Letter', margin: {top:'0.5in', right:'0.5in', bottom:'0.5in', left:'0.5in'}});
+  expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
+  expect(requests).toEqual([]);
+});
+
 test('USGS camp and arrival elevations preserve zero and fail closed', async ({page, context}) => {
   const sent = await setup(page, context);
   let fail = false, origin;
@@ -520,5 +569,39 @@ test('USGS camp and arrival elevations preserve zero and fail closed', async ({p
   fail = true;
   await panel.locator('button').click();
   await expect(panel).toContainText('UNKNOWN');
+  expect(sent.length).toBe(2);
+});
+
+test('failed or expired stay lookups never supply an all-clear or fabricated elevation', async ({page, context}) => {
+  const sent = await setup(page, context);
+  const fetched_at = SUMMER.toISOString(), old = new Date(+SUMMER - 3600000).toISOString();
+  let mode = 'timeout', npsCalls = 0;
+  await page.route('**/api/stay-nps.php*', r => { npsCalls++; return r.abort(); });
+  await page.route(/\/api\/stay-(weather|fire|elevation)\.php\?/, r => {
+    if (mode === 'timeout') return r.abort('timedout');
+    if (mode === '500') return r.fulfill({status: 500, json: {ok: true, feet: 0, items: [], radius_mi: 25, fetched_at}});
+    if (mode === 'blank') return r.fulfill({status: 200, body: ''});
+    const expired = mode === 'expired';
+    const stamp = expired ? old : fetched_at;
+    if (r.request().url().includes('stay-fire')) return r.fulfill({json: {ok:true, fetched_at:stamp, radius_mi:25, items:[]}});
+    return r.fulfill({json: {ok:true, state:'CA', alerts:{fetched_at:stamp, items:expired ? [{headline:'Expired notice'}] : []},
+      forecast:{fetched_at:stamp, periods:expired ? [{name:'Yesterday', temperature:70, temperatureUnit:'F', shortForecast:'Sunny'}] : []}}});
+  });
+  const d = await fill(page);
+  await expect.poll(() => sent.length).toBe(2);
+  const weather = d.locator('[data-camp="' + FALLEN + '"] .kt-stay-weather');
+  const fire = d.locator('[data-camp="' + FALLEN + '"] .kt-stay-fire');
+  const elevation = d.locator('[data-hike$="vikingsholm-trail"] .kt-stay-elevation').first();
+  for (mode of ['timeout', '500', 'blank', 'expired', 'empty']) {
+    for (const panel of [weather, fire, ...(['expired', 'empty'].includes(mode) ? [] : [elevation])]) {
+      await panel.locator('button').click();
+      await expect(panel.locator('button')).toBeEnabled();
+      await expect(panel).toContainText(/UNKNOWN/i);
+      await expect(panel).not.toContainText(/No active alerts|0 ft|free|no permit required|Expired notice|Yesterday/i);
+      if (mode !== 'empty') await expect(panel).not.toContainText('No active perimeters');
+      if (mode === 'expired') await expect(panel).toContainText('Last fetched');
+    }
+  }
+  expect(npsCalls).toBe(0);
   expect(sent.length).toBe(2);
 });

@@ -34,6 +34,13 @@ test('Tahoe pages have self-canonicals, visible sourced answers and only reviewe
     const lot = data.arrivals[hike.access.find(a => a.arrival).arrival];
     const [place, trip, faq] = schema(html)['@graph'];
     assert.deepEqual([place,trip,faq].map(x => x['@type']), ['Place','TouristTrip','FAQPage']);
+    assert.doesNotMatch(JSON.stringify(schema(html)), /"(?:aggregateRating|ratingValue|reviewRating|rating|distance)"\s*:/i);
+    const distance = hike.distance.text + (hike.distance.type === 'unstated' ? ' (one way or round trip UNKNOWN)' : '');
+    assert.equal(trip.description, hike.name + ' is listed as ' + distance + '. Parking at ' + lot.name + ' · ' +
+      (lot.fees.map(f => f.amount || f.text).join(' ') || 'UNKNOWN'));
+    assert.equal(faq.lastReviewed, html.match(/Last verified <time datetime="([^"]+)"/)[1]);
+    assert.equal(new Date(faq.dateModified).toISOString().slice(0, 10), faq.dateModified);
+    assert.ok(faq.dateModified >= faq.lastReviewed);
     assert.deepEqual([place.geo.latitude, place.geo.longitude], lot.point);
     assert.equal(trip.itinerary.itemListElement[0].item['@id'], place['@id']);
     for (const q of faq.mainEntity) {
