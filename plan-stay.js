@@ -384,6 +384,11 @@
     } catch { box.textContent = t('Elevation difference UNKNOWN.'); }
     finally { clearTimeout(timer); button.disabled = false; }
   }
+  function freshStayResult(section, minutes) {
+    const stamp = section?.fetched_at;
+    const age = Date.now() - Date.parse(stamp);
+    return typeof stamp === 'string' && section.stale !== true && age >= -10000 && age < minutes * 60000;
+  }
   async function loadFire(button) {
     const [lat, lon] = button.dataset.point.split(','), box = button.nextElementSibling;
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
@@ -394,9 +399,14 @@
     try {
       const res = await fetch('api/stay-fire.php?lat=' + lat + '&lon=' + lon, {signal: controller.signal, cache: 'no-store'});
       if (res.status !== 200) throw new Error('unavailable');
-      const {ok, items, radius_mi, fetched_at} = await res.json(), time = date(fetched_at);
+      const result = await res.json();
+      const {ok, items, radius_mi, fetched_at} = result, time = date(fetched_at);
       if (ok !== true || !Array.isArray(items) || radius_mi !== 25 || time === 'UNKNOWN') throw new Error('invalid');
-      box.textContent = 'NIFC WFIGS · 25 mi · ' + (items.length ? t('Last fetched {time}', {time}) : t('No active perimeters returned as of {time}', {time}));
+      if (!freshStayResult(result, 15)) {
+        box.textContent = t('Fire perimeters UNKNOWN. Stale data. Last fetched {time}', {time});
+        return;
+      }
+      box.textContent = 'NIFC WFIGS · 25 mi · ' + (items.length ? t('Last fetched {time}', {time}) : t('No active perimeters returned as of {time}. Local fire risk UNKNOWN.', {time}));
       for (const r of items) {
         const line = doc.createElement('p');
         line.textContent = [r.name || 'UNKNOWN', r.type === 'RX' ? t('Prescribed fire') : r.type === 'WF' ? t('Wildfire') : 'UNKNOWN',
@@ -425,14 +435,15 @@
       if (global.navigator.onLine === false) throw new Error('offline');
       const res = await fetch('api/stay-weather.php?lat=' + lat + '&lon=' + lon, {signal: controller.signal, cache: 'no-store'});
       if (res.status !== 200) throw new Error('weather unavailable');
-      const {ok, forecast, alerts, state} = await res.json();
-      if (!ok) throw new Error('invalid response');
+      const result = await res.json();
+      const {ok, forecast, alerts, state} = result;
+      if (ok !== true || result.stale === true) throw new Error('invalid response');
       const periods = forecast?.periods, items = alerts?.items;
-      const outlook = periods?.length ? `<p>${stamp(forecast)}</p><ul>${periods.map(p =>
+      const outlook = Array.isArray(periods) && periods.length && freshStayResult(forecast, 60) ? `<p>${stamp(forecast)}</p><ul>${periods.map(p =>
         `<li><strong>${esc(p.name)}</strong> ${esc(p.temperature)}°${esc(p.temperatureUnit)} · ${esc(p.shortForecast)}</li>`).join('')}</ul>` : `<p>${esc(t('Forecast UNKNOWN.'))}</p>`;
       const warnings = Array.isArray(items) && /^[A-Z]{2}$/.test(state) ?
         `<p><strong>${esc(t('{state} statewide alerts', {state}))}</strong> · ${stamp(alerts)}</p>` +
-        (items.length ? `<ul>${items.map(a => `<li>${esc(a.headline || a.event)}</li>`).join('')}</ul>` : `<p>${esc(t('No active alerts returned for this state.'))}</p>`) :
+        (items.length && freshStayResult(alerts, 15) ? `<ul>${items.map(a => `<li>${esc(a.headline || a.event)}</li>`).join('')}</ul>` : `<p>${esc(t('State alerts UNKNOWN. Check the National Weather Service.'))}</p>`) :
         `<p>${esc(t('State alerts UNKNOWN.'))}</p>`;
       box.innerHTML = `<p><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">NOAA / National Weather Service</a></p>${warnings}${outlook}`;
     } catch {

@@ -77,3 +77,76 @@ test('NWS rejects bad coordinates and external grid URLs, never substitutes near
   unset($point['forecastZone']);
   check(ksw_normalize('point', ['properties'=>$point])['state'] === null);
 `));
+
+// Run the real HTTP adapters in an isolated CLI process. Only cURL is replaced,
+// so even a 500 with an otherwise valid body exercises the status gate.
+test('stay adapters reject timeout, HTTP 500, blank and malformed bodies at the cache boundary', {skip:!capable}, () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kt-stay-faults-'));
+  try {
+    const input = `<?php
+      require ${JSON.stringify(helper)};
+      foreach (['fire','elevation','nps'] as $name)
+          require dirname(${JSON.stringify(helper)}) . "/stay-$name.php";
+      function check($ok, $context) { if (!$ok) throw new Exception($context); }
+      putenv('KAMPTRAIL_NPS_API_KEY=');
+      check(!ksn_enabled(), 'empty key enabled NPS');
+      putenv('KAMPTRAIL_NPS_API_KEY=' . bin2hex(random_bytes(20)));
+
+      foreach (explode(' ', 'CURLOPT_USERAGENT CURLOPT_HTTPHEADER CURLOPT_FOLLOWLOCATION CURLOPT_PROTOCOLS CURLPROTO_HTTPS CURLOPT_SSL_VERIFYPEER CURLOPT_SSL_VERIFYHOST CURLOPT_CONNECTTIMEOUT_MS CURLOPT_TIMEOUT_MS CURLOPT_ENCODING CURLOPT_WRITEFUNCTION CURLINFO_HTTP_CODE') as $constant)
+          if (!defined($constant)) define($constant, $constant);
+      function curl_init($url) { return (object)['url'=>$url]; }
+      function curl_setopt_array($ch, $options) { $ch->write = $options[CURLOPT_WRITEFUNCTION]; return true; }
+      function curl_getinfo($ch, $option) { return $GLOBALS['fault'] === '500' ? 500 : 200; }
+      function curl_exec($ch) {
+          global $fault, $calls, $body;
+          ++$calls;
+          if ($fault === 'timeout') return false;
+          $raw = match ($fault) { 'blank'=>'', 'object'=>'{}', default=>json_encode($body) };
+          return ($ch->write)($ch, $raw) === strlen($raw);
+      }
+
+      $dir = ${JSON.stringify(dir)};
+      $now = 1800000000;
+      $query = ['lat'=>'39','lon'=>'-120'];
+      $grid = KSW_HOST . '/gridpoints/REV/30,50/forecast';
+      $area = KSW_HOST . '/alerts?active=true&area=CA';
+      $period = ['name'=>'Tonight','startTime'=>'2027-01-15T08:00:00Z','endTime'=>'2027-01-15T20:00:00Z',
+          'temperature'=>29,'temperatureUnit'=>'F','shortForecast'=>'Snow','isDaytime'=>false];
+      $alert = ['event'=>'Snow','severity'=>'Severe','expires'=>'2027-01-16T01:00:00Z'];
+      $cases = [
+          'point'=>[86400, ['properties'=>['forecast'=>$grid]],
+              fn($t)=>ksw_cached($dir,'point',ksw_point($query),$t,'ksw_http')],
+          'forecast'=>[3600, ['properties'=>['periods'=>[$period]]],
+              fn($t)=>ksw_cached($dir,'forecast',$grid,$t,'ksw_http')],
+          'alerts'=>[900, ['type'=>'FeatureCollection','features'=>[['properties'=>$alert]]],
+              fn($t)=>ksw_cached($dir,'alerts',$area,$t,'ksw_http')],
+          'fire'=>[900, ['geometryType'=>'esriGeometryPolygon','spatialReference'=>['wkid'=>4326],'features'=>[]],
+              fn($t)=>ksf_cached($dir,ksf_point($query),$t,'ksf_http')],
+          'elevation'=>[null, ['location'=>['x'=>-120,'y'=>39,'spatialReference'=>['wkid'=>4326]],'value'=>6200],
+              fn($t)=>kse_sample($dir,kse_point($query),$t,'kse_http')],
+          'nps'=>[900, ['total'=>1,'start'=>0,'data'=>[['parkCode'=>'yose','title'=>'Road closure',
+              'category'=>'Closure','description'=>'Detour in effect']]],
+              fn($t)=>ksn_cached($dir,'yose',$t,'ksn_http')]
+      ];
+      foreach ($cases as $name=>[$ttl,$body,$get]) {
+          $calls = 0;
+          $t = $now;
+          foreach (['timeout','500','blank','object'] as $fault) {
+              $expected = $calls + 1;
+              check($get($t) === null && $get($t+59) === null && $calls === $expected, "$name $fault");
+              $t += 60;
+          }
+          $fault = 'ok';
+          $value = $get($t);
+          check($value !== null && $value['fetched_at'] === gmdate('Y-m-d\\TH:i:s\\Z',$t), "$name recovery");
+          $fault = '500';
+          check($get($t + ($ttl ?? 31536000) - 1) === $value && $calls === 5, "$name cache");
+          if ($ttl !== null) check($get($t+$ttl) === null && $calls === 6, "$name stale");
+      }
+      echo 'ok';`;
+    const r = spawnSync('php', ['-n', '-d', 'disable_functions=curl_init,curl_setopt_array,curl_exec,curl_getinfo'],
+      {input, encoding:'utf8', timeout:15000});
+    assert.equal(r.status, 0, r.stderr || r.stdout);
+    assert.equal(r.stdout, 'ok');
+  } finally { fs.rmSync(dir, {recursive:true, force:true}); }
+});

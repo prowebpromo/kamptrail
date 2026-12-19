@@ -434,7 +434,7 @@ test('weather is opt-in, reports source time and statewide alerts, and fails ind
     expect(Number(q.get('lat'))).toBeGreaterThan(38);
     expect(Number(q.get('lon'))).toBeLessThan(-119);
     if (calls > 1) return route.abort();
-    const fetched_at = '2027-07-15T16:05:00Z';
+    const fetched_at = '2027-07-15T16:55:00Z';
     return route.fulfill({json: {ok: true, state: 'CA',
       forecast: {fetched_at, periods: [{name: 'Today', temperature: 73, temperatureUnit: 'F', shortForecast: 'Mostly sunny'}]},
       alerts: {fetched_at, items: [{headline: 'Test advisory <em>statewide</em>'}]}}});
@@ -457,7 +457,7 @@ test('weather is opt-in, reports source time and statewide alerts, and fails ind
 
 test('fire cards distinguish failed, malformed, empty and populated WFIGS results', async ({page, context}) => {
   const sent = await setup(page, context);
-  const fetched_at = '2027-07-15T16:05:00Z', base = {ok:true, radius_mi:25, fetched_at};
+  const fetched_at = '2027-07-15T16:55:00Z', base = {ok:true, radius_mi:25, fetched_at};
   const responses = [{status:503, json:{...base,items:[]}}, {json:base}, {json:{...base,items:[]}},
     {json:{...base,items:[{name:'Fixture fire',type:'WF',distance_mi:4,acres:37,containment_pct:null,source_at:fetched_at}]}}];
   await page.route('**/api/stay-fire.php?*', r => r.fulfill(responses.shift()));
@@ -520,5 +520,39 @@ test('USGS camp and arrival elevations preserve zero and fail closed', async ({p
   fail = true;
   await panel.locator('button').click();
   await expect(panel).toContainText('UNKNOWN');
+  expect(sent.length).toBe(2);
+});
+
+test('failed or expired stay lookups never supply an all-clear or fabricated elevation', async ({page, context}) => {
+  const sent = await setup(page, context);
+  const fetched_at = SUMMER.toISOString(), old = new Date(+SUMMER - 3600000).toISOString();
+  let mode = 'timeout', npsCalls = 0;
+  await page.route('**/api/stay-nps.php*', r => { npsCalls++; return r.abort(); });
+  await page.route(/\/api\/stay-(weather|fire|elevation)\.php\?/, r => {
+    if (mode === 'timeout') return r.abort('timedout');
+    if (mode === '500') return r.fulfill({status: 500, json: {ok: true, feet: 0, items: [], radius_mi: 25, fetched_at}});
+    if (mode === 'blank') return r.fulfill({status: 200, body: ''});
+    const expired = mode === 'expired';
+    const stamp = expired ? old : fetched_at;
+    if (r.request().url().includes('stay-fire')) return r.fulfill({json: {ok:true, fetched_at:stamp, radius_mi:25, items:[]}});
+    return r.fulfill({json: {ok:true, state:'CA', alerts:{fetched_at:stamp, items:expired ? [{headline:'Expired notice'}] : []},
+      forecast:{fetched_at:stamp, periods:expired ? [{name:'Yesterday', temperature:70, temperatureUnit:'F', shortForecast:'Sunny'}] : []}}});
+  });
+  const d = await fill(page);
+  await expect.poll(() => sent.length).toBe(2);
+  const weather = d.locator('[data-camp="' + FALLEN + '"] .kt-stay-weather');
+  const fire = d.locator('[data-camp="' + FALLEN + '"] .kt-stay-fire');
+  const elevation = d.locator('[data-hike$="vikingsholm-trail"] .kt-stay-elevation').first();
+  for (mode of ['timeout', '500', 'blank', 'expired', 'empty']) {
+    for (const panel of [weather, fire, ...(['expired', 'empty'].includes(mode) ? [] : [elevation])]) {
+      await panel.locator('button').click();
+      await expect(panel.locator('button')).toBeEnabled();
+      await expect(panel).toContainText('UNKNOWN');
+      await expect(panel).not.toContainText(/No active alerts|0 ft|free|no permit required|Expired notice|Yesterday/i);
+      if (mode !== 'empty') await expect(panel).not.toContainText('No active perimeters');
+      if (mode === 'expired') await expect(panel).toContainText('Last fetched');
+    }
+  }
+  expect(npsCalls).toBe(0);
   expect(sent.length).toBe(2);
 });
