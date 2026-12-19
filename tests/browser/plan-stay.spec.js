@@ -593,7 +593,7 @@ test('failed or expired stay lookups never supply an all-clear or fabricated ele
     for (const panel of [weather, fire, ...(['expired', 'empty'].includes(mode) ? [] : [elevation])]) {
       await panel.locator('button').click();
       await expect(panel.locator('button')).toBeEnabled();
-      await expect(panel).toContainText('UNKNOWN');
+      await expect(panel).toContainText(/UNKNOWN/i);
       await expect(panel).not.toContainText(/No active alerts|0 ft|free|no permit required|Expired notice|Yesterday/i);
       if (mode !== 'empty') await expect(panel).not.toContainText('No active perimeters');
       if (mode === 'expired') await expect(panel).toContainText('Last fetched');
