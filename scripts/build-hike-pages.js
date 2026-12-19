@@ -1,0 +1,92 @@
+'use strict';
+// The release gate rebuilds reviewed hikes. Keep this pilot limited to the five original Tahoe slugs.
+const {helpers: {SITE, esc, head, foot, readJson}} = require('./build-state-pages.js');
+const {build: compile} = require('./build-hikes.js');
+const {encode} = require('../plan-stay.js');
+const region = 'south-lake-tahoe';
+const paths = {
+  'hike:usfs:ltbmu-moraine-trail': 'moraine-trail',
+  'hike:usfs:ltbmu-cascade-falls-trail': 'cascade-falls',
+  'hike:ca-parks:emerald-bay-vikingsholm-trail': 'vikingsholm',
+  'hike:usfs:ltbmu-lake-of-the-sky-trail': 'lake-of-the-sky-trail',
+  'hike:usfs:ltbmu-glen-alpine-to-grass-lake': 'glen-alpine-to-grass-lake'
+};
+const version = readJson('package.json').version;
+const intro = args => head({version, ...args}).replace(' aria-current="page"', '');
+const planner = ids => `<p><a href="/#${encode({region, hikes: ids})}">Open ${ids.length === 1 ? 'this hike' : 'these hikes'} in Plan a stay</a>. Confirm vehicle settings and choose a campground. No campsite is preselected.</p>`;
+function build(ledger = readJson('docs/hikes/ledger.json')) {
+  const {problems, published: data} = compile(ledger);
+  if (problems.length) throw new Error(problems.join('\n'));
+  if (data.generation !== readJson('data/hikes/hikes.json').generation) throw new Error('Stale published hike data');
+  const files = new Map(), urls = [SITE + '/hikes/'], rows = [];
+  const area = data.regions[region].name;
+  for (const [id, slug] of Object.entries(paths)) {
+    const hike = data.hikes[id];
+    const drive = hike?.access.filter(x => x.mode !== 'walk_from_camp') || [];
+    const key = drive[0]?.arrival, lot = data.arrivals[key];
+    const dates = [hike?.review?.date, ledger.arrivals[key]?.review?.date];
+    if (hike?.region !== region || drive.length !== 1 || drive[0].mode !== 'drive_unhitched' ||
+        lot?.state !== 'verified' || !dates.every(d => /^\d{4}-\d\d-\d\d$/.test(d) && new Date(d).toISOString().startsWith(d)))
+      throw new Error('Review hike, parking and dates before publishing ' + id);
+    const verified = dates.sort()[0], rel = 'hikes/' + slug + '.html', canonical = SITE + '/' + rel;
+    const refs = new Map();
+    function cite(record) {
+      for (const {url, retrieved} of record.evidence || []) {
+        if (!/^https:\/\/(?:www\.fs\.usda\.gov|apps\.fs\.usda\.gov|www\.parks\.ca\.gov|www\.recreation\.gov|www\.openstreetmap\.org)\//.test(url) ||
+            !/^\d{4}-\d\d-\d\d$/.test(retrieved)) throw new Error('Check source for ' + id);
+        // The USFS object ID can change. Cite the rechecked site ID and exact name without changing the frozen ledger.
+        if (slug === 'cascade-falls' && url.includes('where=objectid%3D5070918&')) {
+          refs.set(url.replace('objectid%3D5070918','site_id%3D%279310%27%20AND%20site_name%3D%27BAYVIEW%20TRAILHEAD%27'), '2026-12-18');
+        } else refs.set(url, retrieved);
+      }
+      if (!record.evidence?.length && record.kind !== 'unknown') throw new Error('Missing evidence for ' + id);
+    }
+    const walks = hike.access.filter(a => a.mode === 'walk_from_camp');
+    for (const r of [hike.distance, ...walks, ...hike.permits, ...lot.fees, ...lot.schedule, ...lot.conditions, ...lot.restrictions]) cite(r);
+    const distance = hike.distance.text + (hike.distance.type === 'unstated' ? ' (one way or round trip UNKNOWN)' : '');
+    const fee = lot.fees.map(f => f.amount || f.text).join(' ') || 'UNKNOWN';
+    const limits = lot.restrictions.map(r => (r.kind === 'unknown' ? 'UNKNOWN. ' : r.kind === 'disputed' ? 'Disputed. ' : '') + r.text).join(' ') || 'Vehicle limits UNKNOWN.';
+    const description = `${hike.name} is listed as ${distance}. Parking at ${lot.name} · ${fee}`;
+    const faq = [
+      ['What parking rules apply at ' + lot.name + '?', limits + ' Confirm vehicle fit before driving.'],
+      ['When is parking available?', [...lot.conditions, ...lot.schedule].map(x => x.text).join(' ') || 'Season UNKNOWN.'],
+      ['Is a permit required for ' + hike.name + '?', hike.permits.map(p => p.text).join(' ') || 'UNKNOWN. Check with ' + hike.agency + ' before your hike.']
+    ];
+    const jsonld = {'@context':'https://schema.org','@graph':[
+      {'@type':'Place','@id':canonical + '#parking',name:lot.name,
+        geo:{'@type':'GeoCoordinates',latitude:lot.point[0],longitude:lot.point[1]}},
+      {'@type':'TouristTrip',name:hike.name + ' day hike',url:canonical,description,
+        itinerary:{'@type':'ItemList',itemListElement:[
+          {'@type':'ListItem',position:1,item:{'@id':canonical + '#parking'}},
+          {'@type':'ListItem',position:2,item:{'@type':'Place',name:hike.name}}]}},
+      {'@type':'FAQPage',url:canonical,mainEntity:faq.map(([name,text]) =>
+        ({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
+    ]};
+    const sources = [...refs].map(([url, date]) => {
+      const host = new URL(url).hostname;
+      const label = host === 'apps.fs.usda.gov' ? 'USFS Bayview Trailhead fee record' :
+        (host === 'www.openstreetmap.org' ? '© OpenStreetMap contributors' : host) + ' · ' + (new URL(url).pathname.split('/').pop() || hike.name);
+      return `<li><a href="${esc(url)}">${esc(label)}</a> (retrieved ${date})</li>`;
+    }).join('');
+    files.set(rel, intro({title:hike.name + ' parking and RV access | ' + area, description, canonical, jsonld}) +
+      `<p><a href="/hikes/">All ${esc(area)} hikes</a></p>
+<h1>${esc(hike.name)} parking and RV access</h1>
+<p>${esc(description)}</p>
+${walks.map(w => `<p>${esc(w.text)}</p>`).join('')}
+<p>Last verified <time datetime="${verified}">${verified}</time> · ${esc(hike.agency)}</p>
+<p id="parking">Parking coordinates (latitude, longitude) · ${lot.point.join(', ')}. Current road status UNKNOWN. Check closures before leaving camp.</p>
+${faq.map(([q,a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('\n')}
+${planner([id])}
+<h2>Sources</h2><ul>${sources}</ul>` + foot);
+    rows.push(`<article class="resource-card"><h2><a href="/${rel}">${esc(hike.name)}</a></h2>
+<p>${esc(distance)} · ${esc(lot.name)}</p><p>${esc(fee)}</p><p>Last verified ${verified}</p></article>`);
+    urls.push(canonical);
+  }
+  const title = area + ' hikes for RV campers', description = 'Compare hiking distances, trailhead fees and parking restrictions before choosing a base camp.';
+  files.set('hikes/index.html', intro({title, description, canonical:urls[0],
+    jsonld:{'@context':'https://schema.org','@type':'CollectionPage',name:title,url:urls[0]}}) +
+    `<h1>${esc(title)}</h1><p>${esc(description)} UNKNOWN does not mean unrestricted.</p>
+<div class="resource-grid">${rows.join('\n')}</div>${planner(Object.keys(paths))}` + foot);
+  return {files, urls};
+}
+module.exports = {build};
