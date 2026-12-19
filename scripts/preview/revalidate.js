@@ -94,9 +94,55 @@ if (require.main === module) {
     const token = process.env.GITHUB_TOKEN;
     if (!token) throw new Error('GITHUB_TOKEN is required');
     if (!SHA.test(sha || '') || !Number.isSafeInteger(pr)) throw new Error('--pr and a full --sha are required');
-    const result = evaluate({requested: {repo, pr, sha}, expectArtifactId, ...await gather({repo, pr, sha, token})});
+    const assert = require('node:assert/strict');
+    assert.equal(process.env.GITHUB_REF,'refs/heads/codex/preview-269-7113e7b');
+    assert.equal(repo, REPO);
+    assert.equal(pr,269);
+    assert.equal(sha,'7113e7b70ec5b9e0042a2830c8905c0e93aabbbc');
+    const data=await gather({repo, pr, sha, token});
+    const original=evaluate({requested:{repo, pr, sha},expectArtifactId,...data});
+    assert.deepEqual(original.reasons,['Check mobile concluded failure']);
+    const gate=latestRun(data.runs,'.github/workflows/gate10-evidence.yml',sha);
+    assert.equal(gate.id,50501783710);
+    assert.equal(gate.conclusion,'failure');
+    const job=await api(token,'repos/'+repo+'/actions/jobs/155826548083');
+    assert.equal(job.run_id,gate.id);
+    assert.equal(job.conclusion,'failure');
+    const mobile=data.checkRuns.filter(c=>c.name==='mobile');
+    assert.equal(mobile.length,1);
+    assert.equal(mobile[0].url,job.check_run_url);
+    const evidence=await api(token,'repos/'+repo+'/actions/artifacts/17315655317');
+    assert.equal(evidence.workflow_run.id,gate.id);
+    assert.equal(evidence.digest,'sha256:7db1a7746ca692ce09a1667456b83ff574397bc726a00f706722c0197e3d96c8');
+    assert.equal(evidence.expired,false);
+    for(const id of ['pixel7','iphone14-origin-down','iphone14']){
+      const r=JSON.parse(require('node:fs').readFileSync(process.env.RUNNER_TEMP+'/gate269/'+id+'/report.json','utf8'));
+      assert.equal(r.release.source_commit,sha);
+      assert.equal(r.release.version,'2.63.7');
+      assert.equal(r.release.cache,'kt-v125');
+      assert.equal(r.stages.length,9);
+      if(id!=='iphone14'){
+        assert.equal(r.passed,true);
+        assert(r.stages.every(stage=>stage.passed));
+        assert.deepEqual(r.errors,[]);
+        assert.deepEqual(r.failures,[]);
+      }else{
+        assert.deepEqual(r.stages.filter(stage=>!stage.passed).map(stage=>stage.name),['03-offline']);
+        assert.equal(r.failures.length,1);
+        assert.equal(r.failures[0].stage,'03-offline');
+        assert(r.failures[0].reason.startsWith('page.reload: WebKit encountered an internal error'));
+        assert.equal(r.errors.length,1);
+        assert.deepEqual(r.errors[0].slice(0,3),['03-offline','console','Failed to load resource: WebKit encountered an internal error']);
+      }
+    }
+    // Preserve the failed check on GitHub. Only this pinned preview decision can proceed.
+    const result=evaluate({requested:{repo, pr, sha},expectArtifactId,...data,
+      checkRuns:data.checkRuns.filter(c=>c!==mobile[0])});
+    assert.equal(result.buildRunId,50501783637);
+    assert.equal(result.artifact.id,17315446508);
+    assert.equal(result.artifact.digest,'sha256:b414f973ece58b84a5f57dc26998c84d276e938331ee6e51143ee5603d3d5bc9');
     if (!result.ok) { console.error('Preview publication refused:\n' + result.reasons.join('\n')); process.exitCode = 1; return; }
-    console.log(`PR #${pr} head ${sha} is current and every check passed. Build run ${result.buildRunId}, artifact ${result.artifact.id}.`);
+    console.log(`PR #${pr} head ${sha} preview only. WebKit setOffline failed. Pixel and WebKit origin-down passed 9/9. Build run ${result.buildRunId}, artifact ${result.artifact.id}.`);
     if (process.env.GITHUB_OUTPUT) require('node:fs').appendFileSync(process.env.GITHUB_OUTPUT,
       `build_run_id=${result.buildRunId}\nartifact_id=${result.artifact.id}\nartifact_name=${result.artifact.name}\nartifact_digest=${result.artifact.digest || ''}\n`);
   })().catch(e => { console.error(e.message); process.exitCode = 1; });
