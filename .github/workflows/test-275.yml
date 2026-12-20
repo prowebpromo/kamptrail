@@ -1,0 +1,79 @@
+name: Apache CSP acceptance
+on:
+  push:
+    branches: [codex/test-275-apache]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run build
+        env:
+          KAMPTRAIL_PUBLIC_URL: https://preview.kamptrail.com/
+      - name: Serve actual packaged rules over loopback
+        run: |
+          set -eu
+          sudo apt-get install -y apache2
+          sudo a2enmod headers rewrite
+          echo 'Listen 127.0.0.1:8811' | sudo tee /etc/apache2/ports.conf
+          sudo mkdir -p /var/www/check
+          sudo cp -a dist/kamptrail/. /var/www/check/
+          echo '<VirtualHost 127.0.0.1:8811>
+          DocumentRoot /var/www/check
+          <Directory /var/www/check>
+          AllowOverride All
+          Require all granted
+          </Directory>
+          </VirtualHost>' | sudo tee /etc/apache2/sites-enabled/000-default.conf
+          sudo service apache2 restart
+          curl -fsSI http://127.0.0.1:8811/
+          node <<'JS'
+          const {chromium,webkit,devices,expect}=require('@playwright/test'), assert=require('node:assert/strict');
+          const url='http://127.0.0.1:8811/';
+          const px=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=','base64');
+          async function profile(engine,name){
+            const browser=await engine.launch(name==='Desktop Chrome'?{channel:'chrome'}:{});
+            try{
+              const c=await browser.newContext({...devices[name],serviceWorkers:'block',extraHTTPHeaders:{'Cache-Control':'no-cache'}});
+              await c.route('**/*',r=>{
+                const u=new URL(r.request().url());
+                if(u.hostname!=='127.0.0.1')return r.fulfill({contentType:'image/png',body:px});
+                if(u.pathname.startsWith('/api/'))return r.fulfill({json:{ok:false,enabled:false}});
+                return r.continue();
+              });
+              const p=await c.newPage(),errors=[];
+              p.on('console',m=>{if(m.type()==='error'||/report-only/i.test(m.text()))errors.push(m.text())});
+              p.on('pageerror',e=>errors.push(e.message));
+              await p.goto(url);
+              const r=await p.reload({waitUntil:'load'});assert.equal(r.status(),200);
+              const h=r.headers();
+              assert(!h['content-security-policy-report-only']);
+              assert.equal(h['strict-transport-security'],'max-age=86400');
+              assert.equal(h['x-content-type-options'],'nosniff');
+              assert.equal(h['referrer-policy'],'strict-origin-when-cross-origin');
+              assert.equal(h['permissions-policy'],'geolocation=(self), camera=(), microphone=()');
+              await p.goto(url+'hikes/gunnison.html');
+              await p.locator('a[href^="/#stay="]').click();
+              await expect(p.locator('#kt-stay-hikes input:checked')).toHaveCount(5,{timeout:30000});
+              console.log(name,browser.version(),'200 headers and planner',errors);
+              assert.deepEqual(errors,[]);
+            }finally{await browser.close()}
+          }
+          (async()=>{for(const pair of [[chromium,'Desktop Chrome'],[chromium,'Pixel 7'],[webkit,'iPhone 14']])try{await profile(...pair)}catch(e){console.error(e);process.exitCode=1}})();
+          JS
+      - name: Test packaged offline behavior
+        if: success() || failure()
+        run: |
+          node scripts/preview/build-preview.js --sha "2f92a730fb66863be0ff6ca71774a8b849e5605a" --pr 276
+          sed 's/release.pr===274/release.pr===276/' scripts/gunnison-mobile.cjs >scripts/check-275.cjs
+          node scripts/check-275.cjs
