@@ -1,5 +1,5 @@
 // Versioned local assets, persistent visited data, and saved USGS Topo tiles chosen by the visitor.
-const VERSION = 'kt-v130';
+const VERSION = 'kt-v131';
 // The release build replaces 'source' with a hash of every shell file (scripts/build-release.js).
 const SHELL_DIGEST = 'source';
 const TOPO_TILES = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/';
