@@ -26,7 +26,10 @@ test('a damaged or hostile link is refused or cleaned, never trusted', () => {
   assert.equal(S.decode('#site=ridb:1'), null);
   assert.equal(S.decode('#stay=' + 'A'.repeat(4000)), null);
   const evil = 'stay=' + Buffer.from(JSON.stringify([1, '../x', 'tank', 9999, ['electric', 'lava'], 'rocket', -5, 1, '<script>', 'ridb:1', Array(9).fill('hike:a:b')])).toString('base64url');
-  const p = S.decode(evil);
+  // 2.66.1: invalid vehicle fields (kind, length, towing flag) refuse the link instead of loosening the vehicle.
+  assert.equal(S.decode(evil), null);
+  const cleaned = 'stay=' + Buffer.from(JSON.stringify([1, '../x', 'tank', null, ['electric', 'lava'], 'pickup', null, 1, '<script>', 'ridb:1', Array(9).fill('hike:a:b')])).toString('base64url');
+  const p = S.decode(cleaned);
   assert.deepEqual(p, {v: 1, region: '', rig: {type: 'fifth_wheel', lengthFt: null, hookups: ['electric']}, day: {kind: 'pickup', lengthFt: null, towing: true}, primary: '', backup: 'ridb:1', hikes: ['hike:a:b']});
 });
 
@@ -154,4 +157,24 @@ test('Gunnison hub and all five articles have dated schema, canonical sitemap UR
     assert.ok(graph.every(item=>item.dateModified===catalog.verified));
     assert.deepEqual(p.hikes,catalog.trails.filter(t=>path==='hikes/gunnison.html'||path==='hikes/gunnison-'+t.key+'.html').map(t=>t.id));
   }
+});
+
+test('2.66.1: a length a fraction over a limit stays over it in every region and after sharing', () => {
+  for (const region of ['south-lake-tahoe', 'zion', 'moab', '']) {
+    const p = S.decode(S.encode({region, rig: {type: 'trailer', lengthFt: 35.001}, day: {kind: 'pickup', lengthFt: 18.001}}));
+    assert.ok(p.day.lengthFt > 18, region + ' day');
+    assert.ok(p.rig.lengthFt > 35, region + ' rig');
+  }
+  assert.equal(S.clean({day: {lengthFt: 17.3}}).day.lengthFt, 17.3);
+  assert.equal(S.clean({day: {lengthFt: 18}}).day.lengthFt, 18);
+  assert.equal(S.clean({day: {lengthFt: true}}).day.lengthFt, null);
+});
+
+test('2.66.1: a damaged share link is rejected, never relaxed to a looser vehicle', () => {
+  const raw = JSON.parse(Buffer.from(S.encode(plan).slice(S.encode(plan).indexOf('=') + 1).replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8'));
+  const enc = a => S.encode(plan).slice(0, S.encode(plan).indexOf('=') + 1) + Buffer.from(JSON.stringify(a), 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  assert.ok(S.decode(enc(raw)), 'the untouched link decodes');
+  const bad = [[5, 'tank'], [7, 2], [7, true], [6, true], [6, '18'], [6, 81], [3, -1]];
+  for (const [i, v] of bad) { const a = [...raw]; a[i] = v; assert.equal(S.decode(enc(a)), null, `field ${i} = ${JSON.stringify(v)}`); }
+  assert.equal(S.decode(enc(raw.slice(0, 10))), null, 'too short');
 });
