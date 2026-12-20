@@ -5,7 +5,7 @@
    to another device as a link that holds only choices and measurements, never names, places visited or tokens. */
 (function (global) {
   'use strict';
-  const VERSION = '2.66.0', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
+  const VERSION = '2.66.1', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
   const doc = global.document;
   // Resolves once every script in the page has run (DOMContentLoaded), or at once if the page has fully loaded.
   const domReady = doc ? new Promise(r => { if (doc.readyState === 'complete') return r(); doc.addEventListener('DOMContentLoaded', r, {once: true}); global.addEventListener?.('load', r, {once: true}); }) : Promise.resolve();
@@ -18,7 +18,10 @@
 
   // ---- Plan state, validation and the share link (pure; tested in Node) ----
   const blank = () => ({v: 1, region: '', rig: {type: 'fifth_wheel', lengthFt: null, hookups: []}, day: {kind: 'pickup', lengthFt: null, towing: false}, primary: '', backup: '', hikes: []});
-  const num = (x, max) => { const n = Number(x); return x !== '' && x !== null && Number.isFinite(n) && n > 0 && n <= max ? Math.round(n * 100) / 100 : null; };
+  // Lengths keep two decimals and round up, so a fraction over a posted limit stays over it in every region and after
+  // a share link round trip (18.001 ft is 18.01 ft, never 18.00). The small offset keeps 17.3 at 17.3.
+  const up = n => Math.ceil(n * 100 - 1e-7) / 100;
+  const num = (x, max) => { if (typeof x === 'boolean') return null; const n = Number(x); return x !== '' && x !== null && Number.isFinite(n) && n > 0 && n <= max ? up(n) : null; };
   const id = x => typeof x === 'string' && /^[a-z0-9-]+:[A-Za-z0-9:._-]{1,120}$/.test(x) ? x : '';
   // Keep a local calendar date, never a UTC instant. Date.parse alone normalizes February 30.
   function validDate(value) {
@@ -34,10 +37,6 @@
     out.rig = {type: RIG_TYPES.includes(r.type) ? r.type : 'fifth_wheel', lengthFt: num(r.lengthFt, 80), hookups: Array.isArray(r.hookups) ? HOOKUPS.filter(h => r.hookups.includes(h)) : []};
     const d = p.day || {};
     out.day = {kind: Object.hasOwn(DAY_LABEL, d.kind) ? d.kind : 'pickup', lengthFt: num(d.lengthFt, 80), towing: d.towing === true};
-    // Keep a fraction over the north-lot and regular-parking limit over it,
-    // including after saving and decoding a link.
-    if (out.region==='zion' && out.day.lengthFt!==null && Number(d.lengthFt)>out.day.lengthFt)
-      out.day.lengthFt = Math.ceil(Number(d.lengthFt)*100)/100;
     out.primary = id(p.primary); out.backup = id(p.backup) && p.backup !== out.primary ? id(p.backup) : '';
     out.hikes = Array.isArray(p.hikes) ? [...new Set(p.hikes.map(id).filter(Boolean))].slice(0, MAX_HIKES) : [];
     return out;
@@ -55,7 +54,10 @@
     if (!h.startsWith(SHARE_PREFIX) || h.length > 3000) return null;
     try {
       const a = JSON.parse(unb64(h.slice(SHARE_PREFIX.length)));
-      if (!Array.isArray(a) || a[0] !== 1 || (a.length > 11 && !validDate(a[11]))) return null;
+      if (!Array.isArray(a) || a[0] !== 1 || (a.length !== 11 && a.length !== 12) || (a.length > 11 && !validDate(a[11]))) return null;
+      // Vehicle fields that could loosen a restriction must be exactly what encode writes.
+      const len = v => v === null || (typeof v === 'number' && Number.isFinite(v) && v > 0 && v <= 80);
+      if (!Object.hasOwn(DAY_LABEL, a[5]) || (a[7] !== 0 && a[7] !== 1) || !len(a[3]) || !len(a[6])) return null;
       return clean({region: a[1], rig: {type: a[2], lengthFt: a[3], hookups: a[4]}, day: {kind: a[5], lengthFt: a[6], towing: a[7] === 1}, primary: a[8], backup: a[9], hikes: a[10], tripDate: a[11]});
     } catch { return null; }
   }
@@ -239,7 +241,7 @@
   function fromProfile() {
     const f = global.KampTrailFilters?.getFilters?.() || {}, c = global.DataQuality.rigCriteria(f);
     if (c.type !== 'all') plan.rig.type = c.type;
-    if (c.lengthFt) plan.rig.lengthFt = Math.round(c.lengthFt * 100) / 100;
+    if (c.lengthFt) plan.rig.lengthFt = num(c.lengthFt, 80);
     plan.rig.hookups = [...c.hookups];
   }
   function syncInputs() {

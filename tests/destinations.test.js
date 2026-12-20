@@ -143,3 +143,16 @@ test('every Codex-verified restriction of 2026-12-17 holds on the published cata
     assert.equal(DQ.destination({id: 'ridb:247012', legacy_ids: ['usfs:9835']}, [-111.654881, 41.773639]).state, 'disputed');
   } finally { DQ.setDestinationLedger(null); }
 });
+
+test('2.66.1: a stop at a blocked shared pin under a new id is not drivable when its coordinates are passed', () => {
+  const pin = [-111.654881, 41.773639];
+  DQ.setDestinationLedger({version: 1, generation: 'g-pin', entries: {'ridb:247316': entry('disputed', {reason: 'Shared pin under review'})}, pins: [{id: 'ridb:247316', point: pin}]});
+  const gpx = {id: 'gpx:41.77364,-111.65488', name: 'Imported', type: 'imported'};
+  assert.equal(DQ.drivable(gpx, pin), false, 'at the pin');
+  assert.equal(DQ.drivable(gpx, [pin[0] + 0.00001, pin[1], 1500]), false, 'inside tolerance, elevation ignored');
+  assert.equal(DQ.drivable(gpx, [pin[0] + 0.001, pin[1]]), true, 'clear of the pin');
+  assert.equal(DQ.routeEligibility([{properties: gpx, geometry: {coordinates: pin}}]).ok, false);
+  // Callers without coordinates keep the listed-record rule.
+  assert.equal(DQ.drivable(listing('ridb:247316')), false);
+  assert.equal(DQ.drivable(gpx), true);
+});
