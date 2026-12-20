@@ -34,3 +34,19 @@ test('Do not extrapolate the 2026 Arches entry policy', () => {
   }
   assert.ok(review({key:'devils-garden',date:'2027-02-29'}).issues.includes('date_unknown'));
 });
+
+test('Camp junctions remain distinct from trailhead points and group inventory',()=>{
+  const M=require('../scripts/moab-access.js');
+  const {records,trails}=M.catalog;
+  assert.equal(M.listing({id:'ridb:202151'}),records[1]);
+  assert.equal(M.listing({id:'ridb:251841'}),undefined);
+  assert.equal(M.listing({id:'osm:node:7157697984'}),undefined);
+  for(const [i,key] of ['devils-garden-fork','goose-south'].entries())
+    assert.deepEqual(records[i].point,batch.candidates.find(x=>x.key===key).candidate_point);
+  for (const h of trails) assert.equal(h.point,null);
+  for (const lengthFt of [null,18,19,20]) for(const towing of [true,false]){
+    const grid=M.compare(records,trails,{kind:'pickup',lengthFt,towing},'2027-07-15');
+    assert.deepEqual(grid.batches.map(b=>b.arrivals),[[],[]]);
+    assert.ok(grid.cells.flat().every(c=>c.status==='blocked'&&c.arrivalId===null));
+  }
+});

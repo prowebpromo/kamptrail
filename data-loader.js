@@ -602,6 +602,7 @@
     return `<div class="kt-site-popup" data-kt-place-id="${siteId}" tabindex="0" role="region" aria-label="${esc(t('Campsite details'))}" style="min-width:${Math.min(220,layout.width)}px;max-width:${layout.width}px;max-height:${layout.height}px;color:#263443">
       <h2 style="margin:0 0 8px;font-size:15px">${esc(p.name)}</h2>
       ${window.KampTrailZion?.listing(p)?'<p class="kt-stay-warn">'+esc(window.KampTrailZion.caution(p))+'</p>':''}
+      ${window.KampTrailMoab?.listing(p)?'<p class="kt-stay-warn">'+esc(window.KampTrailMoab.caution(p))+'</p>':''}
       ${access?`<div class="kt-access-restriction"><strong>${esc(t("Access, in BLM’s words:"))}</strong> “${esc(access.text)}” <span class="kt-muted">(${esc(t("Bureau of Land Management"))}${access.retrieved_at?t(", imported {0}", {"0":(esc(access.retrieved_at))}):''})</span><br>${esc(routing.kind==='map_point'?t("BLM describes arrival by river or on foot, so no driving directions are offered. The map link shows the point only. Confirm access with the BLM field office."):t("BLM names four-wheel drive for this site. Directions do not check the road or your vehicle. Confirm access with the BLM field office."))}</div>`:''}
       ${p.record_override?.note?'<p class="kt-record-scope">'+esc(t(p.record_override.note))+'</p>':''}
       ${p.record_override?.state_applied?`<div class="kt-fine"><a href="${esc(safeUrl(p.record_override.source_url))}" target="_blank" rel="noopener noreferrer">${t('State correction source')}</a> · ${esc(p.record_override.checked_at)}</div>`:''}
@@ -776,7 +777,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.64.0',
+    version:'2.65.0',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
@@ -859,7 +860,7 @@
     // A cold share link can load both files before the first worker takes control.
     // Persist only the reviewed versions used by the open planner, never an older
     // generation over a different one already saved by another tab.
-    async cacheStayEvidence(hikes, zion = null) {
+    async cacheStayEvidence(hikes, regional = null) {
       const ledger=reviewedDestinations;
       if(!ledger || ledger.generation!==DataQuality.destinationGeneration() || !hikes?.generation) throw Error('Evidence unavailable');
       const target=datasetCacheTarget('data/campsites/search-index.json');
@@ -874,9 +875,9 @@
         }
         if(!saved?.ok || JSON.stringify(await saved.json())!==JSON.stringify(value)) throw Error('Evidence mismatch');
       };
-      if(zion){
-        if(zion!==window.KampTrailZion?.catalog) throw Error('Invalid Zion evidence');
-        await ensure('data/hikes/'+zion.revision+'.json',zion);
+      if(regional){
+        if(regional!==window.KampTrailZion?.catalog && regional!==window.KampTrailMoab?.catalog) throw Error('Invalid regional evidence');
+        await ensure('data/hikes/'+regional.revision+'.json',regional);
       }
       await Promise.all([ensure('data/hikes/hikes.json',hikes),ensure('data/campsites/destinations.json',ledger)]);
       if(ledger.generation!==DataQuality.destinationGeneration()) throw Error('Evidence changed');
