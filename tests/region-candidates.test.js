@@ -223,3 +223,6 @@ test('Zion separates road geometry, pedestrian arrivals and authorization', () =
   assert.equal(canyon.point,null);
   assert.equal(check('parus',{camp:'toString'}).campJunction,null);
 });
+
+// Run the Moab staging guards in the existing npm test entry point.
+require('./moab-access.test.js');
