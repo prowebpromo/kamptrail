@@ -13,19 +13,31 @@ jobs:
         run: |
           python - <<'PY'
           import requests,collections
-          for i in [31,32,30]:
+          for i in [32,30]:
             try:
               u=f'https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/{i}/query'
-              r=requests.get(u,params=dict(geometry='-107.182,38.463,-107.165,38.481',geometryType='esriGeometryEnvelope',inSR=4326,outSR=4326,outFields='*',f='json'),timeout=35)
+              r=requests.get(u,params=dict(geometry='-107.182,38.463,-107.155,38.481',geometryType='esriGeometryEnvelope',inSR=4326,outSR=4326,outFields='*',f='json'),timeout=35)
               a=r.json()['features']
               for f in a:
                 p=f['geometry']['paths'][0];b=f['attributes']
-                print('RD',i,b.get('OBJECTID'),b.get('FULLNAME'),[round(x,7) for x in p[0]],[round(x,7) for x in p[-1]])
-              if a: print('ATTR',a[0]['attributes'])
+                print('RD',i,b.get('objectid'),b.get('name'),[round(x,7) for x in p[0]],[round(x,7) for x in p[-1]])
+              
             except Exception as e:print('GIS',i,r.status_code,str(e))
+          try:
+            a=requests.get('https://api.openstreetmap.org/api/0.6/map.json?bbox=-107.174,38.464,-107.162,38.471',headers={'User-Agent':'KampTrail Map Review https://kamptrail.com/'},timeout=25)
+            print('OSMHTTP',a.status_code)
+            data=a.json()['elements']
+            ns={n['id']:[n['lat'],n['lon']] for n in data if n['type']=='node'}
+            for w in data:
+              if w['type']=='way' and w.get('tags',{}).get('highway') in ['service','unclassified','primary','secondary','tertiary','trunk','residential']:
+                print('OSM',w['id'],w['tags'].get('name'),w['tags'].get('oneway'),ns[w['nodes'][0]],ns[w['nodes'][-1]])
+          except Exception as e:print('OSMERR',e)
           for k in [234053,234054]:
-            try:
-              a=requests.get(f'https://www.recreation.gov/api/camps/campgrounds/{k}/campsites',timeout=20).json()['campsites']
-              print('RIDB',k,len(a),collections.Counter(x.get('type') for x in a),[x.get('name') for x in a if not any(c.isdigit() for c in x.get('name',''))],str(a[0])[:500])
-            except Exception as e:print('ERR',e)
+            for url in [f'https://www.recreation.gov/api/camps/campgrounds/{k}/campsites',f'https://www.recreation.gov/api/camps/campgrounds/{k}']:
+              try:
+                r=requests.get(url,timeout=15)
+                print('AGENCY',k,r.status_code,r.text[:90])
+                a=r.json()
+                if isinstance(a,dict):print('FIELDS',list(a)[:35])
+              except Exception as e:print('ERR',e)
           PY
