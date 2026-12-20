@@ -1,0 +1,36 @@
+name: Moab mobile preview checks
+on:
+  pull_request:
+    paths:
+      - 'plan-stay.js'
+      - 'tests/browser/moab.spec.js'
+      - 'scripts/build-moab-pages.js'
+      - 'scripts/moab-access.js'
+      - 'scripts/moab-mobile.cjs'
+      - '.github/workflows/moab-mobile.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    if: github.event.pull_request.number == 273
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run build
+        env:
+          KAMPTRAIL_PUBLIC_URL: https://preview.kamptrail.com/
+      - run: node scripts/preview/build-preview.js --sha "${{ github.event.pull_request.head.sha }}" --pr "${{ github.event.pull_request.number }}"
+      - run: node scripts/moab-mobile.cjs
+      - name: Render the Moab views against the preview package
+        if: success() || failure()
+        run: npx playwright test tests/browser/moab.spec.js --reporter=list
+        env:
+          KAMPTRAIL_SERVE_DIR: dist/preview/site
