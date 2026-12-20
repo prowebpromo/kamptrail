@@ -105,3 +105,25 @@ test('a different deployed SHA fails before any check runs', async () => {
   assert.notEqual(r.status, 0);
   assert.doesNotMatch(r.log, /step census/);
 });
+
+// 2.66.3 (WO-08 L6): the live popup check requires all four edges of the popup and its Close button inside the map.
+test('2.66.3: popup acceptance fails a popup or Close button clipped on any side', () => {
+  const {boxesInside} = require('../scripts/acceptance/map-usability-live.cjs');
+  const map = [0, 100, 1000, 900];
+  const popup = [300, 300, 600, 600], close = [570, 305, 595, 330];
+  assert.deepEqual(boxesInside({map, popup, close}), {ok: true, outside: []});
+  // Touching an edge exactly is inside.
+  assert.equal(boxesInside({map, popup: [0, 100, 1000, 900], close: [975, 100, 1000, 125]}).ok, true);
+  const cases = [
+    [{popup: [300, 700, 600, 901]}, ['popup bottom']],
+    [{popup: [300, 300, 1001, 600]}, ['popup right']],
+    [{popup: [-1, 300, 600, 600]}, ['popup left']],
+    [{popup: [300, 99, 600, 600]}, ['popup top']],
+    [{close: [990, 305, 1015, 330]}, ['close right']],
+    [{close: [570, 890, 595, 915]}, ['close bottom']],
+    [{popup: [-20, 300, 1020, 950], close: [995, 305, 1020, 330]}, ['popup left', 'popup right', 'popup bottom', 'close right']],
+  ];
+  for (const [change, outside] of cases) assert.deepEqual(boxesInside({map, popup, close, ...change}), {ok: false, outside}, JSON.stringify(change));
+  // Missing or degenerate boxes never pass.
+  for (const bad of [{popup: null}, {close: [1, 2, 3]}, {map: [0, 0, 0, 0]}, {popup: [1, 1, NaN, 5]}]) assert.equal(boxesInside({map, popup, close, ...bad}).ok, false);
+});

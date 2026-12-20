@@ -119,26 +119,20 @@ function ksf_parse(array $point, int $now, array $response): array {
 function ksf_cached(string $dir, array $point, int $now, callable $http): ?array {
     $url = ksf_url($point);
     $hash = hash('sha256', $url);
-    $path = $dir . '/' . substr($hash, 0, 3);
-    $lock = ksw_lock("$path.lock", 9);
-    if (!$lock) return null;
-    try {
-        $entry = json_decode(kf_read("$path.json", 32768) ?? 'null', true);
-        if (($entry['until'] ?? 0) > $now) {
-            if ($entry['hash'] !== $hash || $entry['time'] > $now + 10) return null;
-            return $entry['value'];
-        }
-        ksw_budget($dir, $now);
-        try {
-            $value = ksf_parse($point, $now, $http($url));
-            $json = json_encode(['hash'=>$hash,'time'=>$now,'until'=>$now+900,'value'=>$value], JSON_THROW_ON_ERROR);
-            kf_assert(strlen($json) <= 32768);
-        } catch (Throwable $e) {
-            // Fail closed on timeouts, ArcGIS errors, oversized or incomplete/paginated datasets.
-            $value = null;
-            $json = json_encode(['hash'=>$hash,'time'=>$now,'until'=>$now+60,'value'=>null], JSON_THROW_ON_ERROR);
-        }
-        kf_write("$path.json", $json);
-        return $value;
-    } finally { kf_unlock($lock); }
+    // 2.66.3 (WO-08 L2): the fixed slot and one bounded second slot (256), exact hash checked on every reuse.
+    $files = [$dir . '/' . substr($hash, 0, 3), $dir . '/x' . substr($hash, 3, 2)];
+    return kf_slot_cache($files, 32768, $now, fn($p)=>ksw_lock($p, 9), fn($e)=>($e['hash'] ?? null) === $hash,
+        function() use ($dir, $point, $now, $http, $url, $hash) {
+            ksw_budget($dir, $now);
+            try {
+                $value = ksf_parse($point, $now, $http($url));
+                $json = json_encode(['hash'=>$hash,'time'=>$now,'until'=>$now+900,'value'=>$value], JSON_THROW_ON_ERROR);
+                kf_assert(strlen($json) <= 32768);
+            } catch (Throwable $e) {
+                // Fail closed on timeouts, ArcGIS errors, oversized or incomplete/paginated datasets.
+                $value = null;
+                $json = json_encode(['hash'=>$hash,'time'=>$now,'until'=>$now+60,'value'=>null], JSON_THROW_ON_ERROR);
+            }
+            return [$value, $json];
+        });
 }

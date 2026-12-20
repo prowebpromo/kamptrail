@@ -15,7 +15,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const ROOT = path.resolve(__dirname, '..');
-const AUTOMATIC_MAX_METERS = 500, TIER1_MAX_METERS = 2000, TIER2_MAX_METERS = 1000, THIRD_PARTY_METERS = 5000;
+const AUTOMATIC_MAX_METERS = require('../data-quality.js').IDENTITY_AUTOMATIC_MAX_METERS, TIER1_MAX_METERS = 2000, TIER2_MAX_METERS = 1000, THIRD_PARTY_METERS = 5000;
 const PRECEDENCE = ['ridb', 'usfs', 'blm-area', 'blm-facility', 'osm'];
 const prefix = id => String(id).split(':')[0];
 const rank = id => { const at = PRECEDENCE.indexOf(prefix(id)); return at < 0 ? PRECEDENCE.length : at; };
@@ -23,10 +23,10 @@ const ownPoint = id => prefix(id) === 'blm-site';
 const sha256 = text => crypto.createHash('sha256').update(text).digest('hex');
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
-function meters(a, b) {
-  const r = Math.PI / 180, h = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2;
-  return 2 * 6371008.8 * Math.asin(Math.sqrt(h));
-}
+// 2.66.3 (WO-08 L1): the shared identity distance, radius and millimetre comparison from data-quality.js.
+const DQ = require('../data-quality.js');
+const meters = (a, b) => DQ.identityMeters(a, b);
+const within = (d, limit) => DQ.withinMeters(d, limit);
 
 // Rule test 1: case, the word "campground" and a ranger-district suffix are ignored. Nothing else is.
 function normalizedName(name) {
@@ -156,7 +156,7 @@ function buildLinks({sites, records, infra, reviewHolds = []}) {
     const facilities = new Set([...members(p.a), ...members(p.b)].filter(id => prefix(id) === 'ridb'));
     if (facilities.size > 1) reasons.push(`the two listings carry ${facilities.size} different Recreation.gov facilities: ${[...facilities].sort(byText).join(' ')}`);
     for (const [id, point] of [[p.usfsRecord, from], [p.ridbRecord, to]]) if (!point) reasons.push(`${id} has no coordinates of its own, so the distance guard cannot be applied`);
-    if (distance !== null && !(distance <= TIER1_MAX_METERS)) reasons.push(`the two records are ${Math.round(distance)} m apart, over the ${TIER1_MAX_METERS} m guard`);
+    if (distance !== null && !within(distance, TIER1_MAX_METERS)) reasons.push(`the two records are ${DQ.overLimitText(distance, TIER1_MAX_METERS, 0)} m apart, over the ${TIER1_MAX_METERS} m guard`);
     const [host, absorbed] = elect(p.a, p.b);
     const row = {tier: 1, basis: 'infra_cn', usfs_record: p.usfsRecord, ridb_record: p.ridbRecord,
       evidence: {infra_cn: p.cn, infra_site_name: p.infraSite.name, infra_site_type: p.infraSite.type, rec1stop_id: p.infraSite.rec1stop_id,
@@ -183,7 +183,7 @@ function buildLinks({sites, records, infra, reviewHolds = []}) {
     // The merged listing keeps the host's point and drops the member's. Beyond 500 m a person checks which point
     // serves visitors first: at Rattin and Crags the Forest Service point sat by the campsites and the
     // Recreation.gov point more than a kilometre away.
-    if (distance !== null && Math.round(distance * 1000) / 1000 > AUTOMATIC_MAX_METERS) waits.push(`the Forest Service point is ${distance.toFixed(1)} m from the Recreation.gov point, over the ${AUTOMATIC_MAX_METERS} m limit, and merging would drop it`);
+    if (distance !== null && !within(distance, AUTOMATIC_MAX_METERS)) waits.push(`the Forest Service point is ${DQ.overLimitText(distance, AUTOMATIC_MAX_METERS)} m from the Recreation.gov point, over the ${AUTOMATIC_MAX_METERS} m limit, and merging would drop it`);
     // The merged listing keeps the host's point. When another listing sits on exactly that point (two group
     // campgrounds published at one Recreation.gov coordinate), merging would send both to the same place and
     // drop the Forest Service's distinct points. A person decides those.
@@ -219,7 +219,7 @@ function buildLinks({sites, records, infra, reviewHolds = []}) {
     named.get(name).push(site);
   }
   for (const group of named.values()) for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) {
-    if (meters(group[i], group[j]) <= TIER2_MAX_METERS) propose(group[i], group[j], 'same_name_within_1km');
+    if (within(meters(group[i], group[j]), TIER2_MAX_METERS)) propose(group[i], group[j], 'same_name_within_1km');
   }
   for (const site of listings) for (const id of members(site)) {
     if (prefix(id) !== 'osm') continue;
@@ -237,13 +237,13 @@ function buildLinks({sites, records, infra, reviewHolds = []}) {
     const classesA = new Set(agencyA.map(r => r.agency)), classesB = new Set(agencyB.map(r => r.agency));
     const conflict = classesA.size > 1 || classesB.size > 1 || (classesA.size && classesB.size && ![...classesA].some(c => classesB.has(c)));
     const partnerIds = new Set([first.id, second.id, tier1Partner.get(first.id), tier1Partner.get(second.id)].filter(Boolean));
-    const third = sameName ? named.get(name).filter(site => !partnerIds.has(site.id) && (meters(site, first) <= THIRD_PARTY_METERS || meters(site, second) <= THIRD_PARTY_METERS)).map(site => site.id).sort(byText) : [];
+    const third = sameName ? named.get(name).filter(site => !partnerIds.has(site.id) && (within(meters(site, first), THIRD_PARTY_METERS) || within(meters(site, second), THIRD_PARTY_METERS))).map(site => site.id).sort(byText) : [];
     const typeA = first.m?.t, typeB = second.m?.t, feeA = first.m?.f, feeB = second.m?.f;
     const typeConflict = !!typeA && !!typeB && typeA !== 'unknown' && typeB !== 'unknown' && typeA !== typeB;
     const feeConflict = ['free', 'paid'].includes(feeA) && ['free', 'paid'].includes(feeB) && feeA !== feeB;
     const failed = [];
     if (!sameName) failed.push('1 names differ');
-    if (!(distance <= TIER2_MAX_METERS)) failed.push(`2 ${Math.round(distance)} m apart`);
+    if (!within(distance, TIER2_MAX_METERS)) failed.push(`2 ${DQ.overLimitText(distance, TIER2_MAX_METERS, 0)} m apart`);
     if (conflict) failed.push('3 the records name different agencies or operators');
     if (third.length) failed.push(`4 another listing with this name within 5 km: ${third.join(' ')}`);
     if (typeConflict) failed.push(`5 type ${typeA} against ${typeB}`);

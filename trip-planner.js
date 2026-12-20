@@ -205,25 +205,35 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
   const MAX_ROUTE_STOPS=25;
   const pointsKey=points=>points.map(pt).join(';');
   // A road route is valid for these stops, at these points, with this driving eligibility.
-  const routeKey=()=>{const sites=st.stops.map(getSite).filter(Boolean);return pointsKey(sites.map(latLng))+'|'+sites.map(site=>drivable(site)?'d':'x').join('');};
+  const keyOf=sites=>pointsKey(sites.map(latLng))+'|'+sites.map(site=>drivable(site)?'d':'x').join('');
+  // The stops and their points alone. Drivability is left out so the ledger's arrival does not count as a trip change.
+  const stopShape=()=>JSON.stringify(st.stops.map(stop=>{const site=getSite(stop);return [stop.id,valid(site)?site.geometry.coordinates.slice(0,2):null];}));
+  const routeKey=()=>keyOf(st.stops.map(getSite).filter(Boolean));
   const fmtTime=s=>{const m=Math.round(s/60),h=Math.floor(m/60);return h?t("{0} hr {1} min", {"0":(h),"1":(m%60)}):`${m} min`;};
   async function fetchDrive(){
-    const sites=st.stops.map(getSite),points=sites.filter(Boolean).map(latLng);
-    if(points.length<2){notify(t("Save at least two stops to calculate a road route."));return;}
-    if(sites.some(s=>!s)){notify(t("An older stop has no coordinates. Resolve or remove it before routing."));return;}
-    if(points.length>MAX_ROUTE_STOPS){notify(t("Road routing covers up to {count} stops. Split this into shorter trips.", {count:MAX_ROUTE_STOPS}));return;}
+    const first=st.stops.map(getSite),firstPoints=first.filter(Boolean).map(latLng);
+    if(firstPoints.length<2){notify(t("Save at least two stops to calculate a road route."));return;}
+    if(first.some(s=>!s)){notify(t("An older stop has no coordinates. Resolve or remove it before routing."));return;}
+    if(firstPoints.length>MAX_ROUTE_STOPS){notify(t("Road routing covers up to {count} stops. Split this into shorter trips.", {count:MAX_ROUTE_STOPS}));return;}
     // No coordinates of a stop reached by river or on foot are sent to the road router, fresh or from the saved cache.
+    // 2.66.3 (WO-08 M1): the trip's revision is taken before waiting for the destination ledger. A trip that changed
+    // during the wait is not routed. Key, points and places then all come from one snapshot taken after the check.
+    const revision=stopShape();
     if(!window.DataQuality?.destinationGeneration?.())await window.KampTrailData?.ensureDestinations?.();
+    if(stopShape()!==revision){info(t("Your stops changed while routing. Calculate the updated trip."));render();return;}
     const blocked=notDrivable();
     if(blocked.length){const message=blockedText(blocked);notify(message);st.el.querySelector('#kt-trip-route-status').textContent=message;return;}
+    const snapshot=Object.freeze(st.stops.map(getSite));
+    if(snapshot.length<2||snapshot.some(s=>!s))return;
+    const points=snapshot.map(latLng),places=snapshot.slice();
     backupPrompt(true);
     if(st.driveBusy)return;st.driveBusy=true;
-    const btn=st.el.querySelector('#kt-trip-drive');btn.disabled=true;btn.textContent=t("Calculating road route…");const requestedKey=routeKey(),refresh=!!currentDrive();
+    const btn=st.el.querySelector('#kt-trip-drive');btn.disabled=true;btn.textContent=t("Calculating road route…");const requestedKey=keyOf(snapshot),refresh=!!currentDrive();
     try{
       // The trip can change while the saved-route lookup or the router is answering. A request that no longer
       // matches the trip sends nothing, saves nothing and changes nothing on screen.
       // 2.62.0: the router checks every stop again (origin, stops between, end) before anything is sent or read.
-      const route=await KampTrailRoutes.calculate(points.map(([lat,lng])=>[lng,lat]),{refresh,valid:()=>requestedKey===routeKey(),places:st.stops.map(getSite).filter(Boolean)});
+      const route=await KampTrailRoutes.calculate(points.map(([lat,lng])=>[lng,lat]),{refresh,valid:()=>stopShape()===revision&&requestedKey===routeKey(),places});
       if(requestedKey!==routeKey()){info(t("Your stops changed while routing. Calculate the updated trip."));return;}
       st.drive={legs:route.legs.map(l=>({s:l.duration,m:l.distance/1609.344})),s:route.duration,m:route.distance/1609.344,raw:route};st.driveKey=requestedKey;st.showRoute=true;
       window.dispatchEvent(new Event('kamptrail:routechanged'));
@@ -539,7 +549,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     if(codes.length)Promise.resolve(window.KampTrailData?.loadStates?.(codes)).then(()=>{if(captureMissingSnapshots())save();render();drawRoute();}).catch(()=>{});
   }
   window.KampTrailTrip={
-    version:'2.66.2',
+    version:'2.66.3',
     getRevision(){return syncRevision();},
     init(map) {
       if(st.el)return;

@@ -86,7 +86,7 @@
     return metric?t('{length} m',{length:Number((feet*0.3048).toFixed(3))}):t('{length} ft',{length:window.DataQuality.lengthFeetLabel(feet)});
   }
   window.KampTrailFilters={
-    version:'2.66.2',rigCriteria,rigLengthText,rigFitText,applyMyRig,applyMyRigButton,
+    version:'2.66.3',rigCriteria,rigLengthText,rigFitText,applyMyRig,applyMyRigButton,
     init(map){
       const p=document.createElement('dialog');p.id='kt-filter-panel';p.style.cssText='display:none;position:absolute;left:12px;width:300px;border-radius:10px;box-shadow:0 4px 20px #0003';
       p.setAttribute('aria-label',t("Campsite filters"));
