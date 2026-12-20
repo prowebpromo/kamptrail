@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.63.9', messages:{
+  global.KampTrailI18nFr = {version:'2.64.0', messages:{
   "Trip date": "Date du voyage",
   "Today": "Aujourd’hui",
   "Calendar for {zone}. Check availability and road conditions before traveling.": "Calendrier de la zone {zone}. Vérifiez les disponibilités et l’état des routes avant de partir.",

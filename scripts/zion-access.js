@@ -1,5 +1,6 @@
+(function () {
 'use strict';
-// Draft-only preflight. No routing service or release import. See docs/hikes/candidates/zion.md.
+// Zion access and planner policy. See docs/hikes/candidates/zion.md.
 // A rule can forbid a request. Clearing one limit never authorizes a trip.
 const directions = new Map([
   ['parus', 'Pa\'rus Trail: use Zion Canyon Visitor Center parking, then walk to the trail at stop 1. Use the underpass, never walk on Canyon Junction Bridge.'],
@@ -107,4 +108,73 @@ function review(trip = {}) {
   if (issues.includes('lodge_designated_oversize_spaces_only')) guidance += ' Over 19 ft: designated Lodge spaces only. Do not drive beyond the Lodge.';
   return {guidance, issues, campJunction, arrival, season, routable: false, point: null};
 }
-module.exports = {dimensions, approach, seasonal, review};
+
+// The catalog is bundled with the rules so every view reads the same revision.
+const highway = 'Zion-Mt. Carmel Highway and tunnel, Canyon Junction to East Entrance: maximum single 35 ft 9 in, combined 50 ft, hitch to rear axle 26 ft, width 7 ft 10 in, height 11 ft 4 in, weight 50,000 lb. Include attachments. South Entrance campground access via Springdale does not authorize a highway crossing.';
+const warning = 'Site fit and road status UNKNOWN. Reservations required. No RV route verified. ' + highway;
+const records = [
+  ['watchman','ridb:232445','Watchman Campground',184,93,76,'Year-round campground. A001 role UNKNOWN, excluded. C/D and F exclude 19 ft or longer. E is tent-only.'],
+  ['south','ridb:272266','South Campground',124,104,83,'No hookups. 2027 season UNKNOWN.']
+].map(([key,id,name,total,count,screened,note]) => ({key,id,name,point:entrances.get(key),
+  description:total+' public site labels. Fifth-wheel screening: '+count+' positive length records, '+screened+' at 35 ft after initial checks. These counts do not confirm fit or availability. '+note,
+  url:'https://www.recreation.gov/camping/campgrounds/'+id.split(':')[1]}));
+const trails = [
+  ['parus',"Pa'rus Trail",'3.5 mi listed in the park guide. Confirm turnaround distance.','https://www.nps.gov/thingstodo/hike-pa-rus-trail.htm'],
+  ['watchman','Watchman Trail','3.3 mi round trip','https://www.nps.gov/zion/planyourvisit/conditions.htm'],
+  ['grotto','Grotto Trail','1 mi round trip','https://www.nps.gov/thingstodo/hike-grotto-trail.htm'],
+  ['riverside','Riverside Walk','2.2 mi round trip','https://www.nps.gov/places/temple-of-sinawava.htm'],
+  ['canyon-overlook','Canyon Overlook','1 mi round trip','https://www.nps.gov/zion/planyourvisit/zion-canyon-trail-descriptions.htm']
+].map(([key,name,text,url])=>({key,name,id:'zion:'+key,region:'zion',distance:{text},url}));
+const sources = [
+  ['Highway limits','https://www.nps.gov/zion/planyourvisit/large-vehicles.htm'],
+  ['Parking rules','https://www.nps.gov/zion/learn/management/superintendents-compendium.htm'],
+  ['Shuttle schedule','https://www.nps.gov/zion/planyourvisit/zion-canyon-shuttle-system.htm'],
+  ['Trail guide','https://www.nps.gov/zion/planyourvisit/upload/26-27-FallWinter-InfoGuide-alt.pdf']
+];
+const catalog = {revision:'zion-20261220-r1',records,trails,sources,visitorAisle,northLot:null,verified:'2026-12-20',inventoryReviewed:'2026-12-19',
+  area:{name:'Zion National Park, UT',timezone:'America/Denver'},warning,
+  guidance:Object.fromEntries(directions)};
+function listing(p) {
+  return records.find(c=>p?.id===c.id || (Array.isArray(p?.legacy_ids) && p.legacy_ids.includes(c.id)));
+}
+function caution(p) {
+  const c=listing(p);
+  return c ? c.description+' '+warning : '';
+}
+function annotate(el,p) {
+  const text=caution(p);
+  if (!text) return;
+  const node=el.ownerDocument.createElement('p');
+  node.className='kt-stay-warn';
+  node.textContent=text;
+  el.append(node);
+}
+function compare(camps,hikes,day,date) {
+  // A pickup length is not the measured combination length. Never add nominal lengths.
+  const dayVehicle={towing:day.towing,lengthIn:day.lengthFt ? day.lengthFt*12 : null};
+  const passenger=['pickup','car'].includes(day.kind) && day.towing===false;
+  const cells=camps.map(c=>hikes.map(h=>{
+    const r=review({camp:c.key,hike:h.key,date,dayVehicle});
+    let text=r.guidance;
+    if (h.key==='canyon-overlook') text+=' North entrance UNKNOWN. '+highway;
+    if (r.issues.includes('private_access_unverified')) text+=' Shuttle not scheduled. Private road access UNKNOWN.';
+    if (h.key==='riverside') text+=' Over 19 ft beyond Zion Lodge blocked even outside shuttle season without authorization.';
+    if (day.towing) text+=' Towing: measured combination UNKNOWN. No private route.';
+    if (r.issues.includes('day_length_unknown')) text+=' Vehicle length UNKNOWN.';
+    if (h.key==='parus' && !passenger) text+=' Regular parking limited here to qualifying cars and pickups.';
+    if (h.key==='parus' && !r.arrival.junction) text+=' Oversize parking entrance UNKNOWN.';
+    if (c.key==='south') text+=r.season.south==='closed'?' South Campground closed.':' South season UNKNOWN.';
+    // A local passenger estimate starts at the public fork, never at a site.
+    // It says nothing about getting a rig to camp or walking from a campsite.
+    const drive=c.id===records[0].id && c.key==='watchman' && h.id==='zion:parus' &&
+      h.key==='parus' && passenger && !!r.arrival.junction && c.point===entrances.get('watchman') &&
+      typeof date==='string' && /^\d{4}-\d\d-\d\d$/.test(date) && Number.isFinite(Date.parse(date)) &&
+      new Date(date).toISOString().startsWith(date);
+    return {text,arrivalId:drive?'zion:visitor':null,status:drive?'drive':'blocked'};
+  }));
+  return {cells,batches:camps.map((c,i)=>({campground:c.id,arrivals:cells[i].some(x=>x.arrivalId)?['zion:visitor']:[]}))};
+}
+const api={version:'2.64.0',dimensions,approach,seasonal,review,catalog,listing,caution,annotate,compare};
+if (typeof module!=='undefined' && module.exports) module.exports=api;
+else window.KampTrailZion=api;
+})();
