@@ -448,7 +448,7 @@
         const check = button(t('Check drive time'), () => checkDrives([camp]), 'kt-trail-area-drive-check');
         check.hidden = true;
         driveRows.set(camp.id, {camp, drive, check});
-        if (Array.isArray(camp.access) && global.DataQuality.drivable(campFeature(camp).properties)) item.append(element('span', 'kt-trail-area-fit', t('BLM names four-wheel drive for this site. Open the listing for BLM’s wording.')));
+        if (Array.isArray(camp.access) && global.DataQuality.drivable(campFeature(camp).properties,campFeature(camp).geometry.coordinates)) item.append(element('span', 'kt-trail-area-fit', t('BLM names four-wheel drive for this site. Open the listing for BLM’s wording.')));
         item.append(check, drive);
         camps.append(item);
       }

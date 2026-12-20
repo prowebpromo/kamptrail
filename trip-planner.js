@@ -94,7 +94,7 @@
   }
   function directions(site) { return routing(site).href; }
   // Saved stops a driving route may not include: the listing's own record describes arrival by river or on foot.
-  const drivable=site=>window.DataQuality?.drivable?window.DataQuality.drivable(site.properties):true;
+  const drivable=site=>window.DataQuality?.drivable?window.DataQuality.drivable(site.properties,site.geometry?.coordinates):true;
   const notDrivable=()=>st.stops.map(getSite).filter(Boolean).filter(site=>!drivable(site));
   const blmBlockedText=sites=>t("No driving route was made. BLM describes arrival by river or on foot at: {names}. Your saved stops are unchanged. For a driving route, use a road-access point you have verified, such as a boat launch or trailhead, in place of that stop.", {names:sites.map(nameOf).join(', ')});
   // 2.62.0: say why each stop is not routed. BLM wording keeps its own sentence.
@@ -539,7 +539,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     if(codes.length)Promise.resolve(window.KampTrailData?.loadStates?.(codes)).then(()=>{if(captureMissingSnapshots())save();render();drawRoute();}).catch(()=>{});
   }
   window.KampTrailTrip={
-    version:'2.66.0',
+    version:'2.66.1',
     getRevision(){return syncRevision();},
     init(map) {
       if(st.el)return;
