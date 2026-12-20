@@ -7,37 +7,82 @@ permissions:
 jobs:
   evidence:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 22
     steps:
-      - name: Compare agency geometries and inventory
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Verify release and both browser profiles without cache
         run: |
-          python - <<'PY'
-          import requests,collections
-          for i in [32,30]:
-            try:
-              u=f'https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/{i}/query'
-              r=requests.get(u,params=dict(geometry='-107.182,38.463,-107.155,38.481',geometryType='esriGeometryEnvelope',inSR=4326,outSR=4326,outFields='*',f='json'),timeout=35)
-              a=r.json()['features']
-              for f in a:
-                p=f['geometry']['paths'][0];b=f['attributes']
-                print('RD',i,b.get('objectid'),b.get('name'),[round(x,7) for x in p[0]],[round(x,7) for x in p[-1]])
-              
-            except Exception as e:print('GIS',i,r.status_code,str(e))
-          try:
-            a=requests.get('https://api.openstreetmap.org/api/0.6/map.json?bbox=-107.174,38.464,-107.162,38.471',headers={'User-Agent':'KampTrail Map Review https://kamptrail.com/'},timeout=25)
-            print('OSMHTTP',a.status_code)
-            data=a.json()['elements']
-            ns={n['id']:[n['lat'],n['lon']] for n in data if n['type']=='node'}
-            for w in data:
-              if w['type']=='way' and w.get('tags',{}).get('highway') in ['service','unclassified','primary','secondary','tertiary','trunk','residential']:
-                print('OSM',w['id'],w['tags'].get('name'),w['tags'].get('oneway'),ns[w['nodes'][0]],ns[w['nodes'][-1]])
-          except Exception as e:print('OSMERR',e)
-          for k in [234053,234054]:
-            for url in [f'https://www.recreation.gov/api/camps/campgrounds/{k}/campsites',f'https://www.recreation.gov/api/camps/campgrounds/{k}']:
-              try:
-                r=requests.get(url,timeout=15)
-                print('AGENCY',k,r.status_code,r.text[:90])
-                a=r.json()
-                if isinstance(a,dict):print('FIELDS',list(a)[:35])
-              except Exception as e:print('ERR',e)
-          PY
+          node <<'JS'
+          const {chromium,webkit,devices,expect}=require('@playwright/test'),assert=require('node:assert/strict');
+          const host='https://kamptrail.com/', commit='3eec704f20b783a7f425a997321cc142d9cfff3c';
+          const slugs=['landscape-arch','delicate-arch','windows','double-arch','turret-arch'];
+          async function read(path){
+            const r=await fetch(host+path,{headers:{'Cache-Control':'no-cache'},redirect:'manual'});
+            assert.equal(r.status,200,path);
+            return r.text()
+          }
+          async function check(engine,device){
+            const browser=await engine.launch();
+            try{
+              const ctx=await browser.newContext({...devices[device],serviceWorkers:'block',extraHTTPHeaders:{'Cache-Control':'no-cache','Pragma':'no-cache'}});
+              const p=await ctx.newPage(), errors=[],routes=[];
+              p.on('console',m=>{if(m.type()==='error')errors.push([m.text(),m.location().url.split('?')[0]])});
+              p.on('pageerror',err=>errors.push(err.message));
+              p.on('request',r=>{if(/\/api\/(drive-times|route)\.php/.test(r.url()))routes.push(r.url())});
+              await ctx.route('**/*',r=>r.continue());
+              await p.goto(host,{waitUntil:'domcontentloaded'});
+              let r=await p.reload({waitUntil:'load',timeout:60000});
+              await expect(p.locator('#kt-stay-open')).toBeVisible({timeout:30000});
+              await p.waitForTimeout(2500);
+              console.log('REFRESH',device,r.status(),errors);
+              assert.equal(r.status(),200);
+              if(device==='Desktop Chrome'){
+                const xml=await read('sitemap.xml');
+                for(const s of ['',...slugs]){
+                  const path='hikes/moab'+(s?'-'+s:'')+'.html',url=host+path;
+                  assert(xml.includes('<loc>'+url+'</loc>'));
+                  const res=await p.goto(url,{waitUntil:'domcontentloaded'});
+                  assert.equal(res.status(),200);assert.equal(p.url(),url);
+                  assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),url);
+                  const g=JSON.parse(await p.locator('script[type="application/ld+json"]').textContent())['@graph'];
+                  assert(g.length>=3&&g.every(n=>n.dateModified==='2026-12-20'));
+                  assert(g[0].mainEntity[0].acceptedAnswer.text);
+                  assert(await p.locator('a[href*="nps.gov"]').count()>0);
+                  await p.locator('a[href^="/#stay="]').click();
+                  await expect(p.locator('#kt-stay-hikes input:checked')).toHaveCount(s?1:5,{timeout:30000});
+                  assert.deepEqual((await p.locator('#kt-stay-hikes input:checked').evaluateAll(ns=>ns.map(n=>n.value))).sort(),(s?[s]:slugs).map(k=>'moab:'+k).sort());
+                  console.log('GUIDE PASS',path,'200 canonical sitemap dates FAQ citations planner');
+                }
+              }
+              const fields=[1,'moab','fifth_wheel',35,[],'pickup',18,0,'ridb:234059','osm:way:489316432',slugs.map(x=>'moab:'+x),'2027-07-15'];
+              await p.goto(host+'?plan-date=2027-07-15#stay='+Buffer.from(JSON.stringify(fields)).toString('base64url'),{waitUntil:'domcontentloaded'});
+              const d=p.locator('#kt-stay');
+              await expect(d.locator('[data-status=blocked]')).toHaveCount(10,{timeout:30000});
+              for(const t of ['Fifth-wheel fit UNKNOWN','20 individual sites','19','signage UNKNOWN','Oversized space counts do not confirm fit','2027 shuttle and timed entry UNKNOWN','entrance station or visitor center','15–20 min','40–45 min','Campground drive times UNKNOWN','10 oversized','4 oversized','28 oversized'])await expect(d).toContainText(t);
+              assert.equal(await d.locator('#kt-stay-trip-date').inputValue(),'2027-07-15');
+              assert.equal(await d.locator('.kt-stay-cell').filter({hasText:/\d+ min/}).count(),0);
+              console.log('SAFEGUARDS',device,'10 blocked, route calls',routes.length,'errors',errors);
+              assert.deepEqual(routes,[]);assert.deepEqual(errors,[]);
+            }finally{await browser.close()}
+          }
+          (async()=>{
+            const prev=await fetch('https://preview.kamptrail.com/',{redirect:'manual'});
+            console.log('PREVIEW',prev.status,prev.headers.get('x-robots-tag'));
+            assert.equal(prev.status,401);assert.match(prev.headers.get('x-robots-tag'),/noindex, nofollow/);
+            let release;
+            for(let i=0;i<64;i++){
+              release=JSON.parse(await read('release.json?verify='+Date.now()));
+              if(release.source_commit===commit)break;
+              await new Promise(resolve=>setTimeout(resolve,15000));
+            }
+            console.log('LIVE',release);
+            assert.equal(release.source_commit,commit);assert.equal(release.version,'2.65.0');assert.equal(release.cache,'kt-v129');assert.equal(release.shell,'1fcfc5429916');
+            const sw=await read('service-worker.js');
+            assert(sw.includes(release.shell)&&sw.includes(release.cache));
+            for(const pair of [[chromium,'Desktop Chrome'],[webkit,'iPhone 14']])try{await check(...pair)}catch(e){console.error(e);process.exitCode=1}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
