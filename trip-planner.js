@@ -319,6 +319,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
       else if(coords&&index>0){const prev=getSite(st.stops[index-1]);if(prev)text+=t(" · {0} mi from stop {1} (straight-line)", {"0":(Math.round(miles(latLng(prev),latLng(site))).toLocaleString(window.KampTrailI18n?.locale() || 'en-US')),"1":(index)});}
       const n=nights(stop.arrive,stop.depart);if(n)text+=` · ${n} ${t(n===1?'night':'nights')}`;
       detail.textContent=text;
+      if(site) window.KampTrailZion?.annotate(card,site.properties);
       const actions=document.createElement('div');actions.className='kt-saved-actions';
       if(site) {
         const view=button(t("View on map"),()=>viewStop(stop));view.classList.add('kt-trip-zoom');
@@ -528,7 +529,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     if(codes.length)Promise.resolve(window.KampTrailData?.loadStates?.(codes)).then(()=>{if(captureMissingSnapshots())save();render();drawRoute();}).catch(()=>{});
   }
   window.KampTrailTrip={
-    version:'2.63.9',
+    version:'2.64.0',
     getRevision(){return syncRevision();},
     init(map) {
       if(st.el)return;
