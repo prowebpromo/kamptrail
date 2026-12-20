@@ -82,7 +82,7 @@ Each contract has three parts:
 - **Credit:** awarded for the working, verified feature only. Restored access alone earns nothing.
 - **Status:** live in 2.49.0 for New York and Rhode Island, with desktop, mobile-emulation and saved-session upgrade evidence in [the production check](evidence/2026-11-20-live-2.49.0.json).
 
-### R2. Cell-signal filter (could, 0.5, partial)
+### R2. Cell-signal filter (could, 0.5, yes since 2.30.0; partial at the October 31 baseline)
 
 - **Source:** filter on per-carrier signal taken from reviews.
 - **Adaptation:** dated visitor reports. No modeled coverage.
@@ -111,7 +111,7 @@ Each contract has three parts:
 - **Owner step:** account registration, if it needs the owner. All other preparation is done first. Tokens never appear in code, logs or chat.
 - **References:** https://docs.opencellid.org/docs/attribution and https://docs.opencellid.org/docs/help/troubleshooting.
 
-### R4. Road-difficulty filter (could, 0.5, partial)
+### R4. Road-difficulty filter (could, 0.5, yes since 2.30.0; partial at the October 31 baseline)
 
 - **Source:** review-derived road difficulty on a 1–5 scale, filtered by maximum.
 - **Adaptation:** the 3-level visitor approach-road scale (easy, moderate, difficult).

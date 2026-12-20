@@ -156,6 +156,46 @@ class HostingerPublishGuardTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('older than the published release', result.stderr)
 
+    def replace_live_release_json(self, content):
+        """Commit a changed (or removed, for None) release.json on top of the live release branch."""
+        clone = Path(self.temp.name) / 'tamper'
+        if not clone.exists():
+            self.git('clone', '-q', str(self.remote), str(clone), cwd=Path(self.temp.name))
+            self.git('config', 'user.name', 'Test', cwd=clone)
+            self.git('config', 'user.email', 'test@example.com', cwd=clone)
+        self.git('fetch', '-q', 'origin', 'hostinger', cwd=clone)
+        self.git('checkout', '-q', '-B', 'hostinger', 'FETCH_HEAD', cwd=clone)
+        target = clone / 'release.json'
+        if content is None:
+            target.unlink()
+        else:
+            target.write_text(content)
+        self.git('add', '--all', cwd=clone)
+        self.git('commit', '-q', '-m', 'tampered release record', cwd=clone)
+        self.git('push', '-q', 'origin', 'hostinger:refs/heads/hostinger', cwd=clone)
+        return self.git('rev-parse', 'refs/heads/hostinger', cwd=self.remote)
+
+    # 2.66.2 (WO-08 M12): an existing release with no identifiable source commit is never replaced.
+    def test_an_existing_release_without_a_full_source_commit_is_never_replaced(self):
+        old, _, new = self.commits
+        self.assertEqual(self.publish(old).returncode, 0)
+        cases = {'missing file': None, 'unreadable file': '{not json', 'missing field': json.dumps({'version': '1.0.0'}),
+                 'null field': json.dumps({'source_commit': None}), 'short sha': json.dumps({'source_commit': old[:12]}),
+                 'uppercase sha': json.dumps({'source_commit': old.upper()}), 'not a string': json.dumps({'source_commit': 12345}),
+                 'trailing text': json.dumps({'source_commit': old + 'x'})}
+        for label, content in cases.items():
+            live = self.replace_live_release_json(content)
+            for flags in ((), ('--dry-run',)):
+                result = self.publish(new, *flags)
+                self.assertNotEqual(result.returncode, 0, label)
+                self.assertIn('publication stopped', result.stderr, label)
+                self.assertNotIn('Dry run: would publish', result.stdout, label)
+                self.assertEqual(self.git('rev-parse', 'refs/heads/hostinger', cwd=self.remote), live, label)
+        # A valid record again lets the descendant publish.
+        self.replace_live_release_json(json.dumps({'source_commit': old, 'version': '1.0.0'}))
+        self.assertEqual(self.publish(new).returncode, 0)
+        self.assertEqual(self.live_source(), new)
+
     def test_only_the_validated_commit_is_published(self):
         old, _, new = self.commits
         result = self.publish(new, '--expect-source', old)

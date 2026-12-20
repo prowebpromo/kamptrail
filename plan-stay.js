@@ -5,7 +5,7 @@
    to another device as a link that holds only choices and measurements, never names, places visited or tokens. */
 (function (global) {
   'use strict';
-  const VERSION = '2.66.1', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
+  const VERSION = '2.66.2', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
   const doc = global.document;
   // Resolves once every script in the page has run (DOMContentLoaded), or at once if the page has fully loaded.
   const domReady = doc ? new Promise(r => { if (doc.readyState === 'complete') return r(); doc.addEventListener('DOMContentLoaded', r, {once: true}); global.addEventListener?.('load', r, {once: true}); }) : Promise.resolve();
@@ -61,6 +61,15 @@
       return clean({region: a[1], rig: {type: a[2], lengthFt: a[3], hookups: a[4]}, day: {kind: a[5], lengthFt: a[6], towing: a[7] === 1}, primary: a[8], backup: a[9], hikes: a[10], tripDate: a[11]});
     } catch { return null; }
   }
+  // One rechecked citation per superseded agency URL, used by the field sheet and the published hike guides alike.
+  // The USFS object ID can change: cite the rechecked site ID and exact name, with the date it was rechecked.
+  const CITATION_SWAPS = [{from: 'where=objectid%3D5070918&', to: 'where=site_id%3D%279310%27%20AND%20site_name%3D%27BAYVIEW%20TRAILHEAD%27&', retrieved: '2026-12-18'}];
+  function citation(url, retrieved) {
+    const swap = typeof url === 'string' && CITATION_SWAPS.find(x => url.includes(x.from));
+    return swap ? {url: url.replace(swap.from, swap.to), retrieved: swap.retrieved} : {url, retrieved};
+  }
+  // Only a match for the rig's own equipment can be a base or backup. "Lists the length for other equipment" never can.
+  const selectable = c => !!c && c.result?.state !== 'alternative';
   const criteria = plan => ({rigSize: plan.rig.type, rigLength: plan.rig.lengthFt || 0, hookups: plan.rig.hookups});
   const dayVehicle = plan => ({kind: plan.day.kind, lengthFt: plan.day.lengthFt, towing: plan.day.towing, combinedFt: null});
 
@@ -81,7 +90,7 @@
   }
 
   // ---- UI ----
-  let rawEvidence = null, checkedNote = '', linkedHash = '', inflight = new Set(), retryAt = 0, retryTimer = null, dialog = null, plan = null, data = null, index = null, details = null, camps = [], times = {}, generation = 0, opening = 0, requests = 0;
+  let rawEvidence = null, checkedNote = '', linkedHash = '', inflight = new Map(), retryAt = 0, retryTimer = null, dialog = null, plan = null, data = null, index = null, details = null, camps = [], times = {}, generation = 0, opening = 0, requests = 0;
   const $ = s => dialog.querySelector(s);
   const store = {get() { try { return JSON.parse(global.localStorage.getItem(KEY) || 'null'); } catch { return null; } },
     set(p) { try { global.localStorage.setItem(KEY, JSON.stringify({...clean(p), savedAt: new Date().toISOString()})); return true; } catch { return false; } }};
@@ -145,14 +154,20 @@
   const hikeList = () => Object.entries(data?.hikes || {}).filter(([, h]) => h.region === plan.region).map(([hid, h]) => ({id: hid, ...h}));
   const chosenHikes = () => plan.hikes.map(hid => data.hikes[hid]?.region === plan.region ? {id: hid, ...data.hikes[hid]} : null).filter(Boolean);
   const camp = cid => camps.find(c => c.id === cid);
+  // A restored or shared choice is checked again: one that is not selectable stays in the plan as a warning only.
+  const active = cid => { const c = camp(cid); return selectable(c) ? c : null; };
+  const bases = () => [plan.primary, plan.backup].filter(Boolean).map(active).filter(Boolean);
   // The plan date. Seasons are read on the area's own calendar (its published IANA zone), wherever the planner is.
   const zone = () => data?.regions?.[plan?.region]?.timezone;
   const today = () => String(global.KampTrailExcursions.dayOf(new Date(), zone())).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
   // Keep the displayed day stable through a midnight rollover while the dialog is open.
   const planDate = () => $('#kt-stay-trip-date').value;
-  function syncDate() {
+  // Date initialization is separate from the rig and vehicle controls. A chosen date is kept. Without one the picker
+  // shows the area's today, but a cleared or invalid date stays unresolved through profile and area changes until a
+  // valid date or Today is chosen.
+  function syncDate(initial = false) {
     const picker = $('#kt-stay-trip-date');
-    picker.value = plan.tripDate || today();
+    picker.value = plan.tripDate || (initial || validDate(picker.value) ? today() : '');
     $('#kt-stay-date-hint').textContent = t('Calendar for {zone}. Check availability and road conditions before traveling.', {zone: zone()});
   }
   function changeDate() {
@@ -162,7 +177,7 @@
     $('.kt-stay-copybox').hidden = true;
     retryControl(null);
     times = {};
-    inflight = new Set();
+    inflight = new Map();
     if (validDate(date)) plan.tripDate = date;
     else delete plan.tripDate;
     // A URL override seeds the picker. Never let an old override supersede a subsequent edit on reload.
@@ -220,7 +235,7 @@
       else if (act === 'weather') loadWeather(b);
       else if (act === 'save') save();
       else if (act === 'print') {
-        if (!camp(plan.primary) || !chosenHikes().length) status(t('Choose a base campground and at least one hike.'));
+        if (!active(plan.primary) || !chosenHikes().length) status(t('Choose a base campground and at least one hike.'));
         else global.print();
       }
       else if (act === 'share') share();
@@ -236,7 +251,8 @@
     // The day vehicle never touches the campground choice or the hikes.
     $('#kt-stay-day-kind').onchange = $('#kt-stay-day-length').oninput = $('#kt-stay-day-towing').onchange = () => { readDay(); compare(); };
     $('#kt-stay-trip-date').oninput = changeDate;
-    $('#kt-stay-region').onchange = () => { plan.region = $('#kt-stay-region').value; if (regional()) readDay(); plan.primary = plan.backup = ''; plan.hikes = []; syncDate(); refreshCamps(); renderHikes(); };
+    // The link's evidence note names one area's revision, so it ends when the area changes.
+    $('#kt-stay-region').onchange = () => { plan.region = $('#kt-stay-region').value; checkedNote = ''; $('#kt-stay-origin').textContent = ''; if (regional()) readDay(); plan.primary = plan.backup = ''; plan.hikes = []; syncDate(); refreshCamps(); renderHikes(); };
   }
   function fromProfile() {
     const f = global.KampTrailFilters?.getFilters?.() || {}, c = global.DataQuality.rigCriteria(f);
@@ -252,7 +268,6 @@
     $('#kt-stay-region').innerHTML = regions.map(([rid, r]) => `<option value="${esc(rid)}">${esc(r.name)}</option>`).join('');
     if (!data.regions[plan.region]) plan.region = regions[0]?.[0] || '';
     $('#kt-stay-region').value = plan.region;
-    syncDate();
   }
   function readRig() { plan.rig = clean({...plan, rig: {type: $('#kt-stay-rig-type').value, lengthFt: $('#kt-stay-rig-length').value, hookups: [...dialog.querySelectorAll('[name="kt-stay-hookup"]:checked')].map(n => n.value)}}).rig; }
   function readDay() { plan.day = clean({...plan, day: {kind: $('#kt-stay-day-kind').value, lengthFt: $('#kt-stay-day-length').value, towing: $('#kt-stay-day-towing').checked}}).day; }
@@ -283,33 +298,37 @@
     const card = c => `<article class="kt-stay-camp${c.id === plan.primary ? ' is-primary' : ''}${c.id === plan.backup ? ' is-backup' : ''}" data-camp="${esc(c.id)}"${['fits', 'caveat'].includes(c.result.state) ? '' : ' data-extra'}>
         <h4>${esc(c.name)}</h4><p class="kt-fine">${esc(t('{n} mi from the area center', {n: c.miles}))}</p><p>${esc(c.text)}</p>${seasonNote(c.id)}${weatherButton(c.feature.geometry?.coordinates?.slice().reverse())}
         ${c.approach.map(a => `<p class="kt-stay-warn"><strong>${esc(t('Road access limits:'))}</strong> ${esc(t('“{text}”', {text: a.text}))} <span class="kt-fine">(${esc(t(a.source))})</span></p>`).join('')}
-        <div class="kt-stay-row"><button type="button" class="btn" data-act="primary" data-id="${esc(c.id)}" aria-pressed="${c.id === plan.primary}">${esc(c.id === plan.primary ? t('Base ✓') : t('Make base'))}</button>
-        <button type="button" class="btn" data-act="backup" data-id="${esc(c.id)}" aria-pressed="${c.id === plan.backup}">${esc(c.id === plan.backup ? t('Backup ✓') : t('Make backup'))}</button></div></article>`;
+        <div class="kt-stay-row"><button type="button" class="btn" data-act="primary" data-id="${esc(c.id)}" aria-pressed="${c.id === plan.primary}"${selectable(c) || c.id === plan.primary ? '' : ' disabled'}>${esc(c.id === plan.primary ? t('Base ✓') : t('Make base'))}</button>
+        <button type="button" class="btn" data-act="backup" data-id="${esc(c.id)}" aria-pressed="${c.id === plan.backup}"${selectable(c) || c.id === plan.backup ? '' : ' disabled'}>${esc(c.id === plan.backup ? t('Backup ✓') : t('Make backup'))}</button></div></article>`;
     box.innerHTML = `<p>${esc(documented.length ? t(documented.length === 1 ? '{n} campground lists sites for your rig within {r} mi.' : '{n} campgrounds list sites for your rig within {r} mi.', {n: documented.length, r: region.radius_mi}) : t('No campground within {r} mi lists sites for your rig. The area is not widened.', {r: region.radius_mi}))}</p>`
       + camps.map(card).join('') + (rest ? `<button type="button" class="kt-linkbtn" data-act="more-camps">${esc(t('Show {n} more without a documented match', {n: rest}))}</button>` : '');
     // A saved choice that no longer has a documented match stays chosen and says so.
     for (const role of ['primary', 'backup']) if (plan[role] && !camp(plan[role])) $('#kt-stay-camps').insertAdjacentHTML('afterbegin', `<p class="kt-stay-warn">${esc(t(role === 'primary' ? 'Your saved base campground is not in this area any more.' : 'Your saved backup campground is not in this area any more.'))}</p>`);
+    // A choice that lists your length only for other equipment stays chosen as a warning and is left out of every comparison.
+    for (const role of ['primary', 'backup']) if (plan[role] && camp(plan[role]) && !active(plan[role])) $('#kt-stay-camps').insertAdjacentHTML('afterbegin', `<p class="kt-stay-warn" data-inactive="${role}">${esc(t(role === 'primary' ? 'Your base campground lists your length only for other equipment. It is not compared until you choose a campground that lists your rig.' : 'Your backup campground lists your length only for other equipment. It is not compared until you choose a campground that lists your rig.'))}</p>`);
     compare();
   }
   // A campground's own published season and dated closures, kept apart from campsite fit.
   // Snapshot choices only at print time. Never persist the packet or request fresh routes.
   function fieldSheet() {
-    if (!dialog?.open || !data || !hasDate() || !camp(plan.primary) || !chosenHikes().length) return '';
-    const bases = [camp(plan.primary), camp(plan.backup)].filter(Boolean), hikes = chosenHikes();
+    if (!dialog?.open || !data || !hasDate() || !active(plan.primary) || !chosenHikes().length) return '';
+    const hikes = chosenHikes(), bases = [active(plan.primary), active(plan.backup)].filter(Boolean);
     if (regional()) return regionalSheet(bases,hikes);
     const engine = global.KampTrailExcursions, date = planDate(), timeZone = zone();
     const grid = engine.compare({campgrounds: bases, hikes, arrivals: data.arrivals,
       vehicle: dayVehicle(plan), date, timeZone, campgroundSeasons: data.campgrounds});
     const day = String(engine.dayOf(date, timeZone)).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
+    // Dated conditions print whatever the campground's status, so a closed base never hides a lot closure or its exception.
+    const dated = list => (list || []).map(x => `<p>${esc(x.from ? 'From ' + x.from + ': ' : '')}${esc(x.text)}</p>`).join('');
     const coords = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)
       ? p.map(n => n.toFixed(5)).join(', ') : 'UNKNOWN';
     const sources = records => {
       const citations = new Map();
       for (const e of records.flatMap(r => r?.evidence || [])) {
-        const url = e.url?.replace('objectid%3D5070918', 'site_id%3D%279310%27%20AND%20site_name%3D%27BAYVIEW%20TRAILHEAD%27');
+        const {url, retrieved} = citation(e.url, e.retrieved);
         if (!/^https:\/\/[a-z0-9.-]+\.gov\//i.test(url)) continue;
         if (!citations.has(url)) citations.set(url, new Set());
-        citations.get(url).add(e.retrieved || 'UNKNOWN');
+        citations.get(url).add(retrieved || 'UNKNOWN');
       }
       return [...citations].map(([url, dates]) =>
         `<a href="${esc(url)}">Retrieved ${esc([...dates].sort().join(', '))} · ${esc(url)}</a>`).join('');
@@ -319,6 +338,7 @@
       return `<section><h2>${esc(t(i ? 'Backup' : 'Base'))} · ${esc(c.name)}</h2>
         <p>${coords(point && [point[1], point[0]])} · ${esc(c.text)}</p>
         ${seasonNote(c.id) || '<p>Season UNKNOWN</p>'}
+        ${dated(rec?.conditions)}
         ${c.approach.map(a => `<p>${esc(a.text)}</p>`).join('')}
         ${sources([...(rec?.schedule || []), ...(rec?.conditions || [])])}</section>`;
     }).join('');
@@ -337,7 +357,8 @@
           <p>${esc(engine.vehicleText(vehicle))}</p>
           ${rules.map(r => `<p>${r.kind === 'unknown' ? 'UNKNOWN · ' : r.kind === 'disputed' ? 'Disputed · ' : ''}${esc(r.text)}</p>`).join('')}
           ${(a.schedule || []).map(s => `<p>${esc(s.text)}</p>`).join('')}
-          ${sources([...fees, ...rules, ...(a.schedule || [])])}`;
+          ${dated(a.conditions)}
+          ${sources([...fees, ...rules, ...(a.schedule || []), ...(a.conditions || [])])}`;
       }).join('');
       return `<section><h2>${j + 1}. ${esc(h.name)} · ${esc(h.distance.text)}${h.distance.type === 'unstated' ? ' (one way or round trip UNKNOWN)' : ''}</h2>
         <p>${access}</p>${(h.permits || []).map(p => `<p>${esc(p.text)}</p>`).join('')}
@@ -367,6 +388,8 @@
     return rec.schedule?.length ? `<p class="kt-fine">${esc(rec.schedule.map(x => x.text).join(' '))}</p>` : '';
   }
   function choose(role, cid) {
+    // Only clearing is allowed for a campground that lists the length for other equipment.
+    if (plan[role] !== cid && !active(cid)) return;
     const other = role === 'primary' ? 'backup' : 'primary';
     plan[role] = plan[role] === cid ? '' : cid;
     if (plan[other] === plan[role]) plan[other] = '';
@@ -399,11 +422,11 @@
     if (hasDate()) $('#kt-stay-date').textContent = t('Checking seasons for {date}. Drive times are estimates, not road forecasts.', {date: planDate()});
     else { box.replaceChildren(); $('#kt-stay-credit').hidden = true; return; }
     if (checkedNote) $('#kt-stay-origin').textContent = checkedNote;
-    const bases = [plan.primary, plan.backup].filter(Boolean).map(camp).filter(Boolean), hikes = chosenHikes();
-    if (!bases.length || !hikes.length) { box.innerHTML = `<p>${esc(t('Choose a base campground and at least one hike.'))}</p>`; return; }
-    const grid = regional() ? regional().compare(bases,hikes,plan.day,planDate()) : global.KampTrailExcursions.compare({campgrounds: bases, hikes, arrivals: data.arrivals, vehicle: dayVehicle(plan), date: planDate(), campgroundSeasons: data.campgrounds, timeZone: zone()});
-    render(grid, bases, hikes);
-    settle = setTimeout(() => fetchTimes(my, grid, bases, hikes), SETTLE_MS);
+    const chosen = bases(), hikes = chosenHikes();
+    if (!chosen.length || !hikes.length) { box.innerHTML = `<p>${esc(t('Choose a base campground and at least one hike.'))}</p>`; return; }
+    const grid = regional() ? regional().compare(chosen,hikes,plan.day,planDate()) : global.KampTrailExcursions.compare({campgrounds: chosen, hikes, arrivals: data.arrivals, vehicle: dayVehicle(plan), date: planDate(), campgroundSeasons: data.campgrounds, timeZone: zone()});
+    render(grid, chosen, hikes);
+    settle = setTimeout(() => fetchTimes(my, grid, chosen, hikes), SETTLE_MS);
   }
   // One batch per campground, sent one after another (never in parallel) so a plan never bursts the shared routing
   // service. A batch already in flight is not sent again. A failed batch keeps the other campground's results. After
@@ -418,21 +441,41 @@
       const known = times[batch.campground] || (times[batch.campground] = {results: {}, error: ''});
       const todo = batch.arrivals.filter(a => !known.results[a] || known.results[a].status === 'offline');
       const key = batch.campground + '>' + todo.join(',');
-      if (!todo.length || pending.has(key)) continue;
-      pending.add(key);
+      if (!todo.length) continue;
       try {
-        requests++;
-        const ask = () => global.KampTrailRoutes.driveTimes(bases[i].feature, todo.map(arrivalFeature), {direction: 'from', refresh: !!checkedNote, valid: () => my === generation});
-        let res;
-        try { res = await ask(); }
-        catch (e) {
-          // The server's shared one-request-a-second gap (busy, with a short Retry-After) gets one waited retry.
-          // Anything else, or a second refusal, goes to the Try again button.
-          if (e?.code !== 'rate_limited' || !(e.retryAfter > 0 && e.retryAfter <= 5)) throw e;
-          await new Promise(r => setTimeout(r, e.retryAfter * 1000));
-          if (my !== generation) return;
-          requests++;
-          res = await ask();
+        // A batch already in flight is joined, never sent again. The newest comparison adopts it, so its answer is
+        // kept for that comparison. If it was dropped before being adopted, the newest comparison asks once more.
+        let res = null;
+        for (let attempt = 0; !res && attempt < 2; attempt++) {
+          let job = pending.get(key);
+          if (job) job.owner = my;
+          else {
+            job = {owner: my};
+            const valid = () => job.owner === generation;
+            job.promise = (async () => {
+              requests++;
+              const ask = () => global.KampTrailRoutes.driveTimes(bases[i].feature, todo.map(arrivalFeature), {direction: 'from', refresh: !!checkedNote, valid});
+              try { return await ask(); }
+              catch (e) {
+                // The server's shared one-request-a-second gap (busy, with a short Retry-After) gets one waited retry.
+                // Anything else, or a second refusal, goes to the Try again button.
+                if (e?.code !== 'rate_limited' || !(e.retryAfter > 0 && e.retryAfter <= 5)) throw e;
+                await new Promise(r => setTimeout(r, e.retryAfter * 1000));
+                if (!valid()) throw Object.assign(new Error('superseded'), {invalidated: true});
+                requests++;
+                return ask();
+              }
+            })();
+            pending.set(key, job);
+            job.promise.then(() => {}, () => {}).then(() => { if (pending.get(key) === job) pending.delete(key); });
+          }
+          try { res = await job.promise; }
+          catch (e) {
+            if (my !== generation) return;
+            // Dropped for an older comparison before this one adopted it: settle, then re-evaluate once.
+            if (!(e?.invalidated || e?.name === 'RouteInvalidated') || attempt) throw e;
+            if (pending.get(key) === job) pending.delete(key);
+          }
         }
         if (my !== generation) return;
         for (const r of res.results) known.results[r.id] = r;
@@ -442,7 +485,7 @@
         if (my !== generation) return;
         known.error = e?.code === 'rate_limited' ? t('The routing service asked KampTrail to slow down. No drive time yet.') : e?.code === 'unavailable' ? t('The routing service is busy. No drive time yet.') : e?.message || t('Road routing is unavailable. Try again later.');
         failed = failed || e || {};
-      } finally { pending.delete(key); }
+      }
     }
     if (my !== generation) return;
     render(grid, bases, hikes);
@@ -488,7 +531,7 @@
       <div class="kt-stay-fire"><button type="button" class="kt-linkbtn" data-act="fire" data-point="${point.map(n => n.toFixed(4)).join(',')}">${esc(t('Fire perimeters within 25 miles'))}</button><div aria-live="polite"></div></div>`;
   }
   async function compareElevation(button) {
-    const box = button.nextElementSibling, base = camp(plan.primary);
+    const box = button.nextElementSibling, base = active(plan.primary);
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 12000);
     button.disabled = true;
     box.textContent = 'USGS…';
@@ -679,7 +722,7 @@
     $('#kt-stay-linknote').hidden = !damaged;
     if (damaged) history.replaceState(null, '', location.pathname + location.search);
     checkedNote = '';
-    inflight = new Set();
+    inflight = new Map();
     times = {};
     camps = [];
     index = details = data = null;
@@ -730,16 +773,17 @@
     }
     controls.forEach(el => { el.disabled = false; });
     syncInputs();
+    syncDate(true);
     if (!linked?.tripDate && queryDate !== null && !validDate(queryDate)) $('#kt-stay-trip-date').value = '';
     renderHikes();
     if (linked) { history.replaceState(null, '', location.pathname + location.search);
-      checkedNote = t('Opened from a link. Restrictions were checked again against the current evidence ({generation}).', {generation: data.generation});
+      checkedNote = t('Opened from a link. Restrictions were checked again against the current evidence ({generation}).', {generation: regional()?.catalog.revision ?? data.generation});
       $('#kt-stay-origin').textContent = checkedNote;
     }
     refreshCamps();
   }
 
-  const api = {version: VERSION, open, clean, encode, decode, campgroundsIn, criteria, dayVehicle, requests: () => requests, plan: () => plan && clean(plan), KEY};
+  const api = {version: VERSION, open, clean, encode, decode, citation, selectable, campgroundsIn, criteria, dayVehicle, requests: () => requests, plan: () => plan && clean(plan), KEY};
   global.KampTrailStay = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (doc) {

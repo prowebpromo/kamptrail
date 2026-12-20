@@ -117,10 +117,20 @@ def fee_from_text(text, reservable):
     return rec
 
 
+AMPERAGES = {15, 20, 30, 50, 100}
+_AMP = r'(\d{2,3})\s*(?:a|amps?|amperes?)?'
+AMP_SYNTAX = re.compile(r'^\s*' + _AMP + r'(?:\s*(?:/|,|&|and|or)\s*' + _AMP + r')*\s*$', re.I)
+
+
 def amps(value):
-    """Positive amperages named in a value, or None when the value proves nothing."""
-    found = [int(n) for n in re.findall(r'\d+', str(value)) if 0 < int(n) <= 200]
-    return max(found) if found else None
+    """The largest amperage named in a value written entirely in recognized amperage syntax ("50", "30 amp",
+    "20/30/50", "30A, 50A"), or None when the value proves nothing. Only 15, 20, 30, 50 and 100 count. Any other
+    number, voltage ("110 volts") or unfamiliar text proves nothing, so it never becomes an amperage (WO-08 M8)."""
+    text = str(value or '')
+    if not AMP_SYNTAX.match(text):
+        return None
+    found = [int(n) for n in re.findall(r'\d+', text)]
+    return max(found) if found and all(n in AMPERAGES for n in found) else None
 
 
 def type_tokens(kind):
