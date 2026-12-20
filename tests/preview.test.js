@@ -357,3 +357,14 @@ test('the pinned GitHub host key is the one GitHub publishes', () => {
   const fingerprint = crypto.createHash('sha256').update(Buffer.from(key, 'base64')).digest('base64').replace(/=+$/, '');
   assert.equal(fingerprint, '+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU');
 });
+
+test('hosting preserves security headers without sending an unconfigured CSP report policy (#275)', () => {
+  const config = read(root, 'hosting.htaccess');
+  assert.doesNotMatch(config, /^\s*Header\s+(?:always\s+)?(?:set|append|add|merge|setifempty)\s+Content-Security-Policy-Report-Only\b/im);
+  for (const rule of [
+    'Strict-Transport-Security "max-age=86400"',
+    'X-Content-Type-Options "nosniff"',
+    'Referrer-Policy "strict-origin-when-cross-origin"',
+    'Permissions-Policy "geolocation=(self), camera=(), microphone=()"',
+  ]) assert.ok(config.split(/\r?\n/).includes('Header always set ' + rule), rule);
+});
