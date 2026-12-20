@@ -4,6 +4,7 @@ const parking='https://www.nps.gov/arch/planyourvisit/parking.htm';
 const windows='https://www.nps.gov/places/the-windows-section-trailhead.htm';
 const sources=[
   ['Parking',parking],
+  ['NPS entrance times','https://www.nps.gov/arch/planyourvisit/maps.htm'],
   ['Arches access','https://www.nps.gov/arch/planyourvisit/index.htm'],
   ['Campsite rules','https://www.nps.gov/arch/learn/management/compendium.htm'],
   ['Goose Island','https://www.blm.gov/visit/goose-island-campground'],
@@ -29,8 +30,9 @@ const trails=[
   ['double-arch','Double Arch','0.6 mi round trip','windows-parking','https://www.nps.gov/places/double-arch.htm'],
   ['turret-arch','Turret Arch','On the 1 mi Windows route. Separate distance UNKNOWN','windows-parking',windows]
 ].map(([key,name,text,lot,url])=>({id:'moab:'+key,region:'moab',key,name,distance:{text},lot,url,point:null}));
-const warning='Fifth-wheel fit UNKNOWN. Road and trailhead access UNKNOWN. No verified driving route. NPS drive references start at the park entrance or visitor center, not at camp. Oversized space counts do not confirm fit. 2027 shuttle and timed entry UNKNOWN.';
-const catalog={revision:'moab-20261220-r1',records,trails,sources,lots,warning,
+const warning='Fifth-wheel fit UNKNOWN. Road and trailhead access UNKNOWN. No verified driving route. Oversized space counts do not confirm fit. 2027 shuttle and timed entry UNKNOWN.';
+const reference='From the Arches entrance station or visitor center only (NPS): Balanced Rock 15–20 min, The Windows 25–30 min, Wolfe Ranch 30–35 min, Devils Garden 40–45 min. Campground drive times UNKNOWN.';
+const catalog={revision:'moab-20261220-r2',records,trails,sources,lots,warning,reference,
   verified:'2026-12-20',inventoryReviewed:'2026-12-20',area:{name:'Moab and Arches, UT',timezone:'America/Denver'}};
 const keys=new Set([...records,...trails].map(x=>x.key).concat(Object.keys(lots),'devils-garden-fork','goose-south','goose-north'));
 function review({key, date, towing, oversized} = {}) {

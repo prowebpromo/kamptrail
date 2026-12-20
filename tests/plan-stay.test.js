@@ -129,6 +129,8 @@ test('Moab hub and all five articles have dated schema, canonical sitemap URLs a
     assert.doesNotMatch(html,/aggregateRating|undefined/);
     const p=S.decode(html.match(/href="\/(#stay=[^"]+)"/)[1]);
     assert.equal(p.region,'moab');
+    assert.ok(html.includes(catalog.reference));
+    assert.ok(graph.every(item=>item.dateModified===catalog.verified));
     assert.deepEqual(p.hikes,catalog.trails.filter(t=>path==='hikes/moab.html'||path==='hikes/moab-'+t.key+'.html').map(t=>t.id));
   }
 });

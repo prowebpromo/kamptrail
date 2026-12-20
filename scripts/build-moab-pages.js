@@ -9,7 +9,7 @@ function build() {
   for(const h of [null,...c.trails]){
     const canonical=SITE+'/'+path(h),name=h?h.name+' at Moab':'Moab hikes for RV campers';
     const title=name+' | KampTrail';
-    const question=h?'Where should I park for '+h.name+'?':'Can I drive an RV to every Moab trailhead?';
+    const question=h?'Where should I park for '+h.name+'?':'Where should I park for these five Arches hikes?';
     const answer=h?review({key:h.key}).guidance:
       'Use Devils Garden for Landscape Arch, Wolfe Ranch for Delicate Arch and The Windows for the other three hikes. Leave oversized vehicles in town or at the visitor center as NPS recommends.';
     const selected=h?[h]:c.trails;
@@ -25,7 +25,7 @@ function build() {
       '<h1>'+esc(name)+'</h1><h2>'+esc(question)+'</h2><p>'+esc(answer)+'</p>'+
       '<p>Last verified '+c.verified+' · Inventory reviewed '+c.inventoryReviewed+'</p>'+
       '<p><a href="/#'+hash+'">Open in Plan a stay</a></p>'+
-      '<p>'+esc(c.warning)+'</p><p>Confirm fees and permits with NPS. No campground drive times are verified.</p>'+
+      '<p>'+esc(c.warning)+'</p><p>'+esc(c.reference)+'</p><p>Confirm fees and permits with NPS.</p>'+
       selected.map(x=>'<p><a href="/'+path(x)+'">'+esc(x.name)+'</a> · '+esc(x.distance.text)+'</p>').join('')+
       (h?'<p><a href="/hikes/moab.html">All Moab hikes</a></p>':'')+
       '<h2>Campgrounds</h2>'+c.records.map(x=>'<h3>'+esc(x.name)+'</h3><p>'+esc(x.description)+'</p>').join('')+

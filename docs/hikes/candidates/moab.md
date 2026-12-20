@@ -1,6 +1,6 @@
 # Moab evidence review, 2026-12-20
 
-Draft only. No production import, route, search entry or sitemap entry. Run `node scripts/stage-region-candidates.js < docs/hikes/candidates/moab.json` and `node --test tests/moab-access.test.js`. Candidate geometry is research data. Even a point near a road does not establish a legal turn.
+Draft preview only. The public ledger stays unchanged. Run `node scripts/stage-region-candidates.js < docs/hikes/candidates/moab.json` to inspect the source queue. Candidate geometry is research data. Even a point near a road does not establish a legal turn.
 
 ## Geometry and direction
 
@@ -17,6 +17,8 @@ Decimal degrees, latitude first, WGS84. GIS requests used outSR=4326. Distances 
 - [NPS parking](https://www.nps.gov/arch/planyourvisit/parking.htm) advises leaving oversized vehicles in town or at the visitor center. Devils Garden has 10 oversized spaces. The Windows has four with oversize parking in the lower lot near Double Arch. Wolfe Ranch has 28 with oversize parking across the street. Counts do not verify stall dimensions, availability or towing eligibility. Do not apply commercial bus conditions to personal vehicles.
 - The 2026 timed-entry exemption and current absence of a park shuttle establish no 2027 schedule. Check [NPS visit information](https://www.nps.gov/arch/planyourvisit/index.htm) and [transportation guidance](https://www.nps.gov/arch/learn/education/self-guided.htm) again before release. Fees, approach limits, road status, arrival points and parking eligibility remain unapproved.
 
-## Remaining gates
+## Draft integration
 
-Verify individual equipment, parking and turns, then review trail distances, permits and seasonal sources. Adapt the single staging module for browser use before integration. Test all seven views, dual vehicles and towing, selected date vs live conditions, Save/Copy/Share and offline CacheStorage on Chromium and WebKit, print without network access or clipping, dated static pages and handoffs, 44 px targets and overflow. Require Chuck's approval before any production change.
+Only the two campground junctions appear on planner cards. No campground or parking point authorizes routing. Group sites are excluded. The five hikes use three advisory parking areas. Turret Arch shares the Windows route. Do not add their mileage. [NPS reference times](https://www.nps.gov/arch/planyourvisit/maps.htm) start at the entrance station or visitor center, never at a campground. Reviewed 2026-12-20.
+
+Run the regional and plan-stay tests, then scripts/moab-mobile.cjs and tests/browser/moab.spec.js on the PR 273 preview package. Retain all UNKNOWN advisories until independently reviewed. Require Chuck's approval before any production change.
