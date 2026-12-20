@@ -103,7 +103,9 @@ async function run(engine,device,stop) {
         await article.waitForLoadState('load');
         const url='https://kamptrail.com/'+rel;
         assert.equal(await article.locator('link[rel=canonical]').getAttribute('href'),url);
-        assert(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes('<loc>'+url+'</loc>'));
+        // Preview strips the sitemap by policy. Check the exact source build and its removal.
+        assert(!fs.existsSync(path.join(root,'sitemap.xml')));
+        assert(fs.readFileSync(path.resolve('dist/kamptrail/sitemap.xml'),'utf8').includes('<loc>'+url+'</loc>'));
         const graph=JSON.parse(await article.locator('script[type="application/ld+json"]').textContent())['@graph'];
         assert(graph.length>=2 && graph.every(n=>n.dateModified===Z.catalog.verified));
         await expect(article.locator('main')).toContainText(graph[0].mainEntity[0].acceptedAnswer.text);
