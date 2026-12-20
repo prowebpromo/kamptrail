@@ -41,7 +41,7 @@ Elk Creek's directory includes three host/management records. Removing those yie
 
 ## Parity gates before promotion
 
-Run `node --test tests/gunnison-access.test.js`. The isolated module supports review and a blocked comparison grid. The remaining integration checks are pending.
+Run `node --test tests/gunnison-access.test.js`. The shared module powers the draft planner and six generated guides. Run scripts/gunnison-mobile.cjs on the PR 274 preview package and tests/browser/gunnison.spec.js against its site directory. The following checks must pass on the exact release candidate.
 
 - Consume one access decision across search, map, detail, comparison, itinerary, directions and routing. Test the 35 ft fifth wheel with 18, 19, 20 ft and unknown pickup lengths and towing toggled. Require zero requests to unverified destinations.
 - Round-trip the trip picker, dated links and saved choices. Keep current weather, alerts and fire reports separate.
