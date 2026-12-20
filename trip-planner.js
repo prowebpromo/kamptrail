@@ -273,7 +273,14 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     el.textContent=st.stops.length?summary(st.stops.map(getSite)):'';
   }
   function renderLegs() {
-    const box=st.el.querySelector('#kt-trip-legs');box.replaceChildren();box.hidden=true;
+    const box=st.el.querySelector('#kt-trip-legs');
+    // An async listing refresh must not erase an open access warning. Recompute
+    // from the current stops and never replace a warning with a driving link.
+    if(!box.hidden && box.querySelector('.kt-access-restriction') && notDrivable().length){
+      showLegs();
+      return;
+    }
+    box.replaceChildren();box.hidden=true;
   }
   function showLegs() {
     const box=st.el.querySelector('#kt-trip-legs');box.replaceChildren();

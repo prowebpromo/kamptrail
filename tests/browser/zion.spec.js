@@ -71,7 +71,10 @@ test('Zion restrictions agree in search, map, detail, comparison, itinerary, dir
   await page.evaluate(ids=>ids.forEach(id=>KampTrailTrip.addStop(id)),[plan.primary,plan.backup]);
   for(const c of Z.catalog.records) await expect(page.locator('#kt-trip-drawer .kt-saved-stop').filter({hasText:c.description}).first()).toContainText(warning);
   await page.locator('#kt-trip-directions').click();
+  await page.evaluate(()=>window.dispatchEvent(new Event('kamptrail:destinations')));
+  await expect(page.locator('#kt-trip-legs')).toBeVisible();
   await expect(page.locator('#kt-trip-legs')).toContainText(warning);
+  await expect(page.locator('#kt-trip-legs a')).toHaveCount(0);
   await page.locator('#kt-trip-drive').click();
   await expect(page.locator('#kt-trip-route-status')).toContainText(warning);
   expect(requests).toEqual([]);

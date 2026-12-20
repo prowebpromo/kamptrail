@@ -77,6 +77,9 @@ test('an optional real calendar date round-trips in the stay hash without changi
 
 test('Zion passenger estimates never use the trailer, a centroid or an unreviewed parking lot',()=>{
   const Z=require('../scripts/zion-access.js'), {records,trails}=Z.catalog;
+  const rounded=S.decode(S.encode({region:'zion',day:{kind:'pickup',lengthFt:19.001}}));
+  assert.ok(rounded.day.lengthFt>19);
+  assert.equal(Z.compare(records,trails,rounded.day,'2027-07-15').batches[0].arrivals.length,0);
   for(const date of ['2026-12-20','2026-12-26','2027-07-15']) for(const lengthFt of [null,18,19,19.01,20])
     for(const kind of ['car','pickup','motorhome','camper_van','other']) for(const towing of [true,false]){
       const ok=['pickup','car'].includes(kind)&&!towing&&lengthFt>0&&lengthFt<=19;

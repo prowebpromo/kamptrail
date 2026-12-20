@@ -34,6 +34,10 @@
     out.rig = {type: RIG_TYPES.includes(r.type) ? r.type : 'fifth_wheel', lengthFt: num(r.lengthFt, 80), hookups: Array.isArray(r.hookups) ? HOOKUPS.filter(h => r.hookups.includes(h)) : []};
     const d = p.day || {};
     out.day = {kind: Object.hasOwn(DAY_LABEL, d.kind) ? d.kind : 'pickup', lengthFt: num(d.lengthFt, 80), towing: d.towing === true};
+    // Keep a fraction over the north-lot and regular-parking limit over it,
+    // including after saving and decoding a link.
+    if (out.region==='zion' && out.day.lengthFt!==null && Number(d.lengthFt)>out.day.lengthFt)
+      out.day.lengthFt = Math.ceil(Number(d.lengthFt)*100)/100;
     out.primary = id(p.primary); out.backup = id(p.backup) && p.backup !== out.primary ? id(p.backup) : '';
     out.hikes = Array.isArray(p.hikes) ? [...new Set(p.hikes.map(id).filter(Boolean))].slice(0, MAX_HIKES) : [];
     return out;
@@ -230,7 +234,7 @@
     // The day vehicle never touches the campground choice or the hikes.
     $('#kt-stay-day-kind').onchange = $('#kt-stay-day-length').oninput = $('#kt-stay-day-towing').onchange = () => { readDay(); compare(); };
     $('#kt-stay-trip-date').oninput = changeDate;
-    $('#kt-stay-region').onchange = () => { plan.region = $('#kt-stay-region').value; plan.primary = plan.backup = ''; plan.hikes = []; syncDate(); refreshCamps(); renderHikes(); };
+    $('#kt-stay-region').onchange = () => { plan.region = $('#kt-stay-region').value; if (zion()) readDay(); plan.primary = plan.backup = ''; plan.hikes = []; syncDate(); refreshCamps(); renderHikes(); };
   }
   function fromProfile() {
     const f = global.KampTrailFilters?.getFilters?.() || {}, c = global.DataQuality.rigCriteria(f);

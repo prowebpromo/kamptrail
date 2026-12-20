@@ -50,7 +50,7 @@ South's facility location (37.2016667, -112.9855556) and [camp area](https://www
 - [NPS directions](https://www.nps.gov/zion/planyourvisit/directions.htm) give 37.200190, -112.987139 for the visitor center. This is a landmark only. [Pa'rus](https://www.nps.gov/thingstodo/hike-pa-rus-trail.htm) and [Watchman](https://www.nps.gov/thingstodo/hike-watchman-trail.htm) have separate pedestrian paths. [Watchman alert](https://www.nps.gov/zion/planyourvisit/conditions.htm) posted 2026-08-31 still reports repair closure. No automatic expiration.
 - [Grotto](https://www.nps.gov/thingstodo/hike-grotto-trail.htm) begins at the Lodge at stop 5 for this itinerary, with stop 6 at the other end. [Temple of Sinawava](https://www.nps.gov/places/temple-of-sinawava.htm) is stop 9. Neither bus stop is a private-car pin. [Canyon Overlook](https://www.nps.gov/thingstodo/hike-canyon-overlook.htm) needs a north-lot entrance, not the tunnel portal.
 
-[Draft-only preflight](../../../scripts/zion-access.js) evaluates measured limits and published fall/winter restrictions. It separates geometry for review from the outbound route point, which remains null. No-service dates do not establish private access. All 2027 South dates and shuttle service remain UNKNOWN by scope, including January 1 and 2. This is outside the release bundle. Recheck all time-sensitive sources before connecting to any planner view.
+[Draft-only preflight](../../../scripts/zion-access.js) evaluates measured limits and published fall/winter restrictions. It separates geometry for review from the outbound route point, which remains null. No-service dates do not establish private access. All 2027 South dates and shuttle service remain UNKNOWN by scope, including January 1 and 2. The browser loads the same engine as a fingerprinted shell asset. Recheck all time-sensitive sources before connecting to any planner view.
 
 ## Candidate destinations
 
@@ -72,10 +72,16 @@ South's facility location (37.2016667, -112.9855556) and [camp area](https://www
 
 At the baseline, neither facility ID has a dedicated entry in data/campsites/destinations.json (generation 8f76139cbe66df9a). The generic destination fallback can label an ordinary listed point routable without marking it verified. The stay planner also discovers established camps by radius. Do not enable the region by inserting a center alone. Gate every origin by verified arrival and eligibility, including extra nearby camps, and validate each destination independently. Test zero outgoing requests before measuring route times.
 
-## Required rendered and deployment evidence, all pending
+## Draft planner integration · 2026-12-20
+
+The planner uses the explicit catalog in scripts/zion-access.js. Raw candidate intake remains unpromoted. Generic listings are map-only. Only an unhitched car or pickup with positive measured length through 19 ft can request a passenger estimate from the Watchman entrance to regular Visitor Center parking for Pa'rus. The estimate covers only the road segment. A campsite, pedestrian route, parking space, highway crossing or rig fit is never authorized by that estimate. South dates, shuttle service in 2027, A001 role, oversized parking entrance and north lot ingress remain UNKNOWN. Do not extrapolate availability.
+
+The PR-only mobile workflow builds an isolated preview on loopback and uses deterministic route responses. Run scripts/zion-mobile.cjs against dist/preview/site after building the preview package for #272. WebKit uses a stopped origin with a fresh context. Playwright 1.57.0 / WebKit 26.0 setOffline navigation and persistent CacheStorage limitations remain separate. The historical Gate 10 tests are unchanged.
+
+## Acceptance checklist before deployment
 
 - Resolve north-lot ingress, oversized parking, pedestrian connections and site access before enabling directions. Exercise non-drive-in, walk-in, bad coordinates and unknown dates with zero prohibited network calls. Cover 18, 19 and 20 ft at the north lot and unknown combination measurements.
 - Verify winter and selected summer dates in America/Denver, including carryover, live conditions labels, dual-vehicle switches and stale requests. Require parity across search, map, detail, comparison, itinerary, directions and routing.
 - Verify Save, Copy, Share and both evidence cache entries before offline reload. Require clean Chromium and WebKit origin-stopped logs. Track Playwright 1.57.0 / WebKit 26.0 offline navigation and persistent CacheStorage controls separately. Neither clears Zion.
 - Verify 44 px controls, no overflow, offline print without network or clipping and preservation of dates and caveats.
-- Hold static hub and trail pages, sitemap, canonical, dated schema and planner links until reviewed evidence exists. Test saved-profile retention, full CI and authenticated preview before requesting Chuck's approval.
+- Verify the static hub and five trail pages, sitemap, canonical, dated schema and planner links on the approved build. Test saved-profile retention, full CI and authenticated preview before requesting Chuck's approval.
