@@ -107,7 +107,7 @@
     const c=regional().catalog;
     return '<p class="kt-stay-warn">'+esc(c.warning)+'</p><p>Parking fees and permit requirements UNKNOWN unless separately verified. '+
       'Inventory reviewed '+c.inventoryReviewed+' · Access checked '+c.verified+'.</p><p>'+
-      c.sources.map(([n,u])=>link(n,u)).join(' · ')+'</p>';
+      c.sources.map(([n,u])=>link(n,u)).join(' · ')+'</p>'+(c.reference?'<p>'+esc(c.reference)+'</p>':'');
   }
   function regionalRows(grid,bases,hikes,print=false) {
     return hikes.map((h,j)=>{

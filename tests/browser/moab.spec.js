@@ -16,6 +16,8 @@ test('Moab keeps trailheads blocked through date, vehicle and base changes',asyn
   await expect(cells).toHaveCount(10,{timeout:45000});
   await expect(d.locator('[data-status=blocked]')).toHaveCount(10);
   await expect(d).toContainText('current reports');
+  await expect(d).toContainText(Z.catalog.reference);
+  await expect(cells.filter({hasText:/\d+ min/})).toHaveCount(0);
   const day=d.locator('#kt-stay-day-length');
   for(const length of ['18','19','20','','18']){
     await day.fill(length);
@@ -50,9 +52,11 @@ test('Moab restrictions agree in search, map, detail, comparison, itinerary, dir
   for(const c of Z.catalog.records){
     const site=await page.evaluate(id=>{
       const f=KampTrailData.getCampsiteById(id);
-      return f && {id:f.properties.id,name:f.properties.name};
+      return f && {id:f.properties.id,name:f.properties.name,
+        fit:DataQuality.suitability(f.properties,DataQuality.rigCriteria({rigSize:'fifth_wheel',rigLength:35})).state};
     },c.id);
     expect(site,'Published record '+c.id).toBeTruthy();
+    expect(['fits','caveat']).not.toContain(site.fit);
     await page.locator('#destination').fill(site.name);
     await expect(page.locator('#search-results')).toContainText(warning);
     await page.locator('#destination').press('Escape');

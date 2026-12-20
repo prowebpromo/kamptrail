@@ -64,6 +64,7 @@ async function run(engine,device,stop) {
       await expect(d).toContainText('2027 shuttle and timed entry UNKNOWN');
       await expect(d).toContainText('Fifth-wheel fit UNKNOWN');
       await expect(d).toContainText('current reports');
+      await expect(d).toContainText(Z.catalog.reference);
       await expect(d).toContainText('signage UNKNOWN');
       const layout=await d.evaluate(dialog=>{
         const widths=[document.documentElement,document.body,dialog].map(n=>[n.scrollWidth,n.clientWidth]);
@@ -119,7 +120,7 @@ async function run(engine,device,stop) {
     await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
     const sheet=page.locator('#kt-field-sheet');
     await expect(sheet).toBeVisible();
-    for(const s of ['UNKNOWN','2026-12-20',expected.tripDate,'20 individual sites','signage UNKNOWN','Fifth-wheel fit UNKNOWN',...Z.catalog.trails.map(h=>h.name)])await expect(sheet).toContainText(s);
+    for(const s of ['UNKNOWN','2026-12-20',expected.tripDate,Z.catalog.reference,'20 individual sites','signage UNKNOWN','Fifth-wheel fit UNKNOWN',...Z.catalog.trails.map(h=>h.name)])await expect(sheet).toContainText(s);
     assert(await sheet.evaluate(s=>[s,...s.querySelectorAll('section,article')].every(n=>n.scrollWidth<=n.clientWidth+1 && n.scrollHeight<=n.clientHeight+1)));
     if(!stop) assert((await page.pdf({format:'Letter'})).length>1000);
     assert.deepEqual(network.filter(([type,u])=>type==='font'||u.includes('/api/')),[]);
