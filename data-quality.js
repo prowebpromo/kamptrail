@@ -661,6 +661,21 @@
     const h = Math.sin(dLat/2)**2 + Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;
     return 6371000 * 2 * Math.atan2(Math.sqrt(h),Math.sqrt(Math.max(0,1-h)));
   }
+  // 2.66.3 (WO-08 L1): one distance and one radius for identity work, shared by the link builder, the Tier 2
+  // decisions and the declared-merge check at build time. Limits are compared to the millimetre. Rounding is for display only.
+  const IDENTITY_EARTH_RADIUS_M = 6371008.8, IDENTITY_AUTOMATIC_MAX_METERS = 500;
+  function identityMeters(a, b) {
+    const r = Math.PI / 180, lng = p => p.lng !== undefined ? p.lng : p.lon;
+    const h = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((lng(b) - lng(a)) * r / 2) ** 2;
+    return 2 * IDENTITY_EARTH_RADIUS_M * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  const toMillimetre = d => Math.round(d * 1000) / 1000;
+  const withinMeters = (d, limit) => typeof d === 'number' && Number.isFinite(d) && toMillimetre(d) <= limit;
+  // A distance over a limit, written so it never reads as the limit itself: 500.2 m stays 500.2, 500.04 m reads 500.040.
+  function overLimitText(d, limit, digits = 1) {
+    const shown = digits === 0 ? String(Math.round(d)) : d.toFixed(digits);
+    return Number(shown) > limit ? shown : toMillimetre(d).toFixed(3);
+  }
   function mergeFeatures(primary, secondary) {
     const p=primary.properties, q=secondary.properties;
     const distinctOsm = /^osm:(?:node|way|relation|unknown):/.test(q.id) && p.id !== q.id;
@@ -795,7 +810,7 @@
   // from the records as they are now, every time.
   // The same limits the link builder applies before a pair may enter the ledger. They are applied again on every
   // rebuild, because a source refresh can move a record after the pair was approved.
-  const DECLARED_MAX_METERS = 500;
+  const DECLARED_MAX_METERS = IDENTITY_AUTOMATIC_MAX_METERS;
   const ownPoint = f => { const c = f?.geometry?.coordinates; return Array.isArray(c) && typeof c[0] === 'number' && typeof c[1] === 'number' && Number.isFinite(c[0]) && Number.isFinite(c[1]) && Math.abs(c[1]) <= 90 && Math.abs(c[0]) <= 180 && !(c[0] === 0 && c[1] === 0) ? {lat: c[1], lon: c[0]} : null; };
   const knownType = t => typeof t === 'string' && t && t !== 'other' && t !== 'unknown';
   // Why the member's facts cannot be used now. Empty when they can.
@@ -805,7 +820,7 @@
     if (!a || !b) faults.push('a record has no valid point');
     // The limit is inclusive and read to the millimetre, so floating-point dust on an exact 500 m is not a fault.
     // The message keeps one decimal: 500.1 m is reported as 500.1 m, never as 500 m.
-    else { const d = Math.round(distanceMeters(a, b) * 1000) / 1000; if (!(d <= DECLARED_MAX_METERS)) faults.push('the records are ' + d.toFixed(1) + ' m apart, over the ' + DECLARED_MAX_METERS + ' m limit'); }
+    else { const d = identityMeters(a, b); if (!withinMeters(d, DECLARED_MAX_METERS)) faults.push('the records are ' + overLimitText(d, DECLARED_MAX_METERS) + ' m apart, over the ' + DECLARED_MAX_METERS + ' m limit'); }
     if (knownType(p.type) && knownType(q.type) && p.type !== q.type) faults.push('type ' + p.type + ' against ' + q.type);
     const charged = v => v === 'paid';
     if ((p.fee_status === 'free' && charged(q.fee_status)) || (charged(p.fee_status) && q.fee_status === 'free')) faults.push('fee ' + p.fee_status + ' against ' + q.fee_status);
@@ -1604,6 +1619,6 @@
     const runFailed = !!h.run && !c.fresh && (c.failed || 0) > 0;
     return {degraded: runFailed || rows.some(r => r.status === 'failing' || r.status === 'stale'), runFailed, lastRun: h.run ? day(h.run.started) : null, runCounts: c, rows, issues};
   }
-  global.DataQuality={filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.66.2',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.66.3',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);
