@@ -9,6 +9,8 @@
 // earlier join, or that carry a conflict, are not automatic and are not added here.
 const fs = require('node:fs');
 const path = require('node:path');
+// One recid parser for the link builder and this validator (WO-08 M9): only an fs.usda.gov recarea link counts.
+const {recidInWebsite} = require('./build-identity-links.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const LEDGER = path.join(ROOT, 'data', 'campsites', 'identity-merges.json');
@@ -48,10 +50,11 @@ function tier2Evidence(row, tier1Members) {
   if (e.osm_record !== row.absorbed || e.absorbed !== row.absorbed || e.host !== row.host) return 'the evidence names other records than the entry';
   if (typeof e.recreation_area !== 'string' || !/^usfs:[1-9][0-9]{0,9}$/.test(e.recreation_area)) return 'no recreation area';
   if (e.recreation_area !== row.host && tier1Members.get(e.recreation_area) !== row.host) return 'the recreation area is neither the host nor its Tier 1 ledger member';
-  let url;
-  try { url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(String(e.website)) ? e.website : 'https://' + e.website); } catch { return 'no readable website'; }
-  const host = url.hostname.toLowerCase();
-  if (!(host === 'fs.usda.gov' || host.endsWith('.fs.usda.gov')) || !new RegExp('(^|[?&/=])' + e.recreation_area.slice(5) + '(\\D|$)').test(url.pathname + url.search)) return 'the website is not the Forest Service page for that recreation area';
+  // The link must name exactly this recreation area and no other. A number elsewhere in the URL (actid=) proves nothing.
+  if (typeof e.website !== 'string' || !e.website) return 'no readable website';
+  const named = recidInWebsite({website: e.website});
+  if (named.length !== 1 || 'usfs:' + named[0] !== e.recreation_area) return 'the website is not the Forest Service page for that recreation area';
+  if (e.five_tests !== PASSED) return 'the pair did not pass the five review tests';
   if (!Number.isFinite(e.distance_m) || e.distance_m < 0 || e.distance_m > 500) return 'no distance inside the 500 m limit';
   if (!Array.isArray(row.reasons) || !row.reasons.length) return 'no decision reasons';
   return null;
@@ -81,6 +84,7 @@ function validate(ledger) {
 // Review holds: pairs a person has said must not merge automatically, with why. data/campsites/identity-review-holds.json.
 // host_retirements: a ledger host a person has approved for archiving while its member is still published.
 const pairKey = (a, b) => [a, b].sort(byText).join('|');
+const PASSED = 'passes the five tests';
 const deferredPairs = holds => new Map((holds?.tier2_deferrals || []).map(row => [pairKey(row.first, row.second), row]));
 function validateHolds(file) {
   if (!file || file.version !== 1 || !Array.isArray(file.holds) || (file.host_retirements !== undefined && !Array.isArray(file.host_retirements))) throw new Error('Invalid review holds file');
@@ -156,6 +160,11 @@ function extendTier2(ledger, decisions, release, holds = null) {
   for (const decision of [...decisions].sort((a, b) => byText(a.first + '|' + a.second, b.first + '|' + b.second))) {
     if (decision.decision !== 'merge' || !decision.evidence) continue;
     const e = decision.evidence;
+    // The decided pair and its evidence must be the same two listings, and the decision must have passed review.
+    if (typeof decision.first !== 'string' || typeof decision.second !== 'string' || pairKey(decision.first, decision.second) !== pairKey(e.absorbed, e.host))
+      throw new Error(`Tier 2 decision ${decision.first} ${decision.second} has evidence for another pair: ${e.absorbed} ${e.host}`);
+    if (decision.five_tests !== PASSED || (decision.tests_failed !== undefined && decision.tests_failed !== ''))
+      throw new Error(`Tier 2 decision ${decision.first} ${decision.second} did not pass the five review tests`);
     if (deferred.has(pairKey(e.absorbed, e.host))) continue;
     if (absorbed.has(e.absorbed) || hosts.has(e.absorbed) || absorbed.has(e.host) || held.has(e.host) || held.has(e.recreation_area)) continue;
     const entry = {absorbed: e.absorbed, host: e.host, tier: 2, basis: 'osm_website_names_recreation_area',

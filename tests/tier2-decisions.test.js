@@ -88,6 +88,11 @@ test('the ledger accepts a Tier 2 entry only with its evidence bound to the pair
     'recreation area not the host or its Tier 1 member': row => { row.evidence.recreation_area = 'usfs:5'; },
     'website on another host': row => { row.evidence.website = 'https://example.com/?recid=33452'; },
     'website for another recreation area': row => { row.evidence.website = 'https://www.fs.usda.gov/recarea/gmug/recarea/?recid=99999'; },
+    // 2.66.2 (WO-08 M9): an unrelated number in the URL never names the recreation area.
+    'unrelated actid naming the area': row => { row.evidence.website = 'https://www.fs.usda.gov/recarea/gmug/recarea/?recid=99999&actid=33452'; },
+    'area number outside a recarea link': row => { row.evidence.website = 'https://www.fs.usda.gov/gmug/33452'; },
+    'two recreation areas named': row => { row.evidence.website = 'https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33452;https://www.fs.usda.gov/recarea/gmug/recarea/?recid=99999'; },
+    'review tests not passed': row => { row.evidence.five_tests = 'fails test 3'; },
     'beyond 500 m': row => { row.evidence.distance_m = 501; },
     'no reasons': row => { row.reasons = []; },
     'agency listing absorbed': row => { row.absorbed = 'usfs:7'; row.evidence.absorbed = 'usfs:7'; row.evidence.osm_record = 'usfs:7'; },
@@ -101,7 +106,33 @@ test('the ledger accepts a Tier 2 entry only with its evidence bound to the pair
   assert.deepEqual(Merges.extendTier2(base, [pendingRow], '2.60.5').added, []);
   assert.deepEqual(Merges.extendTier2(base, [made], '2.60.5', {version: 1, holds: [{usfs_record: 'usfs:777', ridb_record: 'ridb:232156'}]}).added, []);
   const chain = structuredClone(made); chain.evidence.host = 'usfs:33452'; chain.evidence.recreation_area_is = 'the head of the host listing';
+  for (const k of ['first', 'second']) if (chain[k] === 'ridb:232156') chain[k] = 'usfs:33452';
   assert.deepEqual(Merges.extendTier2(base, [chain], '2.60.5').added, [], 'the Forest Service listing was absorbed in Tier 1 and cannot host');
+});
+
+test('2.66.2: a decision whose evidence names a substituted pair, or that failed review, is rejected before append', () => {
+  const [made] = world(), base = {version: 1, note: 'n', merges: [tier1('usfs:33452', 'ridb:232156')]};
+  const swapped = structuredClone(made);
+  for (const k of ['first', 'second']) if (swapped[k] === 'ridb:232156') swapped[k] = 'ridb:999999';
+  assert.throws(() => Merges.extendTier2(base, [swapped], '2.66.2'), /evidence for another pair/);
+  const failed = structuredClone(made); failed.five_tests = 'fails test 3'; failed.tests_failed = '3';
+  assert.throws(() => Merges.extendTier2(base, [failed], '2.66.2'), /did not pass the five review tests/);
+  // The same pair in the other order is the same unordered pair.
+  const reordered = structuredClone(made); [reordered.first, reordered.second] = [made.second, made.first];
+  assert.equal(Merges.extendTier2(base, [reordered], '2.66.2').added.length, 1);
+});
+
+test('2.66.2: every approved Tier 2 pair in the release ledger and decisions still validates against its evidence', () => {
+  const ledger = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'campsites', 'identity-merges.json'), 'utf8'));
+  assert.equal(Merges.validate(ledger).merges.filter(row => row.tier === 2).length, 95);
+  const decisions = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'docs', 'identity', 'tier2-decisions.json'), 'utf8')).decisions.filter(d => d.decision === 'merge');
+  assert.equal(decisions.length, 95);
+  for (const d of decisions) {
+    assert.equal(Merges.pairKey(d.first, d.second), Merges.pairKey(d.evidence.absorbed, d.evidence.host), d.first);
+    assert.equal(d.five_tests, 'passes the five tests', d.first);
+  }
+  // Re-running the decisions over the release ledger adds nothing and rejects nothing.
+  assert.deepEqual(Merges.extendTier2(ledger, decisions, '2.66.2').added, []);
 });
 
 test('One Mile becomes one listing in any read order, and the host keeps its own facts', () => {

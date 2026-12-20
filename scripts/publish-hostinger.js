@@ -35,16 +35,21 @@ try{
   // finishes late, must not replace newer files. Rollback stays a Hostinger-side redeploy of an earlier
   // release commit (docs/HOSTINGER_DEPLOYMENT.md).
   if(parent){
+    // 2.66.2 (WO-08 M12): an existing release must name its full source commit before ancestry is checked. A missing
+    // or unreadable release.json, or a source_commit that is not a full lowercase SHA, stops publication. Only the
+    // first publication, with no release branch yet, has no parent to check.
     const shown=spawnSync('git',['show',`${parent}:release.json`],{cwd:root,env,encoding:'utf8'});
-    let published=null;
-    if(shown.status===0){try{published=JSON.parse(shown.stdout).source_commit||null;}catch{throw new Error('The live release.json cannot be read; publication stopped');}}
-    if(published&&published!==source){
+    if(shown.status!==0)throw new Error('The live release.json cannot be read; publication stopped');
+    let published;
+    try{published=JSON.parse(shown.stdout)?.source_commit;}catch{throw new Error('The live release.json cannot be read; publication stopped');}
+    if(typeof published!=='string'||!/^[0-9a-f]{40}$/.test(published))throw new Error('The live release.json names no full source commit; publication stopped');
+    if(published!==source){
       if(spawnSync('git',['cat-file','-e',`${published}^{commit}`],{cwd:root,env}).status!==0)git(['fetch','--no-tags','origin',published]);
       const ancestor=(a,b)=>spawnSync('git',['merge-base','--is-ancestor',a,b],{cwd:root,env}).status===0;
       if(ancestor(source,published))throw new Error(`${source} is older than the published release ${published}; publication stopped`);
       if(!ancestor(published,source))throw new Error(`${source} does not descend from the published release ${published}; publication stopped`);
     }
-    console.log(`Published release is from ${published||'an unrecorded commit'}; ${source} may replace it`);
+    console.log(`Published release is from ${published}; ${source} may replace it`);
   }
   git(['read-tree','--empty']);
   git([`--work-tree=${out}`,'add','--all','--force']);

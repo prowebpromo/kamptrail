@@ -2,7 +2,7 @@
 // The release gate rebuilds reviewed hikes. Keep this pilot limited to the five original Tahoe slugs.
 const {helpers: {SITE, esc, head, foot, readJson}} = require('./build-state-pages.js');
 const {build: compile} = require('./build-hikes.js');
-const {encode} = require('../plan-stay.js');
+const {encode, citation} = require('../plan-stay.js');
 const region = 'south-lake-tahoe';
 const paths = {
   'hike:usfs:ltbmu-moraine-trail': 'moraine-trail',
@@ -35,9 +35,9 @@ function build(ledger = readJson('docs/hikes/ledger.json')) {
         if (!/^https:\/\/(?:www\.fs\.usda\.gov|apps\.fs\.usda\.gov|www\.parks\.ca\.gov|www\.recreation\.gov|www\.openstreetmap\.org)\//.test(url) ||
             !/^\d{4}-\d\d-\d\d$/.test(retrieved)) throw new Error('Check source for ' + id);
         // The USFS object ID can change. Cite the rechecked site ID and exact name without changing the frozen ledger.
-        if (slug === 'cascade-falls' && url.includes('where=objectid%3D5070918&')) {
-          refs.set(url.replace('objectid%3D5070918','site_id%3D%279310%27%20AND%20site_name%3D%27BAYVIEW%20TRAILHEAD%27'), '2026-12-18');
-        } else refs.set(url, retrieved);
+        // The same URL and retrieval-date mapping as the printed field sheet (plan-stay.js).
+        const cited = citation(url, retrieved);
+        refs.set(cited.url, cited.retrieved);
       }
       if (!record.evidence?.length && record.kind !== 'unknown') throw new Error('Missing evidence for ' + id);
     }
