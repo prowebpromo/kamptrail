@@ -1,0 +1,109 @@
+name: Read-only release evidence f869d6b
+on:
+  push:
+    branches: [codex/verify-release-f869d6b]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 42
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Verify release and both browser profiles without cache
+        run: |
+          node <<'JS'
+          const {chromium,webkit,devices,expect}=require('@playwright/test'),assert=require('node:assert/strict');
+          const host='https://kamptrail.com/', commit='f869d6b81e8c541e6a38c7c7eb59680e9e933c74';
+          const slugs=['neversink','pine-creek','dillon-pinnacles','curecanti-creek','crystal-creek'];
+          async function read(path){
+            const r=await fetch(host+path,{headers:{'Cache-Control':'no-cache'},redirect:'manual'});
+            assert.equal(r.status,200,path);
+            return r.text()
+          }
+          async function check(engine,device){
+            const browser=await engine.launch(device==='Desktop Chrome'?{channel:'chrome'}:{});
+            try{
+              console.log('VERSION',device,browser.version());
+              const ctx=await browser.newContext({...devices[device],serviceWorkers:'block',extraHTTPHeaders:{'Cache-Control':'no-cache','Pragma':'no-cache'}});
+              const known=x=>engine===webkit&&Array.isArray(x)&&/report-only/i.test(x[0])&&/reporting destination|report-uri|report-to/i.test(x[0]);
+              const p=await ctx.newPage(), errors=[],routes=[];
+              p.on('console',m=>{if(m.type()==='error')errors.push([m.text(),m.location().url.split('?')[0]])});
+              p.on('pageerror',err=>errors.push(err.message));
+              p.on('request',r=>{if(/\/api\/(drive-times|route)\.php/.test(r.url()))routes.push(r.url())});
+              
+              if(engine===chromium){
+                const cdp=await ctx.newCDPSession(p);
+                await cdp.send('Network.enable');
+                await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
+              }
+              await p.goto(host,{waitUntil:'load'});
+              errors.length=0;
+              let r=await p.reload({waitUntil:'load',timeout:60000});
+              await expect(p.locator('#kt-stay-open')).toBeVisible({timeout:30000});
+              await p.waitForTimeout(2500);
+              console.log('REFRESH',device,r.status(),errors);
+              assert.equal(r.status(),200);
+              assert.equal(r.headers()['www-authenticate'],undefined);
+              assert(!/noindex/i.test(r.headers()['x-robots-tag']||''));
+              assert.deepEqual(errors.filter(x=>!known(x)),[]);
+              if(device==='Desktop Chrome'){
+                const xml=await read('sitemap.xml');
+                for(const s of ['',...slugs]){
+                  const path='hikes/gunnison'+(s?'-'+s:'')+'.html',url=host+path;
+                  assert(xml.includes('<loc>'+url+'</loc>'));
+                  const res=await p.goto(url,{waitUntil:'domcontentloaded'});
+                  assert.equal(res.status(),200);assert.equal(p.url(),url);
+                  assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),url);
+                  const g=JSON.parse(await p.locator('script[type="application/ld+json"]').textContent())['@graph'];
+                  assert(g.length>=3&&g.every(n=>n.dateModified==='2026-12-20'));
+                  const answer=g[0].mainEntity[0].acceptedAnswer.text;
+                  assert(answer);
+                  await expect(p.locator('main')).toContainText(answer);
+                  if(s)assert(answer.includes(['0.5','1.3','1.9','2.0','1.5'][slugs.indexOf(s)]+' mi one way'));
+                  if(s==='pine-creek')assert(answer.includes('the map lists 1.0 mi'));
+                  assert(await p.locator('a[href*="nps.gov"]').count()>0);
+                  await p.locator('a[href^="/#stay="]').click();
+                  await expect(p.locator('#kt-stay-hikes input:checked')).toHaveCount(s?1:5,{timeout:30000});
+                  assert.deepEqual((await p.locator('#kt-stay-hikes input:checked').evaluateAll(ns=>ns.map(n=>n.value))).sort(),(s?[s]:slugs).map(k=>'gunnison:'+k).sort());
+                  console.log('GUIDE PASS',path,'200 canonical sitemap dates FAQ citations planner');
+                }
+              }
+              const fields=[1,'gunnison','fifth_wheel',35,[],'pickup',18,0,'ridb:234053','ridb:234054',slugs.map(x=>'gunnison:'+x),'2027-07-15'];
+              await p.goto(host+'?plan-date=2027-07-15#stay='+Buffer.from(JSON.stringify(fields)).toString('base64url'),{waitUntil:'domcontentloaded'});
+              const d=p.locator('#kt-stay');
+              await expect(d.locator('[data-status=blocked]')).toHaveCount(10,{timeout:30000});
+              for(const t of ['Fifth-wheel fit UNKNOWN','NPS total 155. Directory records 153. Recreation.gov public listings 150','NPS total 90. Directory records 83. Recreation.gov public listings 83','0.5 mi one way','1.3 mi one way','1.9 mi one way','2.0 mi one way','1.5 mi one way','the map lists 1.0 mi','2027 seasonal dates UNKNOWN','Trailer approach clearance and trailhead access UNKNOWN','Campground-to-trailhead drive times UNKNOWN','Signage unconfirmed','No verified driving route'])await expect(d).toContainText(t);
+              assert.equal(await d.locator('#kt-stay-trip-date').inputValue(),'2027-07-15');
+              assert.equal(await d.locator('.kt-stay-cell').filter({hasText:/\d+ min/}).count(),0);
+              console.log('SAFEGUARDS',device,'10 blocked, route calls',routes.length,'errors',errors);
+              assert.deepEqual(routes,[]);assert.deepEqual(errors.filter(x=>!known(x)),[]);
+            }finally{await browser.close()}
+          }
+          (async()=>{
+            const prev=await fetch('https://preview.kamptrail.com/',{redirect:'manual'});
+            console.log('PREVIEW',prev.status,prev.headers.get('x-robots-tag'));
+            assert.equal(prev.status,401);assert.match(prev.headers.get('www-authenticate'),/^Basic/i);
+            const bot=await fetch('https://preview.kamptrail.com/robots.txt',{redirect:'manual'});
+            console.log('PREVIEW ROBOTS',bot.status);
+            if(bot.status===200)assert.match(await bot.text(),/^Disallow:\s*\/\s*$/im);else assert.equal(bot.status,401);assert.match(prev.headers.get('x-robots-tag'),/noindex, nofollow/);
+            let release;
+            for(let i=0;i<140;i++){
+              release=JSON.parse(await read('release.json?verify='+Date.now()));
+              if(release.source_commit===commit)break;
+              await new Promise(resolve=>setTimeout(resolve,15000));
+            }
+            console.log('LIVE',release);
+            assert.equal(release.source_commit,commit);assert.equal(release.version,'2.66.0');assert.equal(release.cache,'kt-v130');assert.equal(release.shell,'8a269f7b489f');
+            assert.deepEqual(JSON.parse(await read('release.json')),release);
+            const robots=await read('robots.txt');
+            assert(!/^Disallow:\s*\/\s*$/im.test(robots));
+            const sw=await read('service-worker.js');
+            assert(sw.includes(release.shell)&&sw.includes(release.cache));
+            for(const pair of [[chromium,'Desktop Chrome'],[chromium,'Pixel 7'],[webkit,'iPhone 14']])try{await check(...pair)}catch(e){console.error(e);process.exitCode=1}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
