@@ -47,3 +47,19 @@ test('Separate inventory measures, one-way distances and no routing batches',()=
     assert(grid.batches.every(b=>!b.arrivals.length));
   }
 });
+
+test('Offline and rendered reference data match staged evidence without authorizing a drive',()=>{
+  const {listing,unknownFit}=require('../scripts/gunnison-access.js');
+  for(const x of batch.candidates){
+    if(x.kind==='arrival') assert.deepEqual(catalog.junctions[x.key],x.candidate_point);
+    if(x.kind==='hike') assert.equal(trails.find(t=>t.key===x.key).distance.text,x.evidence.find(e=>e.field==='distance').quote+' one way');
+  }
+  for(const c of records){
+    assert.equal(listing({legacy_ids:[c.id]}),c);
+    assert.equal(unknownFit(c,{type:'fifth_wheel'}),true);
+    assert(c.description.includes(c.referencePoint.join(', ')));
+  }
+  assert.equal(listing({id:'ridb:234057'}),undefined);
+  assert.equal(listing({id:'ridb:273348'}),undefined);
+  assert.deepEqual(JSON.parse(JSON.stringify(catalog)),catalog);
+});
