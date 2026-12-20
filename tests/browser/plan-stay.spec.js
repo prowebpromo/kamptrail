@@ -15,12 +15,13 @@ const NEVER = [[38.93563493, -120.0534906], [38.9333381, -120.0513083]];
 
 // Documented open-season fixture: 15 July 2027. Bayview and Fallen Leaf publish mid-May to mid-October.
 const SUMMER = new Date('2027-07-15T17:00:00Z'), WINTER = new Date('2027-01-15T17:00:00Z');
-async function setup(page, context, {fixture = null, delay = 0, when = SUMMER, answer = null} = {}) {
+async function setup(page, context, {fixture = null, delay = 0, when = SUMMER, answer = null, install = false} = {}) {
   const sent = [];
   // Both routing endpoints are intercepted. Nothing in these tests reaches a live router.
   sent.routes = [];
   await page.route('**/api/route.php', r => { sent.routes.push(r.request().postData()); return r.fulfill({status: 500, body: '{}'}); });
-  await page.clock.setFixedTime(when);
+  // install: a running fake clock whose timers can be fast-forwarded (2.66.3, M6). Otherwise a fixed time.
+  if (install) await page.clock.install({time: when}); else await page.clock.setFixedTime(when);
   await context.route(/^https:\/\//, r => r.fulfill({contentType: 'image/png', body: pixel}));
   await page.route('**/api/drive-times.php', async r => {
     const body = JSON.parse(r.request().postData()); sent.push(body); (sent.times ||= []).push(Date.now());
@@ -785,4 +786,81 @@ test('the printed sheet keeps dated lot closures, the pedestrian exception and o
   for (const camp of ['Fallen Leaf Campground closed for winter on October 12, 2026.', 'Nevada Beach Campground closed for winter on October 12, 2026.'])
     await expect(sheet).toContainText('From 2026-10-12: ' + camp);
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+});
+
+// 2.66.3 (WO-08 M6): a shown fire or weather result is checked again at each expiry, period end and freshness deadline,
+// and on pageshow and visibilitychange. Expired items leave the card and stale results read UNKNOWN.
+test('2.66.3: fire and weather cards drop expired items and turn UNKNOWN at their deadlines on a fake clock', async ({page, context}) => {
+  test.setTimeout(120000);
+  const sent = await setup(page, context, {install: true});
+  let base = +SUMMER;
+  const at = min => new Date(base + min * 60000).toISOString();
+  const weather = () => ({ok: true, state: 'CA',
+    forecast: {fetched_at: at(0), periods: [
+      {name: 'This afternoon', startTime: at(-60), endTime: at(30), temperature: 81, temperatureUnit: 'F', shortForecast: 'Sunny'},
+      {name: 'Tonight', startTime: at(30), endTime: at(720), temperature: 52, temperatureUnit: 'F', shortForecast: 'Clear'}]},
+    alerts: {fetched_at: at(0), items: [{headline: 'Short advisory', expires: at(10)}, {headline: 'Long advisory', expires: at(300)}]}});
+  const fire = () => ({ok: true, radius_mi: 25, fetched_at: at(0), items: [{name: 'Fixture fire', type: 'WF', distance_mi: 4, acres: 37, containment_pct: 10, source_at: at(0)}]});
+  await page.route('**/api/stay-weather.php?*', r => r.fulfill({json: weather()}));
+  await page.route('**/api/stay-fire.php?*', r => r.fulfill({json: fire()}));
+  const d = await fill(page);
+  await expect.poll(() => sent.length).toBe(2);
+  // Hold time still from here so each step lands exactly where the test puts it.
+  base = await page.evaluate(() => Date.now()) + 1000;
+  await page.clock.pauseAt(base);
+  const w = d.locator('[data-camp="' + FALLEN + '"] .kt-stay-weather'), f = d.locator('[data-camp="' + FALLEN + '"] .kt-stay-fire');
+  await w.locator('button').click(); await f.locator('button').click();
+  for (const text of ['Short advisory', 'Long advisory', 'This afternoon', 'Tonight']) await expect(w).toContainText(text);
+  await expect(f).toContainText('Fixture fire');
+  // 11 minutes: the first alert has expired. Nothing else has.
+  await page.clock.runFor(11 * 60000);
+  await expect(w).not.toContainText('Short advisory');
+  await expect(w).toContainText('Long advisory');
+  await expect(f).toContainText('Fixture fire');
+  // 16 minutes: fire perimeters and statewide alerts are past their 15-minute freshness.
+  await page.clock.runFor(5 * 60000);
+  await expect(f).toContainText('Fire perimeters UNKNOWN. Stale.');
+  await expect(f).not.toContainText('Fixture fire');
+  await expect(w).toContainText('State alerts UNKNOWN. Stale.');
+  await expect(w).not.toContainText('Long advisory');
+  await expect(w).toContainText('This afternoon');
+  // 31 minutes: the first forecast period has ended.
+  await page.clock.runFor(15 * 60000);
+  await expect(w).not.toContainText('This afternoon');
+  await expect(w).toContainText('Tonight');
+  // 61 minutes: the forecast is past its hour of freshness.
+  await page.clock.runFor(30 * 60000);
+  await expect(w).toContainText('Forecast UNKNOWN. Stale.');
+  await expect(w).not.toContainText('Tonight');
+  expect(sent.length).toBe(2);
+});
+
+test('2.66.3: returning to the page re-checks a shown result even when its timer never ran', async ({page, context}) => {
+  test.setTimeout(120000);
+  const sent = await setup(page, context, {install: true});
+  let base = +SUMMER;
+  const at = min => new Date(base + min * 60000).toISOString();
+  await page.route('**/api/stay-weather.php?*', r => r.fulfill({json: {ok: true, state: 'CA',
+    forecast: {fetched_at: at(0), periods: [{name: 'Tonight', startTime: at(0), endTime: at(720), temperature: 52, temperatureUnit: 'F', shortForecast: 'Clear'}]},
+    alerts: {fetched_at: at(0), items: [{headline: 'Long advisory', expires: at(300)}]}}}));
+  await page.route('**/api/stay-fire.php?*', r => r.fulfill({json: {ok: true, radius_mi: 25, fetched_at: at(0), items: [{name: 'Fixture fire', type: 'WF', distance_mi: 4, acres: 37, containment_pct: 10, source_at: at(0)}]}}));
+  const d = await fill(page);
+  await expect.poll(() => sent.length).toBe(2);
+  base = await page.evaluate(() => Date.now()) + 1000;
+  await page.clock.pauseAt(base);
+  const w = d.locator('[data-camp="' + FALLEN + '"] .kt-stay-weather'), f = d.locator('[data-camp="' + FALLEN + '"] .kt-stay-fire');
+  await w.locator('button').click(); await f.locator('button').click();
+  await expect(f).toContainText('Fixture fire');
+  await expect(w).toContainText('Long advisory');
+  // A suspended tab: the clock is paused, so no timer runs, but the wall clock moves on 20 minutes (setSystemTime fires no timers).
+  await page.clock.setSystemTime(new Date(base + 20 * 60000));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(f).toContainText('Fire perimeters UNKNOWN. Stale.');
+  await expect(w).toContainText('State alerts UNKNOWN. Stale.');
+  await expect(w).toContainText('Tonight');
+  // A page restored from the back-forward cache an hour later.
+  await page.clock.setSystemTime(new Date(base + 70 * 60000));
+  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+  await expect(w).toContainText('Forecast UNKNOWN. Stale.');
+  await expect(w).not.toContainText('Tonight');
 });

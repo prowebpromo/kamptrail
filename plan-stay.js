@@ -5,7 +5,7 @@
    to another device as a link that holds only choices and measurements, never names, places visited or tokens. */
 (function (global) {
   'use strict';
-  const VERSION = '2.66.2', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
+  const VERSION = '2.66.3', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
   const doc = global.document;
   // Resolves once every script in the page has run (DOMContentLoaded), or at once if the page has fully loaded.
   const domReady = doc ? new Promise(r => { if (doc.readyState === 'complete') return r(); doc.addEventListener('DOMContentLoaded', r, {once: true}); global.addEventListener?.('load', r, {once: true}); }) : Promise.resolve();
@@ -559,11 +559,39 @@
     const age = Date.now() - Date.parse(stamp);
     return typeof stamp === 'string' && section.stale !== true && age >= -10000 && age < minutes * 60000;
   }
+  // 2.66.3 (WO-08 M6): a rendered fire or weather result is checked again at its earliest expiry, period end or
+  // freshness deadline, and again whenever the page is shown or becomes visible. Expired items are removed and a
+  // stale result reads UNKNOWN until the camper asks again. Each render returns its next deadline, or null when
+  // nothing is left to expire.
+  const watches = new Map();
+  let watchTimer = 0;
+  const freshUntil = (section, minutes) => Date.parse(section?.fetched_at) + minutes * 60000;
+  const nextDeadline = list => { const now = Date.now(), due = list.filter(n => Number.isFinite(n) && n > now); return due.length ? Math.min(...due) : null; };
+  function reevaluateLookups() {
+    clearTimeout(watchTimer); watchTimer = 0;
+    let next = Infinity;
+    for (const [box, {render, fail}] of [...watches]) {
+      if (!box.isConnected) { watches.delete(box); continue; }
+      let due = null;
+      try { due = render(); } catch { fail(); due = null; }
+      if (Number.isFinite(due)) next = Math.min(next, due); else watches.delete(box);
+    }
+    if (next < Infinity) watchTimer = setTimeout(reevaluateLookups, Math.min(2147483000, Math.max(0, next - Date.now()) + 25));
+  }
+  // The first render runs here, so its errors reach the caller. Later renders that fail show the caller's UNKNOWN text.
+  function watchLookup(box, render, fail) { const due = render(); if (Number.isFinite(due)) { watches.set(box, {render, fail}); reevaluateLookups(); } }
+  function unwatchLookup(box) { watches.delete(box); }
+  if (doc && global.addEventListener) {
+    global.addEventListener('pageshow', reevaluateLookups);
+    doc.addEventListener('visibilitychange', () => { if (doc.visibilityState !== 'hidden') reevaluateLookups(); });
+  }
   async function loadFire(button) {
     const [lat, lon] = button.dataset.point.split(','), box = button.nextElementSibling;
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
     const date = value => Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleString() : 'UNKNOWN';
     const amount = (n, unit) => Number.isFinite(n) ? n.toLocaleString() + unit : 'UNKNOWN';
+    const unmapped = () => box.append(' ' + t('Some fires are unmapped. Check local alerts and evacuation orders.'));
+    unwatchLookup(box);
     button.disabled = true;
     box.textContent = 'NIFC WFIGS…';
     try {
@@ -572,28 +600,32 @@
       const result = await res.json();
       const {ok, items, radius_mi, fetched_at} = result, time = date(fetched_at);
       if (ok !== true || !Array.isArray(items) || radius_mi !== 25 || time === 'UNKNOWN') throw new Error('invalid');
-      if (!freshStayResult(result, 15)) {
-        box.textContent = [t('Fire perimeters UNKNOWN.'), t('Stale.'), t('Last fetched {time}', {time})].join(' ');
-        return;
-      }
-      box.textContent = 'NIFC WFIGS · 25 mi · ' + (items.length ? t('Last fetched {time}', {time}) : t('No active perimeters returned as of {time}', {time}) + '. ' + t('Unmapped hazards are unknown.'));
-      for (const r of items) {
-        const line = doc.createElement('p');
-        line.textContent = [r.name || 'UNKNOWN', r.type === 'RX' ? t('Prescribed fire') : r.type === 'WF' ? t('Wildfire') : 'UNKNOWN',
-          r.inside ? t('Inside perimeter') : amount(r.distance_mi, ' mi'), amount(r.acres, ' acres'),
-          t('Containment') + ': ' + amount(r.containment_pct, '%'), t('Source updated') + ' ' + date(r.source_at)].join(' · ');
-        box.append(line);
-      }
-    } catch { box.textContent = t('Fire perimeters UNKNOWN.'); }
-    finally {
-      box.append(' ' + t('Some fires are unmapped. Check local alerts and evacuation orders.'));
-      clearTimeout(timer); button.disabled = false;
-    }
+      const render = () => {
+        if (!freshStayResult(result, 15)) {
+          box.textContent = [t('Fire perimeters UNKNOWN.'), t('Stale.'), t('Last fetched {time}', {time})].join(' ');
+          unmapped();
+          return null;
+        }
+        box.textContent = 'NIFC WFIGS · 25 mi · ' + (items.length ? t('Last fetched {time}', {time}) : t('No active perimeters returned as of {time}', {time}) + '. ' + t('Unmapped hazards are unknown.'));
+        for (const r of items) {
+          const line = doc.createElement('p');
+          line.textContent = [r.name || 'UNKNOWN', r.type === 'RX' ? t('Prescribed fire') : r.type === 'WF' ? t('Wildfire') : 'UNKNOWN',
+            r.inside ? t('Inside perimeter') : amount(r.distance_mi, ' mi'), amount(r.acres, ' acres'),
+            t('Containment') + ': ' + amount(r.containment_pct, '%'), t('Source updated') + ' ' + date(r.source_at)].join(' · ');
+          box.append(line);
+        }
+        unmapped();
+        return nextDeadline([freshUntil(result, 15)]);
+      };
+      watchLookup(box, render, () => { box.textContent = t('Fire perimeters UNKNOWN.'); unmapped(); });
+    } catch { box.textContent = t('Fire perimeters UNKNOWN.'); unmapped(); }
+    finally { clearTimeout(timer); button.disabled = false; }
   }
   async function loadWeather(button) {
     const [lat, lon] = button.dataset.point.split(',');
     const box = button.nextElementSibling;
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
+    unwatchLookup(box);
     button.disabled = true;
     box.textContent = t('Checking NOAA / National Weather Service…');
     const stamp = section => {
@@ -601,6 +633,7 @@
       if (!Number.isFinite(time)) throw new Error('missing fetch time');
       return esc(t('Last fetched {time}', {time: new Date(time).toLocaleString()}));
     };
+    const failed = () => { box.textContent = t('Forecast and alerts UNKNOWN. Check your connection and try again.'); };
     try {
       if (global.navigator.onLine === false) throw new Error('offline');
       const res = await fetch('api/stay-weather.php?lat=' + lat + '&lon=' + lon, {signal: controller.signal, cache: 'no-store'});
@@ -608,16 +641,30 @@
       const result = await res.json();
       const {ok, forecast, alerts, state} = result;
       if (ok !== true || result.stale === true) throw new Error('invalid response');
-      const periods = forecast?.periods, items = alerts?.items;
-      const outlook = Array.isArray(periods) && periods.length && freshStayResult(forecast, 60) ? `<p>${stamp(forecast)}</p><ul>${periods.map(p =>
-        `<li><strong>${esc(p.name)}</strong> ${esc(p.temperature)}°${esc(p.temperatureUnit)} · ${esc(p.shortForecast)}</li>`).join('')}</ul>` : `<p>${esc(t('Forecast UNKNOWN.'))}</p>`;
-      const warnings = Array.isArray(items) && /^[A-Z]{2}$/.test(state) ?
-        `<p><strong>${esc(t('{state} statewide alerts', {state}))}</strong> · ${stamp(alerts)}</p>` +
-        (items.length && freshStayResult(alerts, 15) ? `<ul>${items.map(a => `<li>${esc(a.headline || a.event)}</li>`).join('')}</ul>` : `<p>${esc(t('State alerts UNKNOWN.'))}</p>`) :
-        `<p>${esc(t('State alerts UNKNOWN.'))}</p>`;
-      box.innerHTML = `<p><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">NOAA / National Weather Service</a></p>${warnings}${outlook}`;
+      // A period or alert stays only until its own end. One without a readable end is bounded by the freshness deadline.
+      const ends = value => Date.parse(value);
+      const current = (list, key) => (Array.isArray(list) ? list : []).filter(x => !Number.isFinite(ends(x?.[key])) || ends(x[key]) > Date.now());
+      const render = () => {
+        const periods = current(forecast?.periods, 'endTime'), items = current(alerts?.items, 'expires');
+        const forecastFresh = Array.isArray(forecast?.periods) && freshStayResult(forecast, 60), alertsFresh = Array.isArray(alerts?.items) && freshStayResult(alerts, 15);
+        // A result that was fresh once and has aged says so, with its fetch time, until the camper asks again.
+        const wasStale = section => Number.isFinite(Date.parse(section?.fetched_at));
+        const outlook = periods.length && forecastFresh ? `<p>${stamp(forecast)}</p><ul>${periods.map(p =>
+          `<li><strong>${esc(p.name)}</strong> ${esc(p.temperature)}°${esc(p.temperatureUnit)} · ${esc(p.shortForecast)}</li>`).join('')}</ul>`
+          : `<p>${esc(t('Forecast UNKNOWN.'))}${!forecastFresh && wasStale(forecast) ? ' ' + esc(t('Stale.')) + ' ' + stamp(forecast) : ''}</p>`;
+        const warnings = Array.isArray(alerts?.items) && /^[A-Z]{2}$/.test(state) ?
+          `<p><strong>${esc(t('{state} statewide alerts', {state}))}</strong> · ${stamp(alerts)}</p>` +
+          (items.length && alertsFresh ? `<ul>${items.map(a => `<li>${esc(a.headline || a.event)}</li>`).join('')}</ul>`
+            : `<p>${esc(t('State alerts UNKNOWN.'))}${!alertsFresh && wasStale(alerts) ? ' ' + esc(t('Stale.')) : ''}</p>`) :
+          `<p>${esc(t('State alerts UNKNOWN.'))}</p>`;
+        box.innerHTML = `<p><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">NOAA / National Weather Service</a></p>${warnings}${outlook}`;
+        return nextDeadline([
+          ...(forecastFresh && periods.length ? [freshUntil(forecast, 60), ...periods.map(p => ends(p.endTime))] : []),
+          ...(alertsFresh && items.length ? [freshUntil(alerts, 15), ...items.map(a => ends(a.expires))] : [])]);
+      };
+      watchLookup(box, render, failed);
     } catch {
-      box.textContent = t('Forecast and alerts UNKNOWN. Check your connection and try again.');
+      failed();
     } finally { clearTimeout(timer); button.disabled = false; }
   }
   function cellHtml(grid, cell, baseIndex) {

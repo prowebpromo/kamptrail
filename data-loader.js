@@ -778,7 +778,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.66.2',
+    version:'2.66.3',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
@@ -904,7 +904,11 @@
     loadStates:async codes=>{const result=await loadBatch(codes,true);if(detailVisible()&&window.KampTrailForecast?.active(api.getCurrentFilters()))await window.KampTrailForecast.ensureStates(codes);return result;},
     refresh:()=>detailVisible()?loadBatch(getVisibleStates(),true):Promise.resolve(api.getLoadStatus()),
     getStateTotals:stateTotals,
-    focusCampsite(id,{preserveFilters=false}={}){
+    // `current`, when given, is the caller's check that it still wants this campsite (2.66.3, WO-08 M11).
+    // A superseded request resets no filters, moves nothing and opens no popup.
+    focusCampsite(id,{preserveFilters=false,current=null}={}){
+      const wanted=()=>typeof current!=='function'||current()===true;
+      if(!wanted())return false;
       const site=api.getCampsiteById(id);if(!site)return false;
       let marker=state.markers.get(site.properties.id);
       if(!marker && !preserveFilters && typeof window.KampTrailFilters?.reset==='function') {window.KampTrailFilters.reset();marker=state.markers.get(site.properties.id);}
@@ -916,7 +920,7 @@
       // Chunked cluster loading can lag behind a focus request, so wait until the marker is placed.
       let tries=0;
       const attempt=()=>{
-        if(focusSeq!==state.focusSeq)return;
+        if(focusSeq!==state.focusSeq||!wanted())return;
         if(!state.clusterGroup.zoomToShowLayer){marker.openPopup();return;}
         // Wait for chunked cluster loading to finish. Later chunks re-cluster and would close the popup.
         if(!state.chunking&&(marker.__parent||state.map.hasLayer(marker))){
@@ -924,7 +928,7 @@
           // A popup bound to the marker closes whenever markercluster re-clusters it (zoom animation,
           // later chunks, neighboring states loading), losing anything the camper opened in it.
           // A map-level popup at the campsite's point survives re-clustering.
-          let opened=false;const show=()=>{if(opened||focusSeq!==state.focusSeq)return;opened=true;fallback();};
+          let opened=false;const show=()=>{if(opened||focusSeq!==state.focusSeq||!wanted())return;opened=true;fallback();};
           state.clusterGroup.zoomToShowLayer(marker,()=>setTimeout(show,0));
           setTimeout(show,1500);
           return;

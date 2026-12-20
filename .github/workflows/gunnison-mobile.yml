@@ -2,26 +2,29 @@ name: Gunnison mobile preview checks
 on:
   pull_request:
     paths:
-      - 'app.js'
-      - 'data-loader.js'
-      - 'data-quality.js'
-      - 'routes.js'
-      - 'trip-planner.js'
-      - 'scripts/build-release.js'
-      - 'service-worker.js'
-      - 'index.html'
-      - 'app.css'
-      - 'plan-stay.js'
-      - 'tests/browser/gunnison.spec.js'
-      - 'scripts/build-gunnison-pages.js'
       - 'scripts/gunnison-access.js'
+      - 'scripts/build-gunnison-pages.js'
       - 'scripts/gunnison-mobile.cjs'
+      - 'tests/browser/gunnison.spec.js'
       - '.github/workflows/gunnison-mobile.yml'
+      - 'plan-stay.js'
+      - 'excursions.js'
+      - 'trip-planner.js'
+      - 'routes.js'
+      - 'data-quality.js'
+      - 'data-loader.js'
+      - 'app.js'
+      - 'app.css'
+      - 'index.html'
+      - 'service-worker.js'
+      - 'package.json'
+      - 'scripts/build-release.js'
+      - 'scripts/preview/**'
+      - 'scripts/ci/expected-preview.js'
 permissions:
   contents: read
 jobs:
   offline:
-    if: github.event.pull_request.number == 274
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -38,6 +41,8 @@ jobs:
           KAMPTRAIL_PUBLIC_URL: https://preview.kamptrail.com/
       - run: node scripts/preview/build-preview.js --sha "${{ github.event.pull_request.head.sha }}" --pr "${{ github.event.pull_request.number }}"
       - run: node scripts/gunnison-mobile.cjs
+        env:
+          EXPECTED_PR: ${{ github.event.pull_request.number }}
       - name: Render the Gunnison views against the preview package
         if: success() || failure()
         run: npx playwright test tests/browser/gunnison.spec.js --reporter=list

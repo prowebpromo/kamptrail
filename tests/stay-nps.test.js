@@ -62,3 +62,30 @@ test('NPS validates complete park-specific results, strips non-NPS links and cac
     assert.equal(calls,5);
   } finally { fs.rmSync(dir, {recursive:true, force:true}); }
 });
+
+// 2.66.3 (WO-08 L2): a colliding fresh park entry no longer denies service.
+test('2.66.3: colliding park codes get independent hits from a bounded second slot', {skip:!capable}, () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kt-nps-'));
+  try {
+    const result = php(`
+      require ${JSON.stringify(lib)};
+      $dir = ${JSON.stringify(dir)};
+      $seen = []; $pair = null;
+      foreach (range('a','z') as $x) foreach (range('a','z') as $y) foreach (range('a','z') as $z) {
+        if ($pair) break 3;
+        $c = ksn_code(['parkCode'=>"a$x$y$z"]);
+        $s = substr(hash('sha256', $c), 0, 3);
+        if (isset($seen[$s])) $pair = [$seen[$s], $c]; else $seen[$s] = $c;
+      }
+      $calls = 0;
+      $http = function($c) use (&$calls) { $calls++; return ['total'=>'1','start'=>'0','data'=>[(object)['parkCode'=>$c,'title'=>'Closure','description'=>'Road work','category'=>'Closure','url'=>'https://www.nps.gov/' . $c . '/']]]; };
+      $t = 1800000000;
+      $a = ksn_cached($dir, $pair[0], $t, $http); $b = ksn_cached($dir, $pair[1], $t, $http);
+      $a2 = ksn_cached($dir, $pair[0], $t + 60, $http); $b2 = ksn_cached($dir, $pair[1], $t + 60, $http);
+      echo json_encode(['pair'=>$pair, 'a'=>$a, 'b'=>$b, 'same'=>$a === $a2 && $b === $b2, 'calls'=>$calls, 'files'=>count(glob("$dir/*.json"))]);`);
+    assert.notEqual(result.pair[0], result.pair[1]);
+    assert.equal(result.a.park_code, result.pair[0]);
+    assert.equal(result.b.park_code, result.pair[1]);
+    assert.deepEqual([result.same, result.calls, result.files], [true, 2, 3]);
+  } finally { fs.rmSync(dir, {recursive:true, force:true}); }
+});

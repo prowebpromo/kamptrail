@@ -202,6 +202,31 @@ function kf_lock(string $path, bool $exclusive = true) {
     if (!flock($f, ($exclusive ? LOCK_EX : LOCK_SH) | LOCK_NB)) { fclose($f); return null; } return $f;
 }
 function kf_unlock($lock): void { if (is_resource($lock)) { flock($lock, LOCK_UN); fclose($lock); } }
+// 2.66.3 (WO-08 L2): a fixed cache slot plus one bounded second slot. Slots are locked in the order given and held
+// until the call ends. Every reuse checks the exact key with $owns. A fresh entry for another key is never evicted:
+// when both slots hold one, nothing is fetched or written and the caller answers unavailable.
+// $fill returns [value, json] and runs only with every probed slot locked.
+function kf_slot_cache(array $files, int $limit, int $now, callable $lock, callable $owns, callable $fill): ?array {
+    $locks = [];
+    try {
+        $free = null;
+        foreach ($files as $file) {
+            $l = $lock("$file.lock");
+            if (!$l) return null;
+            $locks[] = $l;
+            $entry = json_decode(kf_read("$file.json", $limit) ?? 'null', true);
+            if (is_array($entry) && ($entry['until'] ?? 0) > $now) {
+                if ($owns($entry)) return ($entry['time'] ?? PHP_INT_MAX) > $now + 10 ? null : $entry['value'];
+                continue;
+            }
+            $free ??= $file;
+        }
+        if ($free === null) return null;
+        [$value, $json] = $fill();
+        kf_write("$free.json", $json);
+        return $value;
+    } finally { foreach (array_reverse($locks) as $l) kf_unlock($l); }
+}
 function kf_usage(string $dir): int {
     $total = 0; $count = 0;
     foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS)) as $f) {

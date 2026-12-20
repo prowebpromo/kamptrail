@@ -79,25 +79,20 @@ function ksn_budget(string $dir, int $now): void {
 }
 
 function ksn_cached(string $dir, string $code, int $now, callable $http): ?array {
-    $path = $dir . '/' . substr(hash('sha256', $code), 0, 3);
-    $lock = kf_lock("$path.lock");
-    if (!$lock) return null;
-    try {
-        $entry = json_decode(kf_read("$path.json", 65536) ?? 'null', true);
-        if (($entry['until'] ?? 0) > $now) {
-            if ($entry['code'] !== $code || $entry['time'] > $now + 10) return null;
-            return $entry['value'];
-        }
-        ksn_budget($dir, $now);
-        try {
-            $value = ksn_normalize($code, $now, $http($code));
-            $json = json_encode(['code'=>$code, 'time'=>$now, 'until'=>$now+900, 'value'=>$value], JSON_THROW_ON_ERROR);
-            kf_assert(strlen($json) <= 65536);
-        } catch (Throwable $e) {
-            $value = null;
-            $json = json_encode(['code'=>$code, 'time'=>$now, 'until'=>$now+60, 'value'=>null], JSON_THROW_ON_ERROR);
-        }
-        kf_write("$path.json", $json);
-        return $value;
-    } finally { kf_unlock($lock); }
+    $hash = hash('sha256', $code);
+    // 2.66.3 (WO-08 L2): the fixed slot and one bounded second slot (256), exact park code checked on every reuse.
+    $files = [$dir . '/' . substr($hash, 0, 3), $dir . '/x' . substr($hash, 3, 2)];
+    return kf_slot_cache($files, 65536, $now, fn($p)=>kf_lock($p), fn($e)=>($e['code'] ?? null) === $code,
+        function() use ($dir, $code, $now, $http) {
+            ksn_budget($dir, $now);
+            try {
+                $value = ksn_normalize($code, $now, $http($code));
+                $json = json_encode(['code'=>$code, 'time'=>$now, 'until'=>$now+900, 'value'=>$value], JSON_THROW_ON_ERROR);
+                kf_assert(strlen($json) <= 65536);
+            } catch (Throwable $e) {
+                $value = null;
+                $json = json_encode(['code'=>$code, 'time'=>$now, 'until'=>$now+60, 'value'=>null], JSON_THROW_ON_ERROR);
+            }
+            return [$value, $json];
+        });
 }
