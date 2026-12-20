@@ -5,7 +5,7 @@
    to another device as a link that holds only choices and measurements, never names, places visited or tokens. */
 (function (global) {
   'use strict';
-  const VERSION = '2.65.0', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
+  const VERSION = '2.66.0', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
   const doc = global.document;
   // Resolves once every script in the page has run (DOMContentLoaded), or at once if the page has fully loaded.
   const domReady = doc ? new Promise(r => { if (doc.readyState === 'complete') return r(); doc.addEventListener('DOMContentLoaded', r, {once: true}); global.addEventListener?.('load', r, {once: true}); }) : Promise.resolve();
@@ -84,13 +84,13 @@
   const store = {get() { try { return JSON.parse(global.localStorage.getItem(KEY) || 'null'); } catch { return null; } },
     set(p) { try { global.localStorage.setItem(KEY, JSON.stringify({...clean(p), savedAt: new Date().toISOString()})); return true; } catch { return false; } }};
 
-  const Z = global.KampTrailZion, M = global.KampTrailMoab;
-  const regional = () => plan?.region==='moab' ? M : plan?.region==='zion' ? Z : null;
+  const Z = global.KampTrailZion, M = global.KampTrailMoab, G = global.KampTrailGunnison;
+  const regional = () => plan?.region==='gunnison' ? G : plan?.region==='moab' ? M : plan?.region==='zion' ? Z : null;
   const link = (name,url) => '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>';
   function regionalCamps() {
     // Explicitly limit the choice set. No radius fallback or facility centroids.
     return regional().catalog.records.map(c=>({...c,feature:{type:'Feature',properties:{id:plan.region+':fork-'+c.key,name:c.name},
-      geometry:{type:'Point',coordinates:c.point.slice().reverse()}}}));
+      geometry:{type:'Point',coordinates:(c.referencePoint||c.point).slice().reverse()}}}));
   }
   function regionalCard(c,print) {
     const season=regional().seasonal?.(planDate());
@@ -100,8 +100,8 @@
       '" aria-pressed="'+(plan[key]===c.id)+'">'+(key==='primary'?'Base':'Backup')+(plan[key]===c.id?' ✓':'')+'</button>').join('');
     return '<article class="kt-stay-camp" data-camp="'+c.id+'"><h4>'+(role?role+' · ':'')+esc(c.name)+'</h4>'+
       '<p>'+esc(c.description)+'</p><p class="kt-stay-warn">'+(closed?'Closed on selected date. ':c.key==='south'?'Season UNKNOWN for selected date. ':'')+
-      'Confirm site, driveway, hookups and availability with the operator.</p><p>Entrance '+c.point.join(', ')+' '+link('Recreation.gov',c.url)+'</p>'+
-      (print?'':weatherButton(c.point)+'<div class="kt-stay-row">'+buttons+'</div>')+'</article>';
+      'Confirm site, driveway, hookups and availability with the operator.</p><p>'+(c.referencePoint?'':'Entrance '+c.point.join(', ')+' ')+link('Recreation.gov',c.url)+'</p>'+
+      (print?'':weatherButton(c.referencePoint||c.point)+'<div class="kt-stay-row">'+buttons+'</div>')+'</article>';
   }
   function regionalRules() {
     const c=regional().catalog;
@@ -127,7 +127,7 @@
   }
   function regionalSheet(bases,hikes) {
     const grid=regional().compare(bases,hikes,plan.day,planDate());
-    return '<h1>'+(regional()===M?'Moab':'Zion')+' · Offline field sheet</h1><p>'+esc(planDate())+' · America/Denver</p><p>'+
+    return '<h1>'+(regional()===G?'Gunnison':regional()===M?'Moab':'Zion')+' · Offline field sheet</h1><p>'+esc(planDate())+' · America/Denver</p><p>'+
       esc(RIG_LABEL[plan.rig.type])+' '+(plan.rig.lengthFt||'UNKNOWN')+' ft · '+esc(DAY_LABEL[plan.day.kind])+' '+
       (plan.day.lengthFt||'UNKNOWN')+' ft · '+(plan.day.towing?'towing':'unhitched')+'</p>'+regionalRules()+
       bases.map(c=>regionalCard(c,true)).join('')+(bases.length===1?'<p>Backup not selected.</p>':'')+regionalRows(grid,bases,hikes,true);
@@ -709,9 +709,9 @@
       if (!siteDetails || !catalogue || !evidence.generation) throw new Error('Incomplete evidence');
       details = siteDetails;
       rawEvidence = evidence;
-      if ((!Z && plan.region==='zion') || (!M && plan.region==='moab')) throw Error('Missing regional access rules');
+      if ((!G && plan.region==='gunnison') || (!Z && plan.region==='zion') || (!M && plan.region==='moab')) throw Error('Missing regional access rules');
       data = {...evidence,regions:{...evidence.regions},hikes:{...evidence.hikes},arrivals:{...evidence.arrivals}};
-      for (const [region,engine] of [['zion',Z],['moab',M]]) {
+      for (const [region,engine] of [['zion',Z],['moab',M],['gunnison',G]]) {
         if (!engine) continue;
         data.regions[region]=engine.catalog.area;
         for(const hike of engine.catalog.trails) data.hikes[hike.id]=hike;
