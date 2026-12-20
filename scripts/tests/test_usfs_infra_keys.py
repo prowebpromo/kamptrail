@@ -148,6 +148,36 @@ class InfraKeys(unittest.TestCase):
                 infra.main(opener=Service([opportunity(1, '33452', '1.1')], [site(1, '1.1', '5', name='A'), site(2, '1.1', '5', name='B')]), out=out, source=source)
             self.assertEqual(out.read_bytes(), b'saved capture')
 
+    # WO-08 M10: an object id read twice must be the same site both times, or the refresh stops.
+    def test_divergent_duplicate_object_ids_abort_before_replacing_the_capture(self):
+        row = site(10, '9391.001191', '232156', kind='CAMPGROUND')
+        self.assertEqual(infra.merge_reads([row['attributes']], [dict(row['attributes'])]), [row['attributes']])
+        for change in ({'site_cn': '9391.009999'}, {'public_site_name': 'Renamed Camp'}, {'latitude': 39.5}, {'rec1stop_id': '999999'}):
+            changed = {**row['attributes'], **change}
+            for reads in (([row['attributes']], [changed]), ([changed], [row['attributes']])):
+                with self.assertRaises(RuntimeError):
+                    infra.merge_reads(*reads)
+        # End to end: the camping read returns a changed facility for the same object id. The saved bytes stay.
+        class Diverging(Service):
+            def __call__(self, url, timeout=None):
+                camping = 'RecInfraRecreationSites' in url and 'rec1stop_id' not in parse_qs(urlsplit(url).query)['where'][0]
+                saved = self.rows['RecInfraRecreationSites']
+                if camping:
+                    self.rows['RecInfraRecreationSites'] = [{'attributes': {**r['attributes'], 'public_site_name': 'Changed'}} for r in saved]
+                try:
+                    return super().__call__(url, timeout)
+                finally:
+                    self.rows['RecInfraRecreationSites'] = saved
+        with tempfile.TemporaryDirectory() as directory:
+            source, out = self.saved(directory, [33452]), Path(directory) / 'keys.json'
+            out.write_bytes(b'saved capture')
+            with self.assertRaises(RuntimeError):
+                infra.main(opener=Diverging([opportunity(1, '33452', '9391.001191')], [row]), out=out, source=source)
+            self.assertEqual(out.read_bytes(), b'saved capture')
+            # Identical duplicates across both reads are one site.
+            document = infra.main(opener=Service([opportunity(1, '33452', '9391.001191')], [row]), out=out, source=source, today=date(2026, 12, 20))
+            self.assertEqual(list(document['sites']), ['9391.001191'])
+
     # Codex round 1 on PR #245, finding 1: a site without a facility id beside the linked one is evidence.
     def test_a_neighbouring_camping_site_without_a_facility_is_captured(self):
         antelope = site(1, '5271.002731', '232016', name='Antelope (Boise National Forest, ID)', internal='ANTELOPE CAMPGROUND', lat=44.33622, lng=-116.18847)
