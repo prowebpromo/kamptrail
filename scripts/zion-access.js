@@ -2,11 +2,11 @@
 // Draft-only preflight. No routing service or release import. See docs/hikes/candidates/zion.md.
 // A rule can forbid a request. Clearing one limit never authorizes a trip.
 const directions = new Map([
-  ['parus', 'Pa\'rus Trail: start at the Zion Canyon Visitor Center, stop 1. Use the underpass, never walk on Canyon Junction Bridge.'],
+  ['parus', 'Pa\'rus Trail: use Zion Canyon Visitor Center parking, then walk to the trail at stop 1. Use the underpass, never walk on Canyon Junction Bridge.'],
   ['watchman', 'Watchman Trail closed pending repairs. The campground is separate.'],
   ['grotto', 'Grotto Trail: Zion Lodge, stop 5. The Grotto at stop 6 is the other end.'],
   ['riverside', 'Riverside Walk: Temple of Sinawava, stop 9.'],
-  ['canyon-overlook', 'Canyon Overlook north lot, east of the tunnel. Parking is limited.']
+  ['canyon-overlook', 'Canyon Overlook north lot, east of the tunnel. Over 19 ft including combinations prohibited in the north lot. The parking area immediately east of the tunnel requires right turns on entry and exit.']
 ]);
 
 function dimensions(vehicle, lengthOnly = false) {
@@ -41,9 +41,30 @@ function seasonal(date) {
     Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0,10) === date;
   const within = (from, to) => valid && date >= from && date <= to;
   let shuttle = 'UNKNOWN';
-  if (within('2026-10-25','2026-11-28') || within('2026-12-26','2027-01-02')) shuttle = 'service';
+  if (within('2026-10-25','2026-11-28') || within('2026-12-26','2026-12-31')) shuttle = 'service';
   if (within('2026-11-29','2026-12-25')) shuttle = 'no_service';
   return {shuttle, south: within('2026-10-23','2026-12-31') ? 'closed' : 'UNKNOWN'};
+}
+
+// WGS84 [lat, lon]. Physical junctions only. Never pass these to directions as authorization.
+const entrances = new Map([
+  ['watchman', Object.freeze([37.1987233, -112.9860116])],
+  ['south', Object.freeze([37.2046815, -112.9833816])]
+]);
+const visitorAisle = Object.freeze([37.1990079, -112.9858142]);
+
+function arrivalFor(hike, shuttle, issues) {
+  if (hike === 'watchman') return {mode:'closed', junction:null};
+  if (hike === 'parus') {
+    const regular = !issues.includes('day_length_unknown') && !issues.includes('visitor_center_large_vehicle_lot_only');
+    return {mode:'parking_walk', junction:regular ? visitorAisle : null};
+  }
+  if (hike === 'grotto' || hike === 'riverside') {
+    return {mode:shuttle === 'service' ? 'shuttle_walk' : 'access_unconfirmed',
+      stop:hike === 'grotto' ? 5 : 9, junction:null};
+  }
+  if (hike === 'canyon-overlook') return {mode:'private_vehicle', junction:null};
+  return {mode:'UNKNOWN', junction:null};
 }
 
 function review(trip = {}) {
@@ -71,12 +92,19 @@ function review(trip = {}) {
     for (const issue of dimensions(dayVehicle)) issues.push('day_highway_' + issue);
     for (const issue of dimensions(dayVehicle, true)) issues.push('north_lot_' + issue);
   }
-  // No reviewed camp entrances or trailhead routing pins yet. Never trust caller-supplied coordinates.
-  issues.push('camp_entrance_unverified', 'arrival_unverified');
+  const campJunction = entrances.get(camp) || null;
+  const arrival = arrivalFor(hike, season.shuttle, issues);
+  if (!campJunction) issues.push('camp_entrance_unverified');
+  if (!arrival.junction) issues.push('arrival_unverified');
+  // No verified site eligibility or pedestrian connection in the release ledger.
+  issues.push('site_access_unverified');
+  if (hike === 'parus') issues.push('walking_connection_unverified');
   let guidance = directions.get(hike) || 'UNKNOWN';
   if (issues.includes('beyond_lodge_authorization_required')) guidance += ' Over 19 ft: do not drive past Zion Lodge without verified authorization.';
   if (issues.includes('shuttle_only')) guidance += ' Private driving blocked during shuttle service.';
   if (issues.includes('shuttle_dates_unknown')) guidance += ' Shuttle schedule UNKNOWN for this date.';
-  return {guidance, issues, routable: false, point: null};
+  if (issues.includes('visitor_center_large_vehicle_lot_only')) guidance += ' Use only designated large-vehicle parking. Entrance UNKNOWN.';
+  if (issues.includes('lodge_designated_oversize_spaces_only')) guidance += ' Over 19 ft: designated Lodge spaces only. Do not drive beyond the Lodge.';
+  return {guidance, issues, campJunction, arrival, season, routable: false, point: null};
 }
 module.exports = {dimensions, approach, seasonal, review};

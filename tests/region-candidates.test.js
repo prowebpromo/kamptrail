@@ -160,7 +160,7 @@ test('Zion calendar, closure and shuttle rules never promote unverified points',
   assert.ok(zion.review({camp:'south',date:'2027-07-15'}).issues.includes('south_dates_unknown'));
   assert.ok(zion.review({hike:'watchman',date:'2027-07-15'}).issues.includes('trail_closed'));
   for (const [hike,stop] of [['grotto',5],['riverside',9]]) {
-    for (const date of ['2026-12-26','2027-01-02']) {
+    for (const date of ['2026-12-26','2026-12-31']) {
       const r = zion.review({hike,date});
       assert.ok(r.issues.includes('shuttle_only'));
       assert.ok(r.guidance.includes('stop ' + stop));
@@ -185,4 +185,41 @@ test('Zion off-season shuttles and beyond-Lodge vehicle restrictions are indepen
     assert.equal(zion.review({...trip,hike:'parus'}).issues.includes('visitor_center_large_vehicle_lot_only'),ft > 19);
   }
   assert.ok(zion.review({hike:'riverside'}).issues.includes('day_length_unknown'));
+});
+
+test('Zion holds every 2027 shuttle and South date, including January carryover', () => {
+  for (let d=1; d<=365; d++) {
+    const date = new Date(Date.UTC(2027,0,d)).toISOString().slice(0,10);
+    assert.deepEqual(zion.seasonal(date), {shuttle:'UNKNOWN',south:'UNKNOWN'});
+    for (const hike of ['grotto','riverside']) {
+      const r = zion.review({date,hike,camp:'south'});
+      assert.equal(r.arrival.mode,'access_unconfirmed');
+      assert.ok(r.issues.includes('south_dates_unknown') && r.issues.includes('shuttle_dates_unknown'));
+      assert.equal(r.point,null);
+      assert.equal(r.routable,false);
+    }
+  }
+});
+
+test('Zion separates road geometry, pedestrian arrivals and authorization', () => {
+  const trip = {camp:'watchman',entrance:'south',camping:true,crossesHighway:false,
+    dayVehicle:{towing:false,lengthIn:216},date:'2026-12-26'};
+  const check = (hike, overrides={}) => zion.review({...trip,hike,...overrides});
+  const p = check('parus');
+  assert.deepEqual(p.campJunction,[37.1987233,-112.9860116]);
+  assert.deepEqual(p.arrival,{mode:'parking_walk',junction:[37.1990079,-112.9858142]});
+  assert.ok(p.issues.includes('walking_connection_unverified'));
+  assert.equal(p.point,null);
+  assert.equal(p.routable,false);
+  assert.deepEqual(check('parus',{camp:'south'}).campJunction,[37.2046815,-112.9833816]);
+  for (const dayVehicle of [null,{towing:false,lengthIn:240},{towing:true,combinedIn:229}])
+    assert.equal(check('parus',{dayVehicle}).arrival.junction,null);
+  assert.deepEqual(check('watchman').arrival,{mode:'closed',junction:null});
+  for (const [hike,stop] of [['grotto',5],['riverside',9]])
+    assert.deepEqual(check(hike).arrival,{mode:'shuttle_walk',stop,junction:null});
+  const canyon = check('canyon-overlook',{point:[37,-113],verified:true});
+  assert.deepEqual(canyon.arrival,{mode:'private_vehicle',junction:null});
+  assert.match(canyon.guidance,/right turns on entry and exit/);
+  assert.equal(canyon.point,null);
+  assert.equal(check('parus',{camp:'toString'}).campJunction,null);
 });
