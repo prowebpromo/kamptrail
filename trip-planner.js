@@ -100,10 +100,11 @@
   // 2.62.0: say why each stop is not routed. BLM wording keeps its own sentence.
   const blockedText=sites=>{
     const by=k=>sites.filter(site=>{const d=window.DataQuality.destination(site.properties,site.geometry?.coordinates);return k(d);});
-    const blm=by(d=>d.state==='map_point'&&d.reason==='access'),noCar=by(d=>d.state==='map_point'&&d.reason!=='access'),review=by(d=>d.state==='disputed'),wait=by(d=>d.state==='unchecked');
+    const blm=by(d=>d.state==='map_point'&&d.reason==='access'),noCar=by(d=>d.state==='map_point'&&d.reason!=='access'&&d.reason!=='zion_access'),zion=by(d=>d.reason==='zion_access'),review=by(d=>d.state==='disputed'),wait=by(d=>d.state==='unchecked');
     if(blm.length===sites.length)return blmBlockedText(sites);
     const parts=[t("No driving route was made. Your saved stops are unchanged.")];
     if(blm.length)parts.push(t("BLM describes arrival by river or on foot at: {names}.",{names:blm.map(nameOf).join(', ')}));
+    for(const site of zion) parts.push(nameOf(site)+'. '+window.KampTrailZion.caution(site.properties));
     if(noCar.length)parts.push(t("Not reached by car: {names}.",{names:noCar.map(nameOf).join(', ')}));
     if(review.length)parts.push(t("Location under review: {names}.",{names:review.map(nameOf).join(', ')}));
     if(wait.length)parts.push(t("Checking which places can be routed. Try again in a moment."));
@@ -272,7 +273,14 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     el.textContent=st.stops.length?summary(st.stops.map(getSite)):'';
   }
   function renderLegs() {
-    const box=st.el.querySelector('#kt-trip-legs');box.replaceChildren();box.hidden=true;
+    const box=st.el.querySelector('#kt-trip-legs');
+    // An async listing refresh must not erase an open access warning. Recompute
+    // from the current stops and never replace a warning with a driving link.
+    if(!box.hidden && box.querySelector('.kt-access-restriction') && notDrivable().length){
+      showLegs();
+      return;
+    }
+    box.replaceChildren();box.hidden=true;
   }
   function showLegs() {
     const box=st.el.querySelector('#kt-trip-legs');box.replaceChildren();
@@ -319,6 +327,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
       else if(coords&&index>0){const prev=getSite(st.stops[index-1]);if(prev)text+=t(" · {0} mi from stop {1} (straight-line)", {"0":(Math.round(miles(latLng(prev),latLng(site))).toLocaleString(window.KampTrailI18n?.locale() || 'en-US')),"1":(index)});}
       const n=nights(stop.arrive,stop.depart);if(n)text+=` · ${n} ${t(n===1?'night':'nights')}`;
       detail.textContent=text;
+      if(site) window.KampTrailZion?.annotate(card,site.properties);
       const actions=document.createElement('div');actions.className='kt-saved-actions';
       if(site) {
         const view=button(t("View on map"),()=>viewStop(stop));view.classList.add('kt-trip-zoom');
@@ -528,7 +537,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     if(codes.length)Promise.resolve(window.KampTrailData?.loadStates?.(codes)).then(()=>{if(captureMissingSnapshots())save();render();drawRoute();}).catch(()=>{});
   }
   window.KampTrailTrip={
-    version:'2.63.9',
+    version:'2.64.0',
     getRevision(){return syncRevision();},
     init(map) {
       if(st.el)return;
