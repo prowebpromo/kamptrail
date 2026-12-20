@@ -92,6 +92,19 @@ async function run(engine,device,stop) {
       assert(cached[1]?.generation && cached[2]?.generation);
     };
     await checkCache();
+    const article=await context.newPage();
+    try{
+      for(const h of [null,...Z.catalog.trails]){
+        const rel='hikes/zion'+(h?'-'+h.key:'')+'.html';
+        const result=await article.goto(origin+rel,nav);
+        assert.equal(result.status(),200);
+        await article.locator('a[href^="/#stay="]').click();
+        await expect(article.locator('#kt-stay-hikes input:checked')).toHaveCount(h?1:5,{timeout:30000});
+        const state=await article.evaluate(()=>[KampTrailStay.plan(),JSON.parse(localStorage.getItem(KampTrailStay.KEY))]);
+        assert.deepEqual(state[0].hikes,h?[h.id]:plan.hikes);
+        assert.deepEqual(stay.clean(state[1]),expected);
+      }
+    }finally{await article.close();}
     await page.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated',null,{timeout:90000});
     if(stop) await new Promise(done=>{server.close(done);server.closeAllConnections();});
     else {await context.unrouteAll({behavior:'wait'});await context.setOffline(true);}

@@ -22,5 +22,12 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run build
+        env:
+          KAMPTRAIL_PUBLIC_URL: https://preview.kamptrail.com/
       - run: node scripts/preview/build-preview.js --sha "${{ github.event.pull_request.head.sha }}" --pr "${{ github.event.pull_request.number }}"
       - run: node scripts/zion-mobile.cjs
+      - name: Render the Zion views against the preview package
+        if: success() || failure()
+        run: npx playwright test tests/browser/zion.spec.js --reporter=list
+        env:
+          KAMPTRAIL_SERVE_DIR: dist/preview/site

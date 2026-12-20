@@ -41,3 +41,38 @@ test('Zion routes only the selected passenger leg and rechecks each vehicle and 
   expect(outcomes).toEqual([['map_point',false,false],['map_point',false,false]]);
   expect(calls).toHaveLength(1);
 });
+
+test('Zion restrictions agree in search, map, detail, comparison, itinerary, directions and routing',async({page,context})=>{
+  test.setTimeout(120000);
+  const requests=[];
+  await context.route(/\/api\/(route|drive-times)\.php/,r=>{requests.push(r.request().url());return r.abort();});
+  await page.goto('/#'+S.encode({...plan,day:{...plan.day,lengthFt:20},tripDate:'2027-07-15'}),{waitUntil:'domcontentloaded'});
+  const warning=Z.catalog.warning;
+  await expect(page.locator('#kt-stay-compare')).toContainText(warning,{timeout:40000});
+  await page.locator('#kt-stay [data-act=close]').click();
+  await page.evaluate(async()=>{await KampTrailMapDataReady;await KampTrailData.loadStates(['UT']);});
+  for(const c of Z.catalog.records){
+    const site=await page.evaluate(id=>{
+      const f=KampTrailData.getCampsiteById(id);
+      return f && {id:f.properties.id,name:f.properties.name};
+    },c.id);
+    expect(site,'Published record '+c.id).toBeTruthy();
+    await page.locator('#destination').fill(site.name);
+    await expect(page.locator('#search-results')).toContainText(warning);
+    await page.locator('#destination').press('Escape');
+    expect(await page.evaluate(id=>KampTrailData.focusCampsite(id),c.id)).toBe(true);
+    const detail=page.locator('.leaflet-popup .kt-site-popup');
+    await expect(detail).toContainText(c.description);
+    await expect(detail).toContainText(warning);
+    await expect(detail.locator('[data-kt-routing]')).toHaveAttribute('data-kt-routing','map_point');
+    await expect(page.locator('.site-card').filter({hasText:c.description}).first()).toContainText(warning);
+    await page.locator('.leaflet-popup-close-button').first().click();
+  }
+  await page.evaluate(ids=>ids.forEach(id=>KampTrailTrip.addStop(id)),[plan.primary,plan.backup]);
+  for(const c of Z.catalog.records) await expect(page.locator('#kt-trip-drawer .kt-saved-stop').filter({hasText:c.description}).first()).toContainText(warning);
+  await page.locator('#kt-trip-directions').click();
+  await expect(page.locator('#kt-trip-legs')).toContainText(warning);
+  await page.locator('#kt-trip-drive').click();
+  await expect(page.locator('#kt-trip-route-status')).toContainText(warning);
+  expect(requests).toEqual([]);
+});

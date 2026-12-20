@@ -49,7 +49,7 @@
   const provider=()=>{const p=global.KampTrailProviders?.routing_provider;return{id:typeof p?.id==='string'&&p.id?p.id:'fossgis-osrm-car',name:p?.name||'FOSSGIS OSRM car routing',profile:p?.profile||'passenger car',
     attribution:p?.attribution||'Routing © OpenStreetMap contributors, FOSSGIS routing server',fix_map:p?.fix_map||'https://www.openstreetmap.org/fixthemap'};};
   const notRouted=blocked=>Object.assign(new Error(t("{name} is not routed: {why}",{name:blocked.name||blocked.id||t("A place"),why:whyNot(blocked)})),{name:'NotRoutable',blocked});
-  function whyNot(d){return d.state==='disputed'?t("its location is under review."):d.state==='map_point'?t("it is not reached by car."):t("checking which places can be routed. Try again in a moment.");}
+  function whyNot(d){return d.reason==='zion_access'?global.KampTrailZion.catalog.warning:d.state==='disputed'?t("its location is under review."):d.state==='map_point'?t("it is not reached by car."):t("checking which places can be routed. Try again in a moment.");}
   async function calculate(points,{refresh=false,valid=null,places=null}={}){
     // Every place on the route is checked before anything is read from the cache or sent: origin, stops, end.
     if(Array.isArray(places)){

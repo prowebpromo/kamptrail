@@ -100,10 +100,11 @@
   // 2.62.0: say why each stop is not routed. BLM wording keeps its own sentence.
   const blockedText=sites=>{
     const by=k=>sites.filter(site=>{const d=window.DataQuality.destination(site.properties,site.geometry?.coordinates);return k(d);});
-    const blm=by(d=>d.state==='map_point'&&d.reason==='access'),noCar=by(d=>d.state==='map_point'&&d.reason!=='access'),review=by(d=>d.state==='disputed'),wait=by(d=>d.state==='unchecked');
+    const blm=by(d=>d.state==='map_point'&&d.reason==='access'),noCar=by(d=>d.state==='map_point'&&d.reason!=='access'&&d.reason!=='zion_access'),zion=by(d=>d.reason==='zion_access'),review=by(d=>d.state==='disputed'),wait=by(d=>d.state==='unchecked');
     if(blm.length===sites.length)return blmBlockedText(sites);
     const parts=[t("No driving route was made. Your saved stops are unchanged.")];
     if(blm.length)parts.push(t("BLM describes arrival by river or on foot at: {names}.",{names:blm.map(nameOf).join(', ')}));
+    for(const site of zion) parts.push(nameOf(site)+'. '+window.KampTrailZion.caution(site.properties));
     if(noCar.length)parts.push(t("Not reached by car: {names}.",{names:noCar.map(nameOf).join(', ')}));
     if(review.length)parts.push(t("Location under review: {names}.",{names:review.map(nameOf).join(', ')}));
     if(wait.length)parts.push(t("Checking which places can be routed. Try again in a moment."));
