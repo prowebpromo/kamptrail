@@ -649,11 +649,11 @@ body.kt-map-guard #map{pointer-events:none}
 
 
 /* Print a fresh, ordinary-flow document outside the modal's height and scrolling limits. */
-#kt-stay[data-zion] :is(button,select,a,label){min-height:44px;min-width:44px}
-#kt-stay[data-zion] a{display:inline-flex;align-items:center;overflow-wrap:anywhere}
-#kt-stay[data-zion] .kt-stay-row label:not(.kt-inline){min-width:min(9rem,100%)}
-#kt-stay[data-zion] :is(input,select,button){max-width:100%}
-#kt-stay[data-zion] .kt-stay-camp button[aria-pressed="true"]{background:#204c35;color:#fff}
+#kt-stay[data-regional] :is(button,select,a,label){min-height:44px;min-width:44px}
+#kt-stay[data-regional] a{display:inline-flex;align-items:center;overflow-wrap:anywhere}
+#kt-stay[data-regional] .kt-stay-row label:not(.kt-inline){min-width:min(9rem,100%)}
+#kt-stay[data-regional] :is(input,select,button){max-width:100%}
+#kt-stay[data-regional] .kt-stay-camp button[aria-pressed="true"]{background:#204c35;color:#fff}
 #kt-field-sheet{display:none}
 @media print{
  #kt-field-sheet :is(article,.kt-stay-cell){break-inside:avoid;color:black}
