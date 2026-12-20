@@ -1,0 +1,202 @@
+{
+  "candidate_version": 1,
+  "candidates": [
+    {
+      "region": "gunnison",
+      "kind": "campground",
+      "key": "elk-creek",
+      "name": "Elk Creek Campground",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "campground",
+          "field": "identity",
+          "url": "https://www.nps.gov/cure/planyourvisit/camp_elk_creek.htm",
+          "retrieved": "2026-12-20",
+          "quote": "TOTAL SITES: 155"
+        },
+        {
+          "scope": "campground",
+          "field": "season",
+          "url": "https://www.nps.gov/cure/planyourvisit/conditions.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Elk Creek (Loops A & D), Gateview"
+        }
+      ]
+    },
+    {
+      "region": "gunnison",
+      "kind": "campground",
+      "key": "lake-fork",
+      "name": "Lake Fork Campground",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "campground",
+          "field": "identity",
+          "url": "https://www.nps.gov/cure/planyourvisit/camp_lake_fork.htm",
+          "retrieved": "2026-12-20",
+          "quote": "TOTAL SITES: 90"
+        },
+        {
+          "scope": "campground",
+          "field": "season",
+          "url": "https://www.nps.gov/cure/planyourvisit/conditions.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Closed: Dry Gulch, Lake Fork"
+        }
+      ]
+    },
+    {
+      "region": "gunnison",
+      "kind": "arrival",
+      "key": "lake-fork-turn",
+      "name": "Lake Fork at CO 92",
+      "candidate_point": [
+        38.4535345,
+        -107.3270322
+      ],
+      "evidence": [
+        {
+          "scope": "campground_approach",
+          "field": "arrival",
+          "url": "https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/32/query?objectIds=35719426&outFields=*&outSR=4326&f=pjson",
+          "retrieved": "2026-12-20",
+          "quote": "Lake Fork"
+        }
+      ]
+    },
+    {
+      "region": "gunnison",
+      "kind": "arrival",
+      "key": "elk-creek-turn",
+      "name": "Elk Creek Main Road at US 50",
+      "candidate_point": [
+        38.4700589,
+        -107.1635176
+      ],
+      "evidence": [
+        {
+          "scope": "campground_approach",
+          "field": "arrival",
+          "url": "https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/32/query?objectIds=9923718,35719473,35719472&outFields=*&outSR=4326&f=pjson",
+          "retrieved": "2026-12-20",
+          "quote": "Elk Creek Main Road"
+        }
+      ]
+    },
+    {
+      "region": "gunnison",
+      "kind": "arrival",
+      "key": "elk-creek-camp-road",
+      "name": "Campground Road turn from Elk Creek Main Road",
+      "candidate_point": [
+        38.4657533,
+        -107.1666551
+      ],
+      "evidence": [
+        {
+          "scope": "campground_approach",
+          "field": "arrival",
+          "url": "https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/32/query?objectIds=9923718,35719473,35719472&outFields=*&outSR=4326&f=pjson",
+          "retrieved": "2026-12-20",
+          "quote": "Elk Creek Campground Road"
+        }
+      ]
+    },
+    {
+      "region": "gunnison",
+      "kind": "hike",
+      "key": "neversink",
+      "name": "Neversink",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "distance",
+          "url": "https://www.nps.gov/blca/planyourvisit/upload/BLCA-CURE_Trails_2025_508.pdf#page=2",
+          "retrieved": "2026-12-20",
+          "quote": "0.5 mi"
+        }
+      ]
+    },
+    {
+      "region": "gunnison",
+      "kind": "hike",
+      "key": "pine-creek",
+      "name": "Pine Creek",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "distance",
+          "url": "https://www.nps.gov/thingstodo/pine-creek-trail.htm",
+          "retrieved": "2026-12-20",
+          "quote": "1.3 mi"
+        },
+        {
+          "scope": "trailhead_parking",
+          "field": "parking",
+          "url": "https://www.nps.gov/thingstodo/pine-creek-trail.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Parking space is limited."
+        }
+      ]
+    },
+    {
+      "region": "gunnison",
+      "kind": "hike",
+      "key": "dillon-pinnacles",
+      "name": "Dillon Pinnacles",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "distance",
+          "url": "https://www.nps.gov/blca/planyourvisit/upload/BLCA-CURE_Trails_2025_508.pdf#page=2",
+          "retrieved": "2026-12-20",
+          "quote": "1.9 mi"
+        },
+        {
+          "scope": "trailhead_parking",
+          "field": "parking",
+          "url": "https://www.nps.gov/cure/planyourvisit/horsebackriding.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Horse trailers may be parked at the trailhead."
+        }
+      ]
+    },
+    {
+      "region": "gunnison",
+      "kind": "hike",
+      "key": "curecanti-creek",
+      "name": "Curecanti Creek",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "distance",
+          "url": "https://www.nps.gov/blca/planyourvisit/upload/BLCA-CURE_Trails_2025_508.pdf#page=2",
+          "retrieved": "2026-12-20",
+          "quote": "2.0 mi"
+        }
+      ]
+    },
+    {
+      "region": "gunnison",
+      "kind": "hike",
+      "key": "crystal-creek",
+      "name": "Crystal Creek",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "distance",
+          "url": "https://www.nps.gov/blca/planyourvisit/upload/BLCA-CURE_Trails_2025_508.pdf#page=2",
+          "retrieved": "2026-12-20",
+          "quote": "1.5 mi"
+        }
+      ]
+    }
+  ]
+}

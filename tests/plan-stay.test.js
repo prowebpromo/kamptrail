@@ -134,3 +134,24 @@ test('Moab hub and all five articles have dated schema, canonical sitemap URLs a
     assert.deepEqual(p.hikes,catalog.trails.filter(t=>path==='hikes/moab.html'||path==='hikes/moab-'+t.key+'.html').map(t=>t.id));
   }
 });
+
+test('Gunnison hub and all five articles have dated schema, canonical sitemap URLs and exact planner choices',()=>{
+  const {files,urls}=require('../scripts/build-gunnison-pages.js').build();
+  const xml=require('../scripts/build-state-pages.js').sitemap([],urls);
+  assert.equal(files.size,6);
+  const {catalog}=require('../scripts/gunnison-access.js');
+  for(const [path,html] of files){
+    const url='https://kamptrail.com/'+path;
+    assert.ok(xml.includes('<loc>'+url+'</loc>') && html.includes('href="'+url+'" rel="canonical"'));
+    const graph=JSON.parse(html.match(/application\/ld\+json">([^]*?)<\/script>/)[1])['@graph'];
+    assert.equal(graph[0].dateModified,catalog.verified);
+    assert.ok(html.includes('Last verified '+catalog.verified));
+    assert.match(html,/https:\/\/www\.nps\.gov/);
+    assert.doesNotMatch(html,/aggregateRating|undefined/);
+    const p=S.decode(html.match(/href="\/(#stay=[^"]+)"/)[1]);
+    assert.equal(p.region,'gunnison');
+    assert.ok(html.includes(catalog.reference));
+    assert.ok(graph.every(item=>item.dateModified===catalog.verified));
+    assert.deepEqual(p.hikes,catalog.trails.filter(t=>path==='hikes/gunnison.html'||path==='hikes/gunnison-'+t.key+'.html').map(t=>t.id));
+  }
+});
