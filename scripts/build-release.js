@@ -16,12 +16,12 @@ const files=['googled752656373e8ed52.html','consent-analytics.js','consent-contr
   // Crawlable state pages are generated from the published index, so they cannot drift from the data.
   {
     const statePages=require('./build-state-pages.js'),servicePages=require('./build-service-pages.js'),restPages=require('./build-rest-area-pages.js'),freeSlugs=new Set(statePages.build().rows.map(r=>statePages.slugOf(r.name))),services=servicePages.build({freeSlugs}),restPages_=restPages.build({freeSlugs}),built=statePages.build({services:[...services.rows,...restPages_.rows]});
-    const rest=restPages_,hikePages=require('./build-hike-pages.js').build(),moabPages=require('./build-moab-pages.js').build(),zionPages=require('./build-zion-pages.js').build();for(const files of [built.files,services.files,rest.files,hikePages.files,zionPages.files,moabPages.files])for(const [rel,html] of files){await fs.mkdir(path.dirname(path.join(out,rel)),{recursive:true});await fs.writeFile(path.join(out,rel),html);}
+    const rest=restPages_,hikePages=require('./build-hike-pages.js').build(),gunnisonPages=require('./build-gunnison-pages.js').build(),moabPages=require('./build-moab-pages.js').build(),zionPages=require('./build-zion-pages.js').build();for(const files of [built.files,services.files,rest.files,hikePages.files,zionPages.files,moabPages.files,gunnisonPages.files])for(const [rel,html] of files){await fs.mkdir(path.dirname(path.join(out,rel)),{recursive:true});await fs.writeFile(path.join(out,rel),html);}
     // Keep the link and its generated destination in the same release.
     const guideFile=path.join(out,'guides.html'),guideHtml=await fs.readFile(guideFile,'utf8');
     if(!hikePages.files.has('hikes/index.html')||!guideHtml.includes('</h1>'))throw new Error('Missing Tahoe hub or guide heading');
-    await fs.writeFile(guideFile,guideHtml.replace('</h1>','</h1>\n  <p><a href="/hikes/">South Lake Tahoe hikes, trailhead parking and RV access</a></p>\n  <p><a href="/hikes/zion.html">Zion hikes, shuttle stops and RV access</a></p>\n  <p><a href="/hikes/moab.html">Moab hikes and Arches parking</a></p>'));
-    await fs.writeFile(path.join(out,'sitemap.xml'),statePages.sitemap(built.rows,[...servicePages.sitemapUrls(services),...restPages.sitemapUrls(rest),...hikePages.urls,...zionPages.urls,...moabPages.urls]));
+    await fs.writeFile(guideFile,guideHtml.replace('</h1>','</h1>\n  <p><a href="/hikes/">South Lake Tahoe hikes, trailhead parking and RV access</a></p>\n  <p><a href="/hikes/zion.html">Zion hikes, shuttle stops and RV access</a></p>\n  <p><a href="/hikes/moab.html">Moab hikes and Arches parking</a></p>\n  <p><a href="/hikes/gunnison.html">Gunnison hikes and Curecanti camping</a></p>'));
+    await fs.writeFile(path.join(out,'sitemap.xml'),statePages.sitemap(built.rows,[...servicePages.sitemapUrls(services),...restPages.sitemapUrls(rest),...hikePages.urls,...zionPages.urls,...moabPages.urls,...gunnisonPages.urls]));
   }
   await fs.mkdir(path.join(out,'data','campsites'),{recursive:true});
   // Historical identities ship with the exact current catalogue that reserves them.
@@ -177,8 +177,9 @@ const files=['googled752656373e8ed52.html','consent-analytics.js','consent-contr
   // Ship only the browser-safe access module from scripts, fingerprinted with the shell.
   await fs.copyFile(path.join(root,'scripts/zion-access.js'),path.join(out,'zion-access.js'));
   await fs.copyFile(path.join(root,'scripts/moab-access.js'),path.join(out,'moab-access.js'));
+  await fs.copyFile(path.join(root,'scripts/gunnison-access.js'),path.join(out,'gunnison-access.js'));
   const swFile=path.join(out,'service-worker.js');
-  let worker=(await fs.readFile(swFile,'utf8')).replace('scripts/zion-access.js','zion-access.js').replace('scripts/moab-access.js','moab-access.js');
+  let worker=(await fs.readFile(swFile,'utf8')).replace('scripts/zion-access.js','zion-access.js').replace('scripts/moab-access.js','moab-access.js').replace('scripts/gunnison-access.js','gunnison-access.js');
   for(const file of mapModules)worker=worker.replaceAll("'"+file+"',",'').replaceAll(",'"+file+"'",'');
   for(const file of analyticsModules)worker=worker.replaceAll("'"+file+"',",'').replaceAll(",'"+file+"'",'');
   worker=worker.replace("'locale.js',","'locale.js','app.bundle.js','analytics.bundle.js',");
@@ -192,7 +193,7 @@ const files=['googled752656373e8ed52.html','consent-analytics.js','consent-contr
   //    the worker's bytes, so returning visitors install it and older caches are removed on activation.
   {
     const crypto=require('node:crypto'),version=require('../package.json').version,htmlFile=path.join(out,'index.html');
-    let html=(await fs.readFile(htmlFile,'utf8')).replace('scripts/zion-access.js','zion-access.js').replace('scripts/moab-access.js','moab-access.js');
+    let html=(await fs.readFile(htmlFile,'utf8')).replace('scripts/zion-access.js','zion-access.js').replace('scripts/moab-access.js','moab-access.js').replace('scripts/gunnison-access.js','gunnison-access.js');
     const renamed=new Map();
     html=html.replace(/(\s(?:src|data-src|href)=")([A-Za-z0-9_.-]+\.(?:js|css))\?v=([0-9][0-9.]*)"/g,(m,attr,file,v)=>{
       if(file==='analytics.bundle.js'||v!==version)return m;
@@ -204,7 +205,7 @@ const files=['googled752656373e8ed52.html','consent-analytics.js','consent-contr
       }
       return `${attr}${renamed.get(file)}?v=${v}"`;
     });
-    if(!renamed.has('zion-access.js')||!renamed.has('moab-access.js')||!renamed.has('plan-stay.js')||!renamed.has('excursions.js')||!renamed.has('app.bundle.js'))throw new Error('Asset generations: the routing scripts were not fingerprinted');
+    if(!renamed.has('zion-access.js')||!renamed.has('gunnison-access.js')||!renamed.has('moab-access.js')||!renamed.has('plan-stay.js')||!renamed.has('excursions.js')||!renamed.has('app.bundle.js'))throw new Error('Asset generations: the routing scripts were not fingerprinted');
     await fs.writeFile(htmlFile,html);
     for(const [file,hashed] of renamed){
       const entry=`'${file}'`;
