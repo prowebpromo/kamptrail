@@ -5,7 +5,7 @@
    to another device as a link that holds only choices and measurements, never names, places visited or tokens. */
 (function (global) {
   'use strict';
-  const VERSION = '2.63.9', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
+  const VERSION = '2.64.0', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
   const doc = global.document;
   // Resolves once every script in the page has run (DOMContentLoaded), or at once if the page has fully loaded.
   const domReady = doc ? new Promise(r => { if (doc.readyState === 'complete') return r(); doc.addEventListener('DOMContentLoaded', r, {once: true}); global.addEventListener?.('load', r, {once: true}); }) : Promise.resolve();
@@ -34,6 +34,10 @@
     out.rig = {type: RIG_TYPES.includes(r.type) ? r.type : 'fifth_wheel', lengthFt: num(r.lengthFt, 80), hookups: Array.isArray(r.hookups) ? HOOKUPS.filter(h => r.hookups.includes(h)) : []};
     const d = p.day || {};
     out.day = {kind: Object.hasOwn(DAY_LABEL, d.kind) ? d.kind : 'pickup', lengthFt: num(d.lengthFt, 80), towing: d.towing === true};
+    // Keep a fraction over the north-lot and regular-parking limit over it,
+    // including after saving and decoding a link.
+    if (out.region==='zion' && out.day.lengthFt!==null && Number(d.lengthFt)>out.day.lengthFt)
+      out.day.lengthFt = Math.ceil(Number(d.lengthFt)*100)/100;
     out.primary = id(p.primary); out.backup = id(p.backup) && p.backup !== out.primary ? id(p.backup) : '';
     out.hikes = Array.isArray(p.hikes) ? [...new Set(p.hikes.map(id).filter(Boolean))].slice(0, MAX_HIKES) : [];
     return out;
@@ -75,10 +79,59 @@
   }
 
   // ---- UI ----
-  let checkedNote = '', linkedHash = '', inflight = new Set(), retryAt = 0, retryTimer = null, dialog = null, plan = null, data = null, index = null, details = null, camps = [], times = {}, generation = 0, opening = 0, requests = 0;
+  let rawEvidence = null, checkedNote = '', linkedHash = '', inflight = new Set(), retryAt = 0, retryTimer = null, dialog = null, plan = null, data = null, index = null, details = null, camps = [], times = {}, generation = 0, opening = 0, requests = 0;
   const $ = s => dialog.querySelector(s);
   const store = {get() { try { return JSON.parse(global.localStorage.getItem(KEY) || 'null'); } catch { return null; } },
     set(p) { try { global.localStorage.setItem(KEY, JSON.stringify({...clean(p), savedAt: new Date().toISOString()})); return true; } catch { return false; } }};
+
+  const zion = () => plan?.region === 'zion';
+  const Z = global.KampTrailZion;
+  const link = (name,url) => '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>';
+  function zionCamps() {
+    // Explicitly limit the choice set. No radius fallback or facility centroids.
+    return Z.catalog.records.map(c=>({...c,feature:{type:'Feature',properties:{id:'zion:fork-'+c.key,name:c.name},
+      geometry:{type:'Point',coordinates:c.point.slice().reverse()}}}));
+  }
+  function zionCard(c,print) {
+    const season=Z.seasonal(planDate());
+    const closed=c.key==='south' && season.south==='closed';
+    const role=c.id===plan.primary?'Base':c.id===plan.backup?'Backup':'';
+    const buttons=['primary','backup'].map(key=>'<button type="button" class="btn" data-act="'+key+'" data-id="'+c.id+
+      '" aria-pressed="'+(plan[key]===c.id)+'">'+(key==='primary'?'Base':'Backup')+(plan[key]===c.id?' ✓':'')+'</button>').join('');
+    return '<article class="kt-stay-camp" data-camp="'+c.id+'"><h4>'+(role?role+' · ':'')+esc(c.name)+'</h4>'+
+      '<p>'+esc(c.description)+'</p><p class="kt-stay-warn">'+(closed?'Closed on selected date. ':c.key==='south'?'Season UNKNOWN for selected date. ':'')+
+      'Confirm site, driveway, hookups and availability with the operator.</p><p>Entrance '+c.point.join(', ')+' · '+link('Recreation.gov',c.url)+'</p>'+
+      (print?'':weatherButton(c.point)+'<div class="kt-stay-row">'+buttons+'</div>')+'</article>';
+  }
+  function zionRules() {
+    const c=Z.catalog;
+    return '<p class="kt-stay-warn">'+esc(c.warning)+'</p><p>Parking fees and permit requirements UNKNOWN unless separately verified. '+
+      'Inventory reviewed '+c.inventoryReviewed+' · Access checked '+c.verified+'.</p><p>'+
+      c.sources.map(([n,u])=>link(n,u)).join(' · ')+'</p>';
+  }
+  function zionRows(grid,bases,hikes,print=false) {
+    return hikes.map((h,j)=>{
+      const rows=bases.map((b,i)=>{
+        const cell=grid.cells[i][j];
+        const timing=cell.arrivalId ? timeFor(grid,cell,i) : null;
+        const estimate=timing ? 'Passenger estimate to regular parking only: '+(timing.text || 'Time unavailable')+
+          (timing.cached?' (saved '+savedDate(timing.at)+')':'') : 'No private drive estimate.';
+        return '<div class="kt-stay-cell" data-status="'+cell.status+'" data-campground="'+b.id+'"><strong>'+esc(b.name)+'</strong>'+
+          '<p>'+esc(cell.text)+'</p><p>'+esc(estimate)+'</p></div>';
+      }).join('');
+      const vc=grid.cells.some(row=>row[j]?.arrivalId) ? '<p>Visitor Center regular parking '+Z.catalog.visitorAisle.join(', ')+'</p>'+
+        (print?'':weatherButton(Z.catalog.visitorAisle)) : '';
+      return '<section class="kt-stay-hikecard" data-hike="'+h.id+'"><h4>'+esc(h.name)+'</h4><p>'+esc(h.distance.text)+
+        ' · '+link('NPS',h.url)+' · '+Z.catalog.verified+'</p>'+vc+rows+'</section>';
+    }).join('');
+  }
+  function zionSheet(bases,hikes) {
+    const grid=Z.compare(bases,hikes,plan.day,planDate());
+    return '<h1>Zion · Offline field sheet</h1><p>'+esc(planDate())+' · America/Denver</p><p>'+
+      esc(RIG_LABEL[plan.rig.type])+' '+(plan.rig.lengthFt||'UNKNOWN')+' ft · '+esc(DAY_LABEL[plan.day.kind])+' '+
+      (plan.day.lengthFt||'UNKNOWN')+' ft · '+(plan.day.towing?'towing':'unhitched')+'</p>'+zionRules()+
+      bases.map(c=>zionCard(c,true)).join('')+(bases.length===1?'<p>Backup not selected.</p>':'')+zionRows(grid,bases,hikes,true);
+  }
 
   async function loadHikes() {
     const r = await fetch('data/hikes/hikes.json', {cache: 'reload'});
@@ -88,7 +141,7 @@
     return j;
   }
   const hikeList = () => Object.entries(data?.hikes || {}).filter(([, h]) => h.region === plan.region).map(([hid, h]) => ({id: hid, ...h}));
-  const chosenHikes = () => plan.hikes.map(hid => data.hikes[hid] ? {id: hid, ...data.hikes[hid]} : null).filter(Boolean);
+  const chosenHikes = () => plan.hikes.map(hid => data.hikes[hid]?.region === plan.region ? {id: hid, ...data.hikes[hid]} : null).filter(Boolean);
   const camp = cid => camps.find(c => c.id === cid);
   // The plan date. Seasons are read on the area's own calendar (its published IANA zone), wherever the planner is.
   const zone = () => data?.regions?.[plan?.region]?.timezone;
@@ -181,7 +234,7 @@
     // The day vehicle never touches the campground choice or the hikes.
     $('#kt-stay-day-kind').onchange = $('#kt-stay-day-length').oninput = $('#kt-stay-day-towing').onchange = () => { readDay(); compare(); };
     $('#kt-stay-trip-date').oninput = changeDate;
-    $('#kt-stay-region').onchange = () => { plan.region = $('#kt-stay-region').value; plan.primary = plan.backup = ''; plan.hikes = []; syncDate(); refreshCamps(); renderHikes(); };
+    $('#kt-stay-region').onchange = () => { plan.region = $('#kt-stay-region').value; if (zion()) readDay(); plan.primary = plan.backup = ''; plan.hikes = []; syncDate(); refreshCamps(); renderHikes(); };
   }
   function fromProfile() {
     const f = global.KampTrailFilters?.getFilters?.() || {}, c = global.DataQuality.rigCriteria(f);
@@ -205,11 +258,20 @@
   function refreshCamps() {
     const box = $('#kt-stay-camps'), region = data.regions[plan.region];
     if (!region || !index) { box.textContent = t('Loading campgrounds…'); return; }
+    dialog.toggleAttribute('data-zion',zion());
     const ready = hasDate();
     dialog.querySelectorAll('.kt-stay-actions button').forEach(b => { b.disabled = !ready; });
     if (!ready) {
       camps = [];
       box.textContent = t('Choose a valid trip date to check seasons and drive times.');
+      compare();
+      return;
+    }
+    if (zion()) {
+      camps = zionCamps();
+      for(const key of ['primary','backup']) if (!camp(plan[key])) plan[key]='';
+      plan.hikes=chosenHikes().map(h=>h.id);
+      box.innerHTML=zionRules()+camps.map(c=>zionCard(c,false)).join('');
       compare();
       return;
     }
@@ -232,6 +294,7 @@
   function fieldSheet() {
     if (!dialog?.open || !data || !hasDate() || !camp(plan.primary) || !chosenHikes().length) return '';
     const bases = [camp(plan.primary), camp(plan.backup)].filter(Boolean), hikes = chosenHikes();
+    if (zion()) return zionSheet(bases,hikes);
     const engine = global.KampTrailExcursions, date = planDate(), timeZone = zone();
     const grid = engine.compare({campgrounds: bases, hikes, arrivals: data.arrivals,
       vehicle: dayVehicle(plan), date, timeZone, campgroundSeasons: data.campgrounds});
@@ -329,13 +392,14 @@
   function compare() {
     const box = $('#kt-stay-compare'), my = ++generation;
     clearTimeout(settle);
+    if (zion()) { $('#kt-stay-credit').hidden=true; retryControl(null); }
     $('#kt-stay-date').hidden = !hasDate();
     if (hasDate()) $('#kt-stay-date').textContent = t('Checking seasons for {date}. Drive times are estimates, not road forecasts.', {date: planDate()});
     else { box.replaceChildren(); $('#kt-stay-credit').hidden = true; return; }
     if (checkedNote) $('#kt-stay-origin').textContent = checkedNote;
     const bases = [plan.primary, plan.backup].filter(Boolean).map(camp).filter(Boolean), hikes = chosenHikes();
     if (!bases.length || !hikes.length) { box.innerHTML = `<p>${esc(t('Choose a base campground and at least one hike.'))}</p>`; return; }
-    const grid = global.KampTrailExcursions.compare({campgrounds: bases, hikes, arrivals: data.arrivals, vehicle: dayVehicle(plan), date: planDate(), campgroundSeasons: data.campgrounds, timeZone: zone()});
+    const grid = zion() ? Z.compare(bases,hikes,plan.day,planDate()) : global.KampTrailExcursions.compare({campgrounds: bases, hikes, arrivals: data.arrivals, vehicle: dayVehicle(plan), date: planDate(), campgroundSeasons: data.campgrounds, timeZone: zone()});
     render(grid, bases, hikes);
     settle = setTimeout(() => fetchTimes(my, grid, bases, hikes), SETTLE_MS);
   }
@@ -532,6 +596,11 @@
   }
   function render(grid, bases, hikes) {
     const box = $('#kt-stay-compare');
+    if (zion()) {
+      box.innerHTML='<p class="kt-stay-warn">'+esc(Z.catalog.warning)+'</p>'+zionRows(grid,bases,hikes);
+      $('#kt-stay-credit').hidden=!grid.batches.some(b=>b.arrivals.length);
+      return;
+    }
     box.innerHTML = hikes.map((h, j) => {
       const ev = (h.distance.evidence || [])[0];
       const permits = (h.permits || []).filter(p => p.kind !== 'none').map(p => `<p class="kt-stay-warn">${esc(p.text)}</p>`).join('');
@@ -558,7 +627,7 @@
     button.disabled = true;
     status('');
     try {
-      await global.KampTrailData.cacheStayEvidence(data);
+      await global.KampTrailData.cacheStayEvidence(rawEvidence, zion() ? Z.catalog : null);
       if (turn !== opening) return;
       if (!hasDate() || encode(snapshot) !== encode(plan) || !store.set(snapshot)) throw Error('Not saved');
       status(t('Plan saved on this device.'));
@@ -639,7 +708,11 @@
       if (turn !== opening) return;
       if (!siteDetails || !catalogue || !evidence.generation) throw new Error('Incomplete evidence');
       details = siteDetails;
-      data = evidence;
+      rawEvidence = evidence;
+      if (!Z && plan.region==='zion') throw Error('Missing Zion access rules');
+      data = Z ? {...evidence,regions:{...evidence.regions,zion:Z.catalog.area},
+        hikes:{...evidence.hikes,...Object.fromEntries(Z.catalog.trails.map(h=>[h.id,h]))},
+        arrivals:{...evidence.arrivals,'zion:visitor':{name:'Zion Canyon Visitor Center regular parking',point:Z.catalog.visitorAisle}}} : evidence;
       index = catalogue;
     } catch (e) {
       if (turn !== opening) return;

@@ -49,7 +49,7 @@
   const provider=()=>{const p=global.KampTrailProviders?.routing_provider;return{id:typeof p?.id==='string'&&p.id?p.id:'fossgis-osrm-car',name:p?.name||'FOSSGIS OSRM car routing',profile:p?.profile||'passenger car',
     attribution:p?.attribution||'Routing © OpenStreetMap contributors, FOSSGIS routing server',fix_map:p?.fix_map||'https://www.openstreetmap.org/fixthemap'};};
   const notRouted=blocked=>Object.assign(new Error(t("{name} is not routed: {why}",{name:blocked.name||blocked.id||t("A place"),why:whyNot(blocked)})),{name:'NotRoutable',blocked});
-  function whyNot(d){return d.state==='disputed'?t("its location is under review."):d.state==='map_point'?t("it is not reached by car."):t("checking which places can be routed. Try again in a moment.");}
+  function whyNot(d){return d.reason==='zion_access'?global.KampTrailZion.catalog.warning:d.state==='disputed'?t("its location is under review."):d.state==='map_point'?t("it is not reached by car."):t("checking which places can be routed. Try again in a moment.");}
   async function calculate(points,{refresh=false,valid=null,places=null}={}){
     // Every place on the route is checked before anything is read from the cache or sent: origin, stops, end.
     if(Array.isArray(places)){
@@ -172,7 +172,7 @@
       status.textContent=rows.length?t("{0} matching campsites within {1} miles of the road route.", {"0":(rows.length.toLocaleString((typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.locale())),"1":(radius.value)}):t("No catalogue campsites match this corridor and these filters. Unknown fees or rig lengths do not count as verified matches.");if(use.checked&&DataQuality.elevationRange(filters).active){const unknown=find(index.sites,route,+radius.value,{...filters,elevationMin:null,elevationMax:null},sites.map(s=>s.properties.id)).filter(x=>!DataQuality.elevationInfo(x.feature)&&(!term||x.row.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(term))).length;status.textContent+=t(" {0} listings matching other filters in this corridor have unknown elevation and are excluded.", {"0":(unknown)});}if(weatherActive){const unknown=weatherCandidates.filter(x=>!forecast.get(x.feature,filters.forecastHours)&&(!term||x.row.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(term))).length;status.textContent+=t(" {0} listings matching other filters in this corridor have unknown or incomplete current forecasts and are excluded.", {"0":(unknown)});if(!forecast.status().loading)status.append(button(t("Retry forecast samples"),async()=>{await forecast.ensureStates(weatherCandidates.flatMap(x=>x.row.states||[]),{force:true});search();}));}renderMore();
     }
     function renderMore(){if(withdrawn)return;for(const match of rows.slice(shown,shown+PAGE)){
-      const{row,feature}=match,card=el('article',null,'kt-route-result'),p=feature.properties;card.append(el('h3',row.name));
+      const{row,feature}=match,card=el('article',null,'kt-route-result'),p=feature.properties;card.append(el('h3',row.name));global.KampTrailZion?.annotate(card,p);
       if(['closed','temporarily closed'].includes(p.open_status)){const notice=el('p',null,'kt-closure-notice');notice.append(el('strong',t("Agency reports: {0}.", {"0":(p.open_status)})),t(" Confirm reopening with the operator."));card.append(notice);}
       card.append(el('p',t("{0} · about {1} mi from route · leg {2}", {"0":(fee(p)),"1":(match.distance.toFixed(1)),"2":(match.leg+1)})));
       if(DataQuality.elevationInfo(feature)||use.checked&&DataQuality.elevationRange(filters).active)card.append(el('p',DataQuality.elevationText(feature,filters.elevationUnit||'ft')+t(". Interpolated terrain; not road grade or RV clearance."),'kt-fine'));
@@ -276,5 +276,5 @@
     for(const r of results){const f=(destinations||[]).find(x=>x?.properties?.id===r.id);const d=f&&global.DataQuality.destination(f.properties,f.geometry?.coordinates);if(d&&!d.routable)Object.assign(r,{status:'withheld',state:d.state,reason:d.reason,duration:null,distance:null});delete r._d;}
     return{id:calcId,direction,results,provider:provider(),settings};
   }
-  global.KampTrailRoutes={version:'2.63.9',driveTimes,driveSettings,provider,calculate,open,validRoute,indexFeature,find,serviceOrder,corridor,simplify,segmentDistance,miles,key,MAX_STOPS};
+  global.KampTrailRoutes={version:'2.64.0',driveTimes,driveSettings,provider,calculate,open,validRoute,indexFeature,find,serviceOrder,corridor,simplify,segmentDistance,miles,key,MAX_STOPS};
 })(typeof window!=='undefined'?window:globalThis);

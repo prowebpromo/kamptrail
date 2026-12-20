@@ -1,0 +1,252 @@
+{
+  "candidate_version": 1,
+  "candidates": [
+    {
+      "region": "zion",
+      "kind": "campground",
+      "key": "watchman",
+      "name": "Watchman Campground",
+      "candidate_point": [
+        37.1986111,
+        -112.9863889
+      ],
+      "evidence": [
+        {
+          "scope": "campground",
+          "field": "season",
+          "url": "https://www.recreation.gov/camping/campgrounds/232445",
+          "retrieved": "2026-12-19",
+          "quote": "Watchman Campground is open year-round."
+        },
+        {
+          "scope": "campground",
+          "field": "vehicle_fit",
+          "url": "https://www.recreation.gov/camping/campgrounds/232445",
+          "retrieved": "2026-12-19",
+          "quote": "non-electric sites (C & D Loop) do not permit vehicles 19 feet and over or in combined length."
+        },
+        {
+          "scope": "road_segment",
+          "field": "vehicle_fit",
+          "url": "https://www.nps.gov/zion/planyourvisit/large-vehicles.htm",
+          "retrieved": "2026-12-19",
+          "quote": "Trailer length cannot exceed 26' (7.92 m) from hitch to rear axle."
+        }
+      ]
+    },
+    {
+      "region": "zion",
+      "kind": "campground",
+      "key": "south",
+      "name": "South Campground",
+      "candidate_point": [
+        37.2016667,
+        -112.9855556
+      ],
+      "evidence": [
+        {
+          "scope": "campground",
+          "field": "season",
+          "url": "https://www.recreation.gov/camping/campgrounds/272266",
+          "retrieved": "2026-12-19",
+          "quote": "South Campground is open from early March to the end of October."
+        },
+        {
+          "scope": "campground",
+          "field": "season",
+          "url": "https://www.nps.gov/zion/planyourvisit/south-campground.htm",
+          "retrieved": "2026-12-19",
+          "quote": "Dates will change each year, the actual availability should be reflected on Recreation.gov."
+        },
+        {
+          "scope": "campground",
+          "field": "access",
+          "url": "https://www.recreation.gov/camping/campgrounds/272266",
+          "retrieved": "2026-12-19",
+          "quote": "There are no hook-ups in this campground."
+        },
+        {
+          "scope": "road_segment",
+          "field": "vehicle_fit",
+          "url": "https://www.nps.gov/zion/planyourvisit/large-vehicles.htm",
+          "retrieved": "2026-12-19",
+          "quote": "Trailer length cannot exceed 26' (7.92 m) from hitch to rear axle."
+        }
+      ]
+    },
+    {
+      "region": "zion",
+      "kind": "arrival",
+      "key": "visitor-center",
+      "name": "Zion Canyon Visitor Center",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "identity",
+          "url": "https://www.nps.gov/zion/planyourvisit/upload/26-27-FallWinter-InfoGuide-alt.pdf#page=1",
+          "retrieved": "2026-12-19",
+          "quote": "Zion Canyon Visitor Center"
+        },
+        {
+          "scope": "hiking_access",
+          "field": "fees",
+          "url": "https://www.nps.gov/zion/planyourvisit/basicinfo.htm",
+          "retrieved": "2026-12-19",
+          "quote": "Private Vehicle Year-round $35.00"
+        }
+      ]
+    },
+    {
+      "region": "zion",
+      "kind": "arrival",
+      "key": "zion-lodge",
+      "name": "Zion Lodge",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "identity",
+          "url": "https://www.nps.gov/zion/planyourvisit/upload/26-27-FallWinter-InfoGuide-alt.pdf#page=1",
+          "retrieved": "2026-12-19",
+          "quote": "Zion Lodge"
+        },
+        {
+          "scope": "road_segment",
+          "field": "access",
+          "url": "https://www.nps.gov/zion/planyourvisit/zion-canyon-shuttle-system.htm",
+          "retrieved": "2026-12-19",
+          "quote": "Zion Canyon Scenic Drive (the road that starts north of Canyon Junction) is closed to private vehicles during the shuttle season."
+        }
+      ]
+    },
+    {
+      "region": "zion",
+      "kind": "arrival",
+      "key": "temple-of-sinawava",
+      "name": "Temple of Sinawava",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "identity",
+          "url": "https://www.nps.gov/zion/planyourvisit/upload/26-27-FallWinter-InfoGuide-alt.pdf#page=1",
+          "retrieved": "2026-12-19",
+          "quote": "Temple of Sinawava"
+        },
+        {
+          "scope": "road_segment",
+          "field": "access",
+          "url": "https://www.nps.gov/zion/planyourvisit/zion-canyon-shuttle-system.htm",
+          "retrieved": "2026-12-19",
+          "quote": "Zion Canyon Scenic Drive (the road that starts north of Canyon Junction) is closed to private vehicles during the shuttle season."
+        }
+      ]
+    },
+    {
+      "region": "zion",
+      "kind": "arrival",
+      "key": "canyon-overlook",
+      "name": "Canyon Overlook north parking",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "trailhead_parking",
+          "field": "parking",
+          "url": "https://www.nps.gov/zion/learn/management/superintendents-compendium.htm",
+          "retrieved": "2026-12-19",
+          "quote": "Canyon Overlook Parking (North side of road) is closed to all vehicles or combinations thereof exceeding nineteen feet (5.85m) in length"
+        },
+        {
+          "scope": "road_segment",
+          "field": "vehicle_fit",
+          "url": "https://www.nps.gov/zion/planyourvisit/large-vehicles.htm",
+          "retrieved": "2026-12-19",
+          "quote": "Trailer length cannot exceed 26' (7.92 m) from hitch to rear axle."
+        }
+      ]
+    },
+    {
+      "region": "zion",
+      "kind": "hike",
+      "key": "parus",
+      "name": "Pa'rus Trail",
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "distance",
+          "url": "https://www.nps.gov/zion/planyourvisit/upload/26-27-FallWinter-InfoGuide-alt.pdf#page=1",
+          "retrieved": "2026-12-19",
+          "quote": "3.5 mi / 5.6 km"
+        }
+      ]
+    },
+    {
+      "region": "zion",
+      "kind": "hike",
+      "key": "watchman",
+      "name": "Watchman Trail",
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "distance",
+          "url": "https://www.nps.gov/zion/planyourvisit/upload/26-27-FallWinter-InfoGuide-alt.pdf#page=1",
+          "retrieved": "2026-12-19",
+          "quote": "3.3 mi / 5.3 km"
+        },
+        {
+          "scope": "hiking_access",
+          "field": "access",
+          "url": "https://www.nps.gov/zion/planyourvisit/conditions.htm",
+          "retrieved": "2026-12-19",
+          "quote": "The Watchman Trail is closed pending repairs."
+        }
+      ]
+    },
+    {
+      "region": "zion",
+      "kind": "hike",
+      "key": "grotto",
+      "name": "The Grotto Trail",
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "distance",
+          "url": "https://www.nps.gov/zion/planyourvisit/upload/26-27-FallWinter-InfoGuide-alt.pdf#page=1",
+          "retrieved": "2026-12-19",
+          "quote": "1 mi / 1.6 km"
+        }
+      ]
+    },
+    {
+      "region": "zion",
+      "kind": "hike",
+      "key": "riverside",
+      "name": "Riverside Walk",
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "distance",
+          "url": "https://www.nps.gov/zion/planyourvisit/upload/26-27-FallWinter-InfoGuide-alt.pdf#page=1",
+          "retrieved": "2026-12-19",
+          "quote": "2.2 mi / 3.5 km"
+        }
+      ]
+    },
+    {
+      "region": "zion",
+      "kind": "hike",
+      "key": "canyon-overlook",
+      "name": "Canyon Overlook",
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "distance",
+          "url": "https://www.nps.gov/zion/planyourvisit/upload/26-27-FallWinter-InfoGuide-alt.pdf#page=1",
+          "retrieved": "2026-12-19",
+          "quote": "1.0 mi / 1.6 km"
+        }
+      ]
+    }
+  ]
+}

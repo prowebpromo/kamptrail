@@ -74,3 +74,42 @@ test('an optional real calendar date round-trips in the stay hash without changi
     assert.equal(S.decode(hash([...raw, bad])), null);
   }
 });
+
+test('Zion passenger estimates never use the trailer, a centroid or an unreviewed parking lot',()=>{
+  const Z=require('../scripts/zion-access.js'), {records,trails}=Z.catalog;
+  const rounded=S.decode(S.encode({region:'zion',day:{kind:'pickup',lengthFt:19.001}}));
+  assert.ok(rounded.day.lengthFt>19);
+  assert.equal(Z.compare(records,trails,rounded.day,'2027-07-15').batches[0].arrivals.length,0);
+  for(const date of ['2026-12-20','2026-12-26','2027-07-15']) for(const lengthFt of [null,18,19,19.01,20])
+    for(const kind of ['car','pickup','motorhome','camper_van','other']) for(const towing of [true,false]){
+      const ok=['pickup','car'].includes(kind)&&!towing&&lengthFt>0&&lengthFt<=19;
+      const g=Z.compare(records,trails,{kind,lengthFt,towing},date);
+      assert.deepEqual(g.batches.map(b=>b.arrivals),[ok?['zion:visitor']:[],[]]);
+      assert.equal(g.cells.flat().filter(c=>c.status==='drive').length,Number(ok));
+      assert.match(g.cells[0][1].text,/closed pending repairs/);
+      assert.match(g.cells[0][4].text,/North entrance UNKNOWN/);
+      assert.match(g.cells[1][3].text,/19 ft beyond Zion Lodge/);
+    }
+  const day={kind:'pickup',lengthFt:18,towing:false};
+  for(const point of [null,[37,-112],[37.1986111,-112.9863889]])
+    assert.deepEqual(Z.compare([{...records[0],point}],trails,day,'2027-07-15').batches[0].arrivals,[]);
+});
+
+test('Zion hub and all five articles have dated schema, canonical sitemap URLs and exact planner choices',()=>{
+  const {files,urls}=require('../scripts/build-zion-pages.js').build();
+  const xml=require('../scripts/build-state-pages.js').sitemap([],urls);
+  assert.equal(files.size,6);
+  const {catalog}=require('../scripts/zion-access.js');
+  for(const [path,html] of files){
+    const url='https://kamptrail.com/'+path;
+    assert.ok(xml.includes('<loc>'+url+'</loc>') && html.includes('href="'+url+'" rel="canonical"'));
+    const graph=JSON.parse(html.match(/application\/ld\+json">([^]*?)<\/script>/)[1])['@graph'];
+    assert.equal(graph[0].dateModified,catalog.verified);
+    assert.ok(html.includes('Last verified '+catalog.verified));
+    assert.match(html,/https:\/\/www\.nps\.gov/);
+    assert.doesNotMatch(html,/aggregateRating|undefined/);
+    const p=S.decode(html.match(/href="\/(#stay=[^"]+)"/)[1]);
+    assert.equal(p.region,'zion');
+    assert.deepEqual(p.hikes,catalog.trails.filter(t=>path==='hikes/zion.html'||path==='hikes/zion-'+t.key+'.html').map(t=>t.id));
+  }
+});
