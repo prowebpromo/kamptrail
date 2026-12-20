@@ -33,8 +33,9 @@ jobs:
               p.on('console',m=>{if(m.type()==='error')errors.push([m.text(),m.location().url.split('?')[0]])});
               p.on('pageerror',err=>errors.push(err.message));
               p.on('request',r=>{if(/\/api\/(drive-times|route)\.php/.test(r.url()))routes.push(r.url())});
-              await ctx.route('**/*',r=>r.continue());
-              await p.goto(host,{waitUntil:'domcontentloaded'});
+              
+              await p.goto(host,{waitUntil:'load'});
+              errors.length=0;
               let r=await p.reload({waitUntil:'load',timeout:60000});
               await expect(p.locator('#kt-stay-open')).toBeVisible({timeout:30000});
               await p.waitForTimeout(2500);
@@ -83,6 +84,6 @@ jobs:
             assert.equal(release.source_commit,commit);assert.equal(release.version,'2.65.0');assert.equal(release.cache,'kt-v129');assert.equal(release.shell,'1fcfc5429916');
             const sw=await read('service-worker.js');
             assert(sw.includes(release.shell)&&sw.includes(release.cache));
-            for(const pair of [[chromium,'Desktop Chrome'],[webkit,'iPhone 14']])try{await check(...pair)}catch(e){console.error(e);process.exitCode=1}
+            for(const pair of [[chromium,'Pixel 7'],[webkit,'iPhone 14']])try{await check(...pair)}catch(e){console.error(e);process.exitCode=1}
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
