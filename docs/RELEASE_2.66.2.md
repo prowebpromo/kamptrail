@@ -30,3 +30,8 @@ No catalogue data is rebuilt or republished. The RIDB, identity and Forest Servi
 
 ## Remaining from WO-08
 M1 (trip planner stop snapshot), M6 (expiry of displayed fire and weather), M11 (late campsite lookup), L1 (distance precision), L2 (cache slot collisions), L3 (mobile workflow PR numbers), L6 (popup clipping acceptance).
+
+## Verification
+- PR #280. CI on the exact PR head 6fee680: all checks green (checks, build, Catalogue default and reversed, browser 1 to 4, browser-plan, browser-verify, regression, build-preview, live-guides, lhci). Main had not moved. Merged as a3f335c.
+- Publish Hostinger release run 50676229701: completed success on the first attempt.
+- Live 2026-12-20, desktop Chrome and iPhone Safari user agents: `release.json` source_commit a3f335cf9bc3559515745050193bad6975081431, version 2.66.2, cache kt-v132, shell 5b41339248ba. Index meta kamptrail-version 2.66.2. Worker `VERSION = 'kt-v132'`. Served `plan-stay.js` carries the 2.66.2 code (citation mapping, joined drive-time jobs, separate date initialization). `hikes/cascade-falls.html` cites the Bayview fee as retrieved 2026-12-18.
