@@ -178,3 +178,28 @@ test('2.66.1: a damaged share link is rejected, never relaxed to a looser vehicl
   for (const [i, v] of bad) { const a = [...raw]; a[i] = v; assert.equal(S.decode(enc(a)), null, `field ${i} = ${JSON.stringify(v)}`); }
   assert.equal(S.decode(enc(raw.slice(0, 10))), null, 'too short');
 });
+
+test('2.66.2: one Bayview citation mapping, with its recheck date, feeds the field sheet and the published guide', () => {
+  const {build} = require('../scripts/build-hike-pages.js');
+  const old = 'https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0/query?where=objectid%3D5070918&outFields=objectid&f=json';
+  const cited = S.citation(old, '2026-12-17');
+  assert.equal(cited.retrieved, '2026-12-18');
+  assert.match(cited.url, /where=site_id%3D%279310%27%20AND%20site_name%3D%27BAYVIEW%20TRAILHEAD%27&/);
+  assert.doesNotMatch(cited.url, /objectid%3D5070918/);
+  // Unrelated citations keep their own URL and date.
+  for (const url of ['https://www.fs.usda.gov/r05/laketahoebasin/recreation/bayview-trailhead-and-day-use-area', 'https://www.parks.ca.gov/?page_id=506'])
+    assert.deepEqual(S.citation(url, '2026-12-17'), {url, retrieved: '2026-12-17'});
+  // The guide cites the same URL with the same date.
+  const page = build().files.get('hikes/cascade-falls.html');
+  const fee = hikes.arrivals['arrival:usfs:bayview-trailhead'].fees[0].evidence[0];
+  const mapped = S.citation(fee.url, fee.retrieved);
+  assert.ok(page.includes(mapped.url.replace(/&/g, '&amp;')) || page.includes(mapped.url), 'guide cites the mapped URL');
+  assert.match(page, /retrieved 2026-12-18/);
+});
+
+test('2.66.2: only a match for the rig\'s own equipment can be a base or backup', () => {
+  assert.equal(S.selectable({result: {state: 'alternative'}}), false);
+  for (const state of ['fits', 'caveat', 'confirm', 'unknown', 'conflict', 'no']) assert.equal(S.selectable({result: {state}}), true, state);
+  assert.equal(S.selectable({id: 'zion:fork-south'}), true, 'regional catalog records carry no engine result');
+  assert.equal(S.selectable(undefined), false);
+});

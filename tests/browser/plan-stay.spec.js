@@ -661,3 +661,128 @@ test('an impossible query date never enables seasonal routing before a valid day
   await expect(d.locator('[data-status="drive"]')).toHaveCount(9);
   expect(new URL(page.url()).searchParams.has('plan-date')).toBe(false);
 });
+
+// 2.66.2 (WO-08 M3): Use My rig and an area change never resolve a cleared or invalid date on their own.
+test('a cleared or impossible trip date stays unresolved through Use My rig and an area change', async ({page, context}) => {
+  test.setTimeout(120000);
+  const sent = await setup(page, context);
+  await page.goto('/?plan-date=2027-02-30' + linkFor().slice(1), {waitUntil:'domcontentloaded'});
+  const d = page.locator('#kt-stay'), picker = d.locator('#kt-stay-trip-date');
+  await expect(d.locator('#kt-stay-camps')).toContainText('Choose a valid trip date', {timeout:60000});
+  const unresolved = async () => {
+    await expect(picker).toHaveValue('');
+    await expect(d.locator('#kt-stay-camps')).toContainText('Choose a valid trip date');
+    await expect(d.locator('[data-act="save"]')).toBeDisabled();
+    await expect(d.locator('.kt-stay-cell')).toHaveCount(0);
+  };
+  await d.locator('[data-act="from-profile"]').click();
+  await unresolved();
+  await d.locator('#kt-stay-region').selectOption('zion');
+  await unresolved();
+  await d.locator('#kt-stay-region').selectOption('south-lake-tahoe');
+  await unresolved();
+  await page.waitForTimeout(1000);
+  expect(sent.length).toBe(0);
+  // The cleared path: a valid date, then cleared by the planner, then Use My rig.
+  await picker.fill('2027-07-15');
+  await expect(d.locator('#kt-stay-camps')).not.toContainText('Choose a valid trip date');
+  await picker.fill('');
+  await d.locator('[data-act="from-profile"]').click();
+  await unresolved();
+  await d.locator('#kt-stay-region').selectOption('zion');
+  await unresolved();
+  expect(await page.evaluate(() => KampTrailStay.plan().tripDate)).toBeUndefined();
+  // Only a deliberate choice resolves it.
+  await d.locator('[data-act="today"]').click();
+  await expect(picker).not.toHaveValue('');
+  await expect(d.locator('[data-act="save"]')).toBeEnabled();
+  expect(sent.length).toBe(0);
+});
+
+// 2.66.2 (WO-08 M4): a campground that lists the length only for other equipment is never a base or backup.
+test('other-equipment matches cannot be chosen, and restored or shared ones stay warnings outside the comparison', async ({page, context}) => {
+  test.setTimeout(150000);
+  const sent = await setup(page, context);
+  const d = await fill(page);
+  await expect(d.locator('[data-status="drive"]').first()).toBeVisible();
+  await expect.poll(() => sent.length, {timeout:30000}).toBe(2);
+  // A 35 ft truck camper: Fallen Leaf and Nevada Beach list 35 ft only for other equipment.
+  await d.locator('#kt-stay-rig-type').selectOption('truck_camper');
+  const inactive = async () => {
+    await expect(d.locator('[data-inactive="primary"]')).toBeVisible({timeout:60000});
+    await expect(d.locator('[data-inactive="backup"]')).toBeVisible();
+    await expect(d.locator('.kt-stay-cell')).toHaveCount(0);
+    await expect(d.locator('#kt-stay-compare')).toContainText('Choose a base campground');
+  };
+  await inactive();
+  // Expanded: other alternative cards have both actions disabled, and a forced click changes nothing.
+  const more = d.locator('[data-act="more-camps"]');
+  if (await more.count()) await more.click();
+  const hope = d.locator('[data-camp="ridb:232185"]');
+  await expect(hope.locator('[data-act="primary"]')).toBeDisabled();
+  await expect(hope.locator('[data-act="backup"]')).toBeDisabled();
+  await page.evaluate(() => { for (const b of document.querySelectorAll('[data-camp="ridb:232185"] button[data-act]')) { b.disabled = false; b.click(); } });
+  expect(await page.evaluate(() => [KampTrailStay.plan().primary, KampTrailStay.plan().backup])).toEqual([FALLEN, NEVADA]);
+  await inactive();
+  // Reload of the saved plan, then a shared link on a fresh page: still warnings, still nothing sent.
+  const before = sent.length;
+  await page.evaluate(() => localStorage.setItem('kt_stay_v1', JSON.stringify({...KampTrailStay.plan(), tripDate: '2027-07-15'})));
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#kt-stay-open').click();
+  await inactive();
+  await page.goto(linkFor({rig: {type: 'truck_camper', lengthFt: 35, hookups: []}, tripDate: '2027-07-15'}), {waitUntil:'domcontentloaded'});
+  await inactive();
+  await page.evaluate(() => { window.print = () => window.dispatchEvent(new Event('beforeprint')); });
+  await d.locator('[data-act="print"]').click();
+  await expect(page.locator('#kt-field-sheet')).toHaveCount(0);
+  await page.waitForTimeout(1000);
+  expect(sent.length).toBe(before);
+});
+
+// 2.66.2 (WO-08 M5): a batch still in flight when the comparison is rebuilt is joined, not left pending or sent twice.
+test('a superseded comparison never leaves drive times pending and never sends the same batch twice at once', async ({page, context}) => {
+  test.setTimeout(120000);
+  const sent = await setup(page, context, {delay: 3000});
+  const d = await fill(page);
+  await expect.poll(() => sent.length, {timeout:30000}).toBe(1);
+  // Past the 700 ms debounce while the first batch is held, change only the vehicle kind. The lots stay eligible.
+  await page.waitForTimeout(1000);
+  await d.locator('#kt-stay-day-kind').selectOption('car');
+  await expect(d.locator('[data-status="drive"]')).toHaveCount(9);
+  await expect(d.locator('#kt-stay-compare')).not.toContainText('Getting drive time', {timeout:30000});
+  await expect(d.locator('[data-status="drive"]').first()).toContainText('min');
+  await page.waitForTimeout(1500);
+  expect(sent.length).toBe(2);
+  const keys = sent.map(b => JSON.stringify(b.origin));
+  expect(new Set(keys).size).toBe(2);
+  const overlap = sent.times[1] - sent.times[0];
+  expect(overlap).toBeGreaterThanOrEqual(2900);
+});
+
+// 2.66.2 (WO-08 M7, L5): dated arrival conditions and their citations print even with both camps closed.
+test('the printed sheet keeps dated lot closures, the pedestrian exception and one Bayview citation with both camps closed', async ({page, context}) => {
+  test.setTimeout(120000);
+  await setup(page, context, {when: WINTER});
+  const d = await fill(page);
+  await d.locator('#kt-stay-trip-date').fill('2027-01-19');
+  await expect(d.locator('.kt-stay-cell[data-status="base_closed"]')).toHaveCount(10);
+  await page.evaluate(() => { window.print = () => window.dispatchEvent(new Event('beforeprint')); });
+  await d.locator('[data-act="print"]').click();
+  const sheet = page.locator('#kt-field-sheet');
+  await expect(sheet).toBeAttached();
+  const taylor = sheet.locator('section').filter({hasText: 'Lake of the Sky Trail'});
+  await expect(taylor).toContainText('From 2026-10-25: Taylor Creek Visitor Center and parking closed for winter on October 25, 2026. Pedestrian access is separate.');
+  await expect(taylor.locator('a[href*="national-forest-facilities-lake-tahoe-closing-winter-0"]')).toContainText('Retrieved 2026-12-17');
+  const bayview = sheet.locator('section').filter({hasText: 'Cascade Falls'});
+  await expect(bayview).toContainText('From 2026-10-12: Bayview Day Use Area and Trailhead closed for winter on October 12, 2026.');
+  const fee = bayview.locator('a[href*="EDW_RecInfraRecreationSites_02"]');
+  await expect(fee).toHaveCount(1);
+  await expect(fee).toContainText('Retrieved 2026-12-18');
+  await expect(fee).toHaveAttribute('href', /site_id%3D%279310%27%20AND%20site_name%3D%27BAYVIEW%20TRAILHEAD%27/);
+  await expect(sheet).not.toContainText('objectid%3D5070918');
+  // Unrelated citations keep their own dates.
+  await expect(bayview.locator('a[href*="bayview-trailhead-and-day-use-area"]')).toContainText('Retrieved 2026-12-17');
+  for (const camp of ['Fallen Leaf Campground closed for winter on October 12, 2026.', 'Nevada Beach Campground closed for winter on October 12, 2026.'])
+    await expect(sheet).toContainText('From 2026-10-12: ' + camp);
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+});

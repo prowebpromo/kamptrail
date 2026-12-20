@@ -4,6 +4,10 @@ Updated October 31, 2026 (current release section). The sequence below dates fro
 
 ## Current release and accounting
 
+Current score: **102.5/109 = 94.0/100** (61 scored rows, 13 of 13 must-haves complete). The last change was R12, the fire-weather overlay, partial to yes (+0.5) on live 2.53.0, December 9, 2026. The dated record and the reproducible calculation are in [`COMPLETION_CONTRACTS.md`](COMPLETION_CONTRACTS.md#score-history), which agrees with `features.csv`. Updated December 20, 2026 (WO-08 L7). The 93.6 figure below is historical.
+
+### Accounting at 2.49.0 (historical)
+
 Release 2.49.0 verified the carrier coverage overlay for New York and Rhode Island on November 20, 2026. R1 earned 2 points for a working three-carrier overlay, bringing the score to **93.6/100** (102 of 109 weighted points across 61 rows, 13 of 13 must-haves complete). Geographic availability is reported separately in the [release record](../FCC_COVERAGE_ACCESS.md#live-acceptance-for-2490).
 
 ### Earlier release accounting

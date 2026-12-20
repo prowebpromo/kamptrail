@@ -145,6 +145,23 @@ def build_sites(rows, wanted_cns):
     return sites, conflicting, nearby
 
 
+def merge_reads(*reads):
+    """One row per object id across the overlapping site reads (WO-08 M10). An object id seen more than once must
+    carry the same site key and the same normalized site entry every time. A divergent duplicate means the service
+    changed between or within reads, so the refresh stops before the saved capture is replaced."""
+    by_object = {}
+    for read in reads:
+        for row in read:
+            oid = row.get('objectid')
+            if oid in by_object:
+                first = by_object[oid]
+                if (str(first.get('site_cn') or '').strip(), site_entry(first)) != (str(row.get('site_cn') or '').strip(), site_entry(row)):
+                    raise RuntimeError(f'INFRA object {oid} differs between overlapping reads; the saved capture was kept')
+            else:
+                by_object[oid] = row
+    return [by_object[oid] for oid in sorted(by_object)]
+
+
 def main(opener=urllib.request.urlopen, out=OUT, source=SOURCE, today=None):
     wanted = catalogue_ids(source)
     rows = usfs.fetch_complete(usfs.URL, 'infra_cn IS NOT NULL', FIELDS, opener)
@@ -154,10 +171,7 @@ def main(opener=urllib.request.urlopen, out=OUT, source=SOURCE, today=None):
     # Two complete reads: every site that names a facility, and every camping site with or without one.
     linked = usfs.fetch_complete(SITE_URL, SITE_WHERE[0], SITE_FIELDS, opener)
     camping = usfs.fetch_complete(SITE_URL, SITE_WHERE[1], SITE_FIELDS, opener)
-    by_object = {row['objectid']: row for row in linked}
-    for row in camping:
-        by_object.setdefault(row['objectid'], row)
-    site_rows = [by_object[oid] for oid in sorted(by_object)]
+    site_rows = merge_reads(linked, camping)
     sites, conflicting, nearby = build_sites(site_rows, set(keys.values()))
     # A capture in which no key reaches a facility is a failed read, not a finding. The saved capture stays.
     if not sites:

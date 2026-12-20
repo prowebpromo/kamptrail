@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.66.1', messages:{
+  global.KampTrailI18nFr = {version:'2.66.2', messages:{
   "Trip date": "Date du voyage",
   "Today": "Aujourd’hui",
   "Calendar for {zone}. Check availability and road conditions before traveling.": "Calendrier de la zone {zone}. Vérifiez les disponibilités et l’état des routes avant de partir.",
@@ -2617,6 +2617,8 @@
   "{n} reviewed hike in this area.": "{n} randonnée vérifiée dans cette zone.",
   "Your saved base campground is not in this area any more.": "Votre camping principal enregistré n'est plus dans cette zone.",
   "Your saved backup campground is not in this area any more.": "Votre camping de secours enregistré n'est plus dans cette zone.",
+  "Your base campground lists your length only for other equipment. It is not compared until you choose a campground that lists your rig.": "Votre camping de base indique votre longueur uniquement pour un autre équipement. Il n'est pas comparé tant que vous n'avez pas choisi un camping qui indique votre véhicule.",
+  "Your backup campground lists your length only for other equipment. It is not compared until you choose a campground that lists your rig.": "Votre camping de secours indique votre longueur uniquement pour un autre équipement. Il n'est pas comparé tant que vous n'avez pas choisi un camping qui indique votre véhicule.",
   "Your rig ({value}) is over the {max} {measure} limit here.": "Votre équipement ({value}) dépasse la limite de {max} ({measure}) ici.",
   "Your day vehicle ({value}) is over the {max} {measure} limit here.": "Votre véhicule de jour ({value}) dépasse la limite de {max} ({measure}) ici.",
   "length": "longueur",

@@ -83,6 +83,26 @@ class SuitabilityEvidenceTests(unittest.TestCase):
         # 1 to 4 and 8 prove nothing. 5: full hookup at 50 A. 6: electric only. 7: explicit no water. 9: water and sewer.
         self.assertEqual(by, {(0, 0, 0): 5, (50, 1, 1): 1, (50, 0, 0): 1, (0, -1, 0): 1, (0, 1, 1): 1})
 
+    def test_amperage_needs_recognized_syntax_and_value(self):
+        # WO-08 M8: voltage, unfamiliar numbers and out-of-list values prove nothing. The Full Hookup label is
+        # electric, water and sewer with unknown amperage. A contradiction stays a conflict.
+        cases = [('Electricity Hookup', '110 volts'), ('Full Hookup', '110 volts'), ('Full Hookup', '2 pedestals'),
+                 ('Electricity Hookup', '40'), ('Electricity Hookup', '50 amp 110 volt'), ('Full Hookup', 'Full Hookup'),
+                 ('Full Hookup', '30 amp'), ('Electricity Hookup', '30A/50A'), ('Electricity Hookup', '15 amps')]
+        sites = [(str(i), f'{i:03}', 'STANDARD') for i in range(1, len(cases) + 2)]
+        rv = [(str(i), 'RV', '30') for i in range(1, len(cases) + 2)]
+        attrs = [(str(i), name, value) for i, (name, value) in enumerate(cases, 1)]
+        n = len(cases) + 1
+        attrs += [(str(n), 'Electricity Hookup', '50'), (str(n), 'Electricity Hookup', 'No')]
+        f = self.run_export(sites, rv, attrs)
+        got = sorted(tuple(c[4:7]) + (c[0],) for c in f['v'])
+        self.assertEqual(got, sorted([(0, 0, 0, 5), (1, 1, 1, 1), (30, 1, 1, 1), (50, 0, 0, 1), (15, 0, 0, 1), (-2, 0, 0, 1)]))
+
+    def test_amps_parser_accepts_only_listed_amperages(self):
+        for value, want in [('50', 50), ('30 amp', 30), ('20/30/50', 50), ('100', 100), ('110', None), ('110 volts', None),
+                            ('200', None), ('30/40', None), ('0', None), ('Full Hookup', None), ('', None), (None, None)]:
+            self.assertEqual(build_ridb_sites.amps(value), want, value)
+
     def test_site_type_and_attribute_that_disagree_conflict(self):
         f = self.run_export([('1', '001', 'STANDARD NONELECTRIC'), ('2', '002', 'STANDARD NONELECTRIC'), ('3', '003', 'RV ELECTRIC')],
                             [('1', 'RV', '30'), ('2', 'RV', '30'), ('3', 'RV', '30')],
