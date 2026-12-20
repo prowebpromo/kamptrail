@@ -29,4 +29,6 @@ No catalogue data is rebuilt or republished. The identity change is builder and 
 None.
 
 ## Verification
-To be recorded after merge and the live check.
+- PR #282. CI on the exact PR head e9ac92d: all checks green (checks, build, Catalogue default and reversed, browser 1 to 4, browser-plan, browser-verify, regression, build-preview, live-guides, lhci, and the Zion, Moab and Gunnison mobile preview checks, which ran for the first time with the PR number from the event). Main had not moved. Merged as 527a273.
+- Publish Hostinger release run 50689270157: completed success on the first attempt.
+- Live 2026-12-20, desktop Chrome and iPhone Safari user agents: `release.json` source_commit 527a2730a59dd147a08c73be59b6afd5d55a9d16, version 2.66.3, cache kt-v133, shell 3c1d801617c9. Index meta kamptrail-version 2.66.3. Worker `VERSION = 'kt-v133'`. Served `plan-stay.js` carries the lookup re-evaluation (M6), `trip-planner.js` the stop snapshot (M1) and `app.js` the search-run checks (M11).
