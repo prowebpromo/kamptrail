@@ -61,12 +61,15 @@ test('Zion restrictions agree in search, map, detail, comparison, itinerary, dir
     await expect(page.locator('#search-results')).toContainText(warning);
     await page.locator('#destination').press('Escape');
     expect(await page.evaluate(id=>KampTrailData.focusCampsite(id),c.id)).toBe(true);
-    const detail=page.locator('.leaflet-popup .kt-site-popup');
+    const popup=page.locator('.leaflet-popup').filter({has:page.locator('[data-kt-place-id="'+site.id+'"]')});
+    const detail=popup.locator('.kt-site-popup');
+    await expect(detail).toBeVisible();
     await expect(detail).toContainText(c.description);
     await expect(detail).toContainText(warning);
     await expect(detail.locator('[data-kt-routing]')).toHaveAttribute('data-kt-routing','map_point');
     await expect(page.locator('.site-card').filter({hasText:c.description}).first()).toContainText(warning);
-    await page.locator('.leaflet-popup-close-button').first().click();
+    await popup.locator('.leaflet-popup-close-button').click();
+    await expect(popup).toHaveCount(0);
   }
   await page.evaluate(ids=>ids.forEach(id=>KampTrailTrip.addStop(id)),[plan.primary,plan.backup]);
   for(const c of Z.catalog.records) await expect(page.locator('#kt-trip-drawer .kt-saved-stop').filter({hasText:c.description}).first()).toContainText(warning);
