@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.66.1',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.66.2',messages:{
   "Trip date": "Fecha del viaje",
   "Today": "Hoy",
   "Calendar for {zone}. Check availability and road conditions before traveling.": "Calendario de {zone}. Comprueba la disponibilidad y el estado de las carreteras antes de viajar.",
@@ -2616,6 +2616,8 @@
   "{n} reviewed hike in this area.": "{n} caminata revisada en esta área.",
   "Your saved base campground is not in this area any more.": "Su campamento base guardado ya no está en esta área.",
   "Your saved backup campground is not in this area any more.": "Su campamento de respaldo guardado ya no está en esta área.",
+  "Your base campground lists your length only for other equipment. It is not compared until you choose a campground that lists your rig.": "Su campamento base indica su longitud solo para otro equipo. No se compara hasta que elija un campamento que indique su vehículo.",
+  "Your backup campground lists your length only for other equipment. It is not compared until you choose a campground that lists your rig.": "Su campamento de respaldo indica su longitud solo para otro equipo. No se compara hasta que elija un campamento que indique su vehículo.",
   "Your rig ({value}) is over the {max} {measure} limit here.": "Su equipo ({value}) supera el límite de {max} de {measure} aquí.",
   "Your day vehicle ({value}) is over the {max} {measure} limit here.": "Su vehículo diario ({value}) supera el límite de {max} de {measure} aquí.",
   "length": "longitud",
