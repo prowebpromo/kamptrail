@@ -226,3 +226,6 @@ test('Zion separates road geometry, pedestrian arrivals and authorization', () =
 
 // Run the Moab staging guards in the existing npm test entry point.
 require('./moab-access.test.js');
+
+// Draft-only Gunnison evidence, no app registration.
+require('./gunnison-access.test.js');
