@@ -593,7 +593,7 @@
   function render(grid, bases, hikes) {
     const box = $('#kt-stay-compare');
     if (zion()) {
-      box.innerHTML=zionRows(grid,bases,hikes);
+      box.innerHTML='<p class="kt-stay-warn">'+esc(Z.catalog.warning)+'</p>'+zionRows(grid,bases,hikes);
       $('#kt-stay-credit').hidden=!grid.batches.some(b=>b.arrivals.length);
       return;
     }

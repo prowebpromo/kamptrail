@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.64.0' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.64.0')) {
+  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.64.0' || [window.KampTrailZion,window.KampTrailSafety,window.KampTrailBeta,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.64.0')) {
     showToast(t("Updating KampTrail. This page will reload automatically when the update is ready."),'info',0);
     document.getElementById('result-summary').textContent=t("Updating the saved app…");
     return;
@@ -423,7 +423,7 @@
     if(!held)return;
     e.stopImmediatePropagation();if(e.cancelable&&type!=='touchstart'&&type!=='pointerdown')e.preventDefault();
   },true);
-  function addChoice(label, action) {
+  function addChoice(label, action, record) {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = label;
     button.onclick = async event => {
       if(searchResults.hidden||!searchResults.contains(button))return;
@@ -431,6 +431,7 @@
       dismissSearch();guardMap(event?.timeStamp);
       try{await action();}catch{showToast(t("The selected location could not load. Please try again."), 'error');}
     };
+    if(record) window.KampTrailZion?.annotate(button,record);
     searchResults.append(button);choices.push({label,action,button});
   }
   let choices=[],typeTimer=0,searchRun=0;
@@ -485,7 +486,7 @@
       await KampTrailData.loadStates(site.states);
       if(!KampTrailData.focusCampsite(site.id))showToast(t("This campsite area could not load. Connect to the internet and retry."), 'error');
       else {document.getElementById('toast').classList.remove('show');if(innerWidth<761)setList(false);}
-    }));
+    },site));
     found.cities.forEach(p => addChoice(t("{name}, {state} · City", {name:p.name,state:p.state}), () => {destination.value=`${p.name}, ${p.state}`;map.setView([p.lat,p.lng],10);dropPin(p.lat,p.lng,`${p.name}, ${p.state}`);KampTrailData.refresh();}));
   }
   // Suggestions while typing use the city list and listings already on this device. Nothing typed is sent anywhere.

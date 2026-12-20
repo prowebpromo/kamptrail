@@ -144,8 +144,9 @@ function caution(p) {
 function annotate(el,p) {
   const text=caution(p);
   if (!text) return;
-  const node=el.ownerDocument.createElement('p');
+  const node=el.ownerDocument.createElement(el.tagName==='BUTTON'?'span':'p');
   node.className='kt-stay-warn';
+  node.style.display='block';
   node.textContent=text;
   el.append(node);
 }
