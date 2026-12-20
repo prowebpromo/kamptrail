@@ -205,3 +205,25 @@ test('a result with an unknown origin or destination gap is withheld, from the t
   cached.ctx.KampTrailNet = {offline: () => true};
   assert.equal((await cached.R.driveTimes(base, [heads[0]])).results[0].status, 'offline');
 });
+
+test('2.66.3 (WO-08 M1): a whole trip that changes while the ledger loads sends and caches nothing, and places must match the points', async () => {
+  const {ctx, calls, store, R, DQ} = load();
+  ctx.respond = () => ({ok: true, status: 200, json: async () => ({ok: true, route: {}})});
+  const ledger = {version: 1, generation: 'g2', entries: {}};
+  let release; const gate = new Promise(r => { release = r; });
+  DQ.setDestinationLedger(null);
+  ctx.KampTrailData = {ensureDestinations: async () => { await gate; DQ.setDestinationLedger(ledger); }};
+  const removed = place('ridb:removed', -107.5, 38.9), kept = place('ridb:kept', -106.9, 38.5);
+  let revision = 1;
+  const pending = R.calculate([kept, removed].map(s => s.geometry.coordinates), {places: [kept, removed], valid: () => revision === 1});
+  revision = 2; // the stop is replaced while the ledger is still loading
+  release();
+  await assert.rejects(pending, e => e.invalidated === true);
+  assert.equal(calls.length, 0);
+  assert.equal([...store.keys()].some(k => decodeURIComponent(k).includes('-107.5')), false);
+  // Points from one trip and places from another are refused before anything is read or sent.
+  const replacement = place('ridb:new', -106.5, 38.2);
+  await assert.rejects(R.calculate([kept, removed].map(s => s.geometry.coordinates), {places: [kept, replacement]}), e => e.invalidated === true);
+  await assert.rejects(R.calculate([kept, removed].map(s => s.geometry.coordinates), {places: [kept]}), e => e.invalidated === true);
+  assert.equal(calls.length, 0);
+});

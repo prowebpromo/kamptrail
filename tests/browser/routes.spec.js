@@ -21,3 +21,24 @@ test('route discovery applies current fee and same-site rig-fit filters',async({
 test('calculated routes and the loaded index can be reused offline after reload',async({page,context})=>{const s=await setup(page,context);await calculate(page);await discover(page);await page.getByRole('button',{name:'Close',exact:true}).click();await page.waitForFunction(async()=>{const keys=await caches.keys();return keys.some(k=>k.endsWith(':routes-v1'));});await page.reload({waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());await page.waitForFunction(()=>window.KampTrailRoutes);await context.setOffline(true);await calculate(page);await expect(page.locator('#kt-trip-route-status')).toContainText('Offline');await discover(page);expect(s.calls).toHaveLength(1);});
 test('stale discovery cannot add a campsite after the itinerary changes',async({page,context})=>{await setup(page,context);await calculate(page);await discover(page);await page.evaluate(()=>KampTrailTrip.addStop('Changed',{type:'Feature',geometry:{type:'Point',coordinates:[-103,42]},properties:{id:'Changed',name:'Changed'}}));await expect(page.locator('#kt-trip-drawer')).toBeVisible();await page.locator('#kt-trip-close').click();await page.locator('.kt-route-result').first().getByRole('button',{name:'Add after stop 1'}).click();await expect(page.locator('.kt-route-result').first()).toContainText('Your stops changed');expect(await page.evaluate(()=>KampTrailTrip.getStops().length)).toBe(3);});
 test('routing errors keep saved stops and external directions usable on mobile',async({page,context})=>{await page.setViewportSize({width:390,height:844});await setup(page,context,{mode:'error'});await page.getByRole('button',{name:/^Saved stops \(\d+\)$/}).click();await page.getByRole('button',{name:'Calculate road route',exact:true}).click();await expect(page.locator('.toast')).toContainText('temporarily unavailable');await expect(page.getByRole('button',{name:'Directions for the whole trip'})).toBeEnabled();await expect(page.locator('#kt-trip-discover')).toBeDisabled();expect(await page.locator('#kt-trip-drawer').evaluate(e=>e.getBoundingClientRect().width<=innerWidth)).toBe(true);});
+test('2.66.3 (WO-08 M1): a stop replaced while the destination ledger loads is never sent or cached for the new trip',async({page,context})=>{
+ let release;const held=new Promise(r=>release=r);
+ await context.route('**/data/campsites/destinations.json',async r=>{await held;await r.continue();});
+ const s=await setup(page,context);
+ await page.getByRole('button',{name:/^Saved stops \(\d+\)$/}).click();
+ await page.getByRole('button',{name:'Calculate road route',exact:true}).click();
+ // The calculation is waiting for the ledger. Replace the second stop.
+ await page.getByRole('button',{name:/^Remove End/}).click();
+ await page.evaluate(()=>KampTrailTrip.addStop('Replacement',{type:'Feature',geometry:{type:'Point',coordinates:[-103,42]},properties:{id:'Replacement',name:'Replacement',type:'spot',fee_status:'unknown'}}));
+ release();
+ await page.waitForFunction(()=>window.DataQuality?.destinationGeneration?.());
+ await expect(page.locator('#kt-trip-notice')).toContainText('Your stops changed while routing');
+ expect(s.calls).toHaveLength(0);
+ // The updated trip routes with its own points only.
+ await page.getByRole('button',{name:'Calculate road route',exact:true}).click();
+ await expect.poll(()=>s.calls.length).toBe(1);
+ expect(s.calls[0]).toEqual([[-105,40],[-103,42]]);
+ const cached=await page.evaluate(async()=>{const out=[];for(const k of await caches.keys())if(k.endsWith(':routes-v1'))for(const r of await (await caches.open(k)).keys())out.push(decodeURIComponent(r.url));return out;});
+ expect(cached.some(u=>u.includes('-104,41'))).toBe(false);
+ expect(s.errors).toEqual([]);
+});

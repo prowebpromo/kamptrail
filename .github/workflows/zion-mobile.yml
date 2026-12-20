@@ -3,13 +3,28 @@ on:
   pull_request:
     paths:
       - 'scripts/zion-access.js'
+      - 'scripts/build-zion-pages.js'
       - 'scripts/zion-mobile.cjs'
+      - 'tests/browser/zion.spec.js'
       - '.github/workflows/zion-mobile.yml'
+      - 'plan-stay.js'
+      - 'excursions.js'
+      - 'trip-planner.js'
+      - 'routes.js'
+      - 'data-quality.js'
+      - 'data-loader.js'
+      - 'app.js'
+      - 'app.css'
+      - 'index.html'
+      - 'service-worker.js'
+      - 'package.json'
+      - 'scripts/build-release.js'
+      - 'scripts/preview/**'
+      - 'scripts/ci/expected-preview.js'
 permissions:
   contents: read
 jobs:
   offline:
-    if: github.event.pull_request.number == 272
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -26,6 +41,8 @@ jobs:
           KAMPTRAIL_PUBLIC_URL: https://preview.kamptrail.com/
       - run: node scripts/preview/build-preview.js --sha "${{ github.event.pull_request.head.sha }}" --pr "${{ github.event.pull_request.number }}"
       - run: node scripts/zion-mobile.cjs
+        env:
+          EXPECTED_PR: ${{ github.event.pull_request.number }}
       - name: Render the Zion views against the preview package
         if: success() || failure()
         run: npx playwright test tests/browser/zion.spec.js --reporter=list

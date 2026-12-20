@@ -6,7 +6,10 @@ const {chromium, webkit, devices, expect} = require('@playwright/test');
 const root = path.resolve(process.env.KT_PREVIEW_DIR || 'dist/preview/site');
 const stay=require('../plan-stay.js'),Z=require('./zion-access.js');
 const release=JSON.parse(fs.readFileSync(path.join(root,'release.json'),'utf8'));
-assert(release.preview && release.pr===272 && release.version===Z.version);
+// 2.66.3 (WO-08 L3): the PR under test comes from the workflow event, the version from the package and the area module.
+const pkgVersion=JSON.parse(fs.readFileSync(path.join(__dirname,'..','package.json'),'utf8')).version;
+assert.equal(Z.version,pkgVersion);
+require('./ci/expected-preview.js').checkPreview(release,{version:pkgVersion});
 const plan=stay.clean({region:'zion',primary:'ridb:232445',backup:'ridb:272266',
   rig:{type:'fifth_wheel',lengthFt:35},day:{kind:'pickup',lengthFt:18},hikes:Z.catalog.trails.map(t=>t.id)});
 const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=', 'base64');

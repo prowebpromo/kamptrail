@@ -12,6 +12,21 @@ const expectSha = process.env.KT_EXPECT_SHA || '';
 const out = path.resolve(__dirname, '../..', process.env.KT_OUT || `docs/acceptance/map-usability-${version}-live.json`);
 const sizes = [{name: 'desktop', width: 1728, height: 1000, touch: false}, {name: 'phone', width: 390, height: 844, touch: true}];
 
+// 2.66.3 (WO-08 L6): the popup and its Close button each lie wholly inside the map: left, top, right and bottom.
+// Boxes are [left, top, right, bottom] in page pixels. A popup clipped on any side fails.
+function boxesInside({map, popup, close}) {
+  const valid = box => Array.isArray(box) && box.length === 4 && box.every(Number.isFinite) && box[2] > box[0] && box[3] > box[1];
+  if (![map, popup, close].every(valid)) return {ok: false, outside: ['unmeasured']};
+  const outside = [];
+  for (const [name, box] of [['popup', popup], ['close', close]]) {
+    if (box[0] < map[0]) outside.push(name + ' left');
+    if (box[1] < map[1]) outside.push(name + ' top');
+    if (box[2] > map[2]) outside.push(name + ' right');
+    if (box[3] > map[3]) outside.push(name + ' bottom');
+  }
+  return {ok: outside.length === 0, outside};
+}
+
 async function run(browser, size) {
   const context = await browser.newContext({viewport: {width: size.width, height: size.height}, hasTouch: size.touch, isMobile: size.touch, serviceWorkers: 'block'});
   const page = await context.newPage();
@@ -92,8 +107,8 @@ async function run(browser, size) {
   await settle();
   const boxes = () => { const box = q => { const r = document.querySelector(q).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); }; return {map: box('#map'), popup: box('.leaflet-popup-content-wrapper'), close: box('.leaflet-popup-close-button')}; };
   row.trail.popupBox = await page.evaluate(`new Promise(done => { const read = ${boxes}; let last = '', same = 0; (function frame() { const now = JSON.stringify(read()); same = now === last ? same + 1 : 0; last = now; same >= 20 ? done(read()) : requestAnimationFrame(frame); })(); })`);
-  { const {map: m, popup: w, close: c} = row.trail.popupBox; row.trail.popupInsideMap = w[1] >= m[1] && c[1] >= m[1] && c[0] >= m[0] && c[2] <= m[2]; }
-  assert.ok(row.trail.popupInsideMap, 'Trail popup or its Close button is outside the map: ' + JSON.stringify(row.trail.popupBox));
+  { const inside = boxesInside(row.trail.popupBox); row.trail.popupInsideMap = inside.ok; row.trail.popupOutside = inside.outside; }
+  assert.ok(row.trail.popupInsideMap, 'Trail popup or its Close button is outside the map (' + row.trail.popupOutside.join(', ') + '): ' + JSON.stringify(row.trail.popupBox));
   await act(page.locator('.leaflet-popup-close-button'));
   await panel.waitFor({state:'visible'});
   const northwest = panel.locator('.kt-trail-area-choice').first();
@@ -139,7 +154,7 @@ async function run(browser, size) {
   return row;
 }
 
-(async () => {
+if (require.main === module) (async () => {
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox']});
   const result = {origin, checkedAt: new Date().toISOString(), runs: []};
   try {
@@ -156,3 +171,5 @@ async function run(browser, size) {
   }
   console.log(JSON.stringify(result, null, 2));
 })().catch(error => { console.error(error); process.exit(1); });
+
+module.exports = {boxesInside};

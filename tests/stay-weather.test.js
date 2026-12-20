@@ -150,3 +150,37 @@ test('stay adapters reject timeout, HTTP 500, blank and malformed bodies at the 
     assert.equal(r.stdout, 'ok');
   } finally { fs.rmSync(dir, {recursive:true, force:true}); }
 });
+
+// 2.66.3 (WO-08 L2): a colliding fresh entry no longer denies service. One bounded second slot is probed under lock.
+test('2.66.3: colliding point keys get independent hits from a bounded second slot', {skip:!capable}, () => exercise(`
+  $seen = []; $pair = null;
+  for ($i = 1; $i < 20000 && !$pair; $i++) {
+    $u = ksw_point(['lat'=>sprintf('38.%04d', $i), 'lon'=>'-120.00000']);
+    $p = substr(hash('sha256', $u), 0, 3);
+    if (isset($seen[$p])) $pair = [$seen[$p], $u]; else $seen[$p] = $u;
+  }
+  check($pair !== null);
+  $n = 0;
+  $h = function($u) use (&$n, $point) { $n++; return ['properties'=>$point]; };
+  $a = ksw_cached($dir, 'point', $pair[0], $now, $h);
+  $b = ksw_cached($dir, 'point', $pair[1], $now, $h);
+  check($a !== null && $b !== null && $a['source'] === $pair[0] && $b['source'] === $pair[1] && $n === 2);
+  check(ksw_cached($dir, 'point', $pair[0], $now + 60, $h) === $a && ksw_cached($dir, 'point', $pair[1], $now + 60, $h) === $b && $n === 2);
+  check(count(glob("$dir/point-*.json")) === 2);
+`));
+test('2.66.3: the shared two-slot cache checks exact keys, never evicts a fresh entry and stores at most two', {skip:!capable}, () => exercise(`
+  $files = ["$dir/t-a", "$dir/t-b"];
+  $fills = 0;
+  $put = function($key, $t, $ttl = 100) use ($files, &$fills) {
+    return kf_slot_cache($files, 4096, $t, fn($p)=>kf_lock($p), fn($e)=>$e['key'] === $key,
+      function() use ($key, $t, $ttl, &$fills) { $fills++; return [['key'=>$key], json_encode(['key'=>$key,'time'=>$t,'until'=>$t+$ttl,'value'=>['key'=>$key]])]; });
+  };
+  check($put('A', $now) === ['key'=>'A'] && $put('B', $now) === ['key'=>'B'] && $fills === 2);
+  check($put('A', $now + 1) === ['key'=>'A'] && $put('B', $now + 1) === ['key'=>'B'] && $fills === 2);
+  // A third key finds both slots fresh: nothing is fetched or written, and storage stays at two entries.
+  check($put('C', $now + 2) === null && $fills === 2 && count(glob("$dir/t-*.json")) === 2);
+  // After expiry the freed slot is reused, still exact-key checked.
+  check($put('C', $now + 101) === ['key'=>'C'] && $fills === 3 && count(glob("$dir/t-*.json")) === 2);
+  // A key fresh in the second slot is found even when the first slot has expired.
+  check(json_decode(file_get_contents("$dir/t-a.json"), true)['key'] === 'C');
+`));

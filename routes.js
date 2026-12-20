@@ -52,11 +52,14 @@
   function whyNot(d){return d.reason==='gunnison_access'?global.KampTrailGunnison.catalog.warning:d.reason==='moab_access'?global.KampTrailMoab.catalog.warning:d.reason==='zion_access'?global.KampTrailZion.catalog.warning:d.state==='disputed'?t("its location is under review."):d.state==='map_point'?t("it is not reached by car."):t("checking which places can be routed. Try again in a moment.");}
   async function calculate(points,{refresh=false,valid=null,places=null}={}){
     // Every place on the route is checked before anything is read from the cache or sent: origin, stops, end.
+    const current=()=>typeof valid!=='function'||valid()===true;
     if(Array.isArray(places)){
-      if(!global.DataQuality?.destinationGeneration?.())await global.KampTrailData?.ensureDestinations?.();
+      // 2.66.3 (WO-08 M1): points and places are one snapshot. A place list that does not match the points
+      // sends nothing, and a trip that changed while the ledger loaded is not checked or routed.
+      if(places.length!==points?.length||places.some((f,i)=>!Array.isArray(points[i])||f?.geometry?.coordinates?.[0]!==points[i][0]||f?.geometry?.coordinates?.[1]!==points[i][1]))throw invalidated();
+      if(!global.DataQuality?.destinationGeneration?.()){await global.KampTrailData?.ensureDestinations?.();if(!current())throw invalidated();}
       for(const f of places){const d=global.DataQuality.destination(f?.properties,f?.geometry?.coordinates);if(!d.routable)throw notRouted({...d,id:f?.properties?.id,name:f?.properties?.name});}
     }
-    const current=()=>typeof valid!=='function'||valid()===true;
     if(location.hostname==='prowebpromo.github.io')throw new Error(t("Road routing runs at kamptrail.com. Export your saved stops as GPX here, then import them at the current address."));
     if(!Array.isArray(points)||points.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)||Math.abs(p[0])>180||Math.abs(p[1])>85)||points.length<2||points.length>26||new Set(points.map(p=>p.join(','))).size<2)throw new Error(t("Choose at least two different locations, with at most 25 saved stops."));
     const saved=await cached(points),age=saved?Date.now()-Date.parse(saved.calculated_at):Infinity;
@@ -276,5 +279,5 @@
     for(const r of results){const f=(destinations||[]).find(x=>x?.properties?.id===r.id);const d=f&&global.DataQuality.destination(f.properties,f.geometry?.coordinates);if(d&&!d.routable)Object.assign(r,{status:'withheld',state:d.state,reason:d.reason,duration:null,distance:null});delete r._d;}
     return{id:calcId,direction,results,provider:provider(),settings};
   }
-  global.KampTrailRoutes={version:'2.66.2',driveTimes,driveSettings,provider,calculate,open,validRoute,indexFeature,find,serviceOrder,corridor,simplify,segmentDistance,miles,key,MAX_STOPS};
+  global.KampTrailRoutes={version:'2.66.3',driveTimes,driveSettings,provider,calculate,open,validRoute,indexFeature,find,serviceOrder,corridor,simplify,segmentDistance,miles,key,MAX_STOPS};
 })(typeof window!=='undefined'?window:globalThis);
