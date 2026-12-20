@@ -20,6 +20,15 @@ jobs:
       - run: npm run build
         env:
           KAMPTRAIL_PUBLIC_URL: https://preview.kamptrail.com/
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: cf4cbdd95522a1b4a25d2607b38340ce4e88ef38
+          path: deployed-data
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/fcc-coverage/manifest-v2.json
+            /data/fcc-coverage/manifest.json
       - name: Serve actual packaged rules over loopback
         run: |
           set -eu
@@ -35,13 +44,8 @@ jobs:
           Require all granted
           </Directory>
           </VirtualHost>' | sudo tee /etc/apache2/sites-enabled/000-default.conf
-          # Coverage data ships independently. Use the published files for loopback checks.
           sudo mkdir -p /var/www/check/data/fcc-coverage
-          for name in manifest-v2.json manifest.json; do
-            curl -fsSL --retry 4 --retry-all-errors "https://kamptrail.com/data/fcc-coverage/$name" -o "$RUNNER_TEMP/$name"
-            node -e "JSON.parse(require('fs').readFileSync(process.argv[1]))" "$RUNNER_TEMP/$name"
-            sudo cp "$RUNNER_TEMP/$name" /var/www/check/data/fcc-coverage/
-          done
+          sudo cp deployed-data/data/fcc-coverage/manifest*.json /var/www/check/data/fcc-coverage/
           sudo service apache2 restart
           curl -fsSI http://127.0.0.1:8811/
           node <<'JS'
