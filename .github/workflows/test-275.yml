@@ -35,6 +35,13 @@ jobs:
           Require all granted
           </Directory>
           </VirtualHost>' | sudo tee /etc/apache2/sites-enabled/000-default.conf
+          # Coverage data ships independently. Use the published files for loopback checks.
+          sudo mkdir -p /var/www/check/data/fcc-coverage
+          for name in manifest-v2.json manifest.json; do
+            curl -fsSL --retry 4 --retry-all-errors "https://kamptrail.com/data/fcc-coverage/$name" -o "$RUNNER_TEMP/$name"
+            node -e "JSON.parse(require('fs').readFileSync(process.argv[1]))" "$RUNNER_TEMP/$name"
+            sudo cp "$RUNNER_TEMP/$name" /var/www/check/data/fcc-coverage/
+          done
           sudo service apache2 restart
           curl -fsSI http://127.0.0.1:8811/
           node <<'JS'
