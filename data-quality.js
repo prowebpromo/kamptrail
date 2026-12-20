@@ -81,6 +81,7 @@
     const access = accessRestriction(p);
     const out = (state, extra = {}) => ({state, routable: state === 'arrival' || state === 'listed_point', verified: state === 'arrival', point: own, reason: null, source: null, access, ...extra});
     // Catalog pins are facility references. Only the stay engine constructs local passenger legs.
+    if (global.KampTrailGunnison?.listing(p)) return out('map_point',{reason:'gunnison_access'});
     if (global.KampTrailMoab?.listing(p)) return out('map_point',{reason:'moab_access'});
     if (global.KampTrailZion?.listing(p)) return out('map_point',{reason:'zion_access'});
     if (!destinationLedger) return out('unchecked');
@@ -1354,6 +1355,7 @@
   const suitabilityCache = typeof WeakMap === 'function' ? new WeakMap() : null;
   function judge(p, c) {
     const counts = {fits: 0, caveat: 0, confirm: 0, alternative: 0, conflict: 0, unknown: 0, no: 0};
+    if (global.KampTrailGunnison?.unknownFit(p,c)) return suitabilityResult('unknown',counts,0);
     if (!p || !Array.isArray(p.site_classes)) return suitabilityResult((Array.isArray(p?.rv_sigs) && p.rv_sigs.length) || p?.site_evidence_legacy ? 'unavailable' : 'no_data', counts, 0);
     if (siteEvidenceGeneration && p.site_evidence_gen && p.site_evidence_gen !== siteEvidenceGeneration) return suitabilityResult('unavailable', counts, 0);
     const limits = p.site_limits || {}, state = {notes: 0, ampKnown: false, ampUnknown: false}, tally = [0, 0, 0, 0, 0, 0, 0];
@@ -1601,6 +1603,6 @@
     const runFailed = !!h.run && !c.fresh && (c.failed || 0) > 0;
     return {degraded: runFailed || rows.some(r => r.status === 'failing' || r.status === 'stale'), runFailed, lastRun: h.run ? day(h.run.started) : null, runCounts: c, rows, issues};
   }
-  global.DataQuality={filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.65.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.66.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);
