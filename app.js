@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.63.9' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.63.9')) {
+  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.64.0' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailZion,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.64.0')) {
     showToast(t("Updating KampTrail. This page will reload automatically when the update is ready."),'info',0);
     document.getElementById('result-summary').textContent=t("Updating the saved app…");
     return;
@@ -304,7 +304,7 @@
       const view = document.createElement('button'); view.textContent = t("View on map"); view.onclick = () => { KampTrailData.focusCampsite(p.id); if (innerWidth < 761) setList(false); };
       const saved = savedIds.has(String(p.id));
       const trip = document.createElement('button'); trip.textContent = saved ? t("Saved") : t("Save stop"); if (saved) { trip.className = 'kt-saved-stop'; trip.setAttribute('aria-label', t("Saved. Open saved stops")); } trip.onclick = () => KampTrailTrip.addStop(p.id);
-      actions.append(view, trip); card.append(heading,details);
+      actions.append(view, trip); card.append(heading,details); window.KampTrailZion?.annotate(card,p);
       if(fitCriteria.siteActive){const fit=document.createElement('p');fit.className='kt-fine kt-rig-fit';const r=DataQuality.suitability(p,fitCriteria);fit.dataset.ktFit=r.state;fit.textContent=KampTrailFilters.rigFitText(r,fitCriteria);card.append(fit);}if(p.record_override?.state_applied){const provenance=document.createElement('a');provenance.href=p.record_override.source_url;provenance.target='_blank';provenance.rel='noopener noreferrer';provenance.className='kt-fine';provenance.textContent=t('State correction source')+' · '+p.record_override.checked_at;card.append(provenance);}if(p.record_override?.note){const context=document.createElement('p');context.className='kt-fine';context.textContent=t(p.record_override.note);card.append(context);}if(DataQuality.elevationInfo(site)||DataQuality.elevationRange(active).active){const elevation=document.createElement('p');elevation.className='kt-fine';elevation.textContent=DataQuality.elevationText(site,active.elevationUnit||'ft');card.append(elevation);}if(window.KampTrailForecast?.active(active)){const weather=document.createElement('p');weather.className='kt-fine kt-forecast-evidence';weather.textContent=window.KampTrailForecast.describe(site,active);card.append(weather);}const evidence=window.KampTrailDiscovery?.summary(p);if(evidence){const note=document.createElement('p');note.className='kt-fine';note.textContent=t("{0}/5 · {1} published {2} · latest visit {3}", {"0":((evidence.rating_sum/evidence.rating_count).toFixed(1)),"1":(evidence.rating_count),"2":(evidence.rating_count===1?t('review'):t('reviews')),"3":(window.KampTrailDiscovery.visitLabel?.(evidence.latest_visit)??evidence.latest_visit)});card.append(note);const match=window.KampTrailDiscovery.matchNote(p,active);if(match){const n=document.createElement('p');n.className='kt-fine';n.textContent=match;card.append(n);}}card.append(actions); fragment.append(card);
     });
     if(window.KampTrailForecast?.active(active)){const info=KampTrailData.getForecastStatus(),note=document.createElement('p');note.className='kt-fine';note.textContent=t("{0} listings matching other filters here have unknown or incomplete current forecasts and are excluded. {1}", {"0":(info.unknown.toLocaleString((typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.locale())),"1":(window.KampTrailForecast.statusText())});fragment.append(note);const retry=document.createElement('button');retry.className='btn';retry.textContent=t("Retry forecast samples");retry.disabled=info.loading;retry.onclick=()=>KampTrailData.refreshForecast();fragment.append(retry);}
@@ -423,7 +423,7 @@
     if(!held)return;
     e.stopImmediatePropagation();if(e.cancelable&&type!=='touchstart'&&type!=='pointerdown')e.preventDefault();
   },true);
-  function addChoice(label, action) {
+  function addChoice(label, action, record) {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = label;
     button.onclick = async event => {
       if(searchResults.hidden||!searchResults.contains(button))return;
@@ -431,6 +431,7 @@
       dismissSearch();guardMap(event?.timeStamp);
       try{await action();}catch{showToast(t("The selected location could not load. Please try again."), 'error');}
     };
+    if(record) window.KampTrailZion?.annotate(button,record);
     searchResults.append(button);choices.push({label,action,button});
   }
   let choices=[],typeTimer=0,searchRun=0;
@@ -485,7 +486,7 @@
       await KampTrailData.loadStates(site.states);
       if(!KampTrailData.focusCampsite(site.id))showToast(t("This campsite area could not load. Connect to the internet and retry."), 'error');
       else {document.getElementById('toast').classList.remove('show');if(innerWidth<761)setList(false);}
-    }));
+    },site));
     found.cities.forEach(p => addChoice(t("{name}, {state} · City", {name:p.name,state:p.state}), () => {destination.value=`${p.name}, ${p.state}`;map.setView([p.lat,p.lng],10);dropPin(p.lat,p.lng,`${p.name}, ${p.state}`);KampTrailData.refresh();}));
   }
   // Suggestions while typing use the city list and listings already on this device. Nothing typed is sent anywhere.
