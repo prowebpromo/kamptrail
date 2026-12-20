@@ -78,3 +78,29 @@ test('a root markdown file the release package ships is never exempt', () => {
   assert.ok(shipped.length > 0);
   for (const file of shipped) assert.ok(SHIPPED_ROOT_MARKDOWN.has(file) && !isDocumentation(file), file);
 });
+
+// 2.66.3 (WO-08 L3): regional mobile checks follow regional and shared planner changes in any later PR.
+test('the regional mobile workflows run for any PR touching the area or the shared planner, and check that PR', () => {
+  const {checkPreview, expectedPr} = require('../scripts/ci/expected-preview.js');
+  const root = path.join(__dirname, '..');
+  const shared = ['plan-stay.js', 'excursions.js', 'trip-planner.js', 'routes.js', 'data-quality.js', 'app.js', 'index.html', 'service-worker.js', 'scripts/build-release.js', 'scripts/preview/**'];
+  for (const region of ['zion', 'moab', 'gunnison']) {
+    const yml = fs.readFileSync(path.join(root, '.github', 'workflows', `${region}-mobile.yml`), 'utf8');
+    const paths = [...yml.matchAll(/^ {6}- '([^']+)'$/gm)].map(m => m[1]);
+    for (const file of [...shared, `scripts/${region}-access.js`, `scripts/build-${region}-pages.js`, `scripts/${region}-mobile.cjs`, `tests/browser/${region}.spec.js`, `.github/workflows/${region}-mobile.yml`])
+      assert.ok(paths.includes(file), `${region}: ${file}`);
+    assert.doesNotMatch(yml, /pull_request\.number\s*==/, `${region} has no fixed PR number`);
+    assert.match(yml, new RegExp(`- run: node scripts/${region}-mobile\\.cjs\\n {8}env:\\n {10}EXPECTED_PR: \\$\\{\\{ github\\.event\\.pull_request\\.number \\}\\}`), region);
+    assert.match(yml, /--pr "\$\{\{ github\.event\.pull_request\.number \}\}"/);
+    const script = fs.readFileSync(path.join(root, 'scripts', `${region}-mobile.cjs`), 'utf8');
+    assert.doesNotMatch(script, /release\.pr\s*===\s*\d/, `${region} script compares no fixed PR`);
+    assert.match(script, /checkPreview\(release,\{version:pkgVersion\}\)/);
+  }
+  // A subsequent PR passes with its own number and version, and fails against any other.
+  const release = {preview: true, pr: 301, version: '2.66.3'};
+  assert.equal(checkPreview(release, {env: {EXPECTED_PR: '301'}, version: '2.66.3'}), 301);
+  assert.throws(() => checkPreview(release, {env: {EXPECTED_PR: '272'}, version: '2.66.3'}), /names PR 301; this run tests PR 272/);
+  assert.throws(() => checkPreview(release, {env: {EXPECTED_PR: '301'}, version: '2.65.0'}), /expected 2\.65\.0/);
+  assert.throws(() => checkPreview({...release, preview: false}, {env: {EXPECTED_PR: '301'}, version: '2.66.3'}), /not a preview record/);
+  for (const bad of [undefined, '', '0', '01', '3a', '-1', ' 301']) assert.throws(() => expectedPr({EXPECTED_PR: bad}), /EXPECTED_PR/);
+});

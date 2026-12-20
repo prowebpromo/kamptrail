@@ -107,34 +107,28 @@ function ksw_budget(string $dir, int $now): void {
 
 function ksw_cached(string $dir, string $kind, string $url, int $now, callable $http): ?array {
     // Fixed slots bound disk use. Verify the full URL before reuse and never evict a fresh result.
+    // 2.66.3 (WO-08 L2): a colliding fresh entry no longer denies service: one bounded second slot (256 per kind) is probed.
     $hash = hash('sha256', $url);
     $slot = $kind === 'alerts' ? substr($url, -2) : substr($hash, 0, 3);
-    $file = "$dir/$kind-$slot";
-    $lock = ksw_lock("$file.lock", 33);
-    if ($lock === null) return null;
-    try {
-        $limit = ['point'=>1024,'forecast'=>16384,'alerts'=>524288][$kind];
-        $entry = json_decode(kf_read("$file.json", $limit) ?? 'null', true);
-        if (($entry['until'] ?? 0) > $now) {
-            if ($entry['source'] !== $url || $entry['time'] > $now + 10) return null;
-            return $entry['value'];
-        }
-        ksw_budget($dir, $now);
-        try {
-            $value = ksw_normalize($kind, $http($url));
-            $value['source'] = $url;
-            $value['fetched_at'] = gmdate('Y-m-d\TH:i:s\Z', $now);
-            $until = $now + KSW_TTL[$kind];
-            $json = json_encode(['source'=>$url,'time'=>$now,'until'=>$until,'value'=>$value], JSON_THROW_ON_ERROR);
-            kf_assert(strlen($json) <= $limit);
-        } catch (Throwable $e) {
-            // Back off errors briefly. They never become empty alerts or a usable forecast.
-            $value = null;
-            $json = json_encode(['source'=>$url,'time'=>$now,'until'=>$now+60,'value'=>null], JSON_THROW_ON_ERROR);
-        }
-        kf_write("$file.json", $json);
-        return $value;
-    } finally { kf_unlock($lock); }
+    $files = ["$dir/$kind-$slot", "$dir/$kind-x" . substr($hash, 3, 2)];
+    $limit = ['point'=>1024,'forecast'=>16384,'alerts'=>524288][$kind];
+    return kf_slot_cache($files, $limit, $now, fn($p)=>ksw_lock($p, 33), fn($e)=>($e['source'] ?? null) === $url,
+        function() use ($dir, $kind, $url, $now, $http, $limit) {
+            ksw_budget($dir, $now);
+            try {
+                $value = ksw_normalize($kind, $http($url));
+                $value['source'] = $url;
+                $value['fetched_at'] = gmdate('Y-m-d\TH:i:s\Z', $now);
+                $until = $now + KSW_TTL[$kind];
+                $json = json_encode(['source'=>$url,'time'=>$now,'until'=>$until,'value'=>$value], JSON_THROW_ON_ERROR);
+                kf_assert(strlen($json) <= $limit);
+            } catch (Throwable $e) {
+                // Back off errors briefly. They never become empty alerts or a usable forecast.
+                $value = null;
+                $json = json_encode(['source'=>$url,'time'=>$now,'until'=>$now+60,'value'=>null], JSON_THROW_ON_ERROR);
+            }
+            return [$value, $json];
+        });
 }
 
 function ksw_weather(string $dir, string $url, int $now, callable $http): ?array {

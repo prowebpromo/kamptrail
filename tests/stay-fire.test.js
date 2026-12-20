@@ -73,3 +73,21 @@ test('cache shares 15-minute results and fails closed at expiry with a short err
   check($get(900) === null && $get(959) === null && $calls === 2);
   check($get(960)['fetched_at'] !== $first['fetched_at'] && $calls === 3);
 `));
+
+// 2.66.3 (WO-08 L2): a colliding fresh entry no longer denies service for up to 15 minutes.
+test('2.66.3: colliding fire keys get independent hits from a bounded second slot', {skip:!capable}, () => run(`
+  $seen = []; $pair = null;
+  for ($i = 1; $i < 20000 && !$pair; $i++) {
+    $p = ksf_point(['lat'=>sprintf('0.%04d', $i), 'lon'=>'-120']);
+    $s = substr(hash('sha256', ksf_url($p)), 0, 3);
+    if (isset($seen[$s])) $pair = [$seen[$s], $p]; else $seen[$s] = $p;
+  }
+  check($pair !== null);
+  $calls = 0;
+  $http = function($url) use (&$calls, $empty) { $calls++; return [200, json_encode($empty)]; };
+  $a = ksf_cached($dir, $pair[0], $now, $http);
+  $b = ksf_cached($dir, $pair[1], $now, $http);
+  check($a !== null && $b !== null && $calls === 2);
+  check(ksf_cached($dir, $pair[0], $now + 60, $http) === $a && ksf_cached($dir, $pair[1], $now + 60, $http) === $b && $calls === 2);
+  check(count(glob("$dir/*.json")) === 3); // two slots and the request budget
+`));

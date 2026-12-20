@@ -616,3 +616,43 @@ test('the static planning guide remains reachable without the stay script',async
   await page.locator('#kt-plan-trip').click();
   await expect(page).toHaveURL(/\/plan\.html$/);
 });
+
+// 2.66.3 (WO-08 M11): a campsite lookup carries its search run through state loading, focus and announcements.
+async function recordToasts(page){
+  await page.evaluate(()=>{window.__toasts=[];const o=window.showToast;window.showToast=(m,...a)=>{window.__toasts.push(String(m));return o(m,...a);};});
+}
+test('2.66.3: a late campsite lookup cannot undo a newer city search or its filters',async({page})=>{
+  await ready(page);
+  await recordToasts(page);
+  let release;const gate=new Promise(resolve=>{release=resolve;});
+  await page.route('**/data/campsites/UT_merged.geojson',async route=>{await gate;await route.continue();});
+  const loading=page.waitForRequest('**/data/campsites/UT_merged.geojson');
+  const box=page.locator('#destination');
+  await box.fill('Albion Basin Campground');await box.press('Enter');
+  await loading;
+  // Search B finishes while A's state data is still loading.
+  await box.fill('Gunnison, CO');await box.press('Enter');
+  await expect(page.locator('#map .kt-search-pin-label')).toHaveText('Gunnison, CO');
+  await page.evaluate(()=>{const f=KampTrailData.getCurrentFilters();window.__filters=JSON.stringify(f);});
+  release();
+  await page.waitForFunction(()=>KampTrailData.getLoadStatus().loadedStates.includes('UT'));
+  await page.waitForTimeout(1800);
+  await expect(box).toHaveValue('Gunnison, CO');
+  expect(await page.evaluate(()=>map.getCenter().lat)).toBeCloseTo(38.5458,2);
+  expect(await page.evaluate(()=>map.getZoom())).toBe(10);
+  expect(await page.evaluate(()=>JSON.stringify(KampTrailData.getCurrentFilters())===window.__filters)).toBe(true);
+  expect(await page.evaluate(()=>!!document.querySelector('.leaflet-popup'))).toBe(false);
+  const toasts=await page.evaluate(()=>window.__toasts);
+  expect(toasts.filter(m=>/Albion|could not load/.test(m))).toEqual([]);
+  expect(toasts).toContain('Opened Gunnison, CO · City');
+});
+test('2.66.3: a unique campsite match that fails to open never announces Opened',async({page})=>{
+  await ready(page);
+  await recordToasts(page);
+  await page.route('**/data/campsites/UT_merged.geojson',route=>route.fulfill({status:503,body:''}));
+  const box=page.locator('#destination');
+  await box.fill('Albion Basin Campground');await box.press('Enter');
+  await expect.poll(()=>page.evaluate(()=>window.__toasts.some(m=>/could not load/.test(m)))).toBe(true);
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(()=>window.__toasts.filter(m=>/^Opened/.test(m)))).toEqual([]);
+});

@@ -18,7 +18,9 @@ const Merges = require('./build-identity-merges.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const FILE = path.join(ROOT, 'docs', 'identity', 'tier2-decisions.json');
-const MAX_METERS = 500;
+const DQ = require('../data-quality.js');
+// 2.66.3 (WO-08 L1): the shared identity radius, compared to the millimetre on the two listings' own points.
+const MAX_METERS = DQ.IDENTITY_AUTOMATIC_MAX_METERS;
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const DECIDER = 'Claude, under the owner decision of 2026-12-14 on Tier 2 pairs (docs/PLAN_2.60.0.md section 6)';
 const RULE = 'merge only when the pair passes the five tests, an OpenStreetMap element\'s own fs.usda.gov website names the recreation area that heads the agency listing or is its Tier 1 ledger member, '
@@ -78,7 +80,9 @@ function decide({queue, sites, records, tier1, ledger, holds, existing = [], tod
       const usable = named.filter(item => item.record === element.id && (host.id === 'usfs:' + item.recid || ledgerMember.get('usfs:' + item.recid) === host.id));
       if (!usable.length) reasons.push('the website names a recreation area that is neither the head of the agency listing nor its Tier 1 ledger member');
       if (element.legacy_ids.length) reasons.push(`${element.id} carries members from an earlier join`);
-      if (!(row.distance_m <= MAX_METERS)) reasons.push(`the two points are ${row.distance_m} m apart, over ${MAX_METERS} m; merging would drop the OpenStreetMap point`);
+      // The queue's distance_m is rounded for display. The decision reads the two points themselves.
+      const exact = DQ.identityMeters(host, element);
+      if (!DQ.withinMeters(exact, MAX_METERS)) reasons.push(`the two points are ${DQ.overLimitText(exact, MAX_METERS)} m apart, over ${MAX_METERS} m; merging would drop the OpenStreetMap point`);
       for (const site of [host, element]) {
         const sharing = (atPoint.get(site.lat + ',' + site.lng) || []).filter(id => id !== host.id && id !== element.id);
         if (sharing.length) reasons.push(`${site.id} shares its exact point with ${sharing.sort(byText).join(' ')}`);

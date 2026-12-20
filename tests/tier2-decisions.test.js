@@ -302,3 +302,67 @@ test('the saved catalogue: Red Tail Rim and Twin Falls are deferred, and the gro
   assert.equal(resolves.get('osm:node:6598179957'), 'osm:node:6598179957');
   assert.equal(sites.length, 34668);
 });
+
+// 2.66.3 (WO-08 L1): one distance function and radius, compared to the millimetre, rounded only for display.
+const northOf = (lat, metres) => lat + metres / (DQ.IDENTITY_EARTH_RADIUS_M * Math.PI / 180);
+test('2.66.3: 500.000 m is inside every identity check, 500.001 m and 500.2 m are outside, and 500.2 m is never shown as 500 m', () => {
+  const Links = require('../scripts/build-identity-links.js');
+  const a = {lat: 38.7272222, lng: -106.7591667};
+  const at = metres => ({lat: northOf(a.lat, metres), lng: a.lng});
+  for (const [metres, inside] of [[500, true], [500.001, false], [500.2, false]]) {
+    const d = DQ.identityMeters(a, at(metres));
+    assert.equal(Math.round(d * 1000) / 1000, metres);
+    assert.equal(Links.meters(a, at(metres)), d, 'builder and client measure the same distance');
+    assert.equal(DQ.withinMeters(d, 500), inside, String(metres));
+    // The client's declared-merge check at build time.
+    const f = (id, p) => ({type: 'Feature', geometry: {type: 'Point', coordinates: [p.lng, p.lat]}, properties: {id, type: 'established', fee_status: 'unknown'}});
+    const faults = DQ.declaredFaults(f('ridb:1', a), f('usfs:2', at(metres)));
+    assert.deepEqual(faults, inside ? [] : [`the records are ${metres === 500.2 ? '500.2' : '500.001'} m apart, over the 500 m limit`]);
+    // The Tier 2 decision reads the two points, not the queue's rounded distance_m.
+    const [made] = world(data => { data.sites[1] = site('osm:way:335221812', 'One Mile Campground', at(metres).lat, at(metres).lng); });
+    assert.equal(made.distance_m, Math.round(metres));
+    if (inside) assert.equal(made.decision, 'merge');
+    else {
+      assert.equal(made.decision, 'pending');
+      assert.ok(made.reasons.includes(`the two points are ${metres === 500.2 ? '500.2' : '500.001'} m apart, over 500 m; merging would drop the OpenStreetMap point`), made.reasons.join(' | '));
+    }
+  }
+  assert.equal(DQ.overLimitText(500.04, 500), '500.040');
+  assert.equal(DQ.overLimitText(2000.4, 2000, 0), '2000.400');
+  assert.equal(DQ.overLimitText(2001.2, 2000, 0), '2001');
+});
+
+test('2.66.3: recomputing the recorded ledgers with the shared distance changes no Tier 1 or Tier 2 decision', {timeout: 240000}, () => {
+  const Links = require('../scripts/build-identity-links.js');
+  const records = Links.readRecords(dir);
+  const point = id => { const c = records.get(id)?.geometry?.coordinates; return Array.isArray(c) && Number.isFinite(c[0]) && Number.isFinite(c[1]) ? {lat: c[1], lng: c[0]} : null; };
+  // The two functions used before 2.66.3: the builder's and the client's.
+  const oldBuilder = (a, b) => { const r = Math.PI / 180, h = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2; return 2 * 6371008.8 * Math.asin(Math.sqrt(h)); };
+  const oldClient = (a, b) => { const rad = v => v * Math.PI / 180, dLat = rad(b.lat - a.lat), dLon = rad(b.lng - a.lng); const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2; return 6371000 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h))); };
+  const mm = d => Math.round(d * 1000) / 1000;
+  const ledger = Merges.validate(read('identity-merges.json'));
+  let measured = 0;
+  for (const row of ledger.merges) {
+    const a = point(row.host), b = point(row.absorbed);
+    if (!a || !b) continue;
+    measured++;
+    const d = DQ.identityMeters(a, b);
+    // Every applied merge is inside the limit with the shared function, as it was with both earlier ones.
+    assert.equal(DQ.withinMeters(d, 500), true, row.absorbed + ' into ' + row.host);
+    assert.equal(mm(oldBuilder(a, b)) <= 500, true);
+    assert.equal(mm(oldClient(a, b)) <= 500, true);
+    assert.equal(Math.round(d), row.evidence.distance_m, row.absorbed + ' recorded distance');
+  }
+  assert.ok(measured > 0);
+  // Tier 2: every recorded decision whose distance test is recomputed from the queue sites keeps its outcome.
+  const sites = new Map(read('search-index.json').sites.map(s => [s.id, s]));
+  const file = JSON.parse(fs.readFileSync(path.join(root, 'docs/identity/tier2-decisions.json'), 'utf8'));
+  for (const row of file.decisions) {
+    const a = sites.get(row.first), b = sites.get(row.second);
+    if (row.decision === 'merge') { assert.ok(row.distance_m <= 500); continue; }
+    if (!a || !b) continue;
+    const d = DQ.identityMeters(a, b);
+    assert.equal(DQ.withinMeters(d, 500), row.distance_m <= 500 && mm(oldBuilder(a, b)) <= 500, row.first + ' | ' + row.second);
+    assert.equal(Math.round(d), Math.round(oldBuilder(a, b)));
+  }
+});
