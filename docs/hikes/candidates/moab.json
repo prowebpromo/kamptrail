@@ -1,0 +1,327 @@
+{
+  "candidate_version": 1,
+  "candidates": [
+    {
+      "region": "moab",
+      "kind": "campground",
+      "key": "devils-garden",
+      "name": "Devils Garden Campground",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "campground",
+          "field": "identity",
+          "url": "https://www.recreation.gov/camping/campgrounds/234059",
+          "retrieved": "2026-12-20",
+          "quote": "Devils Garden Campground"
+        },
+        {
+          "scope": "campground",
+          "field": "parking",
+          "url": "https://www.nps.gov/arch/learn/management/compendium.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Parked vehicles must not extend into the roadway."
+        }
+      ]
+    },
+    {
+      "region": "moab",
+      "kind": "campground",
+      "key": "goose-island-individual",
+      "name": "Goose Island Campground (individual only)",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "campground",
+          "field": "identity",
+          "url": "https://www.recreation.gov/camping/poi/202151",
+          "retrieved": "2026-12-20",
+          "quote": "Goose Island Campground"
+        },
+        {
+          "scope": "campground",
+          "field": "identity",
+          "url": "https://www.blm.gov/visit/goose-island-campground",
+          "retrieved": "2026-12-20",
+          "quote": "20 individual campsites"
+        },
+        {
+          "scope": "campground",
+          "field": "identity",
+          "url": "https://www.blm.gov/sites/blm.gov/files/docs/2025-12/BLM%20Moab%20Visitor%20Guide%207.16.24%20PFD_0.pdf#page=2",
+          "retrieved": "2026-12-20",
+          "quote": "Goose Island - Credit card (CC) payment available onsite"
+        }
+      ]
+    },
+    {
+      "region": "moab",
+      "kind": "arrival",
+      "key": "devils-garden-fork",
+      "name": "Devils Garden campground road fork",
+      "candidate_point": [
+        38.780508,
+        -109.591439
+      ],
+      "evidence": [
+        {
+          "scope": "campground_approach",
+          "field": "arrival",
+          "url": "https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/32/query?geometry=-109.592,38.780,-109.591,38.781&geometryType=esriGeometryEnvelope&inSR=4326&outFields=*&outSR=4326&f=json",
+          "retrieved": "2026-12-20",
+          "quote": "Devils Garden Campground Road"
+        }
+      ]
+    },
+    {
+      "region": "moab",
+      "kind": "arrival",
+      "key": "goose-south",
+      "name": "Goose Island south junction",
+      "candidate_point": [
+        38.6096526,
+        -109.5574337
+      ],
+      "evidence": [
+        {
+          "scope": "road_segment",
+          "field": "access",
+          "url": "https://www.openstreetmap.org/way/118775172",
+          "retrieved": "2026-12-20",
+          "quote": "oneway=yes"
+        },
+        {
+          "scope": "campground_approach",
+          "field": "arrival",
+          "url": "https://www.blm.gov/visit/goose-island-campground",
+          "retrieved": "2026-12-20",
+          "quote": "The campground will be on the left."
+        }
+      ]
+    },
+    {
+      "region": "moab",
+      "kind": "arrival",
+      "key": "goose-north",
+      "name": "Goose Island north junction (possible exit only)",
+      "candidate_point": [
+        38.6119055,
+        -109.5571131
+      ],
+      "evidence": [
+        {
+          "scope": "road_segment",
+          "field": "access",
+          "url": "https://www.openstreetmap.org/way/118775172",
+          "retrieved": "2026-12-20",
+          "quote": "oneway=yes"
+        },
+        {
+          "scope": "campground_approach",
+          "field": "arrival",
+          "url": "https://www.blm.gov/visit/goose-island-campground",
+          "retrieved": "2026-12-20",
+          "quote": "The campground will be on the left."
+        }
+      ]
+    },
+    {
+      "region": "moab",
+      "kind": "arrival",
+      "key": "devils-garden-parking",
+      "name": "Devils Garden Parking Lot",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "trailhead_parking",
+          "field": "identity",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Devils Garden Parking Lot"
+        },
+        {
+          "scope": "trailhead_parking",
+          "field": "parking",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "10 oversized spaces"
+        },
+        {
+          "scope": "trailhead_parking",
+          "field": "parking",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Leave oversize vehicles in town, or in the visitor center parking lot."
+        }
+      ]
+    },
+    {
+      "region": "moab",
+      "kind": "arrival",
+      "key": "windows-parking",
+      "name": "The Windows Section Parking Lot",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "trailhead_parking",
+          "field": "identity",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "The Windows Section Parking Lot"
+        },
+        {
+          "scope": "trailhead_parking",
+          "field": "parking",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "4 oversized spaces"
+        },
+        {
+          "scope": "trailhead_parking",
+          "field": "parking",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Leave oversize vehicles in town, or in the visitor center parking lot."
+        },
+        {
+          "scope": "trailhead_parking",
+          "field": "parking",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Limited oversize parking is available at the lower lot near Double Arch."
+        }
+      ]
+    },
+    {
+      "region": "moab",
+      "kind": "arrival",
+      "key": "wolfe-ranch-parking",
+      "name": "Wolfe Ranch Parking Lot",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "trailhead_parking",
+          "field": "identity",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Wolfe Ranch Parking Lot"
+        },
+        {
+          "scope": "trailhead_parking",
+          "field": "parking",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "28 oversized spaces"
+        },
+        {
+          "scope": "trailhead_parking",
+          "field": "parking",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Leave oversize vehicles in town, or in the visitor center parking lot."
+        },
+        {
+          "scope": "trailhead_parking",
+          "field": "parking",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Limited oversize vehicle parking is available across the street from the main lot."
+        }
+      ]
+    },
+    {
+      "region": "moab",
+      "kind": "hike",
+      "key": "landscape-arch",
+      "name": "Landscape Arch",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "access",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Park here for the trail to Landscape Arch and beyond."
+        },
+        {
+          "scope": "hiking_access",
+          "field": "permits",
+          "url": "https://www.nps.gov/arch/planyourvisit/index.htm",
+          "retrieved": "2026-12-20",
+          "quote": "In 2026, advanced timed-entry reservations will not be required at Arches."
+        },
+        {
+          "scope": "hiking_access",
+          "field": "access",
+          "url": "https://www.nps.gov/arch/learn/education/self-guided.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Arches does not have a shuttle bus system at this time"
+        }
+      ]
+    },
+    {
+      "region": "moab",
+      "kind": "hike",
+      "key": "delicate-arch",
+      "name": "Delicate Arch",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "access",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "The three-mile roundtrip hike (4.8 km) to Delicate Arch begins here."
+        }
+      ]
+    },
+    {
+      "region": "moab",
+      "kind": "hike",
+      "key": "windows",
+      "name": "North and South Windows",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "access",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "North Window, South Window"
+        }
+      ]
+    },
+    {
+      "region": "moab",
+      "kind": "hike",
+      "key": "double-arch",
+      "name": "Double Arch",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "access",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Double Arch"
+        }
+      ]
+    },
+    {
+      "region": "moab",
+      "kind": "hike",
+      "key": "turret-arch",
+      "name": "Turret Arch",
+      "candidate_point": null,
+      "evidence": [
+        {
+          "scope": "hiking_access",
+          "field": "access",
+          "url": "https://www.nps.gov/arch/planyourvisit/parking.htm",
+          "retrieved": "2026-12-20",
+          "quote": "Turret Arch"
+        }
+      ]
+    }
+  ]
+}
