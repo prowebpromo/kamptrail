@@ -46,7 +46,7 @@ const records = [
   return {...c,referencePoint,point:null,routable:false,
     url:'https://www.recreation.gov/camping/campgrounds/'+c.id.slice(5),
     description:'Mapped reference only. '+turn+'. Signage unconfirmed. NPS total '+n.npsTotal+
-      '. Directory records '+n.directoryRows+'. Recreation.gov public listings '+n.publicListings+'. '+
+      '. Directory records '+n.directoryRows+'. Recreation.gov public listings '+n.publicListings+'. Explicit fifth-wheel listings 0. Fit UNKNOWN. '+
       (elk?'Three directory records are host or management entries. ':'')+
       'Unexplained NPS to directory gap: '+(n.npsTotal-n.directoryRows)+'. Counts do not show availability. Winter report '+verified+': '+c.observation};
 });
@@ -86,12 +86,12 @@ const trails=[
   distance:{text:miles+' one way'}, url:key==='pine-creek'?sources.pine:sources.map, guidance:guidance[key]||''
 }));
 const warning='Fifth-wheel fit UNKNOWN. Trailer approach clearance and trailhead access UNKNOWN. No verified driving route. Campground-to-trailhead drive times UNKNOWN. 2027 seasonal dates UNKNOWN.';
-const reference='US 50 Lake Fork Bridge reopened to two-way travel December 6, 2024. CO 92 normally stays open year-round. Expect winter snow and ice. Check COtrip. Winter report '+verified+': Gateview open. Check current conditions before departure.';
-const catalog={revision:'gunnison-20261220-r1',area:{name:'Gunnison and Curecanti, CO',timezone:'America/Denver'},
+const reference='US 50 Lake Fork Bridge reopened to two-way travel December 6, 2024. CO 92 normally stays open year-round. Expect winter snow and ice. East Portal Road only: NPS prohibits vehicles over 22 ft including trailers. This limit does not establish trailer clearance on US 50 or CO 92. Check COtrip. Winter report '+verified+': Gateview open. Check current conditions before departure.';
+const catalog={revision:'gunnison-20261220-r2',area:{name:'Gunnison and Curecanti, CO',timezone:'America/Denver'},
   verified, inventoryReviewed:verified, records, trails, warning, reference, junctions,
   sources:[['Elk Creek',sources.elk],['Lake Fork',sources.lake],['NPS conditions',sources.winter],
     ['NPS inventory',sources.compendium],['CDOT bridge',sources.bridge],['CO 92',sources.highway],
-    ['COtrip','https://www.cotrip.org/'],['Hikes',sources.hiking],['Trail map',sources.map],
+    ['NPS East Portal Road','https://www.nps.gov/blca/learn/upload/East_Portal_English_2026_508-2.pdf#page=1'],['COtrip','https://www.cotrip.org/'],['Hikes',sources.hiking],['Trail map',sources.map],
     ['Pine Creek',sources.pine],['Horse trailers',sources.horses],
     ['Elk directory','https://campsiteatlas.com/campgrounds/234053/'],['Lake directory','https://campsiteatlas.com/campgrounds/234054/']],
   winter:{asOf:verified,gateview:'Open'}};
@@ -137,7 +137,7 @@ function annotate(el,p) {
   el.append(node);
 }
 
-const api={version:'2.66.4',unknownFit,review,catalog,compare,listing,caution,annotate};
+const api={version:'2.66.5',unknownFit,review,catalog,compare,listing,caution,annotate};
 if(typeof module!=='undefined' && module.exports) module.exports=api;
 else window.KampTrailGunnison=api;
 })();
