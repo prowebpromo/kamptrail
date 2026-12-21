@@ -44,7 +44,7 @@ async function isolate(context) {
 }
 async function run(engine,device,stop) {
   const errors=[],network=[];
-  const browser=await engine.launch();
+  const browser=await engine.launch(device==='Desktop Chrome'?{channel:'chrome'}:{});
   routes.length=0;
   try{
     const context=await browser.newContext({...devices[device],timezoneId:'America/New_York'});
@@ -54,8 +54,8 @@ async function run(engine,device,stop) {
       Object.defineProperty(navigator,'share',{configurable:true,value:async ({url})=>{window.shared=url;throw new DOMException('Cancel','AbortError');}});
     });
     const page=await context.newPage();
-    page.on('pageerror',e=>errors.push(e.message));
-    page.on('console',m=>{if(m.type()==='error') errors.push(m.text()+' '+m.location().url);});
+    context.on('weberror',e=>errors.push(e.error().message));
+    context.on('console',m=>{if(m.type()==='error') errors.push(m.text()+' '+m.location().url);});
     page.on('request',r=>network.push([r.resourceType(),r.url()]));
     const d=page.locator('#kt-stay');
     const origin='http://127.0.0.1:'+server.address().port+'/';
@@ -79,13 +79,13 @@ async function run(engine,device,stop) {
         });
         return {widths,small};
       });
-      assert.deepEqual(layout.small,[]);
+      if(device!=='Desktop Chrome')assert.deepEqual(layout.small,[]);
       assert(layout.widths.every(([a,b])=>a<=b),JSON.stringify(layout.widths));
     }
     await page.goto(origin+'?plan-date=2027-07-15#'+stay.encode(plan),nav);
     await verify();
     await expect(d.locator('[data-status=blocked]')).toHaveCount(10);
-    for(const act of ['copy','share','save']) await d.locator('[data-act='+act+']').tap();
+    for(const act of ['copy','share','save']) await d.locator('[data-act='+act+']')[device==='Desktop Chrome'?'click':'tap']();
     await expect(d.locator('#kt-stay-status')).toContainText('Plan saved');
     assert.deepEqual(await page.evaluate(()=>[window.copied,window.shared]),Array(2).fill(origin+'#'+stay.encode(expected)));
     const checkCache=async()=>{
@@ -102,6 +102,8 @@ async function run(engine,device,stop) {
       for(const h of [null,...Z.catalog.trails]){
         const rel='hikes/gunnison'+(h?'-'+h.key:'')+'.html';
         const result=await article.goto(origin+rel,nav);
+        await expect(article.locator('main')).toContainText(Z.catalog.reference);
+        for(const c of Z.catalog.records)await expect(article.locator('main')).toContainText(c.description);
         assert.equal(result.status(),200);
         await article.waitForLoadState('load');
         const url='https://kamptrail.com/'+rel;
@@ -130,10 +132,10 @@ async function run(engine,device,stop) {
     else {await context.unrouteAll({behavior:'wait'});await context.setOffline(true);}
     const response=await page.reload(nav);
     assert.equal(response.status(),200);
-    await page.locator('#kt-stay-open').tap();
+    await page.locator('#kt-stay-open')[device==='Desktop Chrome'?'click':'tap']();
     await verify();
     await checkCache();
-    for(const act of ['copy','share','save']) await d.locator('[data-act='+act+']').tap();
+    for(const act of ['copy','share','save']) await d.locator('[data-act='+act+']')[device==='Desktop Chrome'?'click':'tap']();
     await expect(d.locator('#kt-stay-status')).toContainText('Plan saved');
     assert.deepEqual(await page.evaluate(()=>[window.copied,window.shared]),Array(2).fill(origin+'#'+stay.encode(expected)));
     await checkCache();
@@ -149,7 +151,7 @@ async function run(engine,device,stop) {
     assert.deepEqual(network.filter(([type,u])=>type==='font'||u.includes('/api/')),[]);
     assert.deepEqual(routes,[]);
     assert.deepEqual(errors,[]);
-    console.log(device,browser.version(),stop?'origin stopped':'offline','PASS',release);
+    console.log(device,browser.version(),stop?'origin stopped':'offline','PASS, zero console or page errors',release);
   }finally{
     if(errors.length)console.error(errors);
     await browser.close();
@@ -158,7 +160,7 @@ async function run(engine,device,stop) {
 (async()=>{
   await new Promise(done=>server.listen(0,'127.0.0.1',done));
   try {
-    for(const args of [[chromium,'Pixel 7',false],[webkit,'iPhone 14',true]]){
+    for(const args of [[chromium,'Desktop Chrome',false],[chromium,'Pixel 7',false],[webkit,'iPhone 14',true]]){
       try{await run(...args);}catch(e){console.error(args[1],e);process.exitCode=1;}
     }
   } finally {server.close();server.closeAllConnections();}

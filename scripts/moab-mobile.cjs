@@ -44,7 +44,7 @@ async function isolate(context) {
 }
 async function run(engine,device,stop) {
   const errors=[],network=[];
-  const browser=await engine.launch();
+  const browser=await engine.launch(device==='Desktop Chrome'?{channel:'chrome'}:{});
   routes.length=0;
   try{
     const context=await browser.newContext({...devices[device],timezoneId:'America/New_York'});
@@ -54,8 +54,8 @@ async function run(engine,device,stop) {
       Object.defineProperty(navigator,'share',{configurable:true,value:async ({url})=>{window.shared=url;throw new DOMException('Cancel','AbortError');}});
     });
     const page=await context.newPage();
-    page.on('pageerror',e=>errors.push(e.message));
-    page.on('console',m=>{if(m.type()==='error') errors.push(m.text()+' '+m.location().url);});
+    context.on('weberror',e=>errors.push(e.error().message));
+    context.on('console',m=>{if(m.type()==='error') errors.push(m.text()+' '+m.location().url);});
     page.on('request',r=>network.push([r.resourceType(),r.url()]));
     const d=page.locator('#kt-stay');
     const origin='http://127.0.0.1:'+server.address().port+'/';
@@ -64,11 +64,11 @@ async function run(engine,device,stop) {
       await expect(d.locator('.kt-stay-cell')).toHaveCount(10,{timeout:40000});
       assert.deepEqual(await page.evaluate(()=>KampTrailStay.plan()),expected);
       await expect(d.locator('#kt-stay-trip-date')).toHaveValue(expected.tripDate);
-      await expect(d).toContainText('2027 shuttle and timed entry UNKNOWN');
+      await expect(d).toContainText('2027 shuttle schedule and timed entry UNKNOWN');
       await expect(d).toContainText('Fifth-wheel fit UNKNOWN');
       await expect(d).toContainText('current reports');
       await expect(d).toContainText(Z.catalog.reference);
-      await expect(d).toContainText('signage UNKNOWN');
+      await expect(d).toContainText('Current sign condition unverified');
       const layout=await d.evaluate(dialog=>{
         const widths=[document.documentElement,document.body,dialog].map(n=>[n.scrollWidth,n.clientWidth]);
         const small=[...dialog.querySelectorAll('button, select, input, a')].filter(el=>el.getClientRects().length).flatMap(el=>{
@@ -78,13 +78,13 @@ async function run(engine,device,stop) {
         });
         return {widths,small};
       });
-      assert.deepEqual(layout.small,[]);
+      if(device!=='Desktop Chrome')assert.deepEqual(layout.small,[]);
       assert(layout.widths.every(([a,b])=>a<=b),JSON.stringify(layout.widths));
     }
     await page.goto(origin+'?plan-date=2027-07-15#'+stay.encode(plan),nav);
     await verify();
     await expect(d.locator('[data-status=blocked]')).toHaveCount(10);
-    for(const act of ['copy','share','save']) await d.locator('[data-act='+act+']').tap();
+    for(const act of ['copy','share','save']) await d.locator('[data-act='+act+']')[device==='Desktop Chrome'?'click':'tap']();
     await expect(d.locator('#kt-stay-status')).toContainText('Plan saved');
     assert.deepEqual(await page.evaluate(()=>[window.copied,window.shared]),Array(2).fill(origin+'#'+stay.encode(expected)));
     const checkCache=async()=>{
@@ -101,6 +101,8 @@ async function run(engine,device,stop) {
       for(const h of [null,...Z.catalog.trails]){
         const rel='hikes/moab'+(h?'-'+h.key:'')+'.html';
         const result=await article.goto(origin+rel,nav);
+        await expect(article.locator('main')).toContainText(Z.catalog.reference);
+        for(const c of Z.catalog.records)await expect(article.locator('main')).toContainText(c.description);
         assert.equal(result.status(),200);
         await article.locator('a[href^="/#stay="]').click();
         await expect(article.locator('#kt-stay-hikes input:checked')).toHaveCount(h?1:5,{timeout:30000});
@@ -114,7 +116,7 @@ async function run(engine,device,stop) {
     else {await context.unrouteAll({behavior:'wait'});await context.setOffline(true);}
     const response=await page.reload(nav);
     assert.equal(response.status(),200);
-    await page.locator('#kt-stay-open').tap();
+    await page.locator('#kt-stay-open')[device==='Desktop Chrome'?'click':'tap']();
     await verify();
     await checkCache();
     await expect(d.locator('[data-status=blocked]')).toHaveCount(10);
@@ -123,13 +125,13 @@ async function run(engine,device,stop) {
     await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
     const sheet=page.locator('#kt-field-sheet');
     await expect(sheet).toBeVisible();
-    for(const s of ['UNKNOWN','2026-12-20',expected.tripDate,Z.catalog.reference,'20 individual sites','signage UNKNOWN','Fifth-wheel fit UNKNOWN',...Z.catalog.trails.map(h=>h.name)])await expect(sheet).toContainText(s);
+    for(const s of ['UNKNOWN','2026-12-20',expected.tripDate,Z.catalog.reference,'20 individual sites','Current sign condition unverified','Fifth-wheel fit UNKNOWN',...Z.catalog.trails.map(h=>h.name)])await expect(sheet).toContainText(s);
     assert(await sheet.evaluate(s=>[s,...s.querySelectorAll('section,article')].every(n=>n.scrollWidth<=n.clientWidth+1 && n.scrollHeight<=n.clientHeight+1)));
     if(!stop) assert((await page.pdf({format:'Letter'})).length>1000);
     assert.deepEqual(network.filter(([type,u])=>type==='font'||u.includes('/api/')),[]);
     assert.deepEqual(routes,[]);
     assert.deepEqual(errors,[]);
-    console.log(device,browser.version(),stop?'origin stopped':'offline','PASS',release);
+    console.log(device,browser.version(),stop?'origin stopped':'offline','PASS, zero console or page errors',release);
   }finally{
     if(errors.length)console.error(errors);
     await browser.close();
@@ -138,7 +140,7 @@ async function run(engine,device,stop) {
 (async()=>{
   await new Promise(done=>server.listen(0,'127.0.0.1',done));
   try {
-    for(const args of [[chromium,'Pixel 7',false],[webkit,'iPhone 14',true]]){
+    for(const args of [[chromium,'Desktop Chrome',false],[chromium,'Pixel 7',false],[webkit,'iPhone 14',true]]){
       try{await run(...args);}catch(e){console.error(args[1],e);process.exitCode=1;}
     }
   } finally {server.close();server.closeAllConnections();}

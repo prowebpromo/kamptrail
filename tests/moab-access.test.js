@@ -50,3 +50,16 @@ test('Camp junctions remain distinct from trailhead points and group inventory',
     assert.ok(grid.cells.flat().every(c=>c.status==='blocked'&&c.arrivalId===null));
   }
 });
+
+test('Goose Island outbound inventory and shuttle planning confer no access',()=>{
+  const {catalog,review}=require('../scripts/moab-access.js');
+  const north=review({key:'goose-north',date:'2027-04-15',towing:false,oversized:false});
+  assert(north.issues.includes('mapped_exit_no_entry'));
+  assert.equal(north.point,null);
+  assert.equal(north.routable,false);
+  assert.match(catalog.records[1].description,/outbound only.*ONE WAY.*STOP.*DO NOT ENTER.*August 2025.*unverified/);
+  assert.match(catalog.records[0].description,/51 public/);
+  assert.match(catalog.reference,/Grand County.*March–June 2027.*dates, hours, stops and availability UNKNOWN.*2026 timed-entry/);
+  assert.equal(north.shuttle,'UNKNOWN');
+  assert.equal(north.timedEntry,'UNKNOWN');
+});
