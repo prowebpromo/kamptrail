@@ -15,7 +15,7 @@ test('Zion routes only the selected passenger leg and rechecks each vehicle and 
   const d=page.locator('#kt-stay'),cells=d.locator('.kt-stay-cell');
   await expect(cells).toHaveCount(10,{timeout:45000});
   // 2.66.2 (WO-08 L4): a restored regional link names that area's catalog revision, never the Tahoe generation.
-  await expect(d.locator('#kt-stay-origin')).toContainText('(zion-20261220-r1)');
+  await expect(d.locator('#kt-stay-origin')).toContainText('(zion-20261220-r2)');
   await expect(d.locator('#kt-stay-origin')).not.toContainText(require('../../data/hikes/hikes.json').generation);
   await expect(d.locator('[data-status=drive]')).toContainText('2 min');
   expect(calls).toHaveLength(1);
@@ -108,8 +108,8 @@ test('2.66.2: the restored link\'s evidence note ends when the area changes',asy
   await context.route(/\/api\/(drive-times|route)\.php/,r=>r.abort());
   await page.goto('/?plan-date=2027-07-15#'+S.encode(plan),{waitUntil:'domcontentloaded'});
   const d=page.locator('#kt-stay');
-  await expect(d.locator('#kt-stay-origin')).toContainText('(zion-20261220-r1)',{timeout:45000});
+  await expect(d.locator('#kt-stay-origin')).toContainText('(zion-20261220-r2)',{timeout:45000});
   await d.locator('#kt-stay-region').selectOption('moab');
-  await expect(d.locator('#kt-stay-origin')).not.toContainText('zion-20261220-r1');
+  await expect(d.locator('#kt-stay-origin')).not.toContainText('zion-20261220-r2');
   await expect(d.locator('#kt-stay-origin')).not.toContainText('Opened from a link');
 });
