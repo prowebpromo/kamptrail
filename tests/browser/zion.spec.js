@@ -15,7 +15,7 @@ test('Zion routes only the selected passenger leg and rechecks each vehicle and 
   const d=page.locator('#kt-stay'),cells=d.locator('.kt-stay-cell');
   await expect(cells).toHaveCount(10,{timeout:45000});
   // 2.66.2 (WO-08 L4): a restored regional link names that area's catalog revision, never the Tahoe generation.
-  await expect(d.locator('#kt-stay-origin')).toContainText('(zion-20261220-r1)');
+  await expect(d.locator('#kt-stay-origin')).toContainText('(zion-20261220-r2)');
   await expect(d.locator('#kt-stay-origin')).not.toContainText(require('../../data/hikes/hikes.json').generation);
   await expect(d.locator('[data-status=drive]')).toContainText('2 min');
   expect(calls).toHaveLength(1);
@@ -31,7 +31,24 @@ test('Zion routes only the selected passenger leg and rechecks each vehicle and 
   }
   await d.locator('#kt-stay-day-towing').check();
   await expect(d.locator('[data-status=drive]')).toHaveCount(0);
-  await d.locator('#kt-stay-trip-date').fill('2026-12-26');
+  const date=d.locator('#kt-stay-trip-date');
+  for(const [value,rule,base] of [
+    ['2026-12-25','Shuttle not scheduled','Closed on selected date'],
+    ['2026-12-26','8:00 a.m.','Closed on selected date'],
+    ['2026-12-31','4:30 p.m.','Closed on selected date'],
+    ['2027-01-01','5:45 p.m.','Closed on selected date'],
+    ['2027-01-02','Private driving blocked','Closed on selected date'],
+    ['2027-01-03','Shuttle not scheduled','Closed on selected date'],
+    ['2027-03-14','Spring restart date UNKNOWN','Closed on selected date'],
+    ['2027-03-15','Spring restart date UNKNOWN','Season UNKNOWN for selected date']
+  ]){
+    await date.fill(value);
+    await expect(d.locator('[data-hike="zion:grotto"]')).toContainText(rule);
+    await expect(d.locator('#kt-stay-camps')).toContainText(base);
+    await expect(d.locator('[data-hike="zion:watchman"]')).toContainText('Watchman Trail closed pending repairs');
+    await expect(d.locator('[data-status=drive]')).toHaveCount(0);
+  }
+  await date.fill('2026-12-26');
   await expect(d.locator('[data-hike="zion:grotto"]')).toContainText('Private driving blocked');
   await d.locator('[data-id="ridb:272266"][data-act=primary]').click();
   await d.locator('[data-id="ridb:232445"][data-act=backup]').click();
@@ -91,8 +108,8 @@ test('2.66.2: the restored link\'s evidence note ends when the area changes',asy
   await context.route(/\/api\/(drive-times|route)\.php/,r=>r.abort());
   await page.goto('/?plan-date=2027-07-15#'+S.encode(plan),{waitUntil:'domcontentloaded'});
   const d=page.locator('#kt-stay');
-  await expect(d.locator('#kt-stay-origin')).toContainText('(zion-20261220-r1)',{timeout:45000});
+  await expect(d.locator('#kt-stay-origin')).toContainText('(zion-20261220-r2)',{timeout:45000});
   await d.locator('#kt-stay-region').selectOption('moab');
-  await expect(d.locator('#kt-stay-origin')).not.toContainText('zion-20261220-r1');
+  await expect(d.locator('#kt-stay-origin')).not.toContainText('zion-20261220-r2');
   await expect(d.locator('#kt-stay-origin')).not.toContainText('Opened from a link');
 });
