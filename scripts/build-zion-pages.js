@@ -25,7 +25,7 @@ function build() {
       '<h1>'+esc(name)+'</h1><h2>'+esc(question)+'</h2><p>'+esc(answer)+'</p>'+
       '<p>Last verified '+c.verified+' · Inventory reviewed '+c.inventoryReviewed+'</p>'+
       '<p><a href="/#'+hash+'">Open in Plan a stay</a></p>'+
-      '<p>'+esc(c.warning)+'</p><p>Oversized Visitor Center entrance UNKNOWN. Shuttle service and South Campground season UNKNOWN for 2027. Confirm fees and permits with NPS.</p>'+
+      '<p>'+esc(c.warning)+'</p><p>'+esc(c.reference)+'</p><p>Oversized Visitor Center entrance UNKNOWN. Confirm fees and permits with NPS.</p>'+
       selected.map(x=>'<p><a href="/'+path(x)+'">'+esc(x.name)+'</a> · '+esc(x.distance.text)+'</p>').join('')+
       (h?'<p><a href="/hikes/zion.html">All Zion hikes</a></p>':'')+
       '<h2>Campgrounds</h2>'+c.records.map(x=>'<h3>'+esc(x.name)+'</h3><p>'+esc(x.description)+'</p>').join('')+

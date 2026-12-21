@@ -1,5 +1,5 @@
 // Versioned local assets, persistent visited data, and saved USGS Topo tiles chosen by the visitor.
-const VERSION = 'kt-v133';
+const VERSION = 'kt-v134';
 // The release build replaces 'source' with a hash of every shell file (scripts/build-release.js).
 const SHELL_DIGEST = 'source';
 const TOPO_TILES = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/';
@@ -115,11 +115,14 @@ async function installShell() {
     throw err;
   }
   // A first visit can select coverage before the new worker controls the page.
-  // Warm the optional reader for offline viewing, then retry on ordinary use.
-  try {
-    await cache.add(new Request(new URL('vendor/fcc-pmtiles/reader.js',self.registration.scope),
+  // Lazy home images can load before the first worker takes control. Keep them
+  // available on a saved plan's offline reload without making install depend on them.
+  const optional = ['vendor/fcc-pmtiles/reader.js', 'media/onboarding/browse.jpg',
+    'media/onboarding/filters.jpg', 'media/onboarding/offline.jpg', 'media/about/chuck-and-cindy.jpg'];
+  await Promise.allSettled(optional.map(async path => {
+    await cache.add(new Request(new URL(path,self.registration.scope),
       {cache:'reload',signal:AbortSignal.timeout(4000)}));
-  } catch { /* The reader is optional for the shell upgrade. */ }
+  }));
   await self.skipWaiting();
 }
 self.addEventListener('install',event=>event.waitUntil(installShell()));

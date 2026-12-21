@@ -31,7 +31,24 @@ test('Zion routes only the selected passenger leg and rechecks each vehicle and 
   }
   await d.locator('#kt-stay-day-towing').check();
   await expect(d.locator('[data-status=drive]')).toHaveCount(0);
-  await d.locator('#kt-stay-trip-date').fill('2026-12-26');
+  const date=d.locator('#kt-stay-trip-date');
+  for(const [value,rule,base] of [
+    ['2026-12-25','Shuttle not scheduled','Closed on selected date'],
+    ['2026-12-26','8:00 a.m.','Closed on selected date'],
+    ['2026-12-31','4:30 p.m.','Closed on selected date'],
+    ['2027-01-01','5:45 p.m.','Closed on selected date'],
+    ['2027-01-02','Private driving blocked','Closed on selected date'],
+    ['2027-01-03','Shuttle not scheduled','Closed on selected date'],
+    ['2027-03-14','Spring restart date UNKNOWN','Closed on selected date'],
+    ['2027-03-15','Spring restart date UNKNOWN','Season UNKNOWN for selected date']
+  ]){
+    await date.fill(value);
+    await expect(d.locator('[data-hike="zion:grotto"]')).toContainText(rule);
+    await expect(d.locator('#kt-stay-camps')).toContainText(base);
+    await expect(d.locator('[data-hike="zion:watchman"]')).toContainText('Watchman Trail closed pending repairs');
+    await expect(d.locator('[data-status=drive]')).toHaveCount(0);
+  }
+  await date.fill('2026-12-26');
   await expect(d.locator('[data-hike="zion:grotto"]')).toContainText('Private driving blocked');
   await d.locator('[data-id="ridb:272266"][data-act=primary]').click();
   await d.locator('[data-id="ridb:232445"][data-act=backup]').click();

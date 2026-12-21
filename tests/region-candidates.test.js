@@ -187,14 +187,26 @@ test('Zion off-season shuttles and beyond-Lodge vehicle restrictions are indepen
   assert.ok(zion.review({hike:'riverside'}).issues.includes('day_length_unknown'));
 });
 
-test('Zion holds every 2027 shuttle and South date, including January carryover', () => {
+test('Zion uses dated winter evidence without inventing either spring reopening', () => {
+  for (const [date,shuttle,south] of [
+    ['2026-12-25','no_service','closed'], ['2026-12-26','service','closed'],
+    ['2026-12-31','service','closed'], ['2027-01-01','service','closed'],
+    ['2027-01-02','service','closed'], ['2027-01-03','no_service','closed'],
+    ['2027-02-28','no_service','closed'], ['2027-03-01','UNKNOWN','closed'],
+    ['2027-03-14','UNKNOWN','closed'], ['2027-03-15','UNKNOWN','UNKNOWN']
+  ]) assert.deepEqual(zion.seasonal(date), {shuttle,south}, date);
   for (let d=1; d<=365; d++) {
     const date = new Date(Date.UTC(2027,0,d)).toISOString().slice(0,10);
-    assert.deepEqual(zion.seasonal(date), {shuttle:'UNKNOWN',south:'UNKNOWN'});
+    const shuttle=d<=2?'service':d<=59?'no_service':'UNKNOWN';
+    const south=d<=73?'closed':'UNKNOWN';
+    assert.deepEqual(zion.seasonal(date), {shuttle,south}, date);
+    assert.ok(zion.review({date,hike:'watchman'}).issues.includes('trail_closed'));
     for (const hike of ['grotto','riverside']) {
       const r = zion.review({date,hike,camp:'south'});
-      assert.equal(r.arrival.mode,'access_unconfirmed');
-      assert.ok(r.issues.includes('south_dates_unknown') && r.issues.includes('shuttle_dates_unknown'));
+      assert.equal(r.arrival.mode,d<=2?'shuttle_walk':'access_unconfirmed');
+      assert.ok(r.issues.includes(d<=73?'south_closed':'south_dates_unknown'));
+      assert.ok(r.issues.includes(d<=2?'shuttle_only':d<=59?'private_access_unverified':'shuttle_dates_unknown'));
+      if (d<=90) assert.match(r.guidance,d<=2?/8:00 a.m.*4:30 p.m.*5:45 p.m/:/Spring restart date UNKNOWN/);
       assert.equal(r.point,null);
       assert.equal(r.routable,false);
     }
