@@ -1,0 +1,38 @@
+name: Verify 2.66.5 public guide links
+on:
+  push:
+    branches: [codex/verify-guide-links-274586e]
+permissions: {}
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          const host='https://kamptrail.com';
+          async function read(url){
+            const r=await fetch(url,{redirect:'manual',headers:{'Cache-Control':'no-cache'}});
+            console.log(r.status,url); assert.equal(r.status,200);
+            return r.text()
+          }
+          (async()=>{
+            const release=JSON.parse(await read(host+'/release.json'));
+            console.log(release);
+            assert.equal(release.version,'2.66.5');assert.equal(release.cache,'kt-v135');
+            const xml=await read(host+'/sitemap.xml');
+            const links=Array.from(xml.matchAll(/<loc>(https:\/\/kamptrail\.com\/hikes\/[^<]*)<\/loc>/g),m=>m[1]);
+            assert.equal(links.length,24);
+            let count=0;
+            for(const url of links){
+              const html=await read(url);
+              if(['','zion.html','moab.html','gunnison.html'].includes(url.split('/').pop())){
+                const href=html.match(/href="(\/#stay=[^"]+)"/)[1];
+                const fields=JSON.parse(Buffer.from(href.split('=')[1],'base64url').toString());
+                assert.equal(fields[10].length,5);console.log(fields[1],fields[10].length);
+                await read(host+href);count++;
+              }
+            }
+            assert.equal(count,4);
+          })().catch(e=>{console.error(e);process.exitCode=1})
+          JS
