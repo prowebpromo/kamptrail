@@ -5,7 +5,7 @@
    to another device as a link that holds only choices and measurements, never names, places visited or tokens. */
 (function (global) {
   'use strict';
-  const VERSION = '2.66.3', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
+  const VERSION = '2.66.4', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
   const doc = global.document;
   // Resolves once every script in the page has run (DOMContentLoaded), or at once if the page has fully loaded.
   const domReady = doc ? new Promise(r => { if (doc.readyState === 'complete') return r(); doc.addEventListener('DOMContentLoaded', r, {once: true}); global.addEventListener?.('load', r, {once: true}); }) : Promise.resolve();
@@ -407,8 +407,8 @@
   }
 
   // ---- Comparison and drive times ----
-  const minutes = s => { const m = Math.round(s / 60); return m < 60 ? t('{m} min', {m}) : t('{h} h {m} min', {h: Math.floor(m / 60), m: m % 60}); };
-  const miles = m => t('{n} mi by road', {n: Math.round(m / 160.934) / 10});
+  const minutes = s => { if (s > 0 && s < 60) return t('Under 1 min'); const m = Math.round(s / 60); return m < 60 ? t('{m} min', {m}) : t('{h} h {m} min', {h: Math.floor(m / 60), m: m % 60}); };
+  const miles = m => m > 0 && m < 160.9344 ? t('Under 0.1 mi by road') : t('{n} mi by road', {n: Math.round(m / 160.9344) / 10});
   function arrivalFeature(aid) { const a = data.arrivals[aid]; return {type: 'Feature', properties: {id: aid, name: a.name}, geometry: {type: 'Point', coordinates: [a.point[1], a.point[0]]}}; }
   // Results are kept per campground and arrival. A batch asks only for pairs not already known, and only once the
   // selection has been still for SETTLE_MS, so picks made on the way to a choice send nothing.

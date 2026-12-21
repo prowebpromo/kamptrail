@@ -1,7 +1,7 @@
 // Versioned local assets, persistent visited data, and saved USGS Topo tiles chosen by the visitor.
-const VERSION = 'kt-v133';
+const VERSION = 'kt-v134';
 // The release build replaces 'source' with a hash of every shell file (scripts/build-release.js).
-const SHELL_DIGEST = '3c1d801617c9';
+const SHELL_DIGEST = 'b491792f8200';
 const TOPO_TILES = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/';
 const PREFIX = `kamptrail:${self.registration.scope}:`;
 const SHELL_CACHE = `${PREFIX}${VERSION}-${SHELL_DIGEST}`;
@@ -17,11 +17,11 @@ const PACKED_CACHE = `${PREFIX}fcc-packed-v1`;
 const COVERAGE_CACHE = `${PREFIX}fcc-tiles-v1`;
 const CLEARANCE_CACHE = `${PREFIX}clearance-v1`;
 const SHELL = [
-  './','index.html','provider-config.json','locale.768597b9e0.js?v=2.66.3','app.bundle.66daca4345.js?v=2.66.3','analytics.bundle.js','shell.7470ed71c8.js?v=2.66.3','beta.3e711fc34d.js?v=2.66.3','map-loader.1fdee076f2.js?v=2.66.3','app.288da467f7.css?v=2.66.3','data/places-us.json','manifest.json','brand-mark.svg','apple-touch-icon.png','favicon-32.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','og.png',
+  './','index.html','provider-config.json','locale.fe0eb0ba5b.js?v=2.66.4','app.bundle.29620c4e11.js?v=2.66.4','analytics.bundle.js','shell.69e8850a8c.js?v=2.66.4','beta.027c987afa.js?v=2.66.4','map-loader.34dd1792e2.js?v=2.66.4','app.288da467f7.css?v=2.66.4','data/places-us.json','manifest.json','brand-mark.svg','apple-touch-icon.png','favicon-32.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','og.png',
   'vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css',
   'vendor/leaflet/images/marker-icon.png','vendor/leaflet/images/marker-icon-2x.png','vendor/leaflet/images/marker-shadow.png','vendor/leaflet/images/layers.png','vendor/leaflet/images/layers-2x.png',
   'vendor/markercluster/leaflet.markercluster.js','vendor/markercluster/MarkerCluster.css','vendor/markercluster/MarkerCluster.Default.css',
-  'data/overnight/stops.json','feedback.2b1bad14d7.js?v=2.66.3','install.68f5edbaeb.js?v=2.66.3','safety.51cd350048.js?v=2.66.3','how-to.html','updates.html','tools.html','guides.html','plan.html','about.html','resources.css','terms.html','safety.html','privacy.html','legal.css','excursions.164913817b.js?v=2.66.3','zion-access.d73faeae27.js?v=2.66.3','moab-access.c47044a8c1.js?v=2.66.3','gunnison-access.25497f3889.js?v=2.66.3','plan-stay.30b1bbc2d3.js?v=2.66.3'
+  'data/overnight/stops.json','feedback.ebd00b81de.js?v=2.66.4','install.73e94db175.js?v=2.66.4','safety.61d8f2ee58.js?v=2.66.4','how-to.html','updates.html','tools.html','guides.html','plan.html','about.html','resources.css','terms.html','safety.html','privacy.html','legal.css','excursions.e1ec6e6bb0.js?v=2.66.4','zion-access.956450f404.js?v=2.66.4','moab-access.4327054eff.js?v=2.66.4','gunnison-access.4e481f5061.js?v=2.66.4','plan-stay.3bb0076b37.js?v=2.66.4'
 ];
 // Cold visits also fetch the visible page. Pace all shell requests and pause both
 // workers together if the hosting service asks us to retry later.
@@ -115,11 +115,14 @@ async function installShell() {
     throw err;
   }
   // A first visit can select coverage before the new worker controls the page.
-  // Warm the optional reader for offline viewing, then retry on ordinary use.
-  try {
-    await cache.add(new Request(new URL('vendor/fcc-pmtiles/reader.js',self.registration.scope),
+  // Lazy home images can load before the first worker takes control. Keep them
+  // available on a saved plan's offline reload without making install depend on them.
+  const optional = ['vendor/fcc-pmtiles/reader.js', 'media/onboarding/browse.jpg',
+    'media/onboarding/filters.jpg', 'media/onboarding/offline.jpg', 'media/about/chuck-and-cindy.jpg'];
+  await Promise.allSettled(optional.map(async path => {
+    await cache.add(new Request(new URL(path,self.registration.scope),
       {cache:'reload',signal:AbortSignal.timeout(4000)}));
-  } catch { /* The reader is optional for the shell upgrade. */ }
+  }));
   await self.skipWaiting();
 }
 self.addEventListener('install',event=>event.waitUntil(installShell()));
