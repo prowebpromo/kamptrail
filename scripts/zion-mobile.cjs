@@ -10,6 +10,7 @@ const release=JSON.parse(fs.readFileSync(path.join(root,'release.json'),'utf8'))
 const pkgVersion=JSON.parse(fs.readFileSync(path.join(__dirname,'..','package.json'),'utf8')).version;
 assert.equal(Z.version,pkgVersion);
 require('./ci/expected-preview.js').checkPreview(release,{version:pkgVersion});
+assert.equal(release.source_commit,process.env.EXPECTED_SHA);
 const plan=stay.clean({region:'zion',primary:'ridb:232445',backup:'ridb:272266',
   rig:{type:'fifth_wheel',lengthFt:35},day:{kind:'pickup',lengthFt:18},hikes:Z.catalog.trails.map(t=>t.id)});
 const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=', 'base64');
@@ -27,7 +28,7 @@ const server = http.createServer(async (req, res) => {
       const query = JSON.parse(body);
       routes.push(query);
       return json({ok:true, calculated_at:new Date().toISOString(), origin_gap_m:10,
-        results:query.destinations.map(() => ({duration:900, distance:12000, destination_gap_m:10}))});
+        results:query.destinations.map(() => ({duration:5.3, distance:36.3, destination_gap_m:10}))});
     }
     if (url.pathname === '/api/route.php') routes.push({unexpected:'single route'});
     if (url.pathname.startsWith('/api/')) return json({ok:false, enabled:false});
@@ -44,7 +45,7 @@ async function isolate(context) {
 }
 async function run(engine,device,stop) {
   const errors=[],network=[];
-  const browser=await engine.launch();
+  const browser=await engine.launch(device==='Desktop Chrome'?{channel:'chrome'}:{});
   routes.length=0;
   try{
     const context=await browser.newContext({...devices[device],timezoneId:'America/New_York'});
@@ -59,13 +60,13 @@ async function run(engine,device,stop) {
     page.on('request',r=>network.push([r.resourceType(),r.url()]));
     const d=page.locator('#kt-stay');
     const origin='http://127.0.0.1:'+server.address().port+'/';
-    const expected={...plan,tripDate:'2027-07-15'};
+    const expected={...plan,tripDate:'2027-01-02'};
     async function verify(){
       await expect(d.locator('.kt-stay-cell')).toHaveCount(10,{timeout:40000});
       assert.deepEqual(await page.evaluate(()=>KampTrailStay.plan()),expected);
       await expect(d.locator('#kt-stay-trip-date')).toHaveValue(expected.tripDate);
-      await expect(d).toContainText('Shuttle schedule UNKNOWN');
-      await expect(d).toContainText('South season UNKNOWN');
+      await expect(d).toContainText('Private driving blocked during shuttle service');
+      await expect(d).toContainText('Closed on selected date');
       await expect(d).toContainText('current reports');
       await expect(d).toContainText('North entrance UNKNOWN');
       const layout=await d.evaluate(dialog=>{
@@ -77,13 +78,13 @@ async function run(engine,device,stop) {
         });
         return {widths,small};
       });
-      assert.deepEqual(layout.small,[]);
+      if(device!=='Desktop Chrome')assert.deepEqual(layout.small,[]);
       assert(layout.widths.every(([a,b])=>a<=b),JSON.stringify(layout.widths));
     }
-    await page.goto(origin+'?plan-date=2027-07-15#'+stay.encode(plan),nav);
+    await page.goto(origin+'?plan-date=2027-01-02#'+stay.encode(plan),nav);
     await verify();
-    await expect(d.locator('[data-status=drive]')).toContainText('15 min',{timeout:20000});
-    for(const act of ['copy','share','save']) await d.locator('[data-act='+act+']').tap();
+    await expect(d.locator('[data-status=drive]')).toContainText('Under 1 min · Under 0.1 mi by road',{timeout:20000});
+    for(const act of ['copy','share','save']) await d.locator('[data-act='+act+']')[device==='Desktop Chrome'?'click':'tap']();
     await expect(d.locator('#kt-stay-status')).toContainText('Plan saved');
     assert.deepEqual(await page.evaluate(()=>[window.copied,window.shared]),Array(2).fill(origin+'#'+stay.encode(expected)));
     const checkCache=async()=>{
@@ -101,6 +102,8 @@ async function run(engine,device,stop) {
         const rel='hikes/zion'+(h?'-'+h.key:'')+'.html';
         const result=await article.goto(origin+rel,nav);
         assert.equal(result.status(),200);
+        await expect(article.locator('main')).toContainText(Z.catalog.reference);
+        await expect(article.locator('main')).toContainText('Mar 14, 2027');
         await article.locator('a[href^="/#stay="]').click();
         await expect(article.locator('#kt-stay-hikes input:checked')).toHaveCount(h?1:5,{timeout:30000});
         const state=await article.evaluate(()=>[KampTrailStay.plan(),JSON.parse(localStorage.getItem(KampTrailStay.KEY))]);
@@ -109,20 +112,28 @@ async function run(engine,device,stop) {
       }
     }finally{await article.close();}
     await page.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated',null,{timeout:90000});
+    if(device==='Desktop Chrome') assert(await page.evaluate(async()=>{
+      const urls=['media/onboarding/browse.jpg','media/onboarding/filters.jpg',
+        'media/onboarding/offline.jpg','media/about/chuck-and-cindy.jpg'];
+      return (await Promise.all(urls.map(u=>caches.match('/'+u)))).every(r=>r?.ok);
+    }));
     if(stop) await new Promise(done=>{server.close(done);server.closeAllConnections();});
     else {await context.unrouteAll({behavior:'wait'});await context.setOffline(true);}
     const response=await page.reload(nav);
     assert.equal(response.status(),200);
-    await page.locator('#kt-stay-open').tap();
+    await page.locator('#kt-stay-open')[device==='Desktop Chrome'?'click':'tap']();
     await verify();
     await checkCache();
     await expect(d.locator('[data-status=drive]')).toContainText('saved',{timeout:15000});
+    for(const act of ['copy','share','save']) await d.locator('[data-act='+act+']')[device==='Desktop Chrome'?'click':'tap']();
+    await expect(d.locator('#kt-stay-status')).toContainText('Plan saved');
+    assert.deepEqual(await page.evaluate(()=>[window.copied,window.shared]),Array(2).fill(origin+'#'+stay.encode(expected)));
     network.length=0;
     await page.emulateMedia({media:'print'});
     await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
     const sheet=page.locator('#kt-field-sheet');
     await expect(sheet).toBeVisible();
-    for(const s of ['UNKNOWN','2026-12-20','2026-12-19',expected.tripDate,'A001','50,000 lb',...Z.catalog.trails.map(h=>h.name)])await expect(sheet).toContainText(s);
+    for(const s of ['UNKNOWN','2026-12-20','2026-12-19',expected.tripDate,'A001','50,000 lb','Under 1 min · Under 0.1 mi by road','8:00 a.m.','4:30 p.m.','5:45 p.m.','Spring restart date UNKNOWN','Watchman Trail closed pending repairs','Mar 14, 2027',...Z.catalog.trails.map(h=>h.name)])await expect(sheet).toContainText(s);
     assert(await sheet.evaluate(s=>[s,...s.querySelectorAll('section,article')].every(n=>n.scrollWidth<=n.clientWidth+1 && n.scrollHeight<=n.clientHeight+1)));
     if(!stop) assert((await page.pdf({format:'Letter'})).length>1000);
     assert.deepEqual(network.filter(([type,u])=>type==='font'||u.includes('/api/')),[]);
@@ -137,7 +148,7 @@ async function run(engine,device,stop) {
 (async()=>{
   await new Promise(done=>server.listen(0,'127.0.0.1',done));
   try {
-    for(const args of [[chromium,'Pixel 7',false],[webkit,'iPhone 14',true]]){
+    for(const args of [[chromium,'Desktop Chrome',false],[chromium,'Pixel 7',false],[webkit,'iPhone 14',true]]){
       try{await run(...args);}catch(e){console.error(args[1],e);process.exitCode=1;}
     }
   } finally {server.close();server.closeAllConnections();}

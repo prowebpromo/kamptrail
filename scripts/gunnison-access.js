@@ -137,7 +137,7 @@ function annotate(el,p) {
   el.append(node);
 }
 
-const api={version:'2.66.3',unknownFit,review,catalog,compare,listing,caution,annotate};
+const api={version:'2.66.4',unknownFit,review,catalog,compare,listing,caution,annotate};
 if(typeof module!=='undefined' && module.exports) module.exports=api;
 else window.KampTrailGunnison=api;
 })();
