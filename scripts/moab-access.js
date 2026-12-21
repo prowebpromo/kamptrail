@@ -3,6 +3,8 @@
 const parking='https://www.nps.gov/arch/planyourvisit/parking.htm';
 const windows='https://www.nps.gov/places/the-windows-section-trailhead.htm';
 const sources=[
+  ['UDOT sign inventory','https://services.arcgis.com/pA2nEVnB6tquxgOW/ArcGIS/rest/services/Sign_Faces/FeatureServer/0'],
+  ['NPS shuttle plans, Dec 16, 2026','https://www.nps.gov/arch/learn/news/news12162026.htm'],
   ['Parking',parking],
   ['NPS entrance times','https://www.nps.gov/arch/planyourvisit/maps.htm'],
   ['Arches access','https://www.nps.gov/arch/planyourvisit/index.htm'],
@@ -13,10 +15,10 @@ const sources=[
 const records=[
   {key:'devils-garden',id:'ridb:234059',name:'Devils Garden Campground',point:[38.780508,-109.591439],
    url:'https://www.recreation.gov/camping/campgrounds/234059',
-   description:'Main Park Road junction. Keep vehicles and trailers within campsite stripes on pavement or gravel, clear of the road. No explicit fifth-wheel length records.'},
+   description:'Main Park Road junction. Keep vehicles and trailers within campsite stripes on pavement or gravel, clear of the road. None of 51 public Recreation.gov listings explicitly identifies fifth-wheel fit.'},
   {key:'goose-island-individual',id:'osm:way:489316432',aliases:['ridb:202151','blm-facility:202151'],name:'Goose Island Campground (individual)',
    point:[38.6096526,-109.5574337],url:'https://www.recreation.gov/camping/poi/202151',
-   description:'BLM lists 20 individual sites, its guide lists 19. Group sites excluded. The 40 ft guide entry does not confirm fit. South junction mapped inbound. North junction mapped outbound, signage UNKNOWN. Verify signs.'}
+   description:'BLM lists 20 individual sites, its guide lists 19. Group sites excluded. The 40 ft guide entry does not confirm fit. South junction mapped inbound. No individual site equipment records. North junction mapped outbound only. UDOT recorded ONE WAY, STOP and DO NOT ENTER signs in August 2025. Current sign condition unverified.'}
 ];
 const lots={
   'devils-garden-parking':'Devils Garden trailhead lot has 10 oversized spaces.',
@@ -30,9 +32,9 @@ const trails=[
   ['double-arch','Double Arch','0.6 mi round trip','windows-parking','https://www.nps.gov/places/double-arch.htm'],
   ['turret-arch','Turret Arch','On the 1 mi Windows route. Separate distance UNKNOWN','windows-parking',windows]
 ].map(([key,name,text,lot,url])=>({id:'moab:'+key,region:'moab',key,name,distance:{text},lot,url,point:null}));
-const warning='Fifth-wheel fit UNKNOWN. Road and trailhead access UNKNOWN. No verified driving route. Oversized space counts do not confirm fit. 2027 shuttle and timed entry UNKNOWN.';
-const reference='From the Arches entrance station or visitor center only (NPS): Balanced Rock 15–20 min, The Windows 25–30 min, Wolfe Ranch 30–35 min, Devils Garden 40–45 min. Campground drive times UNKNOWN.';
-const catalog={revision:'moab-20261220-r2',records,trails,sources,lots,warning,reference,
+const warning='Fifth-wheel fit UNKNOWN. Road and trailhead access UNKNOWN. No verified driving route. Oversized space counts do not confirm fit. 2027 shuttle schedule and timed entry UNKNOWN.';
+const reference='On Dec 16, 2026, NPS announced plans with Grand County for a March–June 2027 shuttle season. Exact dates, hours, stops and availability UNKNOWN. The 2026 timed-entry exemption does not establish 2027 policy. From the Arches entrance station or visitor center only (NPS): Balanced Rock 15–20 min, The Windows 25–30 min, Wolfe Ranch 30–35 min, Devils Garden 40–45 min. Campground drive times UNKNOWN.';
+const catalog={revision:'moab-20261220-r3',records,trails,sources,lots,warning,reference,
   verified:'2026-12-20',inventoryReviewed:'2026-12-20',area:{name:'Moab and Arches, UT',timezone:'America/Denver'}};
 const keys=new Set([...records,...trails].map(x=>x.key).concat(Object.keys(lots),'devils-garden-fork','goose-south','goose-north'));
 function review({key, date, towing, oversized} = {}) {
@@ -77,7 +79,7 @@ function annotate(el,p) {
   el.append(node);
 }
 
-const api={version:'2.66.4',review,catalog,compare,listing,caution,annotate};
+const api={version:'2.66.5',review,catalog,compare,listing,caution,annotate};
 if(typeof module!=='undefined' && module.exports) module.exports=api;
 else window.KampTrailMoab=api;
 })();

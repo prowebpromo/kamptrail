@@ -23,7 +23,7 @@ Reviewed December 20, 2026. Latitude precedes longitude in decimal degrees (WGS8
 | [Elk Creek](https://www.nps.gov/cure/planyourvisit/camp_elk_creek.htm) | 155 | [153](https://campsiteatlas.com/campgrounds/234053/) | [150](https://www.recreation.gov/camping/campgrounds/234053?tab=seasons) |
 | [Lake Fork](https://www.nps.gov/cure/planyourvisit/camp_lake_fork.htm) | 90 | [83](https://campsiteatlas.com/campgrounds/234054/) | [83](https://www.recreation.gov/camping/campgrounds/234054) |
 
-Elk Creek's directory includes three host/management records. Removing those yields 150, matching the public loop counts (A 53, B 38, C 31, D 28). Two records between 153 and 155 remain unexplained. Lake Fork's seven-site gap is also unexplained. Do not infer closures or invent missing sites. Exclude administrative, host, payment and walk-in-only rows from towable inventory. The automated recreation.gov equipment request returned HTTP 403. Explicit equipment counts remain unverified. Zero positive fifth-wheel records or missing data always mean UNKNOWN. RV limits, trailer classes, hookups and parking facilities cannot establish fifth-wheel fit.
+Elk Creek's directory includes three host/management records. Removing those yields 150, matching the public loop counts (A 53, B 38, C 31, D 28). Two records between 153 and 155 remain unexplained. Lake Fork's seven-site gap is also unexplained. Do not infer closures or invent missing sites. Exclude administrative, host, payment and walk-in-only rows from towable inventory. The initial HTTP 403 was superseded by the December 20, 2026 [284-record audit](moab.md). The Recreation.gov API showed zero explicit fifth-wheel listings among [150 public Elk Creek records](https://www.recreation.gov/api/camps/campgrounds/234053/campsites) and [83 Lake Fork records](https://www.recreation.gov/api/camps/campgrounds/234054/campsites). Zero positive fifth-wheel records or missing data always mean UNKNOWN. RV limits, trailer classes, hookups and parking facilities cannot establish fifth-wheel fit.
 
 ## Dated operations and trails
 
@@ -49,3 +49,7 @@ Run `node --test tests/gunnison-access.test.js`. The shared module powers the dr
 - Check offline field sheets for complete warnings, retrieval dates, no clipping and no font or API requests.
 - Build the hub and five trail pages with dated structured data, direct answers, agency citations, canonicals, sitemap entries and exact planner handoffs only once the regional planner is wired.
 - Require independent entrance review and Chuck's explicit production approval. Do not enable routing on the strength of this batch.
+
+## East Portal Road
+
+[NPS East Portal guide, page 1](https://www.nps.gov/blca/learn/upload/East_Portal_English_2026_508-2.pdf#page=1), checked December 20, 2026. Vehicles over 22 ft including trailers are prohibited on East Portal Road. Do not apply this limit to US 50 or CO 92. General trailer approach clearance remains UNKNOWN.
