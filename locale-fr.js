@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.66.3', messages:{
+  global.KampTrailI18nFr = {version:'2.66.4', messages:{
   "Trip date": "Date du voyage",
   "Today": "Aujourd’hui",
   "Calendar for {zone}. Check availability and road conditions before traveling.": "Calendrier de la zone {zone}. Vérifiez les disponibilités et l’état des routes avant de partir.",
@@ -2564,6 +2564,8 @@
   "Choose up to five hikes.": "Choisissez jusqu'à cinq randonnées.",
   "{m} min": "{m} min",
   "{h} h {m} min": "{h} h {m} min",
+  "Under 1 min": "Moins de 1 min",
+  "Under 0.1 mi by road": "Moins de 0,1 mi par la route",
   "{n} mi by road": "{n} mi par la route",
   "Choose a base campground and at least one hike.": "Choisissez un camping principal et au moins une randonnée.",
   "Some drive times are unavailable.": "Certains temps de trajet ne sont pas disponibles.",

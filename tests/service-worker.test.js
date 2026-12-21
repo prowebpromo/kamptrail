@@ -346,3 +346,23 @@ test('page-owned fallback distinguishes transport loss from HTTP and payload err
     }
   }
 });
+
+test('homepage photo outages cannot prevent offline shell installation',async()=>{
+  const w=worker(), failed=[];
+  const open=w.caches.open.bind(w.caches);
+  w.caches.open=async name=>{
+    const cache=await open(name);
+    cache.add=async request=>{
+      if (request.url.endsWith('.jpg')) {
+        failed.push(new URL(request.url).pathname.split('/').pop());
+        throw new Error('photo unavailable');
+      }
+      return cache.put(request,new Response('optional reader'));
+    };
+    return cache;
+  };
+  await install(w);
+  assert.deepEqual(failed.sort(),['browse.jpg','chuck-and-cindy.jpg','filters.jpg','offline.jpg']);
+  assert.equal(w.skipCount(),1);
+  assert.ok(w.stores.get('kamptrail:https://example.test/kamptrail/:'+SHELL_NAME).has('https://example.test/kamptrail/brand-mark.svg'));
+});

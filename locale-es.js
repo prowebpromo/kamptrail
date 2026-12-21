@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.66.3',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.66.4',messages:{
   "Trip date": "Fecha del viaje",
   "Today": "Hoy",
   "Calendar for {zone}. Check availability and road conditions before traveling.": "Calendario de {zone}. Comprueba la disponibilidad y el estado de las carreteras antes de viajar.",
@@ -2563,6 +2563,8 @@
   "Choose up to five hikes.": "Elija hasta cinco caminatas.",
   "{m} min": "{m} min",
   "{h} h {m} min": "{h} h {m} min",
+  "Under 1 min": "Menos de 1 min",
+  "Under 0.1 mi by road": "Menos de 0,1 mi por carretera",
   "{n} mi by road": "{n} mi por carretera",
   "Choose a base campground and at least one hike.": "Elija un campamento base y al menos una caminata.",
   "Some drive times are unavailable.": "Algunos tiempos de manejo no están disponibles.",

@@ -43,6 +43,7 @@ jobs:
       - run: node scripts/zion-mobile.cjs
         env:
           EXPECTED_PR: ${{ github.event.pull_request.number }}
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
       - name: Render the Zion views against the preview package
         if: success() || failure()
         run: npx playwright test tests/browser/zion.spec.js --reporter=list
