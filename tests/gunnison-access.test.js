@@ -63,3 +63,13 @@ test('Offline and rendered reference data match staged evidence without authoriz
   assert.equal(listing({id:'ridb:273348'}),undefined);
   assert.deepEqual(JSON.parse(JSON.stringify(catalog)),catalog);
 });
+
+test('East Portal limit does not authorize US 50 or CO 92 trailer approaches',()=>{
+  const {catalog,review}=require('../scripts/gunnison-access.js');
+  assert.match(catalog.reference,/East Portal Road only.*over 22 ft including trailers.*US 50 or CO 92/);
+  for(const camp of catalog.records){
+    assert.match(camp.description,/Explicit fifth-wheel listings 0/);
+    assert.equal(review({key:camp.key}).trailerClearance,'UNKNOWN');
+    assert.equal(review({key:camp.key}).fifthWheelFit,'UNKNOWN');
+  }
+});
