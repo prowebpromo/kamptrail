@@ -40,16 +40,31 @@
     return c;
   }
   // Map legends can be closed to uncover the map. The choice is remembered on this device.
-  function closableLegend(el,key,label){
+  // first: put the buttons at the top of tall panels so Hide is reachable without scrolling.
+  // el.ktLegendAuto(hidden, warning) reports the panel's own state after each update. hidden applies only while the
+  // visitor has made no choice. A warning (a short id such as 'offline') opens the panel even after Hide, without
+  // changing the saved choice, which applies again once the warning clears. Hide pressed during a warning puts that
+  // warning away until it clears or a different one replaces it.
+  function closableLegend(el,key,label,first=false){
     const KEY='kt_legends_hidden_v1';
     const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(_){return {};}};
     const close=document.createElement('button');close.type='button';close.className='kt-legend-close';close.textContent=t("Hide");close.setAttribute('aria-label',t("Hide {name}",{name:label}));
     const open=document.createElement('button');open.type='button';open.className='kt-legend-open';open.textContent=label;open.setAttribute('aria-label',t("Show {name}",{name:label}));
-    const set=(hidden,save)=>{el.classList.toggle('kt-legend-collapsed',hidden);if(save){const all=read();all[key]=hidden;try{localStorage.setItem(KEY,JSON.stringify(all));}catch(_){}}};
-    close.onclick=()=>{set(true,true);open.focus();};open.onclick=()=>{set(false,true);close.focus();};
-    el.append(close,open);set(read()[key]===true,false);
+    let choice=read()[key],autoHidden=false,warning='',dismissed='';
+    const render=()=>{
+      const preferred=typeof choice==='boolean'?choice:autoHidden,warned=!!warning&&warning!==dismissed,hidden=preferred&&!warned;
+      const focused=el.contains(document.activeElement)?document.activeElement:null;
+      el.classList.toggle('kt-legend-collapsed',hidden);el.classList.toggle('kt-legend-warning',preferred&&warned);
+      // The control that had keyboard focus may have just disappeared; keep focus inside the panel.
+      if(focused&&!focused.getClientRects().length)(hidden?open:close).focus({preventScroll:true});
+    };
+    const choose=hidden=>{choice=hidden;dismissed=hidden?warning:'';const all=read();all[key]=hidden;try{localStorage.setItem(KEY,JSON.stringify(all));}catch(_){}render();(hidden?open:close).focus();};
+    close.onclick=()=>choose(true);open.onclick=()=>choose(false);
+    if(first)el.prepend(close,open);else el.append(close,open);render();
+    el.ktLegendAuto=(hidden,next='')=>{autoHidden=!!hidden;if(next!==warning)dismissed='';warning=next;render();};
     return el;
   }
+  if(typeof window!=='undefined')window.KampTrailClosableLegend=closableLegend;
 
   // Services use the same dated, spatially bounded loader as nearby and routes.
   const TRAILS_LAYER = 'Hiking trails near campground';
@@ -72,9 +87,9 @@
       };
       if (style) {
         node.rel = 'stylesheet';
-        node.href = file + '?v=' + encodeURIComponent('2.66.5');
+        node.href = file + '?v=' + encodeURIComponent('2.66.6');
       } else {
-        node.src = file + '?v=' + encodeURIComponent('2.66.5');
+        node.src = file + '?v=' + encodeURIComponent('2.66.6');
       }
       document.head.appendChild(node);
     });
@@ -145,7 +160,7 @@
       const status=document.createElement('p');status.className='kt-services-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');st.serviceStatus=status;
       const retry=document.createElement('button');retry.type='button';retry.textContent=t("Retry service areas");retry.onclick=()=>loadServices(true);
       const attribution=document.createElement('p');attribution.className='kt-fine';attribution.textContent=t("Service locations derived from OpenStreetMap contributors (ODbL).");
-      box.append(fields,actions,restricted,status,attribution,retry);L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);
+      box.append(fields,actions,restricted,status,attribution,retry);closableLegend(box,'services',t("Service categories"),true);L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);
       window.addEventListener('kamptrail:servicescategories',()=>{for(const input of fields.querySelectorAll('input'))input.checked=KampTrailServices.getCategories().includes(input.value);loadServices();});
       return box;
     };return control;
@@ -155,17 +170,19 @@
     if(!st.map||!st.services)return;
     const enabled=st.map.hasLayer(st.services);if(st.serviceControls)st.serviceControls.hidden=!enabled;
     st.services.clearLayers();
-    if(!enabled)return;
-    if(st.map.getZoom()<10){st.serviceStatus.textContent=t('Zoom to level 10 or closer to load services. Coverage depends on imported sources; missing areas are unknown.');return;}
+    // Zoom, offline and error messages open a hidden panel; ordinary results leave the visitor's choice alone.
+    const warn=id=>st.serviceControls?.ktLegendAuto?.(false,id);
+    if(!enabled){warn('');return;}
+    if(st.map.getZoom()<10){warn('zoom');st.serviceStatus.textContent=t('Zoom to level 10 or closer to load services. Coverage depends on imported sources; missing areas are unknown.');return;}
     const b=st.map.getBounds();st.serviceStatus.textContent=t('Loading dated service areas…');
     try{
       const result=await KampTrailServices.loadBounds({south:Math.max(-90,b.getSouth()),west:b.getWest(),north:Math.min(90,b.getNorth()),east:b.getEast()},{categories:KampTrailServices.getCategories(),includeRestricted:st.includeRestricted,signal:st.serviceAbort.signal,force,onProgress:p=>{if(sequence===st.serviceSequence)st.serviceStatus.textContent=t("Loading service areas {0}/{1}…", {"0":(p.loaded),"1":(p.total)});}});
       if(sequence!==st.serviceSequence)return;
       const selected=KampTrailServices.getCategories();
       const markers=result.items.map(item=>{const kind=item.categories.find(k=>selected.includes(k));const marker=L.marker([item.coordinates[1],item.coordinates[0]],{icon:serviceIcon(kind),title:item.name||KampTrailServices.categories[kind].label,keyboard:true});marker.ktServiceId=item.id;marker.bindPopup(()=>servicePopup(item,result.manifest));return marker;});
-      st.services.addLayers?st.services.addLayers(markers):markers.forEach(marker=>st.services.addLayer(marker));st.serviceStatus.textContent=result.message;
+      st.services.addLayers?st.services.addLayers(markers):markers.forEach(marker=>st.services.addLayer(marker));st.serviceStatus.textContent=result.message;warn(result.offline?'offline':'');
       return result;
-    }catch(error){if(sequence===st.serviceSequence&&error.name!=='AbortError')st.serviceStatus.textContent=t("Service coverage unavailable. Missing areas are unknown. Reconnect and retry.");}
+    }catch(error){if(sequence===st.serviceSequence&&error.name!=='AbortError'){st.serviceStatus.textContent=t("Service coverage unavailable. Missing areas are unknown. Reconnect and retry.");warn('error');}}
   }
 
   // ---- Check this spot ----
@@ -237,6 +254,15 @@
     serviceControl().addTo(map);
     let serviceTimer;
     map.on('moveend',()=>{st.serviceAbort?.abort();++st.serviceSequence;clearTimeout(serviceTimer);serviceTimer=setTimeout(()=>loadServices(),180);});
+    // Losing or regaining the connection changes what the panel must say. An open popup is left alone until it closes.
+    let connectionTimer,reconnected=false;
+    const refreshServices=()=>{
+      if(!map.hasLayer(st.services))return;
+      if(map._popup?.isOpen?.()){map.once('popupclose',()=>setTimeout(refreshServices,0));return;}
+      loadServices(reconnected);
+    };
+    const connectionChanged=()=>{clearTimeout(connectionTimer);connectionTimer=setTimeout(()=>{reconnected=!offline();refreshServices();},0);};
+    for(const name of ['offline','online','kamptrail:connectivity'])window.addEventListener(name,connectionChanged);
     const control = L.control.layers(Object.fromEntries(Object.entries(bases).map(([name,layer])=>[t(name),layer])), Object.fromEntries(Object.entries(st.overlays).map(([name,layer])=>[t(name),layer])), {position: 'topright', collapsed: true}).addTo(map);
     const container = control.getContainer();
     // Closing a popup can send a compatibility mouseover to the control beneath
@@ -298,5 +324,5 @@
       st.overnight = null;
     }
   }
-  window.KampTrailLayers = {closableLegend, getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.66.5', init, openSpot, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
+  window.KampTrailLayers = {closableLegend, getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.66.6', init, openSpot, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
 })();

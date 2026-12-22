@@ -131,6 +131,14 @@ test('map legends close, reopen and remember the choice',async({page})=>{
   await land.getByRole('button',{name:'Hide Public land key'}).click();
   await expect(land.getByText('Forest Service')).toBeHidden();
   await expect(land.getByRole('button',{name:'Show Public land key'})).toBeVisible();
+  // At either width a closed key is only its button, so nothing invisible covers the map.
+  await page.locator('#map .map-key').getByRole('button',{name:'Hide Fee colors'}).click();
+  for(const width of [1280,390]){
+    await page.setViewportSize({width,height:844});
+    for(const box of [page.locator('#map .map-key'),land]){
+      await expect.poll(()=>box.evaluate(e=>Math.abs(e.getBoundingClientRect().width-e.querySelector('.kt-legend-open').getBoundingClientRect().width))).toBeLessThan(1);
+    }
+  }
 });
 
 test('immediately closing the Almont campground popup still restores the map',async({page})=>{
