@@ -89,3 +89,35 @@ test('the services panel hides to a small button, stays hidden after reload and 
  await expect(again.locator('legend')).toBeVisible();
  expect(errors).toEqual([]);
 });
+for(const width of [390,1280])test.describe(`services panel at ${width} px`,()=>{
+ test.use({viewport:{width,height:844}});
+ const hide=c=>c.getByRole('button',{name:'Hide Service categories',exact:true}),reopen=c=>c.getByRole('button',{name:'Show Service categories',exact:true});
+ const saved=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('kt_legends_hidden_v1')||'{}').services);
+ async function hidden(page,context){
+  const result=await fixture(page,context);await page.evaluate(()=>KampTrailLayers.showServices());await expect.poll(()=>ids(page)).toEqual(['osm:node:1','osm:node:3']);
+  const c=page.locator('.kt-services-control');await page.locator('#map').scrollIntoViewIfNeeded();await hide(c).click();await expect(reopen(c)).toBeVisible();expect(await saved(page)).toBe(true);
+  return{...result,c,status:page.locator('.kt-services-status')};
+ }
+ test('collapsed, it is exactly its button and the map around it takes clicks',async({page,context})=>{
+  const {c,errors}=await hidden(page,context),panel=await c.boundingBox(),button=await reopen(c).boundingBox();
+  expect(Math.abs(panel.width-button.width)).toBeLessThan(1);expect(Math.abs(panel.height-button.height)).toBeLessThan(1);
+  await page.evaluate(()=>{map.off('click');window.mapClicks=0;map.on('click',()=>window.mapClicks++);});
+  await page.mouse.click(button.x-8,button.y+button.height/2);await expect.poll(()=>page.evaluate(()=>window.mapClicks)).toBe(1);
+  await page.mouse.click(button.x+button.width/2,button.y+button.height+8);await expect.poll(()=>page.evaluate(()=>window.mapClicks)).toBe(2);expect(errors).toEqual([]);
+ });
+ test('after Hide, zoom, offline and error messages still show and the saved choice returns',async({page,context})=>{
+  const {c,status,errors}=await hidden(page,context);
+  await page.evaluate(()=>map.setZoom(9,{animate:false}));await expect(status).toContainText('Zoom to level 10');await expect(status).toBeVisible();
+  // Only the message and its actions return, not the whole category list.
+  await expect(c.locator('legend')).toBeHidden();await expect(c.getByRole('button',{name:'Retry service areas',exact:true})).toBeVisible();await expect(reopen(c)).toBeVisible();expect(await saved(page)).toBe(true);
+  expect((await new AxeBuilder({page}).include('.kt-services-control').analyze()).violations).toEqual([]);
+  await page.evaluate(()=>map.setZoom(11,{animate:false}));await expect(status).toBeHidden();
+  await context.setOffline(true);await expect(status).toContainText('Saved dated evidence');await expect(status).toBeVisible();
+  await hide(c).click();await expect(status).toBeHidden();
+  await context.setOffline(false);await expect(status).not.toContainText('Saved dated evidence');await expect(status).toBeHidden();
+  await page.evaluate(()=>{const load=KampTrailServices.loadBounds;window.restoreLoad=()=>{KampTrailServices.loadBounds=load;};KampTrailServices.loadBounds=async()=>{throw new Error('down');};map.setView([40.75,-111.87],11,{animate:false});});
+  await expect(status).toContainText('Service coverage unavailable');await expect(status).toBeVisible();expect(await saved(page)).toBe(true);
+  await page.evaluate(()=>window.restoreLoad());await c.getByRole('button',{name:'Retry service areas',exact:true}).click();
+  await expect(status).toBeHidden();await expect(reopen(c)).toBeVisible();expect(await saved(page)).toBe(true);expect(errors).toEqual([]);
+ });
+});
