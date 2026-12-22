@@ -142,3 +142,18 @@ for(const mobile of [false,true])test.describe(mobile?'mobile':'desktop',()=>{if
   expect(errors).toEqual([]);
   }finally{release();releaseRetry();}
 });});
+test('the rest-area panel hides on request and stays out of the way when nothing is in view',async({page,context})=>{
+  const {errors}=await setup(page,context);await show(page);const c=page.locator('.kt-rest-control');
+  await expect(c).toContainText('1 official rest-area location');await expect(c.locator('strong')).toBeVisible();
+  // Nothing in view and nothing to retry: the panel shrinks to its Show button on its own.
+  await page.evaluate(()=>map.setView([40.75,-111.88],10));await expect(c).toContainText('0 official rest-area locations');
+  await expect(c.locator('strong')).toBeHidden();await expect(c.getByRole('button',{name:'Show Official rest areas',exact:true})).toBeVisible();
+  // Back in view, it opens again because the visitor never chose.
+  await page.evaluate(()=>map.setView([30.9001,-97.5623],10));await expect(c).toContainText('1 official rest-area location');await expect(c.locator('strong')).toBeVisible();
+  // An explicit Hide wins over the automatic choice and is remembered.
+  await c.getByRole('button',{name:'Hide Official rest areas',exact:true}).click();await expect(c.locator('strong')).toBeHidden();
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('kt_legends_hidden_v1')).rest)).toBe(true);
+  await c.getByRole('button',{name:'Show Official rest areas',exact:true}).click();
+  await page.evaluate(()=>map.setView([40.75,-111.88],10));await expect(c).toContainText('0 official rest-area locations');await expect(c.locator('strong')).toBeVisible();
+  expect(errors).toEqual([]);
+});
