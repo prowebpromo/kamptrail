@@ -70,3 +70,22 @@ test('superseded viewport response cannot replace the current map services',asyn
  await page.route('**/data/services/snapshots/*/utah.json',async r=>{started=true;await new Promise(resolve=>release=resolve);try{await r.fulfill({contentType:'application/json',body:Object.entries(files).find(([p])=>p.endsWith('/utah.json'))[1]});}catch{}});
  await page.evaluate(()=>{KampTrailLayers.showServices();});await expect.poll(()=>started).toBe(true);await page.evaluate(()=>map.setView([38.5,-109.5],11));await expect.poll(()=>ids(page)).toEqual(['osm:node:4']);release();await expect.poll(()=>ids(page)).toEqual(['osm:node:4']);expect(errors).toEqual([]);
 });
+test('the services panel hides to a small button, stays hidden after reload and reopens',async({page,context})=>{
+ const {errors}=await fixture(page,context,{zoom:11});
+ await page.evaluate(()=>KampTrailLayers.showServices());
+ const box=page.locator('.kt-services-control');
+ await expect(box.locator('legend')).toBeVisible();
+ await box.getByRole('button',{name:'Hide Service categories',exact:true}).click();
+ await expect(box.locator('legend')).toBeHidden();
+ const reopen=box.getByRole('button',{name:'Show Service categories',exact:true});
+ await expect(reopen).toBeVisible();
+ // Collapsed, the panel is only as wide as its button, so it leaves the map clear.
+ expect(await box.evaluate(e=>e.getBoundingClientRect().width)).toBeLessThan(200);
+ await page.reload({waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());await page.waitForFunction(()=>window.KampTrailLayers&&window.map);
+ await page.evaluate(()=>KampTrailLayers.showServices());
+ const again=page.locator('.kt-services-control');
+ await expect(again.locator('legend')).toBeHidden();
+ await again.getByRole('button',{name:'Show Service categories',exact:true}).click();
+ await expect(again.locator('legend')).toBeVisible();
+ expect(errors).toEqual([]);
+});

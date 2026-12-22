@@ -140,27 +140,30 @@
         data={catalogues,missing,policies,regions:catalogues.map(c=>c.region).sort(),rows:catalogues.flatMap(c=>c.records.map(r=>({r,d:c})))};return data;
       })().finally(()=>{pending=null;if(controller===master)controller=null;});return pending;
     }
+    const auto=hidden=>control?.ktLegendAuto?.(hidden);
     async function redraw(force=false){
       const current=++view;if(control)control.hidden=!active();if(!active())return;
-      if((global.KampTrailNet?global.KampTrailNet.offline():global.navigator.onLine===false)){layer.clearLayers();status.textContent=t("Offline: reconnect to load official rest-area locations. Current opening and overnight permission are unknown.");return;}
-      if(map.getZoom()<6){layer.clearLayers();status.textContent=t("Zoom to level 6 or closer. Official rest-area coverage: {0}. Overnight permission is unknown.",{"0":regionNames(data?.regions||Object.keys(REGIONS))});return;}
+      if((global.KampTrailNet?global.KampTrailNet.offline():global.navigator.onLine===false)){layer.clearLayers();status.textContent=t("Offline: reconnect to load official rest-area locations. Current opening and overnight permission are unknown.");auto(false);return;}
+      if(map.getZoom()<6){layer.clearLayers();status.textContent=t("Zoom to level 6 or closer. Official rest-area coverage: {0}. Overnight permission is unknown.",{"0":regionNames(data?.regions||Object.keys(REGIONS))});auto(false);return;}
       status.textContent=t("Loading official rest-area locations…");
       try{
         const d=await load(force);if(current!==view||!active()||(global.KampTrailNet?global.KampTrailNet.offline():global.navigator.onLine===false))return;
         const b=map.getBounds(),bounds={south:b.getSouth(),west:b.getWest(),north:b.getNorth(),east:b.getEast()},rows=d.rows.filter(x=>within(x.r.coordinates,bounds));
         status.textContent=t("{0} official rest-area location{1} in this view. Coverage: {2}; other states are not covered. Overnight permission and current opening are unknown.",{"0":rows.length,"1":rows.length===1?'':'s',"2":regionNames(d.regions)})+(d.missing.length?' '+t("Unavailable now: {0}.",{"0":regionNames(d.missing)})+' '+t("Select Retry official rest areas to load them."):'');
+        // Nothing in view and nothing to retry: keep the map clear unless the visitor chose otherwise.
+        auto(rows.length===0&&!d.missing.length);
         // Hold marker replacement while any popup is open, as with campsite discovery.
         if(map._popup?.isOpen?.())return;
         layer.clearLayers();for(const {r,d} of rows){const marker=L.marker([r.coordinates[1],r.coordinates[0]],{title:r.name,keyboard:true,icon:L.divIcon({className:'kt-rest-icon',html:'<span>R</span>',iconSize:[26,26],iconAnchor:[13,13]})});marker.ktRestAreaId=r.id;marker.bindPopup(()=>popup(r,d),{maxWidth:Math.max(120,Math.min(300,map.getSize().x-70)),autoPanPaddingTopLeft:[12,80],autoPanPaddingBottomRight:[12,28]});layer.addLayer(marker);}
-      }catch(error){if(current===view&&active()){layer.clearLayers();status.textContent=t("Official rest-area catalogue unavailable. Missing locations and overnight permission remain unknown. Reconnect and retry.");}}
+      }catch(error){if(current===view&&active()){layer.clearLayers();status.textContent=t("Official rest-area catalogue unavailable. Missing locations and overnight permission remain unknown. Reconnect and retry.");auto(false);}}
     }
-    const widget=L.control({position:'bottomright'});widget.onAdd=()=>{control=el('div');control.className='kt-rest-control';control.hidden=true;status=el('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');control.append(el('strong',t("Official rest areas")),status,button(t("Retry official rest areas"),()=>redraw(true)));L.DomEvent.disableClickPropagation(control);L.DomEvent.disableScrollPropagation(control);return control;};widget.addTo(map);
+    const widget=L.control({position:'bottomright'});widget.onAdd=()=>{control=el('div');control.className='kt-rest-control';control.hidden=true;status=el('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');control.append(el('strong',t("Official rest areas")),status,button(t("Retry official rest areas"),()=>redraw(true)));global.KampTrailClosableLegend?.(control,'rest',t("Official rest areas"),true);L.DomEvent.disableClickPropagation(control);L.DomEvent.disableScrollPropagation(control);return control;};widget.addTo(map);
     map.on('overlayadd overlayremove',e=>{if(e.layer===layer){if(!active()){++view;controller?.abort();}redraw();}});
     let timer;map.on('moveend',()=>{global.clearTimeout(timer);timer=global.setTimeout(()=>redraw(),180);});map.on('popupclose',()=>global.setTimeout(()=>{if(!map._popup?.isOpen?.())redraw();},0));
     const wentOffline=()=>{++view;controller?.abort();redraw();};global.addEventListener('offline',wentOffline);global.addEventListener('online',()=>redraw());global.addEventListener('kamptrail:connectivity',e=>e.detail?.offline?wentOffline():redraw());
     layer.loadOvernightRecords = load;
     return layer;
   }
-  const api={version:'2.66.5',requestTimeoutMs:20000,REGIONS,validateIndex,validate,validatePolicies,resolvePolicy,policyFor,policyDescription,place,feature,describe,within,detail,init};
+  const api={version:'2.66.6',requestTimeoutMs:20000,REGIONS,validateIndex,validate,validatePolicies,resolvePolicy,policyFor,policyDescription,place,feature,describe,within,detail,init};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else global.KampTrailRestAreas=api;
 })(typeof window!=='undefined'?window:globalThis);
