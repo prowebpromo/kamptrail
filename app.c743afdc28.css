@@ -581,7 +581,14 @@ body.kt-map-full .search-bar{padding-top:8px;padding-bottom:8px}
 .kt-legend-open{display:none}
 .kt-legend-collapsed{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
 .kt-legend-collapsed>:not(.kt-legend-open){display:none!important}
-.kt-legend-collapsed>.kt-legend-open{display:inline-flex;align-items:center;min-height:32px;box-shadow:0 2px 8px #0002}
+.kt-legend-collapsed>.kt-legend-open{display:flex;align-items:center;min-height:32px;box-shadow:0 2px 8px #0002}
+.kt-services-control>.kt-legend-close,.kt-rest-control>.kt-legend-close{float:right;margin:0 0 .35rem .5rem}
+.kt-services-control.kt-legend-collapsed,.kt-rest-control.kt-legend-collapsed{width:auto;max-height:none;overflow:visible}
+/* The mobile width rule for bottom controls is more specific, so repeat its selector. Collapsed, a control is exactly its button: no invisible strip and no clipping. */
+#map .leaflet-bottom>.leaflet-control.kt-legend-collapsed{width:auto;flex-shrink:0;max-height:none;overflow:visible}
+/* A warning reopens a hidden Services panel with only the message, Retry, Hide and Show. */
+.kt-services-control.kt-legend-warning>:is(fieldset,.kt-services-actions,label,.kt-fine){display:none}
+.kt-services-control.kt-legend-warning>.kt-legend-open{display:inline-flex;align-items:center}
 @media(max-width:760px){.kt-legend-close,.kt-legend-collapsed>.kt-legend-open{min-height:36px}}
 .kt-search-pin{background:none;border:0}
 .kt-search-pin span{display:block;width:26px;height:26px;margin:0 auto;border-radius:50% 50% 50% 0;background:#c0392b;border:2px solid #fff;box-shadow:0 2px 6px #0006;transform:rotate(-45deg);transform-origin:50% 50%;position:relative;top:2px}
