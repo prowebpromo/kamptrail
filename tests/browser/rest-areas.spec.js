@@ -157,3 +157,44 @@ test('the rest-area panel hides on request and stays out of the way when nothing
   await page.evaluate(()=>map.setView([40.75,-111.88],10));await expect(c).toContainText('0 official rest-area locations');await expect(c.locator('strong')).toBeVisible();
   expect(errors).toEqual([]);
 });
+const saved=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('kt_legends_hidden_v1')||'{}').rest);
+for(const width of [390,1280])test.describe(`rest-area panel at ${width} px`,()=>{
+  test.use({viewport:{width,height:844}});
+  const hide=c=>c.getByRole('button',{name:'Hide Official rest areas',exact:true}),reopen=c=>c.getByRole('button',{name:'Show Official rest areas',exact:true});
+  async function hidden(page,context,options){
+    const result=await setup(page,context,options);await show(page,{keyboard:true});const c=page.locator('.kt-rest-control');
+    await expect(c).toContainText(options?.broken?'catalogue unavailable':'1 official rest-area location');
+    await page.locator('#map').click({position:{x:2,y:40}});await hide(c).click();await expect(reopen(c)).toBeVisible();expect(await saved(page)).toBe(true);
+    return{...result,c};
+  }
+  test('collapsed, it is exactly its button and the map around it takes clicks',async({page,context})=>{
+    const {c,errors}=await hidden(page,context);
+    const panel=await c.boundingBox(),button=await reopen(c).boundingBox();
+    expect(Math.abs(panel.width-button.width)).toBeLessThan(1);expect(Math.abs(panel.height-button.height)).toBeLessThan(1);
+    await page.evaluate(()=>{map.off('click');window.mapClicks=0;map.on('click',()=>window.mapClicks++);});
+    await page.mouse.click(button.x-8,button.y+button.height/2);await expect.poll(()=>page.evaluate(()=>window.mapClicks)).toBe(1);
+    await page.mouse.click(button.x+button.width/2,button.y-8);await expect.poll(()=>page.evaluate(()=>window.mapClicks)).toBe(2);
+    expect(errors).toEqual([]);
+  });
+  test('after Hide, zoom, offline and error messages still show and the saved choice returns',async({page,context})=>{
+    const {c,errors}=await hidden(page,context),status=c.locator('[role=status]');
+    await page.evaluate(()=>map.setZoom(5,{animate:false}));await expect(status).toContainText('Zoom to level 6');await expect(status).toBeVisible();expect(await saved(page)).toBe(true);
+    await page.evaluate(()=>map.setZoom(10,{animate:false}));await expect(reopen(c)).toBeVisible();await expect(status).toBeHidden();
+    await context.setOffline(true);await expect(status).toContainText('Offline: reconnect');await expect(status).toBeVisible();expect(await saved(page)).toBe(true);
+    // Hide puts this warning away, and a different warning still opens the panel.
+    await hide(c).click();await expect(status).toBeHidden();await expect(reopen(c)).toBeFocused();
+    await context.setOffline(false);await expect(status).toContainText('1 official rest-area location');await expect(status).toBeHidden();
+    await context.setOffline(true);await expect(status).toBeVisible();
+    await context.setOffline(false);await expect(status).toBeHidden();expect(await saved(page)).toBe(true);expect(errors).toEqual([]);
+  });
+  test('after Hide, a catalogue error shows on the next visit and Retry restores the saved choice',async({page,context})=>{
+    const {c,errors}=await hidden(page,context,{broken:true}),status=c.locator('[role=status]');
+    await page.reload();await page.evaluate(()=>window.KampTrailMapLoader?.start());await page.waitForFunction(()=>window.KampTrailRestAreas&&window.map);
+    // The layer choice is restored on reload, so the panel is already on.
+    await expect(status).toContainText('catalogue unavailable');await expect(status).toBeVisible();expect(await saved(page)).toBe(true);
+    expect((await new AxeBuilder({page}).include('.kt-rest-control').analyze()).violations).toEqual([]);
+    await page.route('**/data/rest-areas/TX.json',r=>r.fulfill({contentType:'application/json',body:JSON.stringify(data)}));
+    const retry=c.getByRole('button',{name:'Retry official rest areas',exact:true});await retry.focus();await page.keyboard.press('Enter');
+    await expect(status).toContainText('1 official rest-area location');await expect(status).toBeHidden();await expect(reopen(c)).toBeFocused();expect(await saved(page)).toBe(true);expect(errors).toEqual([]);
+  });
+});
