@@ -61,7 +61,9 @@
 
   // Expanded map: the search bar, campsite list and map fill the window. Escape or the same button returns to the page.
   const expandButtons=[];
+  let expandToggledAt=0;
   function setExpanded(on){
+    expandToggledAt=Date.now();
     document.body.classList.toggle('kt-map-full',on);
     for(const b of expandButtons)b.textContent=t(on?"Exit expanded map":"Expand map");
     // Content behind the expanded map leaves the tab order until the map is restored.
@@ -73,7 +75,11 @@
   // taps on the buttons and panels that sit over the map. Only two taps on the map itself zoom.
   let controlTapAt=0;
   const onControl=node=>!!node?.closest?.('.leaflet-control-container,.leaflet-popup,.leaflet-marker-icon');
-  document.getElementById('map').addEventListener('click',e=>{if(onControl(e.target))controlTapAt=Date.now();},true);
+  document.getElementById('map').addEventListener('click',e=>{
+    if(onControl(e.target))controlTapAt=Date.now();
+    // Expanding moves the zoom buttons under the finger. The second half of a quick double tap is not a zoom.
+    if(Date.now()-expandToggledAt<600&&e.target.closest?.('.leaflet-control-zoom')){e.preventDefault();e.stopPropagation();}
+  },true);
   if(map.doubleClickZoom){
     const zoomer=map.doubleClickZoom,was=zoomer.enabled(),zoomOnDouble=zoomer._onDoubleClick;
     zoomer.disable();

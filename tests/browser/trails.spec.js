@@ -200,7 +200,7 @@ for (const input of ['mouse', 'keyboard', 'touch']) {
           await page.keyboard.press('Escape');
           await expect(opener).toBeFocused();
         } else if (phone) {
-          await page.locator('#map').tap({position: {x: 2, y: 40}});
+          await page.locator('#map').tap({position: {x: 8, y: (await page.locator('#map').boundingBox()).height * 0.6}});
         } else {
           await page.locator('#map').hover({position: {x: 2, y: 40}});
         }
