@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const VERSION = '2.66.7';
+  const VERSION = '2.66.8';
   const site = 'https://boondockorbust.com';
   const hub = site + '/resources/overnight-rv-parking/#state-guides';
   const endpoint = site + '/wp-json/wp/v2/posts';

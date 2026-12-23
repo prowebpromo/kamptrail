@@ -666,7 +666,7 @@ test('2.66.3: a unique campsite match that fails to open never announces Opened'
   expect(await page.evaluate(()=>window.__toasts.filter(m=>/^Opened/.test(m)))).toEqual([]);
 });
 
-for(const [width,lang] of [[320,'fr'],[390,'en'],[1280,'en']])test(`no right-hand panel covers Expand map or zoom at ${width} px (${lang})`,async({page})=>{
+for(const [width,lang] of [[320,'fr'],[390,'en'],[768,'en'],[768,'fr'],[1280,'en']])test(`no right-hand panel covers Expand map or zoom at ${width} px (${lang})`,async({page})=>{
   await page.setViewportSize({width,height:844});
   await page.addInitScript(l=>localStorage.setItem('kt_language',l),lang);
   await ready(page);
@@ -685,8 +685,8 @@ for(const [width,lang] of [[320,'fr'],[390,'en'],[1280,'en']])test(`no right-han
     expect(await page.locator(right+panel).evaluate(e=>e.scrollWidth<=e.clientWidth+1),name+' fits its width').toBe(true);
     await toggle(name,false);
   }
-  // Phones put Expand map first in the corner, for sight and keyboard alike. Wider maps keep it under zoom.
-  expect(await page.evaluate(l=>!!(document.querySelector(l+'.kt-expand-control').compareDocumentPosition(document.querySelector(l+'.leaflet-control-zoom'))&4),corner)).toBe(width<=760);
+  // Phones and portrait tablets put Expand map first in the corner, for sight and keyboard alike. Wider maps keep it under zoom.
+  expect(await page.evaluate(l=>!!(document.querySelector(l+'.kt-expand-control').compareDocumentPosition(document.querySelector(l+'.leaflet-control-zoom'))&4),corner)).toBe(width<=900);
   await page.locator('#kt-expand-map').click();await expect(page.locator('body')).toHaveClass(/kt-map-full/);
 });
 
