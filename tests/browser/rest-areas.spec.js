@@ -43,7 +43,8 @@ async function show(page,{keyboard=false,touch=false}={}){
  else await checkbox.check();
  await expect(checkbox).toBeChecked();
  if(touch){
-   await page.locator('#map').tap({position:{x:2,y:40}});
+   // Tap open map, well away from the corner buttons: touch snaps to a nearby button.
+   const size=await page.locator('#map').boundingBox();await page.locator('#map').tap({position:{x:8,y:size.height*0.6}});
    await expect(opener).toHaveAttribute('aria-expanded','false');
  }
 }

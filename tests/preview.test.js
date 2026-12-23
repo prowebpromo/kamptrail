@@ -106,7 +106,7 @@ test('preview package: banner, noindex, password block, analytics off, read-only
   const {out, site} = builtPreview();
   assert.deepEqual(verifyArtifact(out, {sha: SHA, pr: PR}), []);
   const release = JSON.parse(read(site, 'release.json'));
-  assert.deepEqual(release, {preview: true, source_commit: SHA, pr: PR, version: '2.62.1', built_at: '2026-12-17T00:00:00Z', cache: 'kt-v136', shell: 'source'});
+  assert.deepEqual(release, {preview: true, source_commit: SHA, pr: PR, version: '2.62.1', built_at: '2026-12-17T00:00:00Z', cache: 'kt-v137', shell: 'source'});
   for (const page of ['index.html', 'free-camping/utah.html']) {
     const html = read(site, page);
     assert.match(html, /<div id="kt-preview-banner"[^>]*>Preview build, not the live app\. Version 2\.62\.1, commit aaaaaaa, PR #77\.<\/div>/);
