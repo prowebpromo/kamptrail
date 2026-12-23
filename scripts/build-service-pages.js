@@ -9,7 +9,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const base = require('./build-state-pages.js');
 
-const {esc, fmt, longDate, head, foot, breadcrumb, loadBoundaries, assignState, nearestPlace, readJson, root, SITE} = base.helpers;
+const {bobGuide, esc, fmt, longDate, head, foot, breadcrumb, loadBoundaries, assignState, nearestPlace, readJson, root, SITE} = base.helpers;
 const {STATES, slugOf} = base;
 const MIN_ITEMS = 15;
 const MIN_NAMED = 8;
@@ -123,6 +123,7 @@ ${beforeYouGo(kind)}${methodBlock(kind, name, src, n)}`;
   links.push(`<a href="/${kind.dir}/">${esc(kind.hubName)}</a>`);
   html += `<section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Plan the trip</h2>
 <p>Save stops on the <a href="/#explore">KampTrail map</a>, then send the route to Google Maps in legs or export GPX. See <a href="/plan.html">how to plan a trip</a>.</p>
+${bobGuide(name)}
 <p>${links.join(' · ')}</p></section>
 ` + foot;
   return fixNav(html);

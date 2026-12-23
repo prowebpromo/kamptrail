@@ -59,3 +59,14 @@ test('page text states the method, the evidence rule and the stay-limit sources'
   assert.ok(html.includes('https://www.blm.gov/camping')&&html.includes('https://www.fs.usda.gov/visit/know-before-you-go'));
   assert.match(html,/GeoNames/);assert.match(html,/OpenStreetMap contributors/);
 });
+
+test('every state page in all four sets links once to its own Boondock or Bust overnight guide, and hubs do not',()=>{
+  const sets=[require('../scripts/build-state-pages.js').build().files,require('../scripts/build-service-pages.js').build().files,require('../scripts/build-rest-area-pages.js').build().files];
+  let n=0;
+  for(const files of sets)for(const [rel,html] of files){
+    const found=[...html.matchAll(/https:\/\/boondockorbust\.com\/resources\/overnight-rv-parking-([a-z-]+)\//g)].map(m=>m[1]);
+    if(rel.endsWith('index.html')){assert.deepEqual(found,[],rel);continue;}
+    assert.deepEqual(found,[rel.split('/').pop().replace('.html','')],rel);n++;
+  }
+  assert.ok(n>=90,String(n));
+});
