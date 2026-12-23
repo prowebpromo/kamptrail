@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.66.7',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.66.8',messages:{
   "Trip date": "Fecha del viaje",
   "Today": "Hoy",
   "Calendar for {zone}. Check availability and road conditions before traveling.": "Calendario de {zone}. Comprueba la disponibilidad y el estado de las carreteras antes de viajar.",
