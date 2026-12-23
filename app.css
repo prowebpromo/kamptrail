@@ -34,6 +34,8 @@ footer{background:#fff;border-top:1px solid var(--c-border);padding:7px 16px;fon
 #map .leaflet-control-layers-expanded{padding-top:52px}
 #map .leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:block;position:absolute;top:0;right:0}
 #map .leaflet-top.leaflet-right>.kt-off{order:-1;max-height:100%;overflow:auto;overscroll-behavior:contain}
+/* Closed, Offline is one button: an open panel below it gives up height instead. */
+#map .leaflet-top.leaflet-right>.kt-off:has(>.kt-off-panel[hidden]){flex-shrink:0}
 #map .leaflet-top.leaflet-right>.kt-services-control{max-height:100%;overscroll-behavior:contain}
 #map .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded){height:calc(100% - 20px)}
 #map .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded)>.kt-services-control,#map .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded)>.kt-off{display:none}

@@ -667,11 +667,9 @@ test('2.66.3: a unique campsite match that fails to open never announces Opened'
 
 for(const [width,lang] of [[320,'fr'],[390,'en'],[1280,'en']])test(`no right-hand panel covers Expand map or zoom at ${width} px (${lang})`,async({page})=>{
   await page.setViewportSize({width,height:844});
+  await page.addInitScript(l=>localStorage.setItem('kt_language',l),lang);
   await ready(page);
-  if(lang!=='en'){
-    await page.evaluate(l=>KampTrailI18n.setLanguage(l),lang);
-    await expect(page.locator('#kt-expand-map')).toHaveText('Agrandir la carte');
-  }
+  await expect(page.locator('#kt-expand-map')).toHaveText(lang==='fr'?'Agrandir la carte':'Expand map');
   const corner='#map .leaflet-top.leaflet-left>',right='#map .leaflet-top.leaflet-right>';
   const covered=panel=>page.evaluate(([l,p])=>{
     const y=document.querySelector(p).getBoundingClientRect();
@@ -682,6 +680,7 @@ for(const [width,lang] of [[320,'fr'],[390,'en'],[1280,'en']])test(`no right-han
   for(const [name,panel] of [['Services (7 categories)','.kt-services-control'],['Hiking trails near campground','.kt-trails-control'],['Near OHV use','.kt-ohv-control'],['Trail-first discovery','.kt-trail-areas']]){
     await toggle(name,true);await expect(page.locator(right+panel)).toBeVisible();
     expect(await covered(right+panel),name).toEqual([]);
+    expect(await page.locator(right+'.kt-off').evaluate(e=>e.getBoundingClientRect().height),'Offline button beside '+name).toBeGreaterThanOrEqual(44);
     expect(await page.locator(right+panel).evaluate(e=>e.scrollWidth<=e.clientWidth+1),name+' fits its width').toBe(true);
     await toggle(name,false);
   }
