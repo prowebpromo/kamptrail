@@ -124,6 +124,9 @@ function breadcrumb(items) {
   return {'@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({'@type': 'ListItem', position: i + 1, name, item: url}))};
 }
 
+// Boondock or Bust publishes one overnight RV parking guide per state, all 50, at a fixed slug pattern.
+const bobGuide = name => `<p>Stopping for the night on the way? Read the <a href="https://boondockorbust.com/resources/overnight-rv-parking-${slugOf(name)}/">${esc(name)} overnight RV parking guide</a> on Boondock or Bust, a separate website by the maker of KampTrail.</p>`;
+
 function amenityText(m) {
   const list = (m.a || []).map(a => AMENITY[a]).filter(Boolean);
   return list.length ? list.join(', ') : 'None listed';
@@ -202,6 +205,7 @@ ${table(groups.dispersedOther, `Dispersed areas in ${name} with no fee stated`)}
   html += `<section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Plan the trip</h2>
 <p>Save stops on the <a href="/#explore">KampTrail map</a>, then send the route to Google Maps in legs or export GPX. See <a href="/plan.html">how to plan a trip</a> or read the <a href="/guides.html">camping guides</a>.</p>
 ${services.length ? '<p>Also in ' + esc(name) + ': ' + services.map(r => `<a href="${r.url}">${r.kind === 'dump' ? 'RV dump stations' : r.kind === 'rest' ? 'Rest areas and overnight rules' : 'RV water fill points'} (${fmt(r.count)})</a>`).join(' · ') + '</p>' : ''}
+${bobGuide(name)}
 <p><a href="/free-camping/">Free camping in other states</a></p></section>
 `;
   html += foot;
@@ -287,4 +291,4 @@ if (require.main === module) {
   fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap(rows));
   console.log(`state pages: ${rows.length}, free listings: ${totals.free}, unassigned listings: ${unassigned}`);
 }
-module.exports = {build, sitemap, STATES, slugOf, MIN_LISTINGS, helpers: {esc, fmt, longDate, head, foot, breadcrumb, loadBoundaries, assignState, nearestPlace, usableName, readJson, root, SITE}};
+module.exports = {build, sitemap, STATES, slugOf, MIN_LISTINGS, helpers: {bobGuide, esc, fmt, longDate, head, foot, breadcrumb, loadBoundaries, assignState, nearestPlace, usableName, readJson, root, SITE}};
