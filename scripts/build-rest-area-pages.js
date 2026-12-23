@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const base = require('./build-state-pages.js');
 
-const {esc, fmt, longDate, head, foot, breadcrumb, nearestPlace, readJson, SITE} = base.helpers;
+const {bobGuide, esc, fmt, longDate, head, foot, breadcrumb, nearestPlace, readJson, SITE} = base.helpers;
 const {STATES, slugOf} = base;
 const DIR = 'rest-areas';
 
@@ -134,6 +134,7 @@ ${exNote}${table(records, exceptions, `${name} ${kind}, ${fmt(n)} locations`)}
 <p>“Nearest city” is a straight-line distance to the closest city of 5,000 or more people, not a driving distance. City data: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p>
 <section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Plan the trip</h2>
 <p>Save stops on the <a href="/#explore">KampTrail map</a>, then send the route to Google Maps in legs or export GPX. See <a href="/plan.html">how to plan a trip</a>.</p>
+${bobGuide(name)}
 <p><a href="/${DIR}/">Rest areas by state</a>${freeExists ? ` · <a href="/free-camping/${slug}.html">Free camping in ${esc(name)}</a>` : ''}</p></section>
 ` + foot;
   return fixNav(html);
