@@ -164,6 +164,6 @@
     layer.loadOvernightRecords = load;
     return layer;
   }
-  const api={version:'2.66.7',requestTimeoutMs:20000,REGIONS,validateIndex,validate,validatePolicies,resolvePolicy,policyFor,policyDescription,place,feature,describe,within,detail,init};
+  const api={version:'2.66.8',requestTimeoutMs:20000,REGIONS,validateIndex,validate,validatePolicies,resolvePolicy,policyFor,policyDescription,place,feature,describe,within,detail,init};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else global.KampTrailRestAreas=api;
 })(typeof window!=='undefined'?window:globalThis);
