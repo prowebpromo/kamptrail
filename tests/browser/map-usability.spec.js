@@ -664,3 +664,28 @@ test('2.66.3: a unique campsite match that fails to open never announces Opened'
   await page.waitForTimeout(500);
   expect(await page.evaluate(()=>window.__toasts.filter(m=>/^Opened/.test(m)))).toEqual([]);
 });
+
+for(const [width,lang] of [[320,'fr'],[390,'en'],[1280,'en']])test(`no right-hand panel covers Expand map or zoom at ${width} px (${lang})`,async({page})=>{
+  await page.setViewportSize({width,height:844});
+  await ready(page);
+  if(lang!=='en'){
+    await page.evaluate(l=>KampTrailI18n.setLanguage(l),lang);
+    await expect(page.locator('#kt-expand-map')).toHaveText('Agrandir la carte');
+  }
+  const corner='#map .leaflet-top.leaflet-left>',right='#map .leaflet-top.leaflet-right>';
+  const covered=panel=>page.evaluate(([l,p])=>{
+    const y=document.querySelector(p).getBoundingClientRect();
+    return ['.kt-expand-control','.leaflet-control-zoom'].filter(q=>{const x=document.querySelector(l+q).getBoundingClientRect();return Math.min(x.right,y.right)-Math.max(x.left,y.left)>0.5&&Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top)>0.5;});
+  },[corner,panel]);
+  const toggle=(name,on)=>page.evaluate(([n,on])=>{const label=[...document.querySelectorAll('.leaflet-control-layers-overlays label')].find(l=>l.textContent.trim()===KampTrailI18n.t(n)),box=label.querySelector('input');if(box.checked!==on)box.click();},[name,on]);
+  await page.locator('.kt-off-toggle').click();await expect(page.locator('.kt-off-panel')).toBeVisible();expect(await covered(right+'.kt-off')).toEqual([]);await page.locator('.kt-off-toggle').click();
+  for(const [name,panel] of [['Services (7 categories)','.kt-services-control'],['Hiking trails near campground','.kt-trails-control'],['Near OHV use','.kt-ohv-control'],['Trail-first discovery','.kt-trail-areas']]){
+    await toggle(name,true);await expect(page.locator(right+panel)).toBeVisible();
+    expect(await covered(right+panel),name).toEqual([]);
+    expect(await page.locator(right+panel).evaluate(e=>e.scrollWidth<=e.clientWidth+1),name+' fits its width').toBe(true);
+    await toggle(name,false);
+  }
+  // Phones put Expand map first in the corner, for sight and keyboard alike. Wider maps keep it under zoom.
+  expect(await page.evaluate(l=>!!(document.querySelector(l+'.kt-expand-control').compareDocumentPosition(document.querySelector(l+'.leaflet-control-zoom'))&4),corner)).toBe(width<=760);
+  await page.locator('#kt-expand-map').click();await expect(page.locator('body')).toHaveClass(/kt-map-full/);
+});

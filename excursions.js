@@ -199,7 +199,7 @@
     if (check.status === 'within_limit') { const r = check.reasons.find(x => x.code === 'within'); return t('Within the published {max} {measure} limit. That does not guarantee a space or safe access.', {max: amount(r.max, r.measure), measure: t(LABEL[r.measure] || 'length')}); }
     return t('No published vehicle length limit found. That is not a confirmation that your vehicle fits.');
   }
-  const api = {version: '2.66.6', VEHICLE_KINDS, SCOPES, KINDS, vehicle, checkVehicle, scheduleState: (schedule, date, tz) => scheduleState(schedule, dayOf(date, tz)), conditionsOn: (conditions, date, schedule, tz) => conditionsOn(conditions, dayOf(date, tz), schedule), seasonFor, dayOf, pairing, compare, vehicleText};
+  const api = {version: '2.66.7', VEHICLE_KINDS, SCOPES, KINDS, vehicle, checkVehicle, scheduleState: (schedule, date, tz) => scheduleState(schedule, dayOf(date, tz)), conditionsOn: (conditions, date, schedule, tz) => conditionsOn(conditions, dayOf(date, tz), schedule), seasonFor, dayOf, pairing, compare, vehicleText};
   global.KampTrailExcursions = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
