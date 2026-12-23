@@ -98,10 +98,11 @@ test('the map uses a wide window, expands to fill it, and never scrolls the page
   await expect(page.locator('.kt-home-hero')).toBeHidden();
   expect(await page.evaluate(()=>{const s=map.getSize(),r=document.getElementById('map').getBoundingClientRect();return Math.abs(s.x-r.width)<2&&Math.abs(s.y-r.height)<2;})).toBe(true);
   // The control on the map leaves expanded mode, and Escape does too.
-  await tool.click();
+  // Each press here is deliberate, so it waits out the 600 ms in which a second click at the same spot is ignored.
+  await page.waitForTimeout(700);await tool.click();
   await expect(tool).toHaveText('Expand map');
   await expect(page.locator('.kt-home-hero')).toBeVisible();
-  await tool.click();
+  await page.waitForTimeout(700);await tool.click();
   // Content behind the expanded map is out of the tab order, and Escape works from the search box.
   expect(await page.locator('#how-it-works').evaluate(el=>el.inert)).toBe(true);
   await page.locator('#destination').focus();
@@ -109,7 +110,7 @@ test('the map uses a wide window, expands to fill it, and never scrolls the page
   expect(await page.locator('#how-it-works').evaluate(el=>el.inert)).toBe(false);
   await expect(tool).toHaveText('Expand map');
   // The filter panel still opens above the expanded map.
-  await tool.click();
+  await page.waitForTimeout(700);await tool.click();
   await page.locator('#filters').click();
   await expect(page.locator('#kt-filter-panel')).toBeVisible();
 });
@@ -663,4 +664,57 @@ test('2.66.3: a unique campsite match that fails to open never announces Opened'
   await expect.poll(()=>page.evaluate(()=>window.__toasts.some(m=>/could not load/.test(m)))).toBe(true);
   await page.waitForTimeout(500);
   expect(await page.evaluate(()=>window.__toasts.filter(m=>/^Opened/.test(m)))).toEqual([]);
+});
+
+for(const [width,lang] of [[320,'fr'],[390,'en'],[1280,'en']])test(`no right-hand panel covers Expand map or zoom at ${width} px (${lang})`,async({page})=>{
+  await page.setViewportSize({width,height:844});
+  await page.addInitScript(l=>localStorage.setItem('kt_language',l),lang);
+  await ready(page);
+  await expect(page.locator('#kt-expand-map')).toHaveText(lang==='fr'?'Agrandir la carte':'Expand map');
+  const corner='#map .leaflet-top.leaflet-left>',right='#map .leaflet-top.leaflet-right>';
+  const covered=panel=>page.evaluate(([l,p])=>{
+    const y=document.querySelector(p).getBoundingClientRect();
+    return ['.kt-expand-control','.leaflet-control-zoom'].filter(q=>{const x=document.querySelector(l+q).getBoundingClientRect();return Math.min(x.right,y.right)-Math.max(x.left,y.left)>0.5&&Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top)>0.5;});
+  },[corner,panel]);
+  const toggle=(name,on)=>page.evaluate(([n,on])=>{const label=[...document.querySelectorAll('.leaflet-control-layers-overlays label')].find(l=>l.textContent.trim()===KampTrailI18n.t(n)),box=label.querySelector('input');if(box.checked!==on)box.click();},[name,on]);
+  await page.locator('.kt-off-toggle').click();await expect(page.locator('.kt-off-panel')).toBeVisible();expect(await covered(right+'.kt-off')).toEqual([]);await page.locator('.kt-off-toggle').click();
+  for(const [name,panel] of [['Services (7 categories)','.kt-services-control'],['Hiking trails near campground','.kt-trails-control'],['Near OHV use','.kt-ohv-control'],['Trail-first discovery','.kt-trail-areas']]){
+    await toggle(name,true);await expect(page.locator(right+panel)).toBeVisible();
+    expect(await covered(right+panel),name).toEqual([]);
+    expect(await page.locator(right+'.kt-off').evaluate(e=>e.getBoundingClientRect().height),'Offline button beside '+name).toBeGreaterThanOrEqual(44);
+    expect(await page.locator(right+panel).evaluate(e=>e.scrollWidth<=e.clientWidth+1),name+' fits its width').toBe(true);
+    await toggle(name,false);
+  }
+  // Phones put Expand map first in the corner, for sight and keyboard alike. Wider maps keep it under zoom.
+  expect(await page.evaluate(l=>!!(document.querySelector(l+'.kt-expand-control').compareDocumentPosition(document.querySelector(l+'.leaflet-control-zoom'))&4),corner)).toBe(width<=760);
+  await page.locator('#kt-expand-map').click();await expect(page.locator('body')).toHaveClass(/kt-map-full/);
+});
+
+for(const [width,lang] of [[320,'en'],[320,'fr'],[320,'es'],[390,'en']])test(`a quick second tap on Expand map presses nothing that moved under it at ${width} px (${lang})`,async({browser})=>{
+  const context=await browser.newContext({viewport:{width,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block'});
+  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+  const page=await context.newPage();
+  await page.addInitScript(l=>{
+    localStorage.setItem('kt_language',l);window.located=0;window.pressed=[];
+    navigator.geolocation.getCurrentPosition=()=>{window.located++;};
+    // Record every press that reaches the page itself, whatever it lands on.
+    document.addEventListener('click',e=>{if(!e.target.closest('#kt-expand-map'))window.pressed.push(e.target.id||e.target.className||e.target.tagName);},true);
+  },lang);
+  await ready(page);
+  const tool=page.locator('#kt-expand-map'),state=()=>page.evaluate(()=>({zoom:map.getZoom(),located,pressed,dialogs:document.querySelectorAll('dialog[open]').length,full:document.body.classList.contains('kt-map-full'),focus:/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)}));
+  const twice=async()=>{await tool.scrollIntoViewIfNeeded();const b=await tool.boundingBox(),x=b.x+b.width/2,y=b.y+b.height/2;await page.touchscreen.tap(x,y);await page.waitForTimeout(60);await page.touchscreen.tap(x,y);await page.waitForTimeout(700);return[x,y];};
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  const quiet={...await state(),full:true};
+  const [x,y]=await twice();expect(await state()).toEqual(quiet);
+  // After the pause the same spot works again.
+  await page.touchscreen.tap(x,y);await expect.poll(async()=>(await state()).pressed.length).toBe(1);
+  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.KampTrailData?.getLoadStatus().totalSites>0&&!KampTrailData.getLoadStatus().loading);
+  // Returning to the page is protected too.
+  await tool.tap();await expect(page.locator('body')).toHaveClass(/kt-map-full/);await page.waitForTimeout(700);
+  await twice();expect(await state()).toEqual({...quiet,full:false});
+  // A quick tap somewhere else is intentional and still works, and so does the keyboard.
+  await tool.tap();await page.locator('#filters').tap();await expect(page.locator('#kt-filter-panel')).toBeVisible();
+  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.KampTrailData?.getLoadStatus().totalSites>0&&!KampTrailData.getLoadStatus().loading);
+  await tool.tap();const zoom=(await state()).zoom;await page.locator('#map .leaflet-control-zoom-in').press('Enter');await expect.poll(async()=>(await state()).zoom).toBe(zoom+1);
+  await context.close();
 });

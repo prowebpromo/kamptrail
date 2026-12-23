@@ -34,6 +34,8 @@ footer{background:#fff;border-top:1px solid var(--c-border);padding:7px 16px;fon
 #map .leaflet-control-layers-expanded{padding-top:52px}
 #map .leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:block;position:absolute;top:0;right:0}
 #map .leaflet-top.leaflet-right>.kt-off{order:-1;max-height:100%;overflow:auto;overscroll-behavior:contain}
+/* Closed, Offline is one button: an open panel below it gives up height instead. */
+#map .leaflet-top.leaflet-right>.kt-off:has(>.kt-off-panel[hidden]){flex-shrink:0}
 #map .leaflet-top.leaflet-right>.kt-services-control{max-height:100%;overscroll-behavior:contain}
 #map .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded){height:calc(100% - 20px)}
 #map .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded)>.kt-services-control,#map .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded)>.kt-off{display:none}
@@ -586,6 +588,8 @@ body.kt-map-full .search-bar{padding-top:8px;padding-bottom:8px}
 .kt-services-control.kt-legend-collapsed,.kt-rest-control.kt-legend-collapsed{width:auto;max-height:none;overflow:visible}
 /* The mobile width rule for bottom controls is more specific, so repeat its selector. Collapsed, a control is exactly its button: no invisible strip and no clipping. */
 #map .leaflet-bottom>.leaflet-control.kt-legend-collapsed{width:auto;flex-shrink:0;max-height:none;overflow:visible}
+/* Phones: panels in the right corner stop short of the zoom buttons in the left corner. */
+@media(max-width:760px){#map .leaflet-top.leaflet-right>:is(.kt-services-control,.kt-off,.kt-trails-control,.kt-ohv-control,.kt-trail-areas){max-width:calc(100vw - 100px)}#map .kt-off-panel{box-sizing:border-box;max-width:100%}}
 /* A warning reopens a hidden Services panel with only the message, Retry, Hide and Show. */
 .kt-services-control.kt-legend-warning>:is(fieldset,.kt-services-actions,label,.kt-fine){display:none}
 .kt-services-control.kt-legend-warning>.kt-legend-open{display:inline-flex;align-items:center}

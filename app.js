@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.66.6' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailZion,window.KampTrailMoab,window.KampTrailGunnison,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.66.6')) {
+  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.66.7' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailZion,window.KampTrailMoab,window.KampTrailGunnison,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.66.7')) {
     showToast(t("Updating KampTrail. This page will reload automatically when the update is ready."),'info',0);
     document.getElementById('result-summary').textContent=t("Updating the saved app…");
     return;
@@ -73,7 +73,9 @@
   // taps on the buttons and panels that sit over the map. Only two taps on the map itself zoom.
   let controlTapAt=0;
   const onControl=node=>!!node?.closest?.('.leaflet-control-container,.leaflet-popup,.leaflet-marker-icon');
-  document.getElementById('map').addEventListener('click',e=>{if(onControl(e.target))controlTapAt=Date.now();},true);
+  document.getElementById('map').addEventListener('click',e=>{
+    if(onControl(e.target))controlTapAt=Date.now();
+  },true);
   if(map.doubleClickZoom){
     const zoomer=map.doubleClickZoom,was=zoomer.enabled(),zoomOnDouble=zoomer._onDoubleClick;
     zoomer.disable();
@@ -87,7 +89,28 @@
   const expandControl=L.control({position:'topleft'});
   expandControl.onAdd=()=>{const box=L.DomUtil.create('div','kt-expand-control leaflet-control');box.append(expandTool);L.DomEvent.disableClickPropagation(box);return box;};
   expandControl.addTo(map);
-  expandTool.addEventListener('click',()=>setExpanded(!document.body.classList.contains('kt-map-full')));
+  // On phones the panels in the right corner reach across to this button's column. Above the narrow zoom
+  // buttons it stays level with the Layers button, higher than any panel. Wider maps keep it below zoom.
+  const narrow=matchMedia('(max-width:760px)'),placeExpand=()=>{
+    const box=expandControl.getContainer(),corner=box?.parentNode,zoom=corner?.querySelector('.leaflet-control-zoom');
+    if(zoom)corner.insertBefore(box,narrow.matches?zoom:zoom.nextSibling);
+  };
+  placeExpand();narrow.addEventListener?.('change',placeExpand);
+  // Expanding or returning moves the page under the finger, so the second half of a quick double tap would press
+  // whatever arrives there: zoom, Near me, a menu, or this button again. For 600 ms, presses near the first tap do
+  // nothing. Presses elsewhere and the keyboard work as usual.
+  let expandTap=null;
+  const strayTap=e=>{
+    if(!expandTap||e.timeStamp-expandTap.at>=600)return;
+    if(e.type==='click'&&!e.detail)return;
+    if(Math.hypot(e.clientX-expandTap.x,e.clientY-expandTap.y)<=48){e.preventDefault();e.stopImmediatePropagation();}
+  };
+  // mousedown as well as click: it is what focuses a field or opens a list.
+  for(const type of ['mousedown','click','dblclick'])window.addEventListener(type,strayTap,true);
+  expandTool.addEventListener('click',e=>{
+    expandTap=e.detail?{x:e.clientX,y:e.clientY,at:e.timeStamp}:null;
+    setExpanded(!document.body.classList.contains('kt-map-full'));
+  });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('kt-map-full')&&!document.querySelector('dialog[open]')&&!map._popup?.isOpen?.()&&document.getElementById('search-results').hidden&&!e.defaultPrevented&&!/^(SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||'')&&!document.activeElement?.closest?.('#kt-filter-panel,#kt-trip-drawer'))setExpanded(false);});
 
   // Corner controls sit above popups. A popup that opens underneath a visible corner slides clear.
