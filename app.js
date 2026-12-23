@@ -61,9 +61,7 @@
 
   // Expanded map: the search bar, campsite list and map fill the window. Escape or the same button returns to the page.
   const expandButtons=[];
-  let expandToggledAt=0;
   function setExpanded(on){
-    expandToggledAt=Date.now();
     document.body.classList.toggle('kt-map-full',on);
     for(const b of expandButtons)b.textContent=t(on?"Exit expanded map":"Expand map");
     // Content behind the expanded map leaves the tab order until the map is restored.
@@ -77,8 +75,6 @@
   const onControl=node=>!!node?.closest?.('.leaflet-control-container,.leaflet-popup,.leaflet-marker-icon');
   document.getElementById('map').addEventListener('click',e=>{
     if(onControl(e.target))controlTapAt=Date.now();
-    // Expanding moves the zoom buttons under the finger. The second half of a quick double tap is not a zoom.
-    if(Date.now()-expandToggledAt<600&&e.target.closest?.('.leaflet-control-zoom')){e.preventDefault();e.stopPropagation();}
   },true);
   if(map.doubleClickZoom){
     const zoomer=map.doubleClickZoom,was=zoomer.enabled(),zoomOnDouble=zoomer._onDoubleClick;
@@ -100,7 +96,21 @@
     if(zoom)corner.insertBefore(box,narrow.matches?zoom:zoom.nextSibling);
   };
   placeExpand();narrow.addEventListener?.('change',placeExpand);
-  expandTool.addEventListener('click',()=>setExpanded(!document.body.classList.contains('kt-map-full')));
+  // Expanding or returning moves the page under the finger, so the second half of a quick double tap would press
+  // whatever arrives there: zoom, Near me, a menu, or this button again. For 600 ms, presses near the first tap do
+  // nothing. Presses elsewhere and the keyboard work as usual.
+  let expandTap=null;
+  const strayTap=e=>{
+    if(!expandTap||e.timeStamp-expandTap.at>=600)return;
+    if(e.type==='click'&&!e.detail)return;
+    if(Math.hypot(e.clientX-expandTap.x,e.clientY-expandTap.y)<=48){e.preventDefault();e.stopImmediatePropagation();}
+  };
+  // mousedown as well as click: it is what focuses a field or opens a list.
+  for(const type of ['mousedown','click','dblclick'])window.addEventListener(type,strayTap,true);
+  expandTool.addEventListener('click',e=>{
+    expandTap=e.detail?{x:e.clientX,y:e.clientY,at:e.timeStamp}:null;
+    setExpanded(!document.body.classList.contains('kt-map-full'));
+  });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('kt-map-full')&&!document.querySelector('dialog[open]')&&!map._popup?.isOpen?.()&&document.getElementById('search-results').hidden&&!e.defaultPrevented&&!/^(SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||'')&&!document.activeElement?.closest?.('#kt-filter-panel,#kt-trip-drawer'))setExpanded(false);});
 
   // Corner controls sit above popups. A popup that opens underneath a visible corner slides clear.
