@@ -1,0 +1,22 @@
+name: Temporary USFS fee receipt
+on:
+  push:
+    branches: [claude/project-thread-zkxjmt]
+    paths: [.github/workflows/tmp-fee-receipt.yml]
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - run: python scripts/recheck_usfs_fee_pages.py
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: usfs-fee-checks
+          path: data/sources/usfs-fee-checks.json
+          retention-days: 7
