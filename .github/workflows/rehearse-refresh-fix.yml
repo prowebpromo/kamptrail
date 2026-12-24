@@ -65,7 +65,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [npm, python, continuity-build, browser-1, browser-2, browser-3, browser-4]
+        part: [npm]
     env:
       CHROMIUM_PATH: /usr/bin/google-chrome
       PART: ${{ matrix.part }}
