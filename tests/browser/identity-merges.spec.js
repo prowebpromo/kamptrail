@@ -144,5 +144,6 @@ test('current catalogue: a merged Forest Service record is quoted as it is today
     if(status)await expect(notice).toContainText('status “'+status+'”');else await expect(notice).not.toContainText('status “');
     if(record.season)await expect(notice).toContainText('season “'+record.season+'”');else await expect(notice).not.toContainText('season “');
   }
-  expect(await page.evaluate(id=>KampTrailData.getCampsiteById(id).properties.open_status??null,host.id)).toBe(host.m.o??null);
+  // The index leaves out a status of "none", so both sides are read as a stated status or nothing.
+  expect(statusOf({open_status:await page.evaluate(id=>KampTrailData.getCampsiteById(id).properties.open_status??null,host.id)})).toBe(statusOf({open_status:host.m.o??null}));
 });
