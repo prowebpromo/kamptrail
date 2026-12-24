@@ -9,6 +9,8 @@ const {buildSiteStates,stateOf,fromRepository,catalogueOf}=require('../scripts/b
 const root=path.join(__dirname,'..');
 const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const names={IN:'Indiana',ME:'Maine',NM:'New Mexico',NY:'New York',OK:'Oklahoma',OR:'Oregon',WV:'West Virginia',WY:'Wyoming',VA:'Virginia'};
+// A sound box for each of the 50 states. Production files need all of them.
+const boxes50=()=>({...JSON.parse(fs.readFileSync(path.join(root,'data/campsites/site-states.json'),'utf8')).boxes});
 const square=(x0,y0,x1,y1)=>[{rings:[[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]]],box:[x0,y0,x1,y1]}];
 
 test('a comma always marks the state, a full state name counts at the end, and a bare two-letter code needs two words before it',()=>{
@@ -69,12 +71,14 @@ test('the build lists only listings whose state differs from their nearest city,
     {id:'osm:node:4',legacy_ids:[],name:'North of the border',states:['MT'],lat:49.4,lng:-108.4}
   ]};
   assert.equal(stateOf(index.sites[2],bounds),'MT','the state file a record came from is not its state');
-  const data=buildSiteStates(index,places,bounds);
+  assert.throws(()=>buildSiteStates(index,places,bounds),/failed its own validation/,'a release file needs all 50 boxes');
+  const data=buildSiteStates(index,places,bounds,{partial:true});
   assert.deepEqual(data.exceptions,{MT:['ridb:3'],WY:['osm:node:9','osm:way:2'],outside:['osm:node:4']});
   assert.deepEqual(data.boxes,{MT:[-116,45,-104,49],WY:[-111,41,-104,45]});
   assert.equal(data.count,4);assert.equal(data.outside,1);assert.equal(data.catalogue,catalogueOf(index));
-  assert.ok(DataQuality.validSiteStates(data));
-  const resolve=DataQuality.siteStateResolver(data,places);
+  assert.ok(DataQuality.validSiteStates(data,{partial:true}));
+  assert.equal(DataQuality.siteStateResolver(data,places).known,false,'a reduced file is refused unless the caller asks for a fixture');
+  const resolve=DataQuality.siteStateResolver(data,places,{partial:true});
   assert.equal(resolve('usfs:1',44.6,-107).state,'WY');
   assert.equal(resolve('osm:way:2',44.99,-108.5).state,'WY');
   assert.equal(resolve('osm:node:9',44.99,-108.5).state,'WY','a listing shown under a member id resolves too');
@@ -96,18 +100,49 @@ test('the build lists only listings whose state differs from their nearest city,
 
 test('2.67.0 review finding 3: a state file with an unknown state, an id in two states, a blank id or a bad box is refused whole',()=>{
   const places=[{name:'Sheridan',state:'WY',lat:44.8,lng:-106.96}];
-  const file=over=>({version:1,catalogue:'a'.repeat(64),boxes:{WY:[-111,41,-104,45]},exceptions:{},...over});
+  const file=over=>({version:1,catalogue:'a'.repeat(64),boxes:boxes50(),exceptions:{},...over}),box=(code,value)=>file({boxes:{...boxes50(),[code]:value}});
   assert.equal(DataQuality.validSiteStates(file({exceptions:{WY:['a'],outside:['b']}})),true);
   const bad=[null,{},file({version:2}),file({catalogue:'short'}),file({exceptions:[]}),file({exceptions:{wy:['x']}}),file({exceptions:{WY:[5]}}),file({exceptions:{WY:'usfs:1'}}),
     file({exceptions:{ZZ:['a']}}),file({exceptions:{DC:['a']}}),file({exceptions:{WY:['a'],CA:['a']}}),file({exceptions:{WY:['a','a']}}),file({exceptions:{WY:['a'],outside:['a']}}),
     file({exceptions:{WY:['']}}),file({exceptions:{WY:['  ']}}),file({exceptions:{WY:[' a']}}),
-    file({boxes:undefined}),file({boxes:[]}),file({boxes:{ZZ:[-1,-1,1,1]}}),file({boxes:{WY:[-104,41,-111,45]}}),file({boxes:{WY:[-111,41,-104]}}),file({boxes:{WY:[-111,41,-104,'45']}})];
+    file({boxes:undefined}),file({boxes:[]}),box('ZZ',[-1,-1,1,1]),box('WY',[-104,41,-111,45]),box('WY',[-111,41,-104]),box('WY',[-111,41,-104,'45'])];
   for(const data of bad){
     assert.equal(DataQuality.validSiteStates(data),false,JSON.stringify(data));
     const resolve=DataQuality.siteStateResolver(data,places),answer=resolve('a',44.6,-107);
     assert.equal(resolve.known,false);assert.equal(answer.state,null,'no state from a refused file');assert.equal(answer.near.place.name,'Sheridan');
     assert.equal(resolve.possible('a',44.6,-107,'WY'),true,'nothing is ruled out on the strength of a refused file');
   }
+});
+
+test('2.67.0 second review finding 3: a missing, empty, flat or impossible box refuses the whole file, for every state',()=>{
+  const committed=JSON.parse(fs.readFileSync(path.join(root,'data/campsites/site-states.json'),'utf8')),places=JSON.parse(fs.readFileSync(path.join(root,'data/places-us.json'),'utf8')).places;
+  assert.equal(Object.keys(committed.boxes).length,50);
+  const good=DataQuality.siteStateResolver(committed,places);
+  assert.equal(good.known,true);assert.equal(good('x',42.87,-106.3).state,'WY');
+  const refuse=(change,why)=>{
+    const data=structuredClone(committed);change(data.boxes,data);
+    assert.equal(DataQuality.validSiteStates(data),false,why);
+    const resolve=DataQuality.siteStateResolver(data,places);
+    assert.equal(resolve.known,false,why);assert.equal(resolve('x',42.87,-106.3).state,null,why);assert.equal(resolve.possible('x',42.87,-106.3,'WY'),true,why+': nothing is ruled out');
+  };
+  // The three mutations from the review.
+  refuse(b=>{b.WY=[-111,95,-104,100];},'latitudes above the pole');
+  refuse(b=>{b.WY=[0,0,0,0];},'a point');
+  refuse(b=>{delete b.WY;},'no Wyoming');
+  const bad={'no width':[-111,41,-111,45],'no height':[-111,41,-104,41],'reversed longitude':[-104,41,-111,45],'reversed latitude':[-111,45,-104,41],'west of -180':[-181,41,-104,45],'east of 180':[-111,41,181,45],'south of -90':[-111,-91,-104,45],'north of 90':[-111,41,-104,91],
+    'empty':[],'three numbers':[-111,41,-104],'five numbers':[-111,41,-104,45,0],'text':[-111,41,-104,'45'],'NaN':[NaN,41,-104,45],'Infinity':[-111,41,Infinity,45],'null':null,'an object':{0:-111,1:41,2:-104,3:45}};
+  for(const [why,value] of Object.entries(bad))refuse(b=>{b.WY=value;},why);
+  for(const code of Object.keys(committed.boxes)){refuse(b=>{delete b[code];},'no '+code);refuse(b=>{b[code]=[-111,95,-104,100];},code+' impossible');}
+  refuse(b=>{b.DC=[-77.2,38.7,-76.9,39];},'an unknown state');
+  refuse(b=>{b.ZZ=b.WY;delete b.WY;},'50 boxes, one of them unknown');
+  refuse((b,data)=>{data.boxes={};},'no boxes');
+  // A fixture may leave states out. Every other rule still holds for it.
+  const partial=boxes=>DataQuality.validSiteStates({...committed,boxes},{partial:true});
+  assert.equal(partial({WY:committed.boxes.WY}),true);
+  for(const boxes of [{WY:[0,0,0,0]},{WY:[-111,95,-104,100]},{ZZ:committed.boxes.WY}])assert.equal(partial(boxes),false);
+  // Only tests may ask for it.
+  for(const name of ['app.js','data-loader.js','service-worker.js'])assert.doesNotMatch(fs.readFileSync(path.join(root,name),'utf8'),/partial\s*:\s*true/,name);
+  assert.doesNotMatch(fs.readFileSync(path.join(root,'scripts/build-site-states.js'),'utf8'),/partial\s*:\s*true/);
 });
 
 test('the committed state file, when it describes the committed index, equals a fresh build and places known listings',()=>{
@@ -130,9 +165,12 @@ test('the committed state file, when it describes the committed index, equals a 
 
 test('the browser loads the state file lazily, the worker validates it, and the release ships a freshly built copy',()=>{
   const read=file=>fs.readFileSync(path.join(root,file),'utf8');
-  const app=read('app.js'),pkg=JSON.parse(read('package.json'));
-  assert.match(app,/fetch\('data\/campsites\/site-states\.json'\)/);
-  assert.match(app,/const stateDataFits=\(\)=>!!siteStateData&&!!metaCatalogue&&siteStateData\.catalogue===metaCatalogue&&\(!indexLoaded\|\|indexCatalogue===siteStateData\.catalogue\);/,'a state is shown only for a state file verified against the catalogue in use');
+  const app=read('app.js'),loader=read('data-loader.js'),pkg=JSON.parse(read('package.json'));
+  // The loader owns the file and the check. The search box only asks, and never reads the file or a hash itself.
+  assert.match(loader,/fetchJSON\('data\/campsites\/site-states\.json'\)/);
+  assert.match(loader,/const catalogueVerified=\(\)=>!!check\.states&&!!state\.index&&check\.meta\?\.index===state\.index&&check\.meta\.hash===check\.states\.catalogue&&\(!check\.index\|\|check\.index\.hash===check\.states\.catalogue\);/,'a state is shown only for a state file verified against the catalogue in use');
+  assert.doesNotMatch(app,/site-states\.json|subtle\.digest/);
+  assert.match(app,/const verifiedStates=\(\)=>KampTrailData\.getVerifiedSiteStates\(indexData\);/);
   assert.match(read('service-worker.js'),/path\.endsWith\('site-states\.json'\) \? data\?\.version===1/);
   assert.match(read('scripts/build-release.js'),/'site-states\.json'\]\.includes\(file\)/);
   for(const name of ['build','build:search'])assert.match(pkg.scripts[name],/build-search-index\.js && node scripts\/build-site-states\.js/,name);
