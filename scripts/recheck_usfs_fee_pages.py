@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import time
 import uuid
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -24,6 +25,15 @@ VALID_DAYS = 30
 MANUAL_DAYS = 180
 LIMIT = 2_000_000
 VOID = frozenset('area base br col embed hr img input link meta param source track wbr'.split())
+# Findings that contradict or invalidate the reviewed evidence. An outage never clears one.
+ADVERSE = frozenset(('changed', 'dependency_changed_or_unavailable', 'unavailable_or_ambiguous'))
+OUTAGES = frozenset(('URLError', 'TimeoutError', 'ConnectionError'))
+# Fields that say what a fetch returned. Everything else a record may carry is listed in
+# check_receipt(); any other field, or any other combination, is refused.
+EVIDENCE = frozenset(('observed_page_sha256', 'raw_sha256', 'page_sha256', 'reason', 'http_status'))
+ROW_FIELDS = frozenset(('recareaid', 'source_url', 'review_sha256', 'checked_at', 'valid_until', 'status'))
+RECEIPT_FIELDS = frozenset(('schema_version', 'policy_version', 'checked_at', 'baseline_sha256', 'records', 'dependencies'))
+PAGE_READ = frozenset(('observed_page_sha256', 'raw_sha256', 'page_sha256'))
 IGNORED = frozenset(('script', 'style', 'svg', 'template', 'noscript'))
 
 
@@ -152,6 +162,74 @@ def fetch(url):
         return response.read(LIMIT + 1)
 
 
+def outage_status(code):
+    return type(code) is int and (code in (403, 429) or 500 <= code <= 599)
+
+
+def failure(error):
+    """Classify a failed fetch or parse.
+
+    'unreachable' means the site gave no answer about the page (refusal, server
+    error or lost connection). A missing, redirected or ambiguous page is an
+    answer, so it is adverse.
+    """
+    if isinstance(error, urllib.error.HTTPError):
+        return {'status': 'unreachable' if outage_status(error.code) else 'unavailable_or_ambiguous',
+                'reason': 'HTTPError', 'http_status': error.code}
+    for kind in (TimeoutError, ConnectionError, urllib.error.URLError):
+        if isinstance(error, kind):
+            return {'status': 'unreachable', 'reason': kind.__name__}
+    return {'status': 'unavailable_or_ambiguous',
+            'reason': (isinstance(error, ValueError) and str(error)[:200]) or type(error).__name__}
+
+
+def is_digest(value):
+    return isinstance(value, str) and re.fullmatch(r'[0-9a-f]{64}', value) is not None
+
+
+def evidence_kinds(entry, approved, read):
+    """What a record's evidence fields prove: match, differs, invalid, outage or nothing.
+
+    approved is the reviewed hash, or None when the record predates the current review
+    and a page that was read could be either match or differs.
+    """
+    fields = entry.keys() & EVIDENCE
+    if fields == read:
+        hashes = [entry[k] for k in fields]
+        seen = {entry[k] for k in fields - {'raw_sha256'}}
+        if not all(map(is_digest, hashes)) or len(seen) != 1:
+            return set()
+        return {'match', 'differs'} if approved is None else {'match'} if seen == {approved} else {'differs'}
+    reason, code = entry.get('reason'), entry.get('http_status')
+    if not isinstance(reason, str) or not 0 < len(reason) <= 200:
+        return set()
+    if fields == {'reason', 'http_status'}:
+        return {'outage' if outage_status(code) else 'invalid'} if reason == 'HTTPError' and type(code) is int and 100 <= code <= 999 else set()
+    if reason == 'HTTPError':
+        return set()
+    if fields == {'reason'}:
+        return {'outage' if reason in OUTAGES else 'invalid'}
+    if fields == {'reason', 'observed_page_sha256'} and 'observed_page_sha256' in read and reason not in OUTAGES:
+        observed = entry['observed_page_sha256']  # Read, but its identity or fee wording was rejected.
+        return {'differs'} if is_digest(observed) and observed != approved else set()
+    return set()
+
+
+def classify(kind, notices=()):
+    """The one status rule, used to write receipts and to verify them.
+
+    An adverse notice blocks whatever the page answered, and a notice outage cannot
+    confirm the evidence as unchanged.
+    """
+    if kind == 'differs':
+        return 'changed'
+    if kind == 'invalid':
+        return 'unavailable_or_ambiguous'
+    if set(notices) - {'unchanged', 'unreachable'}:
+        return 'dependency_changed_or_unavailable'
+    return 'unreachable' if kind == 'outage' or 'unreachable' in notices else 'unchanged'
+
+
 def load_reviews():
     values = json.loads(REVIEWS.read_text())['records']
     selected = [r for r in values if r.get('recareaid') in PILOT]
@@ -179,44 +257,162 @@ def capture_baselines(reviews, getter=fetch):
     return result
 
 
-def run_checks(reviews, baseline, getter=fetch, checked_at=None, now=None):
-    checked_at = checked_at or stamp()
-    if not instant(baseline['captured_at']) <= instant(checked_at) <= (now or utc_now()):
+def adverse_finding(row):
+    """The unresolved finding a receipt row carries, or None."""
+    if row['status'] == 'contradiction_unresolved':
+        return row['unresolved']
+    if row['status'] in ADVERSE:
+        return {k: row[k] for k in ('status', 'checked_at', 'reason', 'http_status', 'observed_page_sha256') if k in row}
+    return None
+
+
+def finding_is_possible(finding, checked_at):
+    if finding.keys() - {'status', 'checked_at', 'reason', 'http_status', 'observed_page_sha256'}:
+        return False
+    if instant(finding['checked_at']) > instant(checked_at):
+        return False
+    # The finding may predate the current baseline and notices, so allow either reading.
+    kinds = evidence_kinds(finding, None, frozenset(('observed_page_sha256',)))
+    return finding['status'] in ADVERSE and any(
+        finding['status'] == classify(kind, notices) for kind in kinds for notices in ((), ('changed',)))
+
+
+def row_is_possible(row, prior, notices, checked_at):
+    """True only when the checker itself could have written this row."""
+    status = row['status']
+    if row.keys() - EVIDENCE != ROW_FIELDS | ({'unresolved'} if status == 'contradiction_unresolved' else set()):
+        return False
+    if row['checked_at'] != checked_at or not is_digest(row['review_sha256']) or not isinstance(row['source_url'], str):
+        return False
+    # The review record names its notices and fixes its approved page, so the same review
+    # digest means the same links and page. An older review could have linked any notice.
+    same = row['review_sha256'] == prior['review_sha256']
+    if same and row['source_url'] != prior['source_url']:
+        return False
+    linked = [[notices[u]['status'] for u in prior['dependencies']]] if same else [[], *([n['status']] for n in notices.values())]
+    kinds = evidence_kinds(row, prior['page']['semantic_sha256'] if same else None, PAGE_READ)
+    derived = {classify(kind, statuses) for kind in kinds for statuses in linked}
+    if status == 'unchanged':
+        until, checked = row['valid_until'], day(checked_at)
+        return ('unchanged' in derived and isinstance(until, str) and date.fromisoformat(until).isoformat() == until and
+                checked < date.fromisoformat(until) <= checked + timedelta(days=VALID_DAYS))
+    if row['valid_until'] is not None:
+        return False
+    if status == 'manual_review_due':
+        return 'unchanged' in derived
+    if status == 'contradiction_unresolved':
+        return 'unreachable' in derived and finding_is_possible(row['unresolved'], checked_at)
+    return status in derived
+
+
+def notice_is_possible(entry, approved):
+    kinds = evidence_kinds(entry, approved, frozenset(('page_sha256',)))
+    return entry.keys() - EVIDENCE == {'status'} and entry['status'] in {classify(kind) for kind in kinds}
+
+
+def check_receipt(receipt, baseline):
+    """Refuse any receipt the checker could not have written, whatever baseline it is pinned to."""
+    try:
+        expected = {r['recareaid']: r for r in baseline['records']}
+        rows, notices = receipt['records'], receipt['dependencies']
+        pinned = receipt['baseline_sha256'] == digest(baseline)
+        instant(receipt['checked_at'])
+        possible = (
+            receipt.keys() == RECEIPT_FIELDS and type(receipt['schema_version']) is int and receipt['schema_version'] == 1 and
+            type(receipt['policy_version']) is int and receipt['policy_version'] == 1 and is_digest(receipt['baseline_sha256']) and
+            set(expected) == PILOT and len(rows) == len(PILOT) and {r['recareaid'] for r in rows} == PILOT and
+            all(type(r['recareaid']) is int for r in rows) and
+            (not pinned or notices.keys() == baseline['dependencies'].keys()) and
+            all(notice_is_possible(n, baseline['dependencies'][u]['semantic_sha256'] if pinned else None)
+                for u, n in notices.items()) and
+            all(row_is_possible(r, expected[r['recareaid']], notices, receipt['checked_at']) for r in rows))
+    except (AttributeError, KeyError, TypeError, ValueError) as error:
+        raise ValueError('Invalid or contradictory fee receipt') from error
+    if not possible:
+        raise ValueError('Invalid or contradictory fee receipt: the checker could not have written it for these reviews')
+    return pinned
+
+
+def load_previous(baseline):
+    """Read the last receipt for its adverse findings; it may be pinned to an older baseline."""
+    if not CHECKS.exists():
+        return None
+    previous = json.loads(CHECKS.read_text())
+    check_receipt(previous, baseline)
+    return previous
+
+
+def run_checks(reviews, baseline, getter=fetch, checked_at=None, now=None, previous=None):
+    started = checked_at or stamp()
+    if not instant(baseline['captured_at']) <= instant(started) <= (now or utc_now()):
         raise ValueError('Automated check must follow baseline capture and cannot be in the future')
-    checked = day(checked_at)
-    results, dependencies = [], {}
+    if previous and instant(previous['checked_at']) > instant(started):
+        raise ValueError('Automated check cannot predate the previous receipt')
+    earlier = {r['recareaid']: r for r in previous['records']} if previous else {}
+
+    def attempt(url):
+        try:
+            return getter(url), None
+        except Exception as error:
+            return None, error
+
+    def answer(response):
+        raw, error = response
+        if error is not None:
+            raise error
+        return raw
+
+    answers = {url: attempt(url) for url in baseline['dependencies']}
+    for prior in baseline['records']:
+        if digest(reviews[prior['recareaid']]) == prior['review_sha256']:
+            answers[prior['source_url']] = attempt(prior['source_url'])
+    # Stamp after the last answer, so a run that crosses midnight UTC never dates a finding
+    # before it was seen. Validity still counts from the start.
+    checked_at = checked_at or max(started, stamp())
+    dependencies = {}
     for url, prior in baseline['dependencies'].items():
         try:
-            page = snapshot(getter(url))
-            dependencies[url] = {'status': 'unchanged' if page['semantic_sha256'] == prior['semantic_sha256'] else 'changed',
+            page = snapshot(answer(answers[url]))
+            dependencies[url] = {'status': classify('match' if page['semantic_sha256'] == prior['semantic_sha256'] else 'differs'),
                                  'page_sha256': page['semantic_sha256']}
         except Exception as error:
-            dependencies[url] = {'status': 'unavailable', 'reason': type(error).__name__}
+            dependencies[url] = failure(error)
+    results = []
     for prior in baseline['records']:
         rid = prior['recareaid']
         review = reviews[rid]
+        approved = prior['page']['semantic_sha256']
         row = {'recareaid': rid, 'source_url': review['source_url'], 'review_sha256': digest(review),
                'checked_at': checked_at, 'valid_until': None}
         try:
             if digest(review) != prior['review_sha256'] or review['source_url'] != prior['source_url']:
                 raise ValueError('Maintained evidence changed; new baseline needs review')
-            raw = getter(review['source_url'])
-            current = snapshot(raw)
-            row['observed_page_sha256'] = current['semantic_sha256']
+            raw = answer(answers[review['source_url']])
+            observed = snapshot(raw)['semantic_sha256']
+            if observed != approved:
+                row['observed_page_sha256'] = observed
             page = snapshot(raw, review)
-            row.update(raw_sha256=page['raw_sha256'], page_sha256=page['semantic_sha256'])
-            row['status'] = 'unchanged' if page['semantic_sha256'] == prior['page']['semantic_sha256'] else 'changed'
-            if any(dependencies[u]['status'] != 'unchanged' for u in prior['dependencies']):
-                row['status'] = 'dependency_changed_or_unavailable'
-            cap = date.fromisoformat(review['retrieved_at']) + timedelta(days=MANUAL_DAYS)
-            if checked >= cap:
-                row['status'] = 'manual_review_due'
-            if row['status'] == 'unchanged':
-                row['valid_until'] = min(checked + timedelta(days=VALID_DAYS), cap).isoformat()
+            row.update(observed_page_sha256=observed, raw_sha256=page['raw_sha256'], page_sha256=observed)
+            kind = 'match' if observed == approved else 'differs'
         except Exception as error:
-            row.update(status='unavailable_or_ambiguous', reason=str(error)[:200] if isinstance(error, ValueError) else type(error).__name__)
-            if row.get('observed_page_sha256') and row['observed_page_sha256'] != prior['page']['semantic_sha256']:
-                row['status'] = 'changed'
+            result = failure(error)
+            kind = ('differs' if 'observed_page_sha256' in row else
+                    'outage' if result.pop('status') == 'unreachable' else 'invalid')
+            result.pop('status', None)
+            row.update(result)
+        row['status'] = classify(kind, [dependencies[u]['status'] for u in prior['dependencies']])
+        if row['status'] == 'unreachable':
+            finding = adverse_finding(earlier[rid]) if rid in earlier else None
+            # Only verified unchanged evidence, or a review and baseline made after the
+            # finding, resolves it. A same-day review stays blocked until a clean check.
+            if finding and not (date.fromisoformat(review['retrieved_at']) > day(finding['checked_at']) and
+                                instant(baseline['captured_at']) > instant(finding['checked_at'])):
+                row.update(status='contradiction_unresolved', unresolved=finding)
+        cap = date.fromisoformat(review['retrieved_at']) + timedelta(days=MANUAL_DAYS)
+        if row['status'] == 'unchanged' and day(checked_at) >= cap:
+            row['status'] = 'manual_review_due'
+        if row['status'] == 'unchanged':
+            row['valid_until'] = min(day(started) + timedelta(days=VALID_DAYS), cap).isoformat()
         results.append(row)
     return {'schema_version': 1, 'policy_version': 1, 'checked_at': checked_at,
             'baseline_sha256': digest(baseline), 'records': results, 'dependencies': dependencies}
@@ -228,45 +424,36 @@ def load_checks(now=None):
         return None
     baseline = json.loads(BASELINES.read_text())
     checks = json.loads(CHECKS.read_text())
-    expected = {r['recareaid']: r for r in baseline['records']}
-    if (baseline.get('schema_version') != 1 or set(expected) != PILOT or checks.get('schema_version') != 1 or
-            checks.get('policy_version') != 1 or checks.get('baseline_sha256') != digest(baseline) or
-            len(checks.get('records', [])) != len(PILOT) or
-            {r['recareaid'] for r in checks['records']} != PILOT):
+    if baseline.get('schema_version') != 1 or not check_receipt(checks, baseline):
         raise ValueError('Invalid fee recheck receipt or baseline pin')
-    checked = day(checks['checked_at'])
     if not instant(baseline['captured_at']) <= instant(checks['checked_at']) <= (now or utc_now()):
         raise ValueError('Fee receipt predates its approved baseline or is in the future')
     for page in [r['page'] for r in baseline['records']] + list(baseline['dependencies'].values()):
         if page['semantic_sha256'] != digest({k: page[k] for k in ('title', 'text', 'links')}):
             raise ValueError('Baseline snapshot content does not match its semantic hash')
-    for row in checks['records']:
-        prior = expected[row['recareaid']]
-        if row['checked_at'] != checks['checked_at'] or row['source_url'] != prior['source_url'] or row['review_sha256'] != prior['review_sha256']:
-            raise ValueError('Fee receipt changed its approved evidence identity')
-        if row['status'] == 'unchanged':
-            valid_until = date.fromisoformat(row['valid_until'])
-            if (row.get('page_sha256') != prior['page']['semantic_sha256'] or
-                    not checked < valid_until <= checked + timedelta(days=VALID_DAYS) or
-                    any(checks['dependencies'].get(u, {}).get('status') != 'unchanged' or
-                        checks['dependencies'][u].get('page_sha256') != baseline['dependencies'][u]['semantic_sha256']
-                        for u in prior['dependencies'])):
-                raise ValueError('Unchanged receipt does not prove the approved snapshot and window')
-        elif row['status'] not in ('changed', 'dependency_changed_or_unavailable', 'manual_review_due', 'unavailable_or_ambiguous') or row['valid_until'] is not None:
-            raise ValueError('Invalid failed fee recheck state')
+    # A pinned receipt must describe the current review of every record.
+    approved = {r['recareaid']: r['review_sha256'] for r in baseline['records']}
+    if any(r['review_sha256'] != approved[r['recareaid']] for r in checks['records']):
+        raise ValueError('Fee receipt changed its approved evidence identity')
     return {r['recareaid']: r for r in checks['records']}
 
 
 def validation(review, imported_on):
-    """None: normal manual window; False: blocked; True: automated window valid."""
+    """None: normal manual window; False: blocked; True: automated window valid.
+
+    An unreachable page neither renews nor contradicts the evidence, so only the
+    dated human review and its own review_after deadline apply.
+    """
     checks = load_checks()
     rid = review['recareaid']
     if checks is None or rid not in checks:
         return None
     row = checks[rid]
-    if (row['status'] != 'unchanged' or row['review_sha256'] != digest(review) or
+    if (row['status'] not in ('unchanged', 'unreachable') or row['review_sha256'] != digest(review) or
             not date.fromisoformat(review['retrieved_at']) <= day(row['checked_at']) <= imported_on):
         return False
+    if row['status'] == 'unreachable':
+        return None
     return imported_on < min(date.fromisoformat(row['valid_until']),
                              date.fromisoformat(review['retrieved_at']) + timedelta(days=MANUAL_DAYS))
 
@@ -318,7 +505,7 @@ def main(argv=None):
         print('Proposed baseline captured. Review snapshots before merging; no observation dates changed.')
         return
     baseline = json.loads(BASELINES.read_text())
-    results = run_checks(reviews, baseline, paced_fetch)
+    results = run_checks(reviews, baseline, paced_fetch, previous=load_previous(baseline))
     write(output, results)
     problems = [r for r in results['records'] if r['status'] != 'unchanged']
     print(f"USFS fee page check: {len(results['records']) - len(problems)} unchanged; {len(problems)} require review")
