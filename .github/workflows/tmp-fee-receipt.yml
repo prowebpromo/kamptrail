@@ -1,0 +1,24 @@
+name: Temporary USFS fee receipt
+on:
+  push:
+    branches: [claude/project-thread-zkxjmt]
+    paths: [.github/workflows/tmp-fee-receipt.yml]
+permissions:
+  contents: write
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - run: python scripts/recheck_usfs_fee_pages.py
+      - run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data/sources/usfs-fee-checks.json
+          git commit -m 'Record automated USFS fee page receipt'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
