@@ -72,12 +72,7 @@ jobs:
       fail-fast: false
       matrix:
         change: [D]
-        part: [npm, python, continuity-build, browser-1, browser-2, browser-3, browser-4]
-        exclude:
-          - {change: D, part: browser-1}
-          - {change: D, part: browser-2}
-          - {change: D, part: browser-3}
-          - {change: D, part: browser-4}
+        part: [continuity-build]
     env:
       CHROMIUM_PATH: /usr/bin/google-chrome
       PART: ${{ matrix.part }}
@@ -112,7 +107,7 @@ jobs:
               git show HEAD:data/campsites/search-index.json > "$RUNNER_TEMP/a.json"
               git show HEAD:data/campsites/withdrawn.json > "$RUNNER_TEMP/b.json"
               node scripts/check-id-continuity.js "$RUNNER_TEMP/a.json" data/campsites/search-index.json data/campsites/withdrawn.json "$RUNNER_TEMP/b.json"
-              npm run build:search && npm run build ;;
+              "${clock[@]}" bash -c "npm run build:search && npm run build" ;;
             browser-*)
               npm run build:search
               npx playwright test --list --reporter=json > browser-list.json
