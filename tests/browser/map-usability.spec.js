@@ -718,3 +718,122 @@ for(const [width,lang] of [[320,'en'],[320,'fr'],[320,'es'],[390,'en']])test(`a 
   await tool.tap();const zoom=(await state()).zoom;await page.locator('#map .leaflet-control-zoom-in').press('Enter');await expect.poll(async()=>(await state()).zoom).toBe(zoom+1);
   await context.close();
 });
+
+// Release 2.67.0: beta tester feedback. Campgrounds that share a name, and saved stops on the map.
+const wyoming={lat:44.3,lng:-106.9,zoom:9};
+const siteChoices=page=>page.locator('#search-results').getByRole('button',{name:/ · Campsite/});
+test('2.67.0: campsite matches that share a name each show their state and nearest city',async({page})=>{
+  await ready(page,wyoming);
+  const box=page.locator('#destination');
+  await box.fill('south fork campground');await box.press('Enter');
+  const choices=siteChoices(page);
+  await expect(choices.first()).toBeVisible({timeout:40000});
+  const labels=await choices.allInnerTexts();
+  expect(labels.length).toBeGreaterThan(3);
+  // Every row says where it is. A row outside every state boundary would name only its nearest city.
+  for(const label of labels)expect(label).toMatch(/ · Campsite · (?:[A-Z]{2}, )?\d+ mi from .+/);
+  // The listing named exactly as typed comes before names that only contain it.
+  expect(labels[0]).toMatch(/^South Fork Campground · Campsite · /);
+  expect(new Set(labels.map(label=>label.match(/ · Campsite · ([A-Z]{2}), /)?.[1]).filter(Boolean)).size).toBeGreaterThan(3);
+  const hint=page.locator('#search-results .kt-search-hint');
+  await expect(hint).toContainText(/Showing 8 of \d+ campsite names\./);
+  await expect(hint).toContainText('Add a state to narrow campsite names');
+  // The states shown are the ones the published state file gives, not the listing's state files.
+  const agrees=await page.evaluate(async labels=>{
+    const [index,states,places]=await Promise.all([KampTrailData.loadSearchIndex(),fetch('data/campsites/site-states.json').then(r=>r.json()),fetch('data/places-us.json').then(r=>r.json())]);
+    const resolve=DataQuality.siteStateResolver(states,places.places);
+    const want=index.sites.filter(s=>s.name==='South Fork Campground').map(s=>{const w=resolve(s.id,s.lat,s.lng);return w.state+', '+Math.max(1,Math.round(w.near.miles))+' mi from '+w.near.place.name;});
+    return labels.filter(l=>l.startsWith('South Fork Campground · ')).every(l=>want.some(w=>l.endsWith(' · '+w)||l.includes(' · '+w+', ')));
+  },labels);
+  expect(agrees).toBe(true);
+});
+
+test('2.67.0: a campground name with a state lists it while typing and opens it on Search',async({page})=>{
+  await ready(page,{lat:42.65,lng:-73.75,zoom:8});
+  const box=page.locator('#destination');
+  // Wyoming is not loaded in an Albany view. The name with a state loads the national name list without a press.
+  await box.fill('south fork campground, wy');
+  const choices=siteChoices(page);
+  await expect(choices.first()).toBeVisible({timeout:40000});
+  for(const label of await choices.allInnerTexts())expect(label).toMatch(/South Fork.* · Campsite · WY, \d+ mi from /);
+  for(const query of ['south fork campground, wy','South Fork Campground, Wyoming','south fork campground wy']){
+    await box.fill(query);await box.press('Enter');
+    await expect(page.locator('#toast')).toContainText(/Opened South Fork Campground · Campsite · WY, \d+ mi from /,{timeout:40000});
+    const popup=page.locator('.kt-site-popup');
+    await expect(popup).toBeVisible({timeout:40000});
+    await expect(popup.locator('h2,h3,strong').first()).toContainText('South Fork Campground');
+    const where=await page.evaluate(()=>{const id=document.querySelector('.kt-site-popup').dataset.ktPlaceId,site=KampTrailData.getCampsiteById(id);return site.geometry.coordinates;});
+    // Inside Wyoming's box, well away from every border.
+    expect(where[0]).toBeGreaterThan(-110);expect(where[0]).toBeLessThan(-105);expect(where[1]).toBeGreaterThan(42);expect(where[1]).toBeLessThan(44.9);
+    await page.evaluate(()=>document.querySelector('#map .leaflet-popup-close-button')?.click());
+  }
+  // A city with its state still opens the city, and loads no campsite it did not ask for.
+  await box.fill('Albany, NY');await box.press('Enter');
+  await expect(page.locator('#toast')).toContainText('Opened Albany, NY · City');
+});
+
+test('2.67.0: without the state file, results name the nearest city with its own state and a state search still narrows',async({page})=>{
+  await page.route('**/data/campsites/site-states.json',route=>route.fulfill({status:404,body:''}));
+  await ready(page,wyoming);
+  const box=page.locator('#destination');
+  await box.fill('south fork campground, wy');await box.press('Enter');
+  await expect(page.locator('#toast')).toContainText(/Opened South Fork Campground · Campsite · \d+ mi from .+, WY/,{timeout:40000});
+  await box.fill('south fork campground');await box.press('Enter');
+  const choices=siteChoices(page);
+  await expect(choices.first()).toBeVisible({timeout:40000});
+  // No state is claimed for the listing itself.
+  for(const label of await choices.allInnerTexts())expect(label).toMatch(/ · Campsite · \d+ mi from .+, [A-Z]{2}$/);
+});
+
+test('2.67.0: a state file for another catalogue is not used',async({page})=>{
+  await page.route('**/data/campsites/site-states.json',route=>route.fulfill({json:{version:1,catalogue:'0'.repeat(64),exceptions:{TX:['osm:node:4988753123']}}}));
+  await ready(page,wyoming);
+  const box=page.locator('#destination');
+  await box.fill('south fork campground');await box.press('Enter');
+  const choices=siteChoices(page);
+  await expect(choices.first()).toBeVisible({timeout:40000});
+  for(const label of await choices.allInnerTexts()){expect(label).not.toContain('· TX,');expect(label).toMatch(/ · Campsite · \d+ mi from .+, [A-Z]{2}$/);}
+});
+
+test('2.67.0: a saved stop keeps a heart on the map at every zoom, after reload, and opens from the heart',async({page})=>{
+  await ready(page,wyoming);
+  const box=page.locator('#destination');
+  await box.fill('south fork campground, wy');await box.press('Enter');
+  const popup=page.locator('.kt-site-popup');
+  await expect(popup).toBeVisible({timeout:40000});
+  const hearts=page.locator('#map .kt-saved-heart');
+  await expect(hearts).toHaveCount(0);
+  const save=popup.locator('[data-kt-action="trip"]');
+  await expect(save).toHaveText('Save stop');
+  await save.click();
+  await expect(page.locator('#kt-trip-drawer .kt-saved-note')).toContainText('Each saved stop shows as a heart on the map.');
+  await page.locator('#kt-trip-close').click();
+  await expect(hearts).toHaveCount(1);
+  await expect(hearts).toHaveAttribute('title','Saved stop: South Fork Campground');
+  // The open popup now says the listing is saved.
+  await expect(save).toHaveText('Saved');
+  await expect(save).toHaveAttribute('aria-label','Saved. Open saved stops');
+  // The heart sits beside the listing's own marker and does not cover its center.
+  await page.evaluate(()=>document.querySelector('#map .leaflet-popup-close-button')?.click());
+  const covered=await page.evaluate(()=>{const dot=[...document.querySelectorAll('#map .custom-marker')].find(node=>node.title==='South Fork Campground');if(!dot)return 'no marker';const box=dot.getBoundingClientRect(),top=document.elementFromPoint(box.left+box.width/2,box.top+box.height/2);return top?.closest('.custom-marker')===dot?'clear':'covered by '+(top?.className||top?.tagName);});
+  expect(covered).toBe('clear');
+  // Zoomed far out, where listings are grouped, the heart is still there.
+  await page.locator('#map .leaflet-control-zoom-out').click();await page.locator('#map .leaflet-control-zoom-out').click();await page.locator('#map .leaflet-control-zoom-out').click();
+  await expect(hearts).toHaveCount(1);await expect(hearts).toBeVisible();
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>window.KampTrailTrip&&document.querySelector('#map .kt-saved-heart'));
+  await expect(hearts).toHaveCount(1);
+  // Selecting the heart opens the saved listing, by mouse and by keyboard.
+  await hearts.click();
+  await expect(popup).toBeVisible({timeout:40000});
+  await expect(popup.locator('[data-kt-action="trip"]')).toHaveText('Saved');
+  await page.evaluate(()=>document.querySelector('#map .leaflet-popup-close-button')?.click());
+  await expect(popup).toHaveCount(0);
+  await hearts.focus();await page.keyboard.press('Enter');
+  await expect(popup).toBeVisible({timeout:40000});
+  // Removing the stop removes the heart and resets the popup button.
+  await page.locator('#trip').click();
+  page.once('dialog',dialog=>dialog.accept());
+  await page.locator('#kt-trip-clear').click();
+  await expect(hearts).toHaveCount(0);
+});

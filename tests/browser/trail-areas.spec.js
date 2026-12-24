@@ -391,6 +391,47 @@ test('trailhead marker and chooser center the radius on a listed point and route
   await expect(panel.locator('.kt-trail-area-trails h3')).toContainText('searched area');
 });
 
+test('2.67.0: a listed trailhead can be saved as a stop, shows a heart, and reopens with its agency and no campsite wording', async ({page, context}) => {
+  const head = (id, name, lng, lat) => ({type:'Feature', properties:{OBJECTID:id, FET_NAME:name, FET_SUBTYPE:'Trail Head'},
+    geometry:{type:'Point', coordinates:[lng, lat]}});
+  await page.route('https://gis.blm.gov/**', route => route.fulfill({json:{features:[head(8, 'Ridge West', -119.590, 37.710)]}}));
+  await page.route('https://apps.fs.usda.gov/**', route => route.fulfill({json:{features:[]}}));
+  const {toggle} = await openFixture(page, context);
+  await toggleLayer(page, toggle, false);
+  const marker = page.locator('#map .kt-trailhead-icon[title="Trailhead: Ridge West"]');
+  await marker.click();
+  const popup = page.locator('.kt-trail-area-popup');
+  await expect(popup.getByRole('button', {name:'Find camps here'})).toBeVisible();
+  await popup.getByRole('button', {name:'Save trailhead'}).click();
+  const drawer = page.locator('#kt-trip-drawer');
+  await expect(drawer.locator('.kt-saved-stop h3')).toHaveText('1. Trailhead: Ridge West');
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('kt_trip')));
+  expect(stored).toHaveLength(1);
+  expect(stored[0].id).toBe('spot:37.71000,-119.59000');
+  expect(stored[0].feature.geometry.coordinates).toEqual([-119.59, 37.71]);
+  expect(stored[0].feature.properties).toMatchObject({type:'spot', trailhead:true, trailhead_name:'Ridge West', trailhead_agency:'BLM', fee_status:'unknown'});
+  // Saving it twice keeps one stop.
+  await page.locator('#kt-trip-close').click();
+  await marker.click();
+  await popup.getByRole('button', {name:'Save trailhead'}).click();
+  await expect(drawer.locator('.kt-saved-stop')).toHaveCount(1);
+  // The saved file formats accept it unchanged.
+  const formats = await page.evaluate(() => ({backup:KampTrailTrip.parseBackup(KampTrailTrip.buildBackup()).length, gpx:KampTrailTrip.toGPX().includes('Trailhead: Ridge West')}));
+  expect(formats).toEqual({backup:1, gpx:true});
+  await page.locator('#kt-trip-close').click();
+  const heart = page.locator('#map .kt-saved-heart');
+  await expect(heart).toHaveCount(1);
+  await expect(heart).toHaveAttribute('title', 'Saved trailhead: Ridge West');
+  // The TH marker stays selectable under the heart badge.
+  await marker.click();
+  await expect(popup.getByRole('button', {name:'Find camps here'})).toBeVisible();
+  await page.evaluate(() => document.querySelector('#map .leaflet-popup-close-button')?.click());
+  await heart.click();
+  const saved = page.locator('#map .leaflet-popup-content').filter({hasText:'Trailhead: Ridge West'});
+  await expect(saved).toContainText('Saved trailhead, listed by BLM. Confirm parking, access and closures with the land manager.');
+  await expect(saved).not.toContainText('campsite access');
+});
+
 test('an unavailable trailhead source does not turn a partial search into a claim of no trailheads', async ({page, context}) => {
   await page.route('https://gis.blm.gov/**', route => route.fulfill({json:{features:[]}}));
   const {toggle} = await openFixture(page, context);

@@ -1,7 +1,20 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.66.8', messages:{
+  global.KampTrailI18nFr = {version:'2.67.0', messages:{
+  "{state}, {miles} mi from {city}": "{state}, à {miles} mi de {city}",
+  "{state}, {miles} mi from {city}, {cityState}": "{state}, à {miles} mi de {city}, {cityState}",
+  "{miles} mi from {city}, {cityState}": "à {miles} mi de {city}, {cityState}",
+  "Add a state to narrow campsite names, for example: South Fork Campground, WY. Miles are straight-line to the nearest city of 5,000 or more people.": "Ajoutez un État pour préciser les noms de campings, par exemple : South Fork Campground, WY. Les miles sont à vol d’oiseau jusqu’à la ville la plus proche de 5 000 habitants ou plus.",
+  "Saved stop: {name}": "Arrêt enregistré : {name}",
+  "Saved trailhead: {name}": "Départ de sentier enregistré : {name}",
+  "Save trailhead": "Enregistrer le départ de sentier",
+  "Saved trailhead, listed by {agency}. Confirm parking, access and closures with the land manager.": "Départ de sentier enregistré, répertorié par {agency}. Confirmez le stationnement, l’accès et les fermetures auprès du gestionnaire du site.",
+  "Saved on this device. Each saved stop shows as a heart on the map. Confirm current access before traveling.": "Enregistré sur cet appareil. Chaque arrêt enregistré apparaît sous forme de cœur sur la carte. Confirmez l’accès actuel avant de partir.",
+  "No saved stops yet. Save a campsite from its listing or map popup, save a trailhead from its TH marker, long-press the map to save any spot, or import a GPX file.": "Aucun arrêt enregistré pour le moment. Enregistrez un site de camping depuis sa fiche ou la fenêtre de la carte, enregistrez un départ de sentier depuis son repère TH, appuyez longuement sur la carte pour enregistrer un endroit, ou importez un fichier GPX.",
+  "Showing {shown} of {total} campsite names.": "{shown} noms de campings affichés sur {total}.",
+  "Tell same-named campgrounds apart, see saved stops on the map, save trailheads": "Distinguez les campings du même nom, voyez vos arrêts enregistrés sur la carte, enregistrez des départs de sentier",
+  "Campsite names in search now show the state and the straight-line miles to the nearest city of 5,000 or more people, so campgrounds that share a name can be told apart. Add a state to a name to narrow it, for example: South Fork Campground, WY. Each saved stop now shows as a heart on the map at every zoom. Select the heart to reopen the stop. A trailhead listed by the Forest Service or BLM can be saved as a stop from its TH marker in Trail-first discovery. A saved trailhead is a map point with the agency's name for it. Confirm parking, access and closures with the land manager.": "Les noms de campings dans la recherche indiquent désormais l’État et la distance à vol d’oiseau, en miles, jusqu’à la ville la plus proche de 5 000 habitants ou plus, pour distinguer les campings qui portent le même nom. Ajoutez un État au nom pour préciser, par exemple : South Fork Campground, WY. Chaque arrêt enregistré apparaît désormais sous forme de cœur sur la carte, à tous les niveaux de zoom. Sélectionnez le cœur pour rouvrir l’arrêt. Un départ de sentier répertorié par le Service des forêts ou le BLM peut être enregistré comme arrêt depuis son repère TH dans la recherche par sentier. Un départ de sentier enregistré est un point sur la carte portant le nom que lui donne l’organisme. Confirmez le stationnement, l’accès et les fermetures auprès du gestionnaire du site.",
   "Trip date": "Date du voyage",
   "Today": "Aujourd’hui",
   "Calendar for {zone}. Check availability and road conditions before traveling.": "Calendrier de la zone {zone}. Vérifiez les disponibilités et l’état des routes avant de partir.",

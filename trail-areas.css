@@ -102,3 +102,6 @@
 .kt-trail-area-drive-credit:empty, .kt-trail-area-drive-status:empty { display: none; }
 .kt-trail-area-drive-credit a { color: inherit; }
 .kt-trail-area-shown { margin: 5px 0 0; font-size: 12px; }
+
+/* 2.67.0: save a listed trailhead as a stop. */
+.kt-head-save { display: block; margin-top: 6px; background: #fff; color: #205138; border: 1px solid #205138; border-radius: 5px; min-height: 40px; padding: 6px 9px; cursor: pointer; font: inherit; }

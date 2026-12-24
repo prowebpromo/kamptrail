@@ -1619,6 +1619,56 @@
     const runFailed = !!h.run && !c.fresh && (c.failed || 0) > 0;
     return {degraded: runFailed || rows.some(r => r.status === 'failing' || r.status === 'stale'), runFailed, lastRun: h.run ? day(h.run.started) : null, runCounts: c, rows, issues};
   }
-  global.DataQuality={IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.66.8',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+
+  // 2.67.0: which state a listing is in, and its nearest listed city, for search results.
+  // A listing's state files are download boxes, so a listing near a border sits in two or three of them and
+  // the file a record came from is not its state. The build reads the state from Census boundaries and
+  // publishes only the listings whose state differs from their nearest city's state (site-states.json).
+  // The browser repeats the nearest-city step and applies those exceptions, so the two always agree.
+  // The comparison uses only + - * /, which every engine computes identically. Math.cos is not required to.
+  function nearestPlace(places, lat, lng) {
+    if (!Array.isArray(places) || !validNumber(lat) || !validNumber(lng)) return null;
+    const x = lat * 0.017453292519943295, x2 = x * x, c = 1 - x2 / 2 + x2 * x2 / 24 - x2 * x2 * x2 / 720;
+    let best = null, least = Infinity;
+    for (const p of places) {
+      const dy = p.lat - lat, dx = (p.lng - lng) * c, d = dy * dy + dx * dx;
+      if (d < least) { least = d; best = p; }
+    }
+    if (!best) return null;
+    return {place: best, miles: identityMeters({lat, lng}, {lat: best.lat, lng: best.lng}) / 1609.344};
+  }
+  const SITE_STATE_KEY = /^(?:[A-Z]{2}|outside)$/;
+  function validSiteStates(data) {
+    return !!data && data.version === 1 && typeof data.catalogue === 'string' && /^[0-9a-f]{64}$/.test(data.catalogue)
+      && !!data.exceptions && typeof data.exceptions === 'object' && !Array.isArray(data.exceptions)
+      && Object.entries(data.exceptions).every(([key, ids]) => SITE_STATE_KEY.test(key) && Array.isArray(ids) && ids.every(id => typeof id === 'string' && id));
+  }
+  // Returns a function: (id, lat, lng) => {state, near}. state is a two-letter code, '' for a listing outside
+  // every state boundary, or null when the published exceptions are unavailable. near is nearestPlace's answer.
+  function siteStateResolver(data, places) {
+    const known = validSiteStates(data), byId = new Map();
+    if (known) for (const [key, ids] of Object.entries(data.exceptions)) for (const id of ids) byId.set(id, key === 'outside' ? '' : key);
+    return (id, lat, lng) => {
+      const near = nearestPlace(places, lat, lng), key = String(id);
+      return {near, state: !known ? null : byId.has(key) ? byId.get(key) : near ? near.place.state : null};
+    };
+  }
+  // "south fork campground, wy" asks for a name in one state. A comma always marks the state. Without a comma,
+  // a full state name at the end counts, and a two-letter code counts only after two or more other words,
+  // because "or", "in", "me" and "ok" are also words in campground names.
+  function stateQualifier(query, stateNames, normalize) {
+    const names = Object.entries(stateNames).map(([code, name]) => [code, normalize(name)]);
+    const find = (text, codes) => { const key = normalize(text); if (!key) return null; const hit = names.find(([code, name]) => name === key || (codes && code.toLowerCase() === key)); return hit ? hit[0] : null; };
+    const comma = String(query).lastIndexOf(',');
+    if (comma > 0) { const state = find(String(query).slice(comma + 1), true), name = normalize(String(query).slice(0, comma)); return state && name ? {name, state} : null; }
+    const words = normalize(query).split(' ').filter(Boolean);
+    for (const take of [3, 2, 1]) {
+      if (words.length <= take) continue;
+      const state = find(words.slice(-take).join(' '), take === 1 && words.length >= 3);
+      if (state) return {name: words.slice(0, -take).join(' '), state};
+    }
+    return null;
+  }
+  global.DataQuality={nearestPlace,validSiteStates,siteStateResolver,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.67.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

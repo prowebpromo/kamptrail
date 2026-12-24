@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  const st = {revision:0,topologyKey:'',drive:null,driveKey:'',driveBusy:false,map:null,open:false,stops:[],el:null,previousFocus:null,savedMarker:null,recoveryStates:new Set(),storageAvailable:true,routeLayer:null,gpxLayer:null,showRoute:false};
+  const st = {revision:0,topologyKey:'',drive:null,driveKey:'',driveBusy:false,map:null,open:false,stops:[],el:null,previousFocus:null,savedMarker:null,savedLayer:null,savedKey:null,recoveryStates:new Set(),storageAvailable:true,routeLayer:null,gpxLayer:null,showRoute:false};
   const valid = site => site?.geometry?.type === 'Point' && Array.isArray(site.geometry.coordinates)
     && site.geometry.coordinates.length >= 2 && site.geometry.coordinates.slice(0,2).every(Number.isFinite)
     && Math.abs(site.geometry.coordinates[0]) <= 180 && Math.abs(site.geometry.coordinates[1]) <= 90
@@ -179,13 +179,45 @@
         popup.append(policy);
       }
       const title=document.createElement('strong');title.textContent=nameOf(site);
-      const note=document.createElement('p');note.textContent=stop.note ? stop.note : (site.properties.type==='service'?t("Saved service location. Confirm current access and opening with the operator."):t("Saved location. Confirm current campsite access with the operator."));
+      const note=document.createElement('p');note.textContent=stop.note ? stop.note : isTrailhead(site)?t("Saved trailhead, listed by {agency}. Confirm parking, access and closures with the land manager.",{agency:String(site.properties.trailhead_agency||t("the land manager"))}) : (site.properties.type==='service'?t("Saved service location. Confirm current access and opening with the operator."):t("Saved location. Confirm current campsite access with the operator."));
       const evidence=document.createElement('p');if(site.properties.type==='service')evidence.textContent=typeof site.properties.service_evidence==='string'?site.properties.service_evidence.slice(0,4000):t("Dated service evidence unavailable. Opening, RV access and overnight permission are unverified.");
       const link=document.createElement('a');link.href=directions(site);link.target='_blank';link.rel='noopener noreferrer';link.textContent=routingLabel(site,t("Directions in Google Maps"));
       popup.append(title,note);
       if(routing(site).access){const words=document.createElement('p');words.className='kt-access-restriction';words.textContent=routing(site).access.text?t("Access, in BLM’s words:")+' “'+routing(site).access.text+'”':routing(site).kind==='map_point'?t("BLM describes arrival by river or on foot. Open the listing for BLM’s wording."):t("BLM names four-wheel drive for this site. Open the listing for BLM’s wording.");popup.append(words);}
 if(site.properties.type==='service')popup.append(evidence);if(typeof site.properties.rest_area_evidence==='string'){const rest=document.createElement('p');rest.textContent=t("Saved dated source context, not a current permission decision: ")+site.properties.rest_area_evidence.slice(0,4000);popup.append(rest);if(window.KampTrailRestAreas?.detail(site.properties.rest_area_source_url)){const source=document.createElement('a');source.href=site.properties.rest_area_source_url;source.target='_blank';source.rel='noopener noreferrer';source.textContent=t("TxDOT source");popup.append(source);}}popup.append(link,button(t("Overnight permission"),()=>window.KampTrailPermissions?.open({kind:site.properties.type==='service'?'service':['spot','imported'].includes(site.properties.type)||String(site.properties.id||stop.id).startsWith('gpx:')?'spot':'campsite',id:String(site.properties.id||stop.id),name:nameOf(site),coordinates:[lng,lat]})));
       st.savedMarker=L.marker([lat,lng],{title:nameOf(site)}).addTo(st.map).bindPopup(popup).openPopup();
+    }
+  }
+  // 2.67.0: every saved stop keeps a heart on the map, at every zoom and whether or not its region or the
+  // current filters show the listing. Selecting the heart opens the stop, the same as "View on map".
+  // The heart sits up and to the right of the point, and only the heart shape itself takes clicks, so the
+  // listing's own marker (or a trailhead's TH marker) stays visible and selectable.
+  const HEART='<svg viewBox="0 0 28 26" width="28" height="26" aria-hidden="true" focusable="false"><path d="M14 23.6 3.9 13.9C1 11.1 1 6.6 3.8 3.9c2.8-2.6 7.2-2.5 9.9.3l.3.3.3-.3c2.7-2.8 7.1-2.9 9.9-.3 2.8 2.7 2.8 7.2-.1 10z" fill="#d81b60" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+  const isTrailhead=site=>site?.properties?.trailhead===true;
+  function drawSaved() {
+    if(!st.map||!window.L?.layerGroup)return;
+    const rows=st.stops.map(stop=>{const site=getSite(stop);return valid(site)?{stop,site}:null;}).filter(Boolean);
+    const key=JSON.stringify(rows.map(({stop,site})=>[stop.id,site.geometry.coordinates.slice(0,2),nameOf(site)]));
+    if(key===st.savedKey&&st.savedLayer)return;
+    st.savedKey=key;
+    if(!st.savedLayer)st.savedLayer=L.layerGroup().addTo(st.map);
+    st.savedLayer.clearLayers();
+    for(const {stop,site} of rows){
+      const label=t(isTrailhead(site)?"Saved trailhead: {name}":"Saved stop: {name}",{name:isTrailhead(site)?String(site.properties.trailhead_name||nameOf(site)):nameOf(site)});
+      const marker=L.marker(latLng(site),{icon:L.divIcon({className:'kt-saved-heart',html:HEART,iconSize:[28,26],iconAnchor:[-2,27]}),title:label,alt:label,keyboard:true,zIndexOffset:700});
+      marker.on('click',()=>viewStop(stop));
+      marker.addTo(st.savedLayer);
+      // Leaflet opens a bound popup on Enter. This marker has none, so the keys are handled here.
+      marker.getElement?.()?.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();viewStop(stop);}});
+    }
+  }
+  // An open listing popup says whether its listing is already saved, like the listing cards do.
+  function syncSaveButtons() {
+    if(typeof document==='undefined')return;
+    for(const node of document.querySelectorAll('.leaflet-popup [data-kt-action="trip"][data-siteid]')){
+      const site=window.KampTrailData?.getCampsiteById?.(node.dataset.siteid),saved=valid(site)&&st.stops.some(stop=>sameListing(stop,site));
+      node.textContent=saved?t("Saved"):t("Save stop");node.classList.toggle('kt-saved-stop',saved);
+      if(saved)node.setAttribute('aria-label',t("Saved. Open saved stops"));else node.removeAttribute('aria-label');
     }
   }
   const ROUTE_CREDIT='Routes: <a href="https://routing.openstreetmap.de/about.html">OSRM / FOSSGIS</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap">fix the map</a>';
@@ -309,11 +341,12 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
   }
   function render() {
     resolveSavedListings();
+    drawSaved();syncSaveButtons();
     if(!st.el)return;
     // Only an exact repeat of a saved id is collapsed. Different saved ids are kept as saved.
     const seen=new Set();st.stops=st.stops.filter(stop=>{getSite(stop);if(seen.has(stop.id))return false;seen.add(stop.id);return true;});
     const badge=document.getElementById('trip-count');if(badge)badge.textContent=`(${st.stops.length})`;
-    st.el.querySelector('.kt-saved-note').textContent=st.storageAvailable?t("Saved on this device. Confirm current access before traveling."):t("Browser storage is unavailable. Changes are available only while this page stays open.");
+    st.el.querySelector('.kt-saved-note').textContent=st.storageAvailable?t("Saved on this device. Each saved stop shows as a heart on the map. Confirm current access before traveling."):t("Browser storage is unavailable. Changes are available only while this page stays open.");
     const list=st.el.querySelector('#kt-trip-list');list.replaceChildren();
     if(st.stops.length)list.setAttribute('role','list');else list.removeAttribute('role');
     st.el.querySelector('#kt-trip-clear').hidden=!st.stops.length;
@@ -327,7 +360,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     const ios=/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
     st.el.querySelector('#kt-trip-ios').hidden=!ios||window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone===true;
     st.el.querySelector('#kt-trip-drive').hidden=st.stops.length<2;st.el.querySelector('#kt-trip-drive-credit').hidden=!currentDrive();
-    if(!st.stops.length) {const empty=document.createElement('p');empty.textContent=t("No saved stops yet. Save a campsite from its listing or map popup, long-press the map to save any spot, or import a GPX file.");list.append(empty);return;}
+    if(!st.stops.length) {const empty=document.createElement('p');empty.textContent=t("No saved stops yet. Save a campsite from its listing or map popup, save a trailhead from its TH marker, long-press the map to save any spot, or import a GPX file.");list.append(empty);return;}
     st.stops.forEach((stop,index)=>{
       const site=getSite(stop),coords=site?.geometry.coordinates;
       const card=document.createElement('div');card.className='kt-saved-stop';card.setAttribute('role','listitem');
@@ -462,7 +495,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','kt-saved-title');d.setAttribute('aria-hidden','true');
     d.innerHTML=`<div class="kt-saved-header"><h2 id="kt-saved-title">${t("Saved stops")}</h2><button type="button" class="btn" id="kt-trip-close" aria-label="${t("Close saved stops")}">${t("Close")}</button></div>
       <p id="kt-trip-notice" class="kt-trip-notice" role="status" aria-live="polite" hidden></p>
-      <p class="kt-saved-note">${t("Saved on this device. Confirm current access before traveling.")}</p>
+      <p class="kt-saved-note">${t("Saved on this device. Each saved stop shows as a heart on the map. Confirm current access before traveling.")}</p>
       <div id="kt-trip-backup" class="kt-backup-prompt" hidden><p>${t("Back up your full trip with Export JSON backup. Browser storage can be cleared or removed. GPX exports locations for other apps.")}</p><button type="button" class="btn" id="kt-trip-backup-export">${t("Export GPX backup")}</button><button type="button" class="btn" id="kt-trip-backup-dismiss">${t("Dismiss backup reminder")}</button></div>
       <p id="kt-trip-ios" class="kt-ios-storage-note">${t("On iPhone or iPad, adding KampTrail to the Home Screen may help retain saved data. Keep a JSON backup too.")}</p>
       <p class="kt-backup-privacy">${t("JSON backups contain your notes, dates and saved locations. Keep them private. Import replaces your saved stops after confirmation.")}</p>
@@ -518,6 +551,10 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
       #kt-trip-drawer label {display:grid;gap:3px;font-size:12px;color:#cfe3d4}
       #kt-trip-drawer input[type=date],#kt-trip-drawer textarea {font:inherit;font-size:13px;background:#f5fff7;color:#10281f;border:1px solid #73947b;border-radius:5px;padding:5px}
       #kt-trip-drawer textarea {width:100%;resize:vertical}
+      .kt-saved-heart {background:none;border:0;pointer-events:none!important}
+      .kt-saved-heart svg {display:block;filter:drop-shadow(0 1px 3px #0009)}
+      .kt-saved-heart path {pointer-events:auto;cursor:pointer}
+      .kt-saved-heart:focus-visible {outline:3px solid #13533b;outline-offset:2px;border-radius:6px}
       #kt-trip-drawer .kt-saved-footer {padding:12px;border-top:1px solid #45624b;display:flex;gap:7px;flex-wrap:wrap}
     `;
     const scroll=document.createElement('div');scroll.className='kt-trip-scroll';
@@ -549,11 +586,12 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     if(codes.length)Promise.resolve(window.KampTrailData?.loadStates?.(codes)).then(()=>{if(captureMissingSnapshots())save();render();drawRoute();}).catch(()=>{});
   }
   window.KampTrailTrip={
-    version:'2.66.8',
+    version:'2.67.0',
     getRevision(){return syncRevision();},
     init(map) {
       if(st.el)return;
       st.map=map;load();if(captureMissingSnapshots())save();st.el=drawer();render();drawRoute();
+      map.on?.('popupopen',()=>setTimeout(syncSaveButtons,0));
       const trigger=document.getElementById('trip');trigger?.setAttribute('aria-expanded','false');trigger?.setAttribute('aria-controls','kt-trip-drawer');
       if(trigger)trigger.onclick=()=>st.open?close():open();
       st.el.querySelector('#kt-trip-close').onclick=close;

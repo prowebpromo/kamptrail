@@ -1,5 +1,18 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.66.8',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.67.0',messages:{
+  "{state}, {miles} mi from {city}": "{state}, a {miles} mi de {city}",
+  "{state}, {miles} mi from {city}, {cityState}": "{state}, a {miles} mi de {city}, {cityState}",
+  "{miles} mi from {city}, {cityState}": "a {miles} mi de {city}, {cityState}",
+  "Add a state to narrow campsite names, for example: South Fork Campground, WY. Miles are straight-line to the nearest city of 5,000 or more people.": "Añade un estado para acotar los nombres de campamentos, por ejemplo: South Fork Campground, WY. Las millas son en línea recta hasta la ciudad más cercana de 5.000 habitantes o más.",
+  "Saved stop: {name}": "Parada guardada: {name}",
+  "Saved trailhead: {name}": "Inicio de sendero guardado: {name}",
+  "Save trailhead": "Guardar inicio de sendero",
+  "Saved trailhead, listed by {agency}. Confirm parking, access and closures with the land manager.": "Inicio de sendero guardado, según {agency}. Confirma el aparcamiento, el acceso y los cierres con el gestor del terreno.",
+  "Saved on this device. Each saved stop shows as a heart on the map. Confirm current access before traveling.": "Guardado en este dispositivo. Cada parada guardada aparece como un corazón en el mapa. Confirma el acceso actual antes de viajar.",
+  "No saved stops yet. Save a campsite from its listing or map popup, save a trailhead from its TH marker, long-press the map to save any spot, or import a GPX file.": "Aún no hay paradas guardadas. Guarda un lugar desde la lista o su ventana del mapa, guarda un inicio de sendero desde su marcador TH, mantén pulsado un punto del mapa o importa un archivo GPX.",
+  "Showing {shown} of {total} campsite names.": "Se muestran {shown} de {total} nombres de campamentos.",
+  "Tell same-named campgrounds apart, see saved stops on the map, save trailheads": "Distingue campamentos con el mismo nombre, ve las paradas guardadas en el mapa y guarda inicios de sendero",
+  "Campsite names in search now show the state and the straight-line miles to the nearest city of 5,000 or more people, so campgrounds that share a name can be told apart. Add a state to a name to narrow it, for example: South Fork Campground, WY. Each saved stop now shows as a heart on the map at every zoom. Select the heart to reopen the stop. A trailhead listed by the Forest Service or BLM can be saved as a stop from its TH marker in Trail-first discovery. A saved trailhead is a map point with the agency's name for it. Confirm parking, access and closures with the land manager.": "Los nombres de campamentos en la búsqueda muestran ahora el estado y las millas en línea recta hasta la ciudad más cercana de 5.000 habitantes o más, para distinguir campamentos con el mismo nombre. Añade un estado al nombre para acotarlo, por ejemplo: South Fork Campground, WY. Cada parada guardada aparece ahora como un corazón en el mapa en todos los niveles de zoom. Selecciona el corazón para volver a abrir la parada. Un inicio de sendero incluido por el Servicio Forestal o la BLM puede guardarse como parada desde su marcador TH en la búsqueda por senderos. Un inicio de sendero guardado es un punto del mapa con el nombre que le da la agencia. Confirma el aparcamiento, el acceso y los cierres con el gestor del terreno.",
   "Trip date": "Fecha del viaje",
   "Today": "Hoy",
   "Calendar for {zone}. Check availability and road conditions before traveling.": "Calendario de {zone}. Comprueba la disponibilidad y el estado de las carreteras antes de viajar.",
