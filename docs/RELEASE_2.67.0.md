@@ -48,6 +48,7 @@ A listing's state files are download boxes. A listing near a border sits in two 
 7. A state file was trusted before the name list loaded and when the hash could not be computed. It is now trusted only after verification against the catalogue metadata. Four browser tests.
 8. A lone match could open on the strength of a state file alone (Blowout Campground, ridb:238999: in Wyoming's file, in Idaho). An unverified match is never opened for the visitor. Two browser tests on that record.
 10. Popup markup replaced while open could read "Save stop" for a saved listing. The markup is now written with its state and replaced markup is corrected at once.
+A first attempt at finding 10 (head c727c07) asked the trip planner about every marker's popup with a catalogue search each time. That held the page long enough to fail three browser tests in CI (features.spec.js:49, identity.spec.js:63, map-usability.spec.js:309). The check now compares the listing's own ids with a set built once per change, and those tests pass.
 Findings 2, 4, 6, 9 and 11 passed and their code is unchanged, apart from the bounding boxes added to the builder's output.
 The reference-only trailhead option stays out of this release.
 
