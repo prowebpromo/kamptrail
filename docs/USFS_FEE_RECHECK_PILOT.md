@@ -15,7 +15,9 @@ Owner decision, December 24, 2026: keep a reviewed free fee until its review dea
 - **Outage** (`unreachable`): HTTP 403, 429 or 5xx, a timeout or a lost connection, on the campground page or its linked notice. It renews nothing and contradicts nothing. Only the dated review and its own `review_after` deadline apply. The receipt stores the reason and HTTP status.
 - **Adverse finding**: a changed, missing (404/410), redirected or ambiguous page or notice. It blocks the override whatever the other page answered.
 - **An outage never clears an adverse finding.** The checker reads the previous receipt and records `contradiction_unresolved` with the original finding. Only a fully unchanged check of the page and its notices clears it, or a new review dated after the day of the finding with a baseline captured after it. A same-day review stays blocked until a clean check.
-- `load_checks()` rejects an `unreachable` record that lacks a recognized outage reason, lacks a notice entry, or carries anything contradictory.
+- **One receipt rule.** `classify()` decides every status, both when the checker writes a receipt and when `load_checks()` or `load_previous()` reads one. `check_receipt()` refuses any field, or combination of fields and statuses, that the checker could not have written. A refused receipt stops the check instead of being replaced. This catches damaged and partly edited receipts. It cannot detect a complete forgery that swaps in a consistent status and evidence together; repository review covers that.
+- **Dates.** `checked_at` is stamped after the last page answers, so a run that crosses midnight UTC never dates a finding too early. `valid_until` counts from the start of the run.
+- When a reviewed page's baseline changes, its review record must change too. The previous-receipt reader relies on the review digest to know which page and notices a record was checked against.
 
 Findings persist only through a committed receipt. If a weekly refresh fails before its commit step, that run's findings are lost with the rest of its output.
 

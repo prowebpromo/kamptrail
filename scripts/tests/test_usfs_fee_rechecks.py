@@ -1,5 +1,6 @@
 """Evidence renewal is separate from manual observation and fails closed."""
 import copy
+import itertools
 from datetime import date
 import json
 import os
@@ -364,6 +365,226 @@ class RecheckTests(unittest.TestCase):
                         check.load_checks.cache_clear()
                         c.write_text(json.dumps(bad))
                         with self.assertRaises(ValueError): check.load_checks()
+
+    def read_both(self, receipt, baseline=None):
+        """Return which of the two receipt readers accept this receipt."""
+        baseline = baseline or self.baseline
+        with tempfile.TemporaryDirectory() as folder:
+            b, c = Path(folder)/'baseline.json', Path(folder)/'checks.json'
+            b.write_text(json.dumps(baseline)); c.write_text(json.dumps(receipt))
+            accepted = []
+            with patch.object(check, 'BASELINES', b), patch.object(check, 'CHECKS', c):
+                for reader in (check.load_checks, lambda: check.load_previous(baseline)):
+                    check.load_checks.cache_clear()
+                    try:
+                        reader()
+                        accepted.append(True)
+                    except ValueError:
+                        accepted.append(False)
+            return accepted
+
+    def test_only_receipts_the_checker_can_write_are_accepted(self):
+        # The oracle is the checker itself: run it over every kind of answer, record each
+        # field combination it writes, then require every other combination to be refused.
+        notice = self.review['notice_review']['source_url']
+        approved = self.baseline['records'][0]['page']['semantic_sha256']
+        notice_hash = self.baseline['dependencies'][notice]['semantic_sha256']
+        http = lambda code: raises(urllib.error.HTTPError('u', code, 'x', None, None))
+        answers = [lambda u: page(), lambda u: page(extra='<p>Changed</p>'), lambda u: page(fee='$12 per night'),
+                   lambda u: b'<html>' + b'No main region here. ' * 20 + b'</html>', http(403), http(404), raises(TimeoutError())]
+        absent = object()
+
+        def shape(entry, same):
+            return tuple((k, None if k not in entry else
+                          entry[k] == same if k.endswith('sha256') else
+                          check.outage_status(entry[k]) if k == 'http_status' else
+                          entry[k] if entry[k] == 'HTTPError' else entry[k] in check.OUTAGES if k == 'reason' else
+                          entry[k] is not None if k == 'valid_until' else True if k in ('unresolved', 'raw') else entry[k])
+                         for k in ('status', 'observed_page_sha256', 'page_sha256', 'reason', 'http_status', 'valid_until', 'unresolved', 'raw'))
+
+        def signature(receipt):
+            row, note = receipt['records'][0], receipt['dependencies'][notice]
+            present = {k: v for k, v in row.items() if k != 'raw_sha256'}
+            if 'raw_sha256' in row:
+                present['raw'] = 'present'
+            return shape(present, approved), shape(note, notice_hash)
+
+        written, bases = set(), {}
+        with patch.object(check, 'PILOT', frozenset((35347,))):
+            finding = self.run_at('2026-11-01T13:00:00Z', answers[2])
+            for campground, note, previous, when in itertools.product(
+                    answers, answers, (None, finding), ('2026-11-08T13:00:00Z', '2027-04-28T12:00:00Z')):
+                receipt = self.run_at(when, lambda u: (note if '/alerts/' in u else campground)(u), previous)
+                self.assertEqual(self.read_both(receipt), [True, True])
+                written.add(signature(receipt))
+                bases[signature(receipt)] = receipt
+            self.assertEqual({row[0][1] for row, _ in written},
+                             check.ADVERSE | {'unchanged', 'unreachable', 'contradiction_unresolved', 'manual_review_due'})
+            template = self.run_at('2026-11-08T13:00:00Z', answers[0])
+            carried = self.run_at('2026-11-08T13:00:00Z', answers[4], finding)['records'][0]['unresolved']
+            other = '0' * 64
+            reasons = (absent, 'HTTPError', 'TimeoutError', 'Official page identity changed')
+            codes = (absent, 403, 404)
+            notes = []
+            for status, value, reason, code in itertools.product(
+                    ('unchanged', 'changed', 'unreachable', 'unavailable_or_ambiguous', 'dependency_changed_or_unavailable'),
+                    (absent, notice_hash, other), reasons, codes):
+                notes.append({k: v for k, v in dict(status=status, page_sha256=value, reason=reason, http_status=code).items() if v is not absent})
+            rows = []
+            fixed = {k: template['records'][0][k] for k in ('recareaid', 'source_url', 'review_sha256', 'checked_at')}
+            for status, observed, raw, read, reason, code, until, unresolved in itertools.product(
+                    sorted({r[0][1] for r, _ in written}), (absent, approved, other), (absent, other), (absent, approved, other),
+                    reasons, codes, (None, '2026-12-08'), (absent, carried)):
+                rows.append({**fixed, **{k: v for k, v in dict(status=status, observed_page_sha256=observed, raw_sha256=raw,
+                    page_sha256=read, reason=reason, http_status=code, valid_until=until, unresolved=unresolved).items() if v is not absent}})
+            good_notes = {n: [x for x in notes if shape(x, notice_hash) == n][0] for n in {n for _, n in written}}
+            good_rows = {r: b['records'][0] for (r, _), b in bases.items()}
+
+            def accepted(row, note):
+                try:
+                    return check.check_receipt({**template, 'records': [row], 'dependencies': {notice: note}}, self.baseline)
+                except ValueError:
+                    return False
+
+            # Every row combination against every notice the checker can write.
+            allowed = 0
+            for row in rows:
+                present = {('raw' if k == 'raw_sha256' else k): v for k, v in row.items()}
+                for note_shape, note in good_notes.items():
+                    expected = (shape(present, approved), note_shape) in written
+                    if accepted(row, note) != expected:
+                        self.fail(f'expected {expected}: {row} with {note}')
+                    allowed += expected
+            self.assertGreater(allowed, 20)
+            # Every notice combination against every row the checker can write.
+            for note in notes:
+                for row_shape, row in good_rows.items():
+                    expected = (row_shape, shape(note, notice_hash)) in written
+                    row = {**row, 'checked_at': template['checked_at'], **({'valid_until': '2026-12-08'} if row['valid_until'] else {})}
+                    if accepted(row, note) != expected:
+                        self.fail(f'expected {expected}: {row} with {note}')
+            # Every field of every written receipt, at every level: removed, unknown or malformed.
+            for receipt in bases.values():
+                places = [lambda r: r, lambda r: r['records'][0], lambda r: r['dependencies'][notice]]
+                if 'unresolved' in receipt['records'][0]:
+                    places.append(lambda r: r['records'][0]['unresolved'])
+                for place in places:
+                    for field in [*place(receipt), 'unexpected']:
+                        for value in (absent, None, True, 7, '', 'x', [], {}):
+                            if place(receipt).get(field, absent) is value:
+                                continue
+                            bad = copy.deepcopy(receipt)
+                            if value is absent:
+                                place(bad).pop(field, None)
+                            else:
+                                place(bad)[field] = value
+                            free_text = (field == 'reason' and value == 'x' and
+                                         place(receipt)['reason'] not in check.OUTAGES | {'HTTPError'})
+                            plain_finding = field == 'reason' and value is absent and place(receipt)['status'] == 'changed'
+                            if bad == receipt or free_text or (plain_finding and place(receipt) is not receipt['records'][0]):
+                                continue
+                            self.assertEqual(self.read_both(bad), [False, False], (field, value, place(receipt)))
+
+    def test_contradictory_notice_cannot_renew_the_five_tonto_campgrounds(self):
+        from test_usfs_fee_reviews import row
+        reviews, baseline = check.load_reviews(), json.loads(check.BASELINES.read_text())
+        notice, = baseline['dependencies']
+        when = '2027-01-02T13:00:00Z'
+        rows = []
+        for prior in baseline['records']:
+            value = prior['page']['semantic_sha256']
+            rows.append({'recareaid': prior['recareaid'], 'source_url': prior['source_url'], 'review_sha256': prior['review_sha256'],
+                         'checked_at': when, 'valid_until': '2027-02-01', 'observed_page_sha256': value, 'raw_sha256': '0' * 64,
+                         'page_sha256': value, 'status': 'unchanged'})
+        clean = {'schema_version': 1, 'policy_version': 1, 'checked_at': when, 'baseline_sha256': check.digest(baseline), 'records': rows,
+                 'dependencies': {notice: {'status': 'unchanged', 'page_sha256': baseline['dependencies'][notice]['semantic_sha256']}}}
+        self.assertEqual(self.read_both(clean, baseline), [True, True])
+        tonto = [r['recareaid'] for r in baseline['records'] if r['dependencies']]
+        self.assertEqual(tonto, [35347, 35355, 35645, 35651, 35655])
+        bad = copy.deepcopy(clean)
+        bad['dependencies'][notice]['http_status'] = 404
+        with tempfile.TemporaryDirectory() as folder:
+            c = Path(folder)/'checks.json'
+            with patch.object(check, 'CHECKS', c), patch.object(usfs, 'load_fee_reviews', return_value=reviews):
+                for rid in tonto:
+                    lng, lat = reviews[rid]['identity_coordinates']
+                    item = row(recareaid=rid, recareaname=reviews[rid]['name'], longitude=lng, latitude=lat, _geometry={'x': lng, 'y': lat})
+                    check.load_checks.cache_clear(); c.write_text(json.dumps(clean))
+                    self.assertEqual(usfs.to_feature(item, '2027-01-24')['properties']['fee_status'], 'free')
+                    check.load_checks.cache_clear(); c.write_text(json.dumps(bad))
+                    with self.assertRaises(ValueError): usfs.to_feature(item, '2027-01-24')
+        finding = {'status': 'changed', 'checked_at': '2026-12-27T13:00:00Z', 'observed_page_sha256': '0' * 64}
+        refused = {'status': 'unreachable', 'reason': 'HTTPError', 'http_status': 403}
+        for name, edit in {
+                'mismatched observed page': lambda r: r['records'][0].update(observed_page_sha256='0' * 64),
+                'unchanged with a finding': lambda r: r['records'][0].update(unresolved=finding),
+                'unchanged with HTTP 404': lambda r: r['records'][0].update(http_status=404),
+                'refused notice with a digest': lambda r: r['dependencies'][notice].update(refused, observed_page_sha256='0' * 64),
+                'refused notice with a finding': lambda r: r['dependencies'].update({notice: {**refused, 'unresolved': finding}})}.items():
+            with self.subTest(name):
+                bad = copy.deepcopy(clean); edit(bad)
+                self.assertEqual(self.read_both(bad, baseline), [False, False])
+
+    def test_edited_previous_receipt_cannot_erase_a_finding(self):
+        from test_usfs_fee_reviews import row
+        with tempfile.TemporaryDirectory() as folder:
+            b, c = Path(folder)/'baseline.json', Path(folder)/'checks.json'
+            b.write_text(json.dumps(self.baseline))
+
+            def refresh(when, getter):
+                previous = check.load_previous(self.baseline)
+                c.write_text(json.dumps(self.run_at(when, getter, previous)))
+                check.load_checks.cache_clear()
+                check.load_checks()
+                return usfs.to_feature(row(recareaid=35347), when[:10])['properties']['fee_status']
+
+            with patch.object(check, 'BASELINES', b), patch.object(check, 'CHECKS', c), patch.object(check, 'PILOT', frozenset((35347,))), \
+                    patch.object(usfs, 'load_fee_reviews', return_value=self.reviews):
+                self.assertEqual(refresh('2026-11-01T13:00:00Z', lambda u: page(fee='$12 per night')), 'unknown')
+                self.assertEqual(refresh('2026-11-08T13:00:00Z', REFUSED), 'unknown')
+                kept = c.read_text()
+                edited = json.loads(kept)
+                edited['records'][0]['status'] = 'unreachable'
+                c.write_text(json.dumps(edited))
+                with self.assertRaises(ValueError): refresh('2026-11-15T13:00:00Z', REFUSED)
+                self.assertEqual(json.loads(c.read_text()), edited, 'a refused receipt is not replaced')
+                c.write_text(kept)
+                self.assertEqual(refresh('2026-11-15T13:00:00Z', REFUSED), 'unknown')
+
+    def test_previous_receipt_from_an_older_baseline_keeps_its_finding(self):
+        # Reviews and baselines legitimately change between runs, including dropping a notice.
+        first = self.run_at('2026-11-01T13:00:00Z', lambda u: page(extra='<p>New</p>') if '/alerts/' in u else page())
+        for reviewed, expected in (('2026-11-01', 'contradiction_unresolved'), ('2026-11-02', 'unreachable')):
+            reviews = {35347: {k: v for k, v in {**self.review, 'retrieved_at': reviewed}.items() if k != 'notice_review'}}
+            baseline = check.capture_baselines(reviews, lambda u: page())
+            baseline['captured_at'] = '2026-11-02T12:00:00Z'
+            with self.subTest(reviewed=reviewed), patch.object(check, 'PILOT', frozenset((35347,))):
+                self.assertEqual(self.read_both(first, baseline), [False, True])
+                later = self.run_at('2026-11-08T13:00:00Z', REFUSED, first, reviews, baseline)
+                self.assertEqual(later['records'][0]['status'], expected)
+
+    def test_run_crossing_midnight_dates_the_finding_after_it_was_seen(self):
+        clock = [check.instant('2026-12-27T23:59:58Z')]
+
+        def slow(url):
+            clock[0] = check.instant('2026-12-28T00:00:08Z')
+            return page() if '/alerts/' in url else page(fee='$12 per night')
+
+        reviews = {35347: {**self.review, 'retrieved_at': '2026-12-24', 'review_after': '2027-01-23'}}
+        baseline = check.capture_baselines(reviews, lambda u: page())
+        baseline['captured_at'] = '2026-12-24T12:00:00Z'
+        with patch.object(check, 'utc_now', side_effect=lambda: clock[0]):
+            first = check.run_checks(reviews, baseline, slow)
+            self.assertEqual(first['checked_at'], '2026-12-28T00:00:08Z')
+            clock[0] = check.instant('2026-12-27T23:59:58Z')
+            clean = check.run_checks(reviews, baseline, lambda u: slow(u) and page())
+            self.assertEqual((clean['checked_at'], clean['records'][0]['valid_until']), ('2026-12-28T00:00:08Z', '2027-01-26'))
+        for reviewed, expected in (('2026-12-28', 'unknown'), ('2026-12-29', 'free')):
+            again = {35347: {**reviews[35347], 'retrieved_at': reviewed}}
+            renewed = check.capture_baselines(again, lambda u: page())
+            renewed['captured_at'] = '2026-12-29T16:00:00Z'
+            later = self.run_at('2027-01-03T13:00:00Z', REFUSED, first, again, renewed)
+            self.assertEqual(self.fee(later, again), expected)
 
     def test_checker_command_carries_findings_from_the_published_receipt(self):
         with tempfile.TemporaryDirectory() as folder:
