@@ -404,15 +404,18 @@
   const nearCache=new Map();
   const nearOf=s=>{const key=String(s.id),hit=nearCache.get(key);if(hit&&hit.lat===s.lat&&hit.lng===s.lng)return hit.near;const near=DataQuality.nearestPlace(places,s.lat,s.lng);nearCache.set(key,{lat:s.lat,lng:s.lng,near});return near;};
   window.KampTrailSearchState={verified:()=>!!verifiedStates()};
-  function useSiteIndex(data){indexData=data;campsiteIndex=data?.sites||[];window.KampTrailSearchRegions=data?new Map(data.sites.map(s=>[String(s.id),s.states])):undefined;}
+  const useRegions=data=>{window.KampTrailSearchRegions=data?new Map(data.sites.map(s=>[String(s.id),s.states])):undefined;};
+  function useSiteIndex(data){indexData=data;campsiteIndex=data?.sites||[];useRegions(data);}
   const ensureSiteIndex = () => KampTrailData.loadSearchIndex().then(useSiteIndex).catch(()=>{});
-  // The verification can change while matches are on screen. This page always uses the loader's current name list,
-  // whichever path loaded it, and drops the list and its map areas when the catalogue is reset.
+  // The verification can change while matches are on screen. The map areas always come from the loader's
+  // current name list, whichever path loaded it. The search box takes a newer list only when it already uses one, so
+  // suggestions keep to nearby listings until a search needs the national list. A reset drops both.
   // Counts resets. pendingReset is the one whose new catalogue is not in yet, resuming the one being picked up.
   let resets=0,pendingReset=0,resuming=0;
   addEventListener('kamptrail:catalogueverification',event=>{
     if(event.detail?.reset){pendingReset=++resets;useSiteIndex(null);refreshChoices(false);return;}
-    const current=KampTrailData.getSearchIndex();if(current&&current!==indexData)useSiteIndex(current);
+    const current=KampTrailData.getSearchIndex();
+    if(current&&current!==indexData){if(indexData)useSiteIndex(current);else useRegions(current);}
     // Between a reset and the new catalogue there may be nothing to search, so the matches on screen stay as they are.
     refreshChoices(!pendingReset||campsiteIndex.length>0);
   });
