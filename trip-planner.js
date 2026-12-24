@@ -211,7 +211,9 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
       marker.getElement?.()?.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();viewStop(stop);}});
     }
   }
-  // An open listing popup says whether its listing is already saved, like the listing cards do.
+  // An open listing popup says whether its listing is already saved, like the listing cards do. New popup markup
+  // is written with the right state by the data loader (KampTrailTrip.hasStop). This keeps an already open popup
+  // in step when a stop is saved or removed, and an observer repeats it if open popup markup is ever replaced.
   function syncSaveButtons() {
     if(typeof document==='undefined')return;
     for(const node of document.querySelectorAll('.leaflet-popup [data-kt-action="trip"][data-siteid]')){
@@ -592,6 +594,8 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
       if(st.el)return;
       st.map=map;load();if(captureMissingSnapshots())save();st.el=drawer();render();drawRoute();
       map.on?.('popupopen',()=>setTimeout(syncSaveButtons,0));
+      const pane=map.getPane?.('popupPane');
+      if(pane&&typeof MutationObserver==='function')new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(node=>node.nodeType===1&&(node.matches?.('[data-kt-action="trip"]')||node.querySelector?.('[data-kt-action="trip"]')))))syncSaveButtons();}).observe(pane,{childList:true,subtree:true});
       const trigger=document.getElementById('trip');trigger?.setAttribute('aria-expanded','false');trigger?.setAttribute('aria-controls','kt-trip-drawer');
       if(trigger)trigger.onclick=()=>st.open?close():open();
       st.el.querySelector('#kt-trip-close').onclick=close;
@@ -624,6 +628,8 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
       if(st.stops.some(stop=>sameListing(stop,site))){open();return;}
       st.stops.push({id:key,feature:clone(site),note:'',arrive:'',depart:''});const persisted=save();render();drawRoute();open();if(persisted)window.KampTrailBeta?.saveStop(site);
     },
+    // Whether a listing is already a saved stop, under any id it was published as.
+    hasStop(id){const site=window.KampTrailData?.getCampsiteById?.(id);return valid(site)&&st.stops.some(stop=>sameListing(stop,site));},
     toggle(){st.open?close():open();},
     getStops(){return st.stops.map(stop=>({id:stop.id,feature:getSite(stop),note:stop.note,arrive:stop.arrive,depart:stop.depart}));},
     // Exposed for tests and the share module.

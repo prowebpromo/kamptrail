@@ -9,7 +9,7 @@ No listing, fee, access or identity data changes. The search index is not rebuil
 ### 1. Campgrounds that share a name can be told apart
 - Every campsite match in search shows its state and the straight-line miles to the nearest city in the city list (GeoNames cities of 5,000 or more people). Example: `South Fork Campground · Campsite · WY, 36 mi from Sheridan`. This applies to suggestions while typing and to the list after Search.
 - A name can be searched with a state: `south fork campground, wy`, `South Fork Campground, Wyoming`, `south fork campground wy`. A comma always marks the state. Without a comma, a full state name at the end counts, and a bare two-letter code counts only after two or more other words, because "or", "in", "me" and "ok" are also words in campground names.
-- One listing with the typed name in the typed state opens directly on Search.
+- One listing with the typed name in the typed state opens directly on Search, when the state is verified (see below). An unverified match is listed with "The state could not be confirmed. Check the result before you open it." and never opened for the visitor.
 - Typing a name with a state, where no city has that name, loads the national name list without a press. Before, the box said "No city or state matches yet" until Search was pressed. A city with its state (`Albany, NY`) still loads nothing extra.
 - A listing named exactly as typed is listed before names that only contain the text.
 - When more names match than the list shows, the list says so: "Showing 8 of 17 campsite names." The hint names the fix: add a state.
@@ -18,7 +18,7 @@ No listing, fee, access or identity data changes. The search index is not rebuil
 - Each saved stop has a heart on the map. It shows at every zoom, in every region, whatever the filters, and after a reload.
 - The heart sits up and to the right of the point. Only the heart shape takes clicks, so the listing's own marker and a trailhead's TH marker stay selectable.
 - Selecting the heart (mouse, touch, Enter or Space) opens the stop, the same as "View on map" in Saved stops.
-- An open listing popup now reads "Saved" once its listing is saved, as the listing cards already did.
+- A listing popup reads "Saved" once its listing is saved, as the listing cards already did. The popup markup is written with that state, an open popup is updated on save and removal, and replaced markup is corrected at once.
 
 ### 3. Trailheads can be saved
 - The TH marker popup in Trail-first discovery has "Save trailhead" under "Find camps here".
@@ -29,28 +29,46 @@ No listing, fee, access or identity data changes. The search index is not rebuil
 A listing's state files are download boxes. A listing near a border sits in two or three of them, and 65 single-file listings sit outside the state whose file holds them (a Recreation.gov record for Lake Alpine, California is filed under Nevada). So the state file is not the state.
 
 - `scripts/build-site-states.js` reads each listing's state from the Census state boundaries in `data/reference/us-state-boundaries`, the same boundaries the state pages use.
-- It writes only the exceptions: listings whose state differs from the state of their nearest city, under every id the listing was published under. The browser repeats the nearest-city step and applies the exceptions. The file is 87 KB (24 KB compressed) in place of a state for all 34,668 listings.
-- The nearest-city comparison uses only `+ - * /`, which every engine computes identically. `Math.cos` is not required to. Build and browser therefore choose the same city. An exact tie keeps the first city in the list.
-- Measured on the 2.66.8 catalogue: 34,668 listings. Nearest city gives the wrong state for 2,692. 1,052 lie outside every state boundary (mostly Canadian listings inside a border state's download box) and show no state, only the nearest city with that city's state. 4,017 ids are listed as exceptions.
-- The file carries the hash of the index's own source file hashes (`catalogue`). Once the browser has the index, a state file for another catalogue is dropped. Results then show the nearest city with its own state and claim no state for the listing. The same happens when the file cannot load. A name searched with a state then falls back to the listing's state files.
-- `npm run build` and `npm run build:search` rebuild the file right after the index, so every release ships a file built from the index it ships. The data-refresh workflows call `build-search-index.js` directly and do not rebuild it. Until the next release build the committed copy can describe an older catalogue, which the hash check handles as above.
+- It writes only the exceptions: listings whose state differs from the state of their nearest city, under every id the listing was published under. The browser repeats the nearest-city step and applies the exceptions. The file is 90 KB (25 KB compressed) in place of a state for all 34,668 listings. It also carries one bounding box per state.
+- Nearest city means least great-circle distance. Points are compared as unit vectors on the sphere, and the sines and cosines come from a fixed series that uses only `+ - * /`, which every engine computes identically. `Math.sin` and `Math.cos` are not required to. Build and browser therefore choose the same city. An exact tie keeps the first city in the list. For all 34,668 listings the chosen city equals a plain haversine search over the 7,557 cities.
+- Measured on the 2.66.8 catalogue: 34,668 listings. 1,052 lie outside every state boundary (mostly Canadian listings inside a border state's download box) and show no state, only the nearest city with that city's state. 4,006 ids are listed as exceptions. These figures are Claude's. The independent review did not rebuild them.
+- Verification. A state is shown only when the file's `catalogue` hash equals the hash of the source file hashes in the catalogue's own metadata (`data/campsites/index.json`, which the map loads first) and, once the national name list has loaded, that list's hash too. A missing file, a file for another catalogue, a hash that cannot be computed, and metadata not yet loaded all give the same result: no state is shown for a listing, only its nearest city with that city's state.
+- The file itself is refused whole unless every state code is one of the 50, no id is assigned twice, every id is a non-blank trimmed string and every box is sound.
+- Without a verified file, a name searched with a state falls back to the listing's state files, says "State not confirmed for these results", and opens nothing by itself.
+- `npm run build` and `npm run build:search` rebuild the file right after the index, so every release ships a file built from the index it ships. The data-refresh workflows call `build-search-index.js` directly and do not rebuild it. Until the next release build the committed copy can describe an older catalogue, which the verification above handles.
+
+## Search cost
+- A name in one state rules listings out by their exception entry or the state's bounding box before any city search. Each listing's nearest city is found once and kept. Normalized names are kept too.
+- Real index, Chromium with Pixel 7 emulation, on a 2-core sandbox, time from Search to the listed results. "campground, ca": 12,500 listings contain "campground", 1,801 city searches on the first run and 0 on a repeat. 83 ms unthrottled, 360 ms at 4x CPU throttle, 529 ms at 6x. Repeat: 53, 203 and 334 ms. "campground, tx": 343 city searches, 50, 211 and 733 ms. Timings at 6x varied by a few hundred milliseconds between runs. No physical phone was used.
+
+## Independent review (Codex, head 903fdfb, verdict HOLD) and what changed
+1. Nearest city: the flat comparison chose Palmer over Badger for three Alaska-file listings. Replaced with the great-circle comparison above. Regression test with the three listings.
+3. State file validation accepted an unknown state (`ZZ`) and an id in two states. Both are refused now, with blank ids and bad boxes.
+5. A name in one state searched the city list for every name match. Now bounded as described under Search cost, with a test that counts the city searches.
+7. A state file was trusted before the name list loaded and when the hash could not be computed. It is now trusted only after verification against the catalogue metadata. Four browser tests.
+8. A lone match could open on the strength of a state file alone (Blowout Campground, ridb:238999: in Wyoming's file, in Idaho). An unverified match is never opened for the visitor. Two browser tests on that record.
+10. Popup markup replaced while open could read "Save stop" for a saved listing. The markup is now written with its state and replaced markup is corrected at once.
+Findings 2, 4, 6, 9 and 11 passed and their code is unchanged, apart from the bounding boxes added to the builder's output.
+The reference-only trailhead option stays out of this release.
 
 ## Limits
-- Miles are straight-line to the nearest city of 5,000 or more people. In remote country that city can be far away (median 18 miles, 1 in 10 over 52 miles).
+- Miles are straight-line to the nearest city of 5,000 or more people. In remote country that city can be far away (median 18 miles, 1 in 10 over 52 miles). In eastern Alaska it can be over 180 miles.
+- A saved trailhead is a stop, so the road route includes it. Moving it in the list does not take it out. Removing it does.
 - Two listings can still share a name, a state and a nearest city. On this catalogue South Fork Campground in Utah has an OpenStreetMap listing and a Forest Service listing about 250 m apart, and Idaho has a similar pair. Those are identity-ledger candidates. This release merges nothing.
 - A saved trailhead keeps the point and name the agency published on the day it was saved. It is not refreshed.
 - Spanish and French strings for this release have no native review.
 
 ## Files
-- `data-quality.js`: `nearestPlace`, `validSiteStates`, `siteStateResolver`, `stateQualifier`.
+- `data-quality.js`: `fixedTrig`, `nearestPlace`, `validSiteStates`, `siteStateResolver` (with `possible`), `stateQualifier`.
 - `scripts/build-site-states.js` (new), `data/campsites/site-states.json` (new), `scripts/build-release.js`, `package.json`, `service-worker.js` (validated visited-data rule).
 - `app.js`: labels, state-qualified search, ordering, the count line, background load of the name list.
-- `trip-planner.js`: saved-stop hearts, popup "Saved" state, saved-trailhead wording.
+- `trip-planner.js`: saved-stop hearts, `hasStop`, popup "Saved" state, saved-trailhead wording.
+- `data-loader.js`: popup markup written with its saved state, `getCatalogueSources`.
 - `trail-areas.js`, `trail-areas.css`: "Save trailhead".
 - `locale-es.js`, `locale-fr.js`, `updates.html`.
 
 ## Tests
-- `tests/site-states.test.js` (new, 6 tests): state parsing, the nearest-city arithmetic and tie rule, the exception build on fixtures (wrong state file, border listing, member id, outside every boundary), refusal of malformed files, the committed file equal to a fresh build, and the release wiring.
-- `tests/browser/map-usability.spec.js`, five tests titled "2.67.0": labels with state and city agree with the published state file, a name with a state lists while typing from an Albany view and opens on Search in three spellings, results without the state file, a state file for another catalogue, and the heart (appears on save, popup reads Saved, listing marker not covered, present zoomed out and after reload, opens by click and by Enter, gone after removal).
+- `tests/site-states.test.js` (new, 7 tests): state parsing, the fixed sine and cosine series against the library functions, the tie rule, the three Alaska listings from the review plus 407 points checked against a plain great-circle search, the exception build on fixtures (wrong state file, border listing, member id, outside every boundary, boxes, the cheap rule-out), refusal of 21 malformed files, the committed file equal to a fresh build with no id assigned twice and no true state ruled out, and the release wiring.
+- `tests/browser/map-usability.spec.js`, ten tests titled "2.67.0": labels with state and city; a name with a state while typing and on Search in three spellings; no state file; a state file for another catalogue before and after the name list loads; a hash that cannot be computed; catalogue metadata that does not match; Blowout Campground verified (absent under Wyoming, listed under Idaho) and unverified (listed, never opened); the count of city searches for "campground, ca"; and the heart (appears on save, popup reads Saved, fresh and replaced popup markup reads Saved, listing marker not covered, present zoomed out and after reload, opens by click and by Enter, gone after removal).
 - `tests/browser/trail-areas.spec.js`: "2.67.0: a listed trailhead can be saved as a stop, shows a heart, and reopens with its agency and no campsite wording".
 - `tests/browser/tahoe-rendered.spec.js`: the campsite choice is matched by name and the "· Campsite" marker, since the label now continues with the place.
