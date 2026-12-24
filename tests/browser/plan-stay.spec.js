@@ -9,7 +9,16 @@ const FALLEN = 'ridb:232769', NEVADA = 'ridb:232768', KENT = 'ridb:232874';
 // refuses a site list from another generation. One test below reads the current one and compares it with the engine.
 const Tahoe = require('../helpers/lake-tahoe.js');
 const live = file => JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/campsites', file), 'utf8'));
-const FROZEN = {'search-index.json': JSON.stringify({...live('search-index.json'), sites: Tahoe.frozen.sites}), 'ridb-sites.json': JSON.stringify({version: Tahoe.frozen.version, evidence: Tahoe.frozen.evidence, generation: Tahoe.frozen.generation, facilities: Tahoe.frozen.facilities})};
+const digest = raw => require('node:crypto').createHash('sha256').update(raw).digest('hex');
+// The app hides withdrawn listings and checks that these files name one history, so the frozen index brings its own.
+const FROZEN = (() => {
+  const {sites, version, evidence, generation, facilities} = Tahoe.frozen;
+  const history = JSON.stringify({version: 1, listings: []}) + '\n', history_sha256 = digest(history);
+  const search = JSON.stringify({...live('search-index.json'), sites, history_sha256});
+  return {'withdrawn.json': history, 'search-index.json': search, 'index.json': JSON.stringify({...live('index.json'), history_sha256}),
+    'identity-hosts.json': JSON.stringify({...live('identity-hosts.json'), index_sites: sites.length, index_sha256: digest(search), history_sha256}),
+    'ridb-sites.json': JSON.stringify({version, evidence, generation, facilities})};
+})();
 const point = id => hikes.arrivals[id].point;
 // Synthetic, test-only: the Moraine lot set back to pending (its state before Codex's 2026-12-17 verification), to prove
 // an unverified arrival is shown and never sent. This is the original acceptance item 3 shape: 8 drive, 1 walk, 1 pending.
