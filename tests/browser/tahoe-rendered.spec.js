@@ -2,6 +2,7 @@
 const {test, expect} = require('@playwright/test');
 const Stay = require('../../plan-stay');
 const Profile = require('../../rig-profile');
+const Tahoe = require('../helpers/lake-tahoe');
 const hikes = require('../../data/hikes/hikes.json');
 const ledger = require('../../data/campsites/destinations.json');
 const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=', 'base64');
@@ -42,12 +43,15 @@ test('Tahoe: rendered search, map, detail, comparison, itinerary, directions and
   await expect(d.locator('#kt-stay-origin')).toContainText(hikes.generation);
   const generation = () => page.evaluate(() => DataQuality.destinationGeneration());
   expect(await generation()).toBe(ledger.generation);
+  const now = Tahoe.current(), counts = Object.fromEntries(Tahoe.campgrounds(now.sites, now.facilities).map(c => [c.id, c.result.qualifying]));
   const camps = [];
   for (const [i,id] of bases.entries()) {
     const camp = d.locator('[data-camp="'+id+'"]');
     await expect(camp).toBeVisible();
     const fit = await camp.locator('p').nth(1).innerText();
-    expect(fit).toContain((i ? '6' : '51') + ' sites list 35 ft');
+    // The number shown is the shared engine's count from the inventory being served. plan-stay.spec.js holds the exact counts.
+    expect(counts[id]).toBeGreaterThan(1);
+    expect(fit).toContain(counts[id] + ' sites list 35 ft');
     const warnings = await camp.locator('.kt-stay-warn').allInnerTexts();
     const vik = d.locator('[data-hike$="vikingsholm-trail"] [data-campground="'+id+'"]');
     const glen = d.locator('[data-hike$="glen-alpine-to-grass-lake"] [data-campground="'+id+'"]');

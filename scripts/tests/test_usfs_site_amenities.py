@@ -274,6 +274,9 @@ class CommittedFile(unittest.TestCase):
         else:
             self.assertLessEqual(source['retrieved'], success[:10], 'a saved snapshot keeps its original date')
         wanted = usfs.catalogue_facilities(root / 'data/campsites/search-index.json')
+        # When the layer query fails, the refresh keeps the saved file. It may still name a facility withdrawn since then.
+        withdrawn = json.loads((root / 'data/campsites/withdrawn.json').read_text())['listings']
+        wanted |= {i.split(':')[1] for row in withdrawn for i in [row['id'], *row['legacy_ids']] if i.startswith('ridb:')}
         self.assertTrue(set(data['facilities']).issubset(wanted), 'statements join only exact current Recreation.gov identities')
         self.assertLessEqual(usfs.MATCH_RANGE[0], source['matched_facilities'])
         self.assertLessEqual(source['matched_facilities'], min(usfs.MATCH_RANGE[1], len(wanted)))

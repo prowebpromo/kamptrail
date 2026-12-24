@@ -1,14 +1,23 @@
-// 2.60.4 and 2.60.5: a link or saved stop for a listing the merge ledger absorbed opens its host. Real catalogue files.
+// 2.60.4 and 2.60.5: a link or saved stop for a listing the merge ledger absorbed opens its host. The named listings are
+// frozen copies of real records, published by the real build. The last test checks the same rules on the current catalogue.
 const {test,expect}=require('@playwright/test');
+const fs=require('node:fs'),path=require('node:path');
+const {publishFrozen,serveFrozen}=require('./helpers/frozen-catalogue.js');
+test.use({serviceWorkers:'block'});
 test.setTimeout(90000);
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=','base64');
 const USFS='usfs:33452',RIDB='ridb:232156',OSM='osm:way:335221812';
-// The page shows the current Forest Service record. Its import date, status and season change with the weekly refresh.
-const member=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../../data/campsites/agency/CO.geojson'),'utf8')).features.find(f=>f.properties.id===USFS).properties;
+const source=require('../fixtures/one-mile-catalogue.json');
+// The same catalogue after the Forest Service record for One Mile changed.
+const withMember=change=>{const data=structuredClone(source);change(data.agency.CO.find(f=>f.properties.id===USFS).properties);return publishFrozen(data);};
+const frozen=publishFrozen(source),member=source.agency.CO.find(f=>f.properties.id===USFS).properties;
+// The app's rule for what a member may say: "none" and "unreachable" are not operating statuses.
+const statusOf=p=>typeof p.open_status==='string'&&p.open_status.trim()&&!['none','unreachable'].includes(p.open_status.trim().toLowerCase())?p.open_status:null;
 for(const size of [{name:'desktop',width:1280,height:900},{name:'phone',width:390,height:844}]){
   test(`${size.name}: the former Forest Service link for One Mile opens the merged listing`,async({page,context})=>{
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.setViewportSize(size);
+    await serveFrozen(context,frozen);
     await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
     // A stop saved under the old id before the merge.
     await page.addInitScript(id=>{if(sessionStorage.getItem('kt_seeded'))return;sessionStorage.setItem('kt_seeded','1');
@@ -36,8 +45,8 @@ for(const size of [{name:'desktop',width:1280,height:900},{name:'phone',width:39
     const notice=popup.locator('.kt-member-notice[data-kt-member="'+USFS+'"]');
     await expect(notice).toHaveCount(1);
     await expect(notice).toContainText('A separate Forest Service record for this campground, imported '+member.retrieved_at+', says:');
-    if(member.open_status)await expect(notice).toContainText('status “'+member.open_status+'”');
-    if(member.season)await expect(notice).toContainText('season “'+member.season+'”');
+    await expect(notice).toContainText('status “closed”');
+    await expect(notice).toContainText('season “May 23 to Oct. 7 (weather dependent)”');
     await expect(notice).toContainText('It does not set the status shown for this listing and may be out of date.');
     await expect(notice.locator('a')).toHaveAttribute('href','https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33452');
     await expect(popup.locator('.kt-closure-notice')).toHaveCount(0);
@@ -54,6 +63,7 @@ for(const size of [{name:'desktop',width:1280,height:900},{name:'phone',width:39
   test(`${size.name}: deferred pairs, group camps and Stevens Creek keep their own listings, and a stop saved under the One Mile element opens the merged card`,async({page,context})=>{
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.setViewportSize(size);
+    await serveFrozen(context,frozen);
     await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
     // about:blank between cards has no storage to read.
     await page.addInitScript(id=>{if(!/^https?:$/.test(location.protocol)||sessionStorage.getItem('kt_seeded'))return;sessionStorage.setItem('kt_seeded','1');
@@ -79,3 +89,60 @@ for(const size of [{name:'desktop',width:1280,height:900},{name:'phone',width:39
   });
 
 }
+
+// What the notice shows follows the member's record: each part appears only when the record has it, a failed lookup is
+// not a status, and a record with nothing to say leaves no notice. None of it ever becomes the listing's own status.
+const clear=(p,keys)=>{for(const key of keys)delete p[key];};
+const FEE=Object.keys(member).filter(key=>key==='cost'||key.startsWith('fee'));
+const VARIANTS=[
+  {name:'a closed record with a season',change:()=>{},shows:['status “closed”','season “May 23 to Oct. 7 (weather dependent)”','restrictions “'],hides:[],fee:'paid'},
+  {name:'an open record with no season',change:p=>{p.open_status='open';clear(p,['season','restrictions']);},shows:['status “open”'],hides:['season “','restrictions “'],fee:'paid'},
+  {name:'status “none” beside a season',change:p=>{p.open_status='none';},shows:['season “May 23'],hides:['status “'],fee:'paid'},
+  {name:'a failed status lookup beside a season',change:p=>{p.open_status='unreachable';},shows:['season “May 23'],hides:['status “','unreachable'],fee:'paid'},
+  {name:'only a fee, which the listing itself now shows',change:p=>{p.open_status='none';clear(p,['season','restrictions','stay_limit']);},shows:null,fee:'paid'},
+  {name:'nothing at all',change:p=>{p.open_status='none';clear(p,['season','restrictions','stay_limit',...FEE]);p.fee_status='unknown';},shows:null,fee:'unknown'},
+];
+for(const variant of VARIANTS)test('a member record with '+variant.name+' shows exactly that',async({page,context})=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await serveFrozen(context,withMember(variant.change));
+  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+  await page.goto('/#site='+USFS,{waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());
+  const popup=page.locator('.leaflet-popup .kt-site-popup'),notice=popup.locator('.kt-member-notice');
+  await popup.waitFor({timeout:60000});
+  await expect(popup).toHaveAttribute('data-kt-place-id',RIDB);
+  await expect(notice).toHaveCount(variant.shows?1:0);
+  if(variant.shows){
+    await expect(notice).toHaveAttribute('data-kt-member',USFS);
+    for(const text of variant.shows)await expect(notice).toContainText(text);
+    for(const text of variant.hides)await expect(notice).not.toContainText(text);
+  }
+  await expect(popup.locator('.kt-closure-notice')).toHaveCount(0);
+  await expect(popup).not.toContainText('Status (agency):');
+  const own=await page.evaluate(id=>{const p=KampTrailData.getCampsiteById(id).properties;return {status:p.open_status??null,season:p.season??null,restrictions:p.restrictions??null,fee:p.fee_status};},RIDB);
+  expect(own).toEqual({status:null,season:null,restrictions:null,fee:variant.fee});
+  expect(errors).toEqual([]);
+});
+
+test('current catalogue: a merged Forest Service record is quoted as it is today and never sets its host\'s status',async({page,context})=>{
+  const read=file=>JSON.parse(fs.readFileSync(path.join(__dirname,'../../data/campsites',file),'utf8'));
+  const sites=new Map(read('search-index.json').sites.map(s=>[s.id,s]));
+  // One Mile while it is published, otherwise the first other pair of the same kind.
+  const pairs=read('identity-merges.json').merges.filter(m=>m.absorbed.startsWith('usfs:')&&m.host.startsWith('ridb:')&&sites.get(m.host)?.legacy_ids.includes(m.absorbed)).sort((a,b)=>(b.absorbed===USFS)-(a.absorbed===USFS));
+  let host,record;
+  for(const pair of pairs){host=sites.get(pair.host);record=read('agency/'+host.states[0]+'.geojson').features.find(f=>f.properties.id===pair.absorbed)?.properties;if(record)break;}
+  expect(record,'the catalogue holds a merged Forest Service record').toBeTruthy();
+  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+  await page.goto('/#site='+encodeURIComponent(record.id),{waitUntil:'domcontentloaded'});await page.evaluate(()=>window.KampTrailMapLoader?.start());
+  const popup=page.locator('.leaflet-popup .kt-site-popup'),notice=popup.locator('.kt-member-notice[data-kt-member="'+record.id+'"]');
+  await popup.waitFor({timeout:60000});
+  await expect(popup).toHaveAttribute('data-kt-place-id',host.id);
+  const status=statusOf(record),feeFrom=await page.evaluate(id=>KampTrailData.getCampsiteById(id).properties.fee_source_record_id??null,host.id);
+  const said=!!(status||record.season||record.restrictions||record.stay_limit||(record.fee_text&&record.fee_status&&record.fee_status!=='unknown'&&feeFrom!==record.id));
+  await expect(notice).toHaveCount(said?1:0);
+  if(said){
+    if(record.retrieved_at)await expect(notice).toContainText('imported '+record.retrieved_at);
+    if(status)await expect(notice).toContainText('status “'+status+'”');else await expect(notice).not.toContainText('status “');
+    if(record.season)await expect(notice).toContainText('season “'+record.season+'”');else await expect(notice).not.toContainText('season “');
+  }
+  expect(await page.evaluate(id=>KampTrailData.getCampsiteById(id).properties.open_status??null,host.id)).toBe(host.m.o??null);
+});
