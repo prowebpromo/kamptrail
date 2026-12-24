@@ -1,11 +1,13 @@
 # Temporary: changes the live inputs the way a refresh can. A: positions, dates, site lengths. B: status, fee, wording gone. C: records gone.
-# usage: mutate.py <root> <A|B|C>
+# D: like A, dated and run as of January 3, 2027. All: rest areas and services lose, rename and redate records.
+# usage: mutate.py <root> <A|B|C|D>
 import json,glob,re,sys,os
 root,mode=sys.argv[1:]; os.chdir(root)
 pat=re.compile(r"(?:ridb:\d+|usfs:\d+|osm:(?:node|way|relation):\d+|blm:[0-9a-f-]+)\b")
 refs=set()
 for p in glob.glob('tests/**/*.js',recursive=True)+glob.glob('scripts/tests/*'):
     if os.path.isfile(p) and 'fixtures' not in p: refs|=set(pat.findall(open(p).read()))
+for p in glob.glob('tests/fixtures/*catalogue.json')+['tests/fixtures/identity-cases.json','tests/fixtures/stoney-records.json','tests/fixtures/geo-anomaly-inputs.json','tests/fixtures/south-lake-tahoe-inventory.json']: refs|=set(pat.findall(open(p).read()))
 for m in re.findall(r"\b\d{6}\b",open('tests/plan-stay.test.js').read()): refs.add('ridb:'+m)
 led=json.load(open('data/campsites/identity-merges.json'))['merges']; ledger={x for r in led for x in (r['absorbed'],r['host'])}
 dest=json.load(open('docs/destinations/ledger.json'))['entries']
@@ -16,7 +18,8 @@ for x,h in hostof.items(): members.setdefault(h,set()).add(x)
 for d in dest: ledger|=members.get(hostof.get(d),set())   # restricted listings: removal stops the build for review by design
 for p in glob.glob('scripts/*-access.js')+['data/hikes/hikes.json','plan-stay.js','data/record-overrides.json']:
     for i in pat.findall(open(p).read()): ledger|={i}|members.get(hostof.get(i),set())   # base camps the planner features by name
-D='2026-12-27'
+if mode=='D': mode,D='A','2027-01-03'
+else: D='2026-12-27'
 def date(o):
     if isinstance(o,dict):
         for k,v in o.items():
@@ -63,3 +66,16 @@ f='data/campsites/agency/index.json'; d=json.load(open(f))
 for c in d.get('counts',{}): d['counts'][c]=len(json.load(open('data/campsites/agency/%s.geojson'%c))['features'])
 open(f,'w').write(json.dumps(d)+'\n')
 print(mode,'refs',len(refs),'touched',n)
+ix='data/rest-areas/index.json'; index=json.load(open(ix))
+for row in index['regions']:
+    f='data/rest-areas/'+row['file']; d=json.load(open(f))
+    if len(d['records'])>5: d['records'].pop(); d['records'].pop(0); d['records'][-1]['name']+=' North'
+    d['source']['retrieved_at']=D+d['source']['retrieved_at'][10:]; row['retrieved_at']=d['source']['retrieved_at']; row['records']=len(d['records'])
+    open(f,'w').write(json.dumps(d)+'\n')
+open(ix,'w').write(json.dumps(index)+'\n')
+for f in glob.glob('data/sources/services/??.json'):
+    d=json.load(open(f)); d['items']=[x for i,x in enumerate(d['items']) if i%40 or len(d['items'])<100]
+    for k in('extract_timestamp','retrieved_at'): d['source'][k]=D+d['source'][k][10:]
+    if d['source']['retrieved_at']<d['source']['extract_timestamp']: d['source']['extract_timestamp']=D+'T00:00:00Z'
+    open(f,'w').write(json.dumps(d,ensure_ascii=False)+'\n')
+print('refs',len(refs),'touched',n)

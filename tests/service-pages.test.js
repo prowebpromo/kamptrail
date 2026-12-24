@@ -12,7 +12,7 @@ test('service pages have one h1, canonical, valid structured data, as-of date an
     const url='https://kamptrail.com/'+(rel.endsWith('index.html')?rel.replace('index.html',''):rel);
     assert.ok(html.includes(`<link href="${url}" rel="canonical"/>`),rel);
     const data=ld(html);assert.ok(data['@graph'].some(n=>n['@type']==='CollectionPage'),rel);
-    assert.match(html,/(?:Data as of|as of) [A-Z][a-z]+ \d+, 2026/i,rel);
+    assert.match(html,/(?:Data as of|as of) [A-Z][a-z]+ \d+, 20\d\d/i,rel);
     assert.ok(!html.includes('aria-current="page">Free camping'),rel);
     assert.match(html,/OpenStreetMap contributors/,rel);
   }

@@ -10,3 +10,4 @@ node scripts/build-search-index.js
 node scripts/build-listing-history.js --base-ref HEAD --previous-index /tmp/prev-index.json
 node scripts/build-search-index.js
 node scripts/build-destinations.js
+node scripts/build-services.js

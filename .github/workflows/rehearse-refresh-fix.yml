@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      matrix: {change: [A, B, C]}
+      matrix: {change: [A, B, C, D]}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.1.0
@@ -55,7 +55,8 @@ jobs:
           python3 scripts/recheck_usfs_fee_pages.py
           python3 scripts/build_agency_states.py
           python3 .github/rehearsal/mutate.py "$PWD" ${{ matrix.change }}
-          bash .github/rehearsal/rebuild.sh
+          clock=(); if [[ ${{ matrix.change }} == D ]]; then sudo apt-get install -y -q faketime; clock=(faketime -f '@2027-01-03 05:00:00'); fi
+          "${clock[@]}" bash .github/rehearsal/rebuild.sh
           tar czf "$RUNNER_TEMP/tree.tgz" data docs/REST_AREAS_PILOT_2.15.json
       - uses: actions/upload-artifact@v7.0.2
         with:
@@ -70,8 +71,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        change: [A, B, C]
+        change: [A, B, C, D]
         part: [npm, python, continuity-build, browser-1, browser-2, browser-3, browser-4]
+        exclude:
+          - {change: D, part: browser-1}
+          - {change: D, part: browser-2}
+          - {change: D, part: browser-3}
+          - {change: D, part: browser-4}
     env:
       CHROMIUM_PATH: /usr/bin/google-chrome
       PART: ${{ matrix.part }}
@@ -98,9 +104,10 @@ jobs:
       - name: Run one part of the checks
         run: |
           set -euo pipefail
+          clock=(); if [[ ${{ matrix.change }} == D ]]; then sudo apt-get install -y -q faketime; clock=(faketime -f '@2027-01-03 05:00:00'); fi
           case "$PART" in
-            npm) npm test ;;
-            python) python -m unittest discover -s scripts/tests -p 'test_*.py' ;;
+            npm) "${clock[@]}" npm test ;;
+            python) "${clock[@]}" python -m unittest discover -s scripts/tests -p 'test_*.py' ;;
             continuity-build)
               git show HEAD:data/campsites/search-index.json > "$RUNNER_TEMP/a.json"
               git show HEAD:data/campsites/withdrawn.json > "$RUNNER_TEMP/b.json"
