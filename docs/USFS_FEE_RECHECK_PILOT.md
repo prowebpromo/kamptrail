@@ -6,7 +6,7 @@ Pilot the ten independently reviewed campground pages in `scripts/fixtures/usfs_
 
 An importer may renew eligibility from a **separate machine confirmation** for up to 30 days after a successful check, capped at **180 days after the human observation**. The original October 30 observations have an April 28, 2027 cap; a genuinely renewed November 23 observation has a May 22, 2027 cap. These are operational limits, not promises that agency fees remain stable. Weekly checks reduce the chance of missing a publication change. The six-month human cap bounds the risk of a parser or source-design assumption silently remaining wrong forever. This initial policy is deliberately limited to ten approved pages; expanding the list requires source/baseline review.
 
-A changed page, missing/redirected/error page, ambiguous identity/fee field, changed linked notice, stale receipt, edited review record or reached human cap blocks that maintained override. Independently conclusive current agency-feed evidence is still evaluated normally. The routine exception is recorded without preventing unrelated sources from refreshing. A failed overall agency import can still retain last-known source files under the existing refresh policy; this pilot does not claim it can revoke already-deployed data when the import itself fails.
+A changed page, missing/redirected page, ambiguous identity/fee field, changed linked notice, stale receipt, edited review record or reached human cap blocks that maintained override. Since December 24, 2026 a page the site refuses to serve (HTTP 403/429), a server error or a timeout is recorded as `unreachable`: it renews nothing and contradicts nothing, so only the dated human review and its own `review_after` deadline apply. Independently conclusive current agency-feed evidence is still evaluated normally. The routine exception is recorded without preventing unrelated sources from refreshing. A failed overall agency import can still retain last-known source files under the existing refresh policy; this pilot does not claim it can revoke already-deployed data when the import itself fails.
 
 ## What an unchanged confirmation actually proves
 
@@ -73,3 +73,24 @@ The normal USFS importer and agency/search builders were run with current offici
 Exactly two search fields change: `m.f` on canonical `ridb:241823` (Blodgett / `usfs:60306`) and `osm:node:3211267403` (Paradise / `usfs:60666`), unknown → free. Airplane's canonical `osm:way:1192369273` was already free from its own evidence. Gold's canonical `osm:node:12120743109` remains unknown. Every other indexed listing field is identical. Independent read-only review confirmed these differences, source dates, closure context, bounds and evidence pins.
 
 Release acceptance: full required CI must pass on the exact PR head before the leased merge. The release must then pass **Publish Hostinger release**, update `hostinger`, and match live `release.json` plus the affected agency/index bytes. Final merge, workflow and live desktop/mobile acceptance evidence will be recorded in this follow-up PR's discussion after actual publication; no pending check is represented here as complete.
+
+## December 24 review
+
+The seven October 30 manual windows ended November 29 and the three November 23 windows ended December 23. All ten pages and the Canyon Lake notice were loaded live in a desktop Chrome session on December 24, 2026 at 15:34 UTC (HTTP 200, cache bypassed). The checker's own snapshot method (main-region text, title and links) was reproduced in the page and its SHA-256 compared with the approved baselines. This review was carried out by Claude, not by a person.
+
+| USFS ID | Official page | Result on December 24 |
+|---|---|---|
+| 35347 | [Sulphide Del Rey](https://www.fs.usda.gov/r03/tonto/recreation/sulphide-del-rey-campground) | Identical to baseline. "No fees are required for this site". Renewed. |
+| 35355 | [Jones Water](https://www.fs.usda.gov/r03/tonto/recreation/jones-water-campground) | Identical. Same wording. Renewed. |
+| 35645 | [Airplane Flat](https://www.fs.usda.gov/r03/tonto/recreation/airplane-flat-campground) | Identical. Same wording. Closed for the winter. Renewed. |
+| 35651 | [Haigler Canyon](https://www.fs.usda.gov/r03/tonto/recreation/haigler-canyon-campground-and-day-use) | Identical. Same wording. Renewed. |
+| 35655 | [Colcord Ridge](https://www.fs.usda.gov/r03/tonto/recreation/colcord-ridge-campground) | Identical. Same wording. Renewed. |
+| 60306 | [Blodgett](https://www.fs.usda.gov/r01/bitterroot/recreation/blodgett-campground) | Identical. "No fees. Sites are first come, first served." Closed for season. Renewed. |
+| 60320 | [Gold Creek](https://www.fs.usda.gov/r01/bitterroot/recreation/gold-creek-campground) | Longitude still published as `113.902573` without the minus sign. Not renewed; fee stays unknown. |
+| 60666 | [Paradise](https://www.fs.usda.gov/r01/bitterroot/recreation/paradise-campground) | Identical. Same wording. Renewed. |
+| 66336 | [Devil's Corkscrew](https://www.fs.usda.gov/r01/flathead/recreation/devils-corkscrew-campground) | Identical. Same wording. Renewed. |
+| 67118 | [Upper Stillwater Lake](https://www.fs.usda.gov/r01/flathead/recreation/upper-stillwater-lake-campground) | Identical. Same wording. Renewed. |
+
+The nine renewed records carry `retrieved_at` 2026-12-24 and `review_after` 2027-01-23. Their page snapshots and the notice dependency are unchanged in the baseline bundle; only their review digests and the assembly time (2026-12-24T15:34:57Z) differ. Gold Creek's review and baseline entry are untouched.
+
+**The agency site refused automated requests on December 24.** The checker received no page in three GitHub Actions runs and one cloud session; the cloud session's response was an HTTP 403 block page. The scheduled runs of December 6, 13 and 20 had each reached the pages (nine unchanged, Gold Creek changed). The committed receipt (`2026-12-24T15:39:10Z`) therefore records ten `unreachable` pages and confirms nothing. The nine fees rest on the December 24 review until January 23, 2027, unless a scheduled run reaches the pages and renews or blocks them sooner. The request identity was not altered to get past the refusal.
