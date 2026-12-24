@@ -118,6 +118,177 @@ test('a delayed old agency response cannot reinsert old records or failures afte
  assert.deepEqual([...h.api.getAllCampsites()].map(s=>s.properties.id).sort(),['blm-area:322','ridb:123']);assert.equal(h.api.getLoadStatus().history,'ready');assert.equal(h.api.getLoadStatus().agencyFailedStates.length,0);
 });
 
+// 2.67.0 second review finding 7: one catalogue check, kept by the loader, for every path that loads the name list.
+function verificationFixture(){
+ const f=historicalFixture(),digest=raw=>require('node:crypto').createHash('sha256').update(raw).digest('hex');
+ const sources={'data/campsites/NY_merged.geojson':f.sourceHash},other={'data/campsites/NY_merged.geojson':'f'.repeat(64)};
+ const committed=JSON.parse(fs.readFileSync('data/campsites/site-states.json','utf8'));
+ const states=JSON.stringify({version:1,catalogue:digest(JSON.stringify(sources)),boxes:committed.boxes,exceptions:{}});
+ const mode={search:sources,meta:sources,states,hold:null},asked=[];
+ const fetcher=async url=>{
+  if(url.endsWith('site-states.json')){asked.push(url);return mode.states===null?new Response('',{status:404}):new Response(mode.states);}
+  if(url==='data/campsites/index.json'){const d=await (await f.fetcher(url)).json();return new Response(JSON.stringify({...d,source_sha256:mode.meta}));}
+  if(url.endsWith('search-index.json')){const raw=JSON.stringify({...await (await f.fetcher(url)).json(),source_sha256:mode.search});if(mode.hold)await mode.hold;return new Response(raw);}
+  return f.fetcher(url);
+ };
+ const told=h=>h.events.filter(e=>e.type==='kamptrail:catalogueverification').map(e=>({...e.detail}));
+ return {mode,fetcher,asked,told};
+}
+const gate=()=>{let open;const wait=new Promise(resolve=>{open=resolve;});return {wait,open};};
+
+test('the state file is verified against the metadata, and a name list from any path withdraws it',async()=>{
+ for(const [path,load] of [['search',h=>h.api.loadSearchIndex()],['shared link or saved stop',h=>h.api.resolveListing('osm:node:12345')]]){
+  const f=verificationFixture(),h=harness(f.fetcher,{historyFixture:false});await h.api.init(h.map);
+  assert.equal(h.api.catalogueVerified(),false,'nothing is claimed before the state file loads');assert.equal(h.api.getVerifiedSiteStates(),null);
+  await h.api.loadSiteStates();assert.equal(h.api.catalogueVerified(),true);assert.ok(h.api.getVerifiedSiteStates());
+  f.mode.search={'data/campsites/NY_merged.geojson':'f'.repeat(64)};
+  await load(h);
+  assert.equal(h.api.catalogueVerified(),false,path);assert.equal(h.api.getVerifiedSiteStates(),null,path);
+  assert.deepEqual(f.told(h),[{verified:true,reset:false},{verified:false,reset:false}],path);
+  // Asking again does not bring it back.
+  await h.api.loadSiteStates();assert.equal(h.api.catalogueVerified(),false,path);
+ }
+});
+
+test('a matching name list keeps the state file, and a caller holding another list gets no states',async()=>{
+ const f=verificationFixture(),h=harness(f.fetcher,{historyFixture:false});await h.api.init(h.map);await h.api.loadSiteStates();
+ const list=await h.api.loadSearchIndex();assert.equal(h.api.catalogueVerified(),true);
+ assert.ok(h.api.getVerifiedSiteStates(list));assert.equal(h.api.getSearchIndex(),list);
+ const next=await h.api.loadSearchIndex(true);assert.notEqual(next,list);
+ assert.ok(h.api.getVerifiedSiteStates(next));assert.equal(h.api.getVerifiedSiteStates(list),null,'the replaced list was not the one checked');
+});
+
+test('a hash that cannot be computed, a missing or refused file and other metadata all mean unverified',async()=>{
+ const cases={
+  'no file':m=>{m.states=null;},
+  'refused file':m=>{const d=JSON.parse(m.states);delete d.boxes.WY;m.states=JSON.stringify(d);},
+  'metadata for another catalogue':m=>{m.meta={...m.meta,'data/campsites/WY_merged.geojson':'0'.repeat(64)};},
+  'metadata without hashes':m=>{delete m.meta;},
+ };
+ for(const [why,change] of Object.entries(cases)){
+  const f=verificationFixture();change(f.mode);const h=harness(f.fetcher,{historyFixture:false});await h.api.init(h.map).catch(()=>{});await h.api.loadSiteStates();
+  assert.equal(h.api.catalogueVerified(),false,why);assert.equal(h.api.getVerifiedSiteStates(),null,why);
+ }
+ // The digest fails for the name list only, after the metadata passed.
+ const f=verificationFixture(),h=harness(f.fetcher,{historyFixture:false});await h.api.init(h.map);await h.api.loadSiteStates();assert.equal(h.api.catalogueVerified(),true);
+ const real=h.context.crypto;h.context.crypto={subtle:{digest:async()=>{throw Error('digest unavailable');}}};
+ await h.api.loadSearchIndex();h.context.crypto=real;
+ assert.equal(h.api.catalogueVerified(),false);
+});
+
+test('a catalogue reset clears the verification at once, and late answers from before it are dropped',async()=>{
+ const f=verificationFixture(),h=harness(f.fetcher,{historyFixture:false});await h.api.init(h.map);await h.api.loadSiteStates();assert.equal(h.api.catalogueVerified(),true);
+ const held=gate();f.mode.hold=held.wait;const late=h.api.loadSearchIndex();late.catch(()=>{});await new Promise(r=>setTimeout(r,20));
+ f.mode.hold=null;f.mode.meta={...f.mode.meta,'data/campsites/WY_merged.geojson':'1'.repeat(64)};
+ const retry=h.api.retryHistory();
+ assert.equal(h.api.catalogueVerified(),false,'before the new metadata arrives');assert.deepEqual(f.told(h).at(-1),{verified:false,reset:true});
+ await retry;held.open();await assert.rejects(late);
+ assert.equal(h.api.getSearchIndex(),null,'the old name list is not recorded');
+ await h.api.loadSiteStates();assert.equal(f.asked.length,2,'the state file is read again for the new catalogue');
+ assert.equal(h.api.catalogueVerified(),false,'the new metadata describes other files');
+});
+
+test('a replaced name-list request cannot restore an earlier verification',async()=>{
+ const f=verificationFixture(),h=harness(f.fetcher,{historyFixture:false});await h.api.init(h.map);await h.api.loadSiteStates();
+ const held=gate();f.mode.hold=held.wait;const first=h.api.loadSearchIndex();await new Promise(r=>setTimeout(r,20));
+ f.mode.hold=null;f.mode.search={'data/campsites/NY_merged.geojson':'f'.repeat(64)};
+ await h.api.loadSearchIndex(true);assert.equal(h.api.catalogueVerified(),false);
+ held.open();await first;
+ assert.equal(h.api.catalogueVerified(),false,'the older, matching list arrived last and changes nothing');
+});
+
+// 2.67.0 third review finding 2: one rule decides whether a response is current, before the saved copy, the listing
+// history and the caller.
+const dataKey='kamptrail:https://example.test/kamptrail/:data-v1',indexURL='https://example.test/kamptrail/data/campsites/search-index.json';
+// Every name-list request gets its own answer, released by the test. mark: a source hash that tells the answers apart.
+function racedIndex(){
+ const f=verificationFixture(),caches=cacheStorage(),requests=[];
+ const fetcher=async url=>{
+  if(!url.endsWith('search-index.json'))return f.fetcher(url);
+  const held=gate(),request={mark:null,history:null,status:200,open:held.open};requests.push(request);await held.wait;
+  if(request.status!==200)return new Response('',{status:request.status});
+  const list=await (await f.fetcher(url)).json();
+  return new Response(JSON.stringify({...list,...(request.mark?{source_sha256:{'data/campsites/NY_merged.geojson':request.mark.repeat(64)}}:{}),...(request.history?{history_sha256:request.history}:{})}));
+ };
+ const h=harness(fetcher,{historyFixture:false,caches,location:{href:'https://example.test/kamptrail/'}});
+ const asked=async n=>{for(let i=0;i<200&&requests.length<n;i++)await new Promise(r=>setTimeout(r,2));assert.equal(requests.length,n);};
+ const markOf=list=>list.source_sha256['data/campsites/NY_merged.geojson'][0];
+ const saved=async()=>{const copy=await caches.stores.get(dataKey)?.get(indexURL)?.clone().json();return copy?markOf(copy):null;};
+ return {f,h,caches,requests,asked,markOf,saved};
+}
+const settled=()=>new Promise(r=>setTimeout(r,20));
+
+test('a replaced name-list answer reaches no caller, no saved copy and no history check, in either order',async()=>{
+ for(const [order,bad] of [['after',false],['after',true],['before',false],['before',true]]){
+  const why=`the replaced answer arrives ${order}, ${bad?'with':'without'} another history`;
+  const {h,requests,asked,markOf,saved}=racedIndex();await h.api.init(h.map);assert.equal(h.api.getLoadStatus().history,'ready');
+  const first=h.api.loadSearchIndex();await asked(1);const second=h.api.loadSearchIndex(true);await asked(2);
+  requests[0].mark='a';requests[1].mark='b';if(bad)requests[0].history='0'.repeat(64);
+  if(order==='before'){requests[0].open();await settled();assert.equal(h.api.getSearchIndex(),null,why);assert.equal(await saved(),null,why);requests[1].open();}
+  else{requests[1].open();await second;requests[0].open();}
+  const [one,two]=await Promise.all([first,second]);await settled();
+  assert.equal(markOf(two),'b',why);assert.equal(one,two,why+': both callers hold the current list');
+  assert.equal(h.api.getSearchIndex(),two,why);assert.equal(await saved(),'b',why);
+  assert.equal(h.api.getLoadStatus().history,'ready',why);
+  assert.equal(await h.api.loadSearchIndex(),two,why);
+ }
+});
+test('a chain of replaced requests ends at the last one, and a failed replacement brings no older answer back',async()=>{
+ const {h,requests,asked,markOf,saved}=racedIndex();await h.api.init(h.map);
+ const loads=[h.api.loadSearchIndex()];await asked(1);loads.push(h.api.loadSearchIndex(true));await asked(2);loads.push(h.api.loadSearchIndex(true));await asked(3);
+ requests.forEach((r,i)=>{r.mark='abc'[i];});
+ requests[1].open();await settled();requests[2].open();await settled();requests[0].open();
+ for(const list of await Promise.all(loads))assert.equal(markOf(list),'c');
+ assert.equal(await saved(),'c');
+ // The replacement fails: its own caller falls back to the saved copy, and so does the caller it replaced.
+ const old=h.api.loadSearchIndex(true);await asked(4);const next=h.api.loadSearchIndex(true);await asked(5);
+ requests[3].mark='d';requests[4].status=503;requests[4].open();requests[3].open();
+ assert.equal(markOf(await next),'c');assert.equal(markOf(await old),'c');await settled();
+ assert.equal(await saved(),'c');assert.equal(markOf(h.api.getSearchIndex()),'c');
+});
+test('a replaced request whose saved copy is still being written cannot overwrite the newer copy',async()=>{
+ const {h,caches,requests,asked,markOf,saved}=racedIndex();await h.api.init(h.map);
+ // The cache opens slowly for the first answer, so its write would land last.
+ const held=gate(),open=caches.open.bind(caches);let slow=true;
+ caches.open=async name=>{if(slow){slow=false;await held.wait;}return open(name);};
+ const first=h.api.loadSearchIndex();await asked(1);requests[0].mark='a';requests[0].open();await settled();
+ const second=h.api.loadSearchIndex(true);await asked(2);requests[1].mark='b';requests[1].open();await settled();
+ held.open();
+ assert.equal(markOf(await first),'b');assert.equal(markOf(await second),'b');await settled();
+ assert.equal(await saved(),'b');
+});
+test('an answer from before a reset is not saved and does not touch the new history',async()=>{
+ const {h,requests,asked,saved}=racedIndex();await h.api.init(h.map);
+ const late=h.api.loadSearchIndex();late.catch(()=>{});await asked(1);requests[0].history='0'.repeat(64);
+ await h.api.retryHistory();requests[0].open();await assert.rejects(late);await settled();
+ assert.equal(await saved(),null);assert.equal(h.api.getLoadStatus().history,'ready');assert.equal(h.api.getSearchIndex(),null);
+});
+test('the same bad answer is refused, and not saved, when it is the current request',async()=>{
+ const {h,requests,asked,markOf,saved}=racedIndex();await h.api.init(h.map);
+ const good=h.api.loadSearchIndex();await asked(1);requests[0].mark='a';requests[0].open();await good;
+ const bad=h.api.loadSearchIndex(true);await asked(2);requests[1].mark='b';requests[1].history='0'.repeat(64);requests[1].open();
+ await assert.rejects(bad);await settled();
+ assert.equal(h.api.getLoadStatus().history,'unavailable');assert.equal(await saved(),'a','the last good copy stays');
+ assert.equal(markOf(h.api.getSearchIndex()),'a');
+});
+test('a request from before a reset fails even when a new one has already started',async()=>{
+ const {h,caches,requests,asked,markOf,saved}=racedIndex();await h.api.init(h.map);
+ // The first answer stops in its cache write.
+ const held=gate(),open=caches.open.bind(caches);let slow=true;
+ caches.open=async name=>{if(slow){slow=false;await held.wait;}return open(name);};
+ const before=h.api.loadSearchIndex();before.catch(()=>{});await asked(1);requests[0].mark='a';requests[0].open();await settled();
+ const reset=h.api.retryHistory();await settled();const after=h.api.loadSearchIndex();
+ held.open();await reset;await asked(2);requests[1].mark='b';requests[1].open();
+ await assert.rejects(before);assert.equal(markOf(await after),'b');await settled();assert.equal(await saved(),'b');
+});
+test('settleVerification waits for metadata that is still on its way',async()=>{
+ const f=verificationFixture(),held=gate();
+ const h=harness(async url=>{const answer=await f.fetcher(url);if(url==='data/campsites/index.json')await held.wait;return answer;},{historyFixture:false});
+ h.api.init(h.map);await settled();await h.api.loadSiteStates();assert.equal(h.api.catalogueVerified(),false);
+ let done=false;const wait=h.api.settleVerification().then(()=>{done=true;});await settled();assert.equal(done,false);
+ held.open();await wait;assert.equal(h.api.catalogueVerified(),true);assert.deepEqual(f.told(h).at(-1),{verified:true,reset:false});
+});
+
 test('optional amenity details retain record scope, qualifiers and safe source links, and filters match the shown scope',async()=>{
   const caches=cacheStorage(),location={href:'https://example.test/kamptrail/'};
   const row=feature({name:'<img src=x onerror=alert(1)> Campground',facility_id:'123',schema_version:3});
