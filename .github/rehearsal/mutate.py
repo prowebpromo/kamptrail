@@ -48,7 +48,7 @@ for f in files:
     for x in d['features']: feature(x)
     if f.endswith('blm-sites.json') or '/sources/' in f:
         pass
-    open(f,'w').write(json.dumps(d,ensure_ascii=False)+'\n')
+    open(f,'w').write(json.dumps(d,ensure_ascii=f.startswith('data/sources'))+'\n')
 f='data/campsites/ridb-sites.json'; d=json.load(open(f))
 for i,v in d['facilities'].items():
     for g in v.get('g') or []:
@@ -58,7 +58,7 @@ for i,v in d['facilities'].items():
         for z in (2,3):
             if g[z]>12: g[z]-=1
     if v.get('L'): v['L']-=1
-open(f,'w').write(json.dumps(d,ensure_ascii=False,separators=(',',':')))
+open(f,'w').write(json.dumps(d,ensure_ascii=f.startswith('data/sources'),separators=(',',':')))
 f='data/campsites/agency/index.json'; d=json.load(open(f))
 for c in d.get('counts',{}): d['counts'][c]=len(json.load(open('data/campsites/agency/%s.geojson'%c))['features'])
 open(f,'w').write(json.dumps(d)+'\n')

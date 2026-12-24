@@ -10,6 +10,8 @@ const Merges = require('../scripts/build-identity-merges.js');
 const {decide, summary, DECIDER} = require('../scripts/decide-tier2.js');
 const {buildLinks} = require('../scripts/build-identity-links.js');
 const {publish, buildSearchIndex} = require('../scripts/build-search-index.js');
+// Source records and points as reviewed. The weekly refresh changes the live ones.
+const frozen = require('./fixtures/identity-merge-records.json'), frozenPoints = require('./fixtures/identity-merge-points.json').points;
 const root = path.resolve(__dirname, '..'), dir = path.join(root, 'data/campsites');
 const read = name => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
 const snapshot = require('./fixtures/identity-snapshot.json').search_index_sha256 === require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(dir, 'search-index.json'))).digest('hex');
@@ -136,7 +138,7 @@ test('2.66.2: every approved Tier 2 pair in the release ledger and decisions sti
 });
 
 test('One Mile becomes one listing in any read order, and the host keeps its own facts', () => {
-  const real = id => { for (const file of ['CO_merged.geojson', 'agency/CO.geojson']) { const found = read(file).features.find(f => f.properties.id === id); if (found) return structuredClone(found); } throw new Error('fixture record missing: ' + id); };
+  const real = id => structuredClone(frozen.records[id]);
   const declared = new Map([['usfs:33452', 'ridb:232156'], ['osm:way:335221812', 'ridb:232156']]);
   const three = [real('ridb:232156'), real('usfs:33452'), real('osm:way:335221812')];
   const outcomes = new Set();
@@ -174,7 +176,7 @@ test('the 500 m limit is inclusive to the millimetre and the message never round
 test('publishing replaces all files or none', () => {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'kt-publish-'));
   try {
-    const one = read('CO_merged.geojson').features.find(f => f.properties.id === 'ridb:232156');
+    const one = structuredClone(frozen.records['ridb:232156']);
     const write = feature => { for (const name of fs.readdirSync(dir).filter(n => /^[A-Z]{2}_merged\.geojson$/.test(n))) fs.writeFileSync(path.join(work, name), JSON.stringify({type: 'FeatureCollection', features: name.startsWith('CO') ? [feature] : []})); };
     const outputs = ['search-index.json', 'identity-hosts.json', 'coordinate-index.json', 'withdrawn.json'];
     const state = () => Object.fromEntries(fs.readdirSync(work).filter(name => !/_merged\.geojson$/.test(name)).sort().map(name => [name, fs.readFileSync(path.join(work, name), 'utf8')]));
@@ -341,6 +343,12 @@ test('2.66.3: recomputing the recorded ledgers with the shared distance changes 
   const oldClient = (a, b) => { const rad = v => v * Math.PI / 180, dLat = rad(b.lat - a.lat), dLon = rad(b.lng - a.lng); const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2; return 6371000 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h))); };
   const mm = d => Math.round(d * 1000) / 1000;
   const ledger = Merges.validate(read('identity-merges.json'));
+  // The distance each decision recorded, from the points it was decided on.
+  for (const row of ledger.merges) {
+    const [a, b] = [row.host, row.absorbed].map(id => frozenPoints[id]);
+    assert.ok(a && b, `add the reviewed points of ${row.absorbed} and ${row.host} to tests/fixtures/identity-merge-points.json`);
+    assert.equal(Math.round(DQ.identityMeters({lat: a[1], lng: a[0]}, {lat: b[1], lng: b[0]})), row.evidence.distance_m, row.absorbed + ' recorded distance');
+  }
   let measured = 0;
   for (const row of ledger.merges) {
     const a = point(row.host), b = point(row.absorbed);
@@ -351,7 +359,6 @@ test('2.66.3: recomputing the recorded ledgers with the shared distance changes 
     assert.equal(DQ.withinMeters(d, 500), true, row.absorbed + ' into ' + row.host);
     assert.equal(mm(oldBuilder(a, b)) <= 500, true);
     assert.equal(mm(oldClient(a, b)) <= 500, true);
-    assert.equal(Math.round(d), row.evidence.distance_m, row.absorbed + ' recorded distance');
   }
   assert.ok(measured > 0);
   // Tier 2: every recorded decision whose distance test is recomputed from the queue sites keeps its outcome.
