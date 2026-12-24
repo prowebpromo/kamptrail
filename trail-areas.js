@@ -642,6 +642,13 @@
             map.closePopup();
             selectHead(item);
           }, 'kt-head-camps'));
+          // 2.67.0: a trailhead can be saved as a stop, to keep it beside the campgrounds being compared.
+          // It is saved as a map point with the agency's name for it. Nothing about parking or access is added.
+          node.append(button(t('Save trailhead'), () => {
+            const id = `spot:${item.lat.toFixed(5)},${item.lng.toFixed(5)}`;
+            map.closePopup();
+            global.KampTrailTrip?.addStop(id, {type:'Feature', geometry:{type:'Point', coordinates:[item.lng, item.lat]}, properties:{id, name:t('Trailhead: {name}', {name:item.name}), type:'spot', fee_status:'unknown', amenities:[], rig_friendly:[], trailhead:true, trailhead_name:String(item.name), trailhead_agency:String(item.agency)}});
+          }, 'kt-head-save'));
           marker.bindPopup(node, {maxWidth:260});
           headMarkers.set(item, marker);
         }

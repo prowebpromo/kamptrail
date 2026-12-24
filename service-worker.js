@@ -1,5 +1,5 @@
 // Versioned local assets, persistent visited data, and saved USGS Topo tiles chosen by the visitor.
-const VERSION = 'kt-v138';
+const VERSION = 'kt-v139';
 // The release build replaces 'source' with a hash of every shell file (scripts/build-release.js).
 const SHELL_DIGEST = 'source';
 const TOPO_TILES = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/';
@@ -172,7 +172,7 @@ self.addEventListener('fetch',event=>{
   if(request.method!=='GET' || url.origin!==self.location.origin || !url.href.startsWith(self.registration.scope))return;
   if(/\/locale-(?:es|fr)\.js$/.test(url.pathname)){event.respondWith(optionalLocale(request));return;}
   if(request.mode==='navigate') {event.respondWith(navigation(request));return;}
-  if(url.pathname.endsWith('.geojson') || url.pathname.endsWith('/data/campsites/index.json') || url.pathname.endsWith('/data/campsites/search-index.json') || url.pathname.endsWith('/data/campsites/identity-hosts.json') || url.pathname.endsWith('/data/campsites/destinations.json') || url.pathname.endsWith('/data/hikes/hikes.json') || url.pathname.endsWith('/data/campsites/ridb-sites.json') || url.pathname.endsWith('/data/campsites/agency/index.json') || url.pathname.endsWith('/data/services/services.json') || url.pathname.endsWith('/data/health.json')) {
+  if(url.pathname.endsWith('.geojson') || url.pathname.endsWith('/data/campsites/index.json') || url.pathname.endsWith('/data/campsites/search-index.json') || url.pathname.endsWith('/data/campsites/identity-hosts.json') || url.pathname.endsWith('/data/campsites/site-states.json') || url.pathname.endsWith('/data/campsites/destinations.json') || url.pathname.endsWith('/data/hikes/hikes.json') || url.pathname.endsWith('/data/campsites/ridb-sites.json') || url.pathname.endsWith('/data/campsites/agency/index.json') || url.pathname.endsWith('/data/services/services.json') || url.pathname.endsWith('/data/health.json')) {
     event.respondWith(visitedData(request,event));return;
   }
   if(/\.(js|css|png|svg|webp|jpg|jpeg|ico|json)$/.test(url.pathname))event.respondWith(asset(request));
@@ -278,6 +278,7 @@ async function visitedData(request,event) {
       : path.endsWith('search-index.json') ? data?.version===1 && Array.isArray(data.sites)
       : path.endsWith('hikes.json') ? data?.version===1 && typeof data.generation==='string' && !!data.hikes && !!data.arrivals && !!data.regions
       : path.endsWith('destinations.json') ? data?.version===1 && typeof data.generation==='string' && !!data.entries && typeof data.entries==='object' && !Array.isArray(data.entries)
+      : path.endsWith('site-states.json') ? data?.version===1 && typeof data.catalogue==='string' && !!data.exceptions && typeof data.exceptions==='object' && !Array.isArray(data.exceptions)
       : path.endsWith('identity-hosts.json') ? data?.version===1 && !!data.hosts && typeof data.hosts==='object' && !Array.isArray(data.hosts)
       : path.endsWith('agency/index.json') ? data?.version===1 && Array.isArray(data.states)
       : path.endsWith('ridb-sites.json') ? [1,2].includes(data?.version) && data.facilities && typeof data.facilities==='object'
