@@ -9,13 +9,35 @@ const vm=require('node:vm');
 const crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..');
 const {identityHosts}=require('../scripts/build-identity-hosts.js');
-const {listingRow}=require('../scripts/build-search-index.js');
+const {listingRow,publish}=require('../scripts/build-search-index.js');
 const DQ=require('../data-quality.js');
 const dir=path.join(root,'data/campsites');
 const {webcrypto}=require('node:crypto');
+const os=require('node:os');
 const indexText=fs.readFileSync(path.join(dir,'search-index.json'),'utf8'),index=JSON.parse(indexText),byId=new Map(index.sites.map(s=>[s.id,s]));
 
-function harness({hosts='served',delay={},fail=new Set(),sidecarDelay=0,redirects=null}={}){
+// The named cases below were measured on real records that a weekly refresh may move, rename or withdraw. This is a
+// frozen copy of those records, published by the real build into its own folder. The same rules are checked on the
+// current catalogue in the "current catalogue" tests, for whichever listings it holds.
+const frozen=(()=>{
+  const data=require('./fixtures/identity-cases.json'),folder=fs.mkdtempSync(path.join(os.tmpdir(),'kt-identity-'));
+  process.on('exit',()=>fs.rmSync(folder,{recursive:true,force:true}));
+  fs.mkdirSync(path.join(folder,'agency'));
+  const write=(name,value)=>fs.writeFileSync(path.join(folder,name),JSON.stringify(value));
+  const states=fs.readdirSync(dir).filter(name=>/^[A-Z]{2}_merged\.geojson$/.test(name)).map(name=>name.slice(0,2));
+  for(const code of states)write(code+'_merged.geojson',{type:'FeatureCollection',features:data.merged[code]||[]});
+  for(const [code,features] of Object.entries(data.agency))write('agency/'+code+'.geojson',{type:'FeatureCollection',features});
+  write('agency/index.json',{version:1,states:Object.keys(data.agency)});
+  for(const [name,value] of Object.entries(data.sidecars))write(name,value);
+  write('index.json',{generated:'2026-12-24T00:00:00.000Z',total_sites:0,states:states.map(state=>({state,count:0})),version:'3.0'});
+  write('search-index.json',{sites:data.sites});
+  const saved=console.log;console.log=()=>{};
+  try{publish(folder);}finally{console.log=saved;}
+  const built=JSON.parse(fs.readFileSync(path.join(folder,'search-index.json'),'utf8'));
+  return {folder,reviewed:data.sites,index:built,byId:new Map(built.sites.map(s=>[s.id,s]))};
+})();
+
+function harness({catalogue=null,hosts='served',delay={},fail=new Set(),sidecarDelay=0,redirects=null}={}){
   const host={mode:hosts};
   const cluster={addLayers(){},addLayer(){},removeLayer(){}};
   const ocean={getSouth:()=>-10,getNorth:()=>-9,getWest:()=>-140,getEast:()=>-139,contains:()=>false};
@@ -32,7 +54,7 @@ function harness({hosts='served',delay={},fail=new Set(),sidecarDelay=0,redirect
       return {ok:false,status:404,json:async()=>({})};
     }
     if(code&&fail.has(code))return {ok:false,status:503,json:async()=>({})};
-    const file=path.join(root,rel);if(!fs.existsSync(file))return {ok:false,status:404,json:async()=>({})};
+    const file=catalogue&&rel.startsWith('data/campsites/')?path.join(catalogue.folder,rel.slice(15)):path.join(root,rel);if(!fs.existsSync(file))return {ok:false,status:404,json:async()=>({})};
     if (redirects && /(?:identity-hosts|search-index)\.json$/.test(rel)) {
       return new Response(JSON.stringify({...JSON.parse(fs.readFileSync(file)), redirects}));
     }
@@ -57,9 +79,9 @@ function snapshot(h,want){
   for(const id of want){const f=h.api.getCampsiteById(id);assert.ok(f,`listing for ${id} is loaded`);const r=rowOf(h,f);out[id]={ids:ids(r),claims:claims(r)};}
   return out;
 }
-function expectIndex(h,want){
+function expectIndex(h,want,rows=byId){
   for(const id of want){
-    const f=h.api.getCampsiteById(id),r=rowOf(h,f),x=byId.get(id);
+    const f=h.api.getCampsiteById(id),r=rowOf(h,f),x=rows.get(id);
     assert.equal(r.id,x.id,`${id}: browser canonical id equals the index`);
     assert.deepEqual(ids(r),ids(x),`${id}: browser source-id set equals the index`);
     assert.deepEqual(claims(r),claims(x),`${id}: popup claims and filter inputs equal the index`);
@@ -68,6 +90,15 @@ function expectIndex(h,want){
 
 // Measured live on 2.31.0 (docs/DETERMINISTIC_IDENTITY.md) plus cases the catalogue check found.
 const CASES=[['MN',['usfs:26736']],['ID',['usfs:5901']],['UT',['usfs:9461']],['NC','TN',['osm:way:1107154601']],['CA','NV',['usfs:20680','usfs:6427']]].map(c=>({states:c.slice(0,-1),ids:c[c.length-1]}));
+
+// The current listings of these states that hold more than one source record.
+// most limits the list to that many, spread evenly, where a test compares it several times.
+const joined=(states,most=Infinity)=>{const ids=index.sites.filter(s=>s.legacy_ids.length&&s.states.every(c=>states.includes(c))).map(s=>s.id);assert.ok(ids.length,`${states} has joined listings`);const step=Math.max(1,Math.ceil(ids.length/most));return ids.filter((_,i)=>i%step===0);};
+
+test('the frozen cases still publish as reviewed',()=>{
+  const row=s=>[s.id,[...s.legacy_ids].sort(),s.states];
+  assert.deepEqual(frozen.index.sites.map(row).sort(),frozen.reviewed.map(row).sort());
+});
 
 test('the published host map is derived from the committed index and validates',()=>{
   const data=JSON.parse(fs.readFileSync(path.join(dir,'identity-hosts.json'),'utf8'));
@@ -82,25 +113,34 @@ test('the published host map is derived from the committed index and validates',
 
 test('election equals the index for the measured cases, in both orders, with the published host map',async()=>{
   for(const c of CASES)for(const order of [c.states,[...c.states].reverse()]){
+    const h=harness({catalogue:frozen});await h.api.init(h.map);
+    for(const code of order)await h.api.loadStates([code]);
+    expectIndex(h,c.ids,frozen.byId);
+  }
+});
+
+test('current catalogue: election equals the index for every joined listing of the measured states, in both orders',async()=>{
+  for(const {states} of CASES)for(const order of [states,[...states].reverse()]){
     const h=harness();await h.api.init(h.map);
     for(const code of order)await h.api.loadStates([code]);
-    expectIndex(h,c.ids);
+    expectIndex(h,joined(states));
   }
 });
 
 test('Cosby Campground keeps the OSM element and its own toilet evidence whichever state loads first',async()=>{
   const seen=[];
   for(const order of [['NC','TN'],['TN','NC']]){
-    const h=harness();await h.api.init(h.map);for(const code of order)await h.api.loadStates([code]);
+    const h=harness({catalogue:frozen});await h.api.init(h.map);for(const code of order)await h.api.loadStates([code]);
     const p=h.api.getCampsiteById('ridb:232479').properties;
     assert.equal(p.id,'osm:way:1107154601');
     seen.push(plain({own:p.osm_amenity_tags,filter:h.DQ.amenityFilterSets(p),toilet:h.DQ.amenityFilterReason(p,'toilet')}));
   }
   assert.deepEqual(seen[0],seen[1]);
+  assert.ok(seen[0].filter.g.includes('toilet')||seen[0].filter.s.includes('toilet'),'the toilet evidence is there to keep');
 });
 
 test('delayed responses and parallel batches give the same listings as sequential loading',async()=>{
-  const states=['CA','NV','NC','TN'],want=CASES.filter(c=>c.states.every(s=>states.includes(s))).flatMap(c=>c.ids);
+  const states=['CA','NV','NC','TN'],want=joined(states,60);
   const a=harness();await a.api.init(a.map);for(const code of states)await a.api.loadStates([code]);
   const b=harness({delay:{CA:120,NC:60}});await b.api.init(b.map);await b.api.loadStates(states);
   const c=harness({delay:{TN:120,NV:80}});await c.api.init(c.map);await c.api.loadStates([...states].reverse());
@@ -128,8 +168,6 @@ for(const mode of ['missing','timeout','corrupt'])test(`host file ${mode} on a f
     for(const id of shown)assert.ok(now.has(id),`${id}: a shown listing id is never demoted or moved`);
     for(const id of now)shown.add(id);
   }
-  // Bird Creek Campground (NV) stays its own listing, as in the index.
-  assert.equal(h.api.getCampsiteById('usfs:65184').properties.id,'usfs:65184');
   h.serveHosts();
   for(let i=0;i<3&&h.api.getIdentityStatus().hosts!=='published';i++)await h.api.retryIdentity();
   assert.equal(h.api.getIdentityStatus().hosts,'published');
@@ -138,8 +176,17 @@ for(const mode of ['missing','timeout','corrupt'])test(`host file ${mode} on a f
   expectIndex(h,complete.map(s=>s.id).slice(0,300));
 });
 
+test('Bird Creek Campground stays its own listing when the host file is missing on a first visit',async()=>{
+  for(const mode of ['missing','timeout','corrupt']){
+    const h=harness({catalogue:frozen,hosts:mode});await h.api.init(h.map);
+    assert.equal(h.api.getIdentityStatus().hosts,'fallback');
+    for(const code of ['UT','NV','TN','NC','CA'])await h.api.loadStates([code]);
+    assert.equal(h.api.getCampsiteById('usfs:65184').properties.id,'usfs:65184');
+  }
+});
+
 test('any published id resolves to one listing; publishedId and identityIds follow the index',async()=>{
-  const h=harness();await h.api.init(h.map);await h.api.loadStates(['TN']);
+  const h=harness({catalogue:frozen});await h.api.init(h.map);await h.api.loadStates(['TN']);
   // Only TN loaded: the Cosby OSM element is still present, so both ids find it.
   const a=h.api.getCampsiteById('ridb:232479'),b=h.api.getCampsiteById('osm:way:1107154601');
   assert.ok(a&&a===b);
@@ -147,8 +194,11 @@ test('any published id resolves to one listing; publishedId and identityIds foll
   assert.equal(h.api.publishedId('osm:way:1107154601'),'osm:way:1107154601');
   assert.deepEqual(plain(h.api.identityIds('ridb:232479')),['osm:way:1107154601','ridb:232479']);
   await h.api.loadStates(['NC']);
+  assert.equal(h.api.getCampsiteById('ridb:232479')?.properties.id,'osm:way:1107154601');
+  // Every joined listing of the current catalogue follows the same rule.
+  const live=harness();await live.api.init(live.map);for(const code of ['TN','NC'])await live.api.loadStates([code]);
   for(const s of index.sites.filter(s=>s.states.every(c=>['NC','TN'].includes(c))&&s.legacy_ids.length))
-    for(const id of [s.id,...s.legacy_ids])assert.equal(h.api.getCampsiteById(id)?.properties.id,s.id,`${id} resolves to ${s.id}`);
+    for(const id of [s.id,...s.legacy_ids])assert.equal(live.api.getCampsiteById(id)?.properties.id,s.id,`${id} resolves to ${s.id}`);
 });
 
 test('sidecar evidence that arrives after states load gives the same listings as the index',async()=>{
@@ -183,9 +233,10 @@ test('owner-only joins: same-name records of different index owners stay apart, 
 });
 
 test('Bird Creek Campground: NV alone keeps usfs:65184 and the OSM/RIDB listing apart; both orders converge',async()=>{
+  const owner=new Map(frozen.index.sites.flatMap(s=>[s.id,...s.legacy_ids].map(id=>[id,s.id])));
   const owners=s=>new Set([s.properties.id,...(s.properties.legacy_ids||[])].map(id=>owner.get(id)));
   for(const order of [['NV','CA'],['CA','NV']]){
-    const h=harness();await h.api.init(h.map);
+    const h=harness({catalogue:frozen});await h.api.init(h.map);
     for(const [i,code] of order.entries()){
       await h.api.loadStates([code]);
       if(code==='NV'){
@@ -199,15 +250,26 @@ test('Bird Creek Campground: NV alone keeps usfs:65184 and the OSM/RIDB listing 
       // Every loaded listing holds records of one index owner only, at every checkpoint.
       for(const f of h.api.getAllCampsites())assert.equal(owners(f).size,1,`${order} after ${code}: ${f.properties.id} holds one index owner`);
     }
-    expectIndex(h,['usfs:65184','osm:way:1236741631']);
+    expectIndex(h,['usfs:65184','osm:way:1236741631'],frozen.byId);
     assert.equal(h.api.getCampsiteById('ridb:234209').properties.id,'osm:way:1236741631');
+  }
+});
+
+test('current catalogue: NV and CA listings hold records of one index owner at every checkpoint, in both orders',async()=>{
+  for(const order of [['NV','CA'],['CA','NV']]){
+    const h=harness();await h.api.init(h.map);
+    for(const code of order){
+      await h.api.loadStates([code]);
+      for(const f of h.api.getAllCampsites())assert.equal(new Set([f.properties.id,...(f.properties.legacy_ids||[])].map(id=>owner.get(id))).size,1,`${order} after ${code}: ${f.properties.id} holds one index owner`);
+    }
+    expectIndex(h,joined(order,60));
   }
 });
 
 test('saved links resolve to the active campground without adding missing sources to the marker',async()=>{
   const old='ridb:99999999',host='osm:way:1107154601',redirects={[old]:host};
   for(const mode of ['served','missing']){
-    const h=harness({hosts:mode,redirects});
+    const h=harness({catalogue:frozen,hosts:mode,redirects});
     await h.api.init(h.map);
     const result=await h.api.resolveListing(old);
     assert.equal(result.kind,'active');
