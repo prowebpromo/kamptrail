@@ -270,7 +270,8 @@ class RecheckTests(unittest.TestCase):
     def test_importer_uses_renewal_without_changing_original_observation_and_refuses_failure(self):
         from test_usfs_fee_reviews import row
         item = row(recareaid=35347)
-        with patch.object(usfs, 'load_fee_reviews', return_value=self.reviews), patch.object(check, 'validation', return_value=True):
+        receipt = check.run_checks(self.reviews, self.baseline, lambda u: page(), '2026-11-23T13:00:00Z', now=check.instant('2026-11-23T13:00:00Z'))
+        with patch.object(usfs, 'load_fee_reviews', return_value=self.reviews), patch.object(check, 'load_checks', return_value={35347: receipt['records'][0]}):
             feature = usfs.to_feature(item, '2026-11-29')['properties']
             self.assertEqual(feature['fee_status'], 'free')
             self.assertEqual(feature['fee_checked'], '2026-10-30')
