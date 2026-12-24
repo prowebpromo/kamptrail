@@ -323,20 +323,26 @@ test('a second quick tap does not zoom the map when the guard timer runs before 
     window.__mapInput=[];window.__aimed=[];
     for(const type of ['click','dblclick'])document.getElementById('map').addEventListener(type,()=>window.__mapInput.push(type));
     window.addEventListener('pointerdown',e=>window.__aimed.push({onMap:!!e.target.closest('#map'),guardClass:document.body.classList.contains('kt-map-guard'),at:e.timeStamp}),true);
+    // The guard as it stands when each click is judged. This listener runs just before the app's own.
+    window.__judged=[];window.addEventListener('click',e=>{const guard=KampTrailSearchPin.guard();window.__judged.push({onMap:!!e.target.closest('#map'),since:e.timeStamp-guard.from,ms:guard.ms});},true);
   });
   const box=await match.boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2;
   await page.touchscreen.tap(x,y);
   await page.waitForTimeout(120);
   await page.touchscreen.tap(x,y);
   await page.waitForTimeout(1500);
-  const state=await page.evaluate(()=>{const pin=KampTrailSearchPin.get();return {zoom:map.getZoom(),off:Math.round(map.latLngToContainerPoint(pin).distanceTo(map.latLngToContainerPoint(map.getCenter()))),reached:window.__mapInput,aimed:window.__aimed};});
+  const state=await page.evaluate(()=>{const pin=KampTrailSearchPin.get();return {zoom:map.getZoom(),off:Math.round(map.latLngToContainerPoint(pin).distanceTo(map.latLngToContainerPoint(map.getCenter()))),reached:window.__mapInput,aimed:window.__aimed,judged:window.__judged};});
   // The second tap landed on the map with the class already gone, which is the race.
   expect(state.aimed.map(tap=>[tap.onMap,tap.guardClass])).toEqual([[false,false],[true,false]]);
   // The map never zooms or moves. A tap made inside the window also never reaches the map. A slow runner can
   // deliver the second tap after the window, and that tap is ordinary input: one click, no zoom.
   expect({zoom:state.zoom,off:state.off}).toEqual({zoom:10,off:0});
-  const gap=state.aimed[1].at-state.aimed[0].at;
-  if(gap<700)expect(state.reached).toEqual([]);else expect(state.reached).toEqual(['click']);
+  // The window runs from the guard's real start, not from the first tap's pointerdown: the guard starts at the
+  // selecting click and starts again when the page scrolls to the map. CI on c727c07 (run 51603794207) had the two
+  // pointerdowns over 700 ms apart with the second tap still inside the window, and it was rightly held.
+  const second=state.judged.filter(click=>click.onMap);
+  expect(second.length).toBe(1);expect(second[0].ms).toBe(700);
+  if(second[0].since<second[0].ms)expect(state.reached).toEqual([]);else expect(state.reached).toEqual(['click']);
   // A tap made after the window is ordinary input again: the map receives it.
   await page.waitForTimeout(300);
   const mapBox=await page.locator('#map').boundingBox();
@@ -804,8 +810,10 @@ test('2.67.0: without the state file no state is shown and a name with a state i
   await ready(page,wyoming);
   await unverifiedSearch(page);
 });
+const dataFile=name=>JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../../data',name),'utf8'));
+const stateFile=dataFile('campsites/site-states.json');
 test('2.67.0: a state file for another catalogue is never used, before or after the name list loads',async({page})=>{
-  await page.route('**/data/campsites/site-states.json',route=>route.fulfill({json:{version:1,catalogue:'0'.repeat(64),boxes:{TX:[-180,-90,180,90]},exceptions:{TX:['osm:node:4988753123']}}}));
+  await page.route('**/data/campsites/site-states.json',route=>route.fulfill({json:{...stateFile,catalogue:'0'.repeat(64),boxes:{...stateFile.boxes,TX:[-180,-90,180,90]},exceptions:{TX:['osm:node:4988753123']}}}));
   await ready(page,wyoming);
   await unverifiedSearch(page);
 });
@@ -885,6 +893,158 @@ test('2.67.0: a broad name in one state searches the city list only for listings
   expect(counts.repeat).toBe(0);
   expect(counts.labels.length).toBe(8);
   for(const label of counts.labels)expect(label).toMatch(/ · Campsite · CA, /);
+});
+
+// Second review of 2.67.0 (head c727c07). Findings 7 and 8, and the counts.
+const searchIndexURL='**/data/campsites/search-index.json';
+// The real name list, with the source hash of Wyoming's file changed: it no longer describes the loaded catalogue.
+async function mismatchedIndex(page,gate=null){
+  const index=dataFile('campsites/search-index.json');index.source_sha256['data/campsites/WY_merged.geojson']='f'.repeat(64);const body=JSON.stringify(index);
+  await page.route(searchIndexURL,async route=>{if(gate)await gate;await route.fulfill({contentType:'application/json',body});});
+}
+const verified=page=>page.evaluate(()=>KampTrailSearchState.verified());
+const labelsOf=page=>siteChoices(page).allInnerTexts();
+const claimed=/ · Campsite · [A-Z]{2}, /;
+// Results of the real matching rules on the committed data, worked out here without the app's search code.
+function inState(name,state){
+  const DataQuality=require('../../data-quality.js'),index=dataFile('campsites/search-index.json').sites,resolve=DataQuality.siteStateResolver(stateFile,dataFile('places-us.json').places);
+  const key=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  return index.filter(s=>name.length<3?key(s.name).split(' ').includes(name):key(s.name).includes(name)).filter(s=>resolve(s.id,s.lat,s.lng).state===state);
+}
+const missing=page=>page.route('**/data/campsites/site-states.json',route=>route.fulfill({status:404,body:''}));
+const wrongCatalogue=page=>page.route('**/data/campsites/site-states.json',route=>route.fulfill({json:{...stateFile,catalogue:'0'.repeat(64)}}));
+
+const cosby='osm:way:1107154601';
+for(const [path,seed,load] of [
+  ['a shared link',[],page=>page.evaluate(id=>{location.hash='site='+encodeURIComponent(id);},cosby)],
+  ['a saved stop',[{id:cosby,feature:null,note:'',arrive:'',depart:''}],async()=>{}]
+])test('2.67.0: a mismatched name list loaded by '+path+' takes the state off matches already on screen',async({page})=>{
+  let release;const gate=new Promise(resolve=>{release=resolve;});
+  await mismatchedIndex(page,gate);
+  await page.addInitScript(stops=>{if(stops.length)localStorage.setItem('kt_trip',JSON.stringify(stops));},seed);
+  // Nothing in this test searches before the list is asked for: the link or the saved stop asks for it.
+  const asked=page.waitForRequest(searchIndexURL);
+  await ready(page,wyoming);
+  const box=page.locator('#destination');
+  await box.fill('south fork campground');
+  await expect(siteChoices(page).first()).toHaveText(claimed);
+  expect(await verified(page)).toBe(true);
+  await load(page);await asked;
+  expect(await verified(page)).toBe(true);
+  release();
+  await expect.poll(()=>verified(page),{timeout:40000}).toBe(false);
+  for(const label of await labelsOf(page))expect(label).toMatch(noState);
+  // Typing again, and Search, claim nothing either.
+  await box.fill('south fork campgroun');await expect(siteChoices(page).first()).toHaveText(noState);
+  await box.fill('south fork campground, wy');await box.press('Enter');
+  await expect(page.locator('#toast')).toContainText('The state could not be confirmed.',{timeout:40000});
+  for(const label of await labelsOf(page))expect(label).toMatch(noState);
+});
+test('2.67.0: a focused match loses its state and keeps focus when a delayed name list does not match',async({page})=>{
+  let release;const gate=new Promise(resolve=>{release=resolve;});
+  await mismatchedIndex(page,gate);
+  await ready(page,wyoming);
+  const box=page.locator('#destination'),asked=page.waitForRequest(searchIndexURL);
+  await box.fill('south fork campground, wy');
+  await expect(siteChoices(page).first()).toHaveText(claimed);
+  await asked;
+  await box.press('ArrowDown');
+  const first=siteChoices(page).first();
+  await expect(first).toBeFocused();
+  await first.evaluate(node=>{window.__focused=node;});
+  release();
+  await expect.poll(()=>verified(page),{timeout:40000}).toBe(false);
+  await expect(first).toHaveText(noState);
+  expect(await page.evaluate(()=>document.activeElement===window.__focused&&window.__focused.isConnected)).toBe(true);
+  for(const label of await labelsOf(page))expect(label).toMatch(noState);
+  await expect(page.locator('#search-results .kt-search-hint')).toContainText('State not confirmed for these results.');
+  // The visitor's own choice still opens it.
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.kt-site-popup')).toBeVisible({timeout:40000});
+  await expect(page.locator('#toast')).not.toContainText(claimed);
+});
+test('2.67.0: a catalogue reset takes the state off a focused match, and an answer from before it changes nothing',async({page})=>{
+  let release;const gate=new Promise(resolve=>{release=resolve;});
+  await page.route(searchIndexURL,async route=>{await gate;await route.continue();});
+  await ready(page,wyoming);
+  const box=page.locator('#destination'),asked=page.waitForRequest(searchIndexURL);
+  await box.fill('south fork campground, wy');
+  const first=siteChoices(page).first();
+  await expect(first).toHaveText(claimed);await asked;
+  await box.press('ArrowDown');await expect(first).toBeFocused();
+  // The new catalogue describes other source files than the state file and the held name list.
+  await page.route('**/data/campsites/index.json',async route=>{const index=dataFile('campsites/index.json');index.source_sha256['data/campsites/AK_merged.geojson']='1'.repeat(64);await route.fulfill({json:index});});
+  await page.evaluate(()=>{window.__reset=KampTrailData.retryHistory().catch(()=>{});});
+  await expect(first).toHaveText(noState);await expect(first).toBeFocused();
+  release();await page.evaluate(()=>window.__reset);
+  await page.waitForTimeout(500);
+  expect(await verified(page)).toBe(false);
+  for(const label of await labelsOf(page))expect(label).toMatch(noState);
+});
+test('2.67.0: verification lost while a match is opening stops the automatic opening',async({page})=>{
+  await ready(page,{lat:42.65,lng:-73.75,zoom:8});
+  await page.evaluate(()=>{const real=KampTrailData.loadStates;KampTrailData.loadStates=async states=>{const done=await real(states);if(states.includes('WY'))KampTrailData.getVerifiedSiteStates=()=>null;return done;};});
+  const box=page.locator('#destination');
+  await box.fill('south fork campground, wy');await box.press('Enter');
+  await expect(page.locator('#toast')).toContainText('The state could not be confirmed.',{timeout:40000});
+  await expect(siteChoices(page).first()).toHaveText(noState);
+  await expect(page.locator('.kt-site-popup')).toHaveCount(0);
+});
+
+for(const [kind,setup] of [['verified',null],['missing',missing],['mismatched',wrongCatalogue]])
+test('2.67.0: a one or two letter name with a state lists only that state and opens nothing, state file '+kind,async({page})=>{
+  if(setup)await setup(page);
+  await ready(page,wyoming);
+  const box=page.locator('#destination'),toast=page.locator('#toast'),popup=page.locator('.kt-site-popup'),results=page.locator('#search-results');
+  for(const [query,state,wrong] of [['RV, ME','ME','Tiny Cabins/ RV Memorial Camp'],['RV, MI','MI','RV Midland'],['RV, WI','WI','RV with Hookups'],['RV, OR','OR','RV Orla'],['K, WY','WY','']]){
+    await box.fill(query);await box.press('Enter');
+    await expect(results).toBeVisible({timeout:40000});
+    await expect(results).toContainText('Type more of the campground name.',{timeout:40000});
+    const labels=await labelsOf(page);
+    if(wrong)expect(labels.join('\n')).not.toContain(wrong);
+    if(kind==='verified'){
+      const want=inState(query.split(',')[0].toLowerCase(),state);
+      expect(labels.length).toBe(Math.min(8,want.length));
+      for(const label of labels)expect(label).toContain(' · Campsite · '+state+', ');
+      if(want.length>8)await expect(results).toContainText('Showing 8 of '+want.length+' campsite names.');
+    }else{
+      for(const label of labels)expect(label).toMatch(noState);
+      if(labels.length)await expect(results).toContainText('State not confirmed for these results.');
+    }
+    await page.waitForTimeout(400);
+    await expect(popup).toHaveCount(0);await expect(toast).not.toContainText('Opened');
+  }
+  // The same words without a comma are a name search. Its lone match in Kentucky is listed, not opened.
+  await box.fill('rv me');await box.press('Enter');
+  await expect(siteChoices(page).first()).toBeVisible();
+  await page.waitForTimeout(400);
+  await expect(popup).toHaveCount(0);await expect(toast).not.toContainText('Opened');
+});
+for(const [kind,setup] of [['verified',null],['missing',missing],['mismatched',wrongCatalogue]])
+test('2.67.0: a city with its state opens the city, state file '+kind,async({page})=>{
+  if(setup)await setup(page);
+  await ready(page,wyoming);
+  const box=page.locator('#destination');
+  for(const city of ['Casper, WY','Cody, WY','Albany, NY']){
+    await box.fill(city);await box.press('Enter');
+    await expect(page.locator('#toast')).toContainText('Opened '+city+' · City',{timeout:40000});
+    // The label of the city before it fades out first.
+    await expect(page.locator('#map .kt-search-pin-label')).toHaveCount(1);
+    await expect(page.locator('#map .kt-search-pin-label')).toHaveText(city);
+    await expect(page.locator('.kt-site-popup')).toHaveCount(0);
+  }
+  expect(await verified(page)).toBe(kind==='verified');
+});
+test('2.67.0: the count for a name in a state is the number of such listings in that state',async({page})=>{
+  await ready(page,wyoming);
+  const box=page.locator('#destination'),hint=page.locator('#search-results .kt-search-hint');
+  for(const [query,name,state] of [['campground, ca','campground','CA'],['campground, tx','campground','TX'],['fork, wy','fork','WY']]){
+    const want=inState(name,state).length;
+    await box.fill(query);await box.press('Enter');
+    if(want>8)await expect(hint).toContainText('Showing 8 of '+want+' campsite names.',{timeout:40000});
+    else await expect(siteChoices(page)).toHaveCount(want,{timeout:40000});
+    for(const label of await labelsOf(page))expect(label).toContain(' · Campsite · '+state+', ');
+  }
 });
 
 test('2.67.0: a saved stop keeps a heart on the map at every zoom, after reload, and opens from the heart',async({page})=>{

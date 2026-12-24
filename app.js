@@ -392,26 +392,27 @@
   const placeLoad = fetch('data/places-us.json').then(r => {if (!r.ok) throw new Error('Place index unavailable');return r.json();}).then(d => {places = d.places || [];}).catch(() => {});
   // The national name index is large, so it loads on first search or shared link, not on page load.
   // 2.67.0: the state of each listing, for search results. A small file, loaded the first time the search box is used.
-  // A state is shown only when the file is verified against the catalogue in use: its catalogue hash must equal the
-  // hash of the source file hashes in the catalogue's own metadata (index.json, which the map loads first), and,
-  // once the national name list has loaded, the hash of that list's too. A missing file, a file for another
-  // catalogue, a hash that cannot be computed and metadata not yet loaded all mean the same thing: no state is
-  // shown for a listing, only its nearest city with that city's state.
-  let siteStateData=null,siteStateTask=null,metaCatalogue=null,indexLoaded=false,indexCatalogue=null;
-  async function catalogueOf(sources){
-    try{if(!sources||typeof sources!=='object')return null;const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(sources)));return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');}catch{return null;}
-  }
-  const stateDataFits=()=>!!siteStateData&&!!metaCatalogue&&siteStateData.catalogue===metaCatalogue&&(!indexLoaded||indexCatalogue===siteStateData.catalogue);
-  async function bindCatalogue(){if(!metaCatalogue)metaCatalogue=await catalogueOf(KampTrailData.getCatalogueSources?.());}
-  const ensureSiteStates=()=>(siteStateTask||=fetch('data/campsites/site-states.json').then(r=>{if(!r.ok)throw new Error('Site states unavailable');return r.json();}).then(d=>{siteStateData=DataQuality.validSiteStates(d)?d:null;}).catch(()=>{siteStateTask=null;})).then(bindCatalogue);
-  // The nearest city of a listing does not change, so it is found once per listing.
+  // The data loader decides whether it may be used, for every path that loads the catalogue. Without a verified
+  // file no state is shown for a listing, only its nearest city with that city's state.
+  let indexData=null;
+  const verifiedStates=()=>KampTrailData.getVerifiedSiteStates(indexData);
+  const ensureSiteStates=()=>KampTrailData.loadSiteStates();
+  // The nearest city of a point does not change, so it is found once per listing and position.
   // A listing's name is normalized once, not on every search.
   const nameKeys=new Map();
   const nameKey=s=>{const hit=nameKeys.get(s.id);if(hit&&hit[0]===s.name)return hit[1];const key=normalize(s.name);nameKeys.set(s.id,[s.name,key]);return key;};
   const nearCache=new Map();
-  const nearOf=s=>{const key=String(s.id);if(!nearCache.has(key))nearCache.set(key,DataQuality.nearestPlace(places,s.lat,s.lng));return nearCache.get(key);};
-  window.KampTrailSearchState={verified:()=>stateDataFits()};
-  const ensureSiteIndex = () => KampTrailData.loadSearchIndex().then(async data=>{const hash=await catalogueOf(data.source_sha256);indexCatalogue=hash;indexLoaded=true;campsiteIndex=data.sites;window.KampTrailSearchRegions=new Map(data.sites.map(s=>[String(s.id),s.states]));}).catch(()=>{});
+  const nearOf=s=>{const key=String(s.id),hit=nearCache.get(key);if(hit&&hit.lat===s.lat&&hit.lng===s.lng)return hit.near;const near=DataQuality.nearestPlace(places,s.lat,s.lng);nearCache.set(key,{lat:s.lat,lng:s.lng,near});return near;};
+  window.KampTrailSearchState={verified:()=>!!verifiedStates()};
+  function useSiteIndex(data){indexData=data;campsiteIndex=data?.sites||[];if(data)window.KampTrailSearchRegions=new Map(data.sites.map(s=>[String(s.id),s.states]));}
+  const ensureSiteIndex = () => KampTrailData.loadSearchIndex().then(useSiteIndex).catch(()=>{});
+  // The verification can change while matches are on screen. A name list this page holds is replaced with the current
+  // one, or dropped when the catalogue is reset, and every label on screen is corrected in place.
+  addEventListener('kamptrail:catalogueverification',event=>{
+    const current=KampTrailData.getSearchIndex();
+    if(event.detail?.reset)useSiteIndex(null);else if(indexData&&current&&current!==indexData)useSiteIndex(current);
+    refreshChoices();
+  });
   async function updateHealth() {
     const box = document.getElementById('kt-health'); if (!box) return;
     let sum = null;
@@ -467,7 +468,7 @@
     e.stopImmediatePropagation();if(e.cancelable&&type!=='touchstart'&&type!=='pointerdown')e.preventDefault();
   },true);
   function addChoice(label, action, record) {
-    const button = document.createElement('button'); button.type = 'button'; button.textContent = label;
+    const button = document.createElement('button'); button.type = 'button'; const text=document.createTextNode(label);button.append(text);
     button.onclick = async event => {
       if(searchResults.hidden||!searchResults.contains(button))return;
       if(event.detail===0)destination.focus({preventScroll:true});
@@ -475,15 +476,17 @@
       try{await action(run);}catch{if(run===searchRun)showToast(t("The selected location could not load. Please try again."), 'error');}
     };
     if(record) { window.KampTrailZion?.annotate(button,record); window.KampTrailMoab?.annotate(button,record); window.KampTrailGunnison?.annotate(button,record); }
-    searchResults.append(button);choices.push({label,action,button});
+    searchResults.append(button);choices.push({label,action,button,text,site:record});
   }
   let choices=[],typeTimer=0,searchRun=0;
+  // The matches on screen (found, and its hint line), and the last campsite announced as opened.
+  let shown=null,announced=null;
   const destination = document.getElementById('destination');
   // A new query, selection or dismissal supersedes pending suggestions and index lookups.
   function dismissSearch(){
     clearTimeout(typeTimer);
     searchResults.hidden=true;
-    choices=[];
+    choices=[];shown=null;
     return ++searchRun;
   }
   // One pin marks the last place searched, so the spot stays findable after zooming or panning.
@@ -500,7 +503,11 @@
     const remove=document.createElement('button');remove.type='button';remove.textContent=t("Remove pin");remove.onclick=()=>{searchPin?.remove();searchPin=null;};
     box.append(text,remove);searchPin.bindPopup(box,{autoPan:false});
   }
-  window.KampTrailSearchPin={get:()=>searchPin?searchPin.getLatLng():null};
+  // guard: when the map guard last started and how long it holds, on the clock of event.timeStamp. For tests.
+  window.KampTrailSearchPin={get:()=>searchPin?searchPin.getLatLng():null,guard:()=>({from:guardFrom,ms:GUARD_MS})};
+  const stateResolver=()=>DataQuality.siteStateResolver(verifiedStates(),places);
+  const published=s=>window.KampTrailData.publishedId?.(s.id)??s.id;
+  const whereIs=(resolve,s)=>resolve(published(s),s.lat,s.lng,nearOf(s));
   // Matches for the search box. With prefix set, the last word may be unfinished, for suggestions while typing.
   function findMatches(query,prefix){
     const key = normalize(query);
@@ -509,27 +516,33 @@
     out.states=Object.entries(stateNames).filter(([c,n]) => key === normalize(c) || key === normalize(n) || (prefix && key.length>2 && normalize(n).startsWith(key)));
     const indexedSites = campsiteIndex.length ? campsiteIndex : KampTrailData.getAllCampsites().map(s=>({id:s.properties.id,name:s.properties.name,states:[],lat:s.geometry.coordinates[1],lng:s.geometry.coordinates[0]}));
     // Each match carries its state and nearest listed city, so campgrounds that share a name can be told apart.
-    const resolve=DataQuality.siteStateResolver(stateDataFits()?siteStateData:null,places);
-    const published=s=>window.KampTrailData.publishedId?.(s.id)??s.id;
-    const place=s=>({...s,where:resolve(published(s),s.lat,s.lng,nearOf(s))});
+    const resolve=stateResolver(),place=s=>({...s,where:whereIs(resolve,s)});
     const limit=prefix?5:8;
     // "south fork campground, wy": the name in that state first, then whatever matches the whole text.
     const wanted=out.wanted=DataQuality.stateQualifier(query,stateNames,normalize);
     // A listing whose whole name was typed comes before one that only contains it. siteTotal counts every match,
     // so the list can say when it is showing only some of them.
     const exactFirst=(rows,name)=>[...rows.filter(s=>nameKey(s)===name),...rows.filter(s=>nameKey(s)!==name)];
-    // Order: a listing named exactly as typed, then the name in the typed state, then names containing the whole text.
-    let inState=[];
-    if(wanted&&wanted.name.length>2){
+    // Names that contain the whole text, state words included.
+    let whole=!prefix||key.length>2?indexedSites.filter(s=>nameKey(s).includes(key)):[],inState=[];
+    if(wanted){
+      // A name of one or two letters is part of too many words ("rv" is in "reservoir"), so it matches whole words only.
+      out.short=wanted.name.length<3;
+      const named=indexedSites.filter(s=>out.short?` ${nameKey(s)} `.includes(` ${wanted.name} `):nameKey(s).includes(wanted.name));
       // With a verified state file, a listing is ruled out by its exception entry or the state's bounding box before
       // any city search, so only listings that could be in the state are resolved. Without one, the listing's state
       // files stand in (or its nearest city's state when it has none), and out.unverified says so.
-      const named=indexedSites.filter(s=>nameKey(s).includes(wanted.name));
       if(resolve.known)inState=named.filter(s=>resolve.possible(published(s),s.lat,s.lng,wanted.state)).map(place).filter(s=>s.where.state===wanted.state);
       else{out.unverified=true;inState=named.filter(s=>s.states.length?s.states.includes(wanted.state):nearOf(s)?.place.state===wanted.state).map(place);}
       inState=exactFirst(inState,wanted.name);
+      // After a comma the text is a state and nothing else, so only listings in that state qualify. Without a comma
+      // the last words can also be part of a name ("Little Texas"), so names that hold the whole text, in whole
+      // words, are listed too. They are never opened unless they are in that state (see mayOpen).
+      const comma=query.lastIndexOf(',')>0;
+      whole=comma?inState.filter(s=>nameKey(s).includes(key)):whole.filter(s=>prefix||` ${nameKey(s)} `.includes(` ${key} `));
     }
-    const whole=!prefix||key.length>2?exactFirst(indexedSites.filter(s=>nameKey(s).includes(key)),key):[];
+    whole=exactFirst(whole,key);
+    // Order: a listing named exactly as typed, then the name in the typed state, then names containing the whole text.
     const seen=new Set(),rows=[...whole.filter(s=>nameKey(s)===key),...inState,...whole].filter(s=>!seen.has(s.id)&&seen.add(s.id));
     out.siteTotal=rows.length;out.sites=rows.slice(0,limit).map(s=>s.where?s:place(s));
     const words = key.split(' '),last=words.length-1;
@@ -544,6 +557,17 @@
     }).slice(0,8);
     return out;
   }
+  // Whether a campsite may be opened without the visitor choosing it. When the text names a state, only a listing
+  // whose verified state is that state may, and never for a name of one or two letters. "rv me" (two words, no comma)
+  // is searched as a name, but its last word is also a state code, so a listing elsewhere is opened only when that is
+  // its whole name. Asked again right before opening, because the verification can change while the area loads.
+  function mayOpen(found,site){
+    const last=found.key.split(' '),code=last.length>1?last.at(-1).toUpperCase():'';
+    const state=found.wanted?.state||(Object.hasOwn(stateNames,code)?code:'');
+    if(!state||(!found.wanted&&nameKey(site)===found.key))return true;
+    if(found.short)return false;
+    const resolve=stateResolver();return resolve.known&&whereIs(resolve,site).state===state;
+  }
   // "South Fork Campground · Campsite · WY, 14 mi from Buffalo". The state comes from Census boundaries. The city is
   // the nearest one in the city list, in a straight line. Its state is named when it differs or when the listing's is unknown.
   function siteLabel(site){
@@ -555,16 +579,17 @@
     return base+' · '+t("{miles} mi from {city}, {cityState}",{miles,city,cityState});
   }
   function listMatches(found){
-    searchResults.replaceChildren();choices=[];
+    searchResults.replaceChildren();choices=[];shown={found,hint:null,write:null};
     found.states.forEach(([c,n]) => addChoice(t("{name} · State", {name:n}), run => {if(run!==searchRun)return false;jumpState(c);return true;}));
     // 2.66.3 (WO-08 M11): every action carries the search run that chose it. A newer search, selection or
     // dismissal ends it: after the state data arrives, before focus and before any announcement. It returns false
     // when nothing was opened.
-    found.sites.forEach(site=>addChoice(siteLabel(site),async run=>{
+    found.sites.forEach(site=>addChoice(siteLabel(site),async (run,allowed)=>{
       if(run!==searchRun)return false;
       showToast(t("Opening campsite…"));
       await KampTrailData.loadStates(site.states);
       if(run!==searchRun)return false;
+      if(allowed&&!allowed(site))return 'unconfirmed';
       const opened=KampTrailData.focusCampsite(site.id,{current:()=>run===searchRun});
       if(run!==searchRun)return false;
       if(!opened){showToast(t("This campsite area could not load. Connect to the internet and retry."), 'error');return false;}
@@ -574,7 +599,20 @@
     found.cities.forEach(p => addChoice(t("{name}, {state} · City", {name:p.name,state:p.state}), run => {if(run!==searchRun)return false;destination.value=`${p.name}, ${p.state}`;map.setView([p.lat,p.lng],10);dropPin(p.lat,p.lng,`${p.name}, ${p.state}`);KampTrailData.refresh();return true;}));
   }
   const unverifiedHint=found=>!!found.wanted&&!!found.unverified&&found.sites.length>0;
-  const siteHint=found=>(unverifiedHint(found)?t("State not confirmed for these results. They come from the state's download area, which reaches past its borders.")+' ':'')+(found.siteTotal>found.sites.length?t("Showing {shown} of {total} campsite names.",{shown:found.sites.length,total:found.siteTotal})+' ':'')+t("Add a state to narrow campsite names, for example: South Fork Campground, WY. Miles are straight-line to the nearest city of 5,000 or more people.");
+  // A line under the matches. write() gives its text, and is asked again when the verification changes.
+  function showHint(write){const hint=document.createElement('p');hint.className='kt-search-hint';hint.textContent=write();searchResults.append(hint);shown.hint=hint;shown.write=write;}
+  const relabel=(choice,resolve=stateResolver())=>{if(!choice.site)return;choice.site.where=whereIs(resolve,choice.site);choice.label=siteLabel(choice.site);if(choice.text.nodeValue!==choice.label)choice.text.nodeValue=choice.label;};
+  // Corrects the matches on screen without replacing them, so keyboard focus stays on the same match.
+  function refreshChoices(){
+    const resolve=stateResolver(),toast=document.getElementById('toast');
+    choices.forEach(choice=>relabel(choice,resolve));
+    if(announced&&toast.textContent===t('Opened {name}',{name:announced.label})){relabel(announced,resolve);toast.textContent=t('Opened {name}',{name:announced.label});}
+    if(!shown)return;
+    if(shown.found.wanted)shown.found.unverified=!resolve.known;
+    if(shown.hint)shown.hint.textContent=shown.write();else if(unverifiedHint(shown.found))showHint(()=>siteHint(shown.found));
+  }
+  const shortHint=found=>found.short?t('Short name: only whole-word matches are listed. Type more of the campground name.')+' ':'';
+  const siteHint=found=>shortHint(found)+(unverifiedHint(found)?t("State not confirmed for these results. They come from the state's download area, which reaches past its borders.")+' ':'')+(found.siteTotal>found.sites.length?t("Showing {shown} of {total} campsite names.",{shown:found.sites.length,total:found.siteTotal})+' ':'')+t("Add a state to narrow campsite names, for example: South Fork Campground, WY. Miles are straight-line to the nearest city of 5,000 or more people.");
   // Suggestions while typing use the city list and listings already on this device. Nothing typed is sent anywhere.
   function suggest(){
     const run=dismissSearch();
@@ -587,16 +625,15 @@
       const show=()=>{
         const found=findMatches(query,true);
         searchResults.replaceChildren();listMatches(found);
-        const hint=document.createElement('p');hint.className='kt-search-hint';
-        hint.textContent=(choices.length?t("Choose a match, or press Search to also look up campsite names."):t("No city or state matches yet. Press Search to also look up campsite names, or enter latitude, longitude."))+(found.sites.length?' '+siteHint(found):'');
-        searchResults.append(hint);searchResults.hidden=false;
+        showHint(()=>(choices.length?t("Choose a match, or press Search to also look up campsite names."):t("No city or state matches yet. Press Search to also look up campsite names, or enter latitude, longitude."))+(found.sites.length?' '+siteHint(found):found.short?' '+shortHint(found).trim():''));
+        searchResults.hidden=false;
         return found;
       };
       const found=show();
       // A name with a state and no city by that name ("south fork campground, wy") is a campsite name search.
       // The national name list then loads without another press, and the matches are listed when it arrives.
       // A match that has keyboard focus is never replaced under the visitor.
-      if(!campsiteIndex.length&&found.wanted?.name.length>2&&!found.cities.length&&!found.states.length){
+      if(!campsiteIndex.length&&found.wanted&&!found.cities.length&&!found.states.length){
         await ensureSiteIndex();
         if(run===searchRun&&destination.value.trim()===query&&campsiteIndex.length&&!searchResults.contains(document.activeElement))show();
       }
@@ -635,27 +672,35 @@
     if(run!==searchRun||destination.value.trim()!==query)return;
     const found=findMatches(query,false),key=found.key,campsiteMatches=found.sites,cityMatches=found.cities;
     listMatches(found);
-    if(found.sites.length>1||unverifiedHint(found)){const hint=document.createElement('p');hint.className='kt-search-hint';hint.textContent=siteHint(found);searchResults.append(hint);}
+    if(found.sites.length>1||unverifiedHint(found)||(found.short&&found.sites.length))showHint(()=>siteHint(found));
     if (!searchResults.childNodes.length) {
       const note = document.createElement('p');
-      note.textContent = t("No match. Try a city and state (Albany, NY), choose a state, or enter latitude, longitude. Try a campground name or a nearby city.");
+      note.textContent = t("No match. Try a city and state (Albany, NY), choose a state, or enter latitude, longitude. Try a campground name or a nearby city.")+(found.short?' '+shortHint(found).trim():'');
       searchResults.append(note);
     }
     const exactCities=cityMatches.filter(p=>normalize(p.name+' '+p.state)===key||normalize(p.name+' '+(stateNames[p.state]||''))===key);
     const exactSites=campsiteMatches.filter(p=>normalize(p.name)===key);
     // One listing with the typed name in the typed state opens directly.
     const wantedSites=found.wanted?campsiteMatches.filter(p=>normalize(p.name)===found.wanted.name&&p.where.state===found.wanted.state):[];
-    // A name searched with a state is opened without a choice only when the state is verified. A lone match that
+    // A city named with its state opens as a city, whatever is known about campgrounds. A lone campsite match that
     // rests on a state file is listed, never opened for the visitor (Blowout Campground sits in Wyoming's file and in Idaho).
-    const unverifiedSite=!!found.wanted&&found.unverified&&found.sites.length>0;
-    const unique=unverifiedSite?null:choices.length===1?choices[0]:exactCities.length===1&&!exactSites.length?choices.find(c=>c.label===t('{name}, {state} · City',{name:exactCities[0].name,state:exactCities[0].state})):exactSites.length===1&&!cityMatches.length?choices.find(c=>c.label===siteLabel(exactSites[0])):wantedSites.length===1&&!cityMatches.length&&!found.states.length?choices.find(c=>c.label===siteLabel(wantedSites[0])):null;
+    const siteChoice=site=>choices.find(c=>c.site===site);
+    let unique=exactCities.length===1&&!exactSites.length?choices.find(c=>c.label===t('{name}, {state} · City',{name:exactCities[0].name,state:exactCities[0].state})):choices.length===1?choices[0]:exactSites.length===1&&!cityMatches.length?siteChoice(exactSites[0]):wantedSites.length===1&&!cityMatches.length&&!found.states.length?siteChoice(wantedSites[0]):null;
+    const held=!!unique?.site&&!mayOpen(found,unique.site);if(held)unique=null;
+    const offer=held=>{
+      searchResults.hidden=false;
+      if(choices.length>1&&!held)showToast(t('Several places match. Choose a result.'));
+      else if(unverifiedHint(found))showToast(t('The state could not be confirmed. Check the result before you open it.'));
+      else if(held)showToast(found.short?shortHint(found).trim():t('Check the state of this result before you open it.'));
+    };
     if(unique){
       let opened=false;
-      try{opened=await unique.action(run);}catch{if(run===searchRun)showToast(t("The selected location could not load. Please try again."), 'error');return;}
+      try{opened=await unique.action(run,site=>mayOpen(found,site));}catch{if(run===searchRun)showToast(t("The selected location could not load. Please try again."), 'error');return;}
       if(run!==searchRun)return;
-      if(opened===true)showToast(t('Opened {name}',{name:unique.label}));
+      if(opened==='unconfirmed'){refreshChoices();offer(true);}
+      else if(opened===true){relabel(unique);announced=unique;showToast(t('Opened {name}',{name:unique.label}));}
     }
-    else {searchResults.hidden=false;if(choices.length>1)showToast(t('Several places match. Choose a result.'));else if(unverifiedSite)showToast(t('The state could not be confirmed. Check the result before you open it.'));}
+    else offer(held);
   };
   document.addEventListener('keydown', e => {
     if(e.key!=='Escape')return;

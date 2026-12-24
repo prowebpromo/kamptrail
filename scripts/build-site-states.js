@@ -61,7 +61,8 @@ function stateOf(site, bounds) {
 // The catalogue these states were read from: the hash of the index's own source file hashes.
 const catalogueOf = index => crypto.createHash('sha256').update(JSON.stringify(index.source_sha256 || {}), 'utf8').digest('hex');
 
-function buildSiteStates(index, places, bounds) {
+// options.partial is for fixtures with a few states. The release build requires all 50 boxes.
+function buildSiteStates(index, places, bounds, options) {
   const exceptions = {}, boxes = {};
   let outside = 0;
   // One box per state, from its boundary. A listing outside the box is not in the state, so the browser can
@@ -80,7 +81,7 @@ function buildSiteStates(index, places, bounds) {
   }
   const sorted = Object.fromEntries(Object.keys(exceptions).sort().map(key => [key, [...new Set(exceptions[key])].sort()]));
   const data = {version: 1, source: 'U.S. Census Bureau state boundaries; nearest city from data/places-us.json', catalogue: catalogueOf(index), count: index.sites.length, outside, boxes, exceptions: sorted};
-  if (!DataQuality.validSiteStates(data)) throw new Error('Site state file failed its own validation');
+  if (!DataQuality.validSiteStates(data, options)) throw new Error('Site state file failed its own validation');
   return data;
 }
 function fromRepository(index) {

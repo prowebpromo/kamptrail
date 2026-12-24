@@ -1663,14 +1663,19 @@
     return {place, miles: identityMeters({lat, lng}, {lat: place.lat, lng: place.lng}) / 1609.344};
   }
   const SITE_STATE_CODES = new Set('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
-  const validBox = box => Array.isArray(box) && box.length === 4 && box.every(validNumber) && box[0] <= box[2] && box[1] <= box[3];
+  // [west, south, east, north] in degrees, on the globe, with a real width and height.
+  const validBox = box => Array.isArray(box) && box.length === 4 && box.every(validNumber)
+    && box[0] >= -180 && box[2] <= 180 && box[1] >= -90 && box[3] <= 90 && box[0] < box[2] && box[1] < box[3];
   // A state file is used only when every part of it is sound: recognized state codes (or "outside"), ids that are
-  // non-blank strings, no id assigned to two states, and one bounding box per state that has a boundary.
-  function validSiteStates(data) {
+  // non-blank strings, no id assigned to two states, and a sound bounding box for each of the 50 states.
+  // {partial: true} is for test fixtures with a few states only. It drops the "all 50" rule and nothing else.
+  // The app and the release build never pass it.
+  function validSiteStates(data, {partial = false} = {}) {
     if (!data || data.version !== 1 || typeof data.catalogue !== 'string' || !/^[0-9a-f]{64}$/.test(data.catalogue)) return false;
     const groups = data.exceptions, boxes = data.boxes;
     if (!groups || typeof groups !== 'object' || Array.isArray(groups) || !boxes || typeof boxes !== 'object' || Array.isArray(boxes)) return false;
     if (!Object.entries(boxes).every(([code, box]) => SITE_STATE_CODES.has(code) && validBox(box))) return false;
+    if (!partial && [...SITE_STATE_CODES].some(code => !Object.hasOwn(boxes, code))) return false;
     const seen = new Set();
     for (const [key, ids] of Object.entries(groups)) {
       if ((key !== 'outside' && !SITE_STATE_CODES.has(key)) || !Array.isArray(ids)) return false;
@@ -1682,8 +1687,8 @@
   // every state boundary, or null when no sound state file was given. near is nearestPlace's answer, computed here
   // unless the caller passes one it already has. possible(id, lat, lng, state) is a cheap test that never searches
   // the city list: false means the listing is certainly not in that state.
-  function siteStateResolver(data, places) {
-    const known = validSiteStates(data), byId = new Map();
+  function siteStateResolver(data, places, options) {
+    const known = validSiteStates(data, options), byId = new Map();
     if (known) for (const [key, ids] of Object.entries(data.exceptions)) for (const id of ids) byId.set(id, key === 'outside' ? '' : key);
     const resolve = (id, lat, lng, found) => {
       const near = found === undefined ? nearestPlace(places, lat, lng) : found, key = String(id);

@@ -158,8 +158,35 @@
     if(typeof CustomEvent==='function')window.dispatchEvent(new CustomEvent('kamptrail:dataupdated',{detail}));
   }
   async function loadIndex() {
-    if(!indexTask){const generation=catalogueGeneration;indexTask=(async()=>{await ensureHistory();const data=await fetchJSON('data/campsites/index.json');if(generation!==catalogueGeneration)throw historyUnavailable();checkHistoryBinding(data);state.index=data;return data;})().catch(error=>{if(generation===catalogueGeneration)state.historyStatus='unavailable';throw historyUnavailable();}).finally(()=>{if(generation===catalogueGeneration)indexTask=null;});}
+    if(!indexTask){const generation=catalogueGeneration;indexTask=(async()=>{await ensureHistory();const data=await fetchJSON('data/campsites/index.json');if(generation!==catalogueGeneration)throw historyUnavailable();checkHistoryBinding(data);state.index=data;if(check.states)checkMetadata().then(()=>announceCheck());return data;})().catch(error=>{if(generation===catalogueGeneration)state.historyStatus='unavailable';throw historyUnavailable();}).finally(()=>{if(generation===catalogueGeneration)indexTask=null;});}
     return indexTask;
+  }
+  // 2.67.0: whether the state of a listing may be shown. One answer for the whole app, kept here because every path
+  // that loads the catalogue runs through this file: the search box, shared links, saved stops, routes and planners.
+  // It is yes only while the state file (site-states.json) was built from the catalogue in use: its catalogue hash
+  // must equal the hash of the source file hashes in the catalogue's own metadata (index.json) and, once the national
+  // name list has loaded by any path, the hash of that list's too. A missing or refused file, another catalogue, a
+  // hash that cannot be computed and metadata not yet loaded all mean no. A reset clears all of it, and an answer
+  // that belongs to an earlier catalogue or a replaced request is dropped.
+  const check={states:null,statesTask:null,meta:null,index:null,told:false};
+  async function catalogueHash(sources){
+    try{if(!sources||typeof sources!=='object')return null;return [...new Uint8Array(await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(sources))))].map(v=>v.toString(16).padStart(2,'0')).join('');}catch{return null;}
+  }
+  const catalogueVerified=()=>!!check.states&&!!state.index&&check.meta?.index===state.index&&check.meta.hash===check.states.catalogue&&(!check.index||check.index.hash===check.states.catalogue);
+  // Search labels already on screen follow this event. changed: the name list was replaced or the catalogue was reset.
+  function announceCheck(changed=false,reset=false){
+    const verified=catalogueVerified();if(!changed&&verified===check.told)return;check.told=verified;
+    if(typeof CustomEvent==='function')window.dispatchEvent(new CustomEvent('kamptrail:catalogueverification',{detail:{verified,reset}}));
+  }
+  async function checkMetadata(){
+    const index=state.index;if(!index||(check.meta?.index===index&&check.meta.hash))return;
+    const hash=await catalogueHash(api.getCatalogueSources());
+    // A reset clears state.index, so this also drops a hash from an earlier catalogue.
+    if(state.index===index)check.meta={index,hash};
+  }
+  function loadSiteStates(){
+    if(!check.statesTask){const generation=catalogueGeneration,task=check.statesTask=fetchJSON('data/campsites/site-states.json').then(data=>{if(generation===catalogueGeneration)check.states=DataQuality.validSiteStates(data)?data:null;}).catch(()=>{if(check.statesTask===task)check.statesTask=null;});}
+    return check.statesTask.then(checkMetadata).then(()=>announceCheck());
   }
   // Static terrain samples have a separate validated cache. A stable per-state alias
   // survives manifest rotation; coordinate identity is checked again before use.
@@ -811,7 +838,16 @@
     loadSearchIndex(force=false){
       const generation=catalogueGeneration;
       if(force){state.searchIndexPromise=null;resolvedRedirects.clear();}
-      if(!state.searchIndexPromise)state.searchIndexPromise=ensureAdmission().then(()=>fetchJSON('data/campsites/search-index.json')).then(d=>{if(generation!==catalogueGeneration)throw historyUnavailable();checkHistoryBinding(d);if(d.version!==1||!Array.isArray(d.sites))throw new Error('Search index unavailable');return {...d,sites:d.sites.filter(s=>!historyIds.has(String(s.id))).map(s=>({...s,legacy_ids:(s.legacy_ids||[]).filter(id=>!historyIds.has(String(id)))}))};}).catch(e=>{if(generation===catalogueGeneration)state.searchIndexPromise=null;throw e;});
+      if(!state.searchIndexPromise){
+        const task=state.searchIndexPromise=ensureAdmission().then(()=>fetchJSON('data/campsites/search-index.json')).then(async d=>{
+          if(generation!==catalogueGeneration)throw historyUnavailable();checkHistoryBinding(d);if(d.version!==1||!Array.isArray(d.sites))throw new Error('Search index unavailable');
+          const data={...d,sites:d.sites.filter(s=>!historyIds.has(String(s.id))).map(s=>({...s,legacy_ids:(s.legacy_ids||[]).filter(id=>!historyIds.has(String(id)))}))};
+          // The list is checked before anyone receives it, whoever asked for it.
+          const hash=await catalogueHash(d.source_sha256);if(generation!==catalogueGeneration)throw historyUnavailable();
+          if(state.searchIndexPromise===task){check.index={data,hash};announceCheck(true);}
+          return data;
+        }).catch(e=>{if(state.searchIndexPromise===task)state.searchIndexPromise=null;throw e;});
+      }
       return state.searchIndexPromise;
     },
     // Read-only render of one listing's popup markup, for tests and the evidence fixture.
@@ -820,7 +856,13 @@
     getCurrentFilters:()=>window.kamptrailFilters || defaults(),
     updateFilters(filters){window.kamptrailFilters={...defaults(),...filters};updateMarkers();requestForecast();},
     getAllCampsites:()=>state.allCampsites,
-    // The source file hashes in the catalogue's own metadata. Search binds the state file to them.
+    loadSiteStates,
+    catalogueVerified,
+    // The state file, only while it is verified. A caller that holds a name list passes it: a list other than the
+    // one that was checked gets no states.
+    getVerifiedSiteStates:list=>catalogueVerified()&&(!list||check.index?.data===list)?check.states:null,
+    getSearchIndex:()=>check.index?.data||null,
+    // The source file hashes in the catalogue's own metadata. The state file is bound to them.
     getCatalogueSources:()=>state.index?.source_sha256||null,
     getSiteDetails:()=>state.siteDetails||null,
     ensureSiteDetails,
@@ -856,7 +898,7 @@
       return feature?{kind:'active',feature}:{kind:'missing'};
     },
     getHistoricalById:id=>historyIds.get(String(id)),
-    async retryHistory(){catalogueGeneration++;resolvedRedirects.clear();history=null;historyTask=null;indexTask=null;historyDigest=null;historyIds=new Map();state.historyMismatch=false;state.index=null;state.searchIndexPromise=null;identity=null;identityTask=null;stateInputs.clear();mergedRaw.clear();agencyRaw.clear();agencyFailed.clear();state.agencyStates=new Set();state.agencyCounts={};state.agencyIndex='pending';delete state.agencyIndexError;state.agencyRetry=null;state.loading.clear();state.loadedStates.clear();state.failed.clear();state.allCampsites=[];updateMarkers();await ensureAdmission();await loadAgencyIndex();state.historyStatus='ready';ensureIdentity(true);await onView();notify();return api.getLoadStatus();},
+    async retryHistory(){catalogueGeneration++;resolvedRedirects.clear();history=null;historyTask=null;indexTask=null;historyDigest=null;historyIds=new Map();state.historyMismatch=false;state.index=null;state.searchIndexPromise=null;Object.assign(check,{states:null,statesTask:null,meta:null,index:null});announceCheck(true,true);identity=null;identityTask=null;stateInputs.clear();mergedRaw.clear();agencyRaw.clear();agencyFailed.clear();state.agencyStates=new Set();state.agencyCounts={};state.agencyIndex='pending';delete state.agencyIndexError;state.agencyRetry=null;state.loading.clear();state.loadedStates.clear();state.failed.clear();state.allCampsites=[];updateMarkers();await ensureAdmission();await loadAgencyIndex();state.historyStatus='ready';ensureIdentity(true);await onView();notify();return api.getLoadStatus();},
     getIdentityStatus:()=>({hosts:identity?'published':'fallback',shown:shownIds.size}),
     getDestinationStatus:()=>({ledger:DataQuality.destinationGeneration()?'loaded':'pending',generation:DataQuality.destinationGeneration()}),
     ensureDestinations,
