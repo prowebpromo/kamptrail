@@ -86,9 +86,14 @@ test('Tahoe: rendered search, map, detail, comparison, itinerary, directions and
     console.log('Tahoe exact matches',name,matches);
     expect(matches).toContain(id);
     const choices = page.locator('#search-results').getByRole('button',{name:name+' · Campsite',exact:true});
-    await expect(choices).toHaveCount(matches.length);
-    await choices.nth(matches.indexOf(id)).click();
     const detail = page.locator('.kt-site-popup[data-kt-place-id="'+id+'"]');
+    // Search lists several matches, and opens the only match directly. A refresh can add or remove a namesake.
+    await expect(choices.first().or(detail)).toBeVisible({timeout:35000});
+    if (await detail.count()) expect(matches).toEqual([id]);
+    else {
+      await expect(choices).toHaveCount(matches.length);
+      await choices.nth(matches.indexOf(id)).click();
+    }
     try { await expect(detail).toBeVisible({timeout:35000}); }
     catch (e) {
       console.log(await page.locator('#toast,#search-results,.kt-site-popup,#result-list h3').allInnerTexts().then(a=>a.slice(0,10)));
@@ -110,6 +115,8 @@ test('Tahoe: rendered search, map, detail, comparison, itinerary, directions and
     expect(batches[i+2].destinations).toHaveLength(1);
     expect(same(batches[i+2].destinations[0],lot)).toBe(true);
     // Reopen directly from the map marker, independent of the search callback.
+    // The previous campground's popup fades out as this one opens.
+    await expect(page.locator('.leaflet-popup')).toHaveCount(1);
     await page.locator('.leaflet-popup-close-button').click();
     await expect(detail).toHaveCount(0);
     const marker = page.locator('#map .custom-marker[title="'+name+'"]');
