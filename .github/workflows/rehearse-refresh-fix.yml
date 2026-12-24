@@ -49,6 +49,11 @@ jobs:
             node scripts/merge_campsite_data.js --state="$s"
           done
           grep -c 'osm:way:713214431"' data/opencampingmap/TX.geojson || echo 'Deleted Texas element is absent, as intended'
+          # The fee checker runs against its committed state, as it will on Sunday, whatever the agency site answers.
+          git checkout HEAD -- data/sources/usfs-fee-checks.json
+          pip install -q requests pyyaml
+          python3 scripts/recheck_usfs_fee_pages.py
+          python3 scripts/build_agency_states.py
           python3 .github/rehearsal/mutate.py "$PWD" ${{ matrix.change }}
           bash .github/rehearsal/rebuild.sh
           tar czf "$RUNNER_TEMP/tree.tgz" data docs/REST_AREAS_PILOT_2.15.json

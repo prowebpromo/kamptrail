@@ -39,13 +39,10 @@ test('backup never equals base, at most five hikes, and the day vehicle never ch
   assert.deepEqual(S.criteria(S.clean({...plan, day: {kind: 'car', lengthFt: 15}})), S.criteria(S.clean(plan)));
 });
 
-const Routes = {miles: (a, b) => { const R = 3958.8, r = x => x * Math.PI / 180, dLat = r(b[1] - a[1]), dLng = r(b[0] - a[0]);
-      return 2 * R * Math.asin(Math.sqrt(Math.sin(dLat / 2) ** 2 + Math.cos(r(a[1])) * Math.cos(r(b[1])) * Math.sin(dLng / 2) ** 2)); },
-  indexFeature: (row, table) => DQ.attachSiteDetails({type: 'Feature', geometry: {type: 'Point', coordinates: [row.lng, row.lat]}, properties: {id: row.id, name: row.name, facility_id: row.m?.c || null, type: row.m?.t}}, table)};
-const campgrounds = (sites, details) => S.campgroundsIn(hikes.regions['south-lake-tahoe'], {sites}, details, S.clean(plan), {DataQuality: DQ, Routes});
+const Tahoe = require('./helpers/lake-tahoe.js'), {campgrounds} = Tahoe;
 
 test('South Lake Tahoe from a frozen inventory: 35 ft fifth wheel, no hookups, exact counts', () => {
-  const {sites, facilities} = require('./fixtures/south-lake-tahoe-inventory.json');
+  const {sites, facilities} = Tahoe.frozen;
   const camps = campgrounds(sites, facilities);
   const by = Object.fromEntries(camps.map(c => [c.id, c.result]));
   assert.equal(by['ridb:232769']?.qualifying, 51, 'Fallen Leaf');
@@ -55,15 +52,14 @@ test('South Lake Tahoe from a frozen inventory: 35 ft fifth wheel, no hookups, e
 });
 
 test('South Lake Tahoe from the current data: every count comes from that campground\'s own current site list', () => {
-  const {sites} = JSON.parse(fs.readFileSync('data/campsites/search-index.json', 'utf8'));
-  const {facilities} = JSON.parse(fs.readFileSync('data/campsites/ridb-sites.json', 'utf8'));
+  const {sites, facilities} = Tahoe.current();
   const camps = campgrounds(sites, facilities), rows = new Map(sites.map(row => [row.id, row]));
   assert.ok(camps.length > 0);
   const documented = camps.filter(c => ['fits', 'caveat'].includes(c.result.state));
   assert.ok(documented.length > 0, 'the area still lists sites for this rig');
   assert.deepEqual(camps.slice(0, documented.length), documented, 'documented matches first');
   for (const c of camps) {
-    assert.ok(c.miles <= hikes.regions['south-lake-tahoe'].radius_mi, c.id);
+    assert.ok(c.miles <= Tahoe.region.radius_mi, c.id);
     const listed = facilities[rows.get(c.id).m.c];
     if (!listed) { assert.ok(!documented.includes(c), c.id + ' has no site list to document a match'); continue; }
     // The same campground alone, from its own row and site list, gives the same count.

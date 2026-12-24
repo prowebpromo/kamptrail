@@ -5,6 +5,10 @@ const fs = require('node:fs'), path = require('node:path');
 const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=', 'base64');
 const hikes = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/hikes/hikes.json'), 'utf8'));
 const FALLEN = 'ridb:232769', NEVADA = 'ridb:232768', KENT = 'ridb:232874';
+// Exact counts read a frozen inventory (2026-12-24). One test below reads the current one and compares it with the engine.
+const Tahoe = require('../helpers/lake-tahoe.js');
+const live = file => JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/campsites', file), 'utf8'));
+const FROZEN = {'search-index.json': JSON.stringify({...live('search-index.json'), sites: Tahoe.frozen.sites}), 'ridb-sites.json': JSON.stringify({...live('ridb-sites.json'), facilities: Tahoe.frozen.facilities})};
 const point = id => hikes.arrivals[id].point;
 // Synthetic, test-only: the Moraine lot set back to pending (its state before Codex's 2026-12-17 verification), to prove
 // an unverified arrival is shown and never sent. This is the original acceptance item 3 shape: 8 drive, 1 walk, 1 pending.
@@ -15,7 +19,7 @@ const NEVER = [[38.93563493, -120.0534906], [38.9333381, -120.0513083]];
 
 // Documented open-season fixture: 15 July 2027. Bayview and Fallen Leaf publish mid-May to mid-October.
 const SUMMER = new Date('2027-07-15T17:00:00Z'), WINTER = new Date('2027-01-15T17:00:00Z');
-async function setup(page, context, {fixture = null, delay = 0, when = SUMMER, answer = null, install = false} = {}) {
+async function setup(page, context, {fixture = null, delay = 0, when = SUMMER, answer = null, install = false, inventory = 'frozen'} = {}) {
   const sent = [];
   // Both routing endpoints are intercepted. Nothing in these tests reaches a live router.
   sent.routes = [];
@@ -23,6 +27,7 @@ async function setup(page, context, {fixture = null, delay = 0, when = SUMMER, a
   // install: a running fake clock whose timers can be fast-forwarded (2.66.3, M6). Otherwise a fixed time.
   if (install) await page.clock.install({time: when}); else await page.clock.setFixedTime(when);
   await context.route(/^https:\/\//, r => r.fulfill({contentType: 'image/png', body: pixel}));
+  if (inventory === 'frozen') for (const [file, body] of Object.entries(FROZEN)) await context.route('**/data/campsites/' + file, r => r.fulfill({contentType: 'application/json', body}));
   await page.route('**/api/drive-times.php', async r => {
     const body = JSON.parse(r.request().postData()); sent.push(body); (sent.times ||= []).push(Date.now());
     if (delay) await new Promise(x => setTimeout(x, delay));
@@ -80,6 +85,15 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
       // No sideways scrolling on a phone.
       expect(await page.evaluate(() => document.querySelector('#kt-stay').scrollWidth <= document.querySelector('#kt-stay').clientWidth + 1)).toBe(true);
       expect(errors).toEqual([]);
+    });
+
+    test('current catalogue: each campground shows the count the engine finds in its current site list', async ({page, context}) => {
+      await setup(page, context, {inventory: 'current'});
+      const d = await fill(page);
+      const now = Tahoe.current(), camps = Tahoe.campgrounds(now.sites, now.facilities), documented = camps.filter(c => ['fits', 'caveat'].includes(c.result.state));
+      expect(documented.length).toBeGreaterThan(1);
+      await expect(d.locator('[data-camp]:not([data-extra])')).toHaveCount(documented.length);
+      for (const c of documented) await expect(d.locator(`[data-camp="${c.id}"]`)).toContainText(new RegExp(`(^|\\D)${c.result.qualifying} sites? lists? `));
     });
 
     test('one arrival set back to pending (test fixture): eight drive pairs, one walk, one pending; 20 ft and towing drop Vikingsholm before sending', async ({page, context}) => {

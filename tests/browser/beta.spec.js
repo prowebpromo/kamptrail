@@ -1,5 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const AxeBuilder=require('@axe-core/playwright').default;
+const {publishFrozen,serveFrozen}=require('./helpers/frozen-catalogue.js');
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=','base64');
 test.use({viewport:{width:390,height:844},serviceWorkers:'block'});
 test.beforeEach(async({context})=>context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel})));
@@ -27,7 +28,10 @@ test('entry notices follow manual filter changes, keep valid narrowing and prese
  await ready(page,'/?mode=overnight-parking&state=UT');await page.locator('#filters').click();await page.locator('#f-type').selectOption('established');await expect(page.locator('#kt-entry-state')).toBeHidden();expect(await page.evaluate(()=>KampTrailBeta.entry.mode)).toBe(null);await page.locator('#kt-f-close').click();
  await ready(page,'/?mode=free-camping&state=UT');await page.evaluate(()=>{history.replaceState(null,'',location.href+'#site=usfs%3A5981');KampTrailFilters.reset();KampTrailFilters.reset();});await expect(page.locator('#kt-entry-state')).toBeHidden();expect(new URL(page.url()).hash).toBe('#site=usfs%3A5981');expect(new URL(page.url()).searchParams.has('mode')).toBe(false);expect(await page.evaluate(()=>KampTrailBeta.entry.mode)).toBe(null);
 });
-for(const id of ['osm:way:1548179559','usfs:5981'])test('shared campsite '+id+' keeps precedence over mode, state and nearby requests',async({page})=>{
+// Abbott Campground (ID) as published on 2026-12-24. A refresh may change its fee or withdraw it.
+const abbott=publishFrozen(require('../fixtures/abbott-catalogue.json'));
+for(const id of ['osm:way:1548179559','usfs:5981'])test('shared campsite '+id+' keeps precedence over mode, state and nearby requests',async({page,context})=>{
+ await serveFrozen(context,abbott);
  await page.addInitScript(()=>{localStorage.setItem('kt_filters_mvp',JSON.stringify({cost:'free',rigLength:60}));window.nearRequests=0;Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition(ok){window.nearRequests++;ok({coords:{latitude:30,longitude:-100,accuracy:100}});}}});});
  const hash='#site='+encodeURIComponent(id);await page.goto('/?mode=free-camping&state=UT&near=1'+hash);await page.evaluate(()=>KampTrailMapLoader.start());
  await expect(page.locator('[data-kt-place-id="osm:way:1548179559"]')).toBeVisible();
@@ -52,12 +56,13 @@ test('three real searches offer installation without opening a dialog; dismissal
 test('an observed installation remains remembered after a regular browser tab reload',async({page})=>{
  await ready(page);await page.evaluate(()=>{window.dispatchEvent(new Event('appinstalled'));KampTrailBeta.search();KampTrailBeta.search();KampTrailBeta.search();});await page.reload();await page.evaluate(()=>KampTrailMapLoader.start());await page.locator('#destination').fill('38.57,-109.55');await page.locator('#destination').press('Enter');expect(await page.evaluate(()=>KampTrailBeta.status().installed)).toBe(true);await expect(page.locator('#kt-use-nudge')).toBeHidden();
 });
-test('the same recently viewed campsite can be reopened repeatedly without changing its stored id',async({page})=>{
+test('the same recently viewed campsite can be reopened repeatedly without changing its stored id',async({page,context})=>{
+ await serveFrozen(context,abbott);
  const id='usfs:5981';await page.addInitScript(id=>localStorage.setItem('kt_beta_use_v1',JSON.stringify({visits:1,searches:0,views:0,saves:0,last:Date.now(),recent:[{id,name:'Abbott legacy link'}]})),id);
  await page.goto('/?mode=free-camping&state=UT&near=1#site='+encodeURIComponent(id));await page.evaluate(()=>KampTrailMapLoader.start());await expect(page.locator('[data-kt-place-id="osm:way:1548179559"]')).toBeVisible();
  // Keep the previously published legacy identity as the recent selection.
  await page.reload();await page.evaluate(()=>KampTrailMapLoader.start());
- for(let attempt=0;attempt<2;attempt++){await page.evaluate(()=>map.closePopup());await page.locator('#kt-recent').click();await page.locator('#kt-recent-dialog li button').filter({hasText:'Abbott legacy link'}).click();await expect(page.locator('[data-kt-place-id="osm:way:1548179559"]')).toBeVisible();expect(new URL(page.url()).hash).toBe('#site='+encodeURIComponent(id));}
+ for(let attempt=0;attempt<2;attempt++){await page.evaluate(()=>map.closePopup());await expect(page.locator('.leaflet-popup')).toHaveCount(0);await page.locator('#kt-recent').click();await page.locator('#kt-recent-dialog li button').filter({hasText:'Abbott legacy link'}).click();await expect(page.locator('[data-kt-place-id="osm:way:1548179559"]')).toBeVisible();expect(new URL(page.url()).hash).toBe('#site='+encodeURIComponent(id));}
  expect(await page.evaluate(()=>KampTrailBeta.status().recent.some(x=>x.id==='usfs:5981'))).toBe(true);
 });
 test('real campsite viewing and saving unlock recruitment, retain exact recent IDs and emit bounded metadata',async({page})=>{

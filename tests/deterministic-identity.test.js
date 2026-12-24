@@ -9,33 +9,17 @@ const vm=require('node:vm');
 const crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..');
 const {identityHosts}=require('../scripts/build-identity-hosts.js');
-const {listingRow,publish}=require('../scripts/build-search-index.js');
+const {listingRow}=require('../scripts/build-search-index.js');
+const {publishFrozen}=require('./helpers/frozen-catalogue.js');
 const DQ=require('../data-quality.js');
 const dir=path.join(root,'data/campsites');
 const {webcrypto}=require('node:crypto');
-const os=require('node:os');
 const indexText=fs.readFileSync(path.join(dir,'search-index.json'),'utf8'),index=JSON.parse(indexText),byId=new Map(index.sites.map(s=>[s.id,s]));
 
 // The named cases below were measured on real records that a weekly refresh may move, rename or withdraw. This is a
 // frozen copy of those records, published by the real build into its own folder. The same rules are checked on the
 // current catalogue in the "current catalogue" tests, for whichever listings it holds.
-const frozen=(()=>{
-  const data=require('./fixtures/identity-cases.json'),folder=fs.mkdtempSync(path.join(os.tmpdir(),'kt-identity-'));
-  process.on('exit',()=>fs.rmSync(folder,{recursive:true,force:true}));
-  fs.mkdirSync(path.join(folder,'agency'));
-  const write=(name,value)=>fs.writeFileSync(path.join(folder,name),JSON.stringify(value));
-  const states=fs.readdirSync(dir).filter(name=>/^[A-Z]{2}_merged\.geojson$/.test(name)).map(name=>name.slice(0,2));
-  for(const code of states)write(code+'_merged.geojson',{type:'FeatureCollection',features:data.merged[code]||[]});
-  for(const [code,features] of Object.entries(data.agency))write('agency/'+code+'.geojson',{type:'FeatureCollection',features});
-  write('agency/index.json',{version:1,states:Object.keys(data.agency)});
-  for(const [name,value] of Object.entries(data.sidecars))write(name,value);
-  write('index.json',{generated:'2026-12-24T00:00:00.000Z',total_sites:0,states:states.map(state=>({state,count:0})),version:'3.0'});
-  write('search-index.json',{sites:data.sites});
-  const saved=console.log;console.log=()=>{};
-  try{publish(folder);}finally{console.log=saved;}
-  const built=JSON.parse(fs.readFileSync(path.join(folder,'search-index.json'),'utf8'));
-  return {folder,reviewed:data.sites,index:built,byId:new Map(built.sites.map(s=>[s.id,s]))};
-})();
+const frozen=publishFrozen(require('./fixtures/identity-cases.json'));
 
 function harness({catalogue=null,hosts='served',delay={},fail=new Set(),sidecarDelay=0,redirects=null}={}){
   const host={mode:hosts};
