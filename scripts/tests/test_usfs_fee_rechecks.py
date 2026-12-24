@@ -159,6 +159,15 @@ def page(fee='No fees are required for this site', extra='', lat='40.0'):
             f'<a href="/r03/example/alerts/order">Closure notice</a>{extra}</main><footer>footer</footer></html>').encode()
 
 
+def raises(error):
+    def getter(url):
+        raise error
+    return getter
+
+
+REFUSED = raises(urllib.error.HTTPError('u', 403, 'Forbidden', None, None))
+
+
 class RecheckTests(unittest.TestCase):
     def setUp(self):
         self.review = review()
@@ -231,12 +240,146 @@ class RecheckTests(unittest.TestCase):
             receipt = check.run_checks(self.reviews, self.baseline, refused, '2026-11-01T13:00:00Z', now=check.instant('2026-11-01T13:00:00Z'))
             row = receipt['records'][0]
             self.assertEqual(row['status'], 'unreachable')
+            self.assertEqual(row.get('http_status'), getattr(error, 'code', None))
             self.assertIsNone(row['valid_until'])
             with patch.object(check, 'load_checks', return_value={35347: row}), patch.object(usfs, 'load_fee_reviews', return_value=self.reviews):
                 self.assertIsNone(check.validation(self.review, date(2026, 11, 1)))
                 self.assertFalse(check.validation({**self.review, 'text': '$8 per night'}, date(2026, 11, 1)))
                 self.assertEqual(usfs.applicable_fee_review(item, '2026-11-28'), self.review)
                 self.assertIsNone(usfs.applicable_fee_review(item, '2026-11-29'), 'an outage never extends the human deadline')
+
+    def run_at(self, when, getter, previous=None, reviews=None, baseline=None):
+        return check.run_checks(reviews or self.reviews, baseline or self.baseline, getter, when,
+                                now=check.instant(when), previous=previous)
+
+    def fee(self, receipt, reviews=None):
+        from test_usfs_fee_reviews import row
+        with patch.object(check, 'load_checks', return_value={35347: receipt['records'][0]}), \
+                patch.object(usfs, 'load_fee_reviews', return_value=reviews or self.reviews):
+            return usfs.to_feature(row(recareaid=35347), receipt['checked_at'][:10])['properties']['fee_status']
+
+    def test_outage_never_clears_an_earlier_contradiction(self):
+        gone = raises(urllib.error.HTTPError('u', 404, 'x', None, None))
+        findings = {
+            'price': lambda u: page(fee='$12 per night'),
+            'identity': lambda u: page(lat='41.0'),
+            'name': lambda u: page().replace(b'Reviewed Campground', b'Another Campground'),
+            'notice': lambda u: page(extra='<p>New notice</p>') if '/alerts/' in u else page(),
+            'missing': gone,
+            'missing notice': lambda u: gone(u) if '/alerts/' in u else page(),
+        }
+        for name, getter in findings.items():
+            with self.subTest(finding=name):
+                first = self.run_at('2026-11-01T13:00:00Z', getter)
+                self.assertEqual(self.fee(first), 'unknown')
+                second = self.run_at('2026-11-08T13:00:00Z', REFUSED, first)
+                third = self.run_at('2026-11-15T13:00:00Z', REFUSED, second)
+                # The campground page alone recovering does not verify the notice.
+                partial = self.run_at('2026-11-16T13:00:00Z', lambda u: REFUSED(u) if '/alerts/' in u else page(), third)
+                for later in (second, third, partial):
+                    row = later['records'][0]
+                    self.assertEqual(row['status'], 'contradiction_unresolved')
+                    self.assertEqual(row['unresolved']['status'], first['records'][0]['status'])
+                    self.assertEqual(row['unresolved']['checked_at'], '2026-11-01T13:00:00Z')
+                    self.assertEqual(self.fee(later), 'unknown')
+                clean = self.run_at('2026-11-17T13:00:00Z', lambda u: page(), partial)
+                self.assertEqual(self.fee(clean), 'free')
+                self.assertEqual(self.fee(self.run_at('2026-11-18T13:00:00Z', REFUSED, clean)), 'free')
+
+    def test_only_a_later_review_and_baseline_resolve_a_contradiction_during_an_outage(self):
+        first = self.run_at('2026-11-01T13:00:00Z', lambda u: page(fee='$12 per night'))
+        for reviewed, captured, expected in (('2026-10-31', '2026-11-02T12:00:00Z', 'unknown'),
+                                             ('2026-11-01', '2026-11-02T12:00:00Z', 'unknown'),
+                                             ('2026-11-02', '2026-11-01T12:00:00Z', 'unknown'),
+                                             ('2026-11-02', '2026-11-02T12:00:00Z', 'free')):
+            with self.subTest(reviewed=reviewed, captured=captured):
+                reviews = {35347: {**self.review, 'retrieved_at': reviewed}}
+                baseline = check.capture_baselines(reviews, lambda u: page())
+                baseline['captured_at'] = captured
+                later = self.run_at('2026-11-08T13:00:00Z', REFUSED, first, reviews, baseline)
+                self.assertEqual(self.fee(later, reviews), expected)
+
+    def test_every_campground_and_notice_response_combination(self):
+        ok = lambda u: page()
+        changed = lambda u: page(extra='<p>Changed</p>')
+        http = lambda code: raises(urllib.error.HTTPError('u', code, 'x', None, None))
+        redirect = raises(ValueError('Official page redirected; destination requires review'))
+        ambiguous = lambda u: b'<html>' + b'No main region here. ' * 20 + b'</html>'
+        outages = [http(403), http(429), http(503), raises(TimeoutError('x')), raises(ConnectionResetError('x')),
+                   raises(urllib.error.URLError('x'))]
+        adverse = [changed, http(404), http(410), redirect, ambiguous]
+        cases = [(ok, ok, 'unchanged')]
+        cases += [(ok, o, 'unreachable') for o in outages] + [(o, ok, 'unreachable') for o in outages]
+        cases += [(o, n, 'unreachable') for o in outages for n in outages]
+        cases += [(c, a, 'dependency_changed_or_unavailable') for c in [ok, *outages] for a in adverse]
+        cases += [(a, n, None) for a in adverse for n in [ok, *outages, *adverse]]
+        for index, (campground, notice, status) in enumerate(cases):
+            with self.subTest(case=index, status=status):
+                receipt = self.run_at('2026-11-01T13:00:00Z', lambda u: (notice if '/alerts/' in u else campground)(u))
+                row = receipt['records'][0]
+                if status is None:
+                    self.assertIn(row['status'], ('changed', 'unavailable_or_ambiguous'))
+                else:
+                    self.assertEqual(row['status'], status)
+                self.assertEqual(self.fee(receipt), 'free' if status in ('unchanged', 'unreachable') else 'unknown')
+                self.assertEqual(row['valid_until'] is not None, status == 'unchanged')
+
+    def test_contradictory_unreachable_receipts_are_rejected(self):
+        notice = self.review['notice_review']['source_url']
+        full = self.run_at('2026-11-01T13:00:00Z', REFUSED)
+        only_notice = self.run_at('2026-11-01T13:00:00Z', lambda u: REFUSED(u) if '/alerts/' in u else page())
+        finding = {'status': 'changed', 'checked_at': '2026-10-31T13:00:00Z'}
+        edits = [
+            (full, lambda r, row: r['dependencies'].clear()),
+            (full, lambda r, row: r['dependencies'].update({'https://www.fs.usda.gov/r03/other': {'status': 'unchanged'}})),
+            (full, lambda r, row: r['dependencies'].update({notice: {'status': 'changed', 'page_sha256': '0' * 64}})),
+            (full, lambda r, row: r['dependencies'].update({notice: {'status': 'unchanged', 'page_sha256': '0' * 64}})),
+            (full, lambda r, row: r['dependencies'][notice].update(http_status=404)),
+            (full, lambda r, row: r['dependencies'][notice].pop('reason')),
+            (full, lambda r, row: row.update(observed_page_sha256='0' * 64)),
+            (full, lambda r, row: row.update(raw_sha256='0' * 64)),
+            (full, lambda r, row: row.pop('reason')),
+            (full, lambda r, row: row.pop('http_status')),
+            (full, lambda r, row: row.update(http_status=404)),
+            (full, lambda r, row: row.update(reason='Official page identity changed')),
+            (full, lambda r, row: row.update(valid_until='2026-11-30')),
+            (full, lambda r, row: row.update(unresolved=finding)),
+            (full, lambda r, row: row.update(status='contradiction_unresolved')),
+            (only_notice, lambda r, row: row.update(observed_page_sha256='0' * 64)),
+            (only_notice, lambda r, row: r['dependencies'].update({notice: {'status': 'unchanged',
+                'page_sha256': self.baseline['dependencies'][notice]['semantic_sha256']}})),
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            b, c = Path(folder)/'baseline.json', Path(folder)/'checks.json'
+            b.write_text(json.dumps(self.baseline))
+            with patch.object(check, 'BASELINES', b), patch.object(check, 'CHECKS', c), patch.object(check, 'PILOT', frozenset((35347,))):
+                for good in (full, only_notice):
+                    check.load_checks.cache_clear()
+                    c.write_text(json.dumps(good))
+                    self.assertEqual(check.load_checks()[35347]['status'], 'unreachable')
+                for index, (source, edit) in enumerate(edits):
+                    with self.subTest(edit=index):
+                        bad = copy.deepcopy(source)
+                        edit(bad, bad['records'][0])
+                        check.load_checks.cache_clear()
+                        c.write_text(json.dumps(bad))
+                        with self.assertRaises(ValueError): check.load_checks()
+
+    def test_checker_command_carries_findings_from_the_published_receipt(self):
+        with tempfile.TemporaryDirectory() as folder:
+            b, c = Path(folder)/'baseline.json', Path(folder)/'checks.json'
+            b.write_text(json.dumps(self.baseline))
+            c.write_text(json.dumps(self.run_at('2026-11-01T13:00:00Z', lambda u: page(fee='$12 per night'))))
+            with patch.object(check, 'BASELINES', b), patch.object(check, 'CHECKS', c), patch.object(check, 'PILOT', frozenset((35347,))), \
+                    patch.object(check, 'load_reviews', return_value=self.reviews), patch.object(check, 'fetch', REFUSED), \
+                    patch.object(check.time, 'sleep'):
+                check.main([])
+                self.assertEqual(json.loads(c.read_text())['records'][0]['status'], 'contradiction_unresolved')
+                self.assertEqual(check.load_checks()[35347]['unresolved']['status'], 'changed')
+                broken = json.loads(c.read_text())
+                del broken['records'][0]['unresolved']
+                c.write_text(json.dumps(broken))
+                with self.assertRaises(ValueError): check.main([])
 
     def test_manual_hard_cap_and_baseline_evidence_pin(self):
         receipt = check.run_checks(self.reviews, self.baseline, lambda u: page(), '2027-04-27T12:00:00Z', now=check.instant('2027-04-27T12:00:00Z'))

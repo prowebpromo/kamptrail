@@ -25,6 +25,10 @@ VALID_DAYS = 30
 MANUAL_DAYS = 180
 LIMIT = 2_000_000
 VOID = frozenset('area base br col embed hr img input link meta param source track wbr'.split())
+# Findings that contradict or invalidate the reviewed evidence. An outage never clears one.
+ADVERSE = frozenset(('changed', 'dependency_changed_or_unavailable', 'unavailable_or_ambiguous'))
+STATUSES = ADVERSE | {'unchanged', 'unreachable', 'contradiction_unresolved', 'manual_review_due'}
+OUTAGES = frozenset(('URLError', 'TimeoutError', 'ConnectionError'))
 IGNORED = frozenset(('script', 'style', 'svg', 'template', 'noscript'))
 
 
@@ -153,14 +157,31 @@ def fetch(url):
         return response.read(LIMIT + 1)
 
 
-def unreachable(error):
-    """True only when the site gave no answer about the page (refusal or outage).
+def outage_status(code):
+    return type(code) is int and (code in (403, 429) or 500 <= code <= 599)
 
-    A missing (404/410) or redirected page is an answer, so it still blocks.
+
+def failure(error):
+    """Classify a failed fetch or parse.
+
+    'unreachable' means the site gave no answer about the page (refusal, server
+    error or lost connection). A missing, redirected or ambiguous page is an
+    answer, so it is adverse.
     """
     if isinstance(error, urllib.error.HTTPError):
-        return error.code in (403, 429) or 500 <= error.code <= 599
-    return isinstance(error, (urllib.error.URLError, TimeoutError, ConnectionError))
+        return {'status': 'unreachable' if outage_status(error.code) else 'unavailable_or_ambiguous',
+                'reason': 'HTTPError', 'http_status': error.code}
+    for kind in (TimeoutError, ConnectionError, urllib.error.URLError):
+        if isinstance(error, kind):
+            return {'status': 'unreachable', 'reason': kind.__name__}
+    return {'status': 'unavailable_or_ambiguous',
+            'reason': str(error)[:200] if isinstance(error, ValueError) else type(error).__name__}
+
+
+def recognized_outage(entry):
+    if entry.get('reason') == 'HTTPError':
+        return outage_status(entry.get('http_status'))
+    return entry.get('reason') in OUTAGES and 'http_status' not in entry
 
 
 def load_reviews():
@@ -190,19 +211,54 @@ def capture_baselines(reviews, getter=fetch):
     return result
 
 
-def run_checks(reviews, baseline, getter=fetch, checked_at=None, now=None):
+def adverse_finding(row):
+    """The unresolved finding a receipt row carries, or None."""
+    if row['status'] == 'contradiction_unresolved':
+        return row['unresolved']
+    if row['status'] in ADVERSE:
+        return {k: row[k] for k in ('status', 'checked_at', 'reason', 'http_status', 'observed_page_sha256') if k in row}
+    return None
+
+
+def valid_finding(finding):
+    try:
+        return finding['status'] in ADVERSE and bool(instant(finding['checked_at']))
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def load_previous():
+    """Read the last receipt for its adverse findings, whatever baseline it was pinned to."""
+    if not CHECKS.exists():
+        return None
+    previous = json.loads(CHECKS.read_text())
+    rows = previous.get('records', [])
+    if len(rows) != len(PILOT) or {r.get('recareaid') for r in rows} != PILOT or any(
+            r.get('status') not in STATUSES or
+            (r['status'] == 'contradiction_unresolved' and not valid_finding(r.get('unresolved'))) for r in rows):
+        raise ValueError('Previous fee receipt is invalid; its findings cannot be carried forward')
+    return previous
+
+
+def check_dependency(url, prior, getter):
+    try:
+        page = snapshot(getter(url))
+    except Exception as error:
+        return failure(error)
+    return {'status': 'unchanged' if page['semantic_sha256'] == prior['semantic_sha256'] else 'changed',
+            'page_sha256': page['semantic_sha256']}
+
+
+def run_checks(reviews, baseline, getter=fetch, checked_at=None, now=None, previous=None):
     checked_at = checked_at or stamp()
     if not instant(baseline['captured_at']) <= instant(checked_at) <= (now or utc_now()):
         raise ValueError('Automated check must follow baseline capture and cannot be in the future')
+    if previous and instant(previous['checked_at']) > instant(checked_at):
+        raise ValueError('Automated check cannot predate the previous receipt')
+    earlier = {r['recareaid']: r for r in previous['records']} if previous else {}
     checked = day(checked_at)
-    results, dependencies = [], {}
-    for url, prior in baseline['dependencies'].items():
-        try:
-            page = snapshot(getter(url))
-            dependencies[url] = {'status': 'unchanged' if page['semantic_sha256'] == prior['semantic_sha256'] else 'changed',
-                                 'page_sha256': page['semantic_sha256']}
-        except Exception as error:
-            dependencies[url] = {'status': 'unavailable', 'reason': type(error).__name__}
+    results = []
+    dependencies = {url: check_dependency(url, prior, getter) for url, prior in baseline['dependencies'].items()}
     for prior in baseline['records']:
         rid = prior['recareaid']
         review = reviews[rid]
@@ -217,22 +273,55 @@ def run_checks(reviews, baseline, getter=fetch, checked_at=None, now=None):
             page = snapshot(raw, review)
             row.update(raw_sha256=page['raw_sha256'], page_sha256=page['semantic_sha256'])
             row['status'] = 'unchanged' if page['semantic_sha256'] == prior['page']['semantic_sha256'] else 'changed'
-            if any(dependencies[u]['status'] != 'unchanged' for u in prior['dependencies']):
-                row['status'] = 'dependency_changed_or_unavailable'
-            cap = date.fromisoformat(review['retrieved_at']) + timedelta(days=MANUAL_DAYS)
-            if checked >= cap:
-                row['status'] = 'manual_review_due'
-            if row['status'] == 'unchanged':
-                row['valid_until'] = min(checked + timedelta(days=VALID_DAYS), cap).isoformat()
         except Exception as error:
-            row.update(status='unavailable_or_ambiguous', reason=str(error)[:200] if isinstance(error, ValueError) else type(error).__name__)
+            row.update(failure(error))
             if row.get('observed_page_sha256') and row['observed_page_sha256'] != prior['page']['semantic_sha256']:
                 row['status'] = 'changed'
-            elif unreachable(error) and all(dependencies[u]['status'] != 'changed' for u in prior['dependencies']):
+        # A notice counts whatever the campground page answered: an adverse notice
+        # blocks, and a notice outage cannot confirm the evidence as unchanged.
+        notices = {dependencies[u]['status'] for u in prior['dependencies']}
+        if row['status'] in ('unchanged', 'unreachable'):
+            if notices - {'unchanged', 'unreachable'}:
+                row['status'] = 'dependency_changed_or_unavailable'
+            elif 'unreachable' in notices:
                 row['status'] = 'unreachable'
+        if row['status'] == 'unreachable':
+            finding = adverse_finding(earlier[rid]) if rid in earlier else None
+            # Only verified unchanged evidence, or a review and baseline made after the
+            # finding, resolves it. A same-day review stays blocked until a clean check.
+            if finding and not (date.fromisoformat(review['retrieved_at']) > day(finding['checked_at']) and
+                                instant(baseline['captured_at']) > instant(finding['checked_at'])):
+                row.update(status='contradiction_unresolved', unresolved=finding)
+        cap = date.fromisoformat(review['retrieved_at']) + timedelta(days=MANUAL_DAYS)
+        if row['status'] == 'unchanged' and checked >= cap:
+            row['status'] = 'manual_review_due'
+        if row['status'] == 'unchanged':
+            row['valid_until'] = min(checked + timedelta(days=VALID_DAYS), cap).isoformat()
         results.append(row)
     return {'schema_version': 1, 'policy_version': 1, 'checked_at': checked_at,
             'baseline_sha256': digest(baseline), 'records': results, 'dependencies': dependencies}
+
+
+def consistent_dependency(entry, prior):
+    """True when a notice entry supports eligibility and does not contradict itself."""
+    if not isinstance(entry, dict):
+        return False
+    if entry.get('status') == 'unchanged':
+        return entry.get('page_sha256') == prior['semantic_sha256'] and not entry.keys() & {'reason', 'http_status'}
+    return entry.get('status') == 'unreachable' and 'page_sha256' not in entry and recognized_outage(entry)
+
+
+def consistent_outage(row, prior, notices, baseline):
+    """An unreachable row must prove an outage and contain nothing adverse."""
+    if row['valid_until'] is not None or 'unresolved' in row or not all(
+            consistent_dependency(notices.get(u), baseline['dependencies'][u]) for u in prior['dependencies']):
+        return False
+    hashes = [row[k] for k in ('observed_page_sha256', 'page_sha256') if k in row]
+    if hashes:  # The page was read and matched; only a notice was unreachable.
+        return (len(hashes) == 2 and set(hashes) == {prior['page']['semantic_sha256']} and
+                not row.keys() & {'reason', 'http_status'} and
+                any(notices[u]['status'] == 'unreachable' for u in prior['dependencies']))
+    return 'raw_sha256' not in row and recognized_outage(row)
 
 
 @lru_cache(maxsize=1)
@@ -245,6 +334,7 @@ def load_checks(now=None):
     if (baseline.get('schema_version') != 1 or set(expected) != PILOT or checks.get('schema_version') != 1 or
             checks.get('policy_version') != 1 or checks.get('baseline_sha256') != digest(baseline) or
             len(checks.get('records', [])) != len(PILOT) or
+            set(checks.get('dependencies', {})) != set(baseline['dependencies']) or
             {r['recareaid'] for r in checks['records']} != PILOT):
         raise ValueError('Invalid fee recheck receipt or baseline pin')
     checked = day(checks['checked_at'])
@@ -265,7 +355,11 @@ def load_checks(now=None):
                         checks['dependencies'][u].get('page_sha256') != baseline['dependencies'][u]['semantic_sha256']
                         for u in prior['dependencies'])):
                 raise ValueError('Unchanged receipt does not prove the approved snapshot and window')
-        elif row['status'] not in ('changed', 'dependency_changed_or_unavailable', 'manual_review_due', 'unavailable_or_ambiguous', 'unreachable') or row['valid_until'] is not None:
+        elif row['status'] == 'unreachable':
+            if not consistent_outage(row, prior, checks['dependencies'], baseline):
+                raise ValueError('Unreachable receipt does not prove an outage or contradicts itself')
+        elif (row['status'] not in STATUSES or row['valid_until'] is not None or
+              (row['status'] == 'contradiction_unresolved' and not valid_finding(row.get('unresolved')))):
             raise ValueError('Invalid failed fee recheck state')
     return {r['recareaid']: r for r in checks['records']}
 
@@ -337,7 +431,7 @@ def main(argv=None):
         print('Proposed baseline captured. Review snapshots before merging; no observation dates changed.')
         return
     baseline = json.loads(BASELINES.read_text())
-    results = run_checks(reviews, baseline, paced_fetch)
+    results = run_checks(reviews, baseline, paced_fetch, previous=load_previous())
     write(output, results)
     problems = [r for r in results['records'] if r['status'] != 'unchanged']
     print(f"USFS fee page check: {len(results['records']) - len(problems)} unchanged; {len(problems)} require review")
