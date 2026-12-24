@@ -27,7 +27,7 @@ const files=['googled752656373e8ed52.html','consent-analytics.js','consent-contr
   // Historical identities ship with the exact current catalogue that reserves them.
   const {raw:historyRaw}=require('./validate-history-release.js').validateHistoryRelease(path.join(root,'data/campsites'));
   await fs.writeFile(path.join(out,'data/campsites/withdrawn.json'),historyRaw);
-  for(const file of await fs.readdir(path.join(root,'data','campsites'))){if(/^[A-Z]{2}_merged\.geojson$/.test(file)||['index.json','search-index.json','identity-hosts.json','ridb-sites.json','coordinate-index.json','destinations.json'].includes(file))await fs.copyFile(path.join(root,'data','campsites',file),path.join(out,'data','campsites',file));}
+  for(const file of await fs.readdir(path.join(root,'data','campsites'))){if(/^[A-Z]{2}_merged\.geojson$/.test(file)||['index.json','search-index.json','identity-hosts.json','ridb-sites.json','coordinate-index.json','destinations.json','site-states.json'].includes(file))await fs.copyFile(path.join(root,'data','campsites',file),path.join(out,'data','campsites',file));}
   const amenityPath=path.join(root,'data','campsites','ridb-amenities.json');
   if(await fs.stat(amenityPath).then(s=>s.isFile()).catch(()=>false)){
     const raw=await fs.readFile(amenityPath);if(raw.length>2*1024*1024||!require('../data-quality.js').validRIDBAmenities(JSON.parse(raw)))throw new Error('Invalid optional RIDB amenity evidence');

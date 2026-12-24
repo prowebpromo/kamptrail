@@ -1,5 +1,5 @@
 // Versioned local assets, persistent visited data, and saved USGS Topo tiles chosen by the visitor.
-const VERSION = 'kt-v138';
+const VERSION = 'kt-v139';
 // The release build replaces 'source' with a hash of every shell file (scripts/build-release.js).
 const SHELL_DIGEST = 'source';
 const TOPO_TILES = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/';
@@ -157,9 +157,11 @@ self.addEventListener('fetch',event=>{
   if(url.href===new URL('data/campsites/coordinate-index.json',self.registration.scope).href)return;
   // Only the page validates and stores these datasets. An opted-in loader can
   // distinguish transport loss from HTTP failures without an uncaught resource error.
-  if(['ridb-amenities.json','usfs-site-amenities.json','withdrawn.json'].some(name=>
+  // The national name list joins them when the loader asks for it. A plain request for it is still answered below.
+  const fromLoader=request.method==='GET' && request.headers?.get('X-KampTrail-Fallback')==='page';
+  if(['ridb-amenities.json','usfs-site-amenities.json','withdrawn.json',...(fromLoader?['search-index.json']:[])].some(name=>
     url.href===new URL('data/campsites/'+name,self.registration.scope).href)){
-    if(request.method==='GET' && request.headers?.get('X-KampTrail-Fallback')==='page'){
+    if(fromLoader){
       event.respondWith(fetch(request).catch(error=>{
         if(!['TypeError','NetworkError'].includes(error.name))throw error;
         return new Response(null,{status:204,headers:{'Cache-Control':'no-store','X-KampTrail-Offline':'1'}});
@@ -172,7 +174,7 @@ self.addEventListener('fetch',event=>{
   if(request.method!=='GET' || url.origin!==self.location.origin || !url.href.startsWith(self.registration.scope))return;
   if(/\/locale-(?:es|fr)\.js$/.test(url.pathname)){event.respondWith(optionalLocale(request));return;}
   if(request.mode==='navigate') {event.respondWith(navigation(request));return;}
-  if(url.pathname.endsWith('.geojson') || url.pathname.endsWith('/data/campsites/index.json') || url.pathname.endsWith('/data/campsites/search-index.json') || url.pathname.endsWith('/data/campsites/identity-hosts.json') || url.pathname.endsWith('/data/campsites/destinations.json') || url.pathname.endsWith('/data/hikes/hikes.json') || url.pathname.endsWith('/data/campsites/ridb-sites.json') || url.pathname.endsWith('/data/campsites/agency/index.json') || url.pathname.endsWith('/data/services/services.json') || url.pathname.endsWith('/data/health.json')) {
+  if(url.pathname.endsWith('.geojson') || url.pathname.endsWith('/data/campsites/index.json') || url.pathname.endsWith('/data/campsites/search-index.json') || url.pathname.endsWith('/data/campsites/identity-hosts.json') || url.pathname.endsWith('/data/campsites/site-states.json') || url.pathname.endsWith('/data/campsites/destinations.json') || url.pathname.endsWith('/data/hikes/hikes.json') || url.pathname.endsWith('/data/campsites/ridb-sites.json') || url.pathname.endsWith('/data/campsites/agency/index.json') || url.pathname.endsWith('/data/services/services.json') || url.pathname.endsWith('/data/health.json')) {
     event.respondWith(visitedData(request,event));return;
   }
   if(/\.(js|css|png|svg|webp|jpg|jpeg|ico|json)$/.test(url.pathname))event.respondWith(asset(request));
@@ -267,7 +269,11 @@ async function asset(request) {
     return new Response('',{status:503,statusText:'Unavailable offline'});
   }
 }
+// Two requests for one file can finish out of order. The later request's answer is the one that stays saved, and
+// answers are written one at a time.
+let dataOrder=0;const dataSaved=new Map();
 async function visitedData(request,event) {
+  const order=++dataOrder;
   const cache=await caches.open(DATA_CACHE),cached=await cache.match(request,{ignoreSearch:true});
   try {
     const response=await fetch(request,{signal:AbortSignal.timeout(8000)});
@@ -278,6 +284,7 @@ async function visitedData(request,event) {
       : path.endsWith('search-index.json') ? data?.version===1 && Array.isArray(data.sites)
       : path.endsWith('hikes.json') ? data?.version===1 && typeof data.generation==='string' && !!data.hikes && !!data.arrivals && !!data.regions
       : path.endsWith('destinations.json') ? data?.version===1 && typeof data.generation==='string' && !!data.entries && typeof data.entries==='object' && !Array.isArray(data.entries)
+      : path.endsWith('site-states.json') ? data?.version===1 && typeof data.catalogue==='string' && !!data.exceptions && typeof data.exceptions==='object' && !Array.isArray(data.exceptions)
       : path.endsWith('identity-hosts.json') ? data?.version===1 && !!data.hosts && typeof data.hosts==='object' && !Array.isArray(data.hosts)
       : path.endsWith('agency/index.json') ? data?.version===1 && Array.isArray(data.states)
       : path.endsWith('ridb-sites.json') ? [1,2].includes(data?.version) && data.facilities && typeof data.facilities==='object'
@@ -285,7 +292,11 @@ async function visitedData(request,event) {
       : path.endsWith('health.json') ? data?.version===1 && data.sources && typeof data.sources==='object'
       : Array.isArray(data?.states) && Number.isFinite(data.total_sites);
     if(!valid)throw new Error('Invalid dataset');
-    await cache.put(request,response.clone());
+    const last=dataSaved.get(path);
+    if(!last||order>last.order){
+      const copy=response.clone(),done=Promise.resolve(last?.done).catch(()=>{}).then(()=>cache.put(request,copy));
+      dataSaved.set(path,{order,done});await done;
+    }
     return response;
   } catch {
     return cached || new Response(JSON.stringify({error:'This area has not been saved offline.'}),{status:503,headers:{'Content-Type':'application/json'}});
