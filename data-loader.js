@@ -121,7 +121,7 @@
   let loadOrder=0;
   function startLoad(){
     const generation=catalogueGeneration;let replaced=false;
-    const load={order:++loadOrder,abort:null,
+    const load={order:++loadOrder,generation,abort:null,
       current:()=>!replaced&&generation===catalogueGeneration,
       check(){if(!load.current())throw historyUnavailable();},
       replace(){replaced=true;load.abort?.();}};
@@ -145,7 +145,7 @@
     try {
       // Ask the worker to signal network loss even if navigator.onLine is still true.
       // Validation, exact-byte history binding and cache ownership stay here.
-      const pageOwned=['history','amenityEvidence','usfsSiteEvidence'].includes(target?.kind);
+      const pageOwned=['history','amenityEvidence','usfsSiteEvidence','search'].includes(target?.kind);
       const options={signal:controller.signal};
       if(pageOwned && globalThis.navigator?.serviceWorker?.controller)
         options.headers={'X-KampTrail-Fallback':'page'};
@@ -158,12 +158,14 @@
       const data=await decodeDataset(response,parseTarget,url);
       load.check();
       if (target && !validDataset(data,target)) throw new Error('Invalid campsite data');
+      // A name list for another listing history is refused here, so it is never saved.
+      if(target?.kind==='search')checkHistoryBinding(data);
       // Persist the original, validated response even before a service worker controls this visit.
       if (target && copy) {await saveResponse(target,copy,load);load.check();}
       return data;
     } catch(error) {
       load.check();
-      if (target) {
+      if (target && !(target.kind==='search' && error.historyBinding)) {
         try {
           const cache=await window.caches.open(target.name), cached=await cache.match(target.url);
           if (cached?.ok) { const data=await decodeDataset(cached,target,url);load.check();if(validDataset(data,target))return data; }
@@ -880,7 +882,7 @@
           }catch(error){
             if(load.current()){state.searchIndexPromise=null;throw error;}
             // A caller of a replaced request gets the list that replaced it. After a reset there is none to give.
-            if(searchLoad!==load&&searchLoad?.current()){const now=state.searchIndexPromise||check.index?.data;if(now)return now;}
+            if(searchLoad!==load&&searchLoad?.current()&&searchLoad.generation===load.generation){const now=state.searchIndexPromise||check.index?.data;if(now)return now;}
             throw historyUnavailable();
           }
         })();

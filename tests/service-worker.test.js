@@ -337,7 +337,7 @@ test('controlled connectivity checks bypass cached assets and preserve HTTP fail
 });
 
 test('page-owned fallback distinguishes transport loss from HTTP and payload errors without storing bytes',async()=>{
-  for(const name of ['withdrawn','ridb-amenities','usfs-site-amenities']){
+  for(const name of ['withdrawn','ridb-amenities','usfs-site-amenities','search-index']){
     for(const status of [0,200,500]){
       const w=worker(async()=>{
         if(!status)throw new TypeError('disconnected');

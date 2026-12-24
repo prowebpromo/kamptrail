@@ -406,16 +406,18 @@
   window.KampTrailSearchState={verified:()=>!!verifiedStates()};
   const useRegions=data=>{window.KampTrailSearchRegions=data?new Map(data.sites.map(s=>[String(s.id),s.states])):undefined;};
   function useSiteIndex(data){indexData=data;campsiteIndex=data?.sites||[];useRegions(data);}
-  const ensureSiteIndex = () => KampTrailData.loadSearchIndex().then(useSiteIndex).catch(()=>{});
+  // Once a search has asked for the national list, the search box uses it, whichever request delivers it.
+  let wantsIndex=false;
+  const ensureSiteIndex = () => (wantsIndex=true,KampTrailData.loadSearchIndex().then(useSiteIndex).catch(()=>{}));
   // The verification can change while matches are on screen. The map areas always come from the loader's
-  // current name list, whichever path loaded it. The search box takes a newer list only when it already uses one, so
-  // suggestions keep to nearby listings until a search needs the national list. A reset drops both.
+  // current name list, whichever path loaded it. Suggestions keep to nearby listings until a
+  // search needs the national list. A reset drops both.
   // Counts resets. pendingReset is the one whose new catalogue is not in yet, resuming the one being picked up.
   let resets=0,pendingReset=0,resuming=0;
   addEventListener('kamptrail:catalogueverification',event=>{
     if(event.detail?.reset){pendingReset=++resets;useSiteIndex(null);refreshChoices(false);return;}
     const current=KampTrailData.getSearchIndex();
-    if(current&&current!==indexData){if(indexData)useSiteIndex(current);else useRegions(current);}
+    if(current&&current!==indexData){if(wantsIndex)useSiteIndex(current);else useRegions(current);}
     // Between a reset and the new catalogue there may be nothing to search, so the matches on screen stay as they are.
     refreshChoices(!pendingReset||campsiteIndex.length>0);
   });
@@ -524,8 +526,12 @@
   }
   // guard: when the map guard last started and how long it holds, on the clock of event.timeStamp. For tests.
   window.KampTrailSearchPin={get:()=>searchPin?searchPin.getLatLng():null,guard:()=>({from:guardFrom,ms:GUARD_MS})};
-  // Other states whose whole name is part of this one's: West Virginia holds Virginia.
-  const statesInside=full=>Object.values(stateNames).map(normalize).filter(name=>name!==full&&` ${full} `.includes(` ${name} `));
+  // The letters and digits of a name, without spaces: "R.V.", "R V" and "RV" are one name of two letters. A name of
+  // one or two letters is part of too many words ("rv" is in "reservoir"), so it matches whole words only and never
+  // opens anything by itself.
+  const letters=name=>name.replaceAll(' ','');
+  const isShort=name=>letters(name).length<3;
+  const holdsShort=(name,short)=>` ${name} `.includes(` ${letters(short)} `);
   const stateResolver=()=>DataQuality.siteStateResolver(verifiedStates(),places);
   const published=s=>window.KampTrailData.publishedId?.(s.id)??s.id;
   const whereIs=(resolve,s)=>resolve(published(s),s.lat,s.lng,nearOf(s));
@@ -547,9 +553,8 @@
     // Names that contain the whole text, state words included.
     let whole=!prefix||key.length>2?indexedSites.filter(s=>nameKey(s).includes(key)):[],inState=[];
     if(wanted){
-      // A name of one or two letters is part of too many words ("rv" is in "reservoir"), so it matches whole words only.
-      out.short=wanted.name.length<3;
-      const named=indexedSites.filter(s=>out.short?` ${nameKey(s)} `.includes(` ${wanted.name} `):nameKey(s).includes(wanted.name));
+      out.short=isShort(wanted.name);
+      const named=indexedSites.filter(s=>out.short?holdsShort(nameKey(s),wanted.name):nameKey(s).includes(wanted.name));
       // With a verified state file, a listing is ruled out by its exception entry or the state's bounding box before
       // any city search, so only listings that could be in the state are resolved. Without one, the listing's state
       // files stand in (or its nearest city's state when it has none), and out.unverified says so.
@@ -566,48 +571,52 @@
     // Order: a listing named exactly as typed, then the name in the typed state, then names containing the whole text.
     const seen=new Set(),rows=[...whole.filter(s=>nameKey(s)===key),...inState,...whole].filter(s=>!seen.has(s.id)&&seen.add(s.id));
     out.siteTotal=rows.length;out.sites=rows.slice(0,limit).map(s=>s.where?s:place(s));
-    // The state the text names, for mayOpen. "rv me" (two words, no comma) is searched as a name, but its last word is
-    // also a state code.
+    // The state the text names, and the name before it. "rv me" (two words, no comma) is searched as a campsite name,
+    // but its last word is also a state code. A state's own name ("West Virginia") names that state and nothing more.
     const words = key.split(' '),last=words.length-1,code=words[last].toUpperCase();
     out.asked=wanted||(last>0&&(Object.hasOwn(stateNames,code)||code==='DC')?{name:words.slice(0,-1).join(' '),state:code}:null);
-    const has=(names,list,unfinished)=>list.every((w,i)=>names.some(n=>n.split(' ').some(part=>part===w||(unfinished&&i===list.length-1&&part.startsWith(w)))));
-    const wantedWords=wanted?.name.split(' '),afterComma=query.lastIndexOf(',')>0;
+    const region=out.asked||{name:'',state:out.states.find(([,n])=>normalize(n)===key)?.[0]};
+    const afterComma=!!wanted&&query.lastIndexOf(',')>0;
     out.cities = places.filter(p => {
       const city = normalize(p.name);
-      // With a state in the text, the rest is the city's name and only that state's cities qualify. Without a comma
-      // the state words can belong to the name itself ("Mount Washington"), as for campsites above.
-      if(wanted&&p.state!==wanted.state)return !afterComma&&` ${city} `.includes(` ${key}${prefix?'':' '}`);
-      const names = [city,...(p.aliases || []).map(normalize)];
-      if(wanted)return has(names,wantedWords,false);
+      if(region.state){
+        // Only that state's cities qualify, by the name before it. Without a comma the state words can belong to a
+        // city's own name ("Mount Washington"), as for campsites above.
+        if(!afterComma&&` ${city} `.includes(` ${key}${prefix?'':' '}`))return true;
+        if(p.state!==region.state)return false;
+        const names=[city,...(p.aliases || []).map(normalize)];
+        if(isShort(region.name))return !region.name||names.some(n=>holdsShort(n,region.name));
+        return region.name.split(' ').every(w=>names.some(n=>n.split(' ').includes(w)));
+      }
       const state = normalize(p.state), fullState = normalize(stateNames[p.state] || 'District of Columbia');
-      // "virginia" in the text is Virginia, not part of West Virginia, unless "west virginia" was typed.
-      if(!` ${key} `.includes(` ${fullState} `)&&statesInside(fullState).some(name=>` ${key} `.includes(` ${name} `)&&!` ${city} `.includes(` ${name} `)))return false;
-      return words.every((w,i) => has(names,[w],prefix&&i===last) || state === w || fullState.split(' ').some(part=>part===w||(prefix&&i===last&&w.length>1&&part.startsWith(w))));
+      const names = [city,...(p.aliases || []).map(normalize)];
+      return words.every((w,i) => names.some(n => n.split(' ').some(part=>part===w||(prefix&&i===last&&part.startsWith(w)))) || state === w || fullState.split(' ').some(part=>part===w||(prefix&&i===last&&w.length>1&&part.startsWith(w))));
     }).sort((a,b) => {
-      const exact = p => normalize(p.name) === key || normalize(`${p.name} ${p.state}`) === key || (!!wanted && p.state === wanted.state && normalize(p.name) === wanted.name);
+      const exact = p => normalize(p.name) === key || normalize(`${p.name} ${p.state}`) === key || (!!out.asked && p.state === out.asked.state && normalize(p.name) === out.asked.name);
       const starts = p => normalize(`${p.name} ${p.state}`).startsWith(key);
       return Number(exact(b)) - Number(exact(a)) || (prefix ? Number(starts(b)) - Number(starts(a)) : 0) || b.population - a.population;
     }).slice(0,8);
     return out;
   }
-  // The one rule for opening anything without the visitor choosing it: city, campsite or state. When the text names a
-  // state, the match must be in that state, and a campsite's state must be verified. A name of one or two letters is
-  // never enough. A match whose whole name is a two-word text such as "rv me" is what was typed, so it may open.
+  // The one rule for opening anything without the visitor choosing it. With a state in the text, only a city or
+  // campsite whose whole name is the name before the state, in that state, opens. A campsite's state must be verified.
+  // Every other match is listed. One or two letters never open a place, unless the whole text is its whole name.
   // Asked again right before opening, because the verification can change while the area loads.
   function mayOpen(found,choice){
-    const {asked}=found,own=choice.site?.name??choice.city?.name;
-    if(!found.wanted&&own!==undefined&&normalize(own)===found.key)return true;
-    // A state's own code or name ("TX") is not a short name.
-    if((asked?asked.name:found.key).length<3)return !asked&&own===undefined;
+    const {asked}=found,place=choice.site||choice.city;
+    if(!place)return !asked||choice.state===asked.state;
+    const name=normalize(place.name);
+    if(!found.wanted&&name===found.key)return true;
+    if(isShort(asked?asked.name:found.key))return false;
     if(!asked)return true;
-    if(choice.city)return choice.city.state===asked.state;
-    if(choice.site){const resolve=stateResolver();return resolve.known&&whereIs(resolve,choice.site).state===asked.state;}
-    return choice.state===asked.state;
+    if(name!==asked.name&&!place.aliases?.some(alias=>normalize(alias)===asked.name))return false;
+    if(choice.city)return place.state===asked.state;
+    const resolve=stateResolver();return resolve.known&&whereIs(resolve,place).state===asked.state;
   }
   // The match that answers the text by itself, or null. mayOpen still has to allow it.
   function bestChoice(found){
-    const {key,wanted}=found,only=list=>list.length===1?list[0]:null;
-    const exactCity=only(found.cities.filter(p=>wanted?p.state===wanted.state&&normalize(p.name)===wanted.name:normalize(p.name+' '+p.state)===key||normalize(p.name+' '+(stateNames[p.state]||''))===key));
+    const {key,wanted,asked}=found,only=list=>list.length===1?list[0]:null;
+    const exactCity=only(found.cities.filter(p=>asked?p.state===asked.state&&normalize(p.name)===asked.name:normalize(p.name+' '+(stateNames[p.state]||''))===key));
     const exactSites=found.sites.filter(p=>normalize(p.name)===key);
     // One listing with the typed name in the typed state opens directly.
     const wantedSite=wanted&&only(found.sites.filter(p=>normalize(p.name)===wanted.name&&p.where.state===wanted.state));
@@ -686,7 +695,9 @@
     if(choices.length>1&&!held)return t('Several places match. Choose a result.');
     if(unverifiedHint(found))return t('The state could not be confirmed. Check the result before you open it.');
     if(!held||mayOpen(found,held))return '';
-    return found.short?shortHint(found).trim():t('Check the state of this result before you open it.');
+    if(found.short)return shortHint(found).trim();
+    const elsewhere=(held.site?.where.state||held.city?.state||held.state)!==found.asked?.state;
+    return found.asked&&elsewhere?t('Check the state of this result before you open it.'):'';
   }
   // Finds and shows the matches for a text. Every change of the matches on screen goes through here.
   function present(query,prefix){const found=findMatches(query,prefix);listMatches(found);shown={query,prefix,found};writeHint();return found;}
@@ -719,10 +730,9 @@
       const found=show();
       // A name with a state and no city by that name ("south fork campground, wy") is a campsite name search.
       // The national name list then loads without another press, and the matches are listed when it arrives.
-      // A match that has keyboard focus is never replaced under the visitor.
       if(!campsiteIndex.length&&found.wanted&&!found.cities.length&&!found.states.length){
         await ensureSiteIndex();
-        if(run===searchRun&&destination.value.trim()===query&&campsiteIndex.length&&!searchResults.contains(document.activeElement))show();
+        if(run===searchRun&&destination.value.trim()===query&&campsiteIndex.length)show();
       }
     },140);
   }

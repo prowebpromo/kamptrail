@@ -208,7 +208,7 @@ function racedIndex(){
   const held=gate(),request={mark:null,history:null,status:200,open:held.open};requests.push(request);await held.wait;
   if(request.status!==200)return new Response('',{status:request.status});
   const list=await (await f.fetcher(url)).json();
-  return new Response(JSON.stringify({...list,...(request.mark?{source_sha256:{'data/campsites/NY_merged.geojson':request.mark.repeat(64)}}:{}),...(request.history?{withdrawn_sha256:request.history}:{})}));
+  return new Response(JSON.stringify({...list,...(request.mark?{source_sha256:{'data/campsites/NY_merged.geojson':request.mark.repeat(64)}}:{}),...(request.history?{history_sha256:request.history}:{})}));
  };
  const h=harness(fetcher,{historyFixture:false,caches,location:{href:'https://example.test/kamptrail/'}});
  const asked=async n=>{for(let i=0;i<200&&requests.length<n;i++)await new Promise(r=>setTimeout(r,2));assert.equal(requests.length,n);};
@@ -262,6 +262,24 @@ test('an answer from before a reset is not saved and does not touch the new hist
  const late=h.api.loadSearchIndex();late.catch(()=>{});await asked(1);requests[0].history='0'.repeat(64);
  await h.api.retryHistory();requests[0].open();await assert.rejects(late);await settled();
  assert.equal(await saved(),null);assert.equal(h.api.getLoadStatus().history,'ready');assert.equal(h.api.getSearchIndex(),null);
+});
+test('the same bad answer is refused, and not saved, when it is the current request',async()=>{
+ const {h,requests,asked,markOf,saved}=racedIndex();await h.api.init(h.map);
+ const good=h.api.loadSearchIndex();await asked(1);requests[0].mark='a';requests[0].open();await good;
+ const bad=h.api.loadSearchIndex(true);await asked(2);requests[1].mark='b';requests[1].history='0'.repeat(64);requests[1].open();
+ await assert.rejects(bad);await settled();
+ assert.equal(h.api.getLoadStatus().history,'unavailable');assert.equal(await saved(),'a','the last good copy stays');
+ assert.equal(markOf(h.api.getSearchIndex()),'a');
+});
+test('a request from before a reset fails even when a new one has already started',async()=>{
+ const {h,caches,requests,asked,markOf,saved}=racedIndex();await h.api.init(h.map);
+ // The first answer stops in its cache write.
+ const held=gate(),open=caches.open.bind(caches);let slow=true;
+ caches.open=async name=>{if(slow){slow=false;await held.wait;}return open(name);};
+ const before=h.api.loadSearchIndex();before.catch(()=>{});await asked(1);requests[0].mark='a';requests[0].open();await settled();
+ const reset=h.api.retryHistory();await settled();const after=h.api.loadSearchIndex();
+ held.open();await reset;await asked(2);requests[1].mark='b';requests[1].open();
+ await assert.rejects(before);assert.equal(markOf(await after),'b');await settled();assert.equal(await saved(),'b');
 });
 test('settleVerification waits for metadata that is still on its way',async()=>{
  const f=verificationFixture(),held=gate();
