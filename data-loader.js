@@ -642,7 +642,7 @@
       ${sourceURL?`<p><a href="${esc(sourceURL)}" target="_blank" rel="noopener noreferrer">${t("Check source / operator")}</a></p>`:''}
       ${coverageHTML(p,lat,lng,siteId)}
       <div class="kt-popup-actions">
-        <button type="button" data-kt-action="trip" data-siteid="${siteId}">${t("Save stop")}</button>
+        ${window.KampTrailTrip?.hasStop?.(p.id)?`<button type="button" class="kt-saved-stop" aria-label="${esc(t("Saved. Open saved stops"))}" data-kt-action="trip" data-siteid="${siteId}">${t("Saved")}</button>`:`<button type="button" data-kt-action="trip" data-siteid="${siteId}">${t("Save stop")}</button>`}
         <a href="${esc(routing.href)}" target="_blank" rel="noopener noreferrer" data-kt-routing="${routing.kind}">${routing.kind==='map_point'?t("Map point (no driving route)"):routing.kind==='directions_four_wheel_drive'?t("Directions (BLM names 4WD)"):t("Directions")}</a>
         <button type="button" data-kt-action="share" data-siteid="${siteId}">${t("Share")}</button>
       </div>
@@ -820,6 +820,8 @@
     getCurrentFilters:()=>window.kamptrailFilters || defaults(),
     updateFilters(filters){window.kamptrailFilters={...defaults(),...filters};updateMarkers();requestForecast();},
     getAllCampsites:()=>state.allCampsites,
+    // The source file hashes in the catalogue's own metadata. Search binds the state file to them.
+    getCatalogueSources:()=>state.index?.source_sha256||null,
     getSiteDetails:()=>state.siteDetails||null,
     ensureSiteDetails,
     // Any id ever published (canonical or legacy) finds its listing, also while only some of its states are loaded.

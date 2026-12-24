@@ -62,8 +62,15 @@ function stateOf(site, bounds) {
 const catalogueOf = index => crypto.createHash('sha256').update(JSON.stringify(index.source_sha256 || {}), 'utf8').digest('hex');
 
 function buildSiteStates(index, places, bounds) {
-  const exceptions = {};
+  const exceptions = {}, boxes = {};
   let outside = 0;
+  // One box per state, from its boundary. A listing outside the box is not in the state, so the browser can
+  // rule a state out without searching the city list.
+  for (const code of Object.keys(bounds).sort()) {
+    const box = [180, 90, -180, -90];
+    for (const p of bounds[code]) { box[0] = Math.min(box[0], p.box[0]); box[1] = Math.min(box[1], p.box[1]); box[2] = Math.max(box[2], p.box[2]); box[3] = Math.max(box[3], p.box[3]); }
+    boxes[code] = box;
+  }
   for (const site of index.sites) {
     const state = stateOf(site, bounds), near = DataQuality.nearestPlace(places, site.lat, site.lng);
     if (!state) outside++;
@@ -72,7 +79,7 @@ function buildSiteStates(index, places, bounds) {
     (exceptions[state || 'outside'] ||= []).push(site.id, ...(site.legacy_ids || []));
   }
   const sorted = Object.fromEntries(Object.keys(exceptions).sort().map(key => [key, [...new Set(exceptions[key])].sort()]));
-  const data = {version: 1, source: 'U.S. Census Bureau state boundaries; nearest city from data/places-us.json', catalogue: catalogueOf(index), count: index.sites.length, outside, exceptions: sorted};
+  const data = {version: 1, source: 'U.S. Census Bureau state boundaries; nearest city from data/places-us.json', catalogue: catalogueOf(index), count: index.sites.length, outside, boxes, exceptions: sorted};
   if (!DataQuality.validSiteStates(data)) throw new Error('Site state file failed its own validation');
   return data;
 }

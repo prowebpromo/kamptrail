@@ -23,7 +23,7 @@ test('a comma always marks the state, a full state name counts at the end, and a
   for(const text of ['fork or','camp in','south fork campground','wy','wyoming',', wy','south fork, zz','south fork,'])assert.equal(q(text),null,text);
 });
 
-test('the nearest city uses arithmetic every engine computes the same way, and reports straight-line miles',()=>{
+test('the nearest city is the least great-circle distance, from arithmetic every engine computes the same way',()=>{
   const places=[{name:'A',state:'WY',lat:44.8,lng:-106.96},{name:'B',state:'MT',lat:45.78,lng:-108.5},{name:'C',state:'WY',lat:44.35,lng:-106.7}];
   const near=DataQuality.nearestPlace(places,44.2784612,-106.9455333);
   assert.equal(near.place.name,'C');
@@ -32,7 +32,31 @@ test('the nearest city uses arithmetic every engine computes the same way, and r
   assert.equal(DataQuality.nearestPlace([{name:'first',state:'WY',lat:41,lng:-105},{name:'second',state:'CO',lat:41,lng:-105}],40,-105).place.name,'first');
   assert.equal(DataQuality.nearestPlace([],40,-105),null);
   assert.equal(DataQuality.nearestPlace(places,NaN,-105),null);
-  assert.doesNotMatch(DataQuality.nearestPlace.toString(),/Math\.(?:cos|sin|sqrt|atan|asin)/,'the comparison itself uses no library function');
+  assert.equal(DataQuality.nearestPlace(places,91,-105),null);
+  // The series matches the library functions to rounding error over the whole range, and uses none of them.
+  for(let d=-180;d<=180;d+=0.37){const [sin,cos]=DataQuality.fixedTrig(d),r=d*Math.PI/180;assert.ok(Math.abs(sin-Math.sin(r))<4e-15&&Math.abs(cos-Math.cos(r))<4e-15,String(d));}
+  assert.doesNotMatch(DataQuality.fixedTrig.toString(),/Math\./);
+  assert.doesNotMatch(DataQuality.nearestPlace.toString(),/Math\.(?:cos|sin|tan|sqrt|atan|asin|acos)/,'the comparison itself uses no library function');
+});
+
+test('2.67.0 review finding 1: far from any city the nearer city wins, where a flat comparison chose Palmer over Badger',()=>{
+  const places=JSON.parse(fs.readFileSync(path.join(root,'data/places-us.json'),'utf8')).places;
+  // Three Alaska-file listings from the independent review, with the corrected city and miles.
+  for(const [name,lat,lng,miles] of [['Porcupine Creek State Recreation Site',62.7276631,-143.8702409,181.66],['Hart D Ranch RV Park',62.7077518,-143.9700041,180.92],['1202 Motor Inn and RV Park',62.3865117,-140.8712683,263.81]]){
+    const near=DataQuality.nearestPlace(places,lat,lng);
+    assert.equal(near.place.name+', '+near.place.state,'Badger, AK',name);
+    assert.ok(Math.abs(near.miles-miles)<0.05,name+' '+near.miles);
+  }
+  // Against a plain great-circle search over the whole city list, at spread-out points including high latitudes,
+  // the antimeridian side of Alaska and Hawaii.
+  const R=Math.PI/180,arc=(a,b,c,d)=>Math.asin(Math.min(1,Math.sqrt(Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((d-b)*R/2)**2)));
+  let seed=20261224;const next=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
+  const points=[[71.29,-156.79],[51.88,-176.66],[52.9,172.9],[19.7,-155.1],[24.55,-81.78],[49,-95.15],[44.99,-108.5]];
+  for(let i=0;i<400;i++)points.push([18+next()*54,-170+next()*104]);
+  for(const [lat,lng] of points){
+    let best=null,least=Infinity;for(const p of places){const d=arc(lat,lng,p.lat,p.lng);if(d<least){least=d;best=p;}}
+    assert.equal(DataQuality.nearestPlace(places,lat,lng).place,best,lat+','+lng);
+  }
 });
 
 test('the build lists only listings whose state differs from their nearest city, under every published id, and names those outside every state',()=>{
@@ -47,6 +71,7 @@ test('the build lists only listings whose state differs from their nearest city,
   assert.equal(stateOf(index.sites[2],bounds),'MT','the state file a record came from is not its state');
   const data=buildSiteStates(index,places,bounds);
   assert.deepEqual(data.exceptions,{MT:['ridb:3'],WY:['osm:node:9','osm:way:2'],outside:['osm:node:4']});
+  assert.deepEqual(data.boxes,{MT:[-116,45,-104,49],WY:[-111,41,-104,45]});
   assert.equal(data.count,4);assert.equal(data.outside,1);assert.equal(data.catalogue,catalogueOf(index));
   assert.ok(DataQuality.validSiteStates(data));
   const resolve=DataQuality.siteStateResolver(data,places);
@@ -56,14 +81,32 @@ test('the build lists only listings whose state differs from their nearest city,
   assert.equal(resolve('osm:way:2',44.99,-108.5).near.place.name,'Billings');
   assert.equal(resolve('ridb:3',45.3,-107).state,'MT');
   assert.equal(resolve('osm:node:4',49.4,-108.4).state,'','outside every state boundary: no state is shown');
+  // The cheap test never rules out a listing's true state, and rules out the rest without a city search.
+  assert.equal(resolve.known,true);
+  assert.equal(resolve.possible('usfs:1',44.6,-107,'WY'),true);
+  assert.equal(resolve.possible('usfs:1',44.6,-107,'MT'),false,'outside Montana\'s box');
+  assert.equal(resolve.possible('osm:way:2',44.99,-108.5,'WY'),true);
+  assert.equal(resolve.possible('ridb:3',45.3,-107,'WY'),false,'listed as Montana');
+  assert.equal(resolve.possible('ridb:3',45.3,-107,'MT'),true);
+  assert.equal(resolve.possible('osm:node:4',49.4,-108.4,'MT'),false,'listed as outside');
+  assert.equal(resolve.possible('usfs:1',44.6,-107,'CA'),false,'a state with no box');
+  // A city the caller already found is used as given.
+  assert.equal(resolve('usfs:1',44.6,-107,{place:places[1],miles:1}).near.place.name,'Billings');
 });
 
-test('without a valid state file no state is claimed, and a malformed file is refused',()=>{
+test('2.67.0 review finding 3: a state file with an unknown state, an id in two states, a blank id or a bad box is refused whole',()=>{
   const places=[{name:'Sheridan',state:'WY',lat:44.8,lng:-106.96}];
-  for(const bad of [null,{},{version:2,catalogue:'a'.repeat(64),exceptions:{}},{version:1,catalogue:'short',exceptions:{}},{version:1,catalogue:'a'.repeat(64),exceptions:[]},{version:1,catalogue:'a'.repeat(64),exceptions:{wy:['x']}},{version:1,catalogue:'a'.repeat(64),exceptions:{WY:[5]}},{version:1,catalogue:'a'.repeat(64),exceptions:{WY:'usfs:1'}}]){
-    assert.equal(DataQuality.validSiteStates(bad),false,JSON.stringify(bad));
-    const answer=DataQuality.siteStateResolver(bad,places)('usfs:1',44.6,-107);
-    assert.equal(answer.state,null);assert.equal(answer.near.place.name,'Sheridan');
+  const file=over=>({version:1,catalogue:'a'.repeat(64),boxes:{WY:[-111,41,-104,45]},exceptions:{},...over});
+  assert.equal(DataQuality.validSiteStates(file({exceptions:{WY:['a'],outside:['b']}})),true);
+  const bad=[null,{},file({version:2}),file({catalogue:'short'}),file({exceptions:[]}),file({exceptions:{wy:['x']}}),file({exceptions:{WY:[5]}}),file({exceptions:{WY:'usfs:1'}}),
+    file({exceptions:{ZZ:['a']}}),file({exceptions:{DC:['a']}}),file({exceptions:{WY:['a'],CA:['a']}}),file({exceptions:{WY:['a','a']}}),file({exceptions:{WY:['a'],outside:['a']}}),
+    file({exceptions:{WY:['']}}),file({exceptions:{WY:['  ']}}),file({exceptions:{WY:[' a']}}),
+    file({boxes:undefined}),file({boxes:[]}),file({boxes:{ZZ:[-1,-1,1,1]}}),file({boxes:{WY:[-104,41,-111,45]}}),file({boxes:{WY:[-111,41,-104]}}),file({boxes:{WY:[-111,41,-104,'45']}})];
+  for(const data of bad){
+    assert.equal(DataQuality.validSiteStates(data),false,JSON.stringify(data));
+    const resolve=DataQuality.siteStateResolver(data,places),answer=resolve('a',44.6,-107);
+    assert.equal(resolve.known,false);assert.equal(answer.state,null,'no state from a refused file');assert.equal(answer.near.place.name,'Sheridan');
+    assert.equal(resolve.possible('a',44.6,-107,'WY'),true,'nothing is ruled out on the strength of a refused file');
   }
 });
 
@@ -77,7 +120,11 @@ test('the committed state file, when it describes the committed index, equals a 
   const places=JSON.parse(fs.readFileSync(path.join(root,'data/places-us.json'),'utf8')).places;
   const resolve=DataQuality.siteStateResolver(saved,places),state=id=>{const site=index.sites.find(s=>s.id===id);return site?resolve(site.id,site.lat,site.lng).state:undefined;};
   // Each listing is checked only while it is still published under this id.
-  const expected={'osm:node:4988753123':'WY','ridb:274410':'CA','osm:way:1039718373':'VT','usfs:16656':'ID','osm:node:4897809145':'MT'};
+  // ridb:238999 is Blowout Campground: in Wyoming's file, nearest city in Wyoming, inside Idaho (review finding 8).
+  const expected={'osm:node:4988753123':'WY','ridb:274410':'CA','osm:way:1039718373':'VT','usfs:16656':'ID','osm:node:4897809145':'MT','ridb:238999':'ID'};
+  // No id is assigned twice, and every listing's own state passes the cheap test.
+  const all=Object.values(saved.exceptions).flat();assert.equal(new Set(all).size,all.length);
+  for(const site of index.sites){const where=resolve(site.id,site.lat,site.lng);if(where.state)assert.equal(resolve.possible(site.id,site.lat,site.lng,where.state),true,site.id);}
   for(const [id,code] of Object.entries(expected))if(state(id)!==undefined)assert.equal(state(id),code,id);
 });
 
@@ -85,7 +132,7 @@ test('the browser loads the state file lazily, the worker validates it, and the 
   const read=file=>fs.readFileSync(path.join(root,file),'utf8');
   const app=read('app.js'),pkg=JSON.parse(read('package.json'));
   assert.match(app,/fetch\('data\/campsites\/site-states\.json'\)/);
-  assert.match(app,/siteStateData\.catalogue===indexCatalogue/,'a state file for another catalogue is not used');
+  assert.match(app,/const stateDataFits=\(\)=>!!siteStateData&&!!metaCatalogue&&siteStateData\.catalogue===metaCatalogue&&\(!indexLoaded\|\|indexCatalogue===siteStateData\.catalogue\);/,'a state is shown only for a state file verified against the catalogue in use');
   assert.match(read('service-worker.js'),/path\.endsWith\('site-states\.json'\) \? data\?\.version===1/);
   assert.match(read('scripts/build-release.js'),/'site-states\.json'\]\.includes\(file\)/);
   for(const name of ['build','build:search'])assert.match(pkg.scripts[name],/build-search-index\.js && node scripts\/build-site-states\.js/,name);
