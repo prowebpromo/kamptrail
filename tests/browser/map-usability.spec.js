@@ -1128,7 +1128,7 @@ test('2.67.0: keyboard focus stays on the same listing when the matches around i
 test('2.67.0: a replaced name list never becomes the search list, whichever answer arrives last',async({page})=>{
   await ready(page,wyoming);
   let release,asked=0;const gate=new Promise(resolve=>{release=resolve;}),old=dataFile('campsites/search-index.json');
-  old.sites=old.sites.slice(0,1);old.source_sha256={'data/campsites/WY_merged.geojson':'f'.repeat(64)};old.withdrawn_sha256='0'.repeat(64);
+  old.sites=old.sites.slice(0,1);old.source_sha256={'data/campsites/WY_merged.geojson':'f'.repeat(64)};old.history_sha256='0'.repeat(64);
   await page.route(searchIndexURL,async route=>{if(asked++)return route.continue();await gate;await route.fulfill({json:old}).catch(()=>{});});
   const box=page.locator('#destination'),first=page.waitForRequest(searchIndexURL);
   await box.fill('campground, ca');await box.press('Enter');await first;
@@ -1173,6 +1173,146 @@ test('2.67.0: a city opens by itself only in the state that was typed and never 
     await box.fill(query);await box.press('Enter');
     await expect(toast).toContainText('Opened '+city+' · City',{timeout:40000});await expect(pin).toHaveCount(1);
   }
+});
+
+// Fourth review of 2.67.0 (head f2f035b).
+for(const [kind,setup] of [['verified',null],['missing',missing],['mismatched',wrongCatalogue]])
+test('2.67.0: initials with dots or spaces are a short name like RV and open nothing, state file '+kind,async({page})=>{
+  if(setup)await setup(page);
+  if(kind==='verified')await page.setViewportSize({width:390,height:844});
+  await ready(page,wyoming);
+  const box=page.locator('#destination'),toast=page.locator('#toast'),results=page.locator('#search-results');
+  const ask=async query=>{
+    await box.fill(query);await box.press('Enter');
+    await expect(results).toContainText('Type more of the campground name.',{timeout:40000});await page.waitForTimeout(400);
+    await expect(toast,query).not.toContainText('Opened');await expect(page.locator('.kt-site-popup')).toHaveCount(0);
+    return labelsOf(page);
+  };
+  for(const [query,state,wrong] of [['R.V., LA','LA','Water View Premium Campsites'],['R V, MD','MD','River Valley Ranch'],['R.V., TN','TN','River View'],['R.V., MO','MO','Deer Valley Park']]){
+    const labels=await ask(query);
+    expect(labels.join('\n')).not.toContain(wrong);
+    expect(labels).toEqual(await ask('RV, '+state));
+  }
+});
+test('2.67.0: with a state, a campsite opens by itself only by its whole name',async({page})=>{
+  await ready(page,wyoming);
+  const box=page.locator('#destination'),toast=page.locator('#toast');
+  await box.fill('Water View Premium, LA');await box.press('Enter');
+  await expect(siteChoices(page)).toHaveCount(1,{timeout:40000});
+  await expect(siteChoices(page)).toContainText('Water View Premium Campsites · Campsite · LA');
+  await page.waitForTimeout(400);
+  await expect(page.locator('.kt-site-popup')).toHaveCount(0);await expect(toast).not.toContainText('Opened');
+  await box.fill('Water View Premium Campsites, LA');await box.press('Enter');
+  await expect(toast).toContainText('Opened Water View Premium Campsites',{timeout:40000});
+});
+for(const focused of [true,false])
+test('2.67.0: the count follows the national list when it arrives, '+(focused?'with':'without')+' a focused match',async({page})=>{
+  let release;const gate=new Promise(resolve=>{release=resolve;});
+  await page.route(searchIndexURL,async route=>{await gate;await route.continue();});
+  await ready(page,wyoming);
+  const box=page.locator('#destination'),hint=page.locator('#search-results .kt-search-hint'),total=inState('campground','UT').length;
+  expect(total).toBeGreaterThan(100);
+  await box.fill('campground, ut');
+  await expect(siteChoices(page).first()).toBeVisible({timeout:40000});
+  await expect(hint).not.toContainText(' of '+total+' campsite names.');
+  if(focused){await box.press('ArrowDown');await expect(siteChoices(page).first()).toBeFocused();}
+  release();
+  await expect(hint).toContainText('Showing 5 of '+total+' campsite names.',{timeout:40000});
+  if(focused)expect(await page.evaluate(()=>document.activeElement.id==='destination'||document.getElementById('search-results').contains(document.activeElement))).toBe(true);
+  else await expect(box).toBeFocused();
+});
+test('2.67.0: a focused match that still qualifies keeps focus while the national list fills in around it',async({page})=>{
+  let release;const gate=new Promise(resolve=>{release=resolve;});
+  await page.route(searchIndexURL,async route=>{await gate;await route.continue();});
+  await ready(page,wyoming);
+  const box=page.locator('#destination');
+  await box.fill('bridger, ut');
+  await expect(siteChoices(page).first()).toBeVisible({timeout:40000});
+  const before=await siteChoices(page).count(),name=(await labelsOf(page))[0].split(' · ')[0];
+  await box.press('ArrowDown');await page.evaluate(()=>{window.__focused=document.activeElement;});
+  release();
+  await expect.poll(()=>siteChoices(page).count(),{timeout:40000}).toBeGreaterThan(before);
+  expect(await page.evaluate(()=>window.__focused.isConnected&&document.activeElement===window.__focused)).toBe(true);
+  expect((await page.evaluate(()=>window.__focused.textContent)).split(' · ')[0]).toBe(name);
+});
+test('2.67.0: a search that failed to load the national list is answered when another part of the app loads it',async({page})=>{
+  await page.route(searchIndexURL,route=>route.fulfill({status:503,body:''}));
+  await ready(page,wyoming);
+  const box=page.locator('#destination'),results=page.locator('#search-results');
+  await box.fill('Water View Premium Campsites');await box.press('Enter');
+  await expect(results).toContainText('No match.',{timeout:40000});
+  await page.unroute(searchIndexURL);
+  await page.evaluate(async()=>{await KampTrailData.loadSearchIndex();});
+  await expect(siteChoices(page)).toHaveCount(1,{timeout:20000});await expect(results).not.toContainText('No match.');
+});
+test('2.67.0: city matches stay in the state that was typed, with a code and no comma too',async({page})=>{
+  await ready(page,wyoming);
+  const box=page.locator('#destination'),results=page.locator('#search-results'),toast=page.locator('#toast');
+  const cities=()=>results.getByRole('button').filter({hasText:' · City'}).allInnerTexts();
+  for(const [query,state] of [['Houston HI','HI'],['Detroit MO','MO'],['Miami MI','MI'],['West Virginia','WV']]){
+    await box.fill(query);await expect(results.locator('.kt-search-hint')).toBeVisible({timeout:40000});
+    for(const city of await cities())expect(city,query+' typed').toContain(', '+state+' · City');
+    await box.press('Enter');await expect(results).toBeVisible({timeout:40000});await page.waitForTimeout(300);
+    for(const city of await cities())expect(city,query).toContain(', '+state+' · City');
+    await expect(toast,query).not.toContainText('Opened');
+  }
+  // State words that are part of a city's own name still find it, and an unfinished name is not taken for a state.
+  for(const [query,city] of [['Port Washington','Port Washington, NY'],['Kansas City','Kansas City, MO'],['fort co','Fort Collins, CO']]){
+    await box.fill(query);
+    await expect(results.getByRole('button',{name:city+' · City'})).toBeVisible({timeout:40000});
+  }
+  await box.fill('Houston TX');await box.press('Enter');await expect(toast).toContainText('Opened Houston, TX · City',{timeout:40000});
+});
+test('2.67.0: a search normalizes each city name a fixed number of times',async({page})=>{
+  await page.addInitScript(()=>{const real=String.prototype.normalize;window.__normalized=0;String.prototype.normalize=function(form){window.__normalized++;return real.call(this,form);};});
+  await ready(page,wyoming);
+  const places=dataFile('places-us.json').places,names=places.reduce((sum,p)=>sum+1+(p.aliases||[]).length,0);
+  const box=page.locator('#destination'),hint=page.locator('#search-results .kt-search-hint');
+  await box.fill('Sheridan');await expect(hint).toBeVisible({timeout:40000});
+  const before=await page.evaluate(()=>window.__normalized);
+  await box.fill('Gunnison');await expect(page.locator('#search-results').getByRole('button',{name:/^Gunnison/}).first()).toBeVisible({timeout:40000}).catch(()=>expect(hint).toBeVisible());
+  const count=await page.evaluate(()=>window.__normalized)-before;
+  // Every city name and alias once, its state twice, and a small fixed part.
+  expect(count).toBeGreaterThan(0);expect(count).toBeLessThan(names+2*places.length+3000);
+});
+// The real service worker and the real loader, behind a server that holds each answer for the national name list.
+for(const [bad,what] of [[false,'a valid'],[true,'an invalid']])
+test('2.67.0: with the service worker, a replaced answer with '+what+' history is never saved when its replacement fails',async({browser,baseURL})=>{
+  const http=require('node:http'),held=[];
+  const server=http.createServer(async(request,response)=>{
+    const answer=await fetch(new URL(request.url,baseURL)),type=answer.headers.get('content-type')||'text/plain';let body=Buffer.from(await answer.arrayBuffer()),status=answer.status;
+    if(request.url.includes('/data/campsites/search-index.json')){
+      const item={};item.wait=new Promise(resolve=>{item.answer=resolve;});held.push(item);const mode=await item.wait;
+      if(mode==='fail'){status=503;body=Buffer.from('');}
+      if(mode==='bad')body=Buffer.from(JSON.stringify({...JSON.parse(body),history_sha256:'0'.repeat(64)}));
+    }
+    response.on('error',()=>{});response.writeHead(status,{'Content-Type':type});response.end(body);
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const context=await browser.newContext({serviceWorkers:'allow'});
+  try{
+    await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+    const page=await context.newPage(),origin='http://127.0.0.1:'+server.address().port+'/';
+    await page.addInitScript(position=>localStorage.setItem('kt_last_position',JSON.stringify(position)),wyoming);
+    const open=async()=>{await page.goto(origin,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.KampTrailData?.getLoadStatus().totalSites>0&&!KampTrailData.getLoadStatus().loading);};
+    await open();await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await open();
+    expect(await page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+    const saved=()=>page.evaluate(async()=>{const copy=await caches.match(new URL('data/campsites/search-index.json',location.href).href);return copy?(await copy.json()).sites.length:null;});
+    expect(await saved()).toBe(null);
+    const start=(name,force)=>page.evaluate(([name,force])=>{window[name]=KampTrailData.loadSearchIndex(force).then(()=>'list',()=>'failed');},[name,force]);
+    await start('A',false);await expect.poll(()=>held.length).toBe(1);
+    await start('B',true);await expect.poll(()=>held.length).toBe(2);
+    held[0].answer(bad?'bad':'good');await page.waitForTimeout(1500);held[1].answer('fail');
+    expect(await page.evaluate(async()=>[await A,await B])).toEqual(['failed','failed']);
+    await page.waitForTimeout(500);
+    expect(await saved()).toBe(null);
+    expect(await page.evaluate(()=>[KampTrailData.getLoadStatus().history,KampTrailData.getSearchIndex()])).toEqual(['ready',null]);
+    // The next request is served and saved, and a later failure falls back to that copy.
+    await start('C',false);await expect.poll(()=>held.length).toBe(3);held[2].answer('good');
+    expect(await page.evaluate(()=>window.C)).toBe('list');expect(await saved()).toBeGreaterThan(30000);
+    await start('D',true);await expect.poll(()=>held.length).toBe(4);held[3].answer('fail');
+    expect(await page.evaluate(()=>window.D)).toBe('list');
+  }finally{held.forEach(item=>item.answer('fail'));await context.close();server.closeAllConnections();server.close();}
 });
 test('2.67.0: a saved stop keeps a heart on the map at every zoom, after reload, and opens from the heart',async({page})=>{
   await ready(page,wyoming);

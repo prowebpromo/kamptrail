@@ -72,7 +72,7 @@ Findings 1, 3, 5 and 10 were closed. Two rules now each live in one place.
 
 Which response is current (`startLoad` in `data-loader.js`). A catalogue request is current until the catalogue is reset or another request replaces it. This is checked before the saved copy, the listing history and the caller. A replaced request is stopped, and its caller gets the list that replaced it. A request from before a reset still fails. Saved copies are written one at a time per file, never an older answer over a newer one, here and in `service-worker.js`.
 
-What may open by itself (`mayOpen` in `app.js`). Cities, campsites and states all pass through it. The match must be in the typed state, a campsite's state must be verified, and a name of one or two letters never opens anything unless it is the match's whole name.
+What may open by itself (`mayOpen` in `app.js`). Cities, campsites and states all pass through it. The fourth review below made this rule stricter.
 
 - P2-1. A search with a state could keep listings from other states, and their count, when the catalogue check finished after it. The search now waits for the check when a campsite needs it, and the matches, count and warning on screen are found again when the check changes. A match that still qualifies keeps its button and keyboard focus. When the focused match drops out, focus returns to the search box.
 - P2-2. A replaced name-list request could reach the search box, the listing history and the saved copy. See the first rule.
@@ -81,6 +81,19 @@ What may open by itself (`mayOpen` in `app.js`). Cities, campsites and states al
 - P3-5. A reset left the map areas of the old name list in place. They are cleared, and filled again by any later load of the list. Suggestions while typing still start from the listings already on the map.
 
 Without a state, one or two letters no longer open a city either.
+
+## Fourth review (Codex, head f2f035b, verdict HOLD) and what changed
+P3-5 was closed, and findings 1, 3, 5 and 10 stayed closed.
+
+Opening by itself. With a state in the text, a city or campsite opens only when its whole name (or a city's whole other name) is the name before the state, in that state, and a campsite's state is verified. Any other match is listed. One or two letters never open a place unless the whole text is its whole name.
+
+- `R.V., LA` opened Water View Premium Campsites. Dots and spaces no longer count as letters, so "R.V.", "R V" and "RV" give the same matches and open nothing.
+- A focused suggestion kept the count of nearby listings (11 for "campground, ut") after the national list arrived. The list is now applied with or without focus. A search that failed to load the list is answered when another part of the app loads it.
+- State names were worked out again for every city. That step is gone. A test counts the work per search.
+- A request from before a reset could receive the list of the next request. It now always fails.
+- The service worker could save a replaced answer, which then stood in for a failed replacement. This is also in 2.66.8. The loader now owns the saved name list, as it does for the listing history, and refuses a list for another history before saving it. The last good copy stays.
+- `Houston HI` suggested Houston, TX. This is also in 2.66.8. A state code without a comma now limits cities too. A city whose own name holds the whole text ("Port Washington", "Fort Collins" for "fort co") is still listed.
+- Two tests changed the wrong history field. They now change `history_sha256`, and a control shows that the same answer is refused when it is current.
 
 ## Limits
 - Miles are straight-line to the nearest city of 5,000 or more people. In remote country that city can be far away (median 18 miles, 1 in 10 over 52 miles). In eastern Alaska it can be over 180 miles.
@@ -101,6 +114,7 @@ Without a state, one or two letters no longer open a city either.
 ## Tests
 - `tests/site-states.test.js` (new, 8 tests): state parsing, the fixed sine and cosine series against the library functions, the tie rule, the three Alaska listings from the review plus 407 points checked against a plain great-circle search, the exception build on fixtures (wrong state file, border listing, member id, outside every boundary, boxes, the cheap rule-out), refusal of malformed files, box rules for every state, the committed file equal to a fresh build with no id assigned twice and no true state ruled out, and the release wiring.
 - `tests/data-loader.test.js`, five tests of the catalogue check.
+- Fourth review, 14 tests, of which 13 fail on f2f035b: two in `tests/data-loader.test.js` and twelve in `tests/browser/map-usability.spec.js`, two of them with the real service worker behind a controlled server. The count without a focused match passed before.
 - Third review, 16 tests, of which 15 fail on 1e8ea3f. Five in `tests/data-loader.test.js` (replaced answers in both orders with and without another history, a chain of requests with a failed replacement, a slow cache write, an answer from before a reset, waiting for metadata), one in `tests/service-worker.test.js`, one in `tests/site-states.test.js` and nine in `tests/browser/map-usability.spec.js`. The test of an answer from before a reset passed before and guards that rule.
 - `tests/browser/map-usability.spec.js`, 12 tests from the second review: 11 fail on f58941b, and the twelfth guards `Casper, WY`, `Cody, WY` and `Albany, NY` with a verified file.
 - `tests/browser/map-usability.spec.js`, ten tests titled "2.67.0": labels with state and city; a name with a state while typing and on Search in three spellings; no state file; a state file for another catalogue before and after the name list loads; a hash that cannot be computed; catalogue metadata that does not match; Blowout Campground verified (absent under Wyoming, listed under Idaho) and unverified (listed, never opened); the count of city searches for "campground, ca"; and the heart (appears on save, popup reads Saved, fresh and replaced popup markup reads Saved, listing marker not covered, present zoomed out and after reload, opens by click and by Enter, gone after removal).
