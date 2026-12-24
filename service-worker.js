@@ -267,7 +267,11 @@ async function asset(request) {
     return new Response('',{status:503,statusText:'Unavailable offline'});
   }
 }
+// Two requests for one file can finish out of order. The later request's answer is the one that stays saved, and
+// answers are written one at a time.
+let dataOrder=0;const dataSaved=new Map();
 async function visitedData(request,event) {
+  const order=++dataOrder;
   const cache=await caches.open(DATA_CACHE),cached=await cache.match(request,{ignoreSearch:true});
   try {
     const response=await fetch(request,{signal:AbortSignal.timeout(8000)});
@@ -286,7 +290,11 @@ async function visitedData(request,event) {
       : path.endsWith('health.json') ? data?.version===1 && data.sources && typeof data.sources==='object'
       : Array.isArray(data?.states) && Number.isFinite(data.total_sites);
     if(!valid)throw new Error('Invalid dataset');
-    await cache.put(request,response.clone());
+    const last=dataSaved.get(path);
+    if(!last||order>last.order){
+      const copy=response.clone(),done=Promise.resolve(last?.done).catch(()=>{}).then(()=>cache.put(request,copy));
+      dataSaved.set(path,{order,done});await done;
+    }
     return response;
   } catch {
     return cached || new Response(JSON.stringify({error:'This area has not been saved offline.'}),{status:503,headers:{'Content-Type':'application/json'}});

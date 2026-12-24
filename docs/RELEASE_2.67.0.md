@@ -67,6 +67,21 @@ The three browser failures on c727c07 (run 51603794207):
 Findings 2, 4, 6, 9 and 11 passed and their code is unchanged, apart from the bounding boxes added to the builder's output.
 The reference-only trailhead option stays out of this release.
 
+## Third review (Codex, head 1e8ea3f, verdict HOLD) and what changed
+Findings 1, 3, 5 and 10 were closed. Two rules now each live in one place.
+
+Which response is current (`startLoad` in `data-loader.js`). A catalogue request is current until the catalogue is reset or another request replaces it. This is checked before the saved copy, the listing history and the caller. A replaced request is stopped, and its caller gets the list that replaced it. A request from before a reset still fails. Saved copies are written one at a time per file, never an older answer over a newer one, here and in `service-worker.js`.
+
+What may open by itself (`mayOpen` in `app.js`). Cities, campsites and states all pass through it. The match must be in the typed state, a campsite's state must be verified, and a name of one or two letters never opens anything unless it is the match's whole name.
+
+- P2-1. A search with a state could keep listings from other states, and their count, when the catalogue check finished after it. The search now waits for the check when a campsite needs it, and the matches, count and warning on screen are found again when the check changes. A match that still qualifies keeps its button and keyboard focus. When the focused match drops out, focus returns to the search box.
+- P2-2. A replaced name-list request could reach the search box, the listing history and the saved copy. See the first rule.
+- P2-3. `Morgantown, Virginia` opened West Virginia's Morgantown. City matches are now limited to the typed state, and "Virginia" is not read as part of "West Virginia".
+- P2-4. `Hi, TX`, `E, AK` and `Mt, SC` opened cities. See the second rule. The request for more letters also shows when no campsite matches.
+- P3-5. A reset left the map areas of the old name list in place. They are cleared, and filled again by any later load of the list.
+
+Without a state, one or two letters no longer open a city either.
+
 ## Limits
 - Miles are straight-line to the nearest city of 5,000 or more people. In remote country that city can be far away (median 18 miles, 1 in 10 over 52 miles). In eastern Alaska it can be over 180 miles.
 - A saved trailhead is a stop, so the road route includes it. Moving it in the list does not take it out. Removing it does.
@@ -86,6 +101,7 @@ The reference-only trailhead option stays out of this release.
 ## Tests
 - `tests/site-states.test.js` (new, 8 tests): state parsing, the fixed sine and cosine series against the library functions, the tie rule, the three Alaska listings from the review plus 407 points checked against a plain great-circle search, the exception build on fixtures (wrong state file, border listing, member id, outside every boundary, boxes, the cheap rule-out), refusal of malformed files, box rules for every state, the committed file equal to a fresh build with no id assigned twice and no true state ruled out, and the release wiring.
 - `tests/data-loader.test.js`, five tests of the catalogue check.
+- Third review, 16 tests, of which 15 fail on 1e8ea3f. Five in `tests/data-loader.test.js` (replaced answers in both orders with and without another history, a chain of requests with a failed replacement, a slow cache write, an answer from before a reset, waiting for metadata), one in `tests/service-worker.test.js`, one in `tests/site-states.test.js` and nine in `tests/browser/map-usability.spec.js`. The test of an answer from before a reset passed before and guards that rule.
 - `tests/browser/map-usability.spec.js`, 12 tests from the second review: 11 fail on f58941b, and the twelfth guards `Casper, WY`, `Cody, WY` and `Albany, NY` with a verified file.
 - `tests/browser/map-usability.spec.js`, ten tests titled "2.67.0": labels with state and city; a name with a state while typing and on Search in three spellings; no state file; a state file for another catalogue before and after the name list loads; a hash that cannot be computed; catalogue metadata that does not match; Blowout Campground verified (absent under Wyoming, listed under Idaho) and unverified (listed, never opened); the count of city searches for "campground, ca"; and the heart (appears on save, popup reads Saved, fresh and replaced popup markup reads Saved, listing marker not covered, present zoomed out and after reload, opens by click and by Enter, gone after removal).
 - `tests/browser/trail-areas.spec.js`: "2.67.0: a listed trailhead can be saved as a stop, shows a heart, and reopens with its agency and no campsite wording".

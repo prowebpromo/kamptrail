@@ -175,3 +175,13 @@ test('the browser loads the state file lazily, the worker validates it, and the 
   assert.match(read('scripts/build-release.js'),/'site-states\.json'\]\.includes\(file\)/);
   for(const name of ['build','build:search'])assert.match(pkg.scripts[name],/build-search-index\.js && node scripts\/build-site-states\.js/,name);
 });
+
+test('a state name that holds another state name is read as the longer state',()=>{
+  const DataQuality=require('../data-quality.js'),names={VA:'Virginia',WV:'West Virginia',KS:'Kansas',AR:'Arkansas',WA:'Washington'};
+  const normalize=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),read=q=>DataQuality.stateQualifier(q,names,normalize);
+  assert.equal(read('West Virginia'),null);assert.equal(read('Virginia'),null);
+  assert.deepEqual(read('Morgantown West Virginia'),{name:'morgantown',state:'WV'});assert.deepEqual(read('Morgantown, West Virginia'),{name:'morgantown',state:'WV'});
+  assert.deepEqual(read('Morgantown Virginia'),{name:'morgantown',state:'VA'});assert.deepEqual(read('Camden Arkansas'),{name:'camden',state:'AR'});
+  // A comma says where the name ends.
+  assert.deepEqual(read('West, Virginia'),{name:'west',state:'VA'});
+});

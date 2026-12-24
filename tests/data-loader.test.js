@@ -197,6 +197,80 @@ test('a replaced name-list request cannot restore an earlier verification',async
  assert.equal(h.api.catalogueVerified(),false,'the older, matching list arrived last and changes nothing');
 });
 
+// 2.67.0 third review finding 2: one rule decides whether a response is current, before the saved copy, the listing
+// history and the caller.
+const dataKey='kamptrail:https://example.test/kamptrail/:data-v1',indexURL='https://example.test/kamptrail/data/campsites/search-index.json';
+// Every name-list request gets its own answer, released by the test. mark: a source hash that tells the answers apart.
+function racedIndex(){
+ const f=verificationFixture(),caches=cacheStorage(),requests=[];
+ const fetcher=async url=>{
+  if(!url.endsWith('search-index.json'))return f.fetcher(url);
+  const held=gate(),request={mark:null,history:null,status:200,open:held.open};requests.push(request);await held.wait;
+  if(request.status!==200)return new Response('',{status:request.status});
+  const list=await (await f.fetcher(url)).json();
+  return new Response(JSON.stringify({...list,...(request.mark?{source_sha256:{'data/campsites/NY_merged.geojson':request.mark.repeat(64)}}:{}),...(request.history?{withdrawn_sha256:request.history}:{})}));
+ };
+ const h=harness(fetcher,{historyFixture:false,caches,location:{href:'https://example.test/kamptrail/'}});
+ const asked=async n=>{for(let i=0;i<200&&requests.length<n;i++)await new Promise(r=>setTimeout(r,2));assert.equal(requests.length,n);};
+ const markOf=list=>list.source_sha256['data/campsites/NY_merged.geojson'][0];
+ const saved=async()=>{const copy=await caches.stores.get(dataKey)?.get(indexURL)?.clone().json();return copy?markOf(copy):null;};
+ return {f,h,caches,requests,asked,markOf,saved};
+}
+const settled=()=>new Promise(r=>setTimeout(r,20));
+
+test('a replaced name-list answer reaches no caller, no saved copy and no history check, in either order',async()=>{
+ for(const [order,bad] of [['after',false],['after',true],['before',false],['before',true]]){
+  const why=`the replaced answer arrives ${order}, ${bad?'with':'without'} another history`;
+  const {h,requests,asked,markOf,saved}=racedIndex();await h.api.init(h.map);assert.equal(h.api.getLoadStatus().history,'ready');
+  const first=h.api.loadSearchIndex();await asked(1);const second=h.api.loadSearchIndex(true);await asked(2);
+  requests[0].mark='a';requests[1].mark='b';if(bad)requests[0].history='0'.repeat(64);
+  if(order==='before'){requests[0].open();await settled();assert.equal(h.api.getSearchIndex(),null,why);assert.equal(await saved(),null,why);requests[1].open();}
+  else{requests[1].open();await second;requests[0].open();}
+  const [one,two]=await Promise.all([first,second]);await settled();
+  assert.equal(markOf(two),'b',why);assert.equal(one,two,why+': both callers hold the current list');
+  assert.equal(h.api.getSearchIndex(),two,why);assert.equal(await saved(),'b',why);
+  assert.equal(h.api.getLoadStatus().history,'ready',why);
+  assert.equal(await h.api.loadSearchIndex(),two,why);
+ }
+});
+test('a chain of replaced requests ends at the last one, and a failed replacement brings no older answer back',async()=>{
+ const {h,requests,asked,markOf,saved}=racedIndex();await h.api.init(h.map);
+ const loads=[h.api.loadSearchIndex()];await asked(1);loads.push(h.api.loadSearchIndex(true));await asked(2);loads.push(h.api.loadSearchIndex(true));await asked(3);
+ requests.forEach((r,i)=>{r.mark='abc'[i];});
+ requests[1].open();await settled();requests[2].open();await settled();requests[0].open();
+ for(const list of await Promise.all(loads))assert.equal(markOf(list),'c');
+ assert.equal(await saved(),'c');
+ // The replacement fails: its own caller falls back to the saved copy, and so does the caller it replaced.
+ const old=h.api.loadSearchIndex(true);await asked(4);const next=h.api.loadSearchIndex(true);await asked(5);
+ requests[3].mark='d';requests[4].status=503;requests[4].open();requests[3].open();
+ assert.equal(markOf(await next),'c');assert.equal(markOf(await old),'c');await settled();
+ assert.equal(await saved(),'c');assert.equal(markOf(h.api.getSearchIndex()),'c');
+});
+test('a replaced request whose saved copy is still being written cannot overwrite the newer copy',async()=>{
+ const {h,caches,requests,asked,markOf,saved}=racedIndex();await h.api.init(h.map);
+ // The cache opens slowly for the first answer, so its write would land last.
+ const held=gate(),open=caches.open.bind(caches);let slow=true;
+ caches.open=async name=>{if(slow){slow=false;await held.wait;}return open(name);};
+ const first=h.api.loadSearchIndex();await asked(1);requests[0].mark='a';requests[0].open();await settled();
+ const second=h.api.loadSearchIndex(true);await asked(2);requests[1].mark='b';requests[1].open();await settled();
+ held.open();
+ assert.equal(markOf(await first),'b');assert.equal(markOf(await second),'b');await settled();
+ assert.equal(await saved(),'b');
+});
+test('an answer from before a reset is not saved and does not touch the new history',async()=>{
+ const {h,requests,asked,saved}=racedIndex();await h.api.init(h.map);
+ const late=h.api.loadSearchIndex();late.catch(()=>{});await asked(1);requests[0].history='0'.repeat(64);
+ await h.api.retryHistory();requests[0].open();await assert.rejects(late);await settled();
+ assert.equal(await saved(),null);assert.equal(h.api.getLoadStatus().history,'ready');assert.equal(h.api.getSearchIndex(),null);
+});
+test('settleVerification waits for metadata that is still on its way',async()=>{
+ const f=verificationFixture(),held=gate();
+ const h=harness(async url=>{const answer=await f.fetcher(url);if(url==='data/campsites/index.json')await held.wait;return answer;},{historyFixture:false});
+ h.api.init(h.map);await settled();await h.api.loadSiteStates();assert.equal(h.api.catalogueVerified(),false);
+ let done=false;const wait=h.api.settleVerification().then(()=>{done=true;});await settled();assert.equal(done,false);
+ held.open();await wait;assert.equal(h.api.catalogueVerified(),true);assert.deepEqual(f.told(h).at(-1),{verified:true,reset:false});
+});
+
 test('optional amenity details retain record scope, qualifiers and safe source links, and filters match the shown scope',async()=>{
   const caches=cacheStorage(),location={href:'https://example.test/kamptrail/'};
   const row=feature({name:'<img src=x onerror=alert(1)> Campground',facility_id:'123',schema_version:3});

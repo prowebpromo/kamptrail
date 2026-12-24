@@ -1047,6 +1047,128 @@ test('2.67.0: the count for a name in a state is the number of such listings in 
   }
 });
 
+
+// Third review of 2.67.0 (head 1e8ea3f).
+const metadataURL='**/data/campsites/index.json';
+// Resets the catalogue, holds its new metadata and then the hash of it (made by checkMetadata), and sends one search.
+// The state file and the national name list both finish before the state can be confirmed. Nothing is searched again.
+async function searchBeforeMetadata(page,query){
+  await page.addInitScript(()=>{
+    const real=crypto.subtle.digest.bind(crypto.subtle);window.__hash=null;
+    crypto.subtle.digest=async(...args)=>{if(window.__hash&&new Error().stack.includes('checkMetadata'))await window.__hash;return real(...args);};
+  });
+  await ready(page,wyoming);
+  let metadata;const gate=new Promise(resolve=>{metadata=resolve;});
+  await page.route(metadataURL,async route=>{await gate;await route.continue();});
+  await page.evaluate(()=>{window.__hash=new Promise(resolve=>{window.__release=resolve;});KampTrailData.retryHistory().catch(()=>{});});
+  const states=page.waitForResponse('**/data/campsites/site-states.json'),box=page.locator('#destination');
+  await box.fill(query);await box.press('Enter');
+  await states;await page.waitForTimeout(500);metadata();
+  await page.waitForFunction(()=>KampTrailData.getSearchIndex());await page.waitForTimeout(1000);
+  expect(await verified(page)).toBe(false);
+  await expect(page.locator('.kt-site-popup')).toHaveCount(0);
+  await page.evaluate(()=>window.__release());
+  await expect.poll(()=>verified(page),{timeout:40000}).toBe(true);
+}
+test('2.67.0: a search sent before the catalogue metadata arrives ends without a listing in another state',async({page})=>{
+  await searchBeforeMetadata(page,'Blowout Campground, WY');
+  const results=page.locator('#search-results');
+  await expect(results).toContainText('No match.');
+  await expect(siteChoices(page)).toHaveCount(0);await expect(results).not.toContainText('State not confirmed');
+  await expect(page.locator('#toast.show')).toHaveCount(0);await expect(page.locator('.kt-site-popup')).toHaveCount(0);
+});
+test('2.67.0: a count sent before the catalogue metadata arrives is the count in the state',async({page})=>{
+  await searchBeforeMetadata(page,'campground, ca');
+  const hint=page.locator('#search-results .kt-search-hint');
+  await expect(hint).toContainText('Showing 8 of '+inState('campground','CA').length+' campsite names.');
+  await expect(hint).not.toContainText('State not confirmed');
+  for(const label of await labelsOf(page))expect(label).toContain(' · Campsite · CA, ');
+});
+test('2.67.0: matches on screen are found again when a mismatched catalogue is replaced by the right one',async({page})=>{
+  const wrong=dataFile('campsites/index.json');wrong.source_sha256['data/campsites/AK_merged.geojson']='1'.repeat(64);
+  await page.route(metadataURL,route=>route.fulfill({json:wrong}));
+  await ready(page,wyoming);
+  const box=page.locator('#destination'),results=page.locator('#search-results'),hint=results.locator('.kt-search-hint');
+  const recover=async()=>{await page.unroute(metadataURL);await page.evaluate(async()=>{await KampTrailData.retryHistory();});};
+  await box.fill('campground, ca');await box.press('Enter');
+  await expect(hint).toContainText('State not confirmed for these results.',{timeout:40000});
+  await expect(hint).not.toContainText(' of '+inState('campground','CA').length+' campsite names.');
+  await recover();
+  await expect(hint).toContainText('Showing 8 of '+inState('campground','CA').length+' campsite names.',{timeout:40000});
+  await expect(hint).not.toContainText('State not confirmed');
+  // The same for a match that turns out to be in another state. It had keyboard focus, which goes back to the box.
+  await page.route(metadataURL,route=>route.fulfill({json:wrong}));await page.evaluate(async()=>{await KampTrailData.retryHistory();});
+  await box.fill('Blowout Campground, WY');await box.press('Enter');
+  await expect(siteChoices(page).first()).toBeVisible({timeout:40000});
+  await expect(page.locator('#toast')).toContainText('The state could not be confirmed.');
+  await box.press('ArrowDown');await expect(siteChoices(page).first()).toBeFocused();
+  await recover();
+  await expect(results).toContainText('No match.',{timeout:40000});await expect(siteChoices(page)).toHaveCount(0);
+  await expect(box).toBeFocused();await expect(page.locator('#toast.show')).toHaveCount(0);
+});
+test('2.67.0: keyboard focus stays on the same listing when the matches around it are found again',async({page})=>{
+  const wrong=dataFile('campsites/index.json');wrong.source_sha256['data/campsites/AK_merged.geojson']='1'.repeat(64);
+  await page.route(metadataURL,route=>route.fulfill({json:wrong}));
+  await ready(page,wyoming);
+  const box=page.locator('#destination');
+  await box.fill('fork, wy');await box.press('Enter');
+  await expect(page.locator('#toast')).toContainText('Several places match.',{timeout:40000});
+  // A listing that is in Wyoming and stays on the list, with others around it that may not.
+  const kept=inState('fork','WY').map(s=>s.name),labels=await labelsOf(page),at=labels.findIndex((label,i)=>i>0&&kept.includes(label.split(' · ')[0]));
+  expect(at).toBeGreaterThan(0);
+  await box.press('ArrowDown');for(let i=0;i<at;i++)await page.keyboard.press('ArrowDown');
+  await expect(siteChoices(page).nth(at)).toBeFocused();
+  await page.evaluate(()=>{window.__focused=document.activeElement;});
+  await page.unroute(metadataURL);await page.evaluate(async()=>{await KampTrailData.retryHistory();});
+  await expect.poll(()=>verified(page),{timeout:40000}).toBe(true);
+  await expect.poll(async()=>(await labelsOf(page)).every(label=>label.includes(' · Campsite · WY, ')),{timeout:20000}).toBe(true);
+  expect(await page.evaluate(()=>window.__focused.isConnected&&document.activeElement===window.__focused)).toBe(true);
+  expect((await page.evaluate(()=>window.__focused.textContent)).split(' · ')[0]).toBe(labels[at].split(' · ')[0]);
+});
+test('2.67.0: a replaced name list never becomes the search list, whichever answer arrives last',async({page})=>{
+  await ready(page,wyoming);
+  let release,asked=0;const gate=new Promise(resolve=>{release=resolve;}),old=dataFile('campsites/search-index.json');
+  old.sites=old.sites.slice(0,1);old.source_sha256={'data/campsites/WY_merged.geojson':'f'.repeat(64)};old.withdrawn_sha256='0'.repeat(64);
+  await page.route(searchIndexURL,async route=>{if(asked++)return route.continue();await gate;await route.fulfill({json:old}).catch(()=>{});});
+  const box=page.locator('#destination'),first=page.waitForRequest(searchIndexURL);
+  await box.fill('campground, ca');await box.press('Enter');await first;
+  await page.evaluate(async()=>{await KampTrailData.loadSearchIndex(true);});release();
+  await expect(page.locator('#search-results .kt-search-hint')).toContainText('Showing 8 of '+inState('campground','CA').length+' campsite names.',{timeout:40000});
+  await page.waitForTimeout(500);
+  const state=await page.evaluate(async()=>{const url=new URL('data/campsites/search-index.json',location.href).href,copy=await (await caches.match(url)).json();
+    return {regions:KampTrailSearchRegions.size,current:KampTrailData.getSearchIndex().sites.length,saved:copy.sites.length,history:KampTrailData.getLoadStatus().history};});
+  expect(state.regions).toBe(state.current);expect(state.saved).toBeGreaterThan(1000);expect(state.current).toBeGreaterThan(1000);expect(state.history).toBe('ready');
+});
+test('2.67.0: a catalogue reset clears the map areas, and any later load of the name list fills them again',async({page})=>{
+  await ready(page,wyoming);
+  const size=()=>page.evaluate(()=>window.KampTrailSearchRegions?.size??0);
+  // Loaded by something other than the search box.
+  const total=await page.evaluate(async()=>(await KampTrailData.loadSearchIndex()).sites.length);
+  expect(await size()).toBe(total);
+  expect(await page.evaluate(()=>{const done=KampTrailData.retryHistory();const left=window.KampTrailSearchRegions?.size??0;return done.then(()=>left);})).toBe(0);
+  expect(await size()).toBe(0);
+  await page.evaluate(async()=>{await KampTrailData.loadSearchIndex();});
+  expect(await size()).toBe(total);
+});
+for(const [kind,setup] of [['verified',null],['missing',missing],['mismatched',wrongCatalogue]])
+test('2.67.0: a city opens by itself only in the state that was typed and never for a short name, state file '+kind,async({page})=>{
+  if(setup)await setup(page);
+  await ready(page,wyoming);
+  const box=page.locator('#destination'),toast=page.locator('#toast'),results=page.locator('#search-results'),pin=page.locator('#map .kt-search-pin');
+  const cities=()=>results.getByRole('button').filter({hasText:' · City'}).allInnerTexts();
+  for(const [query,state] of [['Morgantown, Virginia','VA'],['Wheeling, Virginia','VA'],['Morgantown Virginia','VA'],['Morgantown, VA','VA'],['Wichita, Arkansas','AR'],['Hi, TX','TX'],['E, AK','AK'],['Mt, SC','SC'],['Hi TX','TX'],['c','']]){
+    await box.fill(query);await box.press('Enter');
+    await expect(results).toBeVisible({timeout:40000});await expect(results).not.toHaveText('Loading…',{timeout:40000});
+    await page.waitForTimeout(300);
+    for(const city of state?await cities():[])expect(city,query).toContain(', '+state+' · City');
+    if(/^(hi|e|mt),/i.test(query))await expect(results).toContainText('Type more of the campground name.');
+    await expect(toast,query).not.toContainText('Opened');await expect(pin,query).toHaveCount(0);await expect(page.locator('.kt-site-popup')).toHaveCount(0);
+  }
+  for(const [query,city] of [['Morgantown, West Virginia','Morgantown, WV'],['Wheeling, WV','Wheeling, WV'],['Wheeling West Virginia','Wheeling, WV'],['Kansas City, Missouri','Kansas City, MO'],['Port Washington, NY','Port Washington, NY'],['Casper, Wyoming','Casper, WY']]){
+    await box.fill(query);await box.press('Enter');
+    await expect(toast).toContainText('Opened '+city+' · City',{timeout:40000});await expect(pin).toHaveCount(1);
+  }
+});
 test('2.67.0: a saved stop keeps a heart on the map at every zoom, after reload, and opens from the heart',async({page})=>{
   await ready(page,wyoming);
   const box=page.locator('#destination');
