@@ -1094,7 +1094,13 @@
    "proposed_at": "2026-12-17",
    "verified_by": "Codex",
    "verified_at": "2026-12-17",
-   "block_pin": true
+   "block_pin": true,
+   "blocked_points": [
+    [
+     -111.654881,
+     41.773639
+    ]
+   ]
   },
   "usfs:10982": {
    "state": "disputed",
@@ -1118,7 +1124,13 @@
      "note": "Mt. Pinos Campground, Forest Service, 1,469 m away. A different campground."
     }
    },
-   "block_pin": true
+   "block_pin": true,
+   "blocked_points": [
+    [
+     -119.122812,
+     34.813305
+    ]
+   ]
   },
   "usfs:20610": {
    "state": "disputed",
@@ -1188,6 +1200,12 @@
    "verified_by": "Codex",
    "verified_at": "2026-12-17",
    "block_pin": true,
+   "blocked_points": [
+    [
+     -119.1234967,
+     34.8141203
+    ]
+   ],
    "related": {
     "osm:way:85211453": {
      "disposition": "independent",

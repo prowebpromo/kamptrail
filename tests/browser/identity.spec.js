@@ -19,10 +19,12 @@ const CASES=JOINED.filter((_,i)=>i%Math.ceil(JOINED.length/12)===0);
 // A current listing of NC and TN that a Recreation.gov id still opens.
 const ALIASED=index.sites.find(s=>s.states.every(c=>['NC','TN'].includes(c))&&s.legacy_ids.some(id=>id.startsWith('ridb:')));
 const ALIAS=ALIASED.legacy_ids.find(id=>id.startsWith('ridb:'));
+// Forward, reversed and seeded loading orders, then all states at once with two of them slow.
+const RUNS=[{order:STATES},{order:[...STATES].reverse()},{order:['TN','NV','NC','CA']},{order:['CA','TN','NV','NC']},{delay:{NC:1500,CA:900}},{delay:{TN:1500,NV:600}}];
 const FILTERS=[{amenities:['toilet']},{amenities:['water']},{amenities:['toilet'],rigLength:20},{rigSize:'rv'},{rigSize:'tent'}];
 
 async function boot(page,{delay={},order=null}={}){
-  for(const [code,ms] of Object.entries(delay))await page.route(`**/data/campsites/${code}_merged.geojson`,async r=>{await new Promise(x=>setTimeout(x,ms));await r.continue();});
+  for(const [code,ms] of Object.entries(delay))await page.route(`**/data/campsites/${code}_merged.geojson`,async r=>{await new Promise(x=>setTimeout(x,ms));await r.fallback();});
   await page.route('**/api/community-discovery.php*',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,version:1,revision:'1',checked_at:new Date().toISOString(),next_after:null,sites:{'ridb:232479':{rating_count:1,rating_sum:5,latest_visit:'2026-06-01',observations:[]}}})}));
   // Start in the ocean so no state loads before the test chooses an order.
   await page.addInitScript(()=>localStorage.setItem('kt_last_position',JSON.stringify({lat:-10,lng:-140,zoom:9})));
@@ -51,9 +53,8 @@ test.describe('deterministic identity on the published catalogue',()=>{
   test.setTimeout(240000);
 
   test('reversed and seeded loading orders and slow states give the index listing, claims and filter outcomes',async({browser})=>{
-    const runs=[{order:STATES},{order:[...STATES].reverse()},{order:['TN','NV','NC','CA']},{order:['CA','TN','NV','NC']},{delay:{NC:1500,CA:900}},{delay:{TN:1500,NV:600}}];
     let base=null;
-    for(const run of runs){
+    for(const run of RUNS){
       const context=await browser.newContext(),page=await context.newPage();
       await boot(page,run);
       const all=await page.evaluate(ids=>ids.map(id=>{const f=KampTrailData.getCampsiteById(id);return f?[id,f.properties.id,[...(f.properties.legacy_ids||[])].filter(x=>x!==f.properties.id).sort().join(',')]:[id,null,''];}),LOADED);
@@ -66,15 +67,15 @@ test.describe('deterministic identity on the published catalogue',()=>{
     }
   });
 
-  test('the named cases match their index rows in both orders and Cosby keeps its own toilet evidence',async({browser})=>{
+  test('the named cases match their index rows under all six loading schedules and Cosby keeps its own toilet evidence',async({browser})=>{
     let base=null;
-    for(const order of [STATES,[...STATES].reverse()]){
+    for(const run of RUNS){
       const context=await browser.newContext(),page=await context.newPage();
       await serveFrozen(context,frozen);
-      await boot(page,{order});
+      await boot(page,run);
       const view=await capture(page,NAMED,FILTERS);
       for(const id of NAMED)expect(asIndex(view[id]),`${id} matches the index`).toEqual(indexView(id,frozen.byId));
-      if(!base)base=view;else expect(view).toEqual(base);
+      if(!base)base=view;else expect(view,`${JSON.stringify(run)}: popup claims and filter outcomes equal the first run`).toEqual(base);
       await context.close();
     }
     // Cosby keeps its own OSM toilet evidence in the popup and the toilet filter.

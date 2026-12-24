@@ -24,6 +24,7 @@ const SAME_NAME_M = 10000;
 const NAME_NOISE = /\b(campgrounds?|camps?|campsites?|camping|group|sites?|boat|in|the|and|other|family|rustic|area|ut|co|ca|id|wa|mn)\b/g;
 const nameKey = n => String(n || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(NAME_NOISE, ' ').replace(/\s+/g, ' ').trim();
 
+const validPoint = pt => Array.isArray(pt) && pt.length === 2 && pt.every(Number.isFinite) && Math.abs(pt[0]) <= 180 && Math.abs(pt[1]) <= 90;
 const isVerified = e => typeof e?.verified_by === 'string' && !!e.verified_by.trim() && typeof e.verified_at === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.verified_at);
 
 // Every other listing on a restricted entry's exact pin or within the radius must be accounted for:
@@ -59,10 +60,22 @@ function review(ledger, index, radius) {
 }
 const unaccounted = (ledger, index, radius) => review(ledger, index, radius).missing;
 
-function build(ledger, index, {radius = neighbourRadius()} = {}) {
+// previous: the destinations file now published. A blocked pin protects stops saved only as coordinates, so a point
+// that was ever blocked stays blocked when a source moves the listing. Three sets are published together: the points
+// reviewed in the ledger (blocked_points), every point the published file already blocks, and the listing's current
+// point. Only a ledger review that ends the listing's block_pin releases them.
+function build(ledger, index, {radius = neighbourRadius(), previous = null} = {}) {
   if (!ledger || ledger.version !== 1 || !ledger.entries || typeof ledger.entries !== 'object') throw new Error('Ledger must be version 1 with entries');
   const ids = new Map();
   for (const row of index.sites || []) for (const id of [row.id, ...(row.legacy_ids || [])]) ids.set(id, row.id);
+  if (previous && !(previous.version === 1 && Array.isArray(previous.pins ?? []))) throw new Error('The published destinations file is not readable, so its blocked pins cannot be kept');
+  const kept = new Map();
+  for (const pin of previous?.pins ?? []) {
+    if (!validPoint(pin?.point)) throw new Error(`The published destinations file has an invalid blocked pin for ${pin?.id}`);
+    const host = ids.get(pin.id);
+    if (!host) throw new Error(`${pin.id}: its blocked pin would be released because the listing is no longer published. Review it first`);
+    kept.set(host, [...(kept.get(host) || []), pin.point]);
+  }
   const published = {}, proposed = [], hosts = new Map(), aliases = {}, pins = [];
   const rows = new Map((index.sites || []).map(r => [r.id, r]));
   for (const [id, e] of Object.entries(ledger.entries).sort(([a], [b]) => a.localeCompare(b))) {
@@ -84,7 +97,11 @@ function build(ledger, index, {radius = neighbourRadius()} = {}) {
     // blocked by its coordinates too, so a stop saved only as that point is withheld.
     const row = rows.get(host);
     for (const alias of [id, ...(row?.legacy_ids || [])]) if (alias !== host) aliases[alias] = host;
-    if (e.block_pin === true && row) pins.push({id: host, point: [row.lng, row.lat]});
+    if (e.block_pin === true) {
+      if (!Array.isArray(e.blocked_points) || !e.blocked_points.length || !e.blocked_points.every(validPoint)) throw new Error(`${id}: block_pin needs the reviewed blocked_points ([lng, lat])`);
+      const points = new Map([...e.blocked_points, ...(kept.get(host) || []), [row.lng, row.lat]].map(point => [point.join(), point]));
+      for (const point of points.values()) pins.push({id: host, point});
+    }
   }
   const {missing, pending} = review(ledger, index, radius);
   if (missing.length) throw new Error(`Listings near a restricted destination need review before publishing:\n  ${missing.join('\n  ')}`);
@@ -106,7 +123,8 @@ if (require.main === module) {
   const [ledgerPath = path.join(root, 'docs/destinations/ledger.json'), indexPath = path.join(root, 'data/campsites/search-index.json'),
     outPath = path.join(root, 'data/campsites/destinations.json')] = args.filter(a => !a.startsWith('--'));
   try {
-    const {file, proposed, pending} = build(JSON.parse(fs.readFileSync(ledgerPath, 'utf8')), JSON.parse(fs.readFileSync(indexPath, 'utf8')));
+    const previous = fs.existsSync(outPath) ? JSON.parse(fs.readFileSync(outPath, 'utf8')) : null;
+    const {file, proposed, pending} = build(JSON.parse(fs.readFileSync(ledgerPath, 'utf8')), JSON.parse(fs.readFileSync(indexPath, 'utf8')), {previous});
     const summary = `${Object.keys(file.entries).length} verified entries, generation ${file.generation}. Awaiting verification: ${proposed.length}${proposed.length ? ' (' + proposed.join(', ') + ')' : ''}.`;
     if (pending.length) console.log(`Not release-ready. Proposed restrictions not yet enforced:\n  ${pending.join('\n  ')}`);
     if (check) {
