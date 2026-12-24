@@ -78,7 +78,7 @@ What may open by itself (`mayOpen` in `app.js`). Cities, campsites and states al
 - P2-2. A replaced name-list request could reach the search box, the listing history and the saved copy. See the first rule.
 - P2-3. `Morgantown, Virginia` opened West Virginia's Morgantown. City matches are now limited to the typed state, and "Virginia" is not read as part of "West Virginia".
 - P2-4. `Hi, TX`, `E, AK` and `Mt, SC` opened cities. See the second rule. The request for more letters also shows when no campsite matches.
-- P3-5. A reset left the map areas of the old name list in place. They are cleared, and filled again by any later load of the list.
+- P3-5. A reset left the map areas of the old name list in place. They are cleared, and filled again by any later load of the list. Suggestions while typing still start from the listings already on the map.
 
 Without a state, one or two letters no longer open a city either.
 

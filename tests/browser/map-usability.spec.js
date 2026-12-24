@@ -1142,9 +1142,14 @@ test('2.67.0: a replaced name list never becomes the search list, whichever answ
 test('2.67.0: a catalogue reset clears the map areas, and any later load of the name list fills them again',async({page})=>{
   await ready(page,wyoming);
   const size=()=>page.evaluate(()=>window.KampTrailSearchRegions?.size??0);
-  // Loaded by something other than the search box.
+  // Loaded by something other than the search box, which keeps suggesting nearby listings from the ones on the map.
   const total=await page.evaluate(async()=>(await KampTrailData.loadSearchIndex()).sites.length);
   expect(await size()).toBe(total);
+  await page.locator('#destination').fill('campground');
+  await expect(siteChoices(page).first()).toBeVisible({timeout:40000});
+  const loaded=await page.evaluate(()=>KampTrailData.getAllCampsites().map(s=>s.properties.name));
+  for(const label of await labelsOf(page))expect(loaded).toContain(label.split(' · ')[0]);
+  await page.locator('#destination').press('Escape');
   expect(await page.evaluate(()=>{const done=KampTrailData.retryHistory();const left=window.KampTrailSearchRegions?.size??0;return done.then(()=>left);})).toBe(0);
   expect(await size()).toBe(0);
   await page.evaluate(async()=>{await KampTrailData.loadSearchIndex();});
