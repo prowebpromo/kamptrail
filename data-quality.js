@@ -1619,6 +1619,109 @@
     const runFailed = !!h.run && !c.fresh && (c.failed || 0) > 0;
     return {degraded: runFailed || rows.some(r => r.status === 'failing' || r.status === 'stale'), runFailed, lastRun: h.run ? day(h.run.started) : null, runCounts: c, rows, issues};
   }
-  global.DataQuality={IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.66.8',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+
+  // 2.67.0: which state a listing is in, and its nearest listed city, for search results.
+  // A listing's state files are download boxes, so a listing near a border sits in two or three of them and
+  // the file a record came from is not its state. The build reads the state from Census boundaries and
+  // publishes only the listings whose state differs from their nearest city's state (site-states.json).
+  // The browser repeats the nearest-city step and applies those exceptions, so the two must choose the same city.
+  // Nearest means least great-circle distance. Points are compared as unit vectors on the sphere: the larger
+  // dot product is the nearer point, at any distance and latitude. The sines and cosines come from a fixed
+  // series that uses only + - * /, which every engine computes identically. Math.sin and Math.cos are not
+  // required to. An exact tie keeps the first city in the list.
+  function fixedTrig(degrees) {
+    // Sine and cosine of half the angle (at most 90 degrees), then the double-angle identities.
+    const h = degrees * 0.008726646259971648, h2 = h * h;
+    let sin = h, cos = 1, st = h, ct = 1;
+    for (let k = 1; k <= 12; k++) { ct = -ct * h2 / ((2 * k - 1) * (2 * k)); cos += ct; st = -st * h2 / ((2 * k) * (2 * k + 1)); sin += st; }
+    return [2 * sin * cos, 1 - 2 * sin * sin];
+  }
+  function unitVector(lat, lng) {
+    const [sinLat, cosLat] = fixedTrig(lat), [sinLng, cosLng] = fixedTrig(lng);
+    return [cosLat * cosLng, cosLat * sinLng, sinLat];
+  }
+  const placeVectors = new WeakMap();
+  function vectorsOf(places) {
+    let table = placeVectors.get(places);
+    if (!table || table.length !== places.length * 3) {
+      table = new Float64Array(places.length * 3);
+      places.forEach((p, i) => { const v = validNumber(p?.lat) && validNumber(p?.lng) ? unitVector(p.lat, p.lng) : [NaN, NaN, NaN]; table[i * 3] = v[0]; table[i * 3 + 1] = v[1]; table[i * 3 + 2] = v[2]; });
+      placeVectors.set(places, table);
+    }
+    return table;
+  }
+  function nearestPlace(places, lat, lng) {
+    if (!Array.isArray(places) || !validNumber(lat) || !validNumber(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+    const table = vectorsOf(places), [x, y, z] = unitVector(lat, lng);
+    let best = -1, most = -Infinity;
+    for (let i = 0, k = 0; k < table.length; i++, k += 3) {
+      const dot = x * table[k] + y * table[k + 1] + z * table[k + 2];
+      if (dot > most) { most = dot; best = i; }
+    }
+    if (best < 0) return null;
+    const place = places[best];
+    return {place, miles: identityMeters({lat, lng}, {lat: place.lat, lng: place.lng}) / 1609.344};
+  }
+  const SITE_STATE_CODES = new Set('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
+  // [west, south, east, north] in degrees, on the globe, with a real width and height.
+  const validBox = box => Array.isArray(box) && box.length === 4 && box.every(validNumber)
+    && box[0] >= -180 && box[2] <= 180 && box[1] >= -90 && box[3] <= 90 && box[0] < box[2] && box[1] < box[3];
+  // A state file is used only when every part of it is sound: recognized state codes (or "outside"), ids that are
+  // non-blank strings, no id assigned to two states, and a sound bounding box for each of the 50 states.
+  // {partial: true} is for test fixtures with a few states only. It drops the "all 50" rule and nothing else.
+  // The app and the release build never pass it.
+  function validSiteStates(data, {partial = false} = {}) {
+    if (!data || data.version !== 1 || typeof data.catalogue !== 'string' || !/^[0-9a-f]{64}$/.test(data.catalogue)) return false;
+    const groups = data.exceptions, boxes = data.boxes;
+    if (!groups || typeof groups !== 'object' || Array.isArray(groups) || !boxes || typeof boxes !== 'object' || Array.isArray(boxes)) return false;
+    if (!Object.entries(boxes).every(([code, box]) => SITE_STATE_CODES.has(code) && validBox(box))) return false;
+    if (!partial && [...SITE_STATE_CODES].some(code => !Object.hasOwn(boxes, code))) return false;
+    const seen = new Set();
+    for (const [key, ids] of Object.entries(groups)) {
+      if ((key !== 'outside' && !SITE_STATE_CODES.has(key)) || !Array.isArray(ids)) return false;
+      for (const id of ids) { if (typeof id !== 'string' || !id.trim() || id !== id.trim() || seen.has(id)) return false; seen.add(id); }
+    }
+    return true;
+  }
+  // Returns a function: (id, lat, lng, near) => {state, near}. state is a two-letter code, '' for a listing outside
+  // every state boundary, or null when no sound state file was given. near is nearestPlace's answer, computed here
+  // unless the caller passes one it already has. possible(id, lat, lng, state) is a cheap test that never searches
+  // the city list: false means the listing is certainly not in that state.
+  function siteStateResolver(data, places, options) {
+    const known = validSiteStates(data, options), byId = new Map();
+    if (known) for (const [key, ids] of Object.entries(data.exceptions)) for (const id of ids) byId.set(id, key === 'outside' ? '' : key);
+    const resolve = (id, lat, lng, found) => {
+      const near = found === undefined ? nearestPlace(places, lat, lng) : found, key = String(id);
+      return {near, state: !known ? null : byId.has(key) ? byId.get(key) : near ? near.place.state : null};
+    };
+    resolve.known = known;
+    resolve.possible = (id, lat, lng, state) => {
+      if (!known) return true;
+      const key = String(id);
+      if (byId.has(key)) return byId.get(key) === state;
+      const box = data.boxes[state];
+      return !!box && lng >= box[0] && lng <= box[2] && lat >= box[1] && lat <= box[3];
+    };
+    return resolve;
+  }
+  // "south fork campground, wy" asks for a name in one state. A comma always marks the state. Without a comma,
+  // a full state name at the end counts, and a two-letter code counts only after two or more other words,
+  // because "or", "in", "me" and "ok" are also words in campground names.
+  function stateQualifier(query, stateNames, normalize) {
+    const names = Object.entries(stateNames).map(([code, name]) => [code, normalize(name)]);
+    const find = (text, codes) => { const key = normalize(text); if (!key) return null; const hit = names.find(([code, name]) => name === key || (codes && code.toLowerCase() === key)); return hit ? hit[0] : null; };
+    const comma = String(query).lastIndexOf(',');
+    if (comma > 0) { const state = find(String(query).slice(comma + 1), true), name = normalize(String(query).slice(0, comma)); return state && name ? {name, state} : null; }
+    // A state's own name is that state, not a name in a shorter one: "West Virginia" is not "west" in Virginia.
+    if (find(query, false)) return null;
+    const words = normalize(query).split(' ').filter(Boolean);
+    for (const take of [3, 2, 1]) {
+      if (words.length <= take) continue;
+      const state = find(words.slice(-take).join(' '), take === 1 && words.length >= 3);
+      if (state) return {name: words.slice(0, -take).join(' '), state};
+    }
+    return null;
+  }
+  global.DataQuality={nearestPlace,fixedTrig,validSiteStates,siteStateResolver,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.67.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -92,7 +92,7 @@ test('Tahoe: rendered search, map, detail, comparison, itinerary, directions and
       .filter(site=>site.name===name).map(site=>site.id), name);
     console.log('Tahoe exact matches',name,matches);
     expect(matches).toContain(id);
-    const choices = page.locator('#search-results').getByRole('button',{name:name+' · Campsite',exact:true});
+    const choices = page.locator('#search-results').getByRole('button',{name:new RegExp('^'+name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+' · Campsite(?: · |$)')});
     const detail = page.locator('.kt-site-popup[data-kt-place-id="'+id+'"]');
     // Search lists several matches, and opens the only match directly. A refresh can add or remove a namesake.
     await expect(choices.first().or(detail)).toBeVisible({timeout:35000});
