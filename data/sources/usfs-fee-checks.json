@@ -1,97 +1,97 @@
 {
   "schema_version": 1,
   "policy_version": 1,
-  "checked_at": "2026-12-24T15:37:28Z",
+  "checked_at": "2026-12-24T15:39:10Z",
   "baseline_sha256": "792262887bc5fe4d4b622e2e77c841ae141df814a692af61896d6eacb6143f9e",
   "records": [
     {
       "recareaid": 35347,
       "source_url": "https://www.fs.usda.gov/r03/tonto/recreation/sulphide-del-rey-campground",
       "review_sha256": "c5e40559e3d3f9cecc9c2811a0bfd6a755b87ac915f7df6b95c8a0ce00c58898",
-      "checked_at": "2026-12-24T15:37:28Z",
+      "checked_at": "2026-12-24T15:39:10Z",
       "valid_until": null,
-      "status": "unavailable_or_ambiguous",
+      "status": "unreachable",
       "reason": "HTTPError"
     },
     {
       "recareaid": 35355,
       "source_url": "https://www.fs.usda.gov/r03/tonto/recreation/jones-water-campground",
       "review_sha256": "91f5620f597e19899d2117c23223eba9d6263f08ad57724e1e49e06e834a8f89",
-      "checked_at": "2026-12-24T15:37:28Z",
+      "checked_at": "2026-12-24T15:39:10Z",
       "valid_until": null,
-      "status": "unavailable_or_ambiguous",
+      "status": "unreachable",
       "reason": "HTTPError"
     },
     {
       "recareaid": 35645,
       "source_url": "https://www.fs.usda.gov/r03/tonto/recreation/airplane-flat-campground",
       "review_sha256": "30387e4b0f31454fe5648f9685568529642ceaa54f933c86fb208cab92a865b8",
-      "checked_at": "2026-12-24T15:37:28Z",
+      "checked_at": "2026-12-24T15:39:10Z",
       "valid_until": null,
-      "status": "unavailable_or_ambiguous",
+      "status": "unreachable",
       "reason": "HTTPError"
     },
     {
       "recareaid": 35651,
       "source_url": "https://www.fs.usda.gov/r03/tonto/recreation/haigler-canyon-campground-and-day-use",
       "review_sha256": "58cf2a695608e60697439c450014a9afd44c2dd27e27a103ced6ef06cf4ea873",
-      "checked_at": "2026-12-24T15:37:28Z",
+      "checked_at": "2026-12-24T15:39:10Z",
       "valid_until": null,
-      "status": "unavailable_or_ambiguous",
+      "status": "unreachable",
       "reason": "HTTPError"
     },
     {
       "recareaid": 35655,
       "source_url": "https://www.fs.usda.gov/r03/tonto/recreation/colcord-ridge-campground",
       "review_sha256": "17cd39c3a5dddb2f475693964476954e49c5c15d7e778768c732693d5b6786c2",
-      "checked_at": "2026-12-24T15:37:28Z",
+      "checked_at": "2026-12-24T15:39:10Z",
       "valid_until": null,
-      "status": "unavailable_or_ambiguous",
+      "status": "unreachable",
       "reason": "HTTPError"
     },
     {
       "recareaid": 60306,
       "source_url": "https://www.fs.usda.gov/r01/bitterroot/recreation/blodgett-campground",
       "review_sha256": "4a82ef1986a924ba60fbd58efc521679f79bff283962890143d49777249434fe",
-      "checked_at": "2026-12-24T15:37:28Z",
+      "checked_at": "2026-12-24T15:39:10Z",
       "valid_until": null,
-      "status": "unavailable_or_ambiguous",
+      "status": "unreachable",
       "reason": "HTTPError"
     },
     {
       "recareaid": 60320,
       "source_url": "https://www.fs.usda.gov/r01/bitterroot/recreation/gold-creek-campground",
       "review_sha256": "211ea311fe4786293c58ab88e3f82abbfbe971fbd3ad0e9bf61fecf2e04d0920",
-      "checked_at": "2026-12-24T15:37:28Z",
+      "checked_at": "2026-12-24T15:39:10Z",
       "valid_until": null,
-      "status": "unavailable_or_ambiguous",
+      "status": "unreachable",
       "reason": "HTTPError"
     },
     {
       "recareaid": 60666,
       "source_url": "https://www.fs.usda.gov/r01/bitterroot/recreation/paradise-campground",
       "review_sha256": "d0f24c0e105cf937d55ae25a7d675fd9bb6e86ecf9b9b2462c030ff508d90236",
-      "checked_at": "2026-12-24T15:37:28Z",
+      "checked_at": "2026-12-24T15:39:10Z",
       "valid_until": null,
-      "status": "unavailable_or_ambiguous",
+      "status": "unreachable",
       "reason": "HTTPError"
     },
     {
       "recareaid": 66336,
       "source_url": "https://www.fs.usda.gov/r01/flathead/recreation/devils-corkscrew-campground",
       "review_sha256": "190d57b4466dfcf5dea34d430bb2fc1cef1731a9421638ebaef58d38ef5daf49",
-      "checked_at": "2026-12-24T15:37:28Z",
+      "checked_at": "2026-12-24T15:39:10Z",
       "valid_until": null,
-      "status": "unavailable_or_ambiguous",
+      "status": "unreachable",
       "reason": "HTTPError"
     },
     {
       "recareaid": 67118,
       "source_url": "https://www.fs.usda.gov/r01/flathead/recreation/upper-stillwater-lake-campground",
       "review_sha256": "82fea824072ce7be2fcedb2a68bbd8c78ffa77dcf1b8684fa89895923330574b",
-      "checked_at": "2026-12-24T15:37:28Z",
+      "checked_at": "2026-12-24T15:39:10Z",
       "valid_until": null,
-      "status": "unavailable_or_ambiguous",
+      "status": "unreachable",
       "reason": "HTTPError"
     }
   ],
