@@ -99,8 +99,9 @@ test('Zion field review cannot supply a routing point or a published finding', (
 const zion = require('../scripts/zion-access.js');
 test('Zion overnight rows reconcile to public inventory without reclassifying unknown roles', () => {
   const data = require('../docs/hikes/candidates/zion-inventory.json');
-  const summary = require('../data/campsites/ridb-sites.json');
-  const audit = require('../data/sources/ridb-site-audit.json');
+  // The review belongs to one inventory generation, kept here. The weekly refresh publishes newer ones.
+  const {summary, audit, sidecars} = require('./fixtures/zion-inventory-source.json');
+  assert.equal(require('../data/campsites/ridb-sites.json').generation, require('../data/sources/ridb-site-audit.json').generation);
   assert.equal(summary.generation, audit.generation);
   assert.equal(summary.generation, data.generation);
   for (const id of ['232445','272266']) {
@@ -113,7 +114,7 @@ test('Zion overnight rows reconcile to public inventory without reclassifying un
     assert.equal(summary.facilities[id].t - omitted.length, names.length);
     for (const r of omitted) assert.ok(!names.includes(r.name));
     for (const key of ['ridb-site-status','ridb-site-lengths','ridb-facility-notices']) {
-      const original = require('../data/sources/' + key + '.json').facilities[id];
+      const original = sidecars[key][id];
       assert.equal(entry.sidecars[key].retrieved_at, original.retrieved_at);
       assert.equal(entry.sidecars[key].url, original.url);
     }
