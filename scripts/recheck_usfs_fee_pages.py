@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import time
 import uuid
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -152,6 +153,16 @@ def fetch(url):
         return response.read(LIMIT + 1)
 
 
+def unreachable(error):
+    """True only when the site gave no answer about the page (refusal or outage).
+
+    A missing (404/410) or redirected page is an answer, so it still blocks.
+    """
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code in (403, 429) or 500 <= error.code <= 599
+    return isinstance(error, (urllib.error.URLError, TimeoutError, ConnectionError))
+
+
 def load_reviews():
     values = json.loads(REVIEWS.read_text())['records']
     selected = [r for r in values if r.get('recareaid') in PILOT]
@@ -217,6 +228,8 @@ def run_checks(reviews, baseline, getter=fetch, checked_at=None, now=None):
             row.update(status='unavailable_or_ambiguous', reason=str(error)[:200] if isinstance(error, ValueError) else type(error).__name__)
             if row.get('observed_page_sha256') and row['observed_page_sha256'] != prior['page']['semantic_sha256']:
                 row['status'] = 'changed'
+            elif unreachable(error) and all(dependencies[u]['status'] != 'changed' for u in prior['dependencies']):
+                row['status'] = 'unreachable'
         results.append(row)
     return {'schema_version': 1, 'policy_version': 1, 'checked_at': checked_at,
             'baseline_sha256': digest(baseline), 'records': results, 'dependencies': dependencies}
@@ -252,21 +265,27 @@ def load_checks(now=None):
                         checks['dependencies'][u].get('page_sha256') != baseline['dependencies'][u]['semantic_sha256']
                         for u in prior['dependencies'])):
                 raise ValueError('Unchanged receipt does not prove the approved snapshot and window')
-        elif row['status'] not in ('changed', 'dependency_changed_or_unavailable', 'manual_review_due', 'unavailable_or_ambiguous') or row['valid_until'] is not None:
+        elif row['status'] not in ('changed', 'dependency_changed_or_unavailable', 'manual_review_due', 'unavailable_or_ambiguous', 'unreachable') or row['valid_until'] is not None:
             raise ValueError('Invalid failed fee recheck state')
     return {r['recareaid']: r for r in checks['records']}
 
 
 def validation(review, imported_on):
-    """None: normal manual window; False: blocked; True: automated window valid."""
+    """None: normal manual window; False: blocked; True: automated window valid.
+
+    An unreachable page neither renews nor contradicts the evidence, so only the
+    dated human review and its own review_after deadline apply.
+    """
     checks = load_checks()
     rid = review['recareaid']
     if checks is None or rid not in checks:
         return None
     row = checks[rid]
-    if (row['status'] != 'unchanged' or row['review_sha256'] != digest(review) or
+    if (row['status'] not in ('unchanged', 'unreachable') or row['review_sha256'] != digest(review) or
             not date.fromisoformat(review['retrieved_at']) <= day(row['checked_at']) <= imported_on):
         return False
+    if row['status'] == 'unreachable':
+        return None
     return imported_on < min(date.fromisoformat(row['valid_until']),
                              date.fromisoformat(review['retrieved_at']) + timedelta(days=MANUAL_DAYS))
 
