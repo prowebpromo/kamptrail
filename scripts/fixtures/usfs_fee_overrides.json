@@ -20,7 +20,7 @@
       "source": "US Forest Service",
       "source_field": "official_page.Fee Site and Info",
       "source_url": "https://www.fs.usda.gov/r03/tonto/recreation/sulphide-del-rey-campground",
-      "retrieved_at": "2026-10-30",
+      "retrieved_at": "2026-12-24",
       "source_updated_at": "2026-02-26",
       "source_updated_at_basis": "Dedicated page footer Last updated; date-only, not a fee-specific observation timestamp.",
       "text": "No fees are required for this site",
@@ -48,7 +48,7 @@
         "review_basis": "Full notice reviewed. Described area is Canyon Lake and listed roads in Mesa/Tonto Basin ranger districts. Named closed recreation sites are Acacia, Palo Verde, Boulder, Canyon Lake Marina, Laguna, Tortilla Campground; reviewed campgrounds are outside this area in Globe/Pleasant Valley districts.",
         "source_updated_at": "2026-08-25"
       },
-      "review_after": "2026-11-29"
+      "review_after": "2027-01-23"
     },
     {
       "recareaid": 35355,
@@ -57,7 +57,7 @@
       "source": "US Forest Service",
       "source_field": "official_page.Fee Site and Info",
       "source_url": "https://www.fs.usda.gov/r03/tonto/recreation/jones-water-campground",
-      "retrieved_at": "2026-10-30",
+      "retrieved_at": "2026-12-24",
       "source_updated_at": "2025-04-07",
       "source_updated_at_basis": "Dedicated page footer Last updated; date-only, not a fee-specific observation timestamp.",
       "text": "No fees are required for this site",
@@ -89,7 +89,7 @@
         "review_basis": "Full notice reviewed. Described area is Canyon Lake and listed roads in Mesa/Tonto Basin ranger districts. Named closed recreation sites are Acacia, Palo Verde, Boulder, Canyon Lake Marina, Laguna, Tortilla Campground; reviewed campgrounds are outside this area in Globe/Pleasant Valley districts.",
         "source_updated_at": "2026-08-25"
       },
-      "review_after": "2026-11-29"
+      "review_after": "2027-01-23"
     },
     {
       "recareaid": 35645,
@@ -98,7 +98,7 @@
       "source": "US Forest Service",
       "source_field": "official_page.Fee Site and Info",
       "source_url": "https://www.fs.usda.gov/r03/tonto/recreation/airplane-flat-campground",
-      "retrieved_at": "2026-11-23",
+      "retrieved_at": "2026-12-24",
       "source_updated_at": "2026-11-04",
       "source_updated_at_basis": "Dedicated page footer Last updated; date-only, not a fee-specific observation timestamp.",
       "text": "No fees are required for this site",
@@ -122,7 +122,7 @@
       ],
       "identity_basis": "Dedicated official page Latitude / Longitude; INFRA SITE_CN=5036.002601, USDA_PORTAL_ID=35645 (metadata-defined recreation website ID), same named campground. Page to legacy EDW point 1.15 m; page to INFRA geometry 1.16 m. No CN-to-recreation-ID inference.",
       "caveats": [
-        "November 23 dedicated page explicitly says Site Closed: Closed for the winter. Fee-free ordinary camping does not mean the site is currently open.",
+        "December 24 dedicated page explicitly says Site Closed: Closed for the winter. Fee-free ordinary camping does not mean the site is currently open.",
         "Open season April to October; 14-day stay limit.",
         "FR 512/FR 33 unpaved; four-wheel-drive or chains advised after heavy rain/snow. No potable water; pack in/out.",
         "Permit only for groups over 75. General Canyon Lake closure alert is not a closure of this Pleasant Valley campground."
@@ -136,7 +136,7 @@
         "review_basis": "Full notice reviewed. Described area is Canyon Lake and listed roads in Mesa/Tonto Basin ranger districts. Named closed recreation sites are Acacia, Palo Verde, Boulder, Canyon Lake Marina, Laguna, Tortilla Campground; reviewed campgrounds are outside this area in Globe/Pleasant Valley districts.",
         "source_updated_at": "2026-08-25"
       },
-      "review_after": "2026-12-23"
+      "review_after": "2027-01-23"
     },
     {
       "recareaid": 35651,
@@ -145,7 +145,7 @@
       "source": "US Forest Service",
       "source_field": "official_page.Fee Site and Info",
       "source_url": "https://www.fs.usda.gov/r03/tonto/recreation/haigler-canyon-campground-and-day-use",
-      "retrieved_at": "2026-10-30",
+      "retrieved_at": "2026-12-24",
       "source_updated_at": "2026-02-26",
       "source_updated_at_basis": "Dedicated page footer Last updated; date-only, not a fee-specific observation timestamp.",
       "text": "No fees are required for this site",
@@ -175,7 +175,7 @@
         "review_basis": "Full notice reviewed. Described area is Canyon Lake and listed roads in Mesa/Tonto Basin ranger districts. Named closed recreation sites are Acacia, Palo Verde, Boulder, Canyon Lake Marina, Laguna, Tortilla Campground; reviewed campgrounds are outside this area in Globe/Pleasant Valley districts.",
         "source_updated_at": "2026-08-25"
       },
-      "review_after": "2026-11-29"
+      "review_after": "2027-01-23"
     },
     {
       "recareaid": 35655,
@@ -184,7 +184,7 @@
       "source": "US Forest Service",
       "source_field": "official_page.Fee Site and Info",
       "source_url": "https://www.fs.usda.gov/r03/tonto/recreation/colcord-ridge-campground",
-      "retrieved_at": "2026-10-30",
+      "retrieved_at": "2026-12-24",
       "source_updated_at": "2026-03-16",
       "source_updated_at_basis": "Dedicated page footer Last updated; date-only, not a fee-specific observation timestamp.",
       "text": "No fees are required for this site",
@@ -217,7 +217,7 @@
         "review_basis": "Full notice reviewed. Described area is Canyon Lake and listed roads in Mesa/Tonto Basin ranger districts. Named closed recreation sites are Acacia, Palo Verde, Boulder, Canyon Lake Marina, Laguna, Tortilla Campground; reviewed campgrounds are outside this area in Globe/Pleasant Valley districts.",
         "source_updated_at": "2026-08-25"
       },
-      "review_after": "2026-11-29"
+      "review_after": "2027-01-23"
     },
     {
       "recareaid": 60306,
@@ -226,7 +226,7 @@
       "source": "US Forest Service",
       "source_field": "official_page.Fee Site and Info",
       "source_url": "https://www.fs.usda.gov/r01/bitterroot/recreation/blodgett-campground",
-      "retrieved_at": "2026-11-23",
+      "retrieved_at": "2026-12-24",
       "source_updated_at": "2026-11-12",
       "source_updated_at_basis": "Dedicated page footer Last updated; date-only, not a fee-specific observation timestamp.",
       "text": "No fees are required for this site\nNo fees. Sites are first come, first served.",
@@ -246,7 +246,7 @@
       ],
       "identity_basis": "Dedicated official page Latitude / Longitude; INFRA SITE_CN=5204.000271, USDA_PORTAL_ID=60306 (metadata-defined recreation website ID), same named campground. Page to legacy EDW point 24.38 m; page to INFRA geometry 1.23 m. No CN-to-recreation-ID inference.",
       "caveats": [
-        "November 23 dedicated page explicitly says Site Closed: Closed for Season. Retain its differing annual-season statements below; fee-free ordinary camping does not establish current access.",
+        "December 24 dedicated page explicitly says Site Closed: Closed for Season. Retain its differing annual-season statements below; fee-free ordinary camping does not establish current access.",
         "Current Conditions: Open May 1 - October 31.",
         "General Seasons of Use separately says Memorial Day to Labor Day; retain this internal season discrepancy, do not infer an exact annual operating schedule.",
         "Typically not accessible in winter.",
@@ -255,7 +255,7 @@
       "observed_site_status": "Site Closed — Closed for Season",
       "reviewed_fee_scope": "Dedicated campground page applies this statement to the site; no separate contradictory camping price observed. Only ordinary camping considered; ancillary/group conditions retained.",
       "fee_text_sha256": "b4da95a265f7e5d35bba5dca7258906ab53928574fefcb2fd9b1b5aae5fe5c86",
-      "review_after": "2026-12-23"
+      "review_after": "2027-01-23"
     },
     {
       "recareaid": 60320,
@@ -296,7 +296,7 @@
       "source": "US Forest Service",
       "source_field": "official_page.Fee Site and Info",
       "source_url": "https://www.fs.usda.gov/r01/bitterroot/recreation/paradise-campground",
-      "retrieved_at": "2026-11-23",
+      "retrieved_at": "2026-12-24",
       "source_updated_at": "2026-04-08",
       "source_updated_at_basis": "Dedicated page footer Last updated; date-only, not a fee-specific observation timestamp.",
       "text": "No fees are required for this site",
@@ -320,7 +320,7 @@
       "observed_site_status": "No explicit Site Open/Closed badge in retrieved page; seasonal snow limitation, not a current closure assertion.",
       "reviewed_fee_scope": "Dedicated campground page applies this statement to the site; no separate contradictory camping price observed. Only ordinary camping considered; ancillary/group conditions retained.",
       "fee_text_sha256": "05bdfd52a48c99bdb63b3518bb657c9bd2c939c3abab25d8763a4ea3fcee8341",
-      "review_after": "2026-12-23"
+      "review_after": "2027-01-23"
     },
     {
       "recareaid": 66336,
@@ -329,7 +329,7 @@
       "source": "US Forest Service",
       "source_field": "official_page.Fee Site and Info",
       "source_url": "https://www.fs.usda.gov/r01/flathead/recreation/devils-corkscrew-campground",
-      "retrieved_at": "2026-10-30",
+      "retrieved_at": "2026-12-24",
       "source_updated_at": "2025-04-04",
       "source_updated_at_basis": "Dedicated page footer Last updated; date-only, not a fee-specific observation timestamp.",
       "text": "No fees are required for this site",
@@ -351,7 +351,7 @@
       "observed_site_status": "No explicit Site Open/Closed badge in retrieved page.",
       "reviewed_fee_scope": "Dedicated campground page applies this statement to the site; no separate contradictory camping price observed. Only ordinary camping considered; ancillary/group conditions retained.",
       "fee_text_sha256": "05bdfd52a48c99bdb63b3518bb657c9bd2c939c3abab25d8763a4ea3fcee8341",
-      "review_after": "2026-11-29"
+      "review_after": "2027-01-23"
     },
     {
       "recareaid": 67118,
@@ -360,7 +360,7 @@
       "source": "US Forest Service",
       "source_field": "official_page.Fee Site and Info",
       "source_url": "https://www.fs.usda.gov/r01/flathead/recreation/upper-stillwater-lake-campground",
-      "retrieved_at": "2026-10-30",
+      "retrieved_at": "2026-12-24",
       "source_updated_at": "2025-04-09",
       "source_updated_at_basis": "Dedicated page footer Last updated; date-only, not a fee-specific observation timestamp.",
       "text": "No fees are required for this site",
@@ -384,7 +384,7 @@
       "observed_site_status": "No explicit Site Open/Closed badge in retrieved page.",
       "reviewed_fee_scope": "Dedicated campground page applies this statement to the site; no separate contradictory camping price observed. Only ordinary camping considered; ancillary/group conditions retained.",
       "fee_text_sha256": "05bdfd52a48c99bdb63b3518bb657c9bd2c939c3abab25d8763a4ea3fcee8341",
-      "review_after": "2026-11-29"
+      "review_after": "2027-01-23"
     }
   ]
 }
