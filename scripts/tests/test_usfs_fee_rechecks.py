@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import urllib.error
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -200,12 +201,18 @@ class RecheckTests(unittest.TestCase):
             edited = {**self.review, 'text': '$8 per night'}
             self.assertFalse(check.validation(edited, date(2026, 11, 29)))
 
-    def test_changed_fee_notice_or_failed_retrieval_blocks_even_an_unexpired_manual_review(self):
+    def test_changed_missing_or_redirected_page_blocks_even_an_unexpired_manual_review(self):
         getters = [lambda u: page(fee='$10 per night'),
                    lambda u: page(extra='<p>New notice</p>') if '/alerts/' in u else page()]
-        def unavailable(url):
-            raise TimeoutError('no response')
-        getters.append(unavailable)
+        def missing(url):
+            raise urllib.error.HTTPError(url, 404, 'Not Found', None, None)
+        def redirected(url):
+            raise ValueError('Official page redirected; destination requires review')
+        def refused_after_notice_change(url):
+            if '/alerts/' in url:
+                return page(extra='<p>New notice</p>')
+            raise urllib.error.HTTPError(url, 403, 'Forbidden', None, None)
+        getters += [missing, redirected, refused_after_notice_change]
         for getter in getters:
             receipt = check.run_checks(self.reviews, self.baseline, getter, '2026-11-01T13:00:00Z', now=check.instant('2026-11-01T13:00:00Z'))
             row = receipt['records'][0]
@@ -213,6 +220,23 @@ class RecheckTests(unittest.TestCase):
             self.assertIsNone(row['valid_until'])
             with patch.object(check, 'load_checks', return_value={35347: row}):
                 self.assertFalse(check.validation(self.review, date(2026, 11, 1)))
+
+    def test_unreachable_page_leaves_only_the_dated_human_review_window(self):
+        from test_usfs_fee_reviews import row as source_row
+        item = source_row(recareaid=35347)
+        errors = [urllib.error.HTTPError('u', code, 'x', None, None) for code in (403, 429, 503)]
+        for error in [*errors, urllib.error.URLError('down'), TimeoutError('no response')]:
+            def refused(url, error=error):
+                raise error
+            receipt = check.run_checks(self.reviews, self.baseline, refused, '2026-11-01T13:00:00Z', now=check.instant('2026-11-01T13:00:00Z'))
+            row = receipt['records'][0]
+            self.assertEqual(row['status'], 'unreachable')
+            self.assertIsNone(row['valid_until'])
+            with patch.object(check, 'load_checks', return_value={35347: row}), patch.object(usfs, 'load_fee_reviews', return_value=self.reviews):
+                self.assertIsNone(check.validation(self.review, date(2026, 11, 1)))
+                self.assertFalse(check.validation({**self.review, 'text': '$8 per night'}, date(2026, 11, 1)))
+                self.assertEqual(usfs.applicable_fee_review(item, '2026-11-28'), self.review)
+                self.assertIsNone(usfs.applicable_fee_review(item, '2026-11-29'), 'an outage never extends the human deadline')
 
     def test_manual_hard_cap_and_baseline_evidence_pin(self):
         receipt = check.run_checks(self.reviews, self.baseline, lambda u: page(), '2027-04-27T12:00:00Z', now=check.instant('2027-04-27T12:00:00Z'))
@@ -297,10 +321,14 @@ class RecheckTests(unittest.TestCase):
                     item = row(recareaid=rid, recareaname=record['name'], longitude=lng, latitude=lat, _geometry={'x': lng, 'y': lat})
                     p = usfs.to_feature(item, imported_on)['properties']
                     maintained = [e for e in p['fee_evidence_records'] if e.get('evidence_kind') == 'maintained_official_page_observation']
-                    if current[rid]['status'] == 'unchanged':
+                    unreachable = current[rid]['status'] == 'unreachable' and imported_on < record['review_after']
+                    if current[rid]['status'] == 'unchanged' or unreachable:
                         self.assertEqual(p['fee_status'], 'free')
                         self.assertEqual(p['fee_checked'], record['retrieved_at'])
                         self.assertEqual(maintained[0]['retrieved_at'], record['retrieved_at'])
+                    if unreachable:
+                        self.assertNotIn('automated_check', maintained[0], 'an outage is not a machine confirmation')
+                    elif current[rid]['status'] == 'unchanged':
                         self.assertEqual(maintained[0]['automated_check']['checked_at'], current[rid]['checked_at'])
                     else:
                         self.assertEqual(p['fee_status'], 'unknown')
