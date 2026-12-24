@@ -642,7 +642,7 @@
       ${sourceURL?`<p><a href="${esc(sourceURL)}" target="_blank" rel="noopener noreferrer">${t("Check source / operator")}</a></p>`:''}
       ${coverageHTML(p,lat,lng,siteId)}
       <div class="kt-popup-actions">
-        ${window.KampTrailTrip?.hasStop?.(p.id)?`<button type="button" class="kt-saved-stop" aria-label="${esc(t("Saved. Open saved stops"))}" data-kt-action="trip" data-siteid="${siteId}">${t("Saved")}</button>`:`<button type="button" data-kt-action="trip" data-siteid="${siteId}">${t("Save stop")}</button>`}
+        ${window.KampTrailTrip?.hasStop?.(p.id,site)?`<button type="button" class="kt-saved-stop" aria-label="${esc(t("Saved. Open saved stops"))}" data-kt-action="trip" data-siteid="${siteId}">${t("Saved")}</button>`:`<button type="button" data-kt-action="trip" data-siteid="${siteId}">${t("Save stop")}</button>`}
         <a href="${esc(routing.href)}" target="_blank" rel="noopener noreferrer" data-kt-routing="${routing.kind}">${routing.kind==='map_point'?t("Map point (no driving route)"):routing.kind==='directions_four_wheel_drive'?t("Directions (BLM names 4WD)"):t("Directions")}</a>
         <button type="button" data-kt-action="share" data-siteid="${siteId}">${t("Share")}</button>
       </div>

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  const st = {revision:0,topologyKey:'',drive:null,driveKey:'',driveBusy:false,map:null,open:false,stops:[],el:null,previousFocus:null,savedMarker:null,savedLayer:null,savedKey:null,recoveryStates:new Set(),storageAvailable:true,routeLayer:null,gpxLayer:null,showRoute:false};
+  const st = {revision:0,topologyKey:'',drive:null,driveKey:'',driveBusy:false,map:null,open:false,stops:[],el:null,previousFocus:null,savedMarker:null,savedLayer:null,savedKey:null,savedIds:null,recoveryStates:new Set(),storageAvailable:true,routeLayer:null,gpxLayer:null,showRoute:false};
   const valid = site => site?.geometry?.type === 'Point' && Array.isArray(site.geometry.coordinates)
     && site.geometry.coordinates.length >= 2 && site.geometry.coordinates.slice(0,2).every(Number.isFinite)
     && Math.abs(site.geometry.coordinates[0]) <= 180 && Math.abs(site.geometry.coordinates[1]) <= 90
@@ -343,7 +343,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
   }
   function render() {
     resolveSavedListings();
-    drawSaved();syncSaveButtons();
+    st.savedIds=null;drawSaved();syncSaveButtons();
     if(!st.el)return;
     // Only an exact repeat of a saved id is collapsed. Different saved ids are kept as saved.
     const seen=new Set();st.stops=st.stops.filter(stop=>{getSite(stop);if(seen.has(stop.id))return false;seen.add(stop.id);return true;});
@@ -629,7 +629,22 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
       st.stops.push({id:key,feature:clone(site),note:'',arrive:'',depart:''});const persisted=save();render();drawRoute();open();if(persisted)window.KampTrailBeta?.saveStop(site);
     },
     // Whether a listing is already a saved stop, under any id it was published as.
-    hasStop(id){const site=window.KampTrailData?.getCampsiteById?.(id);return valid(site)&&st.stops.some(stop=>sameListing(stop,site));},
+    // The map writes popup markup for every marker it draws, so this must not search the catalogue: it compares the
+    // listing's own ids with a set built once per change to the stops or the data.
+    hasStop(id,site){
+      if(!st.stops.length)return false;
+      if(!st.savedIds){
+        st.savedIds=new Set();
+        for(const stop of st.stops){
+          if(localOnlyStop(stop))continue;
+          st.savedIds.add(stop.id);
+          const current=getSite(stop);if(!current||current.properties.type==='service')continue;
+          st.savedIds.add(String(current.properties.id));st.savedIds.add(savedId(current));for(const alias of current.properties.legacy_ids||[])st.savedIds.add(String(alias));
+        }
+      }
+      const p=site?.properties;
+      return [id,p?.id,...(p?.legacy_ids||[])].some(value=>value!=null&&st.savedIds.has(String(value)));
+    },
     toggle(){st.open?close():open();},
     getStops(){return st.stops.map(stop=>({id:stop.id,feature:getSite(stop),note:stop.note,arrive:stop.arrive,depart:stop.depart}));},
     // Exposed for tests and the share module.
