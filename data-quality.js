@@ -1712,6 +1712,8 @@
     const find = (text, codes) => { const key = normalize(text); if (!key) return null; const hit = names.find(([code, name]) => name === key || (codes && code.toLowerCase() === key)); return hit ? hit[0] : null; };
     const comma = String(query).lastIndexOf(',');
     if (comma > 0) { const state = find(String(query).slice(comma + 1), true), name = normalize(String(query).slice(0, comma)); return state && name ? {name, state} : null; }
+    // A state's own name is that state, not a name in a shorter one: "West Virginia" is not "west" in Virginia.
+    if (find(query, false)) return null;
     const words = normalize(query).split(' ').filter(Boolean);
     for (const take of [3, 2, 1]) {
       if (words.length <= take) continue;

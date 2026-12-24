@@ -80,6 +80,15 @@ test('a successful online update replaces the saved snapshot immediately',async(
   let answer;w.handlers.fetch({request:new Request(url),respondWith:p=>answer=p,waitUntil(){}});
   assert.deepEqual(await (await answer).json(),fresh);assert.deepEqual(await (await cache.match(url)).json(),fresh);
 });
+test('answers for one file that finish out of order leave the later request saved',async()=>{
+  const open=[],w=worker(()=>new Promise(resolve=>open.push(resolve)));
+  const name='kamptrail:https://example.test/kamptrail/:data-v1',url='https://example.test/kamptrail/data/campsites/search-index.json';
+  const list=mark=>({version:1,mark,sites:[]}),ask=()=>{let answer;w.handlers.fetch({request:new Request(url),respondWith:p=>answer=p,waitUntil(){}});return answer;};
+  const first=ask(),second=ask();while(open.length<2)await new Promise(resolve=>setImmediate(resolve));
+  open[1](new Response(JSON.stringify(list('new'))));assert.equal((await (await second).json()).mark,'new');
+  open[0](new Response(JSON.stringify(list('old'))));await first;
+  assert.equal((await (await (await w.caches.open(name)).match(url)).json()).mark,'new');
+});
 test('national name search also updates online and remains available offline',async()=>{
   const data={version:1,sites:[{id:'osm:node:1',name:'A campground',states:['NY'],lat:43,lng:-75}]};
   let online=true;const w=worker(async()=>{if(!online)throw new Error('Offline');return new Response(JSON.stringify(data));});

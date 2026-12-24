@@ -404,14 +404,26 @@
   const nearCache=new Map();
   const nearOf=s=>{const key=String(s.id),hit=nearCache.get(key);if(hit&&hit.lat===s.lat&&hit.lng===s.lng)return hit.near;const near=DataQuality.nearestPlace(places,s.lat,s.lng);nearCache.set(key,{lat:s.lat,lng:s.lng,near});return near;};
   window.KampTrailSearchState={verified:()=>!!verifiedStates()};
-  function useSiteIndex(data){indexData=data;campsiteIndex=data?.sites||[];if(data)window.KampTrailSearchRegions=new Map(data.sites.map(s=>[String(s.id),s.states]));}
+  function useSiteIndex(data){indexData=data;campsiteIndex=data?.sites||[];window.KampTrailSearchRegions=data?new Map(data.sites.map(s=>[String(s.id),s.states])):undefined;}
   const ensureSiteIndex = () => KampTrailData.loadSearchIndex().then(useSiteIndex).catch(()=>{});
-  // The verification can change while matches are on screen. A name list this page holds is replaced with the current
-  // one, or dropped when the catalogue is reset, and every label on screen is corrected in place.
+  // The verification can change while matches are on screen. This page always uses the loader's current name list,
+  // whichever path loaded it, and drops the list and its map areas when the catalogue is reset.
+  // Counts resets. pendingReset is the one whose new catalogue is not in yet, resuming the one being picked up.
+  let resets=0,pendingReset=0,resuming=0;
   addEventListener('kamptrail:catalogueverification',event=>{
-    const current=KampTrailData.getSearchIndex();
-    if(event.detail?.reset)useSiteIndex(null);else if(indexData&&current&&current!==indexData)useSiteIndex(current);
-    refreshChoices();
+    if(event.detail?.reset){pendingReset=++resets;useSiteIndex(null);refreshChoices(false);return;}
+    const current=KampTrailData.getSearchIndex();if(current&&current!==indexData)useSiteIndex(current);
+    // Between a reset and the new catalogue there may be nothing to search, so the matches on screen stay as they are.
+    refreshChoices(!pendingReset||campsiteIndex.length>0);
+  });
+  // Once the new catalogue is in, the matches on screen are found again.
+  addEventListener('kamptrail:dataupdated',async()=>{
+    const reset=pendingReset,status=KampTrailData.getLoadStatus();
+    if(!reset||resuming===reset||status.loading||status.history!=='ready')return;
+    resuming=reset;
+    if(shown){const {prefix,found}=shown;await Promise.all([ensureSiteStates(),prefix&&!found.wanted?null:ensureSiteIndex()]);}
+    if(pendingReset!==reset)return;
+    pendingReset=0;refreshChoices(true);
   });
   async function updateHealth() {
     const box = document.getElementById('kt-health'); if (!box) return;
@@ -467,19 +479,23 @@
     if(!held)return;
     e.stopImmediatePropagation();if(e.cancelable&&type!=='touchstart'&&type!=='pointerdown')e.preventDefault();
   },true);
-  function addChoice(label, action, record) {
-    const button = document.createElement('button'); button.type = 'button'; const text=document.createTextNode(label);button.append(text);
+  // One match: {key, label, action, site|city|state}. action gets the match, the search run that chose it and,
+  // when nobody chose it, the rule that has to allow it.
+  function makeChoice(match) {
+    const choice={...match,button:document.createElement('button'),text:document.createTextNode(match.label)},{button}=choice;
+    button.type='button';button.append(choice.text);
     button.onclick = async event => {
       if(searchResults.hidden||!searchResults.contains(button))return;
       if(event.detail===0)destination.focus({preventScroll:true});
       const run=dismissSearch();guardMap(event?.timeStamp);
-      try{await action(run);}catch{if(run===searchRun)showToast(t("The selected location could not load. Please try again."), 'error');}
+      try{await choice.action(choice,run);}catch{if(run===searchRun)showToast(t("The selected location could not load. Please try again."), 'error');}
     };
+    const record=match.site;
     if(record) { window.KampTrailZion?.annotate(button,record); window.KampTrailMoab?.annotate(button,record); window.KampTrailGunnison?.annotate(button,record); }
-    searchResults.append(button);choices.push({label,action,button,text,site:record});
+    return choice;
   }
   let choices=[],typeTimer=0,searchRun=0;
-  // The matches on screen (found, and its hint line), and the last campsite announced as opened.
+  // The search whose matches are on screen ({query, prefix, found}), and the last match announced as opened.
   let shown=null,announced=null;
   const destination = document.getElementById('destination');
   // A new query, selection or dismissal supersedes pending suggestions and index lookups.
@@ -505,6 +521,8 @@
   }
   // guard: when the map guard last started and how long it holds, on the clock of event.timeStamp. For tests.
   window.KampTrailSearchPin={get:()=>searchPin?searchPin.getLatLng():null,guard:()=>({from:guardFrom,ms:GUARD_MS})};
+  // Other states whose whole name is part of this one's: West Virginia holds Virginia.
+  const statesInside=full=>Object.values(stateNames).map(normalize).filter(name=>name!==full&&` ${full} `.includes(` ${name} `));
   const stateResolver=()=>DataQuality.siteStateResolver(verifiedStates(),places);
   const published=s=>window.KampTrailData.publishedId?.(s.id)??s.id;
   const whereIs=(resolve,s)=>resolve(published(s),s.lat,s.lng,nearOf(s));
@@ -545,28 +563,58 @@
     // Order: a listing named exactly as typed, then the name in the typed state, then names containing the whole text.
     const seen=new Set(),rows=[...whole.filter(s=>nameKey(s)===key),...inState,...whole].filter(s=>!seen.has(s.id)&&seen.add(s.id));
     out.siteTotal=rows.length;out.sites=rows.slice(0,limit).map(s=>s.where?s:place(s));
-    const words = key.split(' '),last=words.length-1;
+    // The state the text names, for mayOpen. "rv me" (two words, no comma) is searched as a name, but its last word is
+    // also a state code.
+    const words = key.split(' '),last=words.length-1,code=words[last].toUpperCase();
+    out.asked=wanted||(last>0&&(Object.hasOwn(stateNames,code)||code==='DC')?{name:words.slice(0,-1).join(' '),state:code}:null);
+    const has=(names,list,unfinished)=>list.every((w,i)=>names.some(n=>n.split(' ').some(part=>part===w||(unfinished&&i===list.length-1&&part.startsWith(w)))));
+    const wantedWords=wanted?.name.split(' '),afterComma=query.lastIndexOf(',')>0;
     out.cities = places.filter(p => {
-      const city = normalize(p.name), state = normalize(p.state), fullState = normalize(stateNames[p.state] || 'District of Columbia');
+      const city = normalize(p.name);
+      // With a state in the text, the rest is the city's name and only that state's cities qualify. Without a comma
+      // the state words can belong to the name itself ("Mount Washington"), as for campsites above.
+      if(wanted&&p.state!==wanted.state)return !afterComma&&` ${city} `.includes(` ${key}${prefix?'':' '}`);
       const names = [city,...(p.aliases || []).map(normalize)];
-      return words.every((w,i) => names.some(n => n.split(' ').some(part=>part===w||(prefix&&i===last&&part.startsWith(w)))) || state === w || fullState.split(' ').some(part=>part===w||(prefix&&i===last&&w.length>1&&part.startsWith(w))));
+      if(wanted)return has(names,wantedWords,false);
+      const state = normalize(p.state), fullState = normalize(stateNames[p.state] || 'District of Columbia');
+      // "virginia" in the text is Virginia, not part of West Virginia, unless "west virginia" was typed.
+      if(!` ${key} `.includes(` ${fullState} `)&&statesInside(fullState).some(name=>` ${key} `.includes(` ${name} `)&&!` ${city} `.includes(` ${name} `)))return false;
+      return words.every((w,i) => has(names,[w],prefix&&i===last) || state === w || fullState.split(' ').some(part=>part===w||(prefix&&i===last&&w.length>1&&part.startsWith(w))));
     }).sort((a,b) => {
-      const exact = p => normalize(p.name) === key || normalize(`${p.name} ${p.state}`) === key;
+      const exact = p => normalize(p.name) === key || normalize(`${p.name} ${p.state}`) === key || (!!wanted && p.state === wanted.state && normalize(p.name) === wanted.name);
       const starts = p => normalize(`${p.name} ${p.state}`).startsWith(key);
       return Number(exact(b)) - Number(exact(a)) || (prefix ? Number(starts(b)) - Number(starts(a)) : 0) || b.population - a.population;
     }).slice(0,8);
     return out;
   }
-  // Whether a campsite may be opened without the visitor choosing it. When the text names a state, only a listing
-  // whose verified state is that state may, and never for a name of one or two letters. "rv me" (two words, no comma)
-  // is searched as a name, but its last word is also a state code, so a listing elsewhere is opened only when that is
-  // its whole name. Asked again right before opening, because the verification can change while the area loads.
-  function mayOpen(found,site){
-    const last=found.key.split(' '),code=last.length>1?last.at(-1).toUpperCase():'';
-    const state=found.wanted?.state||(Object.hasOwn(stateNames,code)?code:'');
-    if(!state||(!found.wanted&&nameKey(site)===found.key))return true;
-    if(found.short)return false;
-    const resolve=stateResolver();return resolve.known&&whereIs(resolve,site).state===state;
+  // The one rule for opening anything without the visitor choosing it: city, campsite or state. When the text names a
+  // state, the match must be in that state, and a campsite's state must be verified. A name of one or two letters is
+  // never enough. A match whose whole name is a two-word text such as "rv me" is what was typed, so it may open.
+  // Asked again right before opening, because the verification can change while the area loads.
+  function mayOpen(found,choice){
+    const {asked}=found,own=choice.site?.name??choice.city?.name;
+    if(!found.wanted&&own!==undefined&&normalize(own)===found.key)return true;
+    // A state's own code or name ("TX") is not a short name.
+    if((asked?asked.name:found.key).length<3)return !asked&&own===undefined;
+    if(!asked)return true;
+    if(choice.city)return choice.city.state===asked.state;
+    if(choice.site){const resolve=stateResolver();return resolve.known&&whereIs(resolve,choice.site).state===asked.state;}
+    return choice.state===asked.state;
+  }
+  // The match that answers the text by itself, or null. mayOpen still has to allow it.
+  function bestChoice(found){
+    const {key,wanted}=found,only=list=>list.length===1?list[0]:null;
+    const exactCity=only(found.cities.filter(p=>wanted?p.state===wanted.state&&normalize(p.name)===wanted.name:normalize(p.name+' '+p.state)===key||normalize(p.name+' '+(stateNames[p.state]||''))===key));
+    const exactSites=found.sites.filter(p=>normalize(p.name)===key);
+    // One listing with the typed name in the typed state opens directly.
+    const wantedSite=wanted&&only(found.sites.filter(p=>normalize(p.name)===wanted.name&&p.where.state===wanted.state));
+    const siteChoice=site=>choices.find(c=>c.site?.id===site.id)||null;
+    // A city named with its state opens as a city, whatever is known about campgrounds.
+    if(exactCity&&!exactSites.length)return choices.find(c=>c.city===exactCity)||null;
+    if(choices.length===1)return choices[0];
+    if(found.cities.length)return null;
+    if(exactSites.length===1)return siteChoice(exactSites[0]);
+    return wantedSite&&!found.states.length?siteChoice(wantedSite):null;
   }
   // "South Fork Campground · Campsite · WY, 14 mi from Buffalo". The state comes from Census boundaries. The city is
   // the nearest one in the city list, in a straight line. Its state is named when it differs or when the listing's is unknown.
@@ -578,38 +626,80 @@
     if(where.state)return base+' · '+t("{state}, {miles} mi from {city}, {cityState}",{state:where.state,miles,city,cityState});
     return base+' · '+t("{miles} mi from {city}, {cityState}",{miles,city,cityState});
   }
+  // 2.66.3 (WO-08 M11): every action carries the search run that chose it. A newer search, selection or
+  // dismissal ends it: after the state data arrives, before focus and before any announcement. It returns false
+  // when nothing was opened, and 'unconfirmed' when the rule for opening unasked no longer allows it.
+  const openState=(choice,run,allowed)=>{if(run!==searchRun)return false;if(allowed&&!allowed())return 'unconfirmed';jumpState(choice.state);return true;};
+  const openCity=({city:p},run,allowed)=>{
+    if(run!==searchRun)return false;
+    if(allowed&&!allowed())return 'unconfirmed';
+    destination.value=`${p.name}, ${p.state}`;map.setView([p.lat,p.lng],10);dropPin(p.lat,p.lng,`${p.name}, ${p.state}`);KampTrailData.refresh();return true;
+  };
+  const openSite=async(choice,run,allowed)=>{
+    if(run!==searchRun)return false;
+    showToast(t("Opening campsite…"));
+    await KampTrailData.loadStates(choice.site.states);
+    if(run!==searchRun)return false;
+    if(allowed&&!allowed())return 'unconfirmed';
+    const opened=KampTrailData.focusCampsite(choice.site.id,{current:()=>run===searchRun});
+    if(run!==searchRun)return false;
+    if(!opened){showToast(t("This campsite area could not load. Connect to the internet and retry."), 'error');return false;}
+    document.getElementById('toast').classList.remove('show');if(innerWidth<761)setList(false);
+    return true;
+  };
+  // Shows the matches. A match already on screen keeps its button, so keyboard focus stays on the same listing while
+  // the matches around it change. When the focused match no longer qualifies, focus returns to the search box.
   function listMatches(found){
-    searchResults.replaceChildren();choices=[];shown={found,hint:null,write:null};
-    found.states.forEach(([c,n]) => addChoice(t("{name} · State", {name:n}), run => {if(run!==searchRun)return false;jumpState(c);return true;}));
-    // 2.66.3 (WO-08 M11): every action carries the search run that chose it. A newer search, selection or
-    // dismissal ends it: after the state data arrives, before focus and before any announcement. It returns false
-    // when nothing was opened.
-    found.sites.forEach(site=>addChoice(siteLabel(site),async (run,allowed)=>{
-      if(run!==searchRun)return false;
-      showToast(t("Opening campsite…"));
-      await KampTrailData.loadStates(site.states);
-      if(run!==searchRun)return false;
-      if(allowed&&!allowed(site))return 'unconfirmed';
-      const opened=KampTrailData.focusCampsite(site.id,{current:()=>run===searchRun});
-      if(run!==searchRun)return false;
-      if(!opened){showToast(t("This campsite area could not load. Connect to the internet and retry."), 'error');return false;}
-      document.getElementById('toast').classList.remove('show');if(innerWidth<761)setList(false);
-      return true;
-    },site));
-    found.cities.forEach(p => addChoice(t("{name}, {state} · City", {name:p.name,state:p.state}), run => {if(run!==searchRun)return false;destination.value=`${p.name}, ${p.state}`;map.setView([p.lat,p.lng],10);dropPin(p.lat,p.lng,`${p.name}, ${p.state}`);KampTrailData.refresh();return true;}));
+    const matches=[
+      ...found.states.map(([c,n])=>({key:'state:'+c,label:t("{name} · State", {name:n}),state:c,action:openState})),
+      ...found.sites.map(site=>({key:'site:'+site.id,label:siteLabel(site),site,action:openSite})),
+      ...found.cities.map(p=>({key:`city:${p.name},${p.state},${p.lat},${p.lng}`,label:t("{name}, {state} · City", {name:p.name,state:p.state}),city:p,action:openCity}))];
+    const focused=searchResults.contains(document.activeElement)?document.activeElement:null,before=new Map(choices.map(c=>[c.key,c]));
+    choices=matches.map(match=>{
+      const kept=before.get(match.key);if(!kept||!searchResults.contains(kept.button))return makeChoice(match);
+      Object.assign(kept,match);if(kept.text.nodeValue!==match.label)kept.text.nodeValue=match.label;return kept;
+    });
+    const buttons=choices.map(c=>c.button),at=buttons.indexOf(focused);
+    for(const node of [...searchResults.childNodes])if(!buttons.includes(node))node.remove();
+    buttons.forEach((button,i)=>{if(i<at)searchResults.insertBefore(button,focused);else if(i!==at)searchResults.append(button);});
+    if(focused&&at<0)destination.focus({preventScroll:true});
   }
   const unverifiedHint=found=>!!found.wanted&&!!found.unverified&&found.sites.length>0;
-  // A line under the matches. write() gives its text, and is asked again when the verification changes.
-  function showHint(write){const hint=document.createElement('p');hint.className='kt-search-hint';hint.textContent=write();searchResults.append(hint);shown.hint=hint;shown.write=write;}
   const relabel=(choice,resolve=stateResolver())=>{if(!choice.site)return;choice.site.where=whereIs(resolve,choice.site);choice.label=siteLabel(choice.site);if(choice.text.nodeValue!==choice.label)choice.text.nodeValue=choice.label;};
-  // Corrects the matches on screen without replacing them, so keyboard focus stays on the same match.
-  function refreshChoices(){
+  // The line under the matches.
+  function writeHint(){
+    const {found,prefix}=shown,line=document.createElement('p');line.className='kt-search-hint';
+    for(const node of [...searchResults.childNodes])if(!choices.some(c=>c.button===node))node.remove();
+    if(prefix)line.textContent=(choices.length?t("Choose a match, or press Search to also look up campsite names."):t("No city or state matches yet. Press Search to also look up campsite names, or enter latitude, longitude."))+(found.sites.length?' '+siteHint(found):found.short?' '+shortHint(found).trim():'');
+    else if(!choices.length){line.className='';line.textContent=t("No match. Try a city and state (Albany, NY), choose a state, or enter latitude, longitude. Try a campground name or a nearby city.")+(found.short?' '+shortHint(found).trim():'');}
+    else if(found.sites.length>1||unverifiedHint(found)||(found.short&&found.sites.length))line.textContent=siteHint(found);
+    else if(found.short)line.textContent=shortHint(found).trim();
+    else return;
+    searchResults.append(line);
+  }
+  // Why the matches of a finished search wait for the visitor's choice, or an empty text when nothing needs saying.
+  function offerText(found){
+    const held=bestChoice(found);
+    if(choices.length>1&&!held)return t('Several places match. Choose a result.');
+    if(unverifiedHint(found))return t('The state could not be confirmed. Check the result before you open it.');
+    if(!held||mayOpen(found,held))return '';
+    return found.short?shortHint(found).trim():t('Check the state of this result before you open it.');
+  }
+  // Finds and shows the matches for a text. Every change of the matches on screen goes through here.
+  function present(query,prefix){const found=findMatches(query,prefix);listMatches(found);shown={query,prefix,found};writeHint();return found;}
+  // The verification, the name list or the catalogue changed. again: find the matches again, with their count and
+  // warning. Right after a reset there is nothing to search yet, so only the claims are taken off.
+  function refreshChoices(again){
     const resolve=stateResolver(),toast=document.getElementById('toast');
-    choices.forEach(choice=>relabel(choice,resolve));
     if(announced&&toast.textContent===t('Opened {name}',{name:announced.label})){relabel(announced,resolve);toast.textContent=t('Opened {name}',{name:announced.label});}
     if(!shown)return;
-    if(shown.found.wanted)shown.found.unverified=!resolve.known;
-    if(shown.hint)shown.hint.textContent=shown.write();else if(unverifiedHint(shown.found))showHint(()=>siteHint(shown.found));
+    if(again){
+      const before=offerText(shown.found),found=present(shown.query,shown.prefix),now=offerText(found);
+      // The message that asked for a choice follows the matches. It is never replaced by a second message.
+      if(before&&toast.textContent===before){if(now&&choices.length)toast.textContent=now;else toast.classList.remove('show');}
+      return;
+    }
+    choices.forEach(choice=>relabel(choice,resolve));if(shown.found.wanted)shown.found.unverified=!resolve.known;writeHint();
   }
   const shortHint=found=>found.short?t('Short name: only whole-word matches are listed. Type more of the campground name.')+' ':'';
   const siteHint=found=>shortHint(found)+(unverifiedHint(found)?t("State not confirmed for these results. They come from the state's download area, which reaches past its borders.")+' ':'')+(found.siteTotal>found.sites.length?t("Showing {shown} of {total} campsite names.",{shown:found.sites.length,total:found.siteTotal})+' ':'')+t("Add a state to narrow campsite names, for example: South Fork Campground, WY. Miles are straight-line to the nearest city of 5,000 or more people.");
@@ -622,13 +712,7 @@
       searchResults.textContent=t('Loading…');searchResults.hidden=false;
       await Promise.all([placeLoad,ensureSiteStates()]);
       if(run!==searchRun||destination.value.trim()!==query)return;
-      const show=()=>{
-        const found=findMatches(query,true);
-        searchResults.replaceChildren();listMatches(found);
-        showHint(()=>(choices.length?t("Choose a match, or press Search to also look up campsite names."):t("No city or state matches yet. Press Search to also look up campsite names, or enter latitude, longitude."))+(found.sites.length?' '+siteHint(found):found.short?' '+shortHint(found).trim():''));
-        searchResults.hidden=false;
-        return found;
-      };
+      const show=()=>{const found=present(query,true);searchResults.hidden=false;return found;};
       const found=show();
       // A name with a state and no city by that name ("south fork campground, wy") is a campsite name search.
       // The national name list then loads without another press, and the matches are listed when it arrives.
@@ -670,37 +754,22 @@
     if((globalThis.KampTrailNet?globalThis.KampTrailNet.offline():navigator.onLine===false))showToast(t('You are offline. Search can use only names previously saved on this device. Coordinates still work.'));
     await Promise.all([placeLoad,ensureSiteIndex(),ensureSiteStates()]);
     if(run!==searchRun||destination.value.trim()!==query)return;
-    const found=findMatches(query,false),key=found.key,campsiteMatches=found.sites,cityMatches=found.cities;
-    listMatches(found);
-    if(found.sites.length>1||unverifiedHint(found)||(found.short&&found.sites.length))showHint(()=>siteHint(found));
-    if (!searchResults.childNodes.length) {
-      const note = document.createElement('p');
-      note.textContent = t("No match. Try a city and state (Albany, NY), choose a state, or enter latitude, longitude. Try a campground name or a nearby city.")+(found.short?' '+shortHint(found).trim():'');
-      searchResults.append(note);
+    let found=present(query,false),unique=bestChoice(found);
+    // A campsite's state needs the catalogue check. When its answer is still on the way, wait for it. A city does not.
+    if(found.wanted&&!verifiedStates()&&!unique?.city){
+      searchResults.textContent=t('Loading…');searchResults.hidden=false;
+      await KampTrailData.settleVerification();
+      if(run!==searchRun||destination.value.trim()!==query)return;
+      found=present(query,false);unique=bestChoice(found);
     }
-    const exactCities=cityMatches.filter(p=>normalize(p.name+' '+p.state)===key||normalize(p.name+' '+(stateNames[p.state]||''))===key);
-    const exactSites=campsiteMatches.filter(p=>normalize(p.name)===key);
-    // One listing with the typed name in the typed state opens directly.
-    const wantedSites=found.wanted?campsiteMatches.filter(p=>normalize(p.name)===found.wanted.name&&p.where.state===found.wanted.state):[];
-    // A city named with its state opens as a city, whatever is known about campgrounds. A lone campsite match that
-    // rests on a state file is listed, never opened for the visitor (Blowout Campground sits in Wyoming's file and in Idaho).
-    const siteChoice=site=>choices.find(c=>c.site===site);
-    let unique=exactCities.length===1&&!exactSites.length?choices.find(c=>c.label===t('{name}, {state} · City',{name:exactCities[0].name,state:exactCities[0].state})):choices.length===1?choices[0]:exactSites.length===1&&!cityMatches.length?siteChoice(exactSites[0]):wantedSites.length===1&&!cityMatches.length&&!found.states.length?siteChoice(wantedSites[0]):null;
-    const held=!!unique?.site&&!mayOpen(found,unique.site);if(held)unique=null;
-    const offer=held=>{
-      searchResults.hidden=false;
-      if(choices.length>1&&!held)showToast(t('Several places match. Choose a result.'));
-      else if(unverifiedHint(found))showToast(t('The state could not be confirmed. Check the result before you open it.'));
-      else if(held)showToast(found.short?shortHint(found).trim():t('Check the state of this result before you open it.'));
-    };
-    if(unique){
-      let opened=false;
-      try{opened=await unique.action(run,site=>mayOpen(found,site));}catch{if(run===searchRun)showToast(t("The selected location could not load. Please try again."), 'error');return;}
-      if(run!==searchRun)return;
-      if(opened==='unconfirmed'){refreshChoices();offer(true);}
-      else if(opened===true){relabel(unique);announced=unique;showToast(t('Opened {name}',{name:unique.label}));}
-    }
-    else offer(held);
+    const offer=()=>{searchResults.hidden=false;const text=offerText(found);if(text)showToast(text);};
+    if(!unique||!mayOpen(found,unique)){offer();return;}
+    searchResults.hidden=true;
+    let opened=false;
+    try{opened=await unique.action(unique,run,()=>mayOpen(found,unique));}catch{if(run===searchRun)showToast(t("The selected location could not load. Please try again."), 'error');return;}
+    if(run!==searchRun)return;
+    if(opened==='unconfirmed'){found=present(query,false);offer();}
+    else if(opened===true){relabel(unique);announced=unique;showToast(t('Opened {name}',{name:unique.label}));}
   };
   document.addEventListener('keydown', e => {
     if(e.key!=='Escape')return;
