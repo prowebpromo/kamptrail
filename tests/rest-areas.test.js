@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
-const rest=require('../rest-areas.js'),published=JSON.parse(fs.readFileSync('data/rest-areas/TX.json','utf8'));
+const rest=require('../rest-areas.js'),frozen=require('./fixtures/rest-area-sources.json'),published=frozen.TX;
 const clone=()=>structuredClone(published);
 const policies=JSON.parse(fs.readFileSync('data/rest-areas/state-policies.json','utf8')),policyNow=Date.parse('2026-11-01T00:00:00Z');
 test('all 78 trusted TxDOT locations inherit one dated state policy without changing permission',()=>{
@@ -107,7 +107,7 @@ test('a saved rest-area stop keeps its coordinate identity in every region',()=>
   const tx=region('TX');assert.equal(rest.feature(tx.records[0],tx).properties.source,'Texas Department of Transportation');
 });
 test('INDOT facility pages tighten overnight parking only at the 16 matched records',()=>{
-  const d=JSON.parse(fs.readFileSync('data/rest-areas/IN.json','utf8'));d.region='IN';d.state_policies=policies;
+  const d=structuredClone(frozen.IN);d.region='IN';d.state_policies=policies;
   const ids=new Set(policies.exceptions.map(e=>e.facility_id));assert.equal(ids.size,16);
   for(const r of d.records){const p=rest.policyFor(r,d,policyNow);
     if(ids.has(r.id)){assert.deepEqual([p.rules.overnight_parking,p.rules.sleeping_in_vehicle,p.rules.camping,p.rules.max_stay_hours],['prohibited','unknown','unknown',null]);assert.equal(p.facility_sources,1);assert.match(rest.policyDescription(p),/"Overnight Parking: No"/);}
