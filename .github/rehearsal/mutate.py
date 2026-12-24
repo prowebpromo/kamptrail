@@ -66,16 +66,16 @@ f='data/campsites/agency/index.json'; d=json.load(open(f))
 for c in d.get('counts',{}): d['counts'][c]=len(json.load(open('data/campsites/agency/%s.geojson'%c))['features'])
 open(f,'w').write(json.dumps(d)+'\n')
 print(mode,'refs',len(refs),'touched',n)
+S=D if D>'2027' else '2026-12-20'   # these validators refuse a date after the clock
 ix='data/rest-areas/index.json'; index=json.load(open(ix))
 for row in index['regions']:
     f='data/rest-areas/'+row['file']; d=json.load(open(f))
     if len(d['records'])>5: d['records'].pop(); d['records'].pop(0); d['records'][-1]['name']+=' North'
-    d['source']['retrieved_at']=D+d['source']['retrieved_at'][10:]; row['retrieved_at']=d['source']['retrieved_at']; row['records']=len(d['records'])
+    d['source']['retrieved_at']=S+'T00:30:00Z'; row['retrieved_at']=d['source']['retrieved_at']; row['records']=len(d['records'])
     open(f,'w').write(json.dumps(d)+'\n')
 open(ix,'w').write(json.dumps(index)+'\n')
 for f in glob.glob('data/sources/services/??.json'):
     d=json.load(open(f)); d['items']=[x for i,x in enumerate(d['items']) if i%40 or len(d['items'])<100]
-    for k in('extract_timestamp','retrieved_at'): d['source'][k]=D+d['source'][k][10:]
-    if d['source']['retrieved_at']<d['source']['extract_timestamp']: d['source']['extract_timestamp']=D+'T00:00:00Z'
+    d['source'].update(extract_timestamp=S+'T00:00:00Z',retrieved_at=S+'T00:30:00Z')
     open(f,'w').write(json.dumps(d,ensure_ascii=False)+'\n')
 print('refs',len(refs),'touched',n)
