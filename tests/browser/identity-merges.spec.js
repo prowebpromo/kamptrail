@@ -3,6 +3,8 @@ const {test,expect}=require('@playwright/test');
 test.setTimeout(90000);
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=','base64');
 const USFS='usfs:33452',RIDB='ridb:232156',OSM='osm:way:335221812';
+// The page shows the current Forest Service record. Its import date, status and season change with the weekly refresh.
+const member=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../../data/campsites/agency/CO.geojson'),'utf8')).features.find(f=>f.properties.id===USFS).properties;
 for(const size of [{name:'desktop',width:1280,height:900},{name:'phone',width:390,height:844}]){
   test(`${size.name}: the former Forest Service link for One Mile opens the merged listing`,async({page,context})=>{
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -29,19 +31,19 @@ for(const size of [{name:'desktop',width:1280,height:900},{name:'phone',width:39
     expect(await page.evaluate(id=>window.KampTrailData.publishedId(id),OSM)).toBe(RIDB);
     // The element said nothing on status or fee, so only the Forest Service notice shows.
     await expect(popup.locator('.kt-member-notice')).toHaveCount(1);
-    // Round 1 review, finding 2: the Forest Service record says closed (imported 2026-11-29). That stays the record's
+    // Round 1 review, finding 2: the Forest Service record has its own status, season and import date. That stays the record's
     // statement, with its source and date. It is not this listing's status, and no closure notice is raised from it.
     const notice=popup.locator('.kt-member-notice[data-kt-member="'+USFS+'"]');
     await expect(notice).toHaveCount(1);
-    await expect(notice).toContainText('A separate Forest Service record for this campground, imported 2026-11-29, says:');
-    await expect(notice).toContainText('status “closed”');
-    await expect(notice).toContainText('season “May 23 to Oct. 7 (weather dependent)”');
+    await expect(notice).toContainText('A separate Forest Service record for this campground, imported '+member.retrieved_at+', says:');
+    if(member.open_status)await expect(notice).toContainText('status “'+member.open_status+'”');
+    if(member.season)await expect(notice).toContainText('season “'+member.season+'”');
     await expect(notice).toContainText('It does not set the status shown for this listing and may be out of date.');
     await expect(notice.locator('a')).toHaveAttribute('href','https://www.fs.usda.gov/recarea/gmug/recarea/?recid=33452');
     await expect(popup.locator('.kt-closure-notice')).toHaveCount(0);
     await expect(popup).not.toContainText('Status (agency):');
     // The fee class came from that record and names it.
-    await expect(popup.locator('.kt-fee-evidence')).toContainText('US Forest Service, imported 2026-11-29');
+    await expect(popup.locator('.kt-fee-evidence')).toContainText('US Forest Service, imported '+member.fee_checked);
     const own=await page.evaluate(async id=>{const p=window.KampTrailData.getCampsiteById(id).properties;const row=(await (await fetch('data/campsites/search-index.json')).json()).sites.find(site=>site.id===id);
       return {status:p.open_status??null,season:p.season??null,restrictions:p.restrictions??null,fee:p.fee_status,feeFrom:p.fee_source_record_id,compactStatus:row.m.o??null,compactFee:row.m.f};},RIDB);
     expect(own).toEqual({status:null,season:null,restrictions:null,fee:'paid',feeFrom:USFS,compactStatus:null,compactFee:'paid'});

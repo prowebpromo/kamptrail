@@ -16,7 +16,9 @@ const read = name => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
 // Source-shaped records. One Mile as the two agencies publish it: different names, 98 m apart.
 const ridb = (id, name, lat, lng, extra = {}) => ({type: 'Feature', geometry: {type: 'Point', coordinates: [lng, lat]}, properties: {id: 'ridb:' + id, facility_id: String(id), name, type: 'established', cost: null, source: 'recreation.gov', state: 'CO', ...extra}});
 const usfs = (id, name, lat, lng, extra = {}) => ({type: 'Feature', geometry: {type: 'Point', coordinates: [lng, lat]}, properties: {id: 'usfs:' + id, name, type: 'established', source: 'US Forest Service', camping_classification: 'campsite', camping_evidence: 'agency_camping_activity', state: 'CO', ...extra}});
-const real = id => { for (const file of ['CO_merged.geojson', 'agency/CO.geojson']) { const found = read(file).features.find(f => f.properties.id === id); if (found) return structuredClone(found); } throw new Error('fixture record missing: ' + id); };
+// Frozen copies: the weekly refresh moves dates and wording on the live records, which are not what these tests are about.
+const records = require('./fixtures/identity-merge-records.json').records;
+const real = id => { const found = records[id]; if (!found) throw new Error('fixture record missing: ' + id); return structuredClone(found); };
 const dedupe = (features, declared) => DQ.cleanAndDedupeGeoJSON({type: 'FeatureCollection', features}, {includeUnverified: true, ...(declared ? {declaredHosts: new Map(declared)} : {})}).features;
 const shape = features => features.map(f => [f.properties.id, [...(f.properties.legacy_ids || [])].filter(id => id !== f.properties.id).sort()]).sort();
 const entry = (absorbed, host, extra = {}) => ({absorbed, host, tier: 1, basis: 'infra_cn',

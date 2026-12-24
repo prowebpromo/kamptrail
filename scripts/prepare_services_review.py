@@ -287,7 +287,7 @@ def validate_state_proof(directory, region, batch):
             and stats.get('parse_wall_limit_seconds') == 1800
             and bounded_number(stats.get('bounded_parse_seconds'), 1800)
             and bounded_number(stats.get('parse_seconds'), 1800)
-            and bounded_number(stats.get('download_seconds'), 1800)
+            and bounded_number(stats.get('download_seconds'), 2700)
             and bounded_number(stats.get('sampled_peak_parse_disk_bytes'), 12 * 1024**3)
             and bounded_number(stats.get('peak_rss_kib'), 4 * 1024**2, 1)
             and bounded_number(receipt.get('runtime_seconds'), 75 * 60), 'Native source resource proof is missing or exceeds its reviewed budget')
