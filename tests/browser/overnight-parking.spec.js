@@ -42,7 +42,7 @@ test('overnight entry opens sourced operator pins, filters and saves a stop', as
 });
 
 test('rest-area and dump pins use the same disclaimer and live guide fallback', async ({page}) => {
-  const data = require('../../data/rest-areas/TX.json');
+  const data = require('../fixtures/rest-area-sources.json').TX;
   const rest = data.records[0];
   const [lng, lat] = rest.coordinates;
   await page.route('**/data/rest-areas/index.json', route => route.fulfill({json:{version:1,regions:[{region:'TX',file:'TX.json'}]}}));

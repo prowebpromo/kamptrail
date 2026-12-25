@@ -1,10 +1,10 @@
 const {bindCampsiteFixture}=require('./helpers/campsite-fixture');
 const {test,expect}=require('@playwright/test');
 const AxeBuilder=require('@axe-core/playwright').default;
-const source=require('../../data/rest-areas/TX.json');
+const source=require('../fixtures/rest-area-sources.json').TX;
 const statePolicies=require('../../data/rest-areas/state-policies.json');
-const montana=require('../../data/rest-areas/MT.json');
-const indiana=require('../../data/rest-areas/IN.json');
+const montana=require('../fixtures/rest-area-sources.json').MT;
+const indiana=require('../fixtures/rest-area-sources.json').IN;
 test.use({serviceWorkers:'block'});
 const row={...source.records[0],name:'Test rest area <img src=x>',coordinates:[-97.5623,30.9001]},data={...source,records:[row]};
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=','base64');
@@ -98,7 +98,7 @@ test('an INDOT facility page tightens overnight parking with its own dated link'
 });
 
 for(const mobile of [false,true])test.describe(mobile?'mobile':'desktop',()=>{if(mobile)test.use({isMobile:true,hasTouch:true,viewport:{width:390,height:844}});test('a region that misses its own deadline never discards regions that already arrived, and can be retried ('+(mobile?'mobile':'desktop')+')',async({page,context})=>{
-  const site=indiana.records.find(x=>x.id===statePolicies.exceptions[0].facility_id),nevada=require('../../data/rest-areas/NV.json'),e=statePolicies.exceptions[0];
+  const site=indiana.records.find(x=>x.id===statePolicies.exceptions[0].facility_id),nevada=require('../fixtures/rest-area-sources.json').NV,e=statePolicies.exceptions[0];
   await page.clock.install();
   const {errors}=await setup(page,context,{mobile,regions:['TX','IN','NV','MT']});
   let release,releaseRetry,nvCalls=0,held;const gate=new Promise(r=>{release=r;}),retryGate=new Promise(r=>{releaseRetry=r;}),started=new Promise(r=>{held=r;});

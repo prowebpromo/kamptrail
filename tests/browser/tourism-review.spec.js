@@ -1,6 +1,8 @@
 const {test,expect}=require('@playwright/test');
+const {publishFrozen,serveFrozen}=require('./helpers/frozen-catalogue.js');
 // Owner decisions of November 1 and November 15, 2026; see docs/TOURISM_INTEGRATION_2026-11-15.md.
-// Run against a rebuilt candidate catalogue. In English the popup prints the raw type value (pre-existing on main). Each case opens the real app at #site=<id>, by canonical and legacy id.
+// The decisions rest on the wording each record had when it was reviewed, so these are frozen copies, published by the real build. In English the popup prints the raw type value (pre-existing on main). Each case opens the real app at #site=<id>, by canonical and legacy id.
+const frozen=publishFrozen(require('../fixtures/tourism-review-catalogue.json'));
 const CASES=[
   {id:'ridb:10069432',via:['ridb:10069432'],name:'Kiwanis Campground',type:'dispersed',not:['label published before this review']},
   {id:'ridb:247835',via:['ridb:247835','osm:way:941066426'],name:'Daisy State Park',type:'established',has:['under review for removal from campsite search','label published before this review']},
@@ -28,6 +30,7 @@ for(const [label,viewport] of [['desktop',{width:1440,height:1000}],['mobile',{w
     for(const c of CASES)test(`${c.name}: canonical and legacy IDs retain the decided type and notices`,async({browser})=>{
       // Isolate each exact listing so one failure cannot hide the remaining ownership checks.
       const context=await browser.newContext({serviceWorkers:'block',viewport,isMobile:label==='mobile',hasTouch:label==='mobile'}),page=await context.newPage();
+      await serveFrozen(context,frozen);
       try{
         await page.route('**/api/community-discovery.php*',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,version:1,revision:'1',checked_at:new Date().toISOString(),next_after:null,sites:{}})}));
         await page.addInitScript(()=>localStorage.setItem('kt_last_position',JSON.stringify({lat:-10,lng:-140,zoom:9})));
@@ -46,6 +49,7 @@ for(const [label,viewport] of [['desktop',{width:1440,height:1000}],['mobile',{w
           const box=await page.locator('.leaflet-popup-content-wrapper').boundingBox();
           expect(box.width,id).toBeLessThanOrEqual(viewport.width);
           await page.evaluate(()=>window.map?.closePopup?.());
+          await expect(page.locator('.leaflet-popup')).toHaveCount(0);
         }
       }finally{await context.close();}
     });

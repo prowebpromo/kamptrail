@@ -13,7 +13,6 @@
 //   restricted_twin   an unrestricted listing that names, links to or shares a name with a restricted destination
 const fs = require('node:fs'), path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const read = p => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 const R = 12742000, rad = Math.PI / 180;
 const metres = (a, b) => { const h = Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lng - a.lng) * rad / 2) ** 2; return Math.round(R * Math.asin(Math.sqrt(h))); };
 const NOISE = /\b(campgrounds?|camps?|campsites?|camping|group|sites?|boat|in|walk|hike|the|and|other|family|rustic|area|recreation|national|forest|nf)\b/g;
@@ -31,7 +30,9 @@ const NAME_ACCESS = /\b(boat[- ]?in|walk[- ]?in|hike[- ]?in|float[- ]?in|paddle[
 const strip = t => String(t || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
 const snippet = (t, m) => t.slice(Math.max(0, m.index - 60), m.index + m[0].length + 60);
 
-function main(outDir = path.join(root, 'docs/geo-anomalies')) {
+// base is the folder the catalogue and sources are read from. Tests pass a frozen copy.
+function main(outDir = path.join(root, 'docs/geo-anomalies'), base = root) {
+  const read = p => JSON.parse(fs.readFileSync(path.join(base, p), 'utf8'));
   const index = read('data/campsites/search-index.json').sites;
   const byId = new Map(index.map(s => [s.id, s])), host = new Map();
   for (const s of index) for (const id of [s.id, ...(s.legacy_ids || [])]) host.set(id, s.id);
@@ -41,7 +42,7 @@ function main(outDir = path.join(root, 'docs/geo-anomalies')) {
   const restriction = id => { const r = ledgerState.get(id); return r ? `${r.state}${r.verified ? '' : ' (proposed)'}` : ''; };
   // Own records: descriptions and website tags from the published state files and the Forest Service source.
   const records = new Map();
-  for (const f of fs.readdirSync(path.join(root, 'data/campsites')).filter(f => /^[A-Z]{2}_merged\.geojson$/.test(f))) {
+  for (const f of fs.readdirSync(path.join(base, 'data/campsites')).filter(f => /^[A-Z]{2}_merged\.geojson$/.test(f))) {
     for (const feature of read('data/campsites/' + f).features) {
       const p = feature.properties || {};
       if (p.id && !records.has(p.id)) records.set(p.id, {description: strip(p.description), website: p.website || '', name: p.name || ''});

@@ -33,7 +33,10 @@ test('rule wording matches the policy record, never upgrades an unknown rule, an
   }
 });
 test('facility rows show an overnight rule only for facilities that have an exception record',()=>{
-  const ex=policies.exceptions.filter(e=>e.state==='IN').length;
+  // A facility the agency has since withdrawn has no row to carry its exception.
+  const listed=new Set(JSON.parse(fs.readFileSync('data/rest-areas/IN.json','utf8')).records.map(r=>r.id));
+  const ex=policies.exceptions.filter(e=>e.state==='IN'&&listed.has(e.facility_id)).length;
+  assert.ok(ex>0);
   const html=out.files.get('rest-areas/indiana.html');
   assert.equal((html.match(/Prohibited, per its own page/g)||[]).length,ex);
   assert.ok(!/Allowed, per its own page/.test(out.files.get('rest-areas/texas.html')));

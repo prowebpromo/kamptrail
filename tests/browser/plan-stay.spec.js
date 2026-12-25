@@ -5,6 +5,9 @@ const fs = require('node:fs'), path = require('node:path');
 const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=', 'base64');
 const hikes = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/hikes/hikes.json'), 'utf8'));
 const FALLEN = 'ridb:232769', NEVADA = 'ridb:232768', KENT = 'ridb:232874';
+// Exact counts and the named bases read a frozen inventory. One test below reads the current one and compares it with the engine.
+const Tahoe = require('../helpers/lake-tahoe.js');
+const {FILES, serveTahoe} = require('./helpers/frozen-tahoe.js');
 const point = id => hikes.arrivals[id].point;
 // Synthetic, test-only: the Moraine lot set back to pending (its state before Codex's 2026-12-17 verification), to prove
 // an unverified arrival is shown and never sent. This is the original acceptance item 3 shape: 8 drive, 1 walk, 1 pending.
@@ -15,7 +18,7 @@ const NEVER = [[38.93563493, -120.0534906], [38.9333381, -120.0513083]];
 
 // Documented open-season fixture: 15 July 2027. Bayview and Fallen Leaf publish mid-May to mid-October.
 const SUMMER = new Date('2027-07-15T17:00:00Z'), WINTER = new Date('2027-01-15T17:00:00Z');
-async function setup(page, context, {fixture = null, delay = 0, when = SUMMER, answer = null, install = false} = {}) {
+async function setup(page, context, {fixture = null, delay = 0, when = SUMMER, answer = null, install = false, inventory = 'frozen'} = {}) {
   const sent = [];
   // Both routing endpoints are intercepted. Nothing in these tests reaches a live router.
   sent.routes = [];
@@ -23,6 +26,7 @@ async function setup(page, context, {fixture = null, delay = 0, when = SUMMER, a
   // install: a running fake clock whose timers can be fast-forwarded (2.66.3, M6). Otherwise a fixed time.
   if (install) await page.clock.install({time: when}); else await page.clock.setFixedTime(when);
   await context.route(/^https:\/\//, r => r.fulfill({contentType: 'image/png', body: pixel}));
+  if (inventory === 'frozen') sent.stopServing = await serveTahoe(context);
   await page.route('**/api/drive-times.php', async r => {
     const body = JSON.parse(r.request().postData()); sent.push(body); (sent.times ||= []).push(Date.now());
     if (delay) await new Promise(x => setTimeout(x, delay));
@@ -34,7 +38,7 @@ async function setup(page, context, {fixture = null, delay = 0, when = SUMMER, a
   return sent;
 }
 const near = (a, b) => Math.abs(a[0] - b[0]) < 2e-5 && Math.abs(a[1] - b[1]) < 2e-5;
-async function fill(page, {length = '17', towing = false, url = '/'} = {}) {
+async function describeRig(page, {length = '17', towing = false, url = '/'} = {}) {
   await page.goto(url, {waitUntil: 'domcontentloaded'});
   await page.locator('#kt-stay-open').click();
   const d = page.locator('#kt-stay');
@@ -45,6 +49,10 @@ async function fill(page, {length = '17', towing = false, url = '/'} = {}) {
   await d.locator('#kt-stay-day-kind').selectOption('pickup');
   await d.locator('#kt-stay-day-length').fill(length);
   if (towing) await d.locator('#kt-stay-day-towing').check();
+  return d;
+}
+async function fill(page, options) {
+  const d = await describeRig(page, options);
   await expect(d.locator(`[data-camp="${FALLEN}"]`)).toBeVisible({timeout: 60000});
   await d.locator(`[data-camp="${FALLEN}"] [data-act="primary"]`).click();
   await d.locator(`[data-camp="${NEVADA}"] [data-act="backup"]`).click();
@@ -80,6 +88,21 @@ for (const size of [{name: 'phone', width: 390, height: 844}, {name: 'desktop', 
       // No sideways scrolling on a phone.
       expect(await page.evaluate(() => document.querySelector('#kt-stay').scrollWidth <= document.querySelector('#kt-stay').clientWidth + 1)).toBe(true);
       expect(errors).toEqual([]);
+    });
+
+    test('current catalogue: each campground shows the count the engine finds in its current site list', async ({page, context}) => {
+      await setup(page, context, {inventory: 'current'});
+      const d = await describeRig(page), all = d.locator('[data-camp]'), listed = d.locator('[data-camp]:not([data-extra])');
+      const now = Tahoe.current(), camps = Tahoe.campgrounds(now.sites, now.facilities), documented = camps.filter(c => ['fits', 'caveat'].includes(c.result.state));
+      // Any campground may gain, lose or have no matching site after a refresh. The page must say what the engine says.
+      await expect(all).toHaveCount(camps.length, {timeout: 60000});
+      await expect(listed).toHaveCount(documented.length);
+      await expect(d.locator('#kt-stay-camps')).toContainText(documented.length ? `${documented.length} campground` : 'No campground within');
+      for (const c of documented) await expect(d.locator(`[data-camp="${c.id}"]`)).toContainText(c.text);
+      for (const c of documented.slice(0, 1)) {
+        await d.locator(`[data-camp="${c.id}"] [data-act="primary"]`).click();
+        expect(await page.evaluate(() => KampTrailStay.plan().primary)).toBe(c.id);
+      }
     });
 
     test('one arrival set back to pending (test fixture): eight drive pairs, one walk, one pending; 20 ft and towing drop Vikingsholm before sending', async ({page, context}) => {
@@ -507,9 +530,9 @@ test('print packet includes only selected places and preserves unknowns without 
   expect(await snapshot()).toEqual(before);
 });
 
-test('cached winter plan prints offline with dated sources, full advisories and no API or font requests', async ({page, context}) => {
-  test.setTimeout(150000);
-  await setup(page, context, {when: WINTER});
+// Saves a winter plan on a page the service worker controls, then goes offline with nothing standing in for its cache.
+async function cachedWinterPlan(page, context) {
+  const sent = await setup(page, context, {when: WINTER});
   await page.goto('/', {waitUntil: 'domcontentloaded'});
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, {timeout: 60000});
   // The first visit installs the worker. Warm the evidence on a controlled visit.
@@ -518,7 +541,22 @@ test('cached winter plan prints offline with dated sources, full advisories and 
   await expect(d.locator('.kt-stay-cell[data-status="base_closed"]')).toHaveCount(10);
   await d.locator('[data-act="save"]').click();
   await expect(d.locator('#kt-stay-status')).toContainText('Plan saved');
+  // A route still answers while the browser is offline, and the worker would cache its answer.
+  await sent.stopServing();
   await context.setOffline(true);
+  return d;
+}
+const cachedCopies = page => page.evaluate(async names => {
+  const found = [];
+  for (const key of await caches.keys()) for (const request of await (await caches.open(key)).keys()) {
+    const name = new URL(request.url).pathname.split('/data/campsites/')[1]; if (names.includes(name)) found.push(name);
+  }
+  return [...new Set(found)].sort();
+}, Object.keys(FILES));
+
+test('cached winter plan prints offline with dated sources, full advisories and no API or font requests', async ({page, context}) => {
+  test.setTimeout(150000);
+  const d = await cachedWinterPlan(page, context);
   await page.reload({waitUntil: 'domcontentloaded'});
   await page.locator('#kt-stay-open').click();
   await expect(d.locator('.kt-stay-cell[data-status="base_closed"]')).toHaveCount(10, {timeout: 60000});
@@ -555,6 +593,34 @@ test('cached winter plan prints offline with dated sources, full advisories and 
   const pdf = await page.pdf({format: 'Letter', margin: {top:'0.5in', right:'0.5in', bottom:'0.5in', left:'0.5in'}});
   expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
   expect(requests).toEqual([]);
+});
+
+test('offline, a plan whose cached campground evidence is missing says so and shows no closed-base cells', async ({page, context}) => {
+  test.setTimeout(240000);
+  const d = await cachedWinterPlan(page, context);
+  expect(await cachedCopies(page)).toEqual(expect.arrayContaining(['ridb-sites.json', 'search-index.json', 'withdrawn.json']));
+  for (const name of ['ridb-sites.json', 'search-index.json', 'withdrawn.json']) {
+    // Set this one file aside, wherever it is cached. The others stay.
+    await page.evaluate(async name => {
+      const aside = await caches.open('test-aside');
+      for (const key of await caches.keys()) { if (key === 'test-aside') continue; const cache = await caches.open(key);
+        for (const request of await cache.keys()) if (new URL(request.url).pathname.endsWith('/data/campsites/' + name)) {
+          await aside.put(location.origin + '/aside?' + new URLSearchParams({key, url: request.url}), await cache.match(request)); await cache.delete(request); } }
+    }, name);
+    await page.reload({waitUntil: 'domcontentloaded'});
+    await page.locator('#kt-stay-open').click();
+    await expect(d.locator('#kt-stay-camps'), name).toContainText('Could not verify the plan. Reconnect and try again.', {timeout: 60000});
+    await expect(d.locator('.kt-stay-cell'), name).toHaveCount(0);
+    expect(await cachedCopies(page), name + ' was not refilled').not.toContain(name);
+    await page.evaluate(async () => {
+      const aside = await caches.open('test-aside');
+      for (const request of await aside.keys()) { const at = new URL(request.url).searchParams; await (await caches.open(at.get('key'))).put(at.get('url'), await aside.match(request)); await aside.delete(request); }
+    });
+  }
+  // With every file back in the cache the same plan opens, so the missing file was the reason.
+  await page.reload({waitUntil: 'domcontentloaded'});
+  await page.locator('#kt-stay-open').click();
+  await expect(d.locator('.kt-stay-cell[data-status="base_closed"]')).toHaveCount(10, {timeout: 60000});
 });
 
 test('USGS camp and arrival elevations preserve zero and fail closed', async ({page, context}) => {

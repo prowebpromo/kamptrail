@@ -16,10 +16,16 @@ import sys
 import tempfile
 import time
 
-from import_services import ROOT, TEMPORARY_DOWNLOAD_EXIT, utc_now, validate_source_update
+from import_services import MAX_SECONDS, ROOT, TEMPORARY_DOWNLOAD_EXIT, utc_now, validate_source_update
+from services_parse_budget import MAX_PARSE_SECONDS
 from services_regions import URLS, REGISTRY_PATH, validate_resolved_url
 
 MAX_SOURCE_BYTES = 512 * 1024**2
+# One state may use its whole download budget and then its whole parse budget. The margin covers hashing,
+# import checks and writing the source. The workflow's state jobs allow RECEIPT_SECONDS plus runner setup and upload.
+IMPORT_SECONDS = MAX_SECONDS + MAX_PARSE_SECONDS + 3 * 60
+VALIDATION_SECONDS = 120
+RECEIPT_SECONDS = IMPORT_SECONDS + VALIDATION_SECONDS
 
 
 class StartupImportFailure(subprocess.CalledProcessError):
@@ -60,7 +66,7 @@ def validate_checkpoint(directory, region, batch):
     if statistics.get('quarantined') != len(report.get('quarantine', [])):
         raise ValueError('Checkpoint quarantine count mismatch')
     # Reuse the browser producer's full schema and provenance validation.
-    subprocess.run(['node', '-e', "require('./scripts/build-services.js').validateSource(JSON.parse(require('fs').readFileSync(process.argv[1])))", str(directory / 'source.json')], cwd=ROOT, check=True, timeout=120)
+    subprocess.run(['node', '-e', "require('./scripts/build-services.js').validateSource(JSON.parse(require('fs').readFileSync(process.argv[1])))", str(directory / 'source.json')], cwd=ROOT, check=True, timeout=VALIDATION_SECONDS)
     return receipt
 
 
@@ -73,7 +79,7 @@ def run_import(command):
     for sig in (signal.SIGTERM, signal.SIGINT):
         old_handlers[sig] = signal.signal(sig, interrupted)
     try:
-        returncode = process.wait(timeout=62 * 60)
+        returncode = process.wait(timeout=IMPORT_SECONDS)
         if returncode:
             error = StartupImportFailure if returncode == TEMPORARY_DOWNLOAD_EXIT else subprocess.CalledProcessError
             raise error(returncode, command)

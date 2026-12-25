@@ -26,6 +26,35 @@ def shell_expression_steps(text):
 
 
 class WorkflowSafetyTests(unittest.TestCase):
+    def test_every_state_import_job_outlasts_its_supervisor_with_time_for_setup_and_upload(self):
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        from stage_services import RECEIPT_SECONDS
+        jobs = yaml.safe_load((WORKFLOWS / 'stage-national-services.yml').read_text())['jobs']
+        states = [job for job in jobs.values()
+                  if any(step.get('uses') == './.github/actions/stage-services-state' for step in job.get('steps', []))]
+        self.assertEqual(len(states), 4)
+        for job in states:
+            self.assertGreaterEqual(job['timeout-minutes'] * 60 - RECEIPT_SECONDS, 15 * 60)
+
+    def test_every_refresh_that_moves_listings_rebuilds_the_withheld_pins_before_verifying(self):
+        jobs = yaml.safe_load(OWNER.read_text())['jobs']
+        for name in ('fetch-data', 'agencies'):
+            steps = [step.get('run', '') for step in jobs[name]['steps']]
+            build = next(i for i, run in enumerate(steps) if 'node scripts/build-destinations.js' in run)
+            verify = next(i for i, run in enumerate(steps) if 'scripts/verify-refresh.sh' in run)
+            commit = next(run for run in steps if 'git commit' in run)
+            last_index = max(i for i, run in enumerate(steps) if 'node scripts/build-search-index.js' in run)
+            with self.subTest(job=name):
+                self.assertEqual(build, last_index)
+                self.assertLess(steps[build].rindex('node scripts/build-search-index.js'), steps[build].index('node scripts/build-destinations.js'))
+                self.assertLess(build, verify)
+                self.assertTrue('data/campsites/destinations.json' in commit or 'git add -A data/campsites\n' in commit)
+                self.assertTrue('data/sources/destination-pins.json' in commit or ' data/sources ' in commit)
+        # A stop for review keeps the refreshed data: the build runs in the step the artifact condition watches.
+        built = next(step for step in jobs['fetch-data']['steps'] if 'node scripts/build-destinations.js' in step.get('run', ''))
+        kept = next(step for step in jobs['fetch-data']['steps'] if step.get('name', '').startswith('Keep the unverified refresh'))
+        self.assertIn(f"steps.{built['id']}.outcome == 'failure'", kept['if'])
+
     def test_lighthouse_audits_the_built_production_package(self):
         workflow = yaml.safe_load((WORKFLOWS / 'lhci.yml').read_text())
         steps = workflow['jobs']['lhci']['steps']
@@ -101,6 +130,7 @@ class WorkflowSafetyTests(unittest.TestCase):
         verifier = (ROOT / 'scripts/verify-refresh.sh').read_text()
         self.assertIn('git show "$baseline:data/campsites/withdrawn.json"', verifier)
         self.assertIn('data/campsites/withdrawn.json "$tmp/previous-withdrawn.json"',verifier)
+        self.assertIn('git show "$baseline:data/campsites/destinations.json" > "$tmp/previous-destinations.json"\nnode scripts/build-destinations.js --check-pins "$tmp/previous-destinations.json"', verifier)
 
     def test_services_share_branch_writer_lock_and_verify_only_exact_output(self):
         workflow = yaml.safe_load(OWNER.read_text())
