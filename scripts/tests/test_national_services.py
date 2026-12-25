@@ -20,6 +20,8 @@ sys.path.insert(0, str(SCRIPTS))
 import import_services as services
 from services_regions import URLS, REGISTRY, validate_resolved_url
 from services_parse_budget import bounded_process
+import services_parse_budget as parse_budget
+import stage_services as staging
 from stage_services import validate_checkpoint, stage_one, digest, checked_regions
 from aggregate_services import aggregate
 
@@ -191,6 +193,32 @@ class NationalServicesTests(unittest.TestCase):
             self.assertEqual(clock.now, 100 + services.MAX_SECONDS)
             self.assertEqual(path.read_bytes(), b'last-good')
             self.assertFalse(path.with_suffix('.part').exists())
+
+    def test_a_state_may_use_its_whole_download_and_parse_budgets_before_the_supervisor_stops_it(self):
+        class Importer:
+            # A process that needs `seconds` to finish and records how it was stopped.
+            def __init__(self, seconds): self.seconds, self.returncode, self.stopped = seconds, None, []
+            def wait(self, timeout=None):
+                if self.returncode is None:
+                    if timeout is not None and self.seconds > timeout: raise subprocess.TimeoutExpired('import', timeout)
+                    self.returncode = 0
+                return self.returncode
+            def poll(self): return self.returncode
+            def terminate(self): self.stopped.append('terminate'); self.returncode = -15
+            def kill(self): self.stopped.append('kill'); self.returncode = -9
+        budget = services.MAX_SECONDS + parse_budget.MAX_PARSE_SECONDS
+        # Codex's case: neither step is near its own limit, but the total passes the former 62 minutes.
+        for seconds in (2690 + 1090, budget, staging.IMPORT_SECONDS):
+            process = Importer(seconds)
+            with self.subTest(seconds=seconds), patch('stage_services.subprocess.Popen', return_value=process):
+                staging.run_import(['import'])
+            self.assertEqual((process.returncode, process.stopped), (0, []))
+        process = Importer(staging.IMPORT_SECONDS + 1)
+        with patch('stage_services.subprocess.Popen', return_value=process), self.assertRaises(subprocess.TimeoutExpired):
+            staging.run_import(['import'])
+        self.assertEqual(process.stopped, ['terminate'])
+        self.assertGreaterEqual(staging.IMPORT_SECONDS - budget, 3 * 60)
+        self.assertGreaterEqual(staging.RECEIPT_SECONDS, staging.IMPORT_SECONDS + staging.VALIDATION_SECONDS)
 
     def test_startup_retry_shares_original_deadline_and_bounds_backoff(self):
         with tempfile.TemporaryDirectory() as tmp:

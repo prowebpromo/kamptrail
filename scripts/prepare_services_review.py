@@ -22,9 +22,9 @@ import zipfile
 
 from aggregate_services import aggregate
 from promote_services import promote
-from import_services import CATEGORIES, categories, timestamp, validate_source_update
+from import_services import CATEGORIES, MAX_SECONDS, categories, timestamp, validate_source_update
 from services_regions import REGISTRY_PATH, URLS
-from stage_services import digest, validate_checkpoint
+from stage_services import RECEIPT_SECONDS, digest, validate_checkpoint
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = 'prowebpromo/kamptrail'
@@ -287,10 +287,10 @@ def validate_state_proof(directory, region, batch):
             and stats.get('parse_wall_limit_seconds') == 1800
             and bounded_number(stats.get('bounded_parse_seconds'), 1800)
             and bounded_number(stats.get('parse_seconds'), 1800)
-            and bounded_number(stats.get('download_seconds'), 1800)
+            and bounded_number(stats.get('download_seconds'), MAX_SECONDS)
             and bounded_number(stats.get('sampled_peak_parse_disk_bytes'), 12 * 1024**3)
             and bounded_number(stats.get('peak_rss_kib'), 4 * 1024**2, 1)
-            and bounded_number(receipt.get('runtime_seconds'), 75 * 60), 'Native source resource proof is missing or exceeds its reviewed budget')
+            and bounded_number(receipt.get('runtime_seconds'), RECEIPT_SECONDS), 'Native source resource proof is missing or exceeds its reviewed budget')
     require(timestamp(receipt.get('finished_at')) >= timestamp(source['source']['retrieved_at']), 'Checkpoint finish predates source retrieval')
     for name in ('lifecycle_excluded', 'invalid_geometry', 'restricted_retained', 'conditional_access'):
         require(integer(stats.get(name), 0, 10**9), 'Invalid native source statistics')

@@ -297,18 +297,21 @@ test('a video replacement during moderation rendering cannot borrow the displaye
 // 2.33.0 deterministic identity: a review stored under a legacy id of a listing still attaches to that
 // listing when it is read by its index id, and the stored id itself is kept unchanged.
 test('reviews keyed to a legacy id attach to the same listing and keep their stored id',{skip:!capable},async()=>{
+ // The API reads the published host map, so the pair comes from it. A refresh may withdraw any one listing.
+ const hosts=Object.entries(JSON.parse(fs.readFileSync('data/campsites/identity-hosts.json','utf8')).hosts).filter(([,ids])=>ids.some(id=>id.startsWith('ridb:')));
+ const [host,aliases]=hosts[0],alias=aliases.find(id=>id.startsWith('ridb:')),other=hosts[1][0];
  const e=await env('',18977);try{
-  const legacy={...good,campsite_id:'ridb:232479',campsite_name:'Cosby Campground',observations:JSON.stringify({noise:'quiet'})};
+  const legacy={...good,campsite_id:alias,campsite_name:'Cosby Campground',observations:JSON.stringify({noise:'quiet'})};
   const res=await e.post(legacy);assert.equal(res.status,201);const {id,token}=await res.json();
   await e.admin({do:'community_review',review_id:id,status:'published'});
-  for(const site of ['osm:way:1107154601','ridb:232479']){
+  for(const site of [host,alias]){
    const out=await e.get('/api/community.php?site='+encodeURIComponent(site));
    assert.equal(out.count,1,site+' finds the review');assert.equal(out.reviews[0].id,id);assert.equal(out.monthly.condition_reports,1,site+' monthly');
   }
   // A different listing does not see it.
-  assert.equal((await e.get('/api/community.php?site=usfs%3A20680')).count,0);
+  assert.equal((await e.get('/api/community.php?site='+encodeURIComponent(other))).count,0);
   const mine=await(await fetch(e.base+'/api/community.php',{headers:{Authorization:'Bearer '+token}})).json();
-  assert.equal(mine.review.campsite_id,'ridb:232479','the stored id is not rewritten');
-  assert.ok((await e.get('/api/community-discovery.php')).sites['ridb:232479'],'discovery reports it under its stored id; the client maps aliases');
+  assert.equal(mine.review.campsite_id,alias,'the stored id is not rewritten');
+  assert.ok((await e.get('/api/community-discovery.php')).sites[alias],'discovery reports it under its stored id; the client maps aliases');
  }finally{e.close();}
 });

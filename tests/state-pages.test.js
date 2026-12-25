@@ -15,7 +15,7 @@ test('every state page has one h1, matching canonical, valid structured data and
     assert.ok(html.includes(`<link href="${url}" rel="canonical"/>`),rel);
     const data=ld(html);assert.equal(data['@context'],'https://schema.org');assert.ok(data['@graph'].some(n=>n['@type']==='CollectionPage'),rel);assert.ok(data['@graph'].some(n=>n['@type']==='BreadcrumbList'),rel);
     assert.match(html,/<p class="kt-summary"><strong>[^<]+<\/strong>/,rel);
-    assert.match(html,/Data as of [A-Z][a-z]+ \d+, 2026/,rel);
+    assert.match(html,/Data as of [A-Z][a-z]+ \d+, 20\d\d/,rel);
     const title=html.match(/<title>([^<]*)<\/title>/)[1];assert.ok(title.length<=100,rel+': '+title);
     assert.ok(/name="description"/.test(html),rel);
   }

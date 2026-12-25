@@ -54,7 +54,7 @@ jobs:
   state:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 95
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -101,7 +101,7 @@ jobs:
     needs: retry-plan-1
     if: ${{ !cancelled() && needs.retry-plan-1.result == 'success' && needs.retry-plan-1.outputs.has_pending == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 95
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -147,7 +147,7 @@ jobs:
     needs: retry-plan-2
     if: ${{ !cancelled() && needs.retry-plan-2.result == 'success' && needs.retry-plan-2.outputs.has_pending == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 95
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -193,7 +193,7 @@ jobs:
     needs: retry-plan-3
     if: ${{ !cancelled() && needs.retry-plan-3.result == 'success' && needs.retry-plan-3.outputs.has_pending == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 95
     strategy:
       fail-fast: false
       max-parallel: 2

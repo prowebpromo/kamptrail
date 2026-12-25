@@ -29,7 +29,8 @@ def validate_resolved_url(region, url):
         if match:
             break
     else:
-        raise ValueError('PBF redirect outside fixed same-state public extract')
+        # Name the refused address, without any query string: on December 6, 2026 the log did not say where it pointed.
+        raise ValueError(f'PBF redirect outside fixed same-state public extract: {url.partition("?")[0][:200]}')
     try:
         day = dt.datetime.strptime(match[1], '%y%m%d').date()
     except ValueError as exc:

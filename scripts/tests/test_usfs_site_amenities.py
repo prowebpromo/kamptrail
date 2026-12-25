@@ -262,18 +262,45 @@ class MainGuards(unittest.TestCase):
         self.assertFalse(self.out.exists())
 
 
+def retained_facilities(outcome, retrieved, withdrawn):
+    """Withdrawn Recreation.gov ids a saved file may still name.
+
+    A refresh whose layer query fails keeps the saved file, so it can name a facility withdrawn on or after the day the
+    file was retrieved. A fresh file joins only current facilities, and nothing withdrawn earlier belongs in either."""
+    if outcome == 'fresh':
+        return set()
+    return {i.split(':')[1] for row in withdrawn if row['archived_at'][:10] >= retrieved
+            for i in [row['id'], *row['legacy_ids']] if i.startswith('ridb:')}
+
+
+class RetainedFacilities(unittest.TestCase):
+    WITHDRAWN = [{'id': 'ridb:232284', 'legacy_ids': [], 'archived_at': '2026-11-15T15:45:39.981Z'},
+                 {'id': 'osm:way:1', 'legacy_ids': ['ridb:231849', 'usfs:7'], 'archived_at': '2026-12-06T14:30:20.775Z'}]
+
+    def test_a_fresh_file_may_name_no_withdrawn_facility(self):
+        self.assertEqual(retained_facilities('fresh', '2026-11-29', self.WITHDRAWN), set())
+
+    def test_a_retained_file_may_name_only_facilities_withdrawn_since_it_was_retrieved(self):
+        for outcome in ('failed', 'skipped'):
+            self.assertEqual(retained_facilities(outcome, '2026-11-29', self.WITHDRAWN), {'231849'})
+        self.assertEqual(retained_facilities('failed', '2026-12-13', self.WITHDRAWN), set())
+
+
 class CommittedFile(unittest.TestCase):
     def test_committed_file_matches_the_snapshot_record_counts(self):
         root = Path(__file__).resolve().parents[2]
         data = json.loads((root / 'data/campsites/usfs-site-amenities.json').read_text())
         source = data['source']
-        success = json.loads((root / 'data/health.json').read_text())['sources']['usfs_sites']['scopes']['US']['last_success']
+        health = json.loads((root / 'data/health.json').read_text())['sources']['usfs_sites']['scopes']['US']
+        success = health['last_success']
         self.assertEqual(date.fromisoformat(source['retrieved']).isoformat(), source['retrieved'])
         if source['basis'] == 'layer_query':
             self.assertEqual(source['retrieved'], success[:10], 'live query retains its own successful retrieval day')
         else:
             self.assertLessEqual(source['retrieved'], success[:10], 'a saved snapshot keeps its original date')
         wanted = usfs.catalogue_facilities(root / 'data/campsites/search-index.json')
+        withdrawn = json.loads((root / 'data/campsites/withdrawn.json').read_text())['listings']
+        wanted |= retained_facilities(health['outcome'], source['retrieved'], withdrawn)
         self.assertTrue(set(data['facilities']).issubset(wanted), 'statements join only exact current Recreation.gov identities')
         self.assertLessEqual(usfs.MATCH_RANGE[0], source['matched_facilities'])
         self.assertLessEqual(source['matched_facilities'], min(usfs.MATCH_RANGE[1], len(wanted)))
