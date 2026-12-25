@@ -167,7 +167,7 @@ module.exports = {build, unaccounted, review, historyOf, releasedPins};
 
 // --check-release: write nothing. Fail when the committed destinations.json is not exactly what the ledger builds,
 // or when any restriction is only proposed (its listing would still be routed in production).
-if (require.main === module) {
+function main() {
   const args = process.argv.slice(2), check = args.includes('--check-release'), at = args.indexOf('--check-pins');
   const earlierPath = at < 0 ? null : args.splice(at, 2)[1];
   const [ledgerPath = path.join(root, 'docs/destinations/ledger.json'), indexPath = path.join(root, 'data/campsites/search-index.json'),
@@ -202,3 +202,4 @@ if (require.main === module) {
     }
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }
+if (require.main === module) main();

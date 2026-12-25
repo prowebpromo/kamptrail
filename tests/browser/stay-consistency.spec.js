@@ -78,7 +78,7 @@ test('after a refresh moves the pinned listings, imported GPX stops and dropped 
   const ids = [...new Set(ledger.pins.map(pin => pin.id))], points = ledger.pins.map(pin => pin.point);
   for (const row of index.sites) if (ids.includes(row.id)) { row.lat = +(row.lat + 0.0001).toFixed(7); points.push([row.lng, row.lat]); }
   expect(points.length).toBeGreaterThanOrEqual(2 * ids.length);
-  const {file} = build(reviewed, index, {previous: ledger});
+  const {file} = build(reviewed, index, {previous: ledger, history: require('../../data/sources/destination-pins.json')});
   await context.route('**/data/campsites/destinations.json', r => r.fulfill({json: file}));
   await page.goto('/', {waitUntil: 'domcontentloaded'});
   await page.evaluate(() => window.KampTrailMapLoader?.start());
