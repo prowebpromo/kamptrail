@@ -739,15 +739,34 @@ const placed=once(()=>{
   const cities=new Set(dataFile('places-us.json').places.flatMap(p=>[p.name,...(p.aliases||[])]).map(searchKey));
   return dataFile('campsites/search-index.json').sites.map(site=>({...site,key:searchKey(site.name),state:resolve(site.id,site.lat,site.lng).state})).map(site=>({...site,city:cities.has(site.key)}));
 });
-const choose=(id,fits,what)=>{const found=placed().filter(fits),site=found.find(s=>s.id===id)||found[0];if(!site)throw new Error('No published listing is '+what);return site;};
+// The reviewed listing, else the first that fits. A preference narrows the choice only when something meets it.
+const choose=(id,fits,what,prefers=()=>true)=>{
+  const found=placed().filter(fits),best=found.filter(prefers),pool=best.length?best:found,site=pool.find(s=>s.id===id)||pool[0];
+  if(!site)throw new Error('No published listing is '+what);return site;
+};
+// The state around Wyoming's straight borders, from latitude and longitude alone. It does not use the site's state file
+// or its boundaries, so a fault there cannot choose the listing and also supply the answer. '' near a line or elsewhere.
+function stateByLines(lat,lng){
+  const within=(s,n,w,e)=>lat>s&&lat<n&&lng>w&&lng<e;
+  if(within(41.01,44.99,-111.04,-104.07))return 'WY';
+  if(within(42.01,44.4,-112,-111.06))return 'ID';
+  if(within(43.01,45,-104.03,-98))return 'SD';
+  if(within(41.01,42.99,-104.03,-98))return 'NE';
+  if(within(37.01,40.99,-109.04,-102.06))return 'CO';
+  if(within(37.01,40.99,-113,-109.07))return 'UT';
+  if(within(45.02,48.9,-111,-104.06))return 'MT';
+  return '';
+}
 const byKey=once(()=>Map.groupBy(placed(),s=>s.key));
-// A campground well inside Wyoming whose name is used once in Wyoming and again in other states.
-const shared=once(()=>choose('osm:node:4988753123',s=>s.state==='WY'&&/^[a-z ]+ campground$/i.test(s.name)&&s.lng>-109.5&&s.lng<-105.5&&s.lat>42.5&&s.lat<44.6
-  &&byKey().get(s.key).filter(o=>o.states.includes('WY')||o.state==='WY').length===1&&byKey().get(s.key).some(o=>o.state!=='WY'),'a Wyoming campground with a shared name'));
+// A campground well inside Wyoming, and in Wyoming's own file, whose name is used once in Wyoming and again in other states.
+const shared=once(()=>choose('osm:node:4988753123',s=>s.state==='WY'&&s.states.includes('WY')&&stateByLines(s.lat,s.lng)==='WY'&&/^[a-z ]+ campground$/i.test(s.name)&&s.lng>-109.5&&s.lng<-105.5&&s.lat>42.5&&s.lat<44.6
+  &&byKey().get(s.key).filter(o=>o.states.includes('WY')||o.state==='WY').length===1&&byKey().get(s.key).some(o=>o.state&&o.state!=='WY'),'a Wyoming campground with a shared name'));
 const sharedView=()=>({lat:Math.round(shared().lat*10)/10,lng:Math.round(shared().lng*10)/10,zoom:9});
-// A listing in Wyoming's file that stands in another state, with no listing of that name in Wyoming.
-const acrossBorder=once(()=>choose('ridb:238999',s=>s.states.includes('WY')&&s.state&&s.state!=='WY'&&/^[a-z ]+ campground$/i.test(s.name)
-  &&placed().filter(o=>o.key.includes(s.key)&&(o.states.includes('WY')||o.state==='WY')).length===1&&byKey().get(s.key).length<=8&&placed().every(o=>o.state!==s.state||!o.key.includes(s.key)||o.name===s.name),'listed under Wyoming and placed in another state'));
+// A listing in Wyoming's file that stands in another state, with no listing of that name in Wyoming. One whose name is
+// used again in its own state is preferred, so the search has several matches to list.
+const acrossBorder=once(()=>choose('ridb:238999',s=>s.states.includes('WY')&&s.state&&s.state!=='WY'&&s.state===stateByLines(s.lat,s.lng)&&/^[a-z ]+ campground$/i.test(s.name)
+  &&placed().filter(o=>o.key.includes(s.key)&&(o.states.includes('WY')||o.state==='WY')).length===1&&byKey().get(s.key).length<=8&&placed().every(o=>o.state!==s.state||!o.key.includes(s.key)||o.name===s.name),'listed under Wyoming and placed in another state',
+  s=>byKey().get(s.key).filter(o=>o.state===s.state).length>1));
 // A listing far from Wyoming, found by the start of its name alone, in one state and nationwide.
 const longName=once(()=>choose('osm:way:1446277578',s=>{
   const start=s.key.split(' ').slice(0,-1).join(' ');
@@ -941,7 +960,7 @@ const missing=page=>page.route('**/data/campsites/site-states.json',route=>route
 const wrongCatalogue=page=>page.route('**/data/campsites/site-states.json',route=>route.fulfill({json:{...stateFile,catalogue:'0'.repeat(64)}}));
 
 // A published listing far from the map, so opening it needs the national name list.
-const cosby=once(()=>choose('osm:way:1107154601',s=>s.lng>-90,'east of the Mississippi').id);
+const cosby=once(()=>choose('osm:way:1107154601',s=>s.lng>-90&&s.states.every(code=>!['WY','MT','ID','UT','CO','NE','SD'].includes(code)),'east of the Mississippi').id);
 for(const [path,seed,load] of [
   ['a shared link',()=>[],page=>page.evaluate(id=>{location.hash='site='+encodeURIComponent(id);},cosby())],
   ['a saved stop',()=>[{id:cosby(),feature:null,note:'',arrive:'',depart:''}],async()=>{}]
@@ -956,6 +975,7 @@ for(const [path,seed,load] of [
   await box.fill(shared().key);
   await expect(siteChoices(page).first()).toHaveText(claimed);
   expect(await verified(page)).toBe(true);
+  expect(await page.evaluate(id=>!!KampTrailData.getCampsiteById(id),cosby()),'the listing asked for is not loaded yet').toBe(false);
   await load(page);await asked;
   expect(await verified(page)).toBe(true);
   release();

@@ -49,6 +49,7 @@ class WorkflowSafetyTests(unittest.TestCase):
                 self.assertLess(steps[build].rindex('node scripts/build-search-index.js'), steps[build].index('node scripts/build-destinations.js'))
                 self.assertLess(build, verify)
                 self.assertTrue('data/campsites/destinations.json' in commit or 'git add -A data/campsites\n' in commit)
+                self.assertTrue('data/sources/destination-pins.json' in commit or ' data/sources ' in commit)
         # A stop for review keeps the refreshed data: the build runs in the step the artifact condition watches.
         built = next(step for step in jobs['fetch-data']['steps'] if 'node scripts/build-destinations.js' in step.get('run', ''))
         kept = next(step for step in jobs['fetch-data']['steps'] if step.get('name', '').startswith('Keep the unverified refresh'))
@@ -129,6 +130,7 @@ class WorkflowSafetyTests(unittest.TestCase):
         verifier = (ROOT / 'scripts/verify-refresh.sh').read_text()
         self.assertIn('git show "$baseline:data/campsites/withdrawn.json"', verifier)
         self.assertIn('data/campsites/withdrawn.json "$tmp/previous-withdrawn.json"',verifier)
+        self.assertIn('git show "$baseline:data/campsites/destinations.json" > "$tmp/previous-destinations.json"\nnode scripts/build-destinations.js --check-pins "$tmp/previous-destinations.json"', verifier)
 
     def test_services_share_branch_writer_lock_and_verify_only_exact_output(self):
         workflow = yaml.safe_load(OWNER.read_text())
