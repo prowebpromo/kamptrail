@@ -163,6 +163,26 @@ test('the committed state file, when it describes the committed index, equals a 
   for(const [id,code] of Object.entries(expected))if(state(id)!==undefined)assert.equal(state(id),code,id);
 });
 
+// Codex round 3 of PR 292. The states here come from geography, not from the site's own resolver: Wyoming's borders are
+// straight lines at 41 and 45 degrees north and about 111.05 and 104.05 degrees west, and Utah and Colorado end at 41
+// north. The points are frozen, so a data refresh cannot change them.
+test('listings on both sides of Wyoming\'s straight borders are placed by geography',()=>{
+  const all=['ID','UT','WY','MT','SD','NE','CO'],points=[
+    ['blowout',43.17134,-111.07291,'ID'],['south-fork',44.2784612,-106.9455333,'WY'],['black-fox',44.1448048,-103.8456029,'SD'],
+    ['west-line-in',43,-111.03,'WY'],['west-line-out',43,-111.07,'ID'],['north-line-in',44.98,-107,'WY'],['north-line-out',45.02,-107,'MT'],
+    ['south-line-in',41.02,-106,'WY'],['south-line-out',40.98,-106,'CO'],['utah-notch-in',41.02,-110,'WY'],['utah-notch-out',40.98,-110,'UT'],['above-utah',41.5,-111.07,'UT'],
+    ['east-line-in',42,-104.07,'WY'],['east-line-out',42,-104.03,'NE'],['east-line-out-north',44,-104.03,'SD']];
+  // Every listing claims every nearby state, and the order is reversed for a second build, so the file it came from decides nothing.
+  for(const states of [all,[...all].reverse()]){
+    const data=fromRepository({source_sha256:{},sites:points.map(([id,lat,lng])=>({id,legacy_ids:[],name:id,states,lat,lng}))});
+    const resolve=DataQuality.siteStateResolver(data,JSON.parse(fs.readFileSync(path.join(root,'data/places-us.json'),'utf8')).places);
+    for(const [id,lat,lng,state] of points){
+      assert.equal(resolve(id,lat,lng).state,state,id);
+      for(const other of all)if(other===state)assert.equal(resolve.possible(id,lat,lng,other),true,id);
+    }
+  }
+});
+
 test('the browser loads the state file lazily, the worker validates it, and the release ships a freshly built copy',()=>{
   const read=file=>fs.readFileSync(path.join(root,file),'utf8');
   const app=read('app.js'),loader=read('data-loader.js'),pkg=JSON.parse(read('package.json'));
