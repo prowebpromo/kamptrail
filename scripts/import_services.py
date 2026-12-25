@@ -28,7 +28,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CATEGORIES = ('dump', 'water', 'lpg', 'showers', 'laundry', 'groceries', 'fuel')
 TAGS = ('amenity', 'tourism', 'sanitary_dump_station', 'waterway', 'drinking_water', 'fuel', 'fuel:lpg', 'shop', 'laundry', 'self_service', 'access', 'access:conditional', 'fee', 'charge', 'opening_hours', 'operator', 'brand', 'website', 'phone', 'wheelchair', 'shower')
 MAX_BYTES = 2 * 1024**3
-MAX_SECONDS = 30 * 60
+# California (1.34 GB) took 1,610 of the former 1,800 seconds on December 20, 2026 and ran out on December 13.
+MAX_SECONDS = 45 * 60
 TEMPORARY_DOWNLOAD_EXIT = 75
 
 

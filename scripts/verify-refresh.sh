@@ -16,5 +16,8 @@ else
   printf '%s\n' '{"version":1,"listings":[]}' > "$tmp/previous-withdrawn.json"
 fi
 node scripts/check-id-continuity.js "$tmp/previous-search-index.json" data/campsites/search-index.json data/campsites/withdrawn.json "$tmp/previous-withdrawn.json"
+# Every blocked map pin in the baseline must still be blocked, unless a ledger review released it.
+git show "$baseline:data/campsites/destinations.json" > "$tmp/previous-destinations.json"
+node scripts/build-destinations.js --check-pins "$tmp/previous-destinations.json"
 npm test
 python -m unittest discover -s scripts/tests -p 'test_*.py'

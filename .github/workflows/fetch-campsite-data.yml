@@ -236,6 +236,9 @@ jobs:
           node scripts/build-listing-history.js --base-ref "$(cat "$RUNNER_TEMP/history-baseline-ref")" --previous-index "$RUNNER_TEMP/previous-search-index.json"
           # Reserve all original historical identities before final active publication.
           node scripts/build-search-index.js
+          # Withheld pins and aliases come from the index just built. A withheld listing that vanished, or a new
+          # unreviewed neighbour, stops here on purpose and the refreshed data is kept for review.
+          node scripts/build-destinations.js
       - name: Download this weekly run's complete national service candidate
         id: service-candidate
         if: ${{ github.event_name == 'schedule' && needs.national-services-stage.result == 'success' }}
@@ -383,6 +386,7 @@ jobs:
           node scripts/build-search-index.js
           node scripts/build-listing-history.js --base-ref "$(cat "$RUNNER_TEMP/history-baseline-ref")" --previous-index "$RUNNER_TEMP/previous-search-index.json"
           node scripts/build-search-index.js
+          node scripts/build-destinations.js
       - name: Check the reviewed census before committing
         env:
           EXPECTED_CATALOGUE: ${{ inputs.expected_catalogue }}
@@ -423,7 +427,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add data/sources/usfs-fee-checks.json data/sources/usfs.json data/sources/blm.json data/sources/blm-sites.json data/sources/agency-quarantine.json data/campsites/agency data/campsites/search-index.json data/campsites/identity-hosts.json data/health.json
-          git add data/campsites/withdrawn.json data/campsites/index.json data/campsites/coordinate-index.json
+          git add data/campsites/withdrawn.json data/campsites/index.json data/campsites/coordinate-index.json data/campsites/destinations.json data/sources/destination-pins.json
           if ! git diff --staged --quiet; then
             git commit -m 'Refresh complete official agency camping evidence and search snapshots'
             git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

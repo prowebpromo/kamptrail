@@ -2,11 +2,16 @@
 const {test, expect} = require('@playwright/test');
 const Stay = require('../../plan-stay');
 const Profile = require('../../rig-profile');
+const Tahoe = require('../helpers/lake-tahoe');
 const hikes = require('../../data/hikes/hikes.json');
 const ledger = require('../../data/campsites/destinations.json');
 const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=', 'base64');
 const same = (a,b) => a.length === 2 && a.every((n,i) => Math.abs(n-b[i]) < 2e-5);
-const bases = ['ridb:232769','ridb:232768'];
+// Fallen Leaf and Nevada Beach while the current site lists fit this rig, otherwise the next campgrounds that do.
+// plan-stay.spec.js holds the exact results for the named pair on a frozen inventory.
+const REVIEWED = ['ridb:232769','ridb:232768'];
+const now = Tahoe.current(), documented = Tahoe.campgrounds(now.sites, now.facilities).filter(c => ['fits','caveat'].includes(c.result.state));
+const bases = [...REVIEWED.map(id => documented.find(c => c.id === id)).filter(Boolean), ...documented.filter(c => !REVIEWED.includes(c.id))].slice(0,2);
 const lot = hikes.arrivals['arrival:ca-parks:vikingsholm-lot'].point.slice().reverse();
 
 // Same published IDs and generation throughout. Search and popup render campsite fit.
@@ -33,21 +38,25 @@ test('Tahoe: rendered search, map, detail, comparison, itinerary, directions and
     return r.fulfill({json:{ok:true,route:{calculated_at,duration:1200,distance:15000,
       geometry:{type:'LineString',coordinates:points},legs:[{duration:1200,distance:15000}],leg_ends:[1],waypoint_gaps_m:[5,5]}}});
   });
-  const hash = Stay.encode({region:'south-lake-tahoe', primary:bases[0], backup:bases[1],
+  const hash = Stay.encode({region:'south-lake-tahoe', primary:bases[0]?.id, backup:bases[1]?.id,
     rig:{type:'fifth_wheel', lengthFt:35, hookups:[]}, day:{kind:'pickup',lengthFt:20,towing:false},
     hikes:Object.keys(hikes.hikes)});
   await page.goto('/#' + hash,{waitUntil:'domcontentloaded'});
   const d = page.locator('#kt-stay');
+  await expect(d.locator('[data-camp]:not([data-extra])')).toHaveCount(documented.length,{timeout:60000});
+  // A comparison needs two qualifying campgrounds. With fewer, the page says how many there are.
+  if (bases.length < 2) return expect(d.locator('#kt-stay-camps')).toContainText(documented.length ? '1 campground lists' : 'No campground within');
   await expect(d.locator('.kt-stay-cell')).toHaveCount(10,{timeout:60000});
   await expect(d.locator('#kt-stay-origin')).toContainText(hikes.generation);
   const generation = () => page.evaluate(() => DataQuality.destinationGeneration());
   expect(await generation()).toBe(ledger.generation);
   const camps = [];
-  for (const [i,id] of bases.entries()) {
+  for (const {id,text} of bases) {
     const camp = d.locator('[data-camp="'+id+'"]');
     await expect(camp).toBeVisible();
     const fit = await camp.locator('p').nth(1).innerText();
-    expect(fit).toContain((i ? '6' : '51') + ' sites list 35 ft');
+    // The words shown are the shared engine's answer for the inventory being served.
+    expect(fit).toBe(text);
     const warnings = await camp.locator('.kt-stay-warn').allInnerTexts();
     const vik = d.locator('[data-hike$="vikingsholm-trail"] [data-campground="'+id+'"]');
     const glen = d.locator('[data-hike$="glen-alpine-to-grass-lake"] [data-campground="'+id+'"]');
@@ -56,9 +65,11 @@ test('Tahoe: rendered search, map, detail, comparison, itinerary, directions and
     await expect(vik.locator('a[href*="/dir/"]')).toHaveCount(0);
     await expect(glen).toContainText('one-lane road');
     await expect(glen).toContainText('15 min');
-    camps.push({id, name:await camp.locator('h4').innerText(), fit, warnings, vik});
+    const drives = await d.locator('[data-campground="'+id+'"][data-status="drive"]').count();
+    camps.push({id, drives, name:await camp.locator('h4').innerText(), fit, warnings, vik});
   }
-  expect(batches.map(b=>b.destinations.length)).toEqual([3,4]);
+  expect(batches.map(b=>b.destinations.length)).toEqual(camps.map(c=>c.drives));
+  if (bases.every((c,i)=>c.id===REVIEWED[i])) expect(camps.map(c=>c.drives)).toEqual([3,4]);
   expect(batches.flatMap(b=>b.destinations).some(p=>same(p,lot))).toBe(false);
   await d.locator('#kt-stay-day-length').fill('18');
   for (const {vik} of camps) {
@@ -73,7 +84,7 @@ test('Tahoe: rendered search, map, detail, comparison, itinerary, directions and
   const destinations = [];
   for (const [i,{name,id,fit,warnings}] of camps.entries()) {
     const input = page.locator('#destination');
-    await input.fill(i ? 'Nevada Bea' : 'Fallen Lea');
+    await input.fill(name.slice(0,-(name.length>14?name.length-10:1)));
     await input.press('Enter');
     // The index can contain several rows with the same display name. Select by the
     // published ID within that group and verify the popup independently below.
@@ -82,9 +93,14 @@ test('Tahoe: rendered search, map, detail, comparison, itinerary, directions and
     console.log('Tahoe exact matches',name,matches);
     expect(matches).toContain(id);
     const choices = page.locator('#search-results').getByRole('button',{name:new RegExp('^'+name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+' · Campsite(?: · |$)')});
-    await expect(choices).toHaveCount(matches.length);
-    await choices.nth(matches.indexOf(id)).click();
     const detail = page.locator('.kt-site-popup[data-kt-place-id="'+id+'"]');
+    // Search lists several matches, and opens the only match directly. A refresh can add or remove a namesake.
+    await expect(choices.first().or(detail)).toBeVisible({timeout:35000});
+    if (await detail.count()) expect(matches).toEqual([id]);
+    else {
+      await expect(choices).toHaveCount(matches.length);
+      await choices.nth(matches.indexOf(id)).click();
+    }
     try { await expect(detail).toBeVisible({timeout:35000}); }
     catch (e) {
       console.log(await page.locator('#toast,#search-results,.kt-site-popup,#result-list h3').allInnerTexts().then(a=>a.slice(0,10)));
@@ -106,6 +122,8 @@ test('Tahoe: rendered search, map, detail, comparison, itinerary, directions and
     expect(batches[i+2].destinations).toHaveLength(1);
     expect(same(batches[i+2].destinations[0],lot)).toBe(true);
     // Reopen directly from the map marker, independent of the search callback.
+    // The previous campground's popup fades out as this one opens.
+    await expect(page.locator('.leaflet-popup')).toHaveCount(1);
     await page.locator('.leaflet-popup-close-button').click();
     await expect(detail).toHaveCount(0);
     const marker = page.locator('#map .custom-marker[title="'+name+'"]');
