@@ -6,8 +6,9 @@ const path=require('node:path');
 const {CampsiteMerger}=require('../merge_campsite_data');
 const DQ=require('../../data-quality');
 const fixtures=require('./fixtures/osm-provenance.json').fixtures;
-const dir=path.resolve(__dirname,'../../data/opencampingmap'),raw=new Map();
-for(const file of fs.readdirSync(dir).filter(f=>/^[A-Z]{2}\.geojson$/.test(f)))for(const f of JSON.parse(fs.readFileSync(path.join(dir,file))).features)if(!raw.has(f.properties.id))raw.set(f.properties.id,f);
+// The replay tests merge behavior, not the live catalogue. Reading live source files made the weekly refresh fail
+// when an element was deleted upstream (osm:way:713214431, December 6 and 13, 2026).
+const frozenInputs=new Map(Object.entries(require('./fixtures/osm-provenance-inputs.json').features));
 // Exact own-source Features from accepted baseline 1c1ac3a, before the November 15 refresh.
 // The five canonicals are now historical; the sixth row was an absorbed member. Keep this
 // original input evidence only in the ownership replay; never restore rows to the current
@@ -172,7 +173,7 @@ const historicalInputs=new Map(Object.entries({
   }
 }));
 const make=(input,synthetic)=>{
- if(!synthetic){const feature=historicalInputs.get(input.id)||raw.get(input.id);assert.ok(feature,input.id);return structuredClone(feature);}
+ if(!synthetic){const feature=historicalInputs.get(input.id)||frozenInputs.get(input.id);assert.ok(feature,input.id);return structuredClone(feature);}
  return {type:'Feature',geometry:{type:'Point',coordinates:[-40,30]},properties:{id:input.id,name:'Synthetic Test Campground',schema_version:3,source:input.id.startsWith('osm:')?'openstreetmap':'recreation.gov',source_retrieved_at:'2026-10-30T00:00:00Z',...(input.id.startsWith('osm:')?{osm_type:input.id.split(':')[1],osm_id:Number(input.id.split(':')[2]),tourism:'camp_site'}:{}),...input.tags}};
 };
 test('frozen provenance inputs keep own evidence and published canonicals resolve historically',()=>{

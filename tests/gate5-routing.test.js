@@ -8,7 +8,16 @@ const fs = require('node:fs');
 const DQ = require('../data-quality.js');
 const ledger = JSON.parse(fs.readFileSync('data/campsites/destinations.json', 'utf8'));
 const sites = new Map(JSON.parse(fs.readFileSync('data/campsites/search-index.json', 'utf8')).sites.map(s => [s.id, s]));
-const at = (id, extra = {}) => { const s = sites.get(id); return [{id, name: s.name, ...extra}, [s.lng, s.lat]]; };
+// Ordinary listings the review named as neighbours and controls. They are not on the ledger, so a refresh may move,
+// rename or withdraw them. Their reviewed names and points are kept here. Restricted listings read the live index,
+// because the ledger's pins are built from it and the build stops when one is missing.
+const REVIEWED = new Map(Object.entries({
+  'usfs:11234': {name: 'Long Point Campground', lng: -120.578346, lat: 40.178338},
+  'ridb:232914': {name: 'LONG POINT (CA)', lng: -120.5783333, lat: 40.1783333},
+  'ridb:232769': {name: 'FALLEN LEAF CAMPGROUND', lng: -120.046995, lat: 38.926376},
+  'usfs:10990': {name: 'Mt. Pinos Campground', lng: -119.107234, lat: 34.810005},
+}));
+const at = (id, extra = {}) => { const s = REVIEWED.get(id) || sites.get(id); return [{id, name: s.name, ...extra}, [s.lng, s.lat]]; };
 const FOUR = ['ridb:247316', 'usfs:10982', 'usfs:20610', 'osm:node:2330847223'];
 
 test('the four Gate 5 ids are withheld, with their original identities kept', () => {

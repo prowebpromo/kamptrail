@@ -38,7 +38,6 @@ test('mobile panels have one scroll region and return focus while counts match t
 for(const width of [390,1280])test(`native sheets isolate modal content and preserve nested dialog focus at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:844});await page.goto('/?source=pwa');await page.waitForFunction(()=>document.getElementById('kt-filter-panel')&&document.getElementById('kt-trip-drawer'));
  const filters=page.locator('#kt-filter-panel'),trip=page.locator('#kt-trip-drawer');
- // Until the map has started, the loader holds this click and replays it, so the sheet can open a moment later.
  await page.locator('#trip').click();await expect.poll(()=>trip.evaluate(e=>e.matches(':modal'))).toBe(true);
  await expect(page.locator('#kt-trip-list')).not.toHaveAttribute('role','list');
  expect((await new AxeBuilder({page}).include('#kt-trip-drawer').analyze()).violations).toEqual([]);

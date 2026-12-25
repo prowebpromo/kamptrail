@@ -3,6 +3,7 @@ const {test, expect} = require('@playwright/test');
 const Stay = require('../../plan-stay.js');
 const hikes = require('../../data/hikes/hikes.json');
 const ledger = require('../../data/campsites/destinations.json');
+const {serveTahoe} = require('./helpers/frozen-tahoe.js');
 const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=', 'base64');
 test.setTimeout(90000);
 
@@ -70,6 +71,39 @@ test('restricted records, aliases and saved pins agree across directions, itiner
   expect(calls.routes).toEqual([[[-105, 40], [-104, 41]]]);
 });
 
+test('after a refresh moves the pinned listings, imported GPX stops and dropped pins at the old and new points get no directions', async ({page, context}) => {
+  await intercept(context);
+  const {build} = require('../../scripts/build-destinations.js');
+  const index = structuredClone(require('../../data/campsites/search-index.json')), reviewed = require('../../docs/destinations/ledger.json');
+  const ids = [...new Set(ledger.pins.map(pin => pin.id))], points = ledger.pins.map(pin => pin.point);
+  for (const row of index.sites) if (ids.includes(row.id)) { row.lat = +(row.lat + 0.0001).toFixed(7); points.push([row.lng, row.lat]); }
+  expect(points.length).toBeGreaterThanOrEqual(2 * ids.length);
+  const {file} = build(reviewed, index, {previous: ledger, history: require('../../data/sources/destination-pins.json')});
+  await context.route('**/data/campsites/destinations.json', r => r.fulfill({json: file}));
+  await page.goto('/', {waitUntil: 'domcontentloaded'});
+  await page.evaluate(() => window.KampTrailMapLoader?.start());
+  await page.waitForFunction(() => window.KampTrailTrip && window.KampTrailData && window.DataQuality);
+  await page.evaluate(() => KampTrailData.ensureDestinations());
+  expect(await page.evaluate(() => DataQuality.destinationGeneration())).toBe(file.generation);
+  const open = [-111.6, 41.7], wpt = ([lng, lat], name) => '<wpt lat="' + lat + '" lon="' + lng + '"><name>' + name + '</name></wpt>';
+  const gpx = '<?xml version="1.0"?><gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1">' + points.map((p, i) => wpt(p, 'Blocked ' + i)).join('') + wpt(open, 'Open') + '</gpx>';
+  await page.locator('#kt-trip-file').setInputFiles({name: 'trip.gpx', mimeType: 'application/gpx+xml', buffer: Buffer.from(gpx)});
+  await expect.poll(() => page.evaluate(() => KampTrailTrip.getStops().length)).toBe(points.length + 1);
+  await page.evaluate(points => points.forEach(([lng, lat], i) => KampTrailTrip.addStop('spot:' + lat + ',' + lng, {type: 'Feature',
+    geometry: {type: 'Point', coordinates: [lng, lat]}, properties: {id: 'spot:' + lat + ',' + lng, type: 'spot', name: 'Dropped ' + i}})), points);
+  const stops = await page.evaluate(() => KampTrailTrip.getStops().map(({feature: f}) => { const [lng, lat] = f.geometry.coordinates;
+    return {name: f.properties.name, directions: /\/dir\/|destination=/.test(DataQuality.routingAction(f.properties, lat, lng).href), drivable: DataQuality.drivable(f.properties, f.geometry.coordinates)}; }));
+  expect(stops).toHaveLength(2 * points.length + 1);
+  for (const stop of stops) expect(stop).toEqual({name: stop.name, directions: stop.name === 'Open', drivable: stop.name === 'Open'});
+  const rows = page.locator('#kt-trip-list [role="listitem"]');
+  await expect(rows).toHaveCount(stops.length);
+  await expect(rows.locator('.kt-saved-actions a[href*="/dir/"]')).toHaveCount(1);
+  await expect(rows.filter({has: page.getByRole('heading', {name: /Open$/})}).locator('.kt-saved-actions a[href*="/dir/"]')).toHaveCount(1);
+  await page.getByRole('button', {name: 'Directions for the whole trip'}).click();
+  await expect(page.getByRole('link', {name: 'Open route in Google Maps'})).toHaveCount(0);
+  await expect(page.locator('body')).toContainText('No driving route was made. Your saved stops are unchanged.');
+});
+
 const FALLEN = 'ridb:232769', NEVADA = 'ridb:232768';
 const VIK = 'arrival:ca-parks:vikingsholm-lot';
 const MORAINE = 'arrival:usfs:fallen-leaf-moraine-parking';
@@ -83,6 +117,8 @@ const cases = [
 for (const [lengthFt, towing, status, warning] of cases) {
   test('linked and saved Tahoe plan: ' + status + ', pickup ' + lengthFt + ' ft, towing ' + towing, async ({page, context}) => {
     const calls = await intercept(context);
+    // These cases name two bases, so they read the frozen inventory that lists them.
+    await serveTahoe(context);
     await page.clock.setFixedTime(new Date('2027-07-15T17:00:00Z'));
     // Change only the in-memory arrival fixture to isolate missing access from missing length.
     const fixture = structuredClone(hikes);
