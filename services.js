@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  const VERSION = '2.67.0';
+  const VERSION = '2.68.0';
   const categories = Object.freeze({
     dump: {label: t("Dump station"), letter: 'D', color: '#6b3fa0'},
     water: {label: t("Water fill"), letter: 'W', color: '#1f6fb2'},
@@ -16,6 +16,11 @@
   const STATES=new Set('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
   const ITEM_KEYS=new Set('id osm_type osm_id osm_version edited_at coordinates name categories tags states source_region retrieved_at'.split(' '));
   const LIMIT = {manifest: 1024 * 1024, shard: 512 * 1024, rows: 1500, shards: 4096, records: 1000000, cacheBytes: 32 * 1024 * 1024, cacheShards: 64};
+  // Reviewed dump station facts live beside the immutable OSM snapshots, never inside them.
+  const REVIEW_LIMIT = 1024 * 1024, REVIEW_FILE = 'dump-reviews.json';
+  const REVIEW_KEYS=new Set('match finder_id status access reviewed name price hours notes closure_type closure_effective_date source_url'.split(' '));
+  const REVIEW_TEXT={name:120,price:240,hours:480,notes:900,source_url:2048};
+  const day = v => typeof v==='string' && /^\d{4}-\d\d-\d\d$/.test(v) && date(v+'T00:00:00Z');
   const encoder = new TextEncoder(), bytes = s => encoder.encode(s).length;
   const object = v => !!v && typeof v === 'object' && !Array.isArray(v);
   const integer = (v, max = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(v) && v >= 0 && v <= max;
@@ -69,10 +74,49 @@
     check(KEYS.every(k=>(counts[k]||0)===(descriptor.counts[k]||0)),'shard category totals');
     return data;
   }
+  function validateReviews(data) {
+    check(object(data) && data.version===1 && object(data.source) && data.source.name==='Boondock or Bust' && data.source.url==='https://boondockorbust.com/rv-water-dump-station-finder/' && data.source.license==='ODbL-1.0' && (data.source.feed_revision===null || integer(data.source.feed_revision)) && date(data.retrieved_at) && object(data.records), 'review file');
+    const rows=Object.entries(data.records);check(rows.length===data.count && rows.length<=20000,'review count');
+    for(const [id,r] of rows){
+      check(/^osm:(?:node|way|relation):[1-9]\d{0,19}$/.test(id) && object(r) && Object.keys(r).every(k=>REVIEW_KEYS.has(k)),'review identity');
+      check(['osm_id','source_point'].includes(r.match) && typeof r.finder_id==='string' && /^[\w-]{1,80}$/.test(r.finder_id) && ['listed','closed'].includes(r.status) && ['public','campers_only','restricted','unknown'].includes(r.access) && day(r.reviewed),'review');
+      check(Object.entries(REVIEW_TEXT).every(([k,max])=>r[k]===undefined || typeof r[k]==='string' && r[k].length>0 && bytes(r[k])<=max),'review text');
+      check(r.source_url===undefined || /^https:\/\/[^\s"'<>]+$/.test(r.source_url),'review link');
+      check(r.status==='closed' ? (r.closure_type===undefined || ['seasonal','temporary','permanent'].includes(r.closure_type)) && (r.closure_effective_date===undefined || day(r.closure_effective_date)) : r.closure_type===undefined && r.closure_effective_date===undefined,'review closure');
+    }
+    return data;
+  }
+  // A review describes dump service only. Other services at the same place keep their own record.
+  const attachReview = (item, data) => {const review=item.categories.includes('dump')&&data&&Object.hasOwn(data.records,item.id)?data.records[item.id]:null;return review?{...item,name:item.name||review.name||'',review}:item;};
+  const dumpClosed = item => item?.review?.status==='closed';
+  function reviewStatus(item) {
+    const r=item?.review;if(!r)return '';
+    if(r.status==='closed')return r.closure_type==='seasonal'?t('Dump station closed for the season'):r.closure_type==='temporary'?t('Dump station temporarily closed'):r.closure_type==='permanent'?t('Dump station permanently closed'):t('Dump station marked not available. See the note');
+    return r.access==='public'?t('Dump station open to the public. Conditions may apply'):r.access==='campers_only'?t('Dump station for registered campers only'):r.access==='restricted'?t('Dump station needs permission or has restrictions'):t('Who may use this dump station is not confirmed');
+  }
+  function reviewDetail(item) {
+    const r=item?.review;if(!r)return '';
+    const parts=[t('Boondock or Bust review, {date}',{date:r.reviewed})];
+    if(r.price)parts.push(t('Price: {0}',{0:r.price}));
+    if(r.hours)parts.push(t('Season and hours: {0}',{0:r.hours}));
+    if(r.notes)parts.push(r.notes);
+    return parts.join(' · ');
+  }
+  function reviewElement(item, doc) {
+    const r=item?.review;if(!r)return null;
+    const box=doc.createElement('div'),status=doc.createElement('strong'),detail=doc.createElement('p'),links=doc.createElement('p');
+    box.className='kt-svc-review'+(dumpClosed(item)?' kt-svc-review-closed':'');status.textContent=reviewStatus(item);detail.textContent=reviewDetail(item);
+    const link=(label,href)=>{const a=doc.createElement('a');a.href=href;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';return a;};
+    links.append(link(t('Boondock or Bust dump station finder'),'https://boondockorbust.com/rv-water-dump-station-finder/'));
+    if(r.source_url)links.append(' · ',link(t('Source checked'),r.source_url));
+    box.append(status,detail,links);return box;
+  }
   function matches(item, selected=KEYS, includeRestricted=false) {
     return !!item && Array.isArray(item.categories) && item.categories.some(k=>(selected||KEYS).includes(k)) && (includeRestricted || !['no','private'].includes(String(item.tags?.access||'').trim().toLowerCase()));
   }
-  function describe(item,manifest) {
+  function describe(item,manifest) {const review=item.review?`${reviewStatus(item)} · ${reviewDetail(item)} · `:'';return review+describeSource(item,manifest);}
+  // What the OpenStreetMap record itself says, without the review.
+  function describeSource(item,manifest) {
     const tags=item.tags||{},source=manifest?.coverage?.find(c=>c.region===item.source_region),stamp=item.retrieved_at || source?.retrieved_at;
     const parts=[item.categories.map(k=>categories[k]?.label||k).join(', ')];
     if(tags.access)parts.push(t("Access reported: {0}{1}", {"0":(tags.access),"1":(['customers','permit'].includes(tags.access)?' (conditional)':'')}));
@@ -135,7 +179,7 @@
   }
   function createClient(env=root) {
     const scope=new URL('./',env.location?.href||'https://kamptrail.invalid/'),base=new URL('data/services/',scope),cacheName=`kamptrail:${scope.href}:services-v2`;
-    const memory=new Map();let memoryBytes=0,active=0,queue=[],current=null,manifestTask=null,manifestEpoch=0,cacheWrites=Promise.resolve(),lastStatus=null,selectedCategories=null;
+    const memory=new Map();let memoryBytes=0,active=0,queue=[],current=null,manifestTask=null,manifestEpoch=0,reviews=null,reviewTask=null,cacheWrites=Promise.resolve(),lastStatus=null,selectedCategories=null;
     const abort=()=>Object.assign(new Error('Service request cancelled'),{name:'AbortError'});
     const ensure=signal=>{if(signal?.aborted)throw abort();};
     const emit=(name,detail)=>{if(env.dispatchEvent&&typeof env.CustomEvent==='function')env.dispatchEvent(new env.CustomEvent(name,{detail}));};
@@ -152,21 +196,25 @@
     function remember(key,data,size,text){if(memory.has(key)){memoryBytes-=memory.get(key).size;memory.delete(key);}memory.set(key,{data,size,text});memoryBytes+=size;while(memory.size>LIMIT.cacheShards||memoryBytes>LIMIT.cacheBytes){const [old,value]=memory.entries().next().value;memory.delete(old);memoryBytes-=value.size;}}
     async function manifest(force=false){if(current&&!force&&Date.now()-current.at<300000)return {...current,offline:(env.KampTrailNet?env.KampTrailNet.offline():env.navigator?.onLine===false)||current.offline};if(manifestTask&&!force)return manifestTask;const epoch=++manifestEpoch,url=new URL('index.json',base).href;
       const task=(async()=>{let result;try{const text=await fetchText(url,LIMIT.manifest);const value=validateManifest(JSON.parse(text));const sha=await digest(text);if(epoch===manifestEpoch)await save(url,text,sha,false);result={manifest:value,offline:false,at:Date.now()};}catch(error){const saved=await cached(url);if(!saved||bytes(saved.text)>LIMIT.manifest||!hash(saved.hash)||await digest(saved.text)!==saved.hash)throw new Error(t("Service coverage unavailable. Unsaved areas are unknown; reconnect and retry."));const value=validateManifest(JSON.parse(saved.text));result={manifest:value,offline:true,at:Date.now()};}if(epoch===manifestEpoch)current=result;return result;})();manifestTask=task;try{return await task;}finally{if(manifestTask===task)manifestTask=null;}}
+    // Reviews are extra evidence. If they cannot load, stations still show and the status line says reviews are missing.
+    async function loadReviews(force=false){if(reviews&&!force&&Date.now()-reviews.at<300000)return reviews;if(reviewTask)return reviewTask;const url=new URL(REVIEW_FILE,base).href;
+      const task=(async()=>{let result={data:null,at:Date.now()};try{const text=await fetchText(url,REVIEW_LIMIT),data=validateReviews(JSON.parse(text));await save(url,text,await digest(text),false);result.data=data;}catch{try{const saved=await cached(url);if(saved&&bytes(saved.text)<=REVIEW_LIMIT&&hash(saved.hash)&&await digest(saved.text)===saved.hash)result.data=validateReviews(JSON.parse(saved.text));}catch{}}reviews=result.data?result:null;return result;})();
+      reviewTask=task;try{return await task;}finally{if(reviewTask===task)reviewTask=null;}}
     async function shard(s,m,offline,signal){ensure(signal);const url=new URL(s.url,base).href,key=`${m.snapshot_id}:${s.id}:${s.sha256}`;if(memory.has(key)){const v=memory.get(key);check(v.size===s.bytes,'cached shard size');validateShard(v.data,s,m);remember(key,v.data,v.size,v.text);await save(url,v.text,s.sha256,true);return v.data;}
       const read=async text=>{if(bytes(text)!==s.bytes||await digest(text)!==s.sha256)throw new Error('Service shard integrity mismatch');return validateShard(JSON.parse(text),s,m);};
       const saved=await cached(url);if(saved){try{const data=await read(saved.text);ensure(signal);remember(key,data,s.bytes,saved.text);await save(url,saved.text,s.sha256,true);return data;}catch(error){if(error.name==='AbortError')throw error;}}
       if(offline)throw new Error(t("Area is not saved offline"));const text=await fetchText(url,LIMIT.shard,signal),data=await read(text);ensure(signal);remember(key,data,s.bytes,text);await save(url,text,s.sha256,true);return data;
     }
-    function status(result){const prefix=result.offline?t('Saved dated evidence (offline/fallback). '):'';result.message=t('{prefix}{result}Coverage: {coverage}. Source coverage is incomplete; unloaded and uncovered areas are unknown. Hours, RV access and overnight permission are not verified.',{prefix,result:result.partial?t('Partial results: {count} areas missing or outside the loading budget; missing areas are unknown. ',{count:result.missing.length}):result.items.length?t('Results in loaded source coverage. '):t('None in the loaded source coverage. '),coverage:coverageSummary(result.coverage)});lastStatus=result;return result;}
+    function status(result){const prefix=result.offline?t('Saved dated evidence (offline/fallback). '):'';result.message=t('{prefix}{result}Coverage: {coverage}. Source coverage is incomplete; unloaded and uncovered areas are unknown. Hours, RV access and overnight permission are not verified.',{prefix,result:result.partial?t('Partial results: {count} areas missing or outside the loading budget; missing areas are unknown. ',{count:result.missing.length}):result.items.length?t('Results in loaded source coverage. '):t('None in the loaded source coverage. '),coverage:coverageSummary(result.coverage)})+(result.reviewsMissing?' '+t('Reviewed dump station closures could not load, so a closed station may not be marked.'):'');lastStatus=result;return result;}
     async function load(select,accept,options={}){const {signal,force=false,onProgress}=options;ensure(signal);const selected=options.categories===undefined?getCategories():KEYS.filter(k=>options.categories.includes(k));if(!selected.length)return {items:[],partial:false,offline:(env.KampTrailNet?env.KampTrailNet.offline():env.navigator?.onLine===false),missing:[],coverage:[],message:t('No service categories selected.'),manifest:current?.manifest||null};const record=await waitFor(manifest(force),signal);ensure(signal);const m=record.manifest,candidates=m.shards.filter(s=>select(s.bbox)&&selected.some(k=>(s.counts[k]||0)>0));const maxShards=Number.isFinite(options.maxShards)?Math.max(0,Math.min(128,Math.floor(options.maxShards))):16,maxBytes=Number.isFinite(options.maxBytes)?Math.max(0,Math.min(LIMIT.cacheBytes,options.maxBytes)):8*1024*1024;let total=0;const chosen=[],missing=[];for(const s of candidates){if(chosen.length>=maxShards||total+s.bytes>maxBytes){missing.push(s.id);continue;}chosen.push(s);total+=s.bytes;}const items=[],ids=new Set();let next=0,done=0;
       async function worker(){while(next<chosen.length){ensure(signal);const s=chosen[next++];try{const data=await shard(s,m,record.offline,signal);ensure(signal);for(const item of data.items)if(!ids.has(item.id)&&matches(item,selected,options.includeRestricted===true)&&accept(item.coordinates)){ids.add(item.id);items.push(item);}}catch(error){if(signal?.aborted)throw abort();missing.push(s.id);}done++;onProgress?.({loaded:done,total:chosen.length,missing:missing.length});}}
-      await Promise.all([worker(),worker()]);ensure(signal);return status({items,partial:missing.length>0,offline:record.offline,missing,coverage:m.coverage,manifest:m});
+      await Promise.all([worker(),worker()]);ensure(signal);let reviewsMissing=false;if(items.some(i=>i.categories.includes('dump'))){const {data}=await waitFor(loadReviews(force),signal);ensure(signal);reviewsMissing=!data;if(data)items.forEach((item,i)=>{items[i]=attachReview(item,data);});}return status({items,reviewsMissing,partial:missing.length>0,offline:record.offline,missing,coverage:m.coverage,manifest:m});
     }
     function loadBounds(bounds,options={}){const b=normalizeBounds(bounds);return load(s=>intersects(b,s),p=>inside(p,b),options);}
     function loadRoute(points,miles,options={}){check(Array.isArray(points)&&points.length>0&&points.length<=150000&&points.every(coord)&&Number.isFinite(miles)&&miles>=0&&miles<=100,'route');const index=routeIndex(points,miles);return load(s=>index.select(s),p=>index.accept(p),{maxShards:128,maxBytes:12*1024*1024,...options});}
-    return {version:VERSION,categories,categoryDefinitions:categories,getCategories,setCategories,matches,feature,describe,distance,distanceToRoute,radiusBounds,loadBounds,loadRoute,retry:()=>{current=null;},getStatus:()=>lastStatus,clearMemory:()=>{memory.clear();memoryBytes=0;current=null;},_cacheSettled:()=>cacheWrites};
+    return {version:VERSION,categories,categoryDefinitions:categories,getCategories,setCategories,matches,feature,describe,describeSource,dumpClosed,reviewStatus,reviewElement,distance,distanceToRoute,radiusBounds,loadBounds,loadRoute,retry:()=>{current=null;reviews=null;},getStatus:()=>lastStatus,clearMemory:()=>{memory.clear();memoryBytes=0;current=null;reviews=null;},_cacheSettled:()=>cacheWrites};
   }
-  const exported={version:VERSION,categories,createClient,validateManifest,validateItem,validateShard,matches,feature,describe,distance,distanceToRoute,radiusBounds,normalizeBounds,intersects};
+  const exported={version:VERSION,categories,createClient,validateManifest,validateItem,validateShard,validateReviews,REVIEW_LIMIT,attachReview,dumpClosed,reviewStatus,reviewDetail,reviewElement,matches,feature,describe,describeSource,distance,distanceToRoute,radiusBounds,normalizeBounds,intersects};
   if(typeof module==='object'&&module.exports)module.exports=exported;
   if(root?.document)root.KampTrailServices=createClient(root);
 })(typeof window==='object'?window:globalThis);

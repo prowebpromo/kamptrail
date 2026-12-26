@@ -835,7 +835,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.67.0',
+    version:'2.68.0',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
@@ -1031,7 +1031,9 @@
     },
     nearestServices(items,lat,lng,selected=KampTrailServices.getCategories()){
       const best={};
-      for(const item of items){if(!KampTrailServices.matches(item,selected))continue;const miles=KampTrailServices.distance([lng,lat],item.coordinates);if(miles>30)continue;for(const key of item.categories)if(selected.includes(key)&&(!best[key]||miles<best[key].miles))best[key]={item,miles};}
+      for(const item of items){if(!KampTrailServices.matches(item,selected))continue;const miles=KampTrailServices.distance([lng,lat],item.coordinates);if(miles>30)continue;for(const key of item.categories){if(!selected.includes(key))continue;
+        // A dump station reviewed as closed is offered only when no other one is in range.
+        const closed=key==='dump'&&!!KampTrailServices.dumpClosed?.(item),old=best[key];if(!old||(closed===old.closed?miles<old.miles:old.closed))best[key]={item,miles,closed};}}
       return best;
     },
     renderNearbyServices(box,lat,lng,force=false){
@@ -1046,14 +1048,14 @@
         for(const key of selected){
           const label=KampTrailServices.categories[key].label,li=document.createElement('li'),match=best[key];
           if(!match){li.textContent=`${label}: ${result.partial?t("unknown in missing areas; none in loaded coverage"):t("none in loaded source coverage")}`;list.append(li);continue;}
-          const {item,miles}=match,[lng,lat]=item.coordinates;li.dataset.serviceId=item.id;
+          const {item,miles}=match,[lng,lat]=item.coordinates;li.dataset.serviceId=item.id;const review=key==='dump'?KampTrailServices.reviewElement?.(item,document):null;
           const title=document.createElement('strong');title.textContent=t("{0}: {1}, about {2} mi ", {"0":(label),"1":(item.name||label),"2":(miles<10?miles.toFixed(1):Math.round(miles))});
-          const evidence=document.createElement('p');evidence.className='kt-fine';evidence.textContent=KampTrailServices.describe(item,result.manifest);
+          const evidence=document.createElement('p');evidence.className='kt-fine';evidence.textContent=(review?KampTrailServices.describeSource:KampTrailServices.describe)(item,result.manifest);
           const directions=document.createElement('a');directions.href=`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;directions.target='_blank';directions.rel='noopener noreferrer';directions.textContent=t("Directions");
           const osm=document.createElement('a');osm.href=`https://www.openstreetmap.org/${item.osm_type}/${item.osm_id}`;osm.target='_blank';osm.rel='noopener noreferrer';osm.textContent=t("View on OSM");
           const save=document.createElement('button');save.type='button';save.textContent=t("Save service stop");save.onclick=()=>window.KampTrailTrip?.addStop(item.id,KampTrailServices.feature(item,result.manifest));
           const permission=document.createElement('button');permission.type='button';permission.textContent=t("Overnight permission");permission.onclick=()=>window.KampTrailPermissions?.open({kind:'service',id:item.id,name:item.name,coordinates:item.coordinates});
-          li.append(title,evidence,directions,' · ',osm,' ',save,' ',permission);list.append(li);
+          li.append(title,...(review?[review]:[]),evidence,directions,' · ',osm,' ',save,' ',permission);list.append(li);
         }
         const note=document.createElement('p');note.className='kt-fine';note.textContent=result.message;
         const attribution=document.createElement('a');attribution.href='https://www.openstreetmap.org/copyright';attribution.textContent=t("Derived from OpenStreetMap contributors (ODbL)");attribution.target='_blank';attribution.rel='noopener noreferrer';

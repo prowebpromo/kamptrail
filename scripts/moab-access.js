@@ -79,7 +79,7 @@ function annotate(el,p) {
   el.append(node);
 }
 
-const api={version:'2.67.0',review,catalog,compare,listing,caution,annotate};
+const api={version:'2.68.0',review,catalog,compare,listing,caution,annotate};
 if(typeof module!=='undefined' && module.exports) module.exports=api;
 else window.KampTrailMoab=api;
 })();

@@ -270,6 +270,19 @@ jobs:
       - name: Report national staging or promotion failure without changing service data
         if: ${{ github.event_name == 'schedule' && steps.service-promotion.outcome != 'success' }}
         run: echo 'National services failed staging or promotion; exact last-good service sources, assets and freshness retained. Campsite refreshes are counted separately. No national coverage claim added.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Refresh reviewed dump station closures and access (Boondock or Bust)
+        # Runs after service promotion, because a review attaches only to an exact station in the current snapshot.
+        # Public feed, no key, read only. A failed fetch, a bad feed or a sharp drop keeps the saved file.
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -uo pipefail
+          if node scripts/build-dump-reviews.js; then
+            node scripts/record_health.js record dump_reviews US fresh
+          else
+            echo 'Dump station review refresh failed; saved reviews kept.' >> "$GITHUB_STEP_SUMMARY"
+            node scripts/record_health.js record dump_reviews US failed
+          fi
       - name: Refresh the official TxDOT rest-area pilot
         # Coordinates and duration context stay separate from overnight permission.
         continue-on-error: true

@@ -33,7 +33,7 @@ Release gate
 - No rollback or restart without evidence that requires it.
 
 Data and evidence policy
-- Evidence from a different OSM element never classifies a listing. Agency or Recreation.gov evidence about the listing's own record may, with attribution.
+- Evidence from a different OSM element never classifies a listing. Agency or Recreation.gov evidence about the listing's own record may, with attribution. Owner exception, December 26, 2026: a Boondock or Bust dump station review may attach to an OSM dump station node at the exact same source point, under the limits in `docs/RELEASE_2.68.0.md`.
 - Absorbed elements' values (fee, access, amenities, rig keys, tourism) stay as attributed member evidence. They are never assigned to the retained listing.
 - Borrowed restrictive access stays a held exclusion until reviewed. Never newly publish a record because borrowed evidence was removed.
 - A name match within 300 m is candidate-matching evidence only. It never classifies or publishes another record.
