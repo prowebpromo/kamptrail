@@ -22,7 +22,7 @@ const FINDER = 'https://boondockorbust.com/rv-water-dump-station-finder/';
 const EDITORIAL = 'Boondock or Bust editorial review';
 const MAX_FEED = 32 * 1024 * 1024, MIN_FEED_RECORDS = 5000, KEEP_SHARE = 0.8;
 // Finder placeholders mean "nothing recorded". They are not evidence.
-const PLACEHOLDERS = [/^Price not reported\.?$/i, /^Source fee field: .*Confirm current price\.?$/i, /^Hours and seasonal access not reported\.?$/i, /^Hours not verified\.?$/i, /^Source-listed dump station\. Water service and visitor eligibility are not established by this record\.?$/i];
+const PLACEHOLDERS = [/^Price not (?:reported|verified)\.?$/i, /^Source fee field: .*Confirm current price\.?$/i, /^Hours and seasonal access not reported\.?$/i, /^Hours not verified\.?$/i, /^Source-listed dump station\. Water service and visitor eligibility are not established by this record\.?$/i];
 const invariant = (ok, message) => { if (!ok) throw new Error(message); };
 const clean = (value, max) => {
   const text = String(value ?? '').replace(/[\u0000-\u001f\u007f\s]+/g, ' ').trim();
