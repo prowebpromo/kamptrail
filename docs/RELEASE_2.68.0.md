@@ -25,7 +25,7 @@ A review attaches only in one of two ways. Name and nearness are never used.
 
 `source_point` exists because the finder's provider, WhimTrav, replaces most OSM node ids with its own code. Its raw public file does not carry the OSM id either, and no common hash of the id, name or point reproduces the code, so the id cannot be proved directly. 78 reviewed records had no match and are left out. None conflicted.
 
-**Owner decision pending.** Codex reviewed 354d1af and ruled that `source_point` is not a verified exact identity under the standing rule. It needs an explicit owner exception, or removal, which leaves 214 reviews. Evidence for that decision, measured December 26, 2026:
+**Owner exception, approved by Chuck on December 26, 2026.** KampTrail may use the reviews matched by exact OpenStreetMap point. Codex had ruled that `source_point` is not a verified exact identity under the standing rule, so it needed this decision. The exception covers dump station reviews from Boondock or Bust only, under the limits in the table. It does not extend to any other source or layer. Evidence behind the decision, measured the same day:
 - All 555 are OSM nodes. The largest gap between the two points is about 7 cm, which is rounding.
 - Nothing else served or listed sits on any of the 555 points.
 - 192 can be checked against another fact: the fee, access, operator or name in the provider's raw row equals the OSM tag. None disagree. The other 363 carry no such fact in either source.
