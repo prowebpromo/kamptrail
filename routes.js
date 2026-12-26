@@ -110,7 +110,7 @@
     function stale(){rows=[];list.replaceChildren();more.hidden=true;retry.hidden=true;status.textContent=t("Your stops changed. Calculate the new route before using these results.");}
     function renderMore(){if(!validContext()){stale();return;}for(const match of rows.slice(shown,shown+PAGE)){
       const {item,feature}=match,card=el('article',null,'kt-route-result kt-service-route-result'),note=el('p',null,'kt-fine'),actions=el('div',null,'kt-community-actions');note.setAttribute('role','status');
-      card.append(el('h3',item.name),el('p',t("{0} · about {1} mi from route · leg {2}", {"0":(item.categories.map(id=>api.categories[id]?.label||id).join(' · ')),"1":(match.distance.toFixed(1)),"2":(match.leg+1)})),el('p',api.describe(item,lastResult?.manifest),'kt-fine kt-service-evidence'));
+      card.append(el('h3',item.name),el('p',t("{0} · about {1} mi from route · leg {2}", {"0":(item.categories.map(id=>api.categories[id]?.label||id).join(' · ')),"1":(match.distance.toFixed(1)),"2":(match.leg+1)})),...[api.reviewElement?.(item,document)].filter(Boolean),el('p',(item.review?api.describeSource:api.describe)(item,lastResult?.manifest),'kt-fine kt-service-evidence'));
       const access=item.tags?.access;if(access)card.append(el('p',t("Reported access: {0}{1}", {"0":(access),"1":(['private','no'].includes(access)?t(". Permission may be prohibited; do not assume access."):t(". Confirm any restrictions with the operator."))}),'kt-fine'));
       if(item.tags?.['access:conditional'])card.append(el('p',t("Access conditions: ")+item.tags['access:conditional'],'kt-fine'));
       for(const [key,label]of [['opening_hours',t("Reported hours")],['fee',t("Reported fee")],['charge',t("Reported charge")]])if(item.tags?.[key])card.append(el('p',t("{0}: {1}. Confirm current details.", {"0":(label),"1":(item.tags[key])}),'kt-fine'));
@@ -279,5 +279,5 @@
     for(const r of results){const f=(destinations||[]).find(x=>x?.properties?.id===r.id);const d=f&&global.DataQuality.destination(f.properties,f.geometry?.coordinates);if(d&&!d.routable)Object.assign(r,{status:'withheld',state:d.state,reason:d.reason,duration:null,distance:null});delete r._d;}
     return{id:calcId,direction,results,provider:provider(),settings};
   }
-  global.KampTrailRoutes={version:'2.67.0',driveTimes,driveSettings,provider,calculate,open,validRoute,indexFeature,find,serviceOrder,corridor,simplify,segmentDistance,miles,key,MAX_STOPS};
+  global.KampTrailRoutes={version:'2.68.0',driveTimes,driveSettings,provider,calculate,open,validRoute,indexFeature,find,serviceOrder,corridor,simplify,segmentDistance,miles,key,MAX_STOPS};
 })(typeof window!=='undefined'?window:globalThis);

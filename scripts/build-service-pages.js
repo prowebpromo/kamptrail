@@ -11,6 +11,8 @@ const base = require('./build-state-pages.js');
 
 const {bobGuide, esc, fmt, longDate, head, foot, breadcrumb, loadBoundaries, assignState, nearestPlace, readJson, root, SITE} = base.helpers;
 const {STATES, slugOf} = base;
+const {validateReviews} = require('../services.js');
+const FINDER = 'https://boondockorbust.com/rv-water-dump-station-finder/';
 const MIN_ITEMS = 15;
 const MIN_NAMED = 8;
 
@@ -48,14 +50,23 @@ function cityText(n) {
   return n.miles < 1 ? `In or next to ${n.name}, ${n.state}` : `${n.name}, ${n.state} (${fmt(n.miles)} mi)`;
 }
 
+// Reviewed facts for the exact station, in plain words. An unreviewed row says so and claims nothing.
+function reviewText(r) {
+  if (!r) return 'Not reviewed';
+  const closed = {seasonal: 'Closed for the season', temporary: 'Temporarily closed', permanent: 'Permanently closed'};
+  const open = {public: 'Public access', campers_only: 'Registered campers only', restricted: 'Permission or restrictions', unknown: 'Access not confirmed'};
+  return `${r.status === 'closed' ? closed[r.closure_type] || 'Marked not available' : open[r.access]}, ${longDate(r.reviewed)}`;
+}
+
 function table(kind, items, caption) {
+  const reviewed = kind === KINDS.dump;
   const body = items.map(s => {
-    const name = s.name ? esc(s.name) : kind.unnamed;
+    const name = s.name || s.review?.name ? esc(s.name || s.review.name) : kind.unnamed;
     const link = `/#spot=${s.lat.toFixed(5)},${s.lng.toFixed(5)}`;
-    return `<tr><th scope="row">${name}</th><td>${esc(cityText(s.near))}</td><td>${s.lat.toFixed(4)}, ${s.lng.toFixed(4)}</td><td><a href="${link}">Open on map</a></td></tr>`;
+    return `<tr><th scope="row">${name}</th><td>${esc(cityText(s.near))}</td><td>${s.lat.toFixed(4)}, ${s.lng.toFixed(4)}</td>${reviewed ? `<td>${esc(reviewText(s.review))}</td>` : ''}<td><a href="${link}">Open on map</a></td></tr>`;
   }).join('\n');
   return `<div class="kt-table-wrap"><table class="kt-listings"><caption>${esc(caption)}</caption>
-<thead><tr><th scope="col">Name</th><th scope="col">Nearest city of 5,000+</th><th scope="col">Coordinates</th><th scope="col">Map</th></tr></thead>
+<thead><tr><th scope="col">Name</th><th scope="col">Nearest city of 5,000+</th><th scope="col">Coordinates</th>${reviewed ? '<th scope="col">Review</th>' : ''}<th scope="col">Map</th></tr></thead>
 <tbody>
 ${body}
 </tbody></table></div>`;
@@ -73,6 +84,14 @@ function methodBlock(kind, place, src, count) {
 <p><strong>Method.</strong> KampTrail compiled this list from OpenStreetMap contributors through a Geofabrik extract of ${esc(place)}, using ${dateText}. KampTrail counted every item the source tags as a ${kind.singular}. That gave ${fmt(count)} ${kind.plural} in ${esc(place)}. Each item was assigned to a state by its coordinates against Census Bureau state boundaries.</p>
 <p><strong>Not verified.</strong> KampTrail has not checked ${NOT_VERIFIED}${kind === KINDS.water ? ', or whether the water is drinkable' : ''}. Nobody from KampTrail visited each site. The map point is a representative location and may not be the entrance.</p>
 ${credits()}
+`;
+}
+
+function reviewBlock(items) {
+  const done = items.filter(s => s.review), closed = done.filter(s => s.review.status === 'closed').length;
+  if (!done.length) return '';
+  return `<h2 id="reviews">Reviewed stations</h2>
+<p><a href="${FINDER}">Boondock or Bust</a>, a site by the maker of KampTrail, has reviewed ${fmt(done.length)} of these ${fmt(items.length)} stations against operator and agency sources. ${closed ? `It marks ${fmt(closed)} closed, out of season or withdrawn on the review date shown.` : 'It marks none of them closed.'} A review is not a live status. Check with the operator before you drive.</p>
 `;
 }
 
@@ -113,10 +132,10 @@ function statePage(kind, other, name, items, src, otherExists, freeExists, versi
 <h1>${esc(kind.heading)} in ${esc(name)}</h1>
 <p class="kt-summary"><strong>KampTrail’s ${esc(name)} data lists ${fmt(n)} ${kind.plural} from OpenStreetMap, compiled ${esc(dateText)}.</strong> Confirm hours, fees and RV access with the operator.</p>
 <p class="kt-asof">Data as of ${esc(dateText)}. Sorted by nearest city of 5,000 or more people.</p>
-<nav aria-label="On this page" class="resource-jump"><a href="#list">List (${fmt(n)})</a><a href="#before-you-go">Before you go</a><a href="#method">Method</a></nav>
+<nav aria-label="On this page" class="resource-jump"><a href="#list">List (${fmt(n)})</a>${kind === KINDS.dump && items.some(s => s.review) ? '<a href="#reviews">Reviewed stations</a>' : ''}<a href="#before-you-go">Before you go</a><a href="#method">Method</a></nav>
 <h2 id="list">${esc(kind.heading)} in ${esc(name)}</h2>
 ${table(kind, items, `${kind.heading} in ${name}, ${fmt(n)} locations`)}
-${beforeYouGo(kind)}${methodBlock(kind, name, src, n)}`;
+${kind === KINDS.dump ? reviewBlock(items) : ''}${beforeYouGo(kind)}${methodBlock(kind, name, src, n)}`;
   const links = [];
   if (otherExists) links.push(`<a href="/${other.dir}/${slug}.html">${esc(other.heading)} in ${esc(name)}</a>`);
   if (freeExists) links.push(`<a href="/free-camping/${slug}.html">Free camping in ${esc(name)}</a>`);
@@ -170,16 +189,17 @@ function build(options = {}) {
   const version = readJson('package.json').version;
   const services = readJson('data/services/services.json');
   const index = readJson('data/services/index.json');
+  const reviews = validateReviews(options.reviews || readJson('data/services/dump-reviews.json')).records;
   const bounds = loadBoundaries();
   const per = {dump: {}, water: {}};
   const dropped = {dump: 0, water: 0};
   let ignored = 0;
-  for (const [lng, lat, code, name] of services.items) {
+  for (const [lng, lat, code, name, extra] of services.items) {
     const key = code === 'd' ? 'dump' : code === 'w' ? 'water' : null;
     if (!key) { ignored++; continue; }
     const st = assignState({lat, lng, states: []}, bounds);
     if (!st) { dropped[key]++; continue; }
-    (per[key][st] ||= []).push({lat, lng, name: String(name || '').trim()});
+    (per[key][st] ||= []).push({lat, lng, name: String(name || '').trim(), review: key === 'dump' && extra?.t ? reviews[`osm:${extra.t}:${extra.o}`] || null : null});
   }
   const stateCodes = Object.keys(STATES).sort((a, b) => STATES[a].localeCompare(STATES[b]));
   const qualifying = {dump: new Set(), water: new Set()}, skipped = {dump: [], water: []};

@@ -185,7 +185,7 @@ function compare(camps,hikes,day,date) {
   }));
   return {cells,batches:camps.map((c,i)=>({campground:c.id,arrivals:cells[i].some(x=>x.arrivalId)?['zion:visitor']:[]}))};
 }
-const api={version:'2.67.0',dimensions,approach,seasonal,review,catalog,listing,caution,annotate,compare};
+const api={version:'2.68.0',dimensions,approach,seasonal,review,catalog,listing,caution,annotate,compare};
 if (typeof module!=='undefined' && module.exports) module.exports=api;
 else window.KampTrailZion=api;
 })();

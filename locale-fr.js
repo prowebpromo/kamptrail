@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.67.0', messages:{
+  global.KampTrailI18nFr = {version:'2.68.0', messages:{
   "{state}, {miles} mi from {city}": "{state}, à {miles} mi de {city}",
   "{state}, {miles} mi from {city}, {cityState}": "{state}, à {miles} mi de {city}, {cityState}",
   "{miles} mi from {city}, {cityState}": "à {miles} mi de {city}, {cityState}",
@@ -13,6 +13,22 @@
   "Saved on this device. Each saved stop shows as a heart on the map. Confirm current access before traveling.": "Enregistré sur cet appareil. Chaque arrêt enregistré apparaît sous forme de cœur sur la carte. Confirmez l’accès actuel avant de partir.",
   "No saved stops yet. Save a campsite from its listing or map popup, save a trailhead from its TH marker, long-press the map to save any spot, or import a GPX file.": "Aucun arrêt enregistré pour le moment. Enregistrez un site de camping depuis sa fiche ou la fenêtre de la carte, enregistrez un départ de sentier depuis son repère TH, appuyez longuement sur la carte pour enregistrer un endroit, ou importez un fichier GPX.",
   "Showing {shown} of {total} campsite names.": "{shown} noms de campings affichés sur {total}.",
+  "Dump station closed for the season": "Station de vidange fermée pour la saison",
+  "Dump station temporarily closed": "Station de vidange temporairement fermée",
+  "Dump station permanently closed": "Station de vidange définitivement fermée",
+  "Dump station marked not available. See the note": "Station de vidange signalée comme non disponible. Consultez la note",
+  "Dump station open to the public. Conditions may apply": "Station de vidange ouverte au public. Des conditions peuvent s’appliquer",
+  "Dump station for registered campers only": "Station de vidange réservée aux campeurs enregistrés",
+  "Dump station needs permission or has restrictions": "Station de vidange soumise à autorisation ou à des restrictions",
+  "Who may use this dump station is not confirmed": "Les conditions d’accès à cette station de vidange ne sont pas confirmées",
+  "Boondock or Bust review, {date}": "Vérification de Boondock or Bust, {date}",
+  "Price: {0}": "Prix : {0}",
+  "Season and hours: {0}": "Saison et horaires : {0}",
+  "Boondock or Bust dump station finder": "Recherche de stations de vidange de Boondock or Bust",
+  "Source checked": "Source consultée",
+  "Reviewed dump station closures could not load, so a closed station may not be marked.": "Les fermetures vérifiées des stations de vidange n’ont pas pu être chargées ; une station fermée peut ne pas être signalée.",
+  "Reviewed dump stations show closures and who may use them": "Les stations de vidange vérifiées indiquent les fermetures et les conditions d’accès",
+  "Where Boondock or Bust has reviewed a dump station, KampTrail now shows the result: closed for the season, campers only, open to the public or not confirmed, with the price, season, notes and review date where known. A closed station stays on the map in gray with a line through it. The nearby list picks an open station over a closed one. Most mapped stations are not reviewed yet and still show only what OpenStreetMap says. A review is not a live status. Check with the operator before you drive.": "Lorsque Boondock or Bust a vérifié une station de vidange, KampTrail affiche désormais le résultat : fermée pour la saison, réservée aux campeurs, ouverte au public ou non confirmée, avec le prix, la saison, les notes et la date de vérification si elles sont connues. Une station fermée reste sur la carte en gris avec un trait. La liste des services proches préfère une station ouverte à une station fermée. La plupart des stations de la carte n’ont pas encore été vérifiées et n’affichent que les données d’OpenStreetMap. Une vérification n’est pas un état en direct. Renseignez-vous auprès de l’exploitant avant de partir.",
   "Tell same-named campgrounds apart, see saved stops on the map, save trailheads": "Distinguez les campings du même nom, voyez vos arrêts enregistrés sur la carte, enregistrez des départs de sentier",
   "Campsite names in search now show the state and the straight-line miles to the nearest city of 5,000 or more people, so campgrounds that share a name can be told apart. Add a state to a name to narrow it, for example: South Fork Campground, WY. Each saved stop now shows as a heart on the map at every zoom. Select the heart to reopen the stop. A trailhead listed by the Forest Service or BLM can be saved as a stop from its TH marker in Trail-first discovery. A saved trailhead is a map point with the agency's name for it. Confirm parking, access and closures with the land manager.": "Les noms de campings dans la recherche indiquent désormais l’État et la distance à vol d’oiseau, en miles, jusqu’à la ville la plus proche de 5 000 habitants ou plus, pour distinguer les campings qui portent le même nom. Ajoutez un État au nom pour préciser, par exemple : South Fork Campground, WY. Chaque arrêt enregistré apparaît désormais sous forme de cœur sur la carte, à tous les niveaux de zoom. Sélectionnez le cœur pour rouvrir l’arrêt. Un départ de sentier répertorié par le Service des forêts ou le BLM peut être enregistré comme arrêt depuis son repère TH dans la recherche par sentier. Un départ de sentier enregistré est un point sur la carte portant le nom que lui donne l’organisme. Confirmez le stationnement, l’accès et les fermetures auprès du gestionnaire du site.",
   "Short name: only whole-word matches are listed. Type more of the campground name.": "Nom court : seules les correspondances de mots entiers sont affichées. Saisissez davantage du nom du camping.",
