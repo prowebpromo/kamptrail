@@ -1119,9 +1119,25 @@
    "last_outcomes": {
     "not_recorded": 1
    }
+  },
+  "dump_reviews": {
+   "scopes": {
+    "US": {
+     "last_attempt": "2026-12-26T15:22:15.975Z",
+     "last_success": "2026-12-26T15:22:15.975Z",
+     "outcome": "fresh"
+    }
+   },
+   "label": "Reviewed dump stations (Boondock or Bust)",
+   "oldest_success": "2026-12-26T15:22:15.975Z",
+   "newest_success": "2026-12-26T15:22:15.975Z",
+   "never_succeeded": 0,
+   "last_outcomes": {
+    "fresh": 1
+   }
   }
  },
- "generated": "2026-11-29T14:32:53.961Z",
+ "generated": "2026-12-26T15:22:15.978Z",
  "services_run": {
   "started": "2026-11-29T14:32:02.288Z",
   "counts": {

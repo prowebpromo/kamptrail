@@ -27,6 +27,7 @@ const SOURCES = {
   usfs_sites: {label: 'Forest Service site water and restroom statements', scope: 'national', files: () => ['data/campsites/usfs-site-amenities.json']},
   services_extracts: {label: 'Expanded service extracts (Geofabrik/OpenStreetMap)', scope: 'state', files: s => [`data/sources/services/${s}.json`]},
   rest_areas: {label: 'Official state rest-area locations', scope: 'state', files: s => [`data/rest-areas/${s}.json`]},
+  dump_reviews: {label: 'Reviewed dump stations (Boondock or Bust)', scope: 'national', files: () => ['data/services/dump-reviews.json']},
   services: {label: 'Legacy dump, water and LPG (OpenStreetMap)', scope: 'national', files: () => ['data/services/services.json']},
 };
 const OUTCOMES = ['fresh', 'failed', 'skipped'];
