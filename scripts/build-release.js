@@ -43,6 +43,10 @@ const files=['googled752656373e8ed52.html','consent-analytics.js','consent-contr
   const elevationRoot=path.join(root,'data','campsites','elevation');
   if(await fs.stat(elevationRoot).then(s=>s.isDirectory()).catch(()=>false))await fs.cp(elevationRoot,path.join(out,'data','campsites','elevation'),{recursive:true,filter:source=>{const rel=path.relative(elevationRoot,source).split(path.sep).join('/');return rel===''||rel==='index.json'||rel==='snapshots'||/^snapshots\/[a-f0-9]{24}(?:\/[A-Z]{2}\.json)?$/.test(rel);}});
   await fs.mkdir(path.join(out,'data','services'),{recursive:true});await fs.copyFile(path.join(root,'data','services','services.json'),path.join(out,'data','services','services.json'));
+  const reviewPath=path.join(root,'data','services','dump-reviews.json');
+  if(await fs.realpath(reviewPath)!==reviewPath)throw new Error('Dump station reviews must not follow symlinks');
+  const reviewRaw=await fs.readFile(reviewPath),Services=require('../services.js');if(reviewRaw.length>Services.REVIEW_LIMIT)throw new Error('Dump station reviews exceed release bound');
+  Services.validateReviews(JSON.parse(reviewRaw));await fs.writeFile(path.join(out,'data','services','dump-reviews.json'),reviewRaw);
   // Every region in the manifest ships only after it validates against its reviewed publisher.
   const restDir=path.join(root,'data','rest-areas'),restIndexPath=path.join(restDir,'index.json');
   if(await fs.realpath(restIndexPath)!==restIndexPath)throw new Error('Official rest-area release must not follow symlinks');
