@@ -27,6 +27,11 @@ test('an id with another element type, a shared point, a non-OSM point and two c
     finder('dump_cc',-111.2,40.2),                                                     // two stations on one point
     finder('dump_dd',-111.1,40.1,{original_source:'usace_recreation'})),items);
   assert.deepEqual(records,{});
+  const alone=(items,...more)=>B.build(feed(finder('dump_ee',-111.6,40.6),...more),items).records;
+  assert.equal(Object.keys(alone([station(20,[-111.6,40.6])])).length,1,'control: a lone node at the point matches');
+  assert.deepEqual(alone([station(20,[-111.6,40.6],{type:'way'})]),{},'a way centre is not a source point');
+  assert.deepEqual(alone([station(20,[-111.6,40.6]),station(21,[-111.6,40.6],{categories:['water']})]),{},'another served element on the point');
+  assert.deepEqual(alone([station(20,[-111.6,40.6])],finder('fed_1',-111.6,40.6,{original_source:'usace_recreation'})),{},'a finder record from another source on the point');
   const twice=B.build(feed(finder('osm_11',-111.5,40.5),{...finder('osm_11',-111,40),id:'wt-other',status:'closed'}),items);
   assert.deepEqual(twice.records,{});assert.equal(twice.counts.conflicting,2);
 });

@@ -165,13 +165,11 @@
       return box;
     };return control;
   }
-  async function loadServices(force=false, keepOpen=false) {
+  async function loadServices(force=false) {
     const sequence=++st.serviceSequence;st.serviceAbort?.abort();st.serviceAbort=new AbortController();
     if(!st.map||!st.services)return;
     const enabled=st.map.hasLayer(st.services);if(st.serviceControls)st.serviceControls.hidden=!enabled;
-    // Fitting a popup into view pans the map. After a pan, stations still in view keep their markers and only the
-    // difference is drawn, so the reload does not close the popup being read. Any other reload starts clean.
-    const pan=keepOpen&&enabled&&st.map.getZoom()>=10;if(!pan)st.services.clearLayers();
+    st.services.clearLayers();
     // Zoom, offline and error messages open a hidden panel; ordinary results leave the visitor's choice alone.
     const warn=id=>st.serviceControls?.ktLegendAuto?.(false,id);
     if(!enabled){warn('');return;}
@@ -181,17 +179,11 @@
       const result=await KampTrailServices.loadBounds({south:Math.max(-90,b.getSouth()),west:b.getWest(),north:Math.min(90,b.getNorth()),east:b.getEast()},{categories:KampTrailServices.getCategories(),includeRestricted:st.includeRestricted,signal:st.serviceAbort.signal,force,onProgress:p=>{if(sequence===st.serviceSequence)st.serviceStatus.textContent=t("Loading service areas {0}/{1}…", {"0":(p.loaded),"1":(p.total)});}});
       if(sequence!==st.serviceSequence)return;
       const selected=KampTrailServices.getCategories();
-      const shown=new Map(pan?st.services.getLayers().map(m=>[m.ktServiceKey,m]):[]),keyOf=item=>`${item.id}|${item.categories.find(k=>selected.includes(k))}|${item.review?.status||''}|${item.review?.reviewed||''}`;
-      const popup=pan&&st.map._popup?.isOpen?.()?[...shown.values()].find(m=>m.getPopup?.()===st.map._popup):null;
-      const keys=new Set(result.items.map(keyOf)),gone=[...shown].filter(([key,m])=>!keys.has(key)&&m!==popup).map(([,m])=>m);
-      if(gone.length)st.services.removeLayers?st.services.removeLayers(gone):gone.forEach(m=>st.services.removeLayer(m));
-      const markers=result.items.filter(item=>!shown.has(keyOf(item))&&item.id!==popup?.ktServiceId).map(item=>{const kind=item.categories.find(k=>selected.includes(k));const closed=kind==='dump'&&KampTrailServices.dumpClosed(item),name=item.name||KampTrailServices.categories[kind].label;const marker=L.marker([item.coordinates[1],item.coordinates[0]],{icon:serviceIcon(kind,closed),title:closed?`${name}: ${KampTrailServices.reviewStatus(item)}`:name,keyboard:true});marker.ktServiceId=item.id;marker.ktServiceKey=keyOf(item);const size=st.map.getSize();marker.bindPopup(()=>servicePopup(item,result.manifest),{maxWidth:Math.max(180,Math.min(300,size.x-70)),maxHeight:Math.max(160,size.y-120),autoPanPaddingTopLeft:[12,80],autoPanPaddingBottomRight:[12,28]});return marker;});
+      const markers=result.items.map(item=>{const kind=item.categories.find(k=>selected.includes(k));const closed=kind==='dump'&&KampTrailServices.dumpClosed(item),name=item.name||KampTrailServices.categories[kind].label;const marker=L.marker([item.coordinates[1],item.coordinates[0]],{icon:serviceIcon(kind,closed),title:closed?`${name}: ${KampTrailServices.reviewStatus(item)}`:name,keyboard:true});marker.ktServiceId=item.id;const size=st.map.getSize();marker.bindPopup(()=>servicePopup(item,result.manifest),{maxWidth:Math.max(180,Math.min(300,size.x-70)),maxHeight:Math.max(160,size.y-120),autoPanPaddingTopLeft:[12,80],autoPanPaddingBottomRight:[12,28]});return marker;});
       st.services.addLayers?st.services.addLayers(markers):markers.forEach(marker=>st.services.addLayer(marker));
-      // Clustering can lift a lone marker off the map while a neighbour joins it, which closes its popup. Put it back without panning again.
-      if(popup&&!popup.isPopupOpen()&&popup._map){const options=popup.getPopup().options,was=options.autoPan;options.autoPan=false;popup.openPopup();options.autoPan=was;}
       st.serviceStatus.textContent=result.message;warn(result.offline?'offline':'');
       return result;
-    }catch(error){if(sequence===st.serviceSequence&&error.name!=='AbortError'){st.services.clearLayers();st.serviceStatus.textContent=t("Service coverage unavailable. Missing areas are unknown. Reconnect and retry.");warn('error');}}
+    }catch(error){if(sequence===st.serviceSequence&&error.name!=='AbortError'){st.serviceStatus.textContent=t("Service coverage unavailable. Missing areas are unknown. Reconnect and retry.");warn('error');}}
   }
 
   // ---- Check this spot ----
@@ -261,8 +253,14 @@
     st.overlays = {'Public land (BLM, USFS, NPS)': land, [SERVICE_LAYER]: st.services, ...(restAreas?{'Official rest areas':restAreas}:{}), ...(clearances?{'Clearance candidates (OpenStreetMap)':clearances}:{}), 'USFS motor vehicle roads': roads, ...(trails?{[TRAILS_LAYER]:trails}:{}), ...(ohv?{[OHV_LAYER]:ohv}:{}), [TRAIL_AREAS_LAYER]:areas, ...environment, ...fireWeather};
     st.landLegend = legendControl();
     serviceControl().addTo(map);
-    let serviceTimer;
-    map.on('moveend',()=>{st.serviceAbort?.abort();++st.serviceSequence;clearTimeout(serviceTimer);serviceTimer=setTimeout(()=>loadServices(false,true),180);});
+    // Any redraw of the clustered layer can close a popup: clustering unfolds, and a lone marker can join a new cluster.
+    // So while a station is being read and is still in view, a pan waits. The layer catches up when the popup closes.
+    let serviceTimer,servicesWaiting=false;
+    const readingService=()=>{const popup=map._popup;if(!popup?.isOpen?.()||map.getZoom()<10||!map.hasLayer(st.services))return false;const marker=st.services.getLayers().find(m=>m.getPopup?.()===popup);return !!marker&&map.getBounds().contains(marker.getLatLng());};
+    const servicesMoved=()=>{clearTimeout(serviceTimer);if(readingService()){servicesWaiting=true;return;}servicesWaiting=false;st.serviceAbort?.abort();++st.serviceSequence;serviceTimer=setTimeout(()=>{if(readingService())servicesWaiting=true;else loadServices();},180);};
+    map.on('moveend',servicesMoved);
+    // Leaflet still reports a popup as open while it is closing, so look again just after.
+    map.on('popupclose',()=>setTimeout(()=>{if(servicesWaiting)servicesMoved();},0));
     // Losing or regaining the connection changes what the panel must say. An open popup is left alone until it closes.
     let connectionTimer,reconnected=false;
     const refreshServices=()=>{
