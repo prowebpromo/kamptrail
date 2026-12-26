@@ -11,11 +11,11 @@ const items=[dump(1,[-111.88,40.755]),dump(2,[-111.86,40.76],'Open park'),dump(3
 const reviews={version:1,source:{name:'Boondock or Bust',url:'https://boondockorbust.com/rv-water-dump-station-finder/',license:'ODbL-1.0',feed_revision:1},retrieved_at:'2026-01-02T00:00:00Z',count:2,records:{
  'osm:node:1':{match:'osm_id',finder_id:'wt-1',status:'closed',access:'public',reviewed:'2026-01-01',name:'Hill <img src=x onerror=alert(1)> Park',notes:'The county closes it for winter.',closure_type:'seasonal',source_url:'https://example.gov/hill'},
  'osm:node:2':{match:'osm_id',finder_id:'wt-2',status:'listed',access:'campers_only',reviewed:'2026-01-01',price:'$5.'}}};
-async function open(page,context,{mobile=false,missing=false}={}){
+async function open(page,context,{mobile=false,missing=false,stations=items}={}){
  if(mobile)await page.setViewportSize({width:390,height:844});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
- const raw=JSON.stringify({version:2,snapshot_id:snapshot,shard_id:'utah',items});
- const index={version:2,snapshot_id:snapshot,generated_at:stamp,source:{name:'OpenStreetMap contributors',license:'ODbL-1.0',copyright_url:'https://www.openstreetmap.org/copyright'},total:3,coverage:[{region:'UT',kind:'geofabrik',url:'https://download.geofabrik.de/north-america/us/utah-latest.osm.pbf',extract_timestamp:stamp,retrieved_at:stamp,sha256:'b'.repeat(64),license:'ODbL-1.0',categories:kinds,count:3}],shards:[{id:'utah',url:`snapshots/${snapshot}/utah.json`,bbox:[-112,40,-111,41],sha256:createHash('sha256').update(raw).digest('hex'),bytes:Buffer.byteLength(raw),count:3,counts:Object.fromEntries(kinds.map(k=>[k,k==='dump'?3:0]))}]};
+ const raw=JSON.stringify({version:2,snapshot_id:snapshot,shard_id:'utah',items:stations});
+ const index={version:2,snapshot_id:snapshot,generated_at:stamp,source:{name:'OpenStreetMap contributors',license:'ODbL-1.0',copyright_url:'https://www.openstreetmap.org/copyright'},total:stations.length,coverage:[{region:'UT',kind:'geofabrik',url:'https://download.geofabrik.de/north-america/us/utah-latest.osm.pbf',extract_timestamp:stamp,retrieved_at:stamp,sha256:'b'.repeat(64),license:'ODbL-1.0',categories:kinds,count:stations.length}],shards:[{id:'utah',url:`snapshots/${snapshot}/utah.json`,bbox:[-112,40,-111,41],sha256:createHash('sha256').update(raw).digest('hex'),bytes:Buffer.byteLength(raw),count:stations.length,counts:Object.fromEntries(kinds.map(k=>[k,k==='dump'?stations.length:0]))}]};
  await page.route('**/data/services/**',r=>{const u=r.request().url();if(u.endsWith('dump-reviews.json'))return missing?r.fulfill({status:404,body:''}):r.fulfill({contentType:'application/json',body:JSON.stringify(reviews)});return r.fulfill({contentType:'application/json',body:u.endsWith('index.json')?JSON.stringify(index):raw});});
  const camp={type:'Feature',geometry:{type:'Point',coordinates:[-111.88,40.75]},properties:{id:'camp:pilot',name:'Pilot campground',schema_version:3,type:'established',source:'US Forest Service',camping_activity:'Campground Camping',amenities:[],rig_friendly:[]}};
  const json=(r,d)=>r.fulfill({contentType:'application/json',body:JSON.stringify(d)});
@@ -26,7 +26,7 @@ async function open(page,context,{mobile=false,missing=false}={}){
  await bindCampsiteFixture(page,{states:['UT'],features:[camp]});
  await page.addInitScript(()=>localStorage.setItem('kt_last_position',JSON.stringify({lat:40.757,lng:-111.88,zoom:13})));
  await page.goto('/');await page.evaluate(()=>window.KampTrailMapLoader?.start());await page.waitForFunction(()=>window.KampTrailLayers&&window.KampTrailServices&&window.map);
- await page.evaluate(()=>KampTrailLayers.showServices());await expect.poll(()=>page.evaluate(()=>KampTrailLayers.serviceIds().length)).toBe(3);
+ await page.evaluate(()=>KampTrailLayers.showServices());await expect.poll(()=>page.evaluate(()=>KampTrailLayers.serviceIds().length)).toBe(stations.length);
  return errors;
 }
 const popupFor=async(page,id,center=true)=>{if(center){await page.evaluate(()=>{map.closePopup();map.setView([40.757,-111.88],13,{animate:false});});await expect.poll(()=>page.evaluate(id=>{let on=false;map.eachLayer(l=>{if(l.ktServiceId===id)on=true;});return on;},id)).toBe(true);await page.waitForTimeout(500);}
@@ -56,4 +56,30 @@ test('a popup stays open when fitting it into view pans the map and the stations
  await page.evaluate(()=>{window.moves=0;map.on('moveend',()=>window.moves++);const p=map.latLngToContainerPoint([40.755,-111.88]);map.panBy([0,p.y-20],{animate:false});});await expect.poll(()=>page.evaluate(()=>KampTrailLayers.serviceIds().includes('osm:node:1'))).toBe(true);await page.waitForTimeout(600);
  const before=await page.evaluate(()=>window.moves),popup=await popupFor(page,'osm:node:1',false);await expect.poll(()=>page.evaluate(()=>window.moves)).toBeGreaterThan(before);
  await page.waitForTimeout(1200);await expect(popup).toBeVisible();expect(await page.evaluate(()=>KampTrailLayers.serviceIds().filter(id=>id==='osm:node:1').length)).toBe(1);
+});
+// Fold two stations 5 m apart, unfold them, and read the upper one at the top edge, so its popup must pan the map.
+test('a popup on an unfolded cluster survives its own pan, and the map catches up when it closes',async({page,context})=>{
+ const pair=[dump(1,[-111.88,40.755]),dump(2,[-111.88,40.75504]),dump(4,[-111.88,40.7655])];await open(page,context,{mobile:true,stations:pair});
+ await page.evaluate(()=>{map.setView([40.755,-111.88],16,{animate:false});});await expect.poll(()=>page.evaluate(()=>KampTrailLayers.serviceIds().includes('osm:node:1'))).toBe(true);await page.waitForTimeout(500);
+ await page.evaluate(()=>{const p=map.latLngToContainerPoint([40.755,-111.88]);map.panBy([0,p.y-60],{animate:false});});await page.waitForTimeout(700);
+ await page.locator('.kt-svc-cluster').click();await page.waitForTimeout(900);
+ if(!await page.evaluate(()=>{let on=false;map.eachLayer(l=>{if(l.ktServiceId==='osm:node:1')on=true;});return on;})){await page.locator('.kt-svc-cluster').first().click();await page.waitForTimeout(900);}
+ await page.evaluate(()=>{window.moves=0;map.on('moveend',()=>window.moves++);});const popup=await popupFor(page,'osm:node:1',false);
+ await page.evaluate(()=>map.panBy([15,15],{animate:false}));await expect.poll(()=>page.evaluate(()=>window.moves)).toBeGreaterThan(0);await page.waitForTimeout(1200);await expect(popup).toBeVisible();
+ await page.evaluate(()=>{map.closePopup();map.setView([40.76,-111.88],13,{animate:false});});await expect.poll(()=>page.evaluate(()=>KampTrailLayers.serviceIds().sort().join())).toBe('osm:node:1,osm:node:2,osm:node:4');
+});
+test('a popup survives a pan that brings a close neighbour into view, then the neighbour appears once it closes',async({page,context})=>{
+ // The neighbour sits just past the right edge, close enough to cluster with the station being read.
+ const lone=[dump(1,[-111.88,40.755]),dump(5,[-111.8795,40.755])];await open(page,context,{mobile:true,stations:lone.concat(dump(3,[-111.90,40.76]))});
+ await page.evaluate(()=>{map.setView([40.755,-111.88],16,{animate:false});const p=map.latLngToContainerPoint([40.755,-111.88]),s=map.getSize();map.panBy([p.x-s.x+6,0],{animate:false});});
+ await expect.poll(()=>page.evaluate(()=>KampTrailLayers.serviceIds().join())).toBe('osm:node:1');await page.waitForTimeout(400);
+ await page.evaluate(()=>{map.eachLayer(l=>{if(l.ktServiceId==='osm:node:1'){l.getPopup().options.autoPan=false;l.openPopup();}});});await page.waitForTimeout(700);
+ await page.evaluate(()=>map.panBy([80,0],{animate:false}));await page.waitForTimeout(1200);
+ expect(await page.evaluate(()=>[map.getBounds().contains([40.755,-111.8795]),map.getBounds().contains([40.755,-111.88])])).toEqual([true,true]);
+ await expect(page.locator('.kt-svc-popup[data-service-id="osm:node:1"]')).toHaveCount(1);
+ await page.evaluate(()=>map.closePopup());await expect.poll(()=>page.evaluate(()=>KampTrailLayers.serviceIds().sort().join())).toBe('osm:node:1,osm:node:5');
+});
+test('panning the station being read out of view reloads the services there',async({page,context})=>{
+ await open(page,context);await popupFor(page,'osm:node:2');await page.evaluate(()=>map.setView([40.76,-111.905],15,{animate:false}));
+ await expect.poll(()=>page.evaluate(()=>KampTrailLayers.serviceIds().join())).toBe('osm:node:3');await expect(page.locator('.kt-svc-popup')).toHaveCount(0);
 });

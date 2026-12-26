@@ -11,7 +11,8 @@
 //
 // A review attaches by identity, never by name or nearness:
 //   osm_id        the finder record carries the OSM element's own type and id
-//   source_point  both records come from OpenStreetMap, their points are equal to six decimals, and the pair is unique on both sides
+//   source_point  both records come from OpenStreetMap, the element is a node, the points are equal to six decimals,
+//                and nothing else in the finder's dump records or KampTrail's served stations sits on that point
 // Everything else is left out and counted. A failed fetch, a bad feed or a sharp drop raises before anything is written.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -51,18 +52,18 @@ function review(record, match) {
 function build(feed, items) {
   invariant(feed && Array.isArray(feed.records) && feed.records.length >= MIN_FEED_RECORDS && new Set(feed.records.map(r => r.id)).size === feed.records.length, 'Finder feed is missing, short or has duplicate ids');
   const stations = new Map(items.filter(i => i.categories.includes('dump')).map(i => [i.id, i]));
-  const byPoint = new Map(), reviewedAt = new Map();
-  for (const i of stations.values()) { const k = point(...i.coordinates); byPoint.set(k, [...(byPoint.get(k) || []), i.id]); }
+  const byPoint = new Map(), finderAt = new Map();
+  for (const i of items) { const k = point(...i.coordinates); byPoint.set(k, [...(byPoint.get(k) || []), i.id]); }
   const reviewed = feed.records.filter(r => r.source === EDITORIAL && Array.isArray(r.services) && r.services.includes('dump') && ['listed', 'closed'].includes(r.status));
-  // Uniqueness is judged against every finder dump record, reviewed or not.
-  for (const r of feed.records) if (Array.isArray(r.services) && r.services.includes('dump') && r.original_source === 'osm') { const k = point(r.lon, r.lat); reviewedAt.set(k, (reviewedAt.get(k) || 0) + 1); }
+  // Uniqueness is judged against every finder dump or OpenStreetMap record, reviewed or not, whatever its source.
+  for (const r of feed.records) if (Array.isArray(r.services) && (r.services.includes('dump') || r.original_source === 'osm') && Number.isFinite(r.lat) && Number.isFinite(r.lon)) { const k = point(r.lon, r.lat); finderAt.set(k, (finderAt.get(k) || 0) + 1); }
   const claims = new Map(), counts = {reviewed: reviewed.length, osm_id: 0, source_point: 0, not_served: 0, conflicting: 0};
   for (const r of reviewed) {
     const own = osmIdentity(r); let id = null, match = null;
     if (own) { if (stations.has(own)) { id = own; match = 'osm_id'; } }
     else if (r.original_source === 'osm') {
       const k = point(r.lon, r.lat), here = byPoint.get(k) || [];
-      if (here.length === 1 && reviewedAt.get(k) === 1) { id = here[0]; match = 'source_point'; }
+      if (here.length === 1 && finderAt.get(k) === 1 && stations.get(here[0])?.osm_type === 'node') { id = here[0]; match = 'source_point'; }
     }
     if (!id) { counts.not_served++; continue; }
     claims.set(id, [...(claims.get(id) || []), review(r, match)]);

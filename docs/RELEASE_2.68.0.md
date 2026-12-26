@@ -21,11 +21,15 @@ A review attaches only in one of two ways. Name and nearness are never used.
 | Match | Rule | Stations |
 |---|---|---:|
 | `osm_id` | The finder record carries the same OSM element type and id | 214 |
-| `source_point` | Both records come from OpenStreetMap, the points are equal to six decimals, and the pair is unique on both sides | 555 |
+| `source_point` | Both records come from OpenStreetMap, the element is a node, the points are equal to six decimals, and nothing else in the finder's dump records or KampTrail's served stations sits on that point | 555 |
 
-`source_point` exists because the finder's provider replaces many OSM ids with its own hash. Uniqueness is checked against every finder dump record, not only the reviewed ones. 78 reviewed records had no match and are left out. None conflicted.
+`source_point` exists because the finder's provider, WhimTrav, replaces most OSM node ids with its own code. Its raw public file does not carry the OSM id either, and no common hash of the id, name or point reproduces the code, so the id cannot be proved directly. 78 reviewed records had no match and are left out. None conflicted.
 
-**For the reviewer:** is `source_point` a verified exact identity under the standing rule? If not, remove that branch in `build()` and rebuild. 214 reviews would remain.
+**Owner decision pending.** Codex reviewed 354d1af and ruled that `source_point` is not a verified exact identity under the standing rule. It needs an explicit owner exception, or removal, which leaves 214 reviews. Evidence for that decision, measured December 26, 2026:
+- All 555 are OSM nodes. The largest gap between the two points is about 7 cm, which is rounding.
+- Nothing else served or listed sits on any of the 555 points.
+- 192 can be checked against another fact: the fee, access, operator or name in the provider's raw row equals the OSM tag. None disagree. The other 363 carry no such fact in either source.
+- Remaining risk: a mapper deletes a node and adds a different station at the same point to six decimals.
 
 ## Data
 - `data/services/dump-reviews.json`, 393 KB, about 66 KB compressed. ODbL-1.0. OSM snapshots, station ids, coordinates, counts and the search index do not change.
@@ -35,7 +39,7 @@ A review attaches only in one of two ways. Name and nearness are never used.
 - A review is never reopened by a date. It changes only when the finder record changes.
 
 ## Also fixed
-Opening a service popup near the map edge pans the map. The pan reloaded the services layer and closed the popup. After a pan, only the stations that changed are redrawn now. The longer popups would have made this common on phones.
+Opening a service popup near the map edge pans the map. The pan redrew the services layer and closed the popup. The longer popups would have made this common on phones. Now, while a station's popup is open and the station is in view, a pan does not redraw the layer. Stations in the newly shown area appear when the popup closes, or when the station leaves the view. This also covers two cases Codex found in 354d1af: an unfolded cluster, and a lone marker joined by a close neighbor.
 
 ## Not verified
 - The weekly step has not run on GitHub. The site's host may refuse requests from GitHub runners. If it does, the saved file stays in use and health shows the failure.
