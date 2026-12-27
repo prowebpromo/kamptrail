@@ -76,18 +76,67 @@ def categories(tags):
     return [category for category in CATEGORIES if category in found]
 
 
+def refuse_query_redirect(region, url):
+    """The right file with a query string added: never followed, but tried again later on a fresh runner.
+
+    On December 27, 2026 one such answer for Virginia ended the whole national refresh. What the query means is
+    not known, so log its parameter names (never their values) and leave the state to the bounded recovery rounds.
+    """
+    base, mark, query = url.partition('?')
+    if not mark or '#' in url:
+        return
+    try:
+        validate_resolved_url(region, base)  # Exact text match: no userinfo, port, encoding or backslash passes.
+    except ValueError:
+        return  # A wrong address stays a permanent refusal.
+    names = sorted({re.sub(r'[^A-Za-z0-9_.-]', '?', part.partition('=')[0])[:40] if '=' in part else '(unnamed)' for part in query.split('&')})[:8] if query else ['(empty)']
+    raise StartupTransportFailure(f'PBF redirect added a query string to the {region} extract, not followed; parameters: {", ".join(names)}')
+
+
 class FixedRedirect(urllib.request.HTTPRedirectHandler):
     def __init__(self, region=None):
         super().__init__()
         self.region = region
         self.redirects = 0
 
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
+    def _check(self, req, target):
         region = self.region or next((key for key, url in URLS.items() if req is not None and req.full_url == url), None)
         if region is None or req is None:
             raise ValueError('PBF redirect outside fixed same-state public extract')
         validate_resolved_url(region, req.full_url)
-        validate_resolved_url(region, newurl)
+        if '#' in target or not target.isascii() or not target.partition('?')[0].isprintable():
+            raise ValueError('PBF redirect outside fixed same-state public extract: fragment or unprintable character')
+        refuse_query_redirect(region, target)
+        validate_resolved_url(region, target)
+
+    def http_error_302(self, req, fp, code, msg, headers):
+        """Judge the address exactly as the server sent it.
+
+        urllib drops an empty query, an empty fragment, a trailing semicolon, tabs and leading spaces before it calls
+        redirect_request, so a check made only there would see a cleaned address.
+        """
+        raw = headers.get('location', headers.get('uri'))
+        if raw is not None:
+            origin, _, path = req.full_url.removeprefix('https://').partition('/')
+            if raw.startswith('//'):
+                target = 'https:' + raw
+            elif raw.startswith('/'):
+                target = f'https://{origin}{raw}'
+            elif re.match(r'[A-Za-z][A-Za-z0-9+.-]*:', raw):
+                target = raw
+            else:
+                target = f"https://{origin}/{path.rpartition('/')[0]}/{raw}"
+            try:
+                self._check(req, target)
+            except (ValueError, StartupTransportFailure):
+                fp.close()
+                raise
+        return super().http_error_302(req, fp, code, msg, headers)
+
+    http_error_301 = http_error_303 = http_error_307 = http_error_308 = http_error_302
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        self._check(req, newurl)
         self.redirects += 1
         if self.redirects > 3:
             raise ValueError('Excessive PBF redirects')
@@ -353,7 +402,7 @@ def cli():
     try:
         main()
     except StartupTransportFailure as exc:
-        print(f'{exc}: {exc.__cause__}', file=sys.stderr)
+        print(f'{exc}: {exc.__cause__}' if exc.__cause__ else str(exc), file=sys.stderr)
         return TEMPORARY_DOWNLOAD_EXIT
     return 0
 
