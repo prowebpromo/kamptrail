@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.70.0' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailZion,window.KampTrailMoab,window.KampTrailGunnison,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.70.0')) {
+  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.71.0' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailZion,window.KampTrailMoab,window.KampTrailGunnison,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.71.0')) {
     showToast(t("Updating KampTrail. This page will reload automatically when the update is ready."),'info',0);
     document.getElementById('result-summary').textContent=t("Updating the saved app…");
     return;
@@ -805,6 +805,7 @@
     const text=(tag,value)=>{const node=document.createElement(tag);node.textContent=value;box.append(node);return node;};
     const heading=text('h2',record.name);heading.tabIndex=-1;text('strong',t('Historical listing'));
     const close=document.createElement('button');close.type='button';close.className='btn';close.style.display='block';close.style.minHeight='44px';close.style.margin='10px 0';close.textContent=t('Close');close.setAttribute('aria-label',t('Close historical listing'));close.onclick=()=>map.closePopup();box.append(close);
+    const current=document.createElement('div');current.className='kt-current-listing';current.setAttribute('role','status');box.append(current);
     text('p',t('Current status is unverified. This dated record is kept for saved stops and shared links and is excluded from current campsite search. It does not establish current access, camping permission, fees or rig suitability.'));
     const reasons={source_absent_latest_feed:'This listing was absent from the latest source feed.',no_longer_in_current_catalogue:'This listing is no longer in the current catalogue.',historical_identity_pending_reconciliation:'This historical listing’s identity still needs reconciliation.'};
     text('p',t(record.note==='outside_50_states'?'This place is outside the 50 U.S. states, the area KampTrail covers.':reasons[record.reason]));text('p',t('Original listing ID: {id}',{id:record.id}));if(requestedId!==record.id)text('p',t('Opened saved ID: {id}',{id:requestedId}));
@@ -813,7 +814,16 @@
     text('p',t('Archived in KampTrail: {date}. This is a bookkeeping date, not a visit or source observation.',{date:record.archived_at}));
     for(const source of record.source_urls){const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=t('Original source: {id}',{id:source.source_record_id});const p=document.createElement('p');p.append(link);box.append(p);}
     const size=map.getSize();
-    map.setView([record.lat,record.lng],12,{animate:false});L.popup({closeButton:false,maxWidth:Math.max(100,Math.min(300,size.x-70)),maxHeight:Math.max(80,Math.min(320,size.y-230)),autoPanPaddingTopLeft:[12,140],autoPanPaddingBottomRight:[12,28]}).setLatLng([record.lat,record.lng]).setContent(box).openOn(map);heading.focus({preventScroll:true});
+    map.setView([record.lat,record.lng],12,{animate:false});const popup=L.popup({closeButton:false,maxWidth:Math.max(100,Math.min(300,size.x-70)),maxHeight:Math.max(80,Math.min(320,size.y-230)),autoPanPaddingTopLeft:[12,140],autoPanPaddingBottomRight:[12,28]}).setLatLng([record.lat,record.lng]).setContent(box).openOn(map);heading.focus({preventScroll:true});
+    // 2.71.0: a reviewed link to the listing that replaced this one. The saved stop keeps this record.
+    KampTrailData.currentReplacement(record.id).then(feature=>{
+      if(!feature||!popup.isOpen())return;
+      const line=document.createElement('p');if(feature.properties.name)line.textContent=t('Listed now as: {name}',{name:feature.properties.name});
+      const open=document.createElement('button');open.type='button';open.className='btn';open.style.display='block';open.style.minHeight='44px';open.style.whiteSpace='normal';open.textContent=t('This place now has a current listing');
+      open.onclick=()=>KampTrailData.focusCampsite(feature.properties.id);
+      const note=document.createElement('p');note.textContent=t('Your saved stop, notes and dates stay on this older record.');
+      current.append(line,open,note);popup.update();
+    });
   }
   window.KampTrailHistorical={open:openHistorical};
   // Shared links: #site=<id> opens a campsite, #spot=lat,lng opens the spot check.

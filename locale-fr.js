@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.70.0', messages:{
+  global.KampTrailI18nFr = {version:'2.71.0', messages:{
   "{state}, {miles} mi from {city}": "{state}, à {miles} mi de {city}",
   "{state}, {miles} mi from {city}, {cityState}": "{state}, à {miles} mi de {city}, {cityState}",
   "{miles} mi from {city}, {cityState}": "à {miles} mi de {city}, {cityState}",
@@ -309,6 +309,11 @@
   "BLM limited public motorized trails": "Sentiers motorisés du BLM à accès public limité",
   "Listing history is unavailable. Reconnect and retry before opening campsite records.": "L’historique des lieux est indisponible. Reconnectez-vous et réessayez avant d’ouvrir les fiches.",
   "Historical listing": "Fiche historique",
+  "This place now has a current listing": "Ce lieu a maintenant une fiche actuelle",
+  "Listed now as: {name}": "Nom actuel : {name}",
+  "Your saved stop, notes and dates stay on this older record.": "Votre étape enregistrée, vos notes et vos dates restent sur cette ancienne fiche.",
+  "Retired listings can now point to the current one": "Les fiches retirées peuvent maintenant mener à la fiche actuelle",
+  "When a campground’s map record is replaced, the old listing opens as a historical record. If the replacement has been reviewed, that record now has a button to the current listing. Saved stops, notes and dates are never changed. A similar name is not enough for a link, so most historical records have none.": "Quand la fiche d’un camping est remplacée sur la carte, l’ancienne s’ouvre comme fiche historique. Si le remplacement a été vérifié, cette fiche a maintenant un bouton vers la fiche actuelle. Les étapes enregistrées, les notes et les dates ne changent jamais. Un nom semblable ne suffit pas, donc la plupart des fiches historiques n’ont pas de bouton.",
   "Close historical listing": "Fermer la fiche historique",
   "Current status is unverified. This dated record is kept for saved stops and shared links and is excluded from current campsite search. It does not establish current access, camping permission, fees or rig suitability.": "L’état actuel n’est pas vérifié. Cette fiche datée est conservée pour les étapes enregistrées et les liens partagés et ne figure pas dans la recherche actuelle de campings. Elle ne confirme ni l’accès actuel, ni l’autorisation de camper, ni les tarifs, ni la compatibilité avec votre véhicule.",
   "This listing was absent from the latest source feed.": "Ce lieu était absent de la dernière mise à jour de la source.",
