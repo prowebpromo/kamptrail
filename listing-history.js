@@ -60,8 +60,23 @@
       id:row.id, name:row.name, legacy_ids:[...row.legacy_ids], state:row.states[0], historical_listing:true, history:row
     }};
   }
+  // 2.71.0: reviewed links from a retired listing to the current one (data/campsites/replacements.json).
+  // A row only adds a link to the historical notice. It never moves a saved stop, a note, a date or a review.
+  function validateReplacements(data) {
+    if (!data || data.version !== 1 || !Array.isArray(data.replacements) || data.replacements.length > 20000) throw Error('Invalid replacement list');
+    const old = new Set();
+    for (const row of data.replacements) {
+      if (!row || !idText(row.old_id) || !idText(row.new_id) || !dateText(row.verified_at)
+          || [row.verified_by, row.source_note].some(value => typeof value !== 'string' || !value.trim() || value.length > 1000)) throw Error('Invalid replacement');
+      if (old.has(row.old_id)) throw Error('Listing replaced more than once: ' + row.old_id);
+      old.add(row.old_id);
+    }
+    // One step only: no self link, no loop, no chain.
+    for (const row of data.replacements) if (old.has(row.new_id)) throw Error('Replacement is itself replaced: ' + row.new_id);
+    return data;
+  }
   function serializeHistory(data) { return JSON.stringify(validateHistory(data)) + '\n'; }
-  const api = {version:'2.70.0', validateHistory, historyMap, reservedIds, filterActiveFeature, historicalFeature, serializeHistory};
+  const api = {version:'2.71.0', validateHistory, historyMap, reservedIds, filterActiveFeature, historicalFeature, validateReplacements, serializeHistory};
   global.KampTrailListingHistory = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
