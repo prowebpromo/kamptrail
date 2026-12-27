@@ -51,8 +51,8 @@ function cityText(n) {
 }
 
 // Reviewed facts for the exact station, in plain words. An unreviewed row says so and claims nothing.
-function reviewText(r) {
-  if (!r) return 'Not reviewed';
+function reviewText(r, beside) {
+  if (!r) return beside ? `Not reviewed. Another about ${beside.feet} ft away: ${reviewText(beside.review).replace(/^./, c => c.toLowerCase())}` : 'Not reviewed';
   const closed = {seasonal: 'Closed for the season', temporary: 'Temporarily closed', permanent: 'Permanently closed'};
   const open = {public: 'Public access', campers_only: 'Registered campers only', restricted: 'Permission or restrictions', unknown: 'Access not confirmed'};
   return `${r.status === 'closed' ? closed[r.closure_type] || 'Marked not available' : open[r.access]}, ${longDate(r.reviewed)}`;
@@ -63,7 +63,7 @@ function table(kind, items, caption) {
   const body = items.map(s => {
     const name = s.name || s.review?.name ? esc(s.name || s.review.name) : kind.unnamed;
     const link = `/#spot=${s.lat.toFixed(5)},${s.lng.toFixed(5)}`;
-    return `<tr><th scope="row">${name}</th><td>${esc(cityText(s.near))}</td><td>${s.lat.toFixed(4)}, ${s.lng.toFixed(4)}</td>${reviewed ? `<td>${esc(reviewText(s.review))}</td>` : ''}<td><a href="${link}">Open on map</a></td></tr>`;
+    return `<tr><th scope="row">${name}</th><td>${esc(cityText(s.near))}</td><td>${s.lat.toFixed(4)}, ${s.lng.toFixed(4)}</td>${reviewed ? `<td>${esc(reviewText(s.review, s.beside))}</td>` : ''}<td><a href="${link}">Open on map</a></td></tr>`;
   }).join('\n');
   return `<div class="kt-table-wrap"><table class="kt-listings"><caption>${esc(caption)}</caption>
 <thead><tr><th scope="col">Name</th><th scope="col">Nearest city of 5,000+</th><th scope="col">Coordinates</th>${reviewed ? '<th scope="col">Review</th>' : ''}<th scope="col">Map</th></tr></thead>
@@ -189,7 +189,8 @@ function build(options = {}) {
   const version = readJson('package.json').version;
   const services = readJson('data/services/services.json');
   const index = readJson('data/services/index.json');
-  const reviews = validateReviews(options.reviews || readJson('data/services/dump-reviews.json')).records;
+  const reviewFile = validateReviews(options.reviews || readJson('data/services/dump-reviews.json')), reviews = reviewFile.records;
+  const besideOf = id => { const b = reviewFile.beside?.[id]; return b ? {feet: Math.max(5, Math.round(b.meters * 3.28084 / 5) * 5), review: reviews[b.id]} : null; };
   const bounds = loadBoundaries();
   const per = {dump: {}, water: {}};
   const dropped = {dump: 0, water: 0};
@@ -199,7 +200,7 @@ function build(options = {}) {
     if (!key) { ignored++; continue; }
     const st = assignState({lat, lng, states: []}, bounds);
     if (!st) { dropped[key]++; continue; }
-    (per[key][st] ||= []).push({lat, lng, name: String(name || '').trim(), review: key === 'dump' && extra?.t ? reviews[`osm:${extra.t}:${extra.o}`] || null : null});
+    (per[key][st] ||= []).push({lat, lng, name: String(name || '').trim(), review: key === 'dump' && extra?.t ? reviews[`osm:${extra.t}:${extra.o}`] || null : null, beside: key === 'dump' && extra?.t ? besideOf(`osm:${extra.t}:${extra.o}`) : null});
   }
   const stateCodes = Object.keys(STATES).sort((a, b) => STATES[a].localeCompare(STATES[b]));
   const qualifying = {dump: new Set(), water: new Set()}, skipped = {dump: [], water: []};
