@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  const VERSION = '2.68.0';
+  const VERSION = '2.68.1';
   const categories = Object.freeze({
     dump: {label: t("Dump station"), letter: 'D', color: '#6b3fa0'},
     water: {label: t("Water fill"), letter: 'W', color: '#1f6fb2'},
@@ -17,7 +17,7 @@
   const ITEM_KEYS=new Set('id osm_type osm_id osm_version edited_at coordinates name categories tags states source_region retrieved_at'.split(' '));
   const LIMIT = {manifest: 1024 * 1024, shard: 512 * 1024, rows: 1500, shards: 4096, records: 1000000, cacheBytes: 32 * 1024 * 1024, cacheShards: 64};
   // Reviewed dump station facts live beside the immutable OSM snapshots, never inside them.
-  const REVIEW_LIMIT = 1024 * 1024, REVIEW_FILE = 'dump-reviews.json';
+  const REVIEW_LIMIT = 1024 * 1024, REVIEW_FILE = 'dump-reviews.json', BESIDE_METERS = 100;
   const REVIEW_KEYS=new Set('match finder_id status access reviewed name price hours notes closure_type closure_effective_date source_url'.split(' '));
   const REVIEW_TEXT={name:120,price:240,hours:480,notes:900,source_url:2048};
   const day = v => typeof v==='string' && /^\d{4}-\d\d-\d\d$/.test(v) && date(v+'T00:00:00Z');
@@ -84,11 +84,26 @@
       check(r.source_url===undefined || /^https:\/\/[^\s"'<>]+$/.test(r.source_url),'review link');
       check(r.status==='closed' ? (r.closure_type===undefined || ['seasonal','temporary','permanent'].includes(r.closure_type)) && (r.closure_effective_date===undefined || day(r.closure_effective_date)) : r.closure_type===undefined && r.closure_effective_date===undefined,'review closure');
     }
+    // Pins that stand next to a station reviewed as closed. This is a pointer to that review, never a review of the pin.
+    if(data.beside!==undefined){
+      check(object(data.beside),'review neighbor');
+      for(const [id,b] of Object.entries(data.beside))check(/^osm:(?:node|way|relation):[1-9]\d{0,19}$/.test(id) && !Object.hasOwn(data.records,id) && object(b) && Object.keys(b).sort().join()==='id,meters' && Object.hasOwn(data.records,b.id) && data.records[b.id].status==='closed' && integer(b.meters) && b.meters<=BESIDE_METERS,'review neighbor');
+    }
     return data;
   }
   // A review describes dump service only. Other services at the same place keep their own record.
-  const attachReview = (item, data) => {const review=item.categories.includes('dump')&&data&&Object.hasOwn(data.records,item.id)?data.records[item.id]:null;return review?{...item,name:item.name||review.name||'',review}:item;};
+  const attachReview = (item, data) => {if(!data||!item.categories.includes('dump'))return item;
+    if(Object.hasOwn(data.records,item.id)){const review=data.records[item.id];return {...item,name:item.name||review.name||'',review};}
+    const near=data.beside&&Object.hasOwn(data.beside,item.id)?data.beside[item.id]:null;
+    return near?{...item,beside:{...near,review:data.records[near.id]}}:item;};
   const dumpClosed = item => item?.review?.status==='closed';
+  // Nearby order: a station with nothing against it, then an unreviewed pin next to a closed station, then a closed one.
+  const dumpRank = item => dumpClosed(item)?2:item?.beside?1:0;
+  function besideText(item) {
+    const b=item?.beside;if(!b)return '';
+    const values={feet:Math.max(5,Math.round(b.meters*3.28084/5)*5),date:b.review.reviewed};
+    return b.review.closure_type==='seasonal'?t('Another dump station about {feet} ft away was marked closed for the season. Boondock or Bust review, {date}.',values):b.review.closure_type==='temporary'?t('Another dump station about {feet} ft away was marked temporarily closed. Boondock or Bust review, {date}.',values):b.review.closure_type==='permanent'?t('Another dump station about {feet} ft away was marked permanently closed. Boondock or Bust review, {date}.',values):t('Another dump station about {feet} ft away was marked not available. Boondock or Bust review, {date}.',values);
+  }
   function reviewStatus(item) {
     const r=item?.review;if(!r)return '';
     if(r.status==='closed')return r.closure_type==='seasonal'?t('Dump station closed for the season'):r.closure_type==='temporary'?t('Dump station temporarily closed'):r.closure_type==='permanent'?t('Dump station permanently closed'):t('Dump station marked not available. See the note');
@@ -103,18 +118,18 @@
     return parts.join(' · ');
   }
   function reviewElement(item, doc) {
-    const r=item?.review;if(!r)return null;
+    const r=item?.review||item?.beside?.review;if(!r)return null;
     const box=doc.createElement('div'),status=doc.createElement('strong'),detail=doc.createElement('p'),links=doc.createElement('p');
-    box.className='kt-svc-review'+(dumpClosed(item)?' kt-svc-review-closed':'');status.textContent=reviewStatus(item);detail.textContent=reviewDetail(item);
+    box.className='kt-svc-review'+(dumpClosed(item)?' kt-svc-review-closed':item.beside?' kt-svc-review-beside':'');status.textContent=item.beside?t('This pin is not reviewed'):reviewStatus(item);detail.textContent=item.beside?besideText(item):reviewDetail(item);
     const link=(label,href)=>{const a=doc.createElement('a');a.href=href;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';return a;};
     links.append(link(t('Boondock or Bust dump station finder'),'https://boondockorbust.com/rv-water-dump-station-finder/'));
-    if(r.source_url)links.append(' · ',link(t('Source checked'),r.source_url));
+    if(item.review&&r.source_url)links.append(' · ',link(t('Source checked'),r.source_url));
     box.append(status,detail,links);return box;
   }
   function matches(item, selected=KEYS, includeRestricted=false) {
     return !!item && Array.isArray(item.categories) && item.categories.some(k=>(selected||KEYS).includes(k)) && (includeRestricted || !['no','private'].includes(String(item.tags?.access||'').trim().toLowerCase()));
   }
-  function describe(item,manifest) {const review=item.review?`${reviewStatus(item)} · ${reviewDetail(item)} · `:'';return review+describeSource(item,manifest);}
+  function describe(item,manifest) {const review=item.review?`${reviewStatus(item)} · ${reviewDetail(item)} · `:item.beside?`${t('This pin is not reviewed')}. ${besideText(item)} · `:'';return review+describeSource(item,manifest);}
   // What the OpenStreetMap record itself says, without the review.
   function describeSource(item,manifest) {
     const tags=item.tags||{},source=manifest?.coverage?.find(c=>c.region===item.source_region),stamp=item.retrieved_at || source?.retrieved_at;
@@ -212,9 +227,9 @@
     }
     function loadBounds(bounds,options={}){const b=normalizeBounds(bounds);return load(s=>intersects(b,s),p=>inside(p,b),options);}
     function loadRoute(points,miles,options={}){check(Array.isArray(points)&&points.length>0&&points.length<=150000&&points.every(coord)&&Number.isFinite(miles)&&miles>=0&&miles<=100,'route');const index=routeIndex(points,miles);return load(s=>index.select(s),p=>index.accept(p),{maxShards:128,maxBytes:12*1024*1024,...options});}
-    return {version:VERSION,categories,categoryDefinitions:categories,getCategories,setCategories,matches,feature,describe,describeSource,dumpClosed,reviewStatus,reviewElement,distance,distanceToRoute,radiusBounds,loadBounds,loadRoute,retry:()=>{current=null;reviews=null;},getStatus:()=>lastStatus,clearMemory:()=>{memory.clear();memoryBytes=0;current=null;reviews=null;},_cacheSettled:()=>cacheWrites};
+    return {version:VERSION,categories,categoryDefinitions:categories,getCategories,setCategories,matches,feature,describe,describeSource,dumpClosed,dumpRank,reviewStatus,reviewElement,distance,distanceToRoute,radiusBounds,loadBounds,loadRoute,retry:()=>{current=null;reviews=null;},getStatus:()=>lastStatus,clearMemory:()=>{memory.clear();memoryBytes=0;current=null;reviews=null;},_cacheSettled:()=>cacheWrites};
   }
-  const exported={version:VERSION,categories,createClient,validateManifest,validateItem,validateShard,validateReviews,REVIEW_LIMIT,attachReview,dumpClosed,reviewStatus,reviewDetail,reviewElement,matches,feature,describe,describeSource,distance,distanceToRoute,radiusBounds,normalizeBounds,intersects};
+  const exported={version:VERSION,categories,createClient,validateManifest,validateItem,validateShard,validateReviews,REVIEW_LIMIT,BESIDE_METERS,attachReview,dumpClosed,dumpRank,besideText,reviewStatus,reviewDetail,reviewElement,matches,feature,describe,describeSource,distance,distanceToRoute,radiusBounds,normalizeBounds,intersects};
   if(typeof module==='object'&&module.exports)module.exports=exported;
   if(root?.document)root.KampTrailServices=createClient(root);
 })(typeof window==='object'?window:globalThis);
