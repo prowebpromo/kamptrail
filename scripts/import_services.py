@@ -99,13 +99,44 @@ class FixedRedirect(urllib.request.HTTPRedirectHandler):
         self.region = region
         self.redirects = 0
 
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
+    def _check(self, req, target):
         region = self.region or next((key for key, url in URLS.items() if req is not None and req.full_url == url), None)
         if region is None or req is None:
             raise ValueError('PBF redirect outside fixed same-state public extract')
         validate_resolved_url(region, req.full_url)
-        refuse_query_redirect(region, newurl)
-        validate_resolved_url(region, newurl)
+        if '#' in target or not target.isascii() or not target.partition('?')[0].isprintable():
+            raise ValueError('PBF redirect outside fixed same-state public extract: fragment or unprintable character')
+        refuse_query_redirect(region, target)
+        validate_resolved_url(region, target)
+
+    def http_error_302(self, req, fp, code, msg, headers):
+        """Judge the address exactly as the server sent it.
+
+        urllib drops an empty query, an empty fragment, a trailing semicolon, tabs and leading spaces before it calls
+        redirect_request, so a check made only there would see a cleaned address.
+        """
+        raw = headers.get('location', headers.get('uri'))
+        if raw is not None:
+            origin, _, path = req.full_url.removeprefix('https://').partition('/')
+            if raw.startswith('//'):
+                target = 'https:' + raw
+            elif raw.startswith('/'):
+                target = f'https://{origin}{raw}'
+            elif re.match(r'[A-Za-z][A-Za-z0-9+.-]*:', raw):
+                target = raw
+            else:
+                target = f"https://{origin}/{path.rpartition('/')[0]}/{raw}"
+            try:
+                self._check(req, target)
+            except (ValueError, StartupTransportFailure):
+                fp.close()
+                raise
+        return super().http_error_302(req, fp, code, msg, headers)
+
+    http_error_301 = http_error_303 = http_error_307 = http_error_308 = http_error_302
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        self._check(req, newurl)
         self.redirects += 1
         if self.redirects > 3:
             raise ValueError('Excessive PBF redirects')
