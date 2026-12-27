@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.69.0', messages:{
+  global.KampTrailI18nFr = {version:'2.70.0', messages:{
   "{state}, {miles} mi from {city}": "{state}, à {miles} mi de {city}",
   "{state}, {miles} mi from {city}, {cityState}": "{state}, à {miles} mi de {city}, {cityState}",
   "{miles} mi from {city}, {cityState}": "à {miles} mi de {city}, {cityState}",
@@ -18,6 +18,10 @@
   "Another dump station about {feet} ft away was marked temporarily closed. Boondock or Bust review, {date}.": "Une autre station de vidange à environ {feet} pieds a été signalée comme temporairement fermée. Vérification de Boondock or Bust, {date}.",
   "Another dump station about {feet} ft away was marked permanently closed. Boondock or Bust review, {date}.": "Une autre station de vidange à environ {feet} pieds a été signalée comme définitivement fermée. Vérification de Boondock or Bust, {date}.",
   "Another dump station about {feet} ft away was marked not available. Boondock or Bust review, {date}.": "Une autre station de vidange à environ {feet} pieds a été signalée comme non disponible. Vérification de Boondock or Bust, {date}.",
+  "Scout or group camp. Public access not confirmed.": "Camp scout ou de groupe. Accès public non confirmé.",
+  "This comes from the camp’s name, operator or tags in OpenStreetMap. Ask the operator before you plan a stay.": "Cette mention vient du nom, de l’exploitant ou des attributs du camp dans OpenStreetMap. Contactez l’exploitant avant de prévoir un séjour.",
+  "Scout and group camps now carry an access warning": "Les camps scouts et de groupes portent maintenant un avertissement d’accès",
+  "Camps that belong to Scout groups, churches, YMCAs, 4-H clubs and retreat centers now say that public access is not confirmed. They stay on the map, because some take the public. The note comes from the camp’s own name, operator or tags in OpenStreetMap. Camps marked private were already left out.": "Les camps des groupes scouts, des églises, des YMCA, des clubs 4-H et des centres de retraite indiquent maintenant que l’accès public n’est pas confirmé. Ils restent sur la carte, car certains accueillent le public. La mention vient du nom, de l’exploitant ou des attributs du camp dans OpenStreetMap. Les camps marqués comme privés n’étaient déjà pas affichés.",
   "State counts are now exact, and listings outside the U.S. are gone": "Les totaux par État sont maintenant exacts et les lieux hors des États-Unis sont retirés",
   "Each campsite is now filed in one state, by its place on the map. Before, a campsite near a border was counted in every state around it, so the state circles showed too many. About 1,050 campgrounds in Canada and Mexico that came in by accident are no longer listed. Saved stops and shared links to them still open, with a note that the place is outside the area KampTrail covers.": "Chaque camping figure maintenant dans un seul État, selon sa position sur la carte. Avant, un camping près d'une frontière était compté dans tous les États voisins, et les cercles des États affichaient donc trop de lieux. Environ 1 050 campings du Canada et du Mexique entrés par erreur ne figurent plus. Les arrêts enregistrés et les liens partagés vers ces lieux s'ouvrent toujours, avec une note indiquant que le lieu est hors de la zone couverte par KampTrail.",
   "Dump station pins next to a closed one now say so": "Les points de vidange voisins d’une station fermée le signalent désormais",

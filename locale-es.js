@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.69.0',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.70.0',messages:{
   "{state}, {miles} mi from {city}": "{state}, a {miles} mi de {city}",
   "{state}, {miles} mi from {city}, {cityState}": "{state}, a {miles} mi de {city}, {cityState}",
   "{miles} mi from {city}, {cityState}": "a {miles} mi de {city}, {cityState}",
@@ -16,6 +16,10 @@
   "Another dump station about {feet} ft away was marked temporarily closed. Boondock or Bust review, {date}.": "Otra estación de vaciado a unos {feet} pies se marcó como cerrada temporalmente. Revisión de Boondock or Bust, {date}.",
   "Another dump station about {feet} ft away was marked permanently closed. Boondock or Bust review, {date}.": "Otra estación de vaciado a unos {feet} pies se marcó como cerrada de forma permanente. Revisión de Boondock or Bust, {date}.",
   "Another dump station about {feet} ft away was marked not available. Boondock or Bust review, {date}.": "Otra estación de vaciado a unos {feet} pies se marcó como no disponible. Revisión de Boondock or Bust, {date}.",
+  "Scout or group camp. Public access not confirmed.": "Campamento scout o de grupo. Acceso público sin confirmar.",
+  "This comes from the camp’s name, operator or tags in OpenStreetMap. Ask the operator before you plan a stay.": "Esto proviene del nombre, el operador o las etiquetas del campamento en OpenStreetMap. Pregunta al operador antes de planear una estancia.",
+  "Scout and group camps now carry an access warning": "Los campamentos scout y de grupos ahora llevan un aviso de acceso",
+  "Camps that belong to Scout groups, churches, YMCAs, 4-H clubs and retreat centers now say that public access is not confirmed. They stay on the map, because some take the public. The note comes from the camp’s own name, operator or tags in OpenStreetMap. Camps marked private were already left out.": "Los campamentos de grupos scout, iglesias, YMCA, clubes 4-H y centros de retiro ahora indican que el acceso público no está confirmado. Siguen en el mapa porque algunos admiten al público. El aviso proviene del nombre, el operador o las etiquetas del campamento en OpenStreetMap. Los campamentos marcados como privados ya no se mostraban.",
   "State counts are now exact, and listings outside the U.S. are gone": "Los totales por estado ahora son exactos y ya no aparecen lugares fuera de EE. UU.",
   "Each campsite is now filed in one state, by its place on the map. Before, a campsite near a border was counted in every state around it, so the state circles showed too many. About 1,050 campgrounds in Canada and Mexico that came in by accident are no longer listed. Saved stops and shared links to them still open, with a note that the place is outside the area KampTrail covers.": "Cada lugar para acampar ahora figura en un solo estado, según su ubicación en el mapa. Antes, un lugar cerca de una frontera se contaba en todos los estados de alrededor, por lo que los círculos de los estados mostraban de más. Unos 1.050 campamentos de Canadá y México que entraron por error ya no aparecen. Las paradas guardadas y los enlaces compartidos a ellos siguen abriéndose, con una nota de que el lugar está fuera de la zona que cubre KampTrail.",
   "Dump station pins next to a closed one now say so": "Los puntos de vaciado junto a uno cerrado ahora lo indican",
