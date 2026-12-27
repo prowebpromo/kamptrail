@@ -41,6 +41,34 @@
     if (!kinds.length) return null;
     return {kinds, vehicle: kinds.every(kind => ACCESS_KINDS.has(kind)) ? vehicleFor(kinds) : 'not_by_vehicle', text: null, source: 'Bureau of Land Management', field: 'DESCRIPTION'};
   }
+  // 2.70.0: Scout, church, YMCA, 4-H and retreat camps (docs/RELEASE_2.70.0.md). Many serve only their own groups, and
+  // most OpenStreetMap records say nothing about public use. The listing stays, with a warning. Only the element's own
+  // name, operator and tags are read, and a name alone never hides a camp. Private access is handled by the access rule.
+  const SCOUT_ORG = /\b(?:boys?|girls?|cub)\s*scouts?\b|\bscouts? bsa\b|\bscouting (?:america|bsa)\b|\bbsa\b|\bgsusa\b|\bscout (?:council|ranch|reservation|reserve)\b/i;
+  // A place can be named after Scouts: Scout Lake, Boy Scout Point.
+  const SCOUT_NAME = /\b(?:boy|girl|cub) ?scout['’]?s?\b(?! (?:point|park|trail|lake|road|hill|creek|spring|island|rock|tree|mountain|canyon)\b)|\bbsa\b|\bscouts?['’]? (?:camp|reservation|reserve|ranch|council|camporee|camping area|campsite|grounds|area|cabins)\b|\bscout and youth\b/i;
+  const FAITH = '(?:bible|christian|church|baptist|methodist|lutheran|presbyterian|catholic|jewish|pentecostal|adventist|nazarene|episcopal|mennonite|moravian|lds)';
+  // Church Creek, Moravian Falls and Old Church are places, not owners.
+  const FAITH_PLACE = new RegExp('\\bold church\\b|\\b' + FAITH + ' (?:creek|hill|grove|falls|cove|point|lake|canyon|mountain|springs?|road|trail)\\b', 'i');
+  const RETREAT_NAME = new RegExp('\\b' + FAITH + '\\b.*\\b(?:camps?|camp ?grounds?|retreat|conference|assembly|encampment|ministries)\\b|\\bretreat (?:center|centre|ministries)\\b|\\bcamps?\\b.*\\b(?:conference (?:center|centre)|retreat)\\b|\\b(?:ymca|ywca|4-?h|salvation army)\\b|\\bcamping ministries\\b', 'i');
+  const RETREAT_OPERATOR = new RegExp('\\b(?:ymca|ywca|4-?h|salvation army|diocese|archdiocese|ministr(?:y|ies)|' + FAITH + '|assembl(?:y|ies) of god|latter-day saints|retreat (?:center|centre)|conference (?:center|centre))\\b', 'i');
+  const COMMERCIAL_OR_PUBLIC_NAME = /\brv (?:park|retreat|resort|campground)\b|\bfairgrounds?\b|\b(?:state|national|county|city|regional) (?:park|forest)\b|\bresort\b/i;
+  const PUBLIC_OPERATOR = /\b(?:forest service|park service|bureau of land|blm|usfs|nps|army corps|usace|state (?:parks?|forests?)|department|dept|county|parks (?:and|&) rec\w*|city of|town of|tva|fish and wildlife)\b/i;
+  const OPEN_ACCESS = new Set(['yes', 'public', 'permissive', 'destination']);
+  function groupCamp(raw) {
+    if (!/^openstreetmap$/i.test(String(raw?.source || '')) || !/^osm:/.test(String(raw.id || ''))) return null;
+    const lower = value => String(value ?? '').trim().toLowerCase(), name = String(raw.name || ''), operator = String(raw.operator || '');
+    if (OPEN_ACCESS.has(lower(raw.access)) || ['government', 'public'].includes(lower(raw['operator:type']))) return null;
+    const found = (kind, basis) => ({kind, basis, public_access: 'unconfirmed'});
+    if (SCOUT_ORG.test(operator)) return found('scout', 'operator');
+    if (PUBLIC_OPERATOR.test(operator) && !RETREAT_OPERATOR.test(operator)) return null;
+    if (['yes', 'only', 'boy', 'girl'].includes(lower(raw.scout))) return found('scout', 'tag');
+    if (COMMERCIAL_OR_PUBLIC_NAME.test(name) || /\bfairgrounds?\b/i.test(operator)) return null;
+    if (SCOUT_NAME.test(name)) return found('scout', 'name');
+    if (RETREAT_OPERATOR.test(operator)) return found('retreat', 'operator');
+    if (!FAITH_PLACE.test(name) && RETREAT_NAME.test(name)) return found('retreat', 'name');
+    return null;
+  }
   // 2.62.0: one destination rule for every place the app can route to (docs/DESIGN_2.62.0_DESTINATIONS.md).
   //   arrival       a reviewed vehicle arrival point, kept apart from the listing pin. Routed there.
   //   listed_point  no review: the listing's own coordinates. Routed, labelled unverified.
@@ -474,6 +502,8 @@
     const legacyRIDB = ridb && !(Number(raw.schema_version) >= 3) && !raw._kt_normalized;
     // Snapshot membership is a loading hint, not evidence of a site's state.
     const p = {...raw, ...classification, name, sources, state: raw.state || raw['addr:state'] || null};
+    const group = groupCamp(raw);
+    if (group) p.group_camp = group; else delete p.group_camp;
     // Kept so re-normalization (index dedupe, browser state merges) reaches the same classification.
     if (overnightSites > 0) p.ridb_overnight_sites = overnightSites; else delete p.ridb_overnight_sites;
     // The Recreation.gov record's own import type, kept apart from the listing type shown.
@@ -1722,6 +1752,6 @@
     }
     return null;
   }
-  global.DataQuality={nearestPlace,fixedTrig,validSiteStates,siteStateResolver,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.69.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={groupCamp,nearestPlace,fixedTrig,validSiteStates,siteStateResolver,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.70.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

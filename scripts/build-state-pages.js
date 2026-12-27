@@ -140,7 +140,7 @@ function nearText(site) {
   return n ? (n.miles < 1 ? `In or next to ${n.name}, ${n.state}` : `${fmt(n.miles)} mi from ${n.name}, ${n.state}`) : 'n/a';
 }
 function table(rows, caption) {
-  const body = rows.map(s => `<tr><th scope="row">${esc(s.name)}</th><td>${esc(TYPE[s.m.t] || 'Other')}</td><td>${esc(nearText(s))}</td><td>${esc(amenityText(s.m))}</td><td>${esc(elevationText(s.m))}</td><td><a href="/#site=${encodeURIComponent(s.id)}">Open on map</a></td></tr>`).join('\n');
+  const body = rows.map(s => `<tr><th scope="row">${esc(s.name)}${s.m.h ? '<br><small>Scout or group camp. Public access not confirmed.</small>' : ''}</th><td>${esc(TYPE[s.m.t] || 'Other')}</td><td>${esc(nearText(s))}</td><td>${esc(amenityText(s.m))}</td><td>${esc(elevationText(s.m))}</td><td><a href="/#site=${encodeURIComponent(s.id)}">Open on map</a></td></tr>`).join('\n');
   return `<div class="kt-table-wrap"><table class="kt-listings"><caption>${esc(caption)}</caption>
 <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Nearest city of 5,000+</th><th scope="col">Amenities in the source record</th><th scope="col">Elevation</th><th scope="col">Map</th></tr></thead>
 <tbody>
