@@ -488,7 +488,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -522,7 +523,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -549,7 +551,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -575,61 +578,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.9616507,
-          41.189145
-        ]
-      },
-      "properties": {
-        "name": "Potawatomi Campground",
-        "source": "openstreetmap",
-        "tourism": "caravan_site",
-        "osm_id": 1006218110,
-        "osm_type": "node",
-        "id": "osm:node:1006218110",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/1006218110",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:1006218110"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.9228059,
-          41.1595605
-        ]
-      },
-      "properties": {
-        "name": "Davis Creek Group Camp",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "osm_id": 1006218113,
-        "osm_type": "node",
-        "id": "osm:node:1006218113",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/1006218113",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:1006218113"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -701,7 +651,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/1663450621"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -728,7 +679,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -756,7 +708,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -784,7 +737,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -836,7 +790,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/1663956524"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -888,7 +843,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/1663956572"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -942,7 +898,8 @@
             "source_url": "https://www.openstreetmap.org/node/5266026954"
           }
         ],
-        "description_source_record_id": "osm:node:5266026954"
+        "description_source_record_id": "osm:node:5266026954",
+        "state": "IN"
       }
     },
     {
@@ -995,7 +952,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/5266028748"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1047,7 +1005,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/1663956549"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1075,7 +1034,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1103,7 +1063,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1154,7 +1115,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/8686286912"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1183,7 +1145,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1233,7 +1196,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/1663966868"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1261,7 +1225,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1287,7 +1252,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1313,7 +1279,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1340,7 +1307,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1368,7 +1336,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1394,7 +1363,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1421,7 +1391,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1447,7 +1418,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1474,7 +1446,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1500,7 +1473,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1527,7 +1501,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1554,7 +1529,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1587,7 +1563,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1614,7 +1591,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1640,7 +1618,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1666,7 +1645,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1692,7 +1672,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1719,7 +1700,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1746,7 +1728,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1773,7 +1756,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1800,7 +1784,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1827,7 +1812,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1877,7 +1863,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/1691579666"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1904,7 +1891,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1931,7 +1919,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1957,7 +1946,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -1984,7 +1974,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -2011,7 +2002,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -2038,7 +2030,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -2065,7 +2058,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -2094,7 +2088,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -2121,7 +2116,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -2147,7 +2143,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -2173,7 +2170,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -2199,7 +2197,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -2225,34 +2224,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.1512319,
-          38.6685155
-        ]
-      },
-      "properties": {
-        "name": "General Butler State Park Campground",
-        "tourism": "caravan_site",
-        "osm_id": 2411451369,
-        "osm_type": "node",
-        "id": "osm:node:2411451369",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2411451369",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:2411451369"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -2279,272 +2252,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0915792,
-          41.7284341
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "capacity": "75",
-        "group_only": "yes",
-        "name": "10",
-        "note": "For youth groups only",
-        "operator": "Forest Preserve District of Dupage County",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 2593293529,
-        "osm_type": "node",
-        "id": "osm:node:2593293529",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2593293529",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:2593293529"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0929198,
-          41.7289047
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "capacity": "25",
-        "group_only": "yes",
-        "name": "9",
-        "note": "For youth groups only",
-        "operator": "Forest Preserve District of Dupage County",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "wheelchair": "yes",
-        "osm_id": 2593293530,
-        "osm_type": "node",
-        "id": "osm:node:2593293530",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2593293530",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:2593293530"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0928847,
-          41.7330319
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "capacity": "25",
-        "group_only": "yes",
-        "name": "7",
-        "note": "For youth groups only",
-        "operator": "Forest Preserve District of Dupage County",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 2593293532,
-        "osm_type": "node",
-        "id": "osm:node:2593293532",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2593293532",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:2593293532"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0930847,
-          41.7334328
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "capacity": "25",
-        "group_only": "yes",
-        "name": "6",
-        "note": "For youth groups only",
-        "operator": "Forest Preserve District of Dupage County",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 2593293533,
-        "osm_type": "node",
-        "id": "osm:node:2593293533",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2593293533",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:2593293533"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0912295,
-          41.7338589
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "capacity": "25",
-        "group_only": "yes",
-        "name": "4",
-        "note": "For youth groups only",
-        "operator": "Forest Preserve District of Dupage County",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 2593293534,
-        "osm_type": "node",
-        "id": "osm:node:2593293534",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2593293534",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:2593293534"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.090754,
-          41.7342197
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "capacity": "25",
-        "group_only": "yes",
-        "name": "3",
-        "note": "For youth groups only",
-        "operator": "Forest Preserve District of Dupage County",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 2593293536,
-        "osm_type": "node",
-        "id": "osm:node:2593293536",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2593293536",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:2593293536"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0898883,
-          41.7339365
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "capacity": "25",
-        "group_only": "yes",
-        "name": "2",
-        "note": "For youth groups only",
-        "operator": "Forest Preserve District of Dupage County",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 2593293538,
-        "osm_type": "node",
-        "id": "osm:node:2593293538",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2593293538",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:2593293538"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0887866,
-          41.7337595
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "capacity": "100",
-        "group_only": "yes",
-        "name": "1",
-        "note": "For youth groups only",
-        "operator": "Forest Preserve District of Dupage County",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 2593293539,
-        "osm_type": "node",
-        "id": "osm:node:2593293539",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2593293539",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:2593293539"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -2598,100 +2307,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/775079306"
           }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -86.2156726,
-          41.7948312
-        ]
-      },
-      "properties": {
-        "addr:city": "Niles",
-        "addr:housenumber": "33524",
-        "addr:postcode": "49120",
-        "addr:state": "MI",
-        "addr:street": "Bell Road",
-        "gnis:feature_id": "2402276",
-        "name": "Spaulding Lake Campground",
-        "phone": "+1-269-684-1393",
-        "tourism": "caravan_site",
-        "website": "https://www.spauldinglake.com/",
-        "osm_id": 2937772754,
-        "osm_type": "node",
-        "id": "osm:node:2937772754",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2937772754",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:2937772754"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.4583333,
-          41.7719444
-        ]
-      },
-      "properties": {
-        "name": "Green Valley Campground",
-        "tourism": "caravan_site",
-        "osm_id": 2939893046,
-        "osm_type": "node",
-        "id": "osm:node:2939893046",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2939893046",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:2939893046",
-          "osm:way:491402174"
-        ],
-        "addr:city": "Sturgis",
-        "addr:housenumber": "25499",
-        "addr:postcode": "49091",
-        "addr:state": "MI",
-        "addr:street": "Fawn River Road",
-        "gnis:feature_id": "2418261",
-        "phone": "+1-269-651-8760",
-        "website": "http://pennzoni.homestead.com/greenvalley.html",
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:way:491402174",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:07:06Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/way/491402174"
-          }
-        ]
+        "state": "IN"
       }
     },
     {
@@ -2718,7 +2335,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -2752,38 +2370,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.082253,
-          38.7610288
-        ]
-      },
-      "properties": {
-        "addr:city": "Olney",
-        "addr:housenumber": "5238",
-        "addr:postcode": "62450",
-        "addr:street": "North Silver Road",
-        "name": "Lakeside R.V. Park & Campground",
-        "tourism": "caravan_site",
-        "osm_id": 3112877280,
-        "osm_type": "node",
-        "id": "osm:node:3112877280",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3112877280",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:3112877280"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -2809,7 +2397,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -2835,7 +2424,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -2861,7 +2451,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -2894,7 +2485,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -2920,62 +2512,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.1845434,
-          38.6782737
-        ]
-      },
-      "properties": {
-        "name": "Two Rivers Campground",
-        "tourism": "caravan_site",
-        "osm_id": 4062125691,
-        "osm_type": "node",
-        "id": "osm:node:4062125691",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4062125691",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:4062125691",
-          "osm:way:590517526"
         ],
-        "addr:city": "Carrollton",
-        "addr:housenumber": "320",
-        "addr:postcode": "41008",
-        "addr:state": "KY",
-        "addr:street": "2nd Street",
-        "description": "RV Park located adjacent to Point Park on the Kentucky River.",
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "member_evidence": [
-          {
-            "source_record_id": "osm:way:590517526",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:07:06Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/way/590517526"
-          }
-        ]
+        "state": "IN"
       }
     },
     {
@@ -3008,7 +2546,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3063,7 +2602,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/relation/16610996"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3091,7 +2631,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3119,7 +2660,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3151,34 +2693,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7150779,
-          39.3401682
-        ]
-      },
-      "properties": {
-        "name": "Lakeside Campground",
-        "tourism": "camp_site",
-        "osm_id": 5370546869,
-        "osm_type": "node",
-        "id": "osm:node:5370546869",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5370546869",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:5370546869"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -3211,61 +2727,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7365711,
-          40.1360741
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 5984615419,
-        "osm_type": "node",
-        "id": "osm:node:5984615419",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5984615419",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:5984615419"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -86.7872097,
-          37.907886
-        ]
-      },
-      "properties": {
-        "name": "Vastwood Park",
-        "phone": "+1-270-927-8778",
-        "tourism": "camp_site",
-        "osm_id": 6893859385,
-        "osm_type": "node",
-        "id": "osm:node:6893859385",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6893859385",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:6893859385"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -3293,162 +2756,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.5623574,
-          41.6052984
-        ]
-      },
-      "properties": {
-        "name": "Camp Shabbona Woods",
-        "opening_hours": "Nov-Mar closed; Apr-Oct: 00:00-24:00",
-        "phone": "+1-855-937-2267",
-        "phone:mnemonic": "+1-855-YES-CAMP",
-        "tourism": "camp_site",
-        "website": "https://fpdcc.com/places/locations/camp-shabbona-woods/",
-        "osm_id": 6947280269,
-        "osm_type": "node",
-        "id": "osm:node:6947280269",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6947280269",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:6947280269"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0923794,
-          41.7346002
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "capacity": "25",
-        "group_only": "yes",
-        "name": "5",
-        "operator": "Forest Preserve District of Dupage County",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 7436310672,
-        "osm_type": "node",
-        "id": "osm:node:7436310672",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7436310672",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:7436310672"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7402979,
-          40.1323429
-        ]
-      },
-      "properties": {
-        "charge": "10 USD",
-        "fee": "yes",
-        "payment:cash": "yes",
-        "tourism": "camp_site",
-        "osm_id": 7865884148,
-        "osm_type": "node",
-        "id": "osm:node:7865884148",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7865884148",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:7865884148"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -84.808628,
-          39.3708647
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 8045226356,
-        "osm_type": "node",
-        "id": "osm:node:8045226356",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/8045226356",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:8045226356"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.835965,
-          38.3510984
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "addr:city": "Mount Carmel",
-        "addr:housenumber": "9285",
-        "addr:postcode": "62863",
-        "addr:state": "IL",
-        "addr:street": "Baell Woods Avenue",
-        "capacity": "16",
-        "electricity": "no",
-        "name": "Camping at Baell Woods",
-        "operator": "State (Illinois DNR)",
-        "shower": "no",
-        "tourism": "camp_site",
-        "osm_id": 8144134548,
-        "osm_type": "node",
-        "id": "osm:node:8144134548",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/8144134548",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:8144134548"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -3476,7 +2785,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3504,7 +2814,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3531,7 +2842,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3558,7 +2870,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3585,7 +2898,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3612,7 +2926,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3638,7 +2953,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3665,7 +2981,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3691,7 +3008,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3717,7 +3035,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3743,7 +3062,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3769,7 +3089,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3795,7 +3116,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3821,7 +3143,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3847,7 +3170,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3873,7 +3197,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3899,7 +3224,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3925,7 +3251,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3951,7 +3278,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -3977,7 +3305,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4003,7 +3332,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4029,7 +3359,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4055,7 +3386,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4081,7 +3413,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4107,7 +3440,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4133,7 +3467,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4159,7 +3494,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4186,7 +3522,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4212,7 +3549,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4240,7 +3578,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4267,7 +3606,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4295,7 +3635,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4321,7 +3662,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4348,7 +3690,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4374,7 +3717,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4400,7 +3744,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4426,7 +3771,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4452,7 +3798,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4478,7 +3825,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4504,7 +3852,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4530,7 +3879,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4556,40 +3906,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.2213167,
-          38.2313451
-        ]
-      },
-      "properties": {
-        "addr:city": "Shelbyville",
-        "addr:housenumber": "1433",
-        "addr:state": "KY",
-        "addr:street": "Burks Branch Road",
-        "leisure": "park",
-        "name": "Lake Shelby Campground",
-        "tourism": "caravan_site",
-        "website": "https://shelbycountyparks.com/our-parks/lake-shelby-campground/",
-        "osm_id": 8947567896,
-        "osm_type": "node",
-        "id": "osm:node:8947567896",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/8947567896",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:8947567896"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -4615,7 +3933,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4643,7 +3962,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4755,7 +4075,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/9258019917"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4782,100 +4103,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0387939,
-          39.6972066
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "name": "Fox Squirrel Campground",
-        "operator": "Illinois Department of Natural Resources",
-        "operator:short": "Illinois DNR",
-        "operator:type": "public",
-        "operator:wikidata": "Q16846582",
-        "operator:wikipedia": "en:Illinois Department of Natural Resources",
-        "tourism": "camp_site",
-        "osm_id": 9454210427,
-        "osm_type": "node",
-        "id": "osm:node:9454210427",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9454210427",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:9454210427"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0361793,
-          39.7014031
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "name": "Gray Squirrel Campground",
-        "operator": "Illinois Department of Natural Resources",
-        "operator:short": "Illinois DNR",
-        "operator:type": "public",
-        "operator:wikidata": "Q16846582",
-        "operator:wikipedia": "en:Illinois Department of Natural Resources",
-        "tourism": "camp_site",
-        "osm_id": 9454210438,
-        "osm_type": "node",
-        "id": "osm:node:9454210438",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9454210438",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:9454210438"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0393876,
-          39.7002481
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "tourism": "camp_site",
-        "osm_id": 9454210439,
-        "osm_type": "node",
-        "id": "osm:node:9454210439",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9454210439",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:9454210439"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -4902,7 +4131,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4930,7 +4160,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4956,7 +4187,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -4985,7 +4217,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5013,7 +4246,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5041,7 +4275,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5092,7 +4327,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/11062073819"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5143,7 +4379,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/11062073816"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5205,7 +4442,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/11062073810"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5256,7 +4494,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/11062073818"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5307,7 +4546,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/11062073817"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5335,7 +4575,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5386,7 +4627,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/11062073825"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5414,7 +4656,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5445,35 +4688,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7191909,
-          39.3426631
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Oak Ridge Group Camp",
-        "tourism": "camp_site",
-        "osm_id": 10307988033,
-        "osm_type": "node",
-        "id": "osm:node:10307988033",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10307988033",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:10307988033"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -5506,7 +4722,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5539,7 +4756,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5568,7 +4786,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5595,7 +4814,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5622,7 +4842,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5649,7 +4870,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5676,7 +4898,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5703,33 +4926,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -86.1190095,
-          37.9905461
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 11356539573,
-        "osm_type": "node",
-        "id": "osm:node:11356539573",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11356539573",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11356539573"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -5756,7 +4954,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -5782,527 +4981,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6488709,
-          37.8907216
-        ]
-      },
-      "properties": {
-        "name": "Site 1",
-        "tourism": "camp_site",
-        "osm_id": 11776251166,
-        "osm_type": "node",
-        "id": "osm:node:11776251166",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251166",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251166"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6490324,
-          37.8916678
-        ]
-      },
-      "properties": {
-        "name": "Site 2",
-        "tourism": "camp_site",
-        "osm_id": 11776251167,
-        "osm_type": "node",
-        "id": "osm:node:11776251167",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251167",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251167"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6490087,
-          37.8923265
-        ]
-      },
-      "properties": {
-        "name": "Site 3",
-        "tourism": "camp_site",
-        "osm_id": 11776251168,
-        "osm_type": "node",
-        "id": "osm:node:11776251168",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251168",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251168"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6474431,
-          37.8926526
-        ]
-      },
-      "properties": {
-        "name": "Site 4",
-        "tourism": "camp_site",
-        "osm_id": 11776251169,
-        "osm_type": "node",
-        "id": "osm:node:11776251169",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251169",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251169"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6436936,
-          37.8940981
-        ]
-      },
-      "properties": {
-        "name": "Site 7",
-        "tourism": "camp_site",
-        "osm_id": 11776251170,
-        "osm_type": "node",
-        "id": "osm:node:11776251170",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251170",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251170"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6428043,
-          37.8895751
-        ]
-      },
-      "properties": {
-        "name": "Site 11",
-        "tourism": "camp_site",
-        "osm_id": 11776251171,
-        "osm_type": "node",
-        "id": "osm:node:11776251171",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251171",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251171",
-          "osm:node:11776251172",
-          "osm:node:11776251185"
-        ],
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:node:11776251172",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:07:06Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/11776251172"
-          },
-          {
-            "source_record_id": "osm:node:11776251185",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:07:06Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/11776251185"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6417551,
-          37.8927323
-        ]
-      },
-      "properties": {
-        "name": "Site 8",
-        "tourism": "camp_site",
-        "osm_id": 11776251173,
-        "osm_type": "node",
-        "id": "osm:node:11776251173",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251173",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251173"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6447646,
-          37.894692
-        ]
-      },
-      "properties": {
-        "name": "Site 6",
-        "tourism": "camp_site",
-        "osm_id": 11776251174,
-        "osm_type": "node",
-        "id": "osm:node:11776251174",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251174",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251174"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.645859,
-          37.8950574
-        ]
-      },
-      "properties": {
-        "name": "Site 5",
-        "tourism": "camp_site",
-        "osm_id": 11776251175,
-        "osm_type": "node",
-        "id": "osm:node:11776251175",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251175",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251175"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6409396,
-          37.891816
-        ]
-      },
-      "properties": {
-        "name": "Site 9",
-        "tourism": "camp_site",
-        "osm_id": 11776251176,
-        "osm_type": "node",
-        "id": "osm:node:11776251176",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251176",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251176"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6542334,
-          37.8975265
-        ]
-      },
-      "properties": {
-        "name": "Site 1",
-        "tourism": "camp_site",
-        "osm_id": 11776251177,
-        "osm_type": "node",
-        "id": "osm:node:11776251177",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251177",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251177"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.654136,
-          37.8970963
-        ]
-      },
-      "properties": {
-        "name": "Site 2",
-        "tourism": "camp_site",
-        "osm_id": 11776251178,
-        "osm_type": "node",
-        "id": "osm:node:11776251178",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251178",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251178"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.654468,
-          37.895873
-        ]
-      },
-      "properties": {
-        "name": "Site 3",
-        "tourism": "camp_site",
-        "osm_id": 11776251179,
-        "osm_type": "node",
-        "id": "osm:node:11776251179",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251179",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251179"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6543096,
-          37.8955245
-        ]
-      },
-      "properties": {
-        "name": "Site 4",
-        "tourism": "camp_site",
-        "osm_id": 11776251180,
-        "osm_type": "node",
-        "id": "osm:node:11776251180",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251180",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251180"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6523116,
-          37.8951063
-        ]
-      },
-      "properties": {
-        "name": "Site 6",
-        "tourism": "camp_site",
-        "osm_id": 11776251181,
-        "osm_type": "node",
-        "id": "osm:node:11776251181",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251181",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251181"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6526893,
-          37.8935969
-        ]
-      },
-      "properties": {
-        "name": "Site 7",
-        "tourism": "camp_site",
-        "osm_id": 11776251182,
-        "osm_type": "node",
-        "id": "osm:node:11776251182",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251182",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251182"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6537689,
-          37.8929786
-        ]
-      },
-      "properties": {
-        "name": "Site 8",
-        "tourism": "camp_site",
-        "osm_id": 11776251183,
-        "osm_type": "node",
-        "id": "osm:node:11776251183",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251183",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251183"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6537,
-          37.8925886
-        ]
-      },
-      "properties": {
-        "name": "Site 9",
-        "tourism": "camp_site",
-        "osm_id": 11776251184,
-        "osm_type": "node",
-        "id": "osm:node:11776251184",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11776251184",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:11776251184"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -6328,7 +5008,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6354,34 +5035,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6485187,
-          37.8937258
-        ]
-      },
-      "properties": {
-        "name": "Staff Area",
-        "tourism": "camp_site",
-        "osm_id": 12632079530,
-        "osm_type": "node",
-        "id": "osm:node:12632079530",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/12632079530",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:12632079530"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -6408,34 +5063,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.7115009,
-          38.0743473
-        ]
-      },
-      "properties": {
-        "name": "Brooks RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 12731999477,
-        "osm_type": "node",
-        "id": "osm:node:12731999477",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/12731999477",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:12731999477"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -6466,7 +5095,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6494,7 +5124,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6524,7 +5155,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6554,7 +5186,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6581,7 +5214,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6608,7 +5242,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6635,7 +5270,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6661,7 +5297,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6687,7 +5324,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6713,7 +5351,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6739,7 +5378,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6765,7 +5405,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6791,7 +5432,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6817,7 +5459,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6843,7 +5486,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6869,7 +5513,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6895,7 +5540,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6921,7 +5567,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6947,7 +5594,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -6974,7 +5622,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7008,7 +5657,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7047,7 +5697,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7083,7 +5734,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7110,34 +5762,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.8359568,
-          38.3501011
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "tourism": "camp_site",
-        "osm_id": 13946277124,
-        "osm_type": "node",
-        "id": "osm:node:13946277124",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13946277124",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:node:13946277124"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -7164,7 +5790,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7195,7 +5822,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7226,7 +5854,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7256,7 +5885,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7285,7 +5915,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7316,7 +5947,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7345,7 +5977,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7380,7 +6013,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7407,7 +6041,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7443,7 +6078,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7479,7 +6115,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7508,7 +6145,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7538,7 +6176,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7564,7 +6203,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7594,7 +6234,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7627,7 +6268,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7654,7 +6296,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7681,7 +6324,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7708,172 +6352,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -84.8027275,
-          38.2102289
-        ]
-      },
-      "properties": {
-        "name": "Elkhorn Campground",
-        "tourism": "caravan_site",
-        "osm_id": 311524719,
-        "osm_type": "way",
-        "id": "osm:way:311524719",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/311524719",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:311524719"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.5351555,
-          40.0069716
-        ]
-      },
-      "properties": {
-        "name": "East Camp Site",
-        "tourism": "camp_site",
-        "osm_id": 329792263,
-        "osm_type": "way",
-        "id": "osm:way:329792263",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/329792263",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:329792263"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.5620258,
-          40.0252907
-        ]
-      },
-      "properties": {
-        "name": "Group Campgrounds",
-        "tourism": "camp_site",
-        "osm_id": 329792264,
-        "osm_type": "way",
-        "id": "osm:way:329792264",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/329792264",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:329792264",
-          "osm:way:329792265"
-        ],
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:way:329792265",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:07:06Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/way/329792265"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.569352,
-          40.0146901
-        ]
-      },
-      "properties": {
-        "name": "Tent Campgrounds",
-        "tourism": "camp_site",
-        "osm_id": 329792275,
-        "osm_type": "way",
-        "id": "osm:way:329792275",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/329792275",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:329792275"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.6758018,
-          38.0028813
-        ]
-      },
-      "properties": {
-        "addr:city": "Shepherdsville",
-        "addr:housenumber": "2433",
-        "addr:postcode": "40165",
-        "addr:state": "KY",
-        "addr:street": "Highway 44 East",
-        "name": "Louisville South KOA",
-        "operator": "KOA",
-        "tourism": "camp_site",
-        "website": "https://koa.com/campgrounds/louisville-south/",
-        "osm_id": 340208577,
-        "osm_type": "way",
-        "id": "osm:way:340208577",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/340208577",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:340208577"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -7927,7 +6407,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/346636599"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7956,7 +6437,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -7985,7 +6467,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8011,7 +6494,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8044,7 +6528,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8075,7 +6560,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8102,7 +6588,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8129,7 +6616,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8157,37 +6645,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0250305,
-          41.5123895
-        ]
-      },
-      "properties": {
-        "fee": "yes",
-        "name": "Martin Campground",
-        "phone": "+1 815 726 3173",
-        "tents": "yes",
-        "tourism": "caravan_site",
-        "osm_id": 455491127,
-        "osm_type": "way",
-        "id": "osm:way:455491127",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/455491127",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:455491127"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -8214,34 +6673,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.6019409,
-          41.4019576
-        ]
-      },
-      "properties": {
-        "name": "Goodenow Grove Campground",
-        "tourism": "camp_site",
-        "osm_id": 458638673,
-        "osm_type": "way",
-        "id": "osm:way:458638673",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/458638673",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:458638673"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -8271,60 +6704,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0900424,
-          41.7318679
-        ]
-      },
-      "properties": {
-        "name": "Greene Valley Forest Preserve Youth-Group Campgrounds",
-        "tourism": "camp_site",
-        "osm_id": 472869720,
-        "osm_type": "way",
-        "id": "osm:way:472869720",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/472869720",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:472869720"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.3795706,
-          38.7259059
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 475416223,
-        "osm_type": "way",
-        "id": "osm:way:475416223",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/475416223",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:475416223"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -8352,7 +6733,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8380,7 +6762,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8406,7 +6789,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8434,7 +6818,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8462,7 +6847,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8492,7 +6878,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8520,7 +6907,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8547,7 +6935,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8573,7 +6962,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8605,7 +6995,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8632,7 +7023,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8664,7 +7056,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8691,7 +7084,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8718,7 +7112,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8744,40 +7139,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -84.8681511,
-          38.2858701
-        ]
-      },
-      "properties": {
-        "addr:city": "Frankfort",
-        "addr:housenumber": "1489",
-        "addr:postcode": "40601",
-        "addr:state": "KY",
-        "addr:street": "Port Collins Road",
-        "name": "Ky River Campground",
-        "tourism": "camp_site",
-        "website": "kyrivercampground.com",
-        "osm_id": 597046921,
-        "osm_type": "way",
-        "id": "osm:way:597046921",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/597046921",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:597046921"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -8810,7 +7173,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8837,7 +7201,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8863,7 +7228,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8889,7 +7255,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8915,7 +7282,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8941,7 +7309,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8967,7 +7336,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -8993,7 +7363,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9020,7 +7391,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9096,7 +7468,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/863389593"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9159,7 +7532,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/620593112"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9189,7 +7563,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9221,7 +7596,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9247,7 +7623,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9275,7 +7652,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9302,7 +7680,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9332,7 +7711,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9358,7 +7738,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9390,7 +7771,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9417,7 +7799,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9456,48 +7839,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7867318,
-          41.6249547
-        ]
-      },
-      "properties": {
-        "addr:city": "Oak Forest",
-        "addr:housenumber": "14630",
-        "addr:postcode": "60452",
-        "addr:state": "IL",
-        "addr:street": "Oak Park Avenue",
-        "camp_site": "serviced",
-        "fee": "yes",
-        "leisure": "park",
-        "name": "Camp Sullivan",
-        "operator": "Forest Preserve District of Cook County",
-        "operator:type": "public",
-        "operator:wikidata": "Q5469080",
-        "operator:wikipedia": "en:Forest Preserve District of Cook County",
-        "owner": "Forest Preserve District of Cook County",
-        "tourism": "camp_site",
-        "website": "https://fpdcc.com/",
-        "osm_id": 690417579,
-        "osm_type": "way",
-        "id": "osm:way:690417579",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/690417579",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:690417579"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -9539,66 +7882,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0239916,
-          41.2132397
-        ]
-      },
-      "properties": {
-        "name": "Chippewa Campground",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "osm_id": 694418131,
-        "osm_type": "way",
-        "id": "osm:way:694418131",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/694418131",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:694418131"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7100439,
-          39.3380637
-        ]
-      },
-      "properties": {
-        "capacity": "105",
-        "name": "Plain View Campground",
-        "operator": "Illinois Department of Natural Resources",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "tents": "yes",
-        "tourism": "caravan_site",
-        "osm_id": 704706840,
-        "osm_type": "way",
-        "id": "osm:way:704706840",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/704706840",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:704706840"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -9624,7 +7909,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9663,33 +7949,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.5182056,
-          38.7170284
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 723888015,
-        "osm_type": "way",
-        "id": "osm:way:723888015",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/723888015",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:723888015"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -9715,7 +7976,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9742,7 +8004,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9769,7 +8032,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9797,7 +8061,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9824,7 +8089,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9852,7 +8118,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9879,7 +8146,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9905,7 +8173,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9931,7 +8200,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9957,7 +8227,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -9983,7 +8254,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10009,7 +8281,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10035,7 +8308,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10072,33 +8346,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.9322844,
-          40.3340553
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 806461442,
-        "osm_type": "way",
-        "id": "osm:way:806461442",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/806461442",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:806461442"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -10135,7 +8384,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10226,33 +8476,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/973377832"
           }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.9606507,
-          40.3781416
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 824249942,
-        "osm_type": "way",
-        "id": "osm:way:824249942",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/824249942",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:824249942"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -10284,61 +8509,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.9118287,
-          39.34121
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "name": "Round Grove Sportsman Club",
-        "tourism": "camp_site",
-        "osm_id": 835321357,
-        "osm_type": "way",
-        "id": "osm:way:835321357",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/835321357",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:835321357"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.2591205,
-          38.0306631
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 848669430,
-        "osm_type": "way",
-        "id": "osm:way:848669430",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/848669430",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:848669430"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -10376,7 +8548,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10402,7 +8575,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10428,7 +8602,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10455,7 +8630,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10482,7 +8658,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10509,7 +8686,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10555,7 +8733,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10581,7 +8760,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10607,37 +8787,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.741437,
-          40.1357644
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "name": "Erie",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 915495965,
-        "osm_type": "way",
-        "id": "osm:way:915495965",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/915495965",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:915495965"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -10663,7 +8814,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10689,7 +8841,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10723,7 +8876,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10750,7 +8904,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10777,7 +8932,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10820,45 +8976,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.9025087,
-          41.7096107
-        ]
-      },
-      "properties": {
-        "addr:city": "Willow Springs",
-        "addr:housenumber": "9600",
-        "addr:postcode": "60480",
-        "addr:state": "IL",
-        "addr:street": "Wolf Road",
-        "check_date": "2026-08-07",
-        "fee": "yes",
-        "name": "Camp Bullfrog Lake",
-        "operator": "Forest Preserve District of Cook County",
-        "operator:wikipedia": "en:Forest Preserve District of Cook County",
-        "owner": "Forest Preserve District of Cook County",
-        "tourism": "camp_site",
-        "website": "https://fpdcc.com/places/locations/camp-bullfrog-lake/",
-        "osm_id": 969954070,
-        "osm_type": "way",
-        "id": "osm:way:969954070",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/969954070",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:969954070"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -10887,7 +9006,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10917,7 +9037,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10946,7 +9067,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -10978,7 +9100,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11011,7 +9134,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11045,7 +9169,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11093,7 +9218,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11120,193 +9246,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7879346,
-          41.6244628
-        ]
-      },
-      "properties": {
-        "building": "cabin",
-        "camp_site:electric": "yes",
-        "camp_site:fire": "ring",
-        "camp_site:water": "no",
-        "ref": "4",
-        "tourism": "camp_site",
-        "osm_id": 1012618287,
-        "osm_type": "way",
-        "id": "osm:way:1012618287",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1012618287",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1012618287"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7881273,
-          41.6241249
-        ]
-      },
-      "properties": {
-        "building": "cabin",
-        "camp_site:electric": "yes",
-        "camp_site:fire": "ring",
-        "camp_site:water": "no",
-        "ref": "6",
-        "tourism": "camp_site",
-        "osm_id": 1012618288,
-        "osm_type": "way",
-        "id": "osm:way:1012618288",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1012618288",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1012618288"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7881022,
-          41.6242645
-        ]
-      },
-      "properties": {
-        "building": "cabin",
-        "camp_site:electric": "yes",
-        "camp_site:fire": "ring",
-        "camp_site:water": "no",
-        "ref": "5",
-        "tourism": "camp_site",
-        "osm_id": 1012618289,
-        "osm_type": "way",
-        "id": "osm:way:1012618289",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1012618289",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1012618289"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7880877,
-          41.6239617
-        ]
-      },
-      "properties": {
-        "building": "cabin",
-        "camp_site:electric": "yes",
-        "camp_site:fire": "ring",
-        "camp_site:water": "no",
-        "ref": "7",
-        "tourism": "camp_site",
-        "osm_id": 1012618290,
-        "osm_type": "way",
-        "id": "osm:way:1012618290",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1012618290",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1012618290"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7880859,
-          41.6237864
-        ]
-      },
-      "properties": {
-        "building": "cabin",
-        "camp_site:electric": "yes",
-        "camp_site:fire": "ring",
-        "camp_site:water": "no",
-        "ref": "8",
-        "tourism": "camp_site",
-        "osm_id": 1012618291,
-        "osm_type": "way",
-        "id": "osm:way:1012618291",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1012618291",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1012618291"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7878883,
-          41.6235195
-        ]
-      },
-      "properties": {
-        "building": "cabin",
-        "camp_site:electric": "yes",
-        "camp_site:fire": "ring",
-        "camp_site:water": "no",
-        "ref": "9",
-        "tourism": "camp_site",
-        "osm_id": 1012618292,
-        "osm_type": "way",
-        "id": "osm:way:1012618292",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1012618292",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1012618292"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -11333,7 +9274,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11372,7 +9314,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11399,7 +9342,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11425,7 +9369,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11452,44 +9397,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.3672732,
-          41.7969932
-        ]
-      },
-      "properties": {
-        "addr:city": "Sturgis",
-        "addr:housenumber": "68911",
-        "addr:state": "MI",
-        "addr:street": "Plumb School Road",
-        "ele": "284",
-        "gnis:feature_id": "2418250",
-        "leisure": "park",
-        "name": "Cade Lake County Park",
-        "operator": "St. Joseph County",
-        "tourism": "camp_site",
-        "website": "https://www.stjosephcountymi.org/Home/Components/FacilityDirectory/FacilityDirectory/10/97",
-        "wikidata": "Q34911272",
-        "osm_id": 1065542761,
-        "osm_type": "way",
-        "id": "osm:way:1065542761",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1065542761",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1065542761"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -11515,7 +9424,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11548,64 +9458,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.7023386,
-          37.9801831
-        ]
-      },
-      "properties": {
-        "name": "Grandma's RV Camping",
-        "tourism": "caravan_site",
-        "osm_id": 1089809247,
-        "osm_type": "way",
-        "id": "osm:way:1089809247",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1089809247",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1089809247"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0031062,
-          38.2431646
-        ]
-      },
-      "properties": {
-        "brand": "KOA",
-        "brand:wikidata": "Q16988635",
-        "name": "Grayville KOA Holiday",
-        "short_name": "KOA",
-        "tourism": "caravan_site",
-        "osm_id": 1092484338,
-        "osm_type": "way",
-        "id": "osm:way:1092484338",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1092484338",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1092484338"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -11640,7 +9494,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11666,7 +9521,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11702,7 +9558,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11737,7 +9594,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11773,7 +9631,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11810,7 +9669,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11842,7 +9702,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11869,7 +9730,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11899,7 +9761,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11929,7 +9792,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11956,7 +9820,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -11983,7 +9848,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12011,7 +9877,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12042,7 +9909,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12073,7 +9941,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12105,7 +9974,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12133,7 +10003,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12161,7 +10032,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12189,35 +10061,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.9445417,
-          37.9978929
-        ]
-      },
-      "properties": {
-        "addr:street": "west point",
-        "name": "Salt River Recreation Park",
-        "tourism": "camp_site",
-        "osm_id": 1131866111,
-        "osm_type": "way",
-        "id": "osm:way:1131866111",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1131866111",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1131866111"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -12243,7 +10088,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12272,7 +10118,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12298,7 +10145,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12325,7 +10173,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12351,33 +10200,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -86.1642561,
-          37.9927799
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1137084210,
-        "osm_type": "way",
-        "id": "osm:way:1137084210",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1137084210",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1137084210"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -12403,7 +10227,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12429,7 +10254,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12455,7 +10281,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12482,7 +10309,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12511,120 +10339,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.5160279,
-          37.810281
-        ]
-      },
-      "properties": {
-        "addr:city": "Bardstown",
-        "addr:housenumber": "3022",
-        "addr:postcode": "40004",
-        "addr:street": "Boston Road",
-        "name": "White Acres Campground",
-        "tourism": "camp_site",
-        "website": "https://whiteacrescampground.com/",
-        "osm_id": 1147227452,
-        "osm_type": "way",
-        "id": "osm:way:1147227452",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1147227452",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1147227452"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.4897201,
-          37.8368357
-        ]
-      },
-      "properties": {
-        "addr:city": "Bardstown",
-        "addr:housenumber": "2289",
-        "addr:postcode": "40004",
-        "addr:street": "Templin Avenue",
-        "name": "Lil patch of Heaven Campground",
-        "tourism": "camp_site",
-        "osm_id": 1147227459,
-        "osm_type": "way",
-        "id": "osm:way:1147227459",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1147227459",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1147227459"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -88.0722564,
-          41.5672341
-        ]
-      },
-      "properties": {
-        "name": "Legacy Campground",
-        "tourism": "camp_site",
-        "osm_id": 1150497888,
-        "osm_type": "way",
-        "id": "osm:way:1150497888",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1150497888",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1150497888",
-          "osm:way:1150497895"
-        ],
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:way:1150497895",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:07:06Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/way/1150497895"
-          }
-        ]
+        "state": "IN"
       }
     },
     {
@@ -12650,7 +10366,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12686,7 +10403,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12718,7 +10436,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12750,7 +10469,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12782,7 +10502,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12825,7 +10546,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12854,7 +10576,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12882,61 +10605,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.5723493,
-          40.0119653
-        ]
-      },
-      "properties": {
-        "name": "Family Campgrounds",
-        "tourism": "caravan_site",
-        "osm_id": 1173571867,
-        "osm_type": "way",
-        "id": "osm:way:1173571867",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1173571867",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1173571867"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.0548436,
-          38.7396269
-        ]
-      },
-      "properties": {
-        "name": "Ghent RV Park",
-        "tourism": "camp_site",
-        "osm_id": 1174695046,
-        "osm_type": "way",
-        "id": "osm:way:1174695046",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1174695046",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1174695046"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -12962,7 +10632,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -12989,7 +10660,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13015,7 +10687,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13045,7 +10718,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13080,7 +10754,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13114,7 +10789,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13143,7 +10819,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13175,7 +10852,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13202,7 +10880,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13232,7 +10911,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13263,7 +10943,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13290,59 +10971,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7366679,
-          40.1336769
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 1222352955,
-        "osm_type": "way",
-        "id": "osm:way:1222352955",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1222352955",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1222352955"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7349958,
-          40.1347787
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 1222352956,
-        "osm_type": "way",
-        "id": "osm:way:1222352956",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1222352956",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1222352956"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -13368,7 +10998,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13394,7 +11025,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13434,7 +11066,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13462,59 +11095,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7431632,
-          40.1997245
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 1239532834,
-        "osm_type": "way",
-        "id": "osm:way:1239532834",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1239532834",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1239532834"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.744548,
-          40.1979498
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 1239532835,
-        "osm_type": "way",
-        "id": "osm:way:1239532835",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1239532835",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1239532835"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -13542,7 +11124,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13568,7 +11151,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13594,7 +11178,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13620,7 +11205,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13646,7 +11232,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13679,7 +11266,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13711,40 +11299,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.7634293,
-          38.0742617
-        ]
-      },
-      "properties": {
-        "access": "permit",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Horine Reservation Campground",
-        "operator": "Louisville Parks and Recreation",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 1293785058,
-        "osm_type": "way",
-        "id": "osm:way:1293785058",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1293785058",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1293785058"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -13776,7 +11332,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13808,7 +11365,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13845,7 +11403,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13871,7 +11430,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13910,7 +11470,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13936,7 +11497,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13962,7 +11524,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -13989,33 +11552,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -87.7520356,
-          38.4067552
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1314391819,
-        "osm_type": "way",
-        "id": "osm:way:1314391819",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1314391819",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1314391819"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -14041,7 +11579,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14067,7 +11606,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14093,7 +11633,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14119,7 +11660,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14145,7 +11687,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14171,7 +11714,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14197,7 +11741,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14223,7 +11768,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14250,7 +11796,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14276,7 +11823,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14302,7 +11850,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14330,7 +11879,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14358,7 +11908,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14408,7 +11959,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1388496857"
           }
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14436,7 +11988,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14463,34 +12016,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -86.026111,
-          37.9033138
-        ]
-      },
-      "properties": {
-        "name": "Camp Carlson Army Recreational Area",
-        "tourism": "caravan_site",
-        "osm_id": 1418164537,
-        "osm_type": "way",
-        "id": "osm:way:1418164537",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1418164537",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1418164537"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -14527,7 +12054,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14560,7 +12088,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14587,7 +12116,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14613,7 +12143,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14640,7 +12171,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14667,7 +12199,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14696,7 +12229,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14722,7 +12256,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14749,7 +12284,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14775,7 +12311,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14802,7 +12339,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14830,7 +12368,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14856,7 +12395,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14882,7 +12422,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14911,34 +12452,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -85.0118307,
-          38.3228193
-        ]
-      },
-      "properties": {
-        "leisure": "summer_camp",
-        "tourism": "camp_site",
-        "osm_id": 1467890591,
-        "osm_type": "way",
-        "id": "osm:way:1467890591",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1467890591",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1467890591"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -14964,7 +12479,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -14991,7 +12507,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15018,7 +12535,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15047,7 +12565,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15080,7 +12599,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15121,7 +12641,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15152,7 +12673,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15183,63 +12705,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -86.5093857,
-          37.9751917
-        ]
-      },
-      "properties": {
-        "name": "YellowBank Campground",
-        "tourism": "camp_site",
-        "osm_id": 1553739660,
-        "osm_type": "way",
-        "id": "osm:way:1553739660",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1553739660",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1553739660"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -84.9281292,
-          38.7733902
-        ]
-      },
-      "properties": {
-        "name": "Sunset Haven Riverfront Campground",
-        "power_supply": "yes",
-        "tourism": "caravan_site",
-        "website": "https://sunsethavencampground.com/",
-        "osm_id": 1559803073,
-        "osm_type": "way",
-        "id": "osm:way:1559803073",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1559803073",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1559803073"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -15265,7 +12732,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15293,7 +12761,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15324,7 +12793,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15351,34 +12821,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -84.9374217,
-          38.6639565
-        ]
-      },
-      "properties": {
-        "name": "Sparta Campground",
-        "tourism": "camp_site",
-        "osm_id": 1579898414,
-        "osm_type": "way",
-        "id": "osm:way:1579898414",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1579898414",
-        "source_retrieved_at": "2026-12-27T11:07:06Z",
-        "source_ids": [
-          "osm:way:1579898414"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "IN"
       }
     },
     {
@@ -15407,7 +12851,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15434,7 +12879,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15460,7 +12906,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15494,7 +12941,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15530,7 +12978,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15563,7 +13012,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15591,7 +13041,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15624,7 +13075,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15654,7 +13106,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15683,7 +13136,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15711,7 +13165,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     },
     {
@@ -15738,7 +13193,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "IN"
       }
     }
   ],

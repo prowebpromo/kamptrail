@@ -92,199 +92,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2409953,
-          40.5201921
-        ]
-      },
-      "properties": {
-        "addr:state": "PA",
-        "ele": "151",
-        "gnis:feature_id": "1194011",
-        "name": "Haycock Camping Ministries",
-        "tourism": "camp_site",
-        "osm_id": 368989657,
-        "osm_type": "node",
-        "id": "osm:node:368989657",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/368989657",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:368989657"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.1383811,
-          41.1993786
-        ]
-      },
-      "properties": {
-        "name": "ADK Camp",
-        "tourism": "camp_site",
-        "osm_id": 813243746,
-        "osm_type": "node",
-        "id": "osm:node:813243746",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/813243746",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:813243746"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.1397785,
-          41.1944379
-        ]
-      },
-      "properties": {
-        "name": "ACA Camp",
-        "tourism": "camp_site",
-        "osm_id": 813244258,
-        "osm_type": "node",
-        "id": "osm:node:813244258",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/813244258",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:813244258"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.1359832,
-          41.2009688
-        ]
-      },
-      "properties": {
-        "name": "Baker Camp",
-        "tourism": "camp_site",
-        "osm_id": 813245387,
-        "osm_type": "node",
-        "id": "osm:node:813245387",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/813245387",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:813245387"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0830537,
-          41.1021807
-        ]
-      },
-      "properties": {
-        "name": "Camp Great Bend",
-        "tourism": "camp_site",
-        "osm_id": 995174669,
-        "osm_type": "node",
-        "id": "osm:node:995174669",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/995174669",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:995174669"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0902206,
-          41.1056489
-        ]
-      },
-      "properties": {
-        "name": "Camp Big Springs",
-        "tourism": "camp_site",
-        "osm_id": 995174675,
-        "osm_type": "node",
-        "id": "osm:node:995174675",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/995174675",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:995174675"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.1075154,
-          41.1293716
-        ]
-      },
-      "properties": {
-        "name": "Camp Firestone",
-        "tourism": "camp_site",
-        "osm_id": 995174679,
-        "osm_type": "node",
-        "id": "osm:node:995174679",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/995174679",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:995174679"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -313,34 +122,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.9390643,
-          41.3820718
-        ]
-      },
-      "properties": {
-        "name": "Trails End Campground",
-        "tourism": "caravan_site",
-        "osm_id": 1376389659,
-        "osm_type": "node",
-        "id": "osm:node:1376389659",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/1376389659",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:1376389659"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -367,7 +150,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -400,34 +184,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.0675032,
-          41.2321545
-        ]
-      },
-      "properties": {
-        "name": "Beaver Pond Campsite",
-        "tourism": "camp_site",
-        "osm_id": 2472361332,
-        "osm_type": "node",
-        "id": "osm:node:2472361332",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2472361332",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:2472361332"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -459,7 +217,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -490,7 +249,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -519,7 +279,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -554,7 +315,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -585,7 +347,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -621,7 +384,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -662,94 +426,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4331546,
-          40.3703856
-        ]
-      },
-      "properties": {
-        "name": "Fort Akela",
-        "tourism": "camp_site",
-        "osm_id": 4463485846,
-        "osm_type": "node",
-        "id": "osm:node:4463485846",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4463485846",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:4463485846"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4311745,
-          40.3698744
-        ]
-      },
-      "properties": {
-        "name": "Safeguard Castle",
-        "tourism": "camp_site",
-        "osm_id": 4463485847,
-        "osm_type": "node",
-        "id": "osm:node:4463485847",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4463485847",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:4463485847"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.005151,
-          41.3245315
-        ]
-      },
-      "properties": {
-        "addr:city": "Milford",
-        "addr:housenumber": "105",
-        "addr:postcode": "18337",
-        "addr:state": "PA",
-        "addr:street": "Office Way North",
-        "name": "Lake Adventure Community Association",
-        "name:en": "Lake Adventure Community Association",
-        "tourism": "camp_site",
-        "osm_id": 4577380596,
-        "osm_type": "node",
-        "id": "osm:node:4577380596",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4577380596",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:4577380596"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -776,33 +454,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.1207826,
-          40.5899658
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 5627720609,
-        "osm_type": "node",
-        "id": "osm:node:5627720609",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5627720609",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:5627720609"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -838,303 +491,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4174788,
-          40.5140344
-        ]
-      },
-      "properties": {
-        "name": "Moyers Lake and Campground",
-        "tourism": "camp_site",
-        "osm_id": 5816654563,
-        "osm_type": "node",
-        "id": "osm:node:5816654563",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5816654563",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:5816654563"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4031889,
-          40.5338314
-        ]
-      },
-      "properties": {
-        "name": "Elim Grove Camp Meeting",
-        "tourism": "camp_site",
-        "osm_id": 5844124729,
-        "osm_type": "node",
-        "id": "osm:node:5844124729",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5844124729",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:5844124729"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3801034,
-          40.9194349
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "fee": "yes",
-        "name": "Chestnut Lake Campground",
-        "phone": "+15709926179",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.chestnutlakecampground.com/",
-        "osm_id": 5923175744,
-        "osm_type": "node",
-        "id": "osm:node:5923175744",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5923175744",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:5923175744"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4589209,
-          40.9757594
-        ]
-      },
-      "properties": {
-        "name": "Camp Jaycee",
-        "tourism": "camp_site",
-        "osm_id": 5926740874,
-        "osm_type": "node",
-        "id": "osm:node:5926740874",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5926740874",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:5926740874"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3148002,
-          40.9761239
-        ]
-      },
-      "properties": {
-        "name": "Twin Pines",
-        "tourism": "camp_site",
-        "osm_id": 5941555143,
-        "osm_type": "node",
-        "id": "osm:node:5941555143",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5941555143",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:5941555143"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2006149,
-          40.9454912
-        ]
-      },
-      "properties": {
-        "addr:city": "Stroudsburg",
-        "addr:housenumber": "355",
-        "addr:postcode": "18360",
-        "addr:state": "PA",
-        "addr:street": "Bangor Mountain Road",
-        "name": "Camp Dina",
-        "tourism": "camp_site",
-        "osm_id": 5947134947,
-        "osm_type": "node",
-        "id": "osm:node:5947134947",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5947134947",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:5947134947"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.9929189,
-          41.2575892
-        ]
-      },
-      "properties": {
-        "name": "E-14 CCC Camp",
-        "tourism": "camp_site",
-        "osm_id": 5965230226,
-        "osm_type": "node",
-        "id": "osm:node:5965230226",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5965230226",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:5965230226"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.9929241,
-          41.2589237
-        ]
-      },
-      "properties": {
-        "name": "E-13 Silver Lake",
-        "tourism": "camp_site",
-        "osm_id": 5965230407,
-        "osm_type": "node",
-        "id": "osm:node:5965230407",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5965230407",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:5965230407"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.1879187,
-          40.6658551
-        ]
-      },
-      "properties": {
-        "dog": "no",
-        "group_only": "yes",
-        "reservation": "required",
-        "tourism": "camp_site",
-        "osm_id": 5980066041,
-        "osm_type": "node",
-        "id": "osm:node:5980066041",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5980066041",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:5980066041"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.1156328,
-          41.021604
-        ]
-      },
-      "properties": {
-        "access": "customers",
-        "addr:city": "East Stroudsburg",
-        "addr:housenumber": "446",
-        "addr:postcode": "18301",
-        "addr:state": "PA",
-        "addr:street": "Mount Nebo Road",
-        "caravans": "yes",
-        "fee": "yes",
-        "name": "Camp OUT Campground",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "website": "https://campoutpoconos.com/",
-        "osm_id": 6006253238,
-        "osm_type": "node",
-        "id": "osm:node:6006253238",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6006253238",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:6006253238"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -1164,66 +522,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2065314,
-          41.152048
-        ]
-      },
-      "properties": {
-        "name": "Carpathian Village",
-        "tourism": "camp_site",
-        "osm_id": 6434482825,
-        "osm_type": "node",
-        "id": "osm:node:6434482825",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6434482825",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:6434482825"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.1110887,
-          41.0728379
-        ]
-      },
-      "properties": {
-        "addr:city": "East Stroudsburg",
-        "addr:housenumber": "48",
-        "addr:postcode": "18302",
-        "addr:state": "PA",
-        "addr:street": "Pocono Springs Way",
-        "name": "Pocono Springs Camp",
-        "tourism": "camp_site",
-        "osm_id": 6471208579,
-        "osm_type": "node",
-        "id": "osm:node:6471208579",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6471208579",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:6471208579"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -1251,7 +551,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -1279,88 +580,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3348474,
-          41.0271052
-        ]
-      },
-      "properties": {
-        "name": "Streamside Camp & Conference",
-        "tourism": "camp_site",
-        "osm_id": 6508965784,
-        "osm_type": "node",
-        "id": "osm:node:6508965784",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6508965784",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:6508965784"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3140586,
-          41.0084729
-        ]
-      },
-      "properties": {
-        "name": "Golden Slipper Camp",
-        "tourism": "camp_site",
-        "osm_id": 6535254815,
-        "osm_type": "node",
-        "id": "osm:node:6535254815",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6535254815",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:6535254815"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4536953,
-          40.8177233
-        ]
-      },
-      "properties": {
-        "name": "Forest campsite (no water)",
-        "tourism": "camp_site",
-        "osm_id": 6634394986,
-        "osm_type": "node",
-        "id": "osm:node:6634394986",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6634394986",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:6634394986"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -1387,7 +608,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -1415,869 +637,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0900343,
-          40.5526778
-        ]
-      },
-      "properties": {
-        "name": "Dogwood Haven Family Campground",
-        "tourism": "camp_site",
-        "osm_id": 6887347907,
-        "osm_type": "node",
-        "id": "osm:node:6887347907",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6887347907",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:6887347907"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.444027,
-          40.425094
-        ]
-      },
-      "properties": {
-        "name": "Eagle Brook Camp",
-        "tourism": "camp_site",
-        "osm_id": 7250939004,
-        "osm_type": "node",
-        "id": "osm:node:7250939004",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7250939004",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7250939004"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4116276,
-          40.3775245
-        ]
-      },
-      "properties": {
-        "addr:housenumber": "1050",
-        "addr:street": "Camp Skymount Road",
-        "caravans": "yes",
-        "fee": "yes",
-        "name": "Boulder Woods Campground",
-        "openfire": "yes",
-        "phone": "+12152577178",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://boulderwoods.com/",
-        "osm_id": 7261675109,
-        "osm_type": "node",
-        "id": "osm:node:7261675109",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7261675109",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7261675109"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4237396,
-          40.3992412
-        ]
-      },
-      "properties": {
-        "name": "Camp Men-o-Lan",
-        "tourism": "camp_site",
-        "osm_id": 7261723013,
-        "osm_type": "node",
-        "id": "osm:node:7261723013",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7261723013",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7261723013"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3754453,
-          40.3893724
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "fee": "yes",
-        "name": "Homestead Family Campground",
-        "openfire": "yes",
-        "phone": "+12152573445",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://thehomesteadfamilycampground.com/",
-        "osm_id": 7278502991,
-        "osm_type": "node",
-        "id": "osm:node:7278502991",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7278502991",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7278502991"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2909054,
-          40.4478633
-        ]
-      },
-      "properties": {
-        "name": "Camp Tohi",
-        "tourism": "camp_site",
-        "osm_id": 7310053954,
-        "osm_type": "node",
-        "id": "osm:node:7310053954",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7310053954",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7310053954"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2874606,
-          40.4569729
-        ]
-      },
-      "properties": {
-        "name": "Schnabel's Woods",
-        "tourism": "camp_site",
-        "osm_id": 7310053955,
-        "osm_type": "node",
-        "id": "osm:node:7310053955",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7310053955",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7310053955"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4290245,
-          40.3283014
-        ]
-      },
-      "properties": {
-        "addr:city": "Green Lane",
-        "addr:housenumber": "249",
-        "addr:postcode": "18054",
-        "addr:state": "PA",
-        "addr:street": "Camp Green Lane Road",
-        "name": "Camp Green Lane",
-        "tourism": "camp_site",
-        "osm_id": 7322437932,
-        "osm_type": "node",
-        "id": "osm:node:7322437932",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7322437932",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7322437932"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4258558,
-          40.3643571
-        ]
-      },
-      "properties": {
-        "name": "BSA Camp Hart",
-        "tourism": "camp_site",
-        "osm_id": 7323150632,
-        "osm_type": "node",
-        "id": "osm:node:7323150632",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7323150632",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7323150632"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4281718,
-          40.3583221
-        ]
-      },
-      "properties": {
-        "addr:housenumber": "2601",
-        "addr:street": "Price Road",
-        "name": "Camp Trinity",
-        "tourism": "camp_site",
-        "osm_id": 7323150655,
-        "osm_type": "node",
-        "id": "osm:node:7323150655",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7323150655",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7323150655"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4495673,
-          40.3348519
-        ]
-      },
-      "properties": {
-        "name": "Camp Sumney",
-        "tourism": "camp_site",
-        "osm_id": 7323150664,
-        "osm_type": "node",
-        "id": "osm:node:7323150664",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7323150664",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7323150664"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4407836,
-          40.355131
-        ]
-      },
-      "properties": {
-        "name": "Nelson Training Center",
-        "tourism": "camp_site",
-        "osm_id": 7323252607,
-        "osm_type": "node",
-        "id": "osm:node:7323252607",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7323252607",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7323252607"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4438659,
-          40.35248
-        ]
-      },
-      "properties": {
-        "name": "Camp Delmont",
-        "tourism": "camp_site",
-        "osm_id": 7323252608,
-        "osm_type": "node",
-        "id": "osm:node:7323252608",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7323252608",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7323252608"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.1514713,
-          40.533256
-        ]
-      },
-      "properties": {
-        "cabins": "yes",
-        "caravans": "yes",
-        "fee": "yes",
-        "name": "Colonial Woods Family Camping Resort",
-        "openfire": "yes",
-        "phone": "+16108475808",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://colonialwoods.com/",
-        "osm_id": 7347197942,
-        "osm_type": "node",
-        "id": "osm:node:7347197942",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7347197942",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7347197942"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5471338,
-          40.293339
-        ]
-      },
-      "properties": {
-        "name": "Camp Laughing Waters",
-        "tourism": "camp_site",
-        "osm_id": 7354879654,
-        "osm_type": "node",
-        "id": "osm:node:7354879654",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7354879654",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7354879654"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5964428,
-          40.4709229
-        ]
-      },
-      "properties": {
-        "addr:city": "Macungie",
-        "addr:housenumber": "73",
-        "addr:postcode": "18062",
-        "addr:state": "PA",
-        "addr:street": "Saint Peters Road",
-        "name": "Camp Serranova",
-        "tourism": "camp_site",
-        "osm_id": 7367072096,
-        "osm_type": "node",
-        "id": "osm:node:7367072096",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7367072096",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7367072096"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2792818,
-          39.8524412
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "canoe": "yes",
-        "caravans": "no",
-        "description": "Camping is allowed without a permit for a maximum of two nights.",
-        "dog": "yes",
-        "drinking_water": "no",
-        "email": "FD17@pa.gov",
-        "fee": "no",
-        "maxstay": "2 days",
-        "name": "Tinicum Island Primitive Campsite",
-        "opening_hours": "24/7",
-        "operator": "William Penn State Forest",
-        "phone": "+1 610-582-9660",
-        "picnic_table": "no",
-        "power_supply": "no",
-        "reservation": "no",
-        "source": "openstreetmap",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 7367677219,
-        "osm_type": "node",
-        "id": "osm:node:7367677219",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7367677219",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7367677219"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.6988402,
-          41.3576859
-        ]
-      },
-      "properties": {
-        "addr:city": "Matamoras",
-        "addr:housenumber": "401",
-        "addr:postcode": "18336",
-        "addr:state": "PA",
-        "addr:street": "Shay Lane",
-        "name": "Tri-State RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 7702797407,
-        "osm_type": "node",
-        "id": "osm:node:7702797407",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7702797407",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7702797407"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.883276,
-          41.3455555
-        ]
-      },
-      "properties": {
-        "addr:city": "Milford",
-        "addr:housenumber": "570",
-        "addr:postcode": "18337",
-        "addr:state": "PA",
-        "addr:street": "Sawkill Road",
-        "group_only": "yes",
-        "name": "Camp Nah-Jee-Wah",
-        "tourism": "camp_site",
-        "osm_id": 7737226459,
-        "osm_type": "node",
-        "id": "osm:node:7737226459",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7737226459",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7737226459"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.967485,
-          41.1172265
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Valley View Group Campground",
-        "tourism": "camp_site",
-        "osm_id": 7746750592,
-        "osm_type": "node",
-        "id": "osm:node:7746750592",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7746750592",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7746750592"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.9445767,
-          41.2715878
-        ]
-      },
-      "properties": {
-        "addr:city": "Dingmans Ferry",
-        "addr:housenumber": "143",
-        "addr:postcode": "18328",
-        "addr:state": "PA",
-        "addr:street": "Nichecronk Road",
-        "group_only": "yes",
-        "name": "Camp Speers YMCA",
-        "tourism": "camp_site",
-        "osm_id": 7765801332,
-        "osm_type": "node",
-        "id": "osm:node:7765801332",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7765801332",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7765801332"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.9240331,
-          41.2081768
-        ]
-      },
-      "properties": {
-        "addr:city": "Dingmans Ferry",
-        "addr:housenumber": "127",
-        "addr:postcode": "18328",
-        "addr:state": "PA",
-        "addr:street": "Log and Twig Road",
-        "group_only": "yes",
-        "name": "Camp Gan Israel in the Poconos",
-        "tourism": "camp_site",
-        "osm_id": 7771345670,
-        "osm_type": "node",
-        "id": "osm:node:7771345670",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7771345670",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7771345670"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.9545077,
-          41.2515994
-        ]
-      },
-      "properties": {
-        "addr:city": "Dingmans Ferry",
-        "addr:housenumber": "570",
-        "addr:postcode": "18328",
-        "addr:state": "PA",
-        "addr:street": "Silver Lake Road",
-        "group_only": "yes",
-        "name": "Bobov Mesivta Camp",
-        "tourism": "camp_site",
-        "osm_id": 7775708040,
-        "osm_type": "node",
-        "id": "osm:node:7775708040",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7775708040",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7775708040"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2238459,
-          41.2916005
-        ]
-      },
-      "properties": {
-        "addr:city": "Greentown",
-        "addr:housenumber": "16",
-        "addr:postcode": "18426",
-        "addr:state": "PA",
-        "addr:street": "Edgar Lane",
-        "name": "Wilson Campground",
-        "tourism": "camp_site",
-        "osm_id": 7802210334,
-        "osm_type": "node",
-        "id": "osm:node:7802210334",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7802210334",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7802210334"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.1381251,
-          41.3939595
-        ]
-      },
-      "properties": {
-        "name": "White Deer Camp",
-        "tourism": "camp_site",
-        "osm_id": 7857101969,
-        "osm_type": "node",
-        "id": "osm:node:7857101969",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7857101969",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:7857101969"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5609204,
-          40.4718569
-        ]
-      },
-      "properties": {
-        "addr:city": "Upper Milford Township",
-        "addr:housenumber": "7352",
-        "addr:postcode": "18092",
-        "addr:state": "PA",
-        "addr:street": "Salem Bible Church Road",
-        "name": "Victory Valley Camp",
-        "tourism": "camp_site",
-        "osm_id": 8387797533,
-        "osm_type": "node",
-        "id": "osm:node:8387797533",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/8387797533",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:8387797533"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0787048,
-          40.4396741
-        ]
-      },
-      "properties": {
-        "addr:city": "Pipersville",
-        "addr:housenumber": "171",
-        "addr:postcode": "18947",
-        "addr:state": "PA",
-        "addr:street": "Cafferty Road",
-        "name": "Deer Wood Camp Ground",
-        "operator": "Bucks County",
-        "tourism": "camp_site",
-        "osm_id": 8476227536,
-        "osm_type": "node",
-        "id": "osm:node:8476227536",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/8476227536",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:8476227536"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0799745,
-          40.436842
-        ]
-      },
-      "properties": {
-        "name": "Doe Run Camp Ground",
-        "operator": "Bucks County",
-        "tourism": "camp_site",
-        "osm_id": 8476227537,
-        "osm_type": "node",
-        "id": "osm:node:8476227537",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/8476227537",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:8476227537"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -2303,180 +664,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.1591819,
-          41.2373995
-        ]
-      },
-      "properties": {
-        "access": "customers",
-        "name": "Camp Winonah",
-        "tourism": "camp_site",
-        "osm_id": 9273794140,
-        "osm_type": "node",
-        "id": "osm:node:9273794140",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9273794140",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:9273794140"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.15856,
-          41.2418944
-        ]
-      },
-      "properties": {
-        "access": "customers",
-        "name": "Camp Sebago",
-        "tourism": "camp_site",
-        "osm_id": 9273794146,
-        "osm_type": "node",
-        "id": "osm:node:9273794146",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9273794146",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:9273794146"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.1569517,
-          41.2447856
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "name": "Camp Eureka",
-        "tourism": "camp_site",
-        "osm_id": 9273794147,
-        "osm_type": "node",
-        "id": "osm:node:9273794147",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9273794147",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:9273794147"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.1562758,
-          41.2483124
-        ]
-      },
-      "properties": {
-        "access": "customers",
-        "name": "Camp Wabenaki",
-        "tourism": "camp_site",
-        "osm_id": 9273794148,
-        "osm_type": "node",
-        "id": "osm:node:9273794148",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9273794148",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:9273794148"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.0845017,
-          41.2752879
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "name": "Tiorati Plateau",
-        "reservation": "required",
-        "tourism": "camp_site",
-        "osm_id": 9288949723,
-        "osm_type": "node",
-        "id": "osm:node:9288949723",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9288949723",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:9288949723"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.0969595,
-          41.2633612
-        ]
-      },
-      "properties": {
-        "access": "permit",
-        "backcountry": "yes",
-        "fee": "yes",
-        "name": "Cedar Pond",
-        "operator": "New York State Parks Department",
-        "reservation": "required",
-        "tourism": "camp_site",
-        "osm_id": 9288949724,
-        "osm_type": "node",
-        "id": "osm:node:9288949724",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9288949724",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:9288949724"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -2517,7 +706,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -2551,169 +741,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3233889,
-          40.8543414
-        ]
-      },
-      "properties": {
-        "description": "large site with 2 fire rings and space for several tents, no water",
-        "tourism": "camp_site",
-        "osm_id": 10023102330,
-        "osm_type": "node",
-        "id": "osm:node:10023102330",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10023102330",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:10023102330"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.357261,
-          40.8430992
-        ]
-      },
-      "properties": {
-        "description": "camp site with fire ring and room for a few tents, no water",
-        "tourism": "camp_site",
-        "osm_id": 10024522968,
-        "osm_type": "node",
-        "id": "osm:node:10024522968",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10024522968",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:10024522968"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5282273,
-          40.8071857
-        ]
-      },
-      "properties": {
-        "description": "large site with room for several tents, no water",
-        "tourism": "camp_site",
-        "osm_id": 10026926280,
-        "osm_type": "node",
-        "id": "osm:node:10026926280",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10026926280",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:10026926280"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5360877,
-          40.8076978
-        ]
-      },
-      "properties": {
-        "description": "camp site with fire ring and room for a few tents, no water",
-        "tourism": "camp_site",
-        "osm_id": 10026930838,
-        "osm_type": "node",
-        "id": "osm:node:10026930838",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10026930838",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:10026930838"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5443328,
-          40.8063425
-        ]
-      },
-      "properties": {
-        "description": "large site with fire ring and room for several tents, no water",
-        "tourism": "camp_site",
-        "osm_id": 10027029274,
-        "osm_type": "node",
-        "id": "osm:node:10027029274",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10027029274",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:10027029274"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5226903,
-          40.807455
-        ]
-      },
-      "properties": {
-        "description": "site with room for a few tents, no water",
-        "tourism": "camp_site",
-        "osm_id": 10078517206,
-        "osm_type": "node",
-        "id": "osm:node:10078517206",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10078517206",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:10078517206"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -2753,34 +782,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.098416,
-          40.4404263
-        ]
-      },
-      "properties": {
-        "name": "Watt's Outpost Specialty Site",
-        "tourism": "camp_site",
-        "osm_id": 10797802966,
-        "osm_type": "node",
-        "id": "osm:node:10797802966",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10797802966",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:10797802966"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -2812,631 +815,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0889338,
-          41.1042861
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Chippewa",
-        "tourism": "camp_site",
-        "osm_id": 11014250939,
-        "osm_type": "node",
-        "id": "osm:node:11014250939",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11014250939",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11014250939"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0875843,
-          41.105319
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Mohawk",
-        "tourism": "camp_site",
-        "osm_id": 11014250961,
-        "osm_type": "node",
-        "id": "osm:node:11014250961",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11014250961",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11014250961"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0867718,
-          41.1027152
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Running Fox",
-        "tourism": "camp_site",
-        "osm_id": 11014250970,
-        "osm_type": "node",
-        "id": "osm:node:11014250970",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11014250970",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11014250970"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.085139,
-          41.1023153
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Deer Run",
-        "tourism": "camp_site",
-        "osm_id": 11014250982,
-        "osm_type": "node",
-        "id": "osm:node:11014250982",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11014250982",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11014250982"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0936046,
-          41.106994
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Comanche",
-        "tourism": "camp_site",
-        "osm_id": 11014250987,
-        "osm_type": "node",
-        "id": "osm:node:11014250987",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11014250987",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11014250987"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0896173,
-          41.105012
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Chinook",
-        "tourism": "camp_site",
-        "osm_id": 11014250997,
-        "osm_type": "node",
-        "id": "osm:node:11014250997",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11014250997",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11014250997"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0828552,
-          41.1026901
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Twin Hill",
-        "tourism": "camp_site",
-        "osm_id": 11014251000,
-        "osm_type": "node",
-        "id": "osm:node:11014251000",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11014251000",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11014251000"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0839038,
-          41.1037094
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "North Wind",
-        "tourism": "camp_site",
-        "osm_id": 11014257522,
-        "osm_type": "node",
-        "id": "osm:node:11014257522",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11014257522",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11014257522"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0884179,
-          41.105589
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Navajo",
-        "tourism": "camp_site",
-        "osm_id": 11014257549,
-        "osm_type": "node",
-        "id": "osm:node:11014257549",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11014257549",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11014257549"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0874065,
-          41.1048953
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Little Mohawk",
-        "tourism": "camp_site",
-        "osm_id": 11014257559,
-        "osm_type": "node",
-        "id": "osm:node:11014257559",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11014257559",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11014257559"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0863024,
-          41.103363
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Two Feathers",
-        "tourism": "camp_site",
-        "osm_id": 11014257561,
-        "osm_type": "node",
-        "id": "osm:node:11014257561",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11014257561",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11014257561"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0848668,
-          41.1027977
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Bear Paw",
-        "tourism": "camp_site",
-        "osm_id": 11014257562,
-        "osm_type": "node",
-        "id": "osm:node:11014257562",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11014257562",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11014257562"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0900032,
-          41.1062307
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Staff",
-        "tourism": "camp_site",
-        "osm_id": 11014261779,
-        "osm_type": "node",
-        "id": "osm:node:11014261779",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11014261779",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11014261779"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0892934,
-          41.1079293
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Shawnee",
-        "tourism": "camp_site",
-        "osm_id": 11016168064,
-        "osm_type": "node",
-        "id": "osm:node:11016168064",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11016168064",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11016168064"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0899972,
-          41.1078186
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Seneca",
-        "tourism": "camp_site",
-        "osm_id": 11016168067,
-        "osm_type": "node",
-        "id": "osm:node:11016168067",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11016168067",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11016168067"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0903723,
-          41.1078941
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Shoshone",
-        "tourism": "camp_site",
-        "osm_id": 11016168073,
-        "osm_type": "node",
-        "id": "osm:node:11016168073",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11016168073",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11016168073"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.090409,
-          41.1069511
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Pueblo",
-        "tourism": "camp_site",
-        "osm_id": 11016168082,
-        "osm_type": "node",
-        "id": "osm:node:11016168082",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11016168082",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11016168082"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.090404,
-          41.1075371
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Shenandoah",
-        "tourism": "camp_site",
-        "osm_id": 11016168086,
-        "osm_type": "node",
-        "id": "osm:node:11016168086",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11016168086",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11016168086"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0923358,
-          41.1065313
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Cherokee",
-        "tourism": "camp_site",
-        "osm_id": 11016244372,
-        "osm_type": "node",
-        "id": "osm:node:11016244372",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11016244372",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11016244372"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0927345,
-          41.1055042
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Cheyenne",
-        "tourism": "camp_site",
-        "osm_id": 11016244380,
-        "osm_type": "node",
-        "id": "osm:node:11016244380",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11016244380",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11016244380"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0921911,
-          41.1074028
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Cayuga",
-        "tourism": "camp_site",
-        "osm_id": 11016256034,
-        "osm_type": "node",
-        "id": "osm:node:11016256034",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11016256034",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11016256034"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.9766514,
-          41.0830991
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "backcountry": "yes",
-        "capacity:persons": "30",
-        "caravans": "no",
-        "fee": "no",
-        "fireplace": "yes",
-        "name": "Alosa Campsites R2-R6",
-        "operator": "Delaware Water Gap NRA",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 11102502874,
-        "osm_type": "node",
-        "id": "osm:node:11102502874",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11102502874",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11102502874"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -3474,7 +854,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -3501,7 +882,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -3528,7 +910,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -3555,7 +938,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -3582,7 +966,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -3609,7 +994,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -3636,7 +1022,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -3663,107 +1050,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.506017,
-          40.8208968
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "fee": "yes",
-        "name": "Blue Mountain Resort Campground",
-        "openfire": "yes",
-        "phone": "+16108267700",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.skibluemt.com/camping/",
-        "osm_id": 11482267958,
-        "osm_type": "node",
-        "id": "osm:node:11482267958",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11482267958",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11482267958"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.1508278,
-          40.9280553
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Hickory Lake Campground",
-        "openfire": "yes",
-        "phone": "+15708975811",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.hickorylakecampground.com/",
-        "osm_id": 11482326764,
-        "osm_type": "node",
-        "id": "osm:node:11482326764",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11482326764",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:11482326764"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2306745,
-          41.3211747
-        ]
-      },
-      "properties": {
-        "name": "Equestrian Campground",
-        "tourism": "camp_site",
-        "osm_id": 12133140845,
-        "osm_type": "node",
-        "id": "osm:node:12133140845",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/12133140845",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:12133140845"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -3796,34 +1084,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2460174,
-          40.0710977
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "tourism": "camp_site",
-        "osm_id": 12413041553,
-        "osm_type": "node",
-        "id": "osm:node:12413041553",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/12413041553",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:12413041553"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -3856,7 +1118,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -3891,431 +1154,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.5629465,
-          41.3012399
-        ]
-      },
-      "properties": {
-        "access": "permit",
-        "caravans": "no",
-        "description": "Free camping to Appalachian Trail hikers with free permit from town office.",
-        "fee": "no",
-        "name": "Village of Unionville",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 13028477401,
-        "osm_type": "node",
-        "id": "osm:node:13028477401",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13028477401",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13028477401"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3965468,
-          40.0644856
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "name": "Colour Campsite",
-        "tourism": "camp_site",
-        "osm_id": 13073542454,
-        "osm_type": "node",
-        "id": "osm:node:13073542454",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13073542454",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13073542454"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3965025,
-          40.0642005
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "name": "Fox Campsite",
-        "tourism": "camp_site",
-        "osm_id": 13073542464,
-        "osm_type": "node",
-        "id": "osm:node:13073542464",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13073542464",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13073542464"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3963627,
-          40.0643277
-        ]
-      },
-      "properties": {
-        "name": "Wolf Campsite",
-        "tourism": "camp_site",
-        "osm_id": 13073542465,
-        "osm_type": "node",
-        "id": "osm:node:13073542465",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13073542465",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13073542465"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3972859,
-          40.0640427
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "name": "Lion Campsite",
-        "tourism": "camp_site",
-        "osm_id": 13073542485,
-        "osm_type": "node",
-        "id": "osm:node:13073542485",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13073542485",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13073542485"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4262079,
-          40.3631459
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Turkey",
-        "tourism": "camp_site",
-        "osm_id": 13353701915,
-        "osm_type": "node",
-        "id": "osm:node:13353701915",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13353701915",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13353701915"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4233812,
-          40.3646972
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Red Fox",
-        "tourism": "camp_site",
-        "osm_id": 13435270002,
-        "osm_type": "node",
-        "id": "osm:node:13435270002",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13435270002",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13435270002"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4231608,
-          40.3654109
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Yellow Bear",
-        "tourism": "camp_site",
-        "osm_id": 13435270003,
-        "osm_type": "node",
-        "id": "osm:node:13435270003",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13435270003",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13435270003"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4233783,
-          40.3662129
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Dick Smith",
-        "tourism": "camp_site",
-        "osm_id": 13435270004,
-        "osm_type": "node",
-        "id": "osm:node:13435270004",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13435270004",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13435270004"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4239323,
-          40.3666526
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Owl",
-        "tourism": "camp_site",
-        "osm_id": 13435270005,
-        "osm_type": "node",
-        "id": "osm:node:13435270005",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13435270005",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13435270005"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4245698,
-          40.3656755
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Hawk",
-        "tourism": "camp_site",
-        "osm_id": 13435270006,
-        "osm_type": "node",
-        "id": "osm:node:13435270006",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13435270006",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13435270006"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4275597,
-          40.3624067
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Pheasant",
-        "tourism": "camp_site",
-        "osm_id": 13435270007,
-        "osm_type": "node",
-        "id": "osm:node:13435270007",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13435270007",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13435270007"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4279058,
-          40.3613609
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Gold Stag",
-        "tourism": "camp_site",
-        "osm_id": 13435270008,
-        "osm_type": "node",
-        "id": "osm:node:13435270008",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13435270008",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13435270008"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.425113,
-          40.362973
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Green Turtle",
-        "tourism": "camp_site",
-        "osm_id": 13435270009,
-        "osm_type": "node",
-        "id": "osm:node:13435270009",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13435270009",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13435270009"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.358908,
-          40.8404417
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "name": "Leroy A. Smith Tenting Site",
-        "tourism": "camp_site",
-        "osm_id": 13721221327,
-        "osm_type": "node",
-        "id": "osm:node:13721221327",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13721221327",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:13721221327"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -4347,7 +1187,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4379,7 +1220,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4411,7 +1253,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4443,7 +1286,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4475,7 +1319,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4507,7 +1352,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4539,7 +1385,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4571,7 +1418,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4603,7 +1451,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4635,7 +1484,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4667,7 +1517,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4699,41 +1550,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.9934577,
-          41.0915295
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "fee": "yes",
-        "motorcar": "no",
-        "name": "BC-2",
-        "official_name": "Bushkill Creek 2",
-        "operator": "National Park Service",
-        "ref": "BC-2",
-        "reservation": "required",
-        "tourism": "camp_site",
-        "osm_id": 14178177603,
-        "osm_type": "node",
-        "id": "osm:node:14178177603",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14178177603",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:14178177603"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -4765,7 +1583,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4797,7 +1616,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4829,7 +1649,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4861,7 +1682,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4893,7 +1715,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4925,7 +1748,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4957,7 +1781,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -4989,7 +1814,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5021,167 +1847,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.9697191,
-          41.0884708
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "fee": "yes",
-        "motorcar": "no",
-        "name": "FP-10",
-        "operator": "National Park Service",
-        "reservation": "required",
-        "tourism": "camp_site",
-        "osm_id": 14178177613,
-        "osm_type": "node",
-        "id": "osm:node:14178177613",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14178177613",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:14178177613"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.9689676,
-          41.08943
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "fee": "yes",
-        "motorcar": "no",
-        "name": "FP-8",
-        "operator": "National Park Service",
-        "reservation": "required",
-        "tourism": "camp_site",
-        "osm_id": 14178177614,
-        "osm_type": "node",
-        "id": "osm:node:14178177614",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14178177614",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:14178177614"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.9684465,
-          41.0905024
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "fee": "yes",
-        "motorcar": "no",
-        "name": "FP-6",
-        "operator": "National Park Service",
-        "reservation": "required",
-        "tourism": "camp_site",
-        "osm_id": 14178177615,
-        "osm_type": "node",
-        "id": "osm:node:14178177615",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14178177615",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:14178177615"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.9683263,
-          41.0908422
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "fee": "yes",
-        "motorcar": "no",
-        "name": "FP-4",
-        "operator": "National Park Service",
-        "reservation": "required",
-        "tourism": "camp_site",
-        "osm_id": 14178177616,
-        "osm_type": "node",
-        "id": "osm:node:14178177616",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14178177616",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:14178177616"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.9680056,
-          41.0916427
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "fee": "yes",
-        "motorcar": "no",
-        "name": "FP-2",
-        "operator": "National Park Service",
-        "reservation": "required",
-        "tourism": "camp_site",
-        "osm_id": 14178177617,
-        "osm_type": "node",
-        "id": "osm:node:14178177617",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14178177617",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:14178177617"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -5213,7 +1880,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5245,7 +1913,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5277,7 +1946,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5309,7 +1979,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5341,7 +2012,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5373,7 +2045,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5405,33 +2078,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0244117,
-          41.3276164
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 14280820265,
-        "osm_type": "node",
-        "id": "osm:node:14280820265",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14280820265",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:node:14280820265"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -5458,7 +2106,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5486,7 +2135,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5513,7 +2163,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5541,7 +2192,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5569,37 +2221,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.1226841,
-          40.5915619
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "landuse": "recreation_ground",
-        "name": "William H. Pouch Scout Camp",
-        "phone": "+1-718-351-1204",
-        "tourism": "camp_site",
-        "osm_id": 34901933,
-        "osm_type": "way",
-        "id": "osm:way:34901933",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/34901933",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:34901933"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -5626,7 +2249,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5655,7 +2279,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5688,7 +2313,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5724,7 +2350,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5751,7 +2378,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5778,7 +2406,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5804,7 +2433,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5831,7 +2461,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5859,7 +2490,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5886,7 +2518,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5918,7 +2551,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5944,7 +2578,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -5971,7 +2606,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6016,7 +2652,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6042,7 +2679,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6068,7 +2706,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6094,7 +2733,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6120,7 +2760,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6146,7 +2787,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6173,7 +2815,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6217,7 +2860,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6250,7 +2894,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6281,7 +2926,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6307,7 +2953,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6334,7 +2981,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6361,7 +3009,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6387,7 +3036,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6413,7 +3063,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6439,7 +3090,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6465,7 +3117,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6492,7 +3145,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6519,7 +3173,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6567,7 +3222,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6603,7 +3259,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6634,7 +3291,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6669,7 +3327,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6703,7 +3362,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6738,7 +3398,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6764,7 +3425,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6806,7 +3468,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6833,7 +3496,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6860,7 +3524,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6887,7 +3552,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6914,7 +3580,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6942,7 +3609,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -6976,7 +3644,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7010,7 +3679,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7043,7 +3713,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7070,7 +3741,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7107,7 +3779,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7135,7 +3808,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7169,7 +3843,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7196,7 +3871,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7223,7 +3899,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7250,7 +3927,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7284,7 +3962,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7311,7 +3990,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7338,7 +4018,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7368,7 +4049,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7395,7 +4077,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7422,7 +4105,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7449,7 +4133,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7483,7 +4168,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7510,7 +4196,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7543,7 +4230,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7573,7 +4261,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7599,84 +4288,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4053164,
-          41.2105455
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "backcountry": "no",
-        "capacity:caravans": "30",
-        "capacity:persons": "300",
-        "capacity:tents": "68",
-        "caravans": "yes",
-        "description": "Pets allowed in pet campground loop only.",
-        "dog": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "group_only": "no",
-        "internet_access": "no",
-        "name": "Tobyhanna State Park Campground",
-        "openfire": "yes",
-        "opening_hours": "24/7",
-        "operator": "Tobyhanna State Park",
-        "picnic_table": "yes",
-        "power_supply": "yes",
-        "reservation": "required",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "wheelchair": "yes",
-        "osm_id": 176097376,
-        "osm_type": "way",
-        "id": "osm:way:176097376",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/176097376",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:176097376"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2059598,
-          41.3212292
-        ]
-      },
-      "properties": {
-        "name": "Pines Camground",
-        "tourism": "camp_site",
-        "osm_id": 199581223,
-        "osm_type": "way",
-        "id": "osm:way:199581223",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/199581223",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:199581223"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -7707,7 +4320,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7738,7 +4352,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7773,7 +4388,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7800,7 +4416,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7834,34 +4451,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.9929269,
-          41.0635317
-        ]
-      },
-      "properties": {
-        "name": "Henry Kaufmann Campgrounds",
-        "tourism": "camp_site",
-        "osm_id": 274704094,
-        "osm_type": "way",
-        "id": "osm:way:274704094",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/274704094",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:274704094"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -7888,7 +4479,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7929,7 +4521,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7956,7 +4549,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -7983,7 +4577,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -8010,7 +4605,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -8043,7 +4639,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -8076,7 +4673,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -8106,95 +4704,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5337364,
-          38.9784442
-        ]
-      },
-      "properties": {
-        "cabins": "yes",
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "name": "Killens Pond Campground",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 428657876,
-        "osm_type": "way",
-        "id": "osm:way:428657876",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/428657876",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:428657876"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5254032,
-          40.9369155
-        ]
-      },
-      "properties": {
-        "name": "Camp Harlam",
-        "religion": "jewish",
-        "tourism": "camp_site",
-        "website": "https://campharlam.org/",
-        "osm_id": 441928820,
-        "osm_type": "way",
-        "id": "osm:way:441928820",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/441928820",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:441928820"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4319868,
-          40.3696759
-        ]
-      },
-      "properties": {
-        "name": "Camp Garrison",
-        "operator": "Cradle of Liberty Council",
-        "tourism": "camp_site",
-        "osm_id": 449385059,
-        "osm_type": "way",
-        "id": "osm:way:449385059",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/449385059",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:449385059"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -8222,7 +4733,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -8249,345 +4761,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4205439,
-          41.1281447
-        ]
-      },
-      "properties": {
-        "name": "Camp Minsi",
-        "operator": "BSA Minsi Trails Council",
-        "scout": "yes",
-        "tourism": "camp_site",
-        "osm_id": 508244039,
-        "osm_type": "way",
-        "id": "osm:way:508244039",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/508244039",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:508244039"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0758597,
-          41.049936
-        ]
-      },
-      "properties": {
-        "addr:city": "East Stroudsburg",
-        "addr:housenumber": "227",
-        "addr:postcode": "18302",
-        "addr:state": "PA",
-        "addr:street": "Hollow Road",
-        "cabins": "yes",
-        "caravans": "yes",
-        "fee": "yes",
-        "internet_access": "wlan",
-        "internet_access:fee": "no",
-        "name": "Delaware Water Gap / Pocono Mountain KOA Holiday",
-        "openfire": "yes",
-        "operator": "KOA",
-        "phone": "+1-570-223-8000",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://koa.com/campgrounds/delaware-water-gap",
-        "osm_id": 520389647,
-        "osm_type": "way",
-        "id": "osm:way:520389647",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/520389647",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:520389647"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5187448,
-          41.0556692
-        ]
-      },
-      "properties": {
-        "name": "RV Camping",
-        "tourism": "camp_site",
-        "osm_id": 563460415,
-        "osm_type": "way",
-        "id": "osm:way:563460415",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/563460415",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:563460415"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3742768,
-          41.153424
-        ]
-      },
-      "properties": {
-        "addr:city": "Tobyhanna",
-        "addr:housenumber": "559",
-        "addr:postcode": "18466",
-        "addr:state": "PA",
-        "addr:street": "Hemlock Drive",
-        "cabins": "yes",
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fax": "+1-570-894-2053",
-        "fee": "yes",
-        "name": "Hemlock Campgrounds & Cottages",
-        "openfire": "yes",
-        "phone": "+1-570-894-4388",
-        "power_supply": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "http://hemlockcampground.com/",
-        "osm_id": 564152201,
-        "osm_type": "way",
-        "id": "osm:way:564152201",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/564152201",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:564152201"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3144062,
-          41.0696906
-        ]
-      },
-      "properties": {
-        "addr:city": "Scotrun",
-        "addr:housenumber": "224",
-        "addr:postcode": "18355",
-        "addr:state": "PA",
-        "addr:street": "Ermine Way",
-        "brand": "Thousand Trails",
-        "brand:wikidata": "Q7797073",
-        "cabins": "yes",
-        "capacity": "134",
-        "caravans": "yes",
-        "fee": "yes",
-        "internet_access": "wlan",
-        "internet_access:fee": "yes",
-        "name": "Scotrun RV Resort",
-        "operator": "Thousand Trails",
-        "phone": "+1-877-570-2267",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "caravan_site",
-        "website": "https://thousandtrails.com/pennsylvania/scotrun-rv-resort/",
-        "osm_id": 574903217,
-        "osm_type": "way",
-        "id": "osm:way:574903217",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/574903217",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:574903217"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0663894,
-          41.1194668
-        ]
-      },
-      "properties": {
-        "addr:city": "East Stroudsburg",
-        "addr:housenumber": "6837",
-        "addr:postcode": "18302",
-        "addr:state": "PA",
-        "addr:street": "Timothy Lake Road",
-        "capacity": "195",
-        "caravans": "yes",
-        "fee": "yes",
-        "internet_access": "wlan",
-        "internet_access:fee": "yes",
-        "name": "Timothy Lake North",
-        "operator": "Thousand Trails",
-        "phone": "+1-877-570-2267",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://thousandtrails.com/pennsylvania/timothy-lake-north-rv/",
-        "osm_id": 574905500,
-        "osm_type": "way",
-        "id": "osm:way:574905500",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/574905500",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:574905500"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0585438,
-          41.1061102
-        ]
-      },
-      "properties": {
-        "addr:city": "East Stroudsburg",
-        "addr:housenumber": "2043",
-        "addr:postcode": "18302",
-        "addr:state": "PA",
-        "addr:street": "Allegheny Lane",
-        "capacity": "312",
-        "caravans": "yes",
-        "fee": "yes",
-        "internet_access": "wlan",
-        "internet_access:fee": "yes",
-        "name": "Timothy Lake South",
-        "operator": "Thousand Trails",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 574909610,
-        "osm_type": "way",
-        "id": "osm:way:574909610",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/574909610",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:574909610"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5336732,
-          40.9334937
-        ]
-      },
-      "properties": {
-        "addr:city": "Kunkletown",
-        "addr:housenumber": "575",
-        "addr:postcode": "18058",
-        "addr:state": "PA",
-        "addr:street": "Smith Road",
-        "name": "Camp Harlam",
-        "religion": "jewish",
-        "tourism": "camp_site",
-        "website": "https://campharlam.org/",
-        "osm_id": 580678715,
-        "osm_type": "way",
-        "id": "osm:way:580678715",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/580678715",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:580678715"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4572214,
-          39.1135694
-        ]
-      },
-      "properties": {
-        "name": "Fam Camp",
-        "operator": "Dover Air Force Base",
-        "tourism": "camp_site",
-        "osm_id": 588540706,
-        "osm_type": "way",
-        "id": "osm:way:588540706",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/588540706",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:588540706"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -8614,181 +4789,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0723881,
-          40.1020623
-        ]
-      },
-      "properties": {
-        "addr:city": "Huntingdon Valley",
-        "addr:postcode": "19006",
-        "addr:state": "PA",
-        "caravans": "no",
-        "group_only": "yes",
-        "internet_access": "no",
-        "name": "Camp Melmar",
-        "openfire": "yes",
-        "operator": "Lorimer Park",
-        "phone": "+1-215-947-3477",
-        "power_supply": "no",
-        "reservation": "required",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 610283211,
-        "osm_type": "way",
-        "id": "osm:way:610283211",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/610283211",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:610283211"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.1154916,
-          40.0894758
-        ]
-      },
-      "properties": {
-        "fee": "yes",
-        "name": "Alverthorpe Park Campground",
-        "operator": "Town of Abingdon",
-        "reservation": "required",
-        "tourism": "camp_site",
-        "website": "https://www.abingtonpa.gov/departments/parks-recreation/parks-facilities/alverthorpe",
-        "osm_id": 615968261,
-        "osm_type": "way",
-        "id": "osm:way:615968261",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/615968261",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:615968261"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4003165,
-          40.4667467
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Quakerwoods Campground",
-        "phone": "+12155361984",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://quakerwoods.com/",
-        "osm_id": 618282456,
-        "osm_type": "way",
-        "id": "osm:way:618282456",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/618282456",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:618282456"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.3716102,
-          41.3209883
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 640976311,
-        "osm_type": "way",
-        "id": "osm:way:640976311",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/640976311",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:640976311"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5421469,
-          39.1264344
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "addr:city": "Dover",
-        "addr:housenumber": "1910",
-        "addr:postcode": "19904",
-        "addr:state": "DE",
-        "addr:street": "Baden Powell Way",
-        "fixme": "rough boundaries based upon parcel boundaries, campsites unmapped",
-        "name": "Akridge Scout Reservation",
-        "operator": "Del-Mar-Va Council, Boy Scouts of America",
-        "scout": "yes",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.delmarvacouncil.org/akridge-scout-reservation/35361",
-        "wikidata": "Q5252842",
-        "wikipedia": "en:Del-Mar-Va Council",
-        "osm_id": 649327872,
-        "osm_type": "way",
-        "id": "osm:way:649327872",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/649327872",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:649327872"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -8815,7 +4817,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -8842,88 +4845,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4993607,
-          41.0283534
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 697700636,
-        "osm_type": "way",
-        "id": "osm:way:697700636",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/697700636",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:697700636"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.8711464,
-          41.209398
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "addr:city": "Dingmans Ferry",
-        "addr:housenumber": "1006",
-        "addr:postcode": "18328",
-        "addr:state": "PA",
-        "addr:street": "Route 209",
-        "alcohol": "no",
-        "backcountry": "no",
-        "caravans": "yes",
-        "dog": "leashed",
-        "drinking_water": "yes",
-        "email": "info@dingmanscampground.com",
-        "fee": "yes",
-        "group_only": "no",
-        "internet_access": "no",
-        "name": "Dingmans Campground",
-        "nudism": "no",
-        "openfire": "yes",
-        "operator:type": "private",
-        "phone": "+1 877 828 1551",
-        "picnic_table": "yes",
-        "power_supply": "yes",
-        "reservation": "yes",
-        "sanitary_dump_station": "customers",
-        "shower": "yes",
-        "static_caravans": "no",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.dingmanscampground.com/",
-        "osm_id": 706169409,
-        "osm_type": "way",
-        "id": "osm:way:706169409",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/706169409",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:706169409"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -8951,7 +4874,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -8979,46 +4903,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5345857,
-          38.9118742
-        ]
-      },
-      "properties": {
-        "addr:city": "Houston",
-        "addr:housenumber": "4075",
-        "addr:postcode": "19954",
-        "addr:state": "DE",
-        "addr:street": "Gun and Rod Club Road",
-        "cabins": "yes",
-        "caravans": "yes",
-        "email": "owner@gnrcampground.com",
-        "name": "G&R Campground",
-        "phone": "+1-302-398-8108",
-        "power_supply": "yes",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "website": "https://gnrcampground.com/",
-        "osm_id": 744201023,
-        "osm_type": "way",
-        "id": "osm:way:744201023",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/744201023",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:744201023"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -9047,7 +4933,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -9078,153 +4965,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2503102,
-          40.9774392
-        ]
-      },
-      "properties": {
-        "addr:city": "Stroudsburg",
-        "addr:housenumber": "110",
-        "addr:postcode": "18360",
-        "addr:state": "PA",
-        "addr:street": "Arnie Way",
-        "area": "yes",
-        "caravans": "yes",
-        "dog": "yes",
-        "fee": "yes",
-        "name": "Pocono Vacation Park",
-        "openfire": "yes",
-        "payment:american_express": "yes",
-        "payment:discover_card": "yes",
-        "payment:mastercard": "yes",
-        "payment:paypal": "yes",
-        "payment:visa": "yes",
-        "phone": "+15704242587",
-        "power_supply": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.poconovacationpark.com/",
-        "osm_id": 823831009,
-        "osm_type": "way",
-        "id": "osm:way:823831009",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/823831009",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:823831009"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.1491174,
-          41.0537041
-        ]
-      },
-      "properties": {
-        "addr:city": "East Stroudsburg",
-        "addr:housenumber": "418",
-        "addr:postcode": "18301",
-        "addr:state": "PA",
-        "addr:street": "Craigs Meadow Road",
-        "leisure": "summer_camp",
-        "name": "Camp Dora Golding",
-        "tourism": "camp_site",
-        "website": "https://campdoragolding.com/",
-        "osm_id": 824877059,
-        "osm_type": "way",
-        "id": "osm:way:824877059",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/824877059",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:824877059"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2188194,
-          41.0348847
-        ]
-      },
-      "properties": {
-        "addr:city": "East Stroudsburg",
-        "addr:housenumber": "188",
-        "addr:postcode": "18301",
-        "addr:state": "PA",
-        "addr:street": "Campground Road",
-        "area": "yes",
-        "name": "Cranberry Run Campground",
-        "phone": "+15704211462",
-        "tourism": "camp_site",
-        "website": "https://www.poconocamping.com/",
-        "osm_id": 824943151,
-        "osm_type": "way",
-        "id": "osm:way:824943151",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/824943151",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:824943151"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.1158783,
-          40.9348223
-        ]
-      },
-      "properties": {
-        "name": "Shady Acres Campground",
-        "openfire": "yes",
-        "phone": "+15708976230",
-        "power_supply": "yes",
-        "tents": "no",
-        "tourism": "caravan_site",
-        "website": "https://campshadyacres.com/",
-        "osm_id": 826210217,
-        "osm_type": "way",
-        "id": "osm:way:826210217",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/826210217",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:826210217"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -9253,7 +4995,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -9282,7 +5025,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -9311,213 +5055,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3509006,
-          41.1374738
-        ]
-      },
-      "properties": {
-        "addr:city": "Mount Pocono",
-        "addr:housenumber": "30",
-        "addr:postcode": "18344",
-        "addr:state": "PA",
-        "addr:street": "Edgewood Road",
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "email": "mtpocono@mtpoconocampground.com",
-        "fee": "yes",
-        "name": "Mount Pocono Campground",
-        "openfire": "yes",
-        "phone": "+1 570-839-8950",
-        "power_supply": "yes",
-        "shower": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "http://www.mtpoconocampground.com/",
-        "osm_id": 951372000,
-        "osm_type": "way",
-        "id": "osm:way:951372000",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/951372000",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:951372000"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.9190828,
-          41.3478576
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "fee": "no",
-        "name": "Graymoor Hiker Campsite",
-        "note": "For Appalachian Trail hikers",
-        "operator": "Franciscan Friars of the Attonement",
-        "tourism": "camp_site",
-        "osm_id": 951603348,
-        "osm_type": "way",
-        "id": "osm:way:951603348",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/951603348",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:951603348"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.072339,
-          40.5052427
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Tinicum Park Group Campground",
-        "tourism": "camp_site",
-        "osm_id": 965281224,
-        "osm_type": "way",
-        "id": "osm:way:965281224",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/965281224",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:965281224"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0725637,
-          40.5057228
-        ]
-      },
-      "properties": {
-        "name": "Tinicum Park Campground",
-        "tourism": "camp_site",
-        "osm_id": 965281225,
-        "osm_type": "way",
-        "id": "osm:way:965281225",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/965281225",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:965281225"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.0549046,
-          40.600082
-        ]
-      },
-      "properties": {
-        "backcountry": "no",
-        "caravans": "no",
-        "group_only": "no",
-        "name": "Camp Gateway - Staten Island",
-        "opening_hours": "closed",
-        "operator": "National Park Service",
-        "reservation": "required",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.recreation.gov/camping/campgrounds/234715",
-        "osm_id": 988355889,
-        "osm_type": "way",
-        "id": "osm:way:988355889",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/988355889",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:988355889"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.7587626,
-          41.3439458
-        ]
-      },
-      "properties": {
-        "addr:city": "Milford",
-        "addr:housenumber": "378",
-        "addr:postcode": "18337",
-        "addr:state": "PA",
-        "addr:street": "Route 6 & 209",
-        "capacity": "160",
-        "fee": "yes",
-        "name": "Kittatiny Canoes - River Beach Campground",
-        "openfire": "yes",
-        "operator": "Kittatiny Canoes",
-        "payment:cash": "yes",
-        "payment:credit_cards": "yes",
-        "phone": "+1 800-356-2852",
-        "reservation": "required",
-        "shower": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://kittatinny.com/camping/river-beach-campground/",
-        "osm_id": 1001911333,
-        "osm_type": "way",
-        "id": "osm:way:1001911333",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1001911333",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1001911333"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -9567,7 +5106,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -9595,105 +5135,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.1373413,
-          40.4940855
-        ]
-      },
-      "properties": {
-        "addr:city": "Ottsville",
-        "addr:housenumber": "80",
-        "addr:postcode": "18942",
-        "addr:state": "PA",
-        "addr:street": "Clay Ridge Road",
-        "cabins": "yes",
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Beaver Valley Campgrounds",
-        "openfire": "yes",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "http://www.campbeavervalley.com/",
-        "osm_id": 1070112899,
-        "osm_type": "way",
-        "id": "osm:way:1070112899",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1070112899",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1070112899"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.7916442,
-          40.149106
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "operator": "Penn Warner Club",
-        "tourism": "camp_site",
-        "osm_id": 1079881545,
-        "osm_type": "way",
-        "id": "osm:way:1079881545",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1079881545",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1079881545"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.1577445,
-          40.1770172
-        ]
-      },
-      "properties": {
-        "name": "College Settlement Camp",
-        "tourism": "camp_site",
-        "osm_id": 1097317914,
-        "osm_type": "way",
-        "id": "osm:way:1097317914",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1097317914",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1097317914"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -9721,7 +5164,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -9747,7 +5191,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -9774,7 +5219,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -9804,7 +5250,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -9831,33 +5278,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0838552,
-          41.1176881
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 1126395680,
-        "osm_type": "way",
-        "id": "osm:way:1126395680",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1126395680",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1126395680"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -9906,7 +5328,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -9955,486 +5378,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3984015,
-          41.2077129
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "caravans": "no",
-        "fee": "yes",
-        "group_only": "yes",
-        "name": "Tobyhanna State Park Group Tenting",
-        "operator": "Tobyhanna State Park",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 1203616308,
-        "osm_type": "way",
-        "id": "osm:way:1203616308",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1203616308",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1203616308"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.154078,
-          41.0469405
-        ]
-      },
-      "properties": {
-        "addr:city": "East Stroudsburg",
-        "addr:housenumber": "415",
-        "addr:postcode": "18301",
-        "addr:state": "PA",
-        "addr:street": "Taylor Drive",
-        "cabins": "yes",
-        "caravans": "yes",
-        "fee": "yes",
-        "name": "Mountain Vista Campground",
-        "openfire": "yes",
-        "phone": "+15702230111",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://mountainvistacampground.com/",
-        "osm_id": 1236534606,
-        "osm_type": "way",
-        "id": "osm:way:1236534606",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1236534606",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1236534606"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.1576542,
-          41.141907
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Otter Lake Camp Resort",
-        "openfire": "yes",
-        "phone": "+15702230123",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://otterlake.com/",
-        "osm_id": 1236535109,
-        "osm_type": "way",
-        "id": "osm:way:1236535109",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1236535109",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1236535109"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2788795,
-          41.3691974
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Ironwood Point Recreation Area Campground",
-        "openfire": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 1236537363,
-        "osm_type": "way",
-        "id": "osm:way:1236537363",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1236537363",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1236537363"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5189957,
-          40.8668747
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Don Laine Campground",
-        "openfire": "yes",
-        "phone": "+16103813381",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.donlaine.com/",
-        "osm_id": 1236544642,
-        "osm_type": "way",
-        "id": "osm:way:1236544642",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1236544642",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1236544642"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3766365,
-          40.9432915
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Silver Valley Campsites",
-        "phone": "+15709924824",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.silvervalleycamp.com/",
-        "osm_id": 1236546703,
-        "osm_type": "way",
-        "id": "osm:way:1236546703",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1236546703",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1236546703"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3326157,
-          41.0663334
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Four Seasons Campground",
-        "openfire": "yes",
-        "phone": "+15706292504",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.fourseasonscampgrounds.com/",
-        "osm_id": 1236547482,
-        "osm_type": "way",
-        "id": "osm:way:1236547482",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1236547482",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1236547482"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.3986893,
-          40.8153875
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "fee": "yes",
-        "name": "Evergreen Lake Campground",
-        "openfire": "yes",
-        "phone": "+16108376401",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.evergreenlake.net/camping/",
-        "osm_id": 1236552684,
-        "osm_type": "way",
-        "id": "osm:way:1236552684",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1236552684",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1236552684"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.0575388,
-          40.8714052
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "fee": "yes",
-        "name": "Driftstone Campground",
-        "openfire": "yes",
-        "phone": "+15708976859",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "http://www.driftstone.com/",
-        "osm_id": 1237127054,
-        "osm_type": "way",
-        "id": "osm:way:1237127054",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1237127054",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1237127054"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2653185,
-          40.4557776
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Little Red Barn Campground",
-        "openfire": "yes",
-        "phone": "+12155363357",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://littleredbarncampground.com/",
-        "osm_id": 1237129615,
-        "osm_type": "way",
-        "id": "osm:way:1237129615",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1237129615",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1237129615"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.2760209,
-          40.4531231
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "name": "Tohickon Family Campground",
-        "openfire": "yes",
-        "phone": "+12155367951",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.tohickoncampground.com/",
-        "osm_id": 1237131835,
-        "osm_type": "way",
-        "id": "osm:way:1237131835",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1237131835",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1237131835"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.1365505,
-          40.5500862
-        ]
-      },
-      "properties": {
-        "cabins": "yes",
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Ringing Rocks Family Campground",
-        "openfire": "yes",
-        "phone": "+16109825552",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "http://ringingrocksfamilycampground.com/",
-        "osm_id": 1237134554,
-        "osm_type": "way",
-        "id": "osm:way:1237134554",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1237134554",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1237134554"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.039905,
-          41.4035393
-        ]
-      },
-      "properties": {
-        "addr:city": "Greeley",
-        "addr:housenumber": "1620",
-        "addr:postcode": "18425",
-        "addr:state": "PA",
-        "addr:street": "US-6",
-        "group_only": "yes",
-        "leisure": "summer_camp",
-        "name": "Camp Timber Tops",
-        "tourism": "camp_site",
-        "osm_id": 1238474388,
-        "osm_type": "way",
-        "id": "osm:way:1238474388",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1238474388",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1238474388"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -10472,7 +5417,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -10499,55 +5445,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4826786,
-          40.3298477
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "addr:city": "Green Lane",
-        "addr:housenumber": "2144",
-        "addr:postcode": "18054",
-        "addr:state": "PA",
-        "addr:street": "Snyder Road",
-        "camp_site": "standard",
-        "capacity:caravans": "30",
-        "capacity:persons": "260",
-        "caravans": "yes",
-        "dog": "leashed",
-        "drinking_water": "yes",
-        "email": "greenlanepark@montgomerycountypa.gov",
-        "fee": "yes",
-        "name": "Green Lane Park Deep Creek Campground",
-        "operator": "Montgomery County",
-        "payment:credit_cards": "yes",
-        "shower": "yes",
-        "static_caravans": "no",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.montgomerycountypa.gov/2187/Camping",
-        "osm_id": 1300771108,
-        "osm_type": "way",
-        "id": "osm:way:1300771108",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1300771108",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1300771108"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -10574,7 +5473,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -10605,42 +5505,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.5286684,
-          40.4761347
-        ]
-      },
-      "properties": {
-        "addr:city": "Zionsville",
-        "addr:housenumber": "6451",
-        "addr:postcode": "18092",
-        "addr:state": "PA",
-        "addr:street": "Chestnut Street",
-        "group_only": "yes",
-        "name": "Milford Park Bible Camp",
-        "phone": "+16109664240",
-        "tourism": "camp_site",
-        "website": "https://milfordpark.org/",
-        "osm_id": 1370011410,
-        "osm_type": "way",
-        "id": "osm:way:1370011410",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1370011410",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1370011410"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -10672,7 +5538,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -10699,7 +5566,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -10726,7 +5594,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -10760,7 +5629,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -10787,63 +5657,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4302785,
-          40.3684427
-        ]
-      },
-      "properties": {
-        "montcopa_buildings:object_id": "352470",
-        "name": "Native American Village",
-        "tourism": "camp_site",
-        "osm_id": 1459589272,
-        "osm_type": "way",
-        "id": "osm:way:1459589272",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1459589272",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1459589272"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.4306373,
-          40.3672604
-        ]
-      },
-      "properties": {
-        "montcopa_buildings:object_id": "352431",
-        "name": "USS Cradle of Liberty",
-        "tourism": "camp_site",
-        "osm_id": 1459589280,
-        "osm_type": "way",
-        "id": "osm:way:1459589280",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1459589280",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1459589280"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -10878,7 +5693,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -10905,7 +5721,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -10932,7 +5749,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -10965,61 +5783,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.0039259,
-          41.2510835
-        ]
-      },
-      "properties": {
-        "name": "Camp Bullowa",
-        "tourism": "camp_site",
-        "osm_id": 1592432448,
-        "osm_type": "way",
-        "id": "osm:way:1592432448",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1592432448",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1592432448"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.0941368,
-          41.0997115
-        ]
-      },
-      "properties": {
-        "name": "Camp Scuffy",
-        "tourism": "camp_site",
-        "osm_id": 1593455904,
-        "osm_type": "way",
-        "id": "osm:way:1593455904",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1593455904",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:way:1593455904"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -11047,7 +5812,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -11079,7 +5845,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -11114,7 +5881,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -11142,7 +5910,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -11175,7 +5944,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -11205,7 +5975,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -11242,7 +6013,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -11273,7 +6045,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     },
     {
@@ -11304,38 +6077,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.9688623,
-          41.0900568
-        ]
-      },
-      "properties": {
-        "name": "Freeman Pt",
-        "operator": "National Park Service",
-        "ref": "Zone 4",
-        "site": "camp_site",
-        "tourism": "camp_site",
-        "type": "site",
-        "osm_id": 21388752,
-        "osm_type": "relation",
-        "id": "osm:relation:21388752",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/21388752",
-        "source_retrieved_at": "2026-12-27T11:09:56Z",
-        "source_ids": [
-          "osm:relation:21388752"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NJ"
       }
     },
     {
@@ -11366,7 +6109,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NJ"
       }
     }
   ],

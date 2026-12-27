@@ -4,57 +4,59 @@
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
   const uiLabel = (kind,value) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.label(kind,value) ?? value;
   const state={allCampsites:[],loadedStates:new Set(),loading:new Map(),failed:new Map(),index:null,clusterGroup:null,config:{},map:null,markers:new Map()};
+  // Each box covers its state's whole Census boundary, because a listing is filed only in its own state (2.69.0).
+  // Alaska and Hawaii keep narrower boxes: their boundaries cross the date line or reach far out to sea.
   const STATE_BOUNDS = {
-    'AL': { s: 30.2, w: -88.5, n: 35.0, e: -84.9 },
+    'AL': { s: 30.1, w: -88.5, n: 35.1, e: -84.8 },
     'AK': { s: 51.2, w: -179.1, n: 71.4, e: -129.9 },
-    'AZ': { s: 31.3, w: -114.8, n: 37.0, e: -109.0 },
-    'AR': { s: 33.0, w: -94.6, n: 36.5, e: -89.6 },
-    'CA': { s: 32.5, w: -124.4, n: 42.0, e: -114.1 },
-    'CO': { s: 37.0, w: -109.1, n: 41.0, e: -102.0 },
-    'CT': { s: 41.0, w: -73.7, n: 42.1, e: -71.8 },
-    'DE': { s: 38.5, w: -75.8, n: 39.8, e: -75.0 },
-    'FL': { s: 24.5, w: -87.6, n: 31.0, e: -79.9 },
-    'GA': { s: 30.4, w: -85.6, n: 35.0, e: -80.8 },
+    'AZ': { s: 31.3, w: -114.9, n: 37.1, e: -109.0 },
+    'AR': { s: 33.0, w: -94.7, n: 36.5, e: -89.6 },
+    'CA': { s: 32.5, w: -124.5, n: 42.1, e: -114.1 },
+    'CO': { s: 36.9, w: -109.1, n: 41.1, e: -102.0 },
+    'CT': { s: 40.9, w: -73.8, n: 42.1, e: -71.7 },
+    'DE': { s: 38.4, w: -75.8, n: 39.9, e: -74.9 },
+    'FL': { s: 24.3, w: -87.7, n: 31.1, e: -79.9 },
+    'GA': { s: 30.3, w: -85.7, n: 35.1, e: -80.7 },
     'HI': { s: 18.9, w: -160.2, n: 22.2, e: -154.8 },
-    'ID': { s: 42.0, w: -117.2, n: 49.0, e: -111.0 },
-    'IL': { s: 37.0, w: -91.5, n: 42.5, e: -87.5 },
-    'IN': { s: 37.8, w: -88.1, n: 41.8, e: -84.8 },
-    'IA': { s: 40.4, w: -96.6, n: 43.5, e: -90.1 },
-    'KS': { s: 37.0, w: -102.1, n: 40.0, e: -94.6 },
-    'KY': { s: 36.5, w: -89.6, n: 39.1, e: -81.9 },
-    'LA': { s: 29.0, w: -94.0, n: 33.0, e: -89.0 },
-    'ME': { s: 43.1, w: -71.1, n: 47.5, e: -66.9 },
-    'MD': { s: 37.9, w: -79.5, n: 39.7, e: -75.0 },
-    'MA': { s: 41.2, w: -73.5, n: 42.9, e: -69.9 },
-    'MI': { s: 41.7, w: -90.4, n: 48.3, e: -82.4 },
-    'MN': { s: 43.5, w: -97.2, n: 49.4, e: -89.5 },
-    'MS': { s: 30.2, w: -91.7, n: 35.0, e: -88.1 },
-    'MO': { s: 36.0, w: -95.8, n: 40.6, e: -89.1 },
-    'MT': { s: 45.0, w: -116.1, n: 49.0, e: -104.0 },
-    'NE': { s: 40.0, w: -104.1, n: 43.0, e: -95.3 },
-    'NV': { s: 35.0, w: -120.0, n: 42.0, e: -114.0 },
-    'NH': { s: 42.7, w: -72.6, n: 45.3, e: -70.6 },
-    'NJ': { s: 38.9, w: -75.6, n: 41.4, e: -73.9 },
-    'NM': { s: 31.3, w: -109.1, n: 37.0, e: -103.0 },
-    'NY': { s: 40.5, w: -79.8, n: 45.0, e: -71.9 },
-    'NC': { s: 33.8, w: -84.3, n: 36.6, e: -75.5 },
-    'ND': { s: 45.9, w: -104.1, n: 49.0, e: -96.6 },
-    'OH': { s: 38.4, w: -84.8, n: 42.3, e: -80.5 },
-    'OK': { s: 33.6, w: -103.0, n: 37.0, e: -94.4 },
-    'OR': { s: 42.0, w: -124.6, n: 46.3, e: -116.5 },
-    'PA': { s: 39.7, w: -80.5, n: 42.3, e: -74.7 },
-    'RI': { s: 41.1, w: -71.9, n: 42.0, e: -71.1 },
-    'SC': { s: 32.0, w: -83.4, n: 35.2, e: -78.5 },
-    'SD': { s: 42.5, w: -104.1, n: 45.9, e: -96.4 },
-    'TN': { s: 35.0, w: -90.3, n: 36.7, e: -81.6 },
-    'TX': { s: 25.8, w: -106.6, n: 36.5, e: -93.5 },
-    'UT': { s: 37.0, w: -114.1, n: 42.0, e: -109.0 },
-    'VT': { s: 42.7, w: -73.4, n: 45.0, e: -71.5 },
-    'VA': { s: 36.5, w: -83.7, n: 39.5, e: -75.2 },
-    'WA': { s: 45.5, w: -124.8, n: 49.0, e: -116.9 },
-    'WV': { s: 37.2, w: -82.6, n: 40.6, e: -77.7 },
-    'WI': { s: 42.5, w: -92.9, n: 47.1, e: -86.2 },
-    'WY': { s: 41.0, w: -111.1, n: 45.0, e: -104.1 }
+    'ID': { s: 41.9, w: -117.3, n: 49.1, e: -111.0 },
+    'IL': { s: 36.9, w: -91.6, n: 42.6, e: -87.0 },
+    'IN': { s: 37.7, w: -88.1, n: 41.8, e: -84.7 },
+    'IA': { s: 40.3, w: -96.7, n: 43.6, e: -90.1 },
+    'KS': { s: 36.9, w: -102.1, n: 40.1, e: -94.5 },
+    'KY': { s: 36.4, w: -89.6, n: 39.2, e: -81.9 },
+    'LA': { s: 28.8, w: -94.1, n: 33.1, e: -88.7 },
+    'ME': { s: 42.9, w: -71.1, n: 47.5, e: -66.8 },
+    'MD': { s: 37.8, w: -79.5, n: 39.8, e: -74.9 },
+    'MA': { s: 41.1, w: -73.6, n: 42.9, e: -69.8 },
+    'MI': { s: 41.6, w: -90.5, n: 48.4, e: -82.1 },
+    'MN': { s: 43.4, w: -97.3, n: 49.4, e: -89.4 },
+    'MS': { s: 30.1, w: -91.7, n: 35.0, e: -88.0 },
+    'MO': { s: 35.9, w: -95.8, n: 40.7, e: -89.0 },
+    'MT': { s: 44.3, w: -116.1, n: 49.1, e: -104.0 },
+    'NE': { s: 39.9, w: -104.1, n: 43.1, e: -95.3 },
+    'NV': { s: 35.0, w: -120.1, n: 42.1, e: -114.0 },
+    'NH': { s: 42.6, w: -72.6, n: 45.4, e: -70.5 },
+    'NJ': { s: 38.7, w: -75.6, n: 41.4, e: -73.8 },
+    'NM': { s: 31.3, w: -109.1, n: 37.1, e: -103.0 },
+    'NY': { s: 40.4, w: -79.8, n: 45.1, e: -71.7 },
+    'NC': { s: 33.7, w: -84.4, n: 36.6, e: -75.4 },
+    'ND': { s: 45.9, w: -104.1, n: 49.1, e: -96.5 },
+    'OH': { s: 38.4, w: -84.9, n: 42.4, e: -80.5 },
+    'OK': { s: 33.6, w: -103.1, n: 37.1, e: -94.4 },
+    'OR': { s: 41.9, w: -124.8, n: 46.3, e: -116.4 },
+    'PA': { s: 39.7, w: -80.6, n: 42.6, e: -74.6 },
+    'RI': { s: 41.0, w: -72.0, n: 42.1, e: -71.0 },
+    'SC': { s: 31.9, w: -83.4, n: 35.3, e: -78.4 },
+    'SD': { s: 42.4, w: -104.1, n: 46.0, e: -96.4 },
+    'TN': { s: 34.9, w: -90.4, n: 36.7, e: -81.6 },
+    'TX': { s: 25.8, w: -106.7, n: 36.6, e: -93.5 },
+    'UT': { s: 36.9, w: -114.1, n: 42.1, e: -109.0 },
+    'VT': { s: 42.7, w: -73.5, n: 45.1, e: -71.4 },
+    'VA': { s: 36.5, w: -83.7, n: 39.5, e: -75.1 },
+    'WA': { s: 45.5, w: -124.9, n: 49.1, e: -116.9 },
+    'WV': { s: 37.2, w: -82.7, n: 40.7, e: -77.7 },
+    'WI': { s: 42.4, w: -92.9, n: 47.4, e: -86.2 },
+    'WY': { s: 40.9, w: -111.1, n: 45.1, e: -104.0 }
   };  const defaults=()=>({cost:'all',type:'all',rigSize:'all',roadDifficulty:'all',amenities:[],minRating:0});
   const esc=value=>String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl=value=>{try{const u=new URL(value);return /^https?:$/.test(u.protocol)?u.href:null;}catch{return null;}};
@@ -399,7 +401,7 @@
       const data=await fetchJSON('data/campsites/agency/index.json');
       if(generation!==catalogueGeneration)return;
       if(!Array.isArray(data?.states))throw new Error('Invalid agency index');
-      state.agencyStates=new Set(data.states);state.agencyCounts=data.counts&&typeof data.counts==='object'?data.counts:{};
+      state.agencyStates=new Set(data.states);
       state.agencyIndex='ok';delete state.agencyIndexError;
     }
     catch(err){
@@ -765,10 +767,11 @@
   const DETAIL_ZOOM=8;
   const detailVisible=()=>!!state.map&&state.map.getZoom()>=DETAIL_ZOOM;
   const short=n=>n>=1000?`${(n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')}k`:String(n);
+  // Each listing counts once, in the state whose boundary holds it. Forest Service and BLM listings are already in
+  // these counts, so the agency index adds nothing here (2.69.0).
   function stateTotals() {
     const totals={};
     for(const s of state.index?.states||[])if(STATE_BOUNDS[s.state]&&Number.isFinite(s.count))totals[s.state]=(totals[s.state]||0)+s.count;
-    for(const [code,n] of Object.entries(state.agencyCounts||{}))if(STATE_BOUNDS[code]&&Number.isFinite(n))totals[code]=(totals[code]||0)+n;
     return totals;
   }
   // Visual centers where a bounding-box center falls in water or far from most of the state.
@@ -782,8 +785,8 @@
       if(!n)continue;const b=STATE_BOUNDS[code];
       const size=n>=5000?46:n>=1000?40:34;
       const ll=BUBBLE_ANCHOR[code]||[(b.s+b.n)/2,(b.w+b.e)/2];
-      const m=L.marker(ll,{icon:bubbleIcon(size,n),title:t("{0}: about {1} source listings. Select to zoom in.", {"0":(code),"1":(n.toLocaleString(window.KampTrailI18n?.locale() || 'en-US'))}),keyboard:true,zIndexOffset:n});
-      m.on('add',()=>{const el=m.getElement?.();if(el)el.setAttribute('aria-label',t('{state}: {short}, about {count} source listings. Select to zoom in.',{state:window.KampTrailStateNames?.[code]||code,short:short(n),count:n.toLocaleString(window.KampTrailI18n?.locale()||'en-US')}));});
+      const m=L.marker(ll,{icon:bubbleIcon(size,n),title:t("{0}: {1} campsite listings. Select to zoom in.", {"0":(code),"1":(n.toLocaleString(window.KampTrailI18n?.locale() || 'en-US'))}),keyboard:true,zIndexOffset:n});
+      m.on('add',()=>{const el=m.getElement?.();if(el)el.setAttribute('aria-label',t('{state}: {short}, {count} campsite listings. Select to zoom in.',{state:window.KampTrailStateNames?.[code]||code,short:short(n),count:n.toLocaleString(window.KampTrailI18n?.locale()||'en-US')}));});
       m.on('click',()=>{state.map.fitBounds([[b.s,b.w],[b.n,b.e]],{maxZoom:9});if(state.map.getZoom()<DETAIL_ZOOM)state.map.setView([(b.s+b.n)/2,(b.w+b.e)/2],DETAIL_ZOOM);});
       group.addLayer(m);group.items.push({code,n,base:size,size,ll,marker:m,line:null,dx:0,dy:0});
     }
@@ -808,7 +811,7 @@
         }
       }
       placed.push({x:p.x+dx,y:p.y+dy,r:Math.max(44,it.size)/2});
-      if(resized||dx!==it.dx||dy!==it.dy){it.dx=dx;it.dy=dy;it.marker.setIcon(bubbleIcon(it.size,it.n,dx,dy));const el=it.marker.getElement?.();if(el)el.setAttribute('aria-label',t('{state}: {short}, about {count} source listings. Select to zoom in.',{state:window.KampTrailStateNames?.[it.code]||it.code,short:short(it.n),count:it.n.toLocaleString(window.KampTrailI18n?.locale()||'en-US')}));}
+      if(resized||dx!==it.dx||dy!==it.dy){it.dx=dx;it.dy=dy;it.marker.setIcon(bubbleIcon(it.size,it.n,dx,dy));const el=it.marker.getElement?.();if(el)el.setAttribute('aria-label',t('{state}: {short}, {count} campsite listings. Select to zoom in.',{state:window.KampTrailStateNames?.[it.code]||it.code,short:short(it.n),count:it.n.toLocaleString(window.KampTrailI18n?.locale()||'en-US')}));}
       if(dx||dy){const end=state.map.layerPointToLatLng([p.x+dx,p.y+dy]);if(it.line)it.line.setLatLngs([it.ll,end]);else it.line=L.polyline([it.ll,end],{className:'kt-state-leader',interactive:false,weight:1.5,color:'#24613f',opacity:.8});if(!g.hasLayer(it.line))g.addLayer(it.line);}
       else if(it.line&&g.hasLayer(it.line))g.removeLayer(it.line);
     }
@@ -835,7 +838,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.68.1',
+    version:'2.69.0',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
@@ -938,7 +941,7 @@
       return feature?{kind:'active',feature}:{kind:'missing'};
     },
     getHistoricalById:id=>historyIds.get(String(id)),
-    async retryHistory(){catalogueGeneration++;searchLoad?.replace();searchLoad=null;resolvedRedirects.clear();history=null;historyTask=null;indexTask=null;historyDigest=null;historyIds=new Map();state.historyMismatch=false;state.index=null;state.searchIndexPromise=null;Object.assign(check,{states:null,statesTask:null,meta:null,index:null});announceCheck(true,true);identity=null;identityTask=null;stateInputs.clear();mergedRaw.clear();agencyRaw.clear();agencyFailed.clear();state.agencyStates=new Set();state.agencyCounts={};state.agencyIndex='pending';delete state.agencyIndexError;state.agencyRetry=null;state.loading.clear();state.loadedStates.clear();state.failed.clear();state.allCampsites=[];updateMarkers();await ensureAdmission();await loadAgencyIndex();state.historyStatus='ready';ensureIdentity(true);await onView();notify();return api.getLoadStatus();},
+    async retryHistory(){catalogueGeneration++;searchLoad?.replace();searchLoad=null;resolvedRedirects.clear();history=null;historyTask=null;indexTask=null;historyDigest=null;historyIds=new Map();state.historyMismatch=false;state.index=null;state.searchIndexPromise=null;Object.assign(check,{states:null,statesTask:null,meta:null,index:null});announceCheck(true,true);identity=null;identityTask=null;stateInputs.clear();mergedRaw.clear();agencyRaw.clear();agencyFailed.clear();state.agencyStates=new Set();state.agencyIndex='pending';delete state.agencyIndexError;state.agencyRetry=null;state.loading.clear();state.loadedStates.clear();state.failed.clear();state.allCampsites=[];updateMarkers();await ensureAdmission();await loadAgencyIndex();state.historyStatus='ready';ensureIdentity(true);await onView();notify();return api.getLoadStatus();},
     getIdentityStatus:()=>({hosts:identity?'published':'fallback',shown:shownIds.size}),
     getDestinationStatus:()=>({ledger:DataQuality.destinationGeneration()?'loaded':'pending',generation:DataQuality.destinationGeneration()}),
     ensureDestinations,

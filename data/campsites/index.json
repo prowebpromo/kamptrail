@@ -1,46 +1,46 @@
 {
   "generated": "2026-12-27T11:14:13.614Z",
-  "total_sites": 45204,
+  "total_sites": 33582,
   "states": [
     {
       "state": "AK",
-      "count": 640
+      "count": 486
     },
     {
       "state": "AL",
-      "count": 368
+      "count": 246
     },
     {
       "state": "AR",
-      "count": 230
+      "count": 200
     },
     {
       "state": "AZ",
-      "count": 1158
+      "count": 1092
     },
     {
       "state": "CA",
-      "count": 4248
+      "count": 3803
     },
     {
       "state": "CO",
-      "count": 1732
+      "count": 1725
     },
     {
       "state": "CT",
-      "count": 175
+      "count": 156
     },
     {
       "state": "DE",
-      "count": 36
+      "count": 28
     },
     {
       "state": "FL",
-      "count": 825
+      "count": 787
     },
     {
       "state": "GA",
-      "count": 538
+      "count": 399
     },
     {
       "state": "HI",
@@ -48,256 +48,256 @@
     },
     {
       "state": "IA",
-      "count": 533
+      "count": 412
     },
     {
       "state": "ID",
-      "count": 2143
+      "count": 1525
     },
     {
       "state": "IL",
-      "count": 603
+      "count": 414
     },
     {
       "state": "IN",
-      "count": 323
+      "count": 251
     },
     {
       "state": "KS",
-      "count": 397
+      "count": 386
     },
     {
       "state": "KY",
-      "count": 502
+      "count": 216
     },
     {
       "state": "LA",
-      "count": 161
+      "count": 119
     },
     {
       "state": "MA",
-      "count": 368
+      "count": 138
     },
     {
       "state": "MD",
-      "count": 513
+      "count": 290
     },
     {
       "state": "ME",
-      "count": 575
+      "count": 420
     },
     {
       "state": "MI",
-      "count": 2173
+      "count": 1322
     },
     {
       "state": "MN",
-      "count": 1990
+      "count": 1402
     },
     {
       "state": "MO",
-      "count": 862
+      "count": 520
     },
     {
       "state": "MS",
-      "count": 124
+      "count": 93
     },
     {
       "state": "MT",
-      "count": 1063
+      "count": 844
     },
     {
       "state": "NC",
-      "count": 1141
+      "count": 687
     },
     {
       "state": "ND",
-      "count": 125
+      "count": 117
     },
     {
       "state": "NE",
-      "count": 210
+      "count": 165
     },
     {
       "state": "NH",
-      "count": 404
+      "count": 242
     },
     {
       "state": "NJ",
-      "count": 310
+      "count": 154
     },
     {
       "state": "NM",
-      "count": 821
+      "count": 778
     },
     {
       "state": "NV",
-      "count": 965
+      "count": 381
     },
     {
       "state": "NY",
-      "count": 1872
+      "count": 502
     },
     {
       "state": "OH",
-      "count": 587
+      "count": 478
     },
     {
       "state": "OK",
-      "count": 492
+      "count": 301
     },
     {
       "state": "OR",
-      "count": 2999
+      "count": 2667
     },
     {
       "state": "PA",
-      "count": 960
+      "count": 835
     },
     {
       "state": "RI",
-      "count": 70
+      "count": 60
     },
     {
       "state": "SC",
-      "count": 284
+      "count": 196
     },
     {
       "state": "SD",
-      "count": 233
+      "count": 205
     },
     {
       "state": "TN",
-      "count": 871
+      "count": 511
     },
     {
       "state": "TX",
-      "count": 2544
+      "count": 1876
     },
     {
       "state": "UT",
-      "count": 1604
+      "count": 1542
     },
     {
       "state": "VA",
-      "count": 833
+      "count": 409
     },
     {
       "state": "VT",
-      "count": 247
+      "count": 157
     },
     {
       "state": "WA",
-      "count": 2372
+      "count": 2063
     },
     {
       "state": "WI",
-      "count": 1461
+      "count": 924
     },
     {
       "state": "WV",
-      "count": 641
+      "count": 205
     },
     {
       "state": "WY",
-      "count": 829
+      "count": 804
     }
   ],
   "source": "saved-merged-snapshots",
   "version": "3.0",
-  "history_sha256": "9ac48d0a8b33f2ca8e4c56c7703dd4494a26356c65b72aab0596b7bd9e899154",
+  "history_sha256": "7945d78e68b4d1c24325e3385fe9181bcd2baa4f3292f6357490fe43b9bde662",
   "source_sha256": {
-    "data/campsites/AK_merged.geojson": "292717c358524f54166693cd5d3d72dc7f25732e5c85aa1aeb5198abe91033c8",
+    "data/campsites/AK_merged.geojson": "2d471f85470560a1b60a34b8551e520dcdd37d48f95a01a6719d29bc943fd49e",
     "data/campsites/agency/AK.geojson": "2d46378afb60167028c166ead670246b91be918dc1676b51cbe776d05dba3cf3",
-    "data/campsites/AL_merged.geojson": "aceac5206cb2511245c9540f2ac51623dacdbecaf7ed042e10c49a833e593ed2",
+    "data/campsites/AL_merged.geojson": "0aebf3eb0eea6a039a5cba26ab025b45d787a8ed20ccd337ccee6180561f090e",
     "data/campsites/agency/AL.geojson": "431f1fec66e1f82b6a4e689ce0ecc55b345e70bf33f041fb9cc1a93c4b5e39cb",
-    "data/campsites/AR_merged.geojson": "9ad6be8877430fd5a394cede9dae4bb6e060e4b4199e58ed6f219786dc74187b",
+    "data/campsites/AR_merged.geojson": "684c431fb213b1533b34870da1c4d61258fe4a96c2531e469f1ee2fd2064e617",
     "data/campsites/agency/AR.geojson": "46b03eeaeada40abb11a59c4e07bf5c5b66b161e3ba7132d445c30341fb9b798",
-    "data/campsites/AZ_merged.geojson": "9ee7571ee081051a1204c55bdac07ddd98cdbf2dbd6cf0a486746f7e3dbce5d0",
+    "data/campsites/AZ_merged.geojson": "2ce3ab9ca18b3601ecb0e139e688720727efd390508796f1745cf9294e053f12",
     "data/campsites/agency/AZ.geojson": "a1bc79c231bb93cd9cdc19cb0552870c5d7f8138de8fda97a6bb1b67cb37aa16",
-    "data/campsites/CA_merged.geojson": "a5fb365738a83611d0321620d609d0803cc3960a5d4e3b2080bd9b227671a373",
+    "data/campsites/CA_merged.geojson": "506b1e83203a40fef3dc9ec2f89b003e7ab4a265e40ba684fd05b2ef86d414ca",
     "data/campsites/agency/CA.geojson": "b1720e841ee0411fdf65a6f1087de2f9fb6e9c6ecd783f26cc68532521334148",
-    "data/campsites/CO_merged.geojson": "1841fd9b1fe856c217e6a03c6e45b0a58cea39be7d85b09168c9e63ab53791f7",
+    "data/campsites/CO_merged.geojson": "446e730a56144af9e44656ea579f6a16a5484f5b76a534f05294376bce6f761c",
     "data/campsites/agency/CO.geojson": "80641bcf4863cc01f642e4ed1cdd0e97d08943f9d0ff2e1653e7f7b3aeb44cb5",
-    "data/campsites/CT_merged.geojson": "e8a78f930ed225cb9052a244741e7f98a235539678092830f49dfb3efd2d0c20",
-    "data/campsites/DE_merged.geojson": "b96112ef6dcb50a8362fa1e0a27438b849e342b02494a9823cb0d632a89d2e01",
-    "data/campsites/FL_merged.geojson": "3bf718ad0c4d854d30395f4ec9e082f4c36b1ccc4ca28a4d7aa1d9e416421b10",
+    "data/campsites/CT_merged.geojson": "412c7c027d5a7ee43e02f35876e36dd51510b0540fcc2150e70c6b628ad4611e",
+    "data/campsites/DE_merged.geojson": "a935906bee02e65dfeccb4639242f103c7df91d905fd1603353996528afe32b5",
+    "data/campsites/FL_merged.geojson": "51edbb08a615e5cab6edcf6ba9fb11f602d39317b5f31e5a1f6c27d00a0da9af",
     "data/campsites/agency/FL.geojson": "04b7af7dbe07c3326deb9edd01f220bdde386bdce8991debe3c0aefb429a2a79",
-    "data/campsites/GA_merged.geojson": "b7ecd5421e940d665207d4c8e0562e0b2637839753dd3e5f6a1c93be29968cbe",
+    "data/campsites/GA_merged.geojson": "893ebb5f5d15a99a3aac84d8757dc2ac10abd15968d268a017fc65e9664be8c3",
     "data/campsites/agency/GA.geojson": "ef1bde4850e248ea6e716fd70aa29cca007fad933a4bd3175afb244878a159ef",
-    "data/campsites/HI_merged.geojson": "a18d3100a4044b7f9b478ab3841904315f493410e4a6716cbc7bb8d83f2d5597",
-    "data/campsites/IA_merged.geojson": "5db384be30834235789cd2767217d9c0f73b651c8242b5a9d311cc35a27f0c4e",
-    "data/campsites/ID_merged.geojson": "97bc2bf7ac33f4f20b370eefece1abf52fd174d66d634cd10d40dcf01ab6caa5",
+    "data/campsites/HI_merged.geojson": "4f6ab2b130def9dd7bec39a646ad78f6c1f4b21bf93078ec97bbb915e795e274",
+    "data/campsites/IA_merged.geojson": "1ac749503fc7e0ba76a79bb8c2c0254ba2294c0703e4073db0f5dcf6ac4ed020",
+    "data/campsites/ID_merged.geojson": "7bec3a4e16e3abbc2fa5119ea936197ccd1bc762cc2a33cf013a90addb182ce9",
     "data/campsites/agency/ID.geojson": "2b74fd6962d27cf73ac6896823139ce42bb50b57dd59e018d5fa15182adcdb4b",
-    "data/campsites/IL_merged.geojson": "875fa7c44395050f85bb15b7ed8930799fdf9a1c3524e12c92b97dd99a4c30b9",
+    "data/campsites/IL_merged.geojson": "d2c5d99d52d309c05d9bd2bb8b03439684845034db32c73d0b8477bba26e4028",
     "data/campsites/agency/IL.geojson": "1462e30142a149cf10982840f0b959e365b2694a85225d884e7e2c6302976cbe",
-    "data/campsites/IN_merged.geojson": "af88d8e65097fdb6b795e740f588004d8ad4b9b7c002770b897b14b167af7a57",
+    "data/campsites/IN_merged.geojson": "c3f33bb56b55043d71655f33b8c5299172bd62b2aba4db79db097578c1e8ac58",
     "data/campsites/agency/IN.geojson": "2c3e12cb9024d37616d7494380b52235e2f08b8cbf7cbb9a56d4d4e84749f411",
-    "data/campsites/KS_merged.geojson": "ea53415e4e1a5ac234bc4501949113f9ac881d7ea86668c1df8eeb5af7c1dc42",
+    "data/campsites/KS_merged.geojson": "da393581424b5253b9a364ce4ca99accee1e99c9f29df6365849523f846b9355",
     "data/campsites/agency/KS.geojson": "d41092075816903d4953a672ecdccf6c12918505aeb656752ab60432a6dd1d0c",
-    "data/campsites/KY_merged.geojson": "751f26c282c59aed39ce4a0a1e34da6956ff5dc8df51f013f24983155c6b075e",
+    "data/campsites/KY_merged.geojson": "ef98fa69ab9e6b9b8810d85b4dd6e95196f899c1c34de66df5c2b28eb926d258",
     "data/campsites/agency/KY.geojson": "be6b2f685f184efc213cfb2409a56a717a6c3be47a074440c0a7f152ba103c32",
-    "data/campsites/LA_merged.geojson": "e48536a65b1ffe6cb9df2315ee657ad964152549a8401941737aa045ab4d2925",
+    "data/campsites/LA_merged.geojson": "72ae7fea44d4a6885614cdd168df56be04c0fd405c751afa344797b1e465f07c",
     "data/campsites/agency/LA.geojson": "5dfdf7fe99091593025d164659db2f4605d39266202c350dfa9d19356cb44bb5",
-    "data/campsites/MA_merged.geojson": "8e3fc1f2515f68c697e4b2f8ead5734794bff15696fc8d50edb86f2c896a7a97",
-    "data/campsites/MD_merged.geojson": "64154bb398350bbc82d3442cc269d5accea3f1aa08b02a8d826cd73193e3f277",
-    "data/campsites/ME_merged.geojson": "71ecc6ceb100cf269d2cfda707976837547947ce60d5da13f8d7960d89e06d57",
+    "data/campsites/MA_merged.geojson": "c94224ce6110c2cc6c574797b07c3794bf3070148ccc1be58d353604592b8684",
+    "data/campsites/MD_merged.geojson": "9311e001bdafb6826318fd9689aebbc092a44f5963b045c763d89fa5a5e341aa",
+    "data/campsites/ME_merged.geojson": "04b613de090f70a9cd0093442f823d92ca9012408d10cce8836c13ed219ae217",
     "data/campsites/agency/ME.geojson": "16a00d5f167057d45de41ebfbda13fd0839a0cc3bfa75c42bd2b9e125ebb9843",
-    "data/campsites/MI_merged.geojson": "d3c7b8c1bfab08f42c547040945d37883083435a199fb4f4a3c858d3da9aeb0f",
+    "data/campsites/MI_merged.geojson": "428d76da656fa579d26c0306a313977f691d37848c37335a8cb05779251a0836",
     "data/campsites/agency/MI.geojson": "bafe3374ff789fb43d75d79fab2e1f86dd73b1411abf67c51560f4c8de3f8e40",
-    "data/campsites/MN_merged.geojson": "94971b5a5568cbd99a7549aaaf87a1943516abf32e6b3003ca1a4c597bb32292",
+    "data/campsites/MN_merged.geojson": "e5fe0d17cfe5dd252bbe45ec5bb5c988bab5673d5b386212679e630540ee7551",
     "data/campsites/agency/MN.geojson": "913d79c5afaa6734e08840d3036318e420a4e368d23a95d9739ab93976ba958e",
-    "data/campsites/MO_merged.geojson": "1f696aca613de71683e4a6d4ad88ce78642d4cba3c78d8166b353df4ac0bbf67",
+    "data/campsites/MO_merged.geojson": "ea08b1783f0792c29fa95e80657682f41d9e4d5ca50c574aa3e1892aadc6b17a",
     "data/campsites/agency/MO.geojson": "5626c4c6b52200c8e895de07b910e225b93752026e6fa1ee388f0f0ef7e3842e",
-    "data/campsites/MS_merged.geojson": "689d33b35709b23e20cf8adb91757e705aefc2c79e84a885c355bc40d90ea2b7",
+    "data/campsites/MS_merged.geojson": "ba3550f421aa506dac653dc107be791f32de5ea45f44ea6fbe31cac4e7e6939e",
     "data/campsites/agency/MS.geojson": "2b8234cbe1e47b1f9bb13fc29bd2fe8f3c6da7aca43093d99b152ec6c4b4d186",
-    "data/campsites/MT_merged.geojson": "3c54942a59dbcda69027841b46a62fdc5fd119be2ef506cf1ba30c477b609f2d",
+    "data/campsites/MT_merged.geojson": "dc83e5d3ba413af59bd89efc68a609aeec2208455a3c9472cf981247f9efb24d",
     "data/campsites/agency/MT.geojson": "34a71b40c60daf85cb80bff8e70d0dcb1213836f3cd429220bdc2c513c9688a6",
-    "data/campsites/NC_merged.geojson": "8fedfee2d6f19d8e651535c364d286a8452eccfb8e8467769ff47f2b38d90325",
+    "data/campsites/NC_merged.geojson": "70306d089df526e0996a76810f613ba936c92aea1fe63932c342712f76b71bf2",
     "data/campsites/agency/NC.geojson": "398478e1134f0f950d0de35ba3a5c1acee4c08186b0965eb2acf773e4e37f4e4",
-    "data/campsites/ND_merged.geojson": "04840a093f1eb57d238d8313f637350f3e345036f7e34b7a2185936bfde26da4",
+    "data/campsites/ND_merged.geojson": "c83d403980e1a838a55fb00273edb79f76e969102b1bf0d5bcd82741fce90a76",
     "data/campsites/agency/ND.geojson": "f0f2c42aa97520dcadd369dd24c4781c999eacbc103fbade07ab4b30e354d8ae",
-    "data/campsites/NE_merged.geojson": "a9fdbdf24df2ff49c98e17cd627a9dc1572d7c1475b414d3b65d57777bfa5ca0",
+    "data/campsites/NE_merged.geojson": "99416c6d061dccb078f3145a7921f3cebf93fd4a77b12d0a47e677391138eb0a",
     "data/campsites/agency/NE.geojson": "97a6bf1652591bb145d6d674694a6d16af0eab386b2eccc1133f634dab4251f6",
-    "data/campsites/NH_merged.geojson": "130fc84175d8e4d65edf8705be023b83215dc3b5f8bb05b291ae759e2fcccbda",
+    "data/campsites/NH_merged.geojson": "7cdf2853bd4040cc238ff8e51f1a5b43d81cee0e5417d553865adcd5da1be82c",
     "data/campsites/agency/NH.geojson": "161879172439a8f404c6f0bd4bda4e7571566ff0d0bb4b6e2000a99efd3a42b1",
-    "data/campsites/NJ_merged.geojson": "8cba2b72aea2b92f7e0cda83575dc8bf89dfcd5bb13f17fa3aa8c28ff934ad99",
-    "data/campsites/NM_merged.geojson": "982860b608109782bc92c6e37519dca66152524dfaec154c1b2799af9882de2f",
+    "data/campsites/NJ_merged.geojson": "86fe5d75c60af947fb8e4237e7c40f96a127ae3bc10d68d1162640ead9cce44a",
+    "data/campsites/NM_merged.geojson": "b745743215dd328548e4c0ed6eeaa309589de501768163be27c7f9f57b87d11d",
     "data/campsites/agency/NM.geojson": "c7e471dd1d0e95aef6b36a0ca27c08a58095b69edba36a13e759f29912115a5c",
-    "data/campsites/NV_merged.geojson": "6077ea7128aae6b1ba21998aeddfa146a0d058490e079be5d4790214dc236077",
+    "data/campsites/NV_merged.geojson": "60d62589cf8443a52853c883be5ad32e0740f462e992c8290a355a2870457404",
     "data/campsites/agency/NV.geojson": "74f7c621a27e5dce208e01d5da57c7a3cf7864160274c6f8ec616625502840ba",
-    "data/campsites/NY_merged.geojson": "d3ecc701605e4c0eee3494eae8b81d905bc45e8304135fab5e355b80dbf52e45",
+    "data/campsites/NY_merged.geojson": "ed2921f07525c60af0d8a2e644e30700a399b6266a4393d362a9bf0e02ea6240",
     "data/campsites/agency/NY.geojson": "850c6a11e4a3f6d94ccf7ae96fcebf61d09e4f4d5003ecd1400398d22d89db25",
-    "data/campsites/OH_merged.geojson": "aa139f64680d56daaadf78c0928567bb5658c2d9cf393c1d74d419d795ce9bce",
+    "data/campsites/OH_merged.geojson": "6967d6154882765fc0e2865e52c1082d5a4d4eae37d93285ed4fc0e816e5febe",
     "data/campsites/agency/OH.geojson": "495472c96892063027f55a866c6b6f8cceb05687323f07cfad4ac9ba9f8e04e8",
-    "data/campsites/OK_merged.geojson": "0b9e93413b8ccbdd754765ba60a4c2becc80b5a478bd59d450a09032a3992f6f",
+    "data/campsites/OK_merged.geojson": "fda60c92b3d18b3a065d4449b56e5b16524064cf2d34d9c1db0c6c362cfa01a6",
     "data/campsites/agency/OK.geojson": "7d9a576de92a8c1c12d7712a346a5410dd87562b042a42fba172565415be6705",
-    "data/campsites/OR_merged.geojson": "1a878cea9c8fabc14f15140d5c102484b5d13c76abb79cb549462be2b59ec4ca",
+    "data/campsites/OR_merged.geojson": "e3e2e2aefbb3c636c1530def9fd699d6fc58d3b7555b4d7e65295175a2ef4f94",
     "data/campsites/agency/OR.geojson": "a09e44b872e5ea1c9022dd8213213e0c30de8c0185b96db145c83b243850eb1b",
-    "data/campsites/PA_merged.geojson": "0e4455c14f7b835cf201ce27a7440a12453419e24890798b00290b388b8abea7",
+    "data/campsites/PA_merged.geojson": "5dd758c7d3d8f5a739c6f5f2d9154e62c7d43e37a29f903c56b056b988d05997",
     "data/campsites/agency/PA.geojson": "eef3e4abd09eed0b236baa3a5b031c7d3a85489b728fa088dfe91a21a64abcf5",
-    "data/campsites/RI_merged.geojson": "d164cc30fbf0d265ac084e4b08e6338c73c47b9c31b55e7fb6c33adc4c4141c8",
-    "data/campsites/SC_merged.geojson": "07eedaecbc97d4babe02a8314b065d8281610bce16c46ac2d5b789b91860eac3",
+    "data/campsites/RI_merged.geojson": "9cb51efa068976211d429e3a999ec3ff2b15a194db6dea3a2f5a9959523efec7",
+    "data/campsites/SC_merged.geojson": "90ac855f6357d0ead3183a674d78368d581b3fa6b3d79ba30b6d26928a79077c",
     "data/campsites/agency/SC.geojson": "f8b947c01a79478573f05e2987da1b06377c8ce15e772ec73316e8c2f2a88b13",
-    "data/campsites/SD_merged.geojson": "4b5ddb53238ab3439088504930fdc9e1e6fac0841d3d9254c2425fe348a3c1c8",
+    "data/campsites/SD_merged.geojson": "8f757a1a106d74efc770b32836ebfa20d3f87f23cff166cba2934262f88fda03",
     "data/campsites/agency/SD.geojson": "265e99720e31b2c4fa668f13bf720c43d168c97f3ab19bf2fd017f568674cd23",
-    "data/campsites/TN_merged.geojson": "f0b799119a3dda1730709a32dd4c8c755d2456630b1b726494193279a73a91b6",
+    "data/campsites/TN_merged.geojson": "c756b3a358457ecb71dfffba873b3bd482f5d8a27d61f2f0887695c0caac651e",
     "data/campsites/agency/TN.geojson": "59eb8452b9969b9dc1a0847671ce6d6dd86f0411325cbec02d28f886b4c768b5",
-    "data/campsites/TX_merged.geojson": "cdf6acca3309ab660f8335f573db1465d99863a4cf9fbf09ca6f836939d561df",
+    "data/campsites/TX_merged.geojson": "2b76ad8fd3afbc060816a95f48a95f37fea8f353d6eca322d5f574e1a5621f66",
     "data/campsites/agency/TX.geojson": "207d5cf69527a2426771836a0b2731211e84316868ad72b0f452e1c7f0ff8c11",
-    "data/campsites/UT_merged.geojson": "28eb2cedb11c6098558098d84add3693baeec6fe7577be1b4f990e7978bbf7f9",
+    "data/campsites/UT_merged.geojson": "a08cf67b53de36da9b12fd57704d9c622eadbaba5ef7abaf658f97654f3f8b7c",
     "data/campsites/agency/UT.geojson": "f2b95bbff2f0b7c505af77f83361abaa0570baa074c9fd96504893f233925ae8",
-    "data/campsites/VA_merged.geojson": "acfaaf3766a84bcdcbfc1742d0a7e0491c18012820ae4382250627a1d2f9458c",
+    "data/campsites/VA_merged.geojson": "11d2a638834f1685ea6b251852da87a14b34340e54f351c98a842091e703377c",
     "data/campsites/agency/VA.geojson": "6339b07be6e9b70446bee20e4361f4129574386d4a8f0eac585d0b27bf6864c5",
-    "data/campsites/VT_merged.geojson": "70de16e7eeb03c12f2d94134041a6a1b766b05811bd192486b899ade4d0b4ed1",
+    "data/campsites/VT_merged.geojson": "dc5687a1ff76484d45d5c7d18bcf5442a4900f3424bbe48dd0123417788a052f",
     "data/campsites/agency/VT.geojson": "6ac1c8b38d96abf7df7419cfae472c82cfe99be2f701a27a93511025498982d9",
-    "data/campsites/WA_merged.geojson": "3e40427492882c68130de5568f991fbb8c5e98f5eac65897c305f55b2e82c680",
+    "data/campsites/WA_merged.geojson": "d719610d89fa8e2c16f2e3903fc4e59d0692f851d9d4a11daf7343f882b019e4",
     "data/campsites/agency/WA.geojson": "77c9e227d9342f80d7c39fd1ccfbd6e86252992d5c4113d65b0b1229e8c3b6c7",
-    "data/campsites/WI_merged.geojson": "14f489c5fd785f91ab9baef687f9b82c2b2d20556c60ecf6501ab805930ff841",
+    "data/campsites/WI_merged.geojson": "fdd53812a3214663c5ea6be75c2790b106e03ba2746a307ab492b66d8a2da501",
     "data/campsites/agency/WI.geojson": "b8e5c5805b066d52dd9551bc7cc34b7126cef18a854bdea62b64a66b6fe7f351",
-    "data/campsites/WV_merged.geojson": "75f3e447b04b260bb724d5f179eae6863c091fdc2cd9a976e3a003678dcacd03",
+    "data/campsites/WV_merged.geojson": "e5fe0f10ab5ba268cf21033384ea846dfd77480d2b91bb4d90ba752778c7907d",
     "data/campsites/agency/WV.geojson": "3993420eef88dba48588a2140f27560d0812a03248fac499fe0a89ee3104a633",
-    "data/campsites/WY_merged.geojson": "605b3c348b3985b3ab89d97a943b49694fc09e1b67827787330eecfa3f561939",
+    "data/campsites/WY_merged.geojson": "92dc383c536175f621ca7e98feb913be101c66a853c944e21326de315d327d6b",
     "data/campsites/agency/WY.geojson": "8ec58785ed0a904b62005e388eeea577230eedbb960357c00da23e1080663447"
   },
   "independent_agencies": [

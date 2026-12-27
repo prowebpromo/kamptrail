@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.68.1' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailZion,window.KampTrailMoab,window.KampTrailGunnison,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.68.1')) {
+  if (document.querySelector('meta[name="kamptrail-version"]')?.content !== '2.69.0' || [window.KampTrailSafety,window.KampTrailBeta,window.KampTrailZion,window.KampTrailMoab,window.KampTrailGunnison,window.KampTrailI18n,window.DataQuality,window.KampTrailListingHistory,window.KampTrailData,window.KampTrailTrip,window.KampTrailFilters,window.KampTrailSpot,window.KampTrailLayers,window.KampTrailTrailData,window.KampTrailTrails,window.KampTrailOHVData,window.KampTrailOHV,window.KampTrailCoverage,window.KampTrailShare,window.KampTrailOffline,window.KampTrailContrib,window.KampTrailFeedback,window.KampTrailInstall,window.KampTrailCommunity,window.KampTrailMVUM,window.KampTrailRoutes,window.KampTrailDiscovery,window.KampTrailEnvironment,window.KampTrailForecast,window.KampTrailServices,window.KampTrailPermissions,window.KampTrailRestAreas,window.KampTrailOvernight,window.KTOvernightGuides,window.KampTrailRigProfile,window.KampTrailRouteElevation,window.KampTrailClearances,window.KampTrailRouteClearance].some(module=>module?.version!=='2.69.0')) {
     showToast(t("Updating KampTrail. This page will reload automatically when the update is ready."),'info',0);
     document.getElementById('result-summary').textContent=t("Updating the saved app…");
     return;
@@ -297,7 +297,7 @@
       notice.append(message, retry); errors.append(notice);
     }
     if (status.overview) {
-      summary.textContent = t("Zoomed out · about {count} source listings nationwide", {count:status.catalogueTotal.toLocaleString(window.KampTrailI18n?.locale() || 'en-US')});
+      summary.textContent = t("Zoomed out · {count} campsite listings nationwide", {count:status.catalogueTotal.toLocaleString(window.KampTrailI18n?.locale() || 'en-US')});
       const note = document.createElement('p'); note.className = 'list-empty';
       note.textContent = t("Zoom in, search, or select a state bubble to see campsites. Listings load for the area you view, which keeps the map fast on a weak signal.");
       document.getElementById('result-list').replaceChildren(note);
@@ -458,7 +458,7 @@
     updateHealth();
     const totals = KampTrailData.getStateTotals ? KampTrailData.getStateTotals() : {};
     const n = Object.values(totals).reduce((a,b) => a + b, 0), states = Object.keys(totals).filter(k => totals[k] > 0).length;
-    document.getElementById('catalogue-summary').textContent = n ? t("About {count} source listings across {states} states in the current catalogue, before duplicates are merged. Coverage is incomplete.", {count:n.toLocaleString(window.KampTrailI18n?.locale()),states}) : t("Catalogue count is unavailable. Source coverage is incomplete.");
+    document.getElementById('catalogue-summary').textContent = n ? t("{count} campsite listings across {states} states in the current catalogue. Each is counted once. Coverage is incomplete.", {count:n.toLocaleString(window.KampTrailI18n?.locale()),states}) : t("Catalogue count is unavailable. Source coverage is incomplete.");
   }
   const normalize = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const searchResults = document.getElementById('search-results');
@@ -716,7 +716,7 @@
     choices.forEach(choice=>relabel(choice,resolve));if(shown.found.wanted)shown.found.unverified=!resolve.known;writeHint();
   }
   const shortHint=found=>found.short?t('Short name: only whole-word matches are listed. Type more of the campground name.')+' ':'';
-  const siteHint=found=>shortHint(found)+(unverifiedHint(found)?t("State not confirmed for these results. They come from the state's download area, which reaches past its borders.")+' ':'')+(found.siteTotal>found.sites.length?t("Showing {shown} of {total} campsite names.",{shown:found.sites.length,total:found.siteTotal})+' ':'')+t("Add a state to narrow campsite names, for example: South Fork Campground, WY. Miles are straight-line to the nearest city of 5,000 or more people.");
+  const siteHint=found=>shortHint(found)+(unverifiedHint(found)?t("State not confirmed for these results. The file that confirms each state could not be checked.")+' ':'')+(found.siteTotal>found.sites.length?t("Showing {shown} of {total} campsite names.",{shown:found.sites.length,total:found.siteTotal})+' ':'')+t("Add a state to narrow campsite names, for example: South Fork Campground, WY. Miles are straight-line to the nearest city of 5,000 or more people.");
   // Suggestions while typing use the city list and listings already on this device. Nothing typed is sent anywhere.
   function suggest(){
     const run=dismissSearch();
@@ -807,7 +807,7 @@
     const close=document.createElement('button');close.type='button';close.className='btn';close.style.display='block';close.style.minHeight='44px';close.style.margin='10px 0';close.textContent=t('Close');close.setAttribute('aria-label',t('Close historical listing'));close.onclick=()=>map.closePopup();box.append(close);
     text('p',t('Current status is unverified. This dated record is kept for saved stops and shared links and is excluded from current campsite search. It does not establish current access, camping permission, fees or rig suitability.'));
     const reasons={source_absent_latest_feed:'This listing was absent from the latest source feed.',no_longer_in_current_catalogue:'This listing is no longer in the current catalogue.',historical_identity_pending_reconciliation:'This historical listing’s identity still needs reconciliation.'};
-    text('p',t(reasons[record.reason]));text('p',t('Original listing ID: {id}',{id:record.id}));if(requestedId!==record.id)text('p',t('Opened saved ID: {id}',{id:requestedId}));
+    text('p',t(record.note==='outside_50_states'?'This place is outside the 50 U.S. states, the area KampTrail covers.':reasons[record.reason]));text('p',t('Original listing ID: {id}',{id:record.id}));if(requestedId!==record.id)text('p',t('Opened saved ID: {id}',{id:requestedId}));
     for(const date of record.source_dates)text('p',t('Source {id} · retrieved: {retrieved} · updated: {updated}',{id:date.source_record_id,retrieved:date.retrieved_at||t('Date unavailable'),updated:date.updated_at||t('Date unavailable')}));
     if(!record.source_dates.length)text('p',t('Source dates unavailable.'));
     text('p',t('Archived in KampTrail: {date}. This is a bookkeeping date, not a visit or source observation.',{date:record.archived_at}));
