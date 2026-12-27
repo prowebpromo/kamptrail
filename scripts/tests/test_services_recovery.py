@@ -16,7 +16,7 @@ import import_services as services
 import stage_services as staging
 from aggregate_services import aggregate
 from plan_services_recovery import pending_states
-from services_regions import REGISTRY_PATH, URLS
+from services_regions import REGISTRY_PATH, URLS, QueryRedirect
 
 
 def failure_proof(stage, region='UT', batch='test'):
@@ -80,6 +80,45 @@ class ServicesRecoveryTests(unittest.TestCase):
                     self.assertIs(caught.exception.__cause__, failure)
                     self.assertEqual(opener.open.call_count, 3)
                     self.assertEqual([call.args[0] for call in sleep.call_args_list], [1, 3])
+
+    def test_query_string_on_the_states_own_file_is_retried_but_never_followed(self):
+        parent, name = URLS['VA'].rsplit('/', 1)
+        own = f'{parent}/virginia/{name}'
+        request = urllib.request.Request(URLS['VA'])
+        for query, names in (('token=SECRET&n=1', 'token, n'), ('', 'none'), ('SECRET', 'unnamed'), ('a%0Ab=1', 'a_0Ab')):
+            with self.subTest(query=query):
+                with self.assertRaises(QueryRedirect) as refused:
+                    services.FixedRedirect('VA').redirect_request(request, None, 302, '', {}, f'{own}?{query}')
+                self.assertEqual(str(refused.exception), f'PBF redirect added a query string to {own} (parameters: {names})')
+        # Any other address stays a final refusal, with or without a query string.
+        for wrong in (own.replace('/virginia/', '/utah/'), own.replace('https:', 'http:'),
+                      own.replace('download.', 'evil.'), own.replace('latest', '681231'), own + '#x'):
+            for url in (wrong, wrong + '?a=1'):
+                with self.subTest(url=url), self.assertRaises(ValueError) as refused:
+                    services.FixedRedirect('VA').redirect_request(request, None, 302, '', {}, url)
+                self.assertNotIsInstance(refused.exception, QueryRedirect)
+
+        def download(outcomes):
+            opener = Mock()
+            opener.open.side_effect = outcomes
+            with patch('urllib.request.build_opener', return_value=opener), \
+                    patch('import_services.time.monotonic', return_value=100), \
+                    patch('import_services.time.sleep') as sleep:
+                try:
+                    return services._open_download(request, 'VA', 1900)
+                finally:
+                    self.assertEqual([call.args[0] for call in opener.open.call_args_list], [request] * len(outcomes))
+                    self.assertEqual([call.args[0] for call in sleep.call_args_list], [1, 3][:len(outcomes) - 1])
+        redirect = QueryRedirect('query')
+        response = object()
+        self.assertIs(download([redirect, response]), response)
+        # Still refused after three tries: the fresh-runner recovery rounds get it, as they do a dead network.
+        with self.assertRaises(services.StartupTransportFailure) as caught:
+            download([redirect] * 3)
+        self.assertIs(caught.exception.__cause__, redirect)
+        with self.assertRaisesRegex(ValueError, 'other') as final:
+            download([ValueError('other')])
+        self.assertNotIsInstance(final.exception, services.StartupTransportFailure)
 
     def test_final_startup_timeout_cannot_reclassify_exhausted_download_budget(self):
         clock = [100]

@@ -789,6 +789,13 @@ class DownloadTests(unittest.TestCase):
         receipt, _, _ = self.run_download([self.Response(b'abc', national.DC_URL.replace('latest', '261028'))])
         self.assertTrue(receipt['resolved_url'].endswith('district-of-columbia-261028.osm.pbf'))
 
+    def test_query_string_on_the_states_own_extract_is_retried_not_accepted(self):
+        own = national.URLS['VA'].replace('virginia-latest', 'virginia/virginia-261226')
+        receipt, sleeps, _ = self.run_download([self.Response(b'abc', own + '?a=1'), self.Response(b'abcd', own)], region='VA')
+        self.assertEqual((receipt['resolved_url'], receipt['bytes'], receipt['attempts'], len(sleeps)), (own, 4, 2, 1))
+        with self.assertRaisesRegex(ValueError, '3 attempts.*query string'):
+            self.run_download([self.Response(b'abc', own + '?a=1')] * 3, region='VA')
+
     def test_truncated_body_is_retried_and_registry_covers_51_regions(self):
         response = self.Response(b'abcdef', national.DC_URL)
         response.headers['Content-Length'] = '10'

@@ -36,7 +36,7 @@ from build_agency_states import ROOT, STATES, valid_point
 from build_clearances import KEYS as PILOT_KEYS, CONTEXT as PILOT_CONTEXT, LIFECYCLE, select_geometry
 from clearance_parse import assess, height_use, object_tag, STATUSES_CANDIDATE
 from import_services import timestamp, bounded_text, utc_now
-from services_regions import URLS, validate_resolved_url
+from services_regions import URLS, QueryRedirect, validate_resolved_url
 
 SCHEMA = 'kamptrail-clearances-3'
 SCHEMA_VERSION = 3
@@ -280,7 +280,7 @@ def download(region, destination, *, opener=None, sleep=time.sleep, now=utc_now,
                 if exc.code not in RETRY_CODES:
                     raise
                 last = exc
-            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            except (urllib.error.URLError, TimeoutError, OSError, QueryRedirect) as exc:
                 last = exc
             if attempt < len(delays):
                 wait = _retry_wait(last, delays[attempt])
