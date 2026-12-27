@@ -48,174 +48,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -101.0248,
-          42.719
-        ]
-      },
-      "properties": {
-        "id": "ridb:243150",
-        "schema_version": 3,
-        "name": "Samuel R. McKelvie National Forest",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SD",
-        "source": "recreation.gov",
-        "facility_id": "243150",
-        "description": "<p>Located south of Nenzel in Cherry County, this 116,000-acre national forest is a fantastic representation of the unique Nebraska Sandhills prairie ecosystem. Popular uses of the forest include hunting, fishing, horseback riding, camping and bird watching. There is one small campground located on the southwestern edge of the forest. <a href=\"http://www.fs.usda.gov/recarea/nebraska/recarea/?recid=10611\" rel=\"nofollow\">Steer Creek Campground</a> has 23 campsites, 8 horse corrals, potable water, and the 1-mile Blue Jay hiking trail.</p><p>The <a href=\"http://www.fs.usda.gov/recarea/nebraska/recreation/recarea/?recid=10613\" rel=\"nofollow\">Niobrara River Canoe Launch</a> day use site on the Niobrara River for launching small water craft. Fishing is available in the nearby Merritt Reservoir. The Lord Lakes wetland complex has been recognized for its outstanding fishing.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/243150",
-        "source_retrieved_at": "2026-12-27T11:11:55Z",
-        "source_ids": [
-          "ridb:243150"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.599093,
-          42.917873
-        ]
-      },
-      "properties": {
-        "id": "ridb:243151",
-        "schema_version": 3,
-        "name": "Oglala National Grasslands",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SD",
-        "source": "recreation.gov",
-        "facility_id": "243151",
-        "description": "<p>Located in the most northwestern corner of Nebraska, north of Crawford, you'll find the expansive landscape of the Oglala National Grasslands. This unique area consists of native mixed-grass prairie, with forested streambeds and steep, worn, formations created by water and wind erosion on layers of siltstone, and clay. </p><p>Find your way to the <a href=\"http://www.fs.usda.gov/recarea/nebraska/recreation/recarea/?recid=10621\" rel=\"nofollow\">Hudson-Meng Bone Bed</a> site where you can take a tour and learn about the history of this area, walk through the unique features of the <a href=\"http://www.fs.usda.gov/recarea/nebraska/recreation/recarea/?recid=10616\" rel=\"nofollow\">Toadstool Geologic Park</a>, or just spend some quiet time in the wide open spaces of the 94,000 acres of mixed grass prairies.</p><p>The Oglala Grassland is the best place in Nebraska to view pronghorns and a popular place to view prairie dog colonies along the site’s northern border. </p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/243151",
-        "source_retrieved_at": "2026-12-27T11:11:55Z",
-        "source_ids": [
-          "ridb:243151"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -100.2691,
-          41.9029
-        ]
-      },
-      "properties": {
-        "id": "ridb:243154",
-        "schema_version": 3,
-        "name": "Nebraska National Forest at Halsey",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SD",
-        "source": "recreation.gov",
-        "facility_id": "243154",
-        "description": "<p>There are two distinct areas of the Nebraska National Forest. One section is situated in the northwest panhandle south and <a href=\"http://www.fs.usda.gov/recarea/nebraska/recreation/recarea/?recid=10615\" rel=\"nofollow\">west of Chadron</a>, while the other is located near Halsey in central Nebraska. Both offer unique recreation opportunities in the wide open spaces of Nebraska.</p><p>The Halsey portion of the Nebraska National Forest is managed by the Bessey Ranger District. This unique area encompassed by the Nebraska Sandhills. The Sandhills region is one of the largest contiguous and least-disturbed prairies in all of the United States. The Sandhills are home to a large complement of wildlife: birds, bugs, reptiles, and mammals</p><p>Sites to visit include the <a href=\"http://www.fs.usda.gov/recarea/nebraska/recreation/recarea/?recid=82884\" rel=\"nofollow\">Bessey Nursery</a>, <a href=\"http://www.fs.usda.gov/recarea/nebraska/recreation/recarea/?recid=10612\" rel=\"nofollow\">Scott Lookout Tower</a>, the Middle Loup River, the <a href=\"http://www.fs.usda.gov/recarea/nebraska/recreation/recarea/?recid=81783\" rel=\"nofollow\">Dismal River OHV Trail</a>, campgrounds for horses and OHV users, the beautiful <a href=\"http://www.fs.usda.gov/recarea/nebraska/recreation/recarea/?recid=28777\" rel=\"nofollow\">Bessey Recreation Area</a>, and acres of wide open spaces.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/243154",
-        "source_retrieved_at": "2026-12-27T11:11:55Z",
-        "source_ids": [
-          "ridb:243154"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.0004,
-          42.8275
-        ]
-      },
-      "properties": {
-        "id": "ridb:243164",
-        "schema_version": 3,
-        "name": "Nebraska National Forest at Chadron",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SD",
-        "source": "recreation.gov",
-        "facility_id": "243164",
-        "description": "<p>There are two distinct areas of the Nebraska National Forest. This area encompasses the west end of the Nebraska National Forest near Chadron and Crawford and is managed by the <strong>Pine Ridge Ranger District</strong>. The other distinct area within Nebraska National Forest is located <a href=\"http://www.fs.usda.gov/recarea/nebraska/recreation/recarea/?recid=10604\" rel=\"nofollow\">near Halsey</a> in central Nebraska. </p><p>Special places within the Chadron area include Soldier Creek Wilderness and the Pine Ridge National Recreation Area as well as several developed recreation sites for camping, picnicking, or trailheads for access to miles of trails into the wide open spaces of the Nebraska National Forest.</p><p><a href=\"http://www.fs.usda.gov/recarea/nebraska/recreation/recarea/?recid=82881\" rel=\"nofollow\">Pine Ridge National Recreation Area</a> is a 6,600-acre area is designed to provide a primitive/semi-primitive recreational opportunity in a natural environment and is managed for non-motorized recreation. Approximately 80 miles of marked trails make up the <a href=\"http://www.fs.usda.gov/recarea/nebraska/recreation/recarea/?recid=82882\" rel=\"nofollow\">Pine Ridge Trail</a> system. The easy-to-follow trails accommodate hikers, horseback riders, and mountain bikers. </p><p><a href=\"http://www.fs.usda.gov/recarea/nebraska/recreation/recarea/?recid=80609\" rel=\"nofollow\">Soldier Creek Wilderness Area</a> offers a well-developed trail system of 17 miles in and adjacent to the Wilderness which allows hikers and horseback riders a variety of trial loop choices.</p><p>Overnight camping in developed sites is on a first-come, first-served basis. Campfires are allowed unless restrictions are posted. Backcountry or primitive camping (no facilities) is allowed anywhere on the National Forest. Practicing <a href=\"http://www.fs.fed.us/r2/nebraska/recreation/by_unit/www.lnt.org\" rel=\"nofollow\"><u>Leave No Trace</u></a> principles ensures that the next person to visit will have the same sense of discovery as those who came before.</p><p> </p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/243164",
-        "source_retrieved_at": "2026-12-27T11:11:55Z",
-        "source_ids": [
-          "ridb:243164"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -102.7952,
           43.7101
         ]
@@ -258,90 +90,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -103.524722,
-          46.913333
-        ]
-      },
-      "properties": {
-        "id": "ridb:246793",
-        "schema_version": 3,
-        "name": "Little Missouri National Grassland",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SD",
-        "source": "recreation.gov",
-        "facility_id": "246793",
-        "description": "<p>Little Missouri National Grassland is located in western North Dakota, USA. At 1,033,271 acres (418,150 ha), it is the largest grassland in the country.[1] Enclaved within its borders is Theodore Roosevelt National Park, which is managed by the National Park Service (and therefore not included in the preceding statistics). The Little Missouri National Grassland was once a part of the Custer National Forest, but is now a part of the Dakota Prairie Grasslands, a National Forest unit consisting entirely of  National Grasslands. A predominant feature of the grassland is colorful and beautiful badlands and rugged terrain extensively eroded by wind and water. It is a mixed grass prairie, meaning it has both long and short grass.</p><p>The boundaries of the grasslands on certain maps can be misleading. Within the boundaries of the national grassland are significant portions of state-owned and privately owned land, much of it leased by cattle ranchers for grazing. Overall, in descending order of land area, it is located in parts of McKenzie, Billings, Slope, and Golden Valley counties.</p><p>White Butte, North Dakota's highest point, is located in the extreme southeast corner of the grassland, south of the town of Amidon.</p><p>The grassland is administered by the Forest Service as part of the Dakota Prairie Grasslands from offices in Bismarck, North Dakota. There are local ranger district offices in Dickinson and Watford City.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/246793",
-        "source_retrieved_at": "2026-12-27T11:11:55Z",
-        "source_ids": [
-          "ridb:246793"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -97.322,
-          46.4416
-        ]
-      },
-      "properties": {
-        "id": "ridb:246801",
-        "schema_version": 3,
-        "name": "Sheyenne National Grassland",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SD",
-        "source": "recreation.gov",
-        "facility_id": "246801",
-        "description": "<p>Sheyenne National Grassland is located in southeastern North Dakota, comprising 70,180 acres (28,400 ha) of public land amid 64,769 acres (26,211 ha) of privately owned land.  It is characterized by sandy soils, originally deposited as the delta of an ancient river as it emptied into glacial Lake Agassiz.  Since that time, wind and rain have shaped the topography into a unique landscape ranging from flat deltaic plains to choppy sand dunes.</p><p>It is the only National Grassland in the tallgrass prairie region of the United States.  The grassland provides habitat for greater prairie chickens in North Dakota as well as several other sensitive species such as the Dakota skipper and Regal Fritillary.  It also contains one of largest populations of the western prairie fringed orchid, which has been placed on the list of Threatened Species by the U.S. Fish and Wildlife Service.  Other unique plants found on the grassland include other orchids and ferns.</p><p>The grassland is managed with prescribed grazing, fire, and mowing.  These programs are all managed in cooperation with the local grazing association.  Treatment of noxious weeds is also very important and is accomplished through herbicide application, biocontrol, and sheep grazing.</p><p>Recreation opportunities abound throughout the grassland.  Visitors can enjoy activities such as hiking, hunting, camping, horseback riding, photography, and backpacking.  See <strong>Activities </strong>section below for detailed descriptions.  Some points of interest to visit while on the grassland include:  Iron Springs creek, the Horseshoe Hills, Old Bridges, Owego Pioneer Cemetery, and an Old Fire Lookout Tower.</p><p>The grassland is located in eastern Ransom and western Richland counties, about 12 miles (19km) east of the city of Lisbon.  The grassland is administered by the Forest Service as part of the Dakota Prairie Grasslands from the Supervisor’s office in Bismarck, North Dakota.  The local Sheyenne Ranger District office is located in <a href=\"http://www.lisbonnd.com/\" rel=\"nofollow\"><strong>Lisbon, North Dakota</strong></a>.</p><p>Other places of interest in the vicinity of  Sheyenne National Grassland include:</p><p>The town of McLeod, North Dakota.  Visitors can learn about the area’s history, including some of the Grassland’s history at the McLeod Museum Complex.  The museum complex includes a Presbyterian Church built in 1909, the Soo Line Depot, a homestead house built in the late 1800s, and a one-room school house which operated from 1904-2002.  McLeod is located three miles south of Highway 27 on County Road 54 or 149<sup>th</sup> Avenue SE. </p><p>The Nature Conservancy operates <a href=\"http://www.nature.org/ourinitiatives/regions/northamerica/unitedstates/northdakota/placesweprotect/brown-ranch.xml\" rel=\"nofollow\"><strong>Brown Ranch</strong> </a>through their Sheyenne Delta office located just a few miles southwest of McLeod, ND.  Some of this land is managed in conjunction with the Sheyenne National Grassland. </p><p>Explore the <strong><a href=\"http://www.ransomcountynd.com/index.asp?Type=NONE&SEC={4CBEF5D9-7262-49B3-93EA-08F1FEC051EF}\" rel=\"nofollow\">Seven Wonders of Ransom County</a>.</strong> </p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/246801",
-        "source_retrieved_at": "2026-12-27T11:11:55Z",
-        "source_ids": [
-          "ridb:246801"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -98.55328339,
           43.05295924
         ]
@@ -373,132 +121,6 @@
         "source_retrieved_at": "2026-12-27T11:11:55Z",
         "source_ids": [
           "ridb:248357"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -100.790042,
-          46.744758
-        ]
-      },
-      "properties": {
-        "id": "ridb:248361",
-        "schema_version": 3,
-        "name": "General Sibley Park",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SD",
-        "source": "recreation.gov",
-        "facility_id": "248361",
-        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=292&agencyCode=130\" rel=\"nofollow\">Lake Oahe</a>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/248361",
-        "source_retrieved_at": "2026-12-27T11:11:55Z",
-        "source_ids": [
-          "ridb:248361"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -100.71129239,
-          46.64451707
-        ]
-      },
-      "properties": {
-        "id": "ridb:248362",
-        "schema_version": 3,
-        "name": "Graner Bottom",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SD",
-        "source": "recreation.gov",
-        "facility_id": "248362",
-        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=292&agencyCode=130\" rel=\"nofollow\">Lake Oahe</a>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/248362",
-        "source_retrieved_at": "2026-12-27T11:11:55Z",
-        "source_ids": [
-          "ridb:248362"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -100.57973326,
-          46.26615973
-        ]
-      },
-      "properties": {
-        "id": "ridb:248363",
-        "schema_version": 3,
-        "name": "Prairie Knights Marina (Walker Bottom)",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SD",
-        "source": "recreation.gov",
-        "facility_id": "248363",
-        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=292&agencyCode=130\" rel=\"nofollow\">Lake Oahe</a>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/248363",
-        "source_retrieved_at": "2026-12-27T11:11:55Z",
-        "source_ids": [
-          "ridb:248363"
         ],
         "sources": [
           "recreation.gov"
@@ -625,48 +247,6 @@
         "source_retrieved_at": "2026-12-27T11:11:55Z",
         "source_ids": [
           "ridb:248368"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -97.57652121,
-          42.83493343
-        ]
-      },
-      "properties": {
-        "id": "ridb:248369",
-        "schema_version": 3,
-        "name": "Weigand",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SD",
-        "source": "recreation.gov",
-        "facility_id": "248369",
-        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=291&agencyCode=130\" rel=\"nofollow\">Lewis and Clark Lake</a>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/248369",
-        "source_retrieved_at": "2026-12-27T11:11:55Z",
-        "source_ids": [
-          "ridb:248369"
         ],
         "sources": [
           "recreation.gov"
@@ -867,48 +447,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -104.35709162,
-          44.41216587
-        ]
-      },
-      "properties": {
-        "id": "ridb:253842",
-        "schema_version": 3,
-        "name": "Northwestern Hills - Sundance",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SD",
-        "source": "recreation.gov",
-        "facility_id": "253842",
-        "description": "<p>Bearlodge Ranger District (Northwestern Hills) encompasses the northern portion of the Black Hills on the Wyoming side.In the immediate vicinity is trout fishing, access to over 300 miles of snowmobile trails, hunting, hiking and camping. Forest Service campgrounds near Sundance are Cook Lake, Reuter, and Sundance Trailhead.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/253842",
-        "source_retrieved_at": "2026-12-27T11:11:55Z",
-        "source_ids": [
-          "ridb:253842"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -103.25496307,
           44.00598155
         ]
@@ -1012,7 +550,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1039,7 +578,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1068,7 +608,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1103,7 +644,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1133,7 +675,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1165,7 +708,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1193,7 +737,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1221,7 +766,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1259,7 +805,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1295,7 +842,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1330,7 +878,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1357,7 +906,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1386,7 +936,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1414,7 +965,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1448,7 +1000,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1483,7 +1036,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1533,7 +1087,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/6537191886"
           }
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1560,7 +1115,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1587,7 +1143,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1613,7 +1170,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1639,7 +1197,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1665,7 +1224,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1691,7 +1251,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1717,7 +1278,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1744,7 +1306,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1770,7 +1333,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1796,7 +1360,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1822,7 +1387,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1848,7 +1414,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -1875,39 +1442,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.4669532,
-          42.5592745
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "name": "Stone State Park Campground",
-        "power_supply": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 2528749675,
-        "osm_type": "node",
-        "id": "osm:node:2528749675",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2528749675",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:2528749675"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -1957,7 +1493,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/2569151063"
           }
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2007,7 +1544,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/2573981457"
           }
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2034,7 +1572,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2061,7 +1600,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2092,7 +1632,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2132,7 +1673,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2158,7 +1700,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2184,7 +1727,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2234,7 +1778,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/2619319315"
           }
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2261,7 +1806,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2296,138 +1842,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.7293605,
-          42.6047529
-        ]
-      },
-      "properties": {
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "osm_id": 3432438190,
-        "osm_type": "node",
-        "id": "osm:node:3432438190",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3432438190",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:3432438190"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.7290154,
-          42.6058256
-        ]
-      },
-      "properties": {
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "osm_id": 3432438901,
-        "osm_type": "node",
-        "id": "osm:node:3432438901",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3432438901",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:3432438901"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.7299391,
-          42.6060063
-        ]
-      },
-      "properties": {
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "osm_id": 3432438910,
-        "osm_type": "node",
-        "id": "osm:node:3432438910",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3432438910",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:3432438910"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.7308766,
-          42.6065994
-        ]
-      },
-      "properties": {
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "osm_id": 3432438916,
-        "osm_type": "node",
-        "id": "osm:node:3432438916",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3432438916",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:3432438916"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.7166048,
-          42.6068114
-        ]
-      },
-      "properties": {
-        "source": "openstreetmap",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 3432438926,
-        "osm_type": "node",
-        "id": "osm:node:3432438926",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3432438926",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:3432438926"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -2456,125 +1872,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.0925397,
-          44.5159621
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4852084726,
-        "osm_type": "node",
-        "id": "osm:node:4852084726",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4852084726",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:4852084726"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.0837206,
-          44.5167653
-        ]
-      },
-      "properties": {
-        "addr:city": "Beulah",
-        "addr:state": "WY",
-        "backcountry": "yes",
-        "fee": "no",
-        "name": "Sand Creek Public Access - East Oxbow - WGF",
-        "reservation": "no",
-        "toilets": "vault",
-        "tourism": "camp_site",
-        "osm_id": 4852084728,
-        "osm_type": "node",
-        "id": "osm:node:4852084728",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4852084728",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:4852084728"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.097872,
-          44.5158014
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4852084730,
-        "osm_type": "node",
-        "id": "osm:node:4852084730",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4852084730",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:4852084730"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.089128,
-          44.5158779
-        ]
-      },
-      "properties": {
-        "addr:city": "Beulah",
-        "addr:state": "WY",
-        "backcountry": "yes",
-        "drinking_water": "no",
-        "name": "Sand Creek Public Access - Rogers - WGF",
-        "reservation": "no",
-        "toilets": "vault",
-        "tourism": "camp_site",
-        "osm_id": 4852084731,
-        "osm_type": "node",
-        "id": "osm:node:4852084731",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4852084731",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:4852084731"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -2602,7 +1901,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2638,7 +1938,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2668,7 +1969,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2694,7 +1996,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2720,7 +2023,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2746,7 +2050,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2772,7 +2077,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2798,7 +2104,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2824,7 +2131,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -2853,60 +2161,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -101.1536044,
-          42.6893172
-        ]
-      },
-      "properties": {
-        "name": "Steer Creek Campground",
-        "tourism": "camp_site",
-        "osm_id": 6513856696,
-        "osm_type": "node",
-        "id": "osm:node:6513856696",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6513856696",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:6513856696"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.8353608,
-          45.5925865
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 6817794703,
-        "osm_type": "node",
-        "id": "osm:node:6817794703",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6817794703",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:6817794703"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -2941,83 +2197,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.6950366,
-          45.4273957
-        ]
-      },
-      "properties": {
-        "access": "permit",
-        "addr:city": "Ortonville",
-        "addr:housenumber": "35889",
-        "addr:postcode": "56278",
-        "addr:state": "MN",
-        "addr:street": "Meadowbrook State Park Road",
-        "capacity": "37",
-        "charge": "20 USD",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Big Stone Lake State Park Campground",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 7149135348,
-        "osm_type": "node",
-        "id": "osm:node:7149135348",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7149135348",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:7149135348"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.4508247,
-          45.3025719
-        ]
-      },
-      "properties": {
-        "addr:city": "Ortonville",
-        "addr:state": "MN",
-        "charge": "$10",
-        "check_date": "2026-04-05",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Riverside Park Campground",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://mnortonville.com/riverside-park-campground/",
-        "osm_id": 7161402297,
-        "osm_type": "node",
-        "id": "osm:node:7161402297",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7161402297",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:7161402297"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -3050,43 +2231,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.4429044,
-          45.55438
-        ]
-      },
-      "properties": {
-        "addr:city": "Graceville",
-        "addr:state": "MN",
-        "capacity": "28",
-        "charge": "20 USD",
-        "description": "$10-$20",
-        "fee": "yes",
-        "name": "Big Stone County Toqua Park",
-        "phone": "+1-320-305-3920",
-        "reservation": "yes",
-        "shower": "yes",
-        "tourism": "camp_site",
-        "osm_id": 7332068956,
-        "osm_type": "node",
-        "id": "osm:node:7332068956",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7332068956",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:7332068956"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -3119,114 +2265,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.8404491,
-          45.5975848
-        ]
-      },
-      "properties": {
-        "addr:city": "Browns Valley",
-        "addr:state": "MN",
-        "capacity": "4",
-        "charge": "15 USD",
-        "description": "$10-$15",
-        "fee": "yes",
-        "name": "Browns Valley City Park",
-        "phone": "+1-320-695-2110",
-        "power_supply": "yes",
-        "reservation": "no",
-        "tourism": "camp_site",
-        "osm_id": 7507583544,
-        "osm_type": "node",
-        "id": "osm:node:7507583544",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7507583544",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:7507583544"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.7826736,
-          45.6665246
-        ]
-      },
-      "properties": {
-        "addr:city": "Brows Valley",
-        "addr:state": "MN",
-        "capacity": "60",
-        "charge": "20 USD",
-        "description": "$10-$20",
-        "fee": "yes",
-        "name": "Traverse County. Park Campground",
-        "reservation": "no",
-        "tourism": "camp_site",
-        "osm_id": 7507583545,
-        "osm_type": "node",
-        "id": "osm:node:7507583545",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7507583545",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:7507583545"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.4349671,
-          44.5066637
-        ]
-      },
-      "properties": {
-        "addr:city": "Hendricks",
-        "addr:state": "MN",
-        "capacity": "27",
-        "charge": "24 USD",
-        "description": "$18-$24",
-        "fee": "yes",
-        "name": "Laek Hendricks City Park",
-        "phone": "+1-507-275-3192",
-        "power_supply": "yes",
-        "shower": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 7633859595,
-        "osm_type": "node",
-        "id": "osm:node:7633859595",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7633859595",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:7633859595"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -3260,7 +2300,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3294,7 +2335,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3332,7 +2374,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3367,7 +2410,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3403,7 +2447,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3438,7 +2483,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3472,7 +2518,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3507,7 +2554,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3540,7 +2588,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3572,7 +2621,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3604,7 +2654,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3636,41 +2687,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.436579,
-          43.3090489
-        ]
-      },
-      "properties": {
-        "addr:city": "Inwood",
-        "addr:state": "IA",
-        "capacity": "4",
-        "fee": "yes",
-        "name": "Foote City Park",
-        "phone": "+1-712-753-4833",
-        "shower": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 7635617699,
-        "osm_type": "node",
-        "id": "osm:node:7635617699",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7635617699",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:7635617699"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -3703,78 +2721,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.4711653,
-          43.0585641
-        ]
-      },
-      "properties": {
-        "addr:city": "Hawarden",
-        "addr:state": "IA",
-        "capacity": "49",
-        "charge": "23 USD",
-        "fee": "yes",
-        "internet_access": "no",
-        "name": "Oak Grove County Park - Deer Run",
-        "phone": "+1-712-552-1047",
-        "power_supply": "yes",
-        "reservation": "yes",
-        "tourism": "camp_site",
-        "osm_id": 7635617701,
-        "osm_type": "node",
-        "id": "osm:node:7635617701",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7635617701",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:7635617701"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.4594304,
-          43.0614472
-        ]
-      },
-      "properties": {
-        "addr:city": "Hawarden",
-        "addr:state": "IA",
-        "capacity": "18",
-        "charge": "23 USD",
-        "fee": "yes",
-        "internet_access": "no",
-        "name": "Oak Grove County Park - Turkey Ridge",
-        "phone": "+1-712-552-1047",
-        "shower": "fee",
-        "tourism": "camp_site",
-        "osm_id": 7635617702,
-        "osm_type": "node",
-        "id": "osm:node:7635617702",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7635617702",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:7635617702"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -3808,7 +2756,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3846,7 +2795,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3878,7 +2828,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3914,7 +2865,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3949,7 +2901,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -3982,7 +2935,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4015,7 +2969,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4048,7 +3003,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4108,7 +3064,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/241878514"
           }
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4144,7 +3101,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4181,7 +3139,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4240,96 +3199,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1319940391"
           }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.1506344,
-          42.6786704
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "drinking_water": "no",
-        "fee": "yes",
-        "name": "Roberts Tract Campground",
-        "operator": "US Forest",
-        "power_supply": "no",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.fs.usda.gov/recarea/nebraska/recarea/?recid=10618",
-        "osm_id": 7650644312,
-        "osm_type": "node",
-        "id": "osm:node:7650644312",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7650644312",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:7650644312"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.5692173,
-          42.6957792
-        ]
-      },
-      "properties": {
-        "name": "Soldier Creek Campground",
-        "tourism": "camp_site",
-        "osm_id": 7674822452,
-        "osm_type": "node",
-        "id": "osm:node:7674822452",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7674822452",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:7674822452"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.4594674,
-          43.3870899
-        ]
-      },
-      "properties": {
-        "description": "RV Camping",
-        "tourism": "camp_site",
-        "osm_id": 8206818295,
-        "osm_type": "node",
-        "id": "osm:node:8206818295",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/8206818295",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:8206818295"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -4363,61 +3234,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -97.4720761,
-          42.8494135
-        ]
-      },
-      "properties": {
-        "name": "South Shore Recreation Area",
-        "operator": "US Army Corps of Engineers",
-        "tourism": "camp_site",
-        "osm_id": 8515350641,
-        "osm_type": "node",
-        "id": "osm:node:8515350641",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/8515350641",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:8515350641"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -98.0627096,
-          42.7523203
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 8571661855,
-        "osm_type": "node",
-        "id": "osm:node:8571661855",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/8571661855",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:8571661855"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -4452,7 +3270,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4486,7 +3305,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4514,170 +3334,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -100.8930155,
-          42.5928154
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 9936781969,
-        "osm_type": "node",
-        "id": "osm:node:9936781969",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9936781969",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:9936781969"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -100.8652343,
-          42.6300836
-        ]
-      },
-      "properties": {
-        "addr:housenumber": "88337",
-        "fee": "yes",
-        "name": "Merritt Trading Post",
-        "opening_hours": "Su-Sa 05:00-17:00",
-        "phone": "+1-402-376-3437",
-        "tourism": "camp_site",
-        "website": "https://merritttradingpost.com/",
-        "osm_id": 9936803355,
-        "osm_type": "node",
-        "id": "osm:node:9936803355",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9936803355",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:9936803355"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -100.8953735,
-          42.5995758
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 9936818422,
-        "osm_type": "node",
-        "id": "osm:node:9936818422",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9936818422",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:9936818422"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.5000131,
-          42.991831
-        ]
-      },
-      "properties": {
-        "cabins": "no",
-        "capacity:caravans": "16",
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "internet_access": "no",
-        "name": "Eagle View Campground",
-        "operator": "Sioux County Conservation Board",
-        "power_supply": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 10612879170,
-        "osm_type": "node",
-        "id": "osm:node:10612879170",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10612879170",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:10612879170"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.4986312,
-          42.9963197
-        ]
-      },
-      "properties": {
-        "addr:housenumber": "84",
-        "addr:street": "W 10th Street",
-        "cabins": "no",
-        "capacity:caravans": "19",
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "internet_access": "no",
-        "name": "Meadowlark Campground",
-        "operator": "Sioux County Conservation Board",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 10612889157,
-        "osm_type": "node",
-        "id": "osm:node:10612889157",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10612889157",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:10612889157"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -4714,7 +3372,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4740,7 +3399,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4771,7 +3431,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4798,7 +3459,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4824,7 +3486,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4850,7 +3513,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4885,7 +3549,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4912,7 +3577,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4939,7 +3605,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4969,7 +3636,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -4995,7 +3663,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5021,7 +3690,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5048,7 +3718,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5074,7 +3745,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5101,7 +3773,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5129,7 +3802,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5156,7 +3830,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5183,7 +3858,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5211,7 +3887,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5237,33 +3914,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.4592332,
-          45.3238022
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 13806372872,
-        "osm_type": "node",
-        "id": "osm:node:13806372872",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13806372872",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:13806372872"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -5298,33 +3950,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.0832834,
-          44.6582095
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 14476893723,
-        "osm_type": "node",
-        "id": "osm:node:14476893723",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14476893723",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:node:14476893723"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -5369,7 +3996,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5401,7 +4029,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5429,7 +4058,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5460,7 +4090,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5498,7 +4129,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5525,7 +4157,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5553,7 +4186,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5591,7 +4225,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5623,204 +4258,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.7309565,
-          42.6107522
-        ]
-      },
-      "properties": {
-        "note": "Not sure of extents",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "osm_id": 336164587,
-        "osm_type": "way",
-        "id": "osm:way:336164587",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/336164587",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:336164587"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.7303878,
-          42.6080226
-        ]
-      },
-      "properties": {
-        "capacity": "30",
-        "power_supply": "yes",
-        "tents": "yes",
-        "tourism": "caravan_site",
-        "osm_id": 336164590,
-        "osm_type": "way",
-        "id": "osm:way:336164590",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/336164590",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:336164590"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.7268488,
-          42.6072081
-        ]
-      },
-      "properties": {
-        "capacity": "30",
-        "power_supply": "yes",
-        "source": "openstreetmap",
-        "tents": "yes",
-        "tourism": "caravan_site",
-        "osm_id": 336164593,
-        "osm_type": "way",
-        "id": "osm:way:336164593",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/336164593",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:336164593"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -98.0616461,
-          42.7511809
-        ]
-      },
-      "properties": {
-        "capacity": "76",
-        "source": "openstreetmap",
-        "tourism": "caravan_site",
-        "osm_id": 336605405,
-        "osm_type": "way",
-        "id": "osm:way:336605405",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/336605405",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:336605405"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.0140727,
-          42.7155551
-        ]
-      },
-      "properties": {
-        "tents": "yes",
-        "tourism": "caravan_site",
-        "osm_id": 336607614,
-        "osm_type": "way",
-        "id": "osm:way:336607614",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/336607614",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:336607614"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.4613717,
-          42.6628303
-        ]
-      },
-      "properties": {
-        "capacity": "32",
-        "name": "Red Cloud Campground",
-        "power_supply": "yes",
-        "tourism": "caravan_site",
-        "osm_id": 336613665,
-        "osm_type": "way",
-        "id": "osm:way:336613665",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/336613665",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:336613665"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.4669114,
-          42.6627506
-        ]
-      },
-      "properties": {
-        "capacity": "76",
-        "name": "Soldier Creek Campground",
-        "power_supply": "yes",
-        "tourism": "caravan_site",
-        "osm_id": 336613667,
-        "osm_type": "way",
-        "id": "osm:way:336613667",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/336613667",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:336613667"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -5847,7 +4286,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5873,7 +4313,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5907,7 +4348,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5935,7 +4377,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5961,7 +4404,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -5988,7 +4432,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6014,7 +4459,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6047,7 +4493,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6074,7 +4521,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6106,34 +4554,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.0288642,
-          42.829352
-        ]
-      },
-      "properties": {
-        "name": "Eagle Rest RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 642733690,
-        "osm_type": "way",
-        "id": "osm:way:642733690",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/642733690",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:642733690"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -6163,7 +4585,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6192,34 +4615,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -97.5704998,
-          42.8354904
-        ]
-      },
-      "properties": {
-        "name": "Wiegand Recreation Area",
-        "tourism": "camp_site",
-        "osm_id": 656699650,
-        "osm_type": "way",
-        "id": "osm:way:656699650",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/656699650",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:656699650"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -6250,7 +4647,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6285,34 +4683,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.7625464,
-          45.6747376
-        ]
-      },
-      "properties": {
-        "name": "Rosebud RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 727507905,
-        "osm_type": "way",
-        "id": "osm:way:727507905",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/727507905",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:727507905"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -6339,7 +4711,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6385,7 +4758,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6413,7 +4787,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6440,7 +4815,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6467,7 +4843,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6495,7 +4872,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6530,7 +4908,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6564,7 +4943,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6598,7 +4978,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6646,7 +5027,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6681,7 +5063,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6725,7 +5108,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6757,7 +5141,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6783,7 +5168,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6810,7 +5196,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6839,7 +5226,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6866,7 +5254,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6892,7 +5281,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6919,7 +5309,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6950,7 +5341,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -6992,7 +5384,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7035,7 +5428,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7067,39 +5461,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -100.5701244,
-          42.9318819
-        ]
-      },
-      "properties": {
-        "addr:housenumber": "90440",
-        "email": "fishberrycampground@gmail.com",
-        "fee": "yes",
-        "name": "Fishberry Campground",
-        "phone": "+1-402-376-1662",
-        "tourism": "camp_site",
-        "website": "https://www.fishberrycamp.com/",
-        "osm_id": 1084368873,
-        "osm_type": "way",
-        "id": "osm:way:1084368873",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1084368873",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:1084368873"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -7125,7 +5488,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7151,7 +5515,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7186,7 +5551,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7214,7 +5580,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7253,7 +5620,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7290,7 +5658,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7323,7 +5692,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7355,7 +5725,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7383,7 +5754,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7421,7 +5793,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7453,7 +5826,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7484,7 +5858,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7510,7 +5885,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7538,7 +5914,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7566,7 +5943,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7594,7 +5972,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7638,7 +6017,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7673,7 +6053,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7705,7 +6086,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7743,7 +6125,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7777,33 +6160,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.1506254,
-          42.6786645
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 1300131302,
-        "osm_type": "way",
-        "id": "osm:way:1300131302",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1300131302",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:1300131302"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -7831,7 +6189,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7857,7 +6216,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7886,7 +6246,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7913,7 +6274,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7956,7 +6318,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -7990,7 +6353,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8024,7 +6388,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8058,7 +6423,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8086,7 +6452,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8112,7 +6479,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8146,7 +6514,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8174,7 +6543,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8216,39 +6586,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.0676327,
-          44.0868858
-        ]
-      },
-      "properties": {
-        "capacity:caravans": "8",
-        "caravans": "yes",
-        "name": "Mallo Campground",
-        "shower": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.mallocamp.com/camping",
-        "osm_id": 1319940371,
-        "osm_type": "way",
-        "id": "osm:way:1319940371",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1319940371",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:1319940371"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -8275,7 +6614,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8302,7 +6642,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8328,7 +6669,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8354,7 +6696,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8380,7 +6723,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8406,7 +6750,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8432,7 +6777,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8458,7 +6804,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8485,7 +6832,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8511,7 +6859,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8537,7 +6886,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8570,7 +6920,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8601,7 +6952,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8627,7 +6979,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8653,7 +7006,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8693,7 +7047,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8719,7 +7074,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8745,7 +7101,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8771,7 +7128,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8797,7 +7155,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8825,7 +7184,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8856,33 +7216,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -100.3108658,
-          42.8919025
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 1364839948,
-        "osm_type": "way",
-        "id": "osm:way:1364839948",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1364839948",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:1364839948"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -8909,7 +7244,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8935,7 +7271,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8961,7 +7298,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -8987,7 +7325,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9015,7 +7354,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9066,7 +7406,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1390211297"
           }
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9093,7 +7434,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9129,7 +7471,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9160,7 +7503,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9187,7 +7531,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9213,7 +7558,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9239,7 +7585,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9265,7 +7612,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9301,7 +7649,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9345,7 +7694,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9376,7 +7726,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9406,7 +7757,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9432,7 +7784,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9463,43 +7816,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.004326,
-          42.6963674
-        ]
-      },
-      "properties": {
-        "cabins": "no",
-        "caravans": "yes",
-        "drinking_water": "no",
-        "name": "Red Cloud Campground",
-        "operator": "US Forest Service",
-        "power_supply": "no",
-        "sanitary_dump_station": "no",
-        "shower": "no",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 1521957260,
-        "osm_type": "way",
-        "id": "osm:way:1521957260",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1521957260",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:1521957260"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -9525,7 +7843,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9553,7 +7872,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9607,7 +7927,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9639,7 +7960,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9666,7 +7988,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9716,7 +8039,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1530037700"
           }
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9754,7 +8078,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9785,7 +8110,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9815,7 +8141,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9849,7 +8176,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9875,7 +8203,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9901,7 +8230,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9927,7 +8257,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9953,7 +8284,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -9979,7 +8311,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10005,7 +8338,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10032,7 +8366,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10060,7 +8395,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10087,39 +8423,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.5719681,
-          42.820224
-        ]
-      },
-      "properties": {
-        "addr:city": "Akron",
-        "addr:housenumber": "701",
-        "addr:state": "IA",
-        "addr:street": "State Highway 12",
-        "name": "Lazy H Campground",
-        "tourism": "caravan_site",
-        "website": "https://www.lazyhcampground.com/",
-        "osm_id": 1563811684,
-        "osm_type": "way",
-        "id": "osm:way:1563811684",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1563811684",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:way:1563811684"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -10158,7 +8463,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10185,7 +8491,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10219,7 +8526,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10245,7 +8553,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10271,7 +8580,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10317,34 +8627,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.0938181,
-          44.5453704
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "type": "multipolygon",
-        "osm_id": 3537530,
-        "osm_type": "relation",
-        "id": "osm:relation:3537530",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/3537530",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:relation:3537530"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -10377,7 +8661,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10408,7 +8693,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10436,7 +8722,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10464,36 +8751,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.5835986,
-          42.8571365
-        ]
-      },
-      "properties": {
-        "name": "Toadstool Geological Park and Campground",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "type": "multipolygon",
-        "website": "https://www.fs.usda.gov/recarea/nebraska/recarea/?recid=10616",
-        "osm_id": 11241991,
-        "osm_type": "relation",
-        "id": "osm:relation:11241991",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/11241991",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:relation:11241991"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -10522,7 +8781,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10558,7 +8818,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10594,7 +8855,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10627,7 +8889,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10661,7 +8924,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10696,7 +8960,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10724,7 +8989,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10760,7 +9026,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10788,7 +9055,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10824,7 +9092,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10856,7 +9125,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10890,7 +9160,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10923,7 +9194,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10966,7 +9238,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -10993,7 +9266,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -11027,7 +9301,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -11055,46 +9330,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.4347849,
-          44.5064682
-        ]
-      },
-      "properties": {
-        "addr:city": "Hendricks",
-        "addr:postcode": "56136",
-        "addr:state": "MN",
-        "capacity": "27",
-        "charge": "25 USD",
-        "description": "$18-$25",
-        "fee": "yes",
-        "motor_vehicle": "yes",
-        "name": "Lake Hendricks Campground",
-        "note": "Currently undergoing construction to campground; area should likely encompass expansion.",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "type": "multipolygon",
-        "website": "https://hendricksmn.com/HendricksCampGrounds.asp",
-        "osm_id": 19672607,
-        "osm_type": "relation",
-        "id": "osm:relation:19672607",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/19672607",
-        "source_retrieved_at": "2026-12-27T11:11:58Z",
-        "source_ids": [
-          "osm:relation:19672607"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "SD"
       }
     },
     {
@@ -11129,7 +9366,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -11157,7 +9395,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -11192,7 +9431,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "SD"
       }
     },
     {
@@ -11227,6 +9467,175 @@
         ],
         "sources": [
           "openstreetmap"
+        ],
+        "state": "SD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.1719444,
+          45.52638889
+        ]
+      },
+      "properties": {
+        "id": "ridb:239838",
+        "schema_version": 3,
+        "name": "Reva Gap Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "SD",
+        "source": "recreation.gov",
+        "facility_id": "239838",
+        "description": "<p>A campground with 8 sites located in the Slim Buttes Unit near the Castles National Natural Landmark, one of two on the Sioux Ranger District.  The campground is within commuting distance to Buffalo, SD.</p><p> </p><p><b>Camp sites:</b> 8</p><p><b>Accessible Facilities:</b><br/>Toilet</p><p> </p><p><b>Trash Pickup:</b> No</p><p><b>Firewood:</b> No</p><p>No Reservations: This campground does not use a reservation system, it is managed on a first-come, first-served basis. There is a 14 day stay limit.<br/><br/><br/><br/><b><b>Information:</b><br/>Sioux District Office<br/>Box 37, Main & First<br/>Camp Crook, SD 57724<br/>(605) 797-4432</b></p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/239838",
+        "source_retrieved_at": "2026-12-27T11:09:18Z",
+        "source_ids": [
+          "ridb:239838"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.4841667,
+          45.87361111
+        ]
+      },
+      "properties": {
+        "id": "ridb:239840",
+        "schema_version": 3,
+        "name": "Picnic Spring Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "SD",
+        "source": "recreation.gov",
+        "facility_id": "239840",
+        "description": "<p>A campground with 8 sites located in the North Cave Hills Unit, Sioux Ranger District near Ludlow, SD.</p><p> </p><p><b>Camp sites:</b> 8</p><p><b>Accessible Facilities:</b><br/>Toilet</p><p> </p><p><b>Trash Pickup:</b> No</p><p><b>Firewood:</b> No</p><p>No Reservations: This campground does not use a reservation system, it is managed on a first-come, first-served basis. There is a 14 day stay limit.<br/><br/><br/><br/><b><b>Information:</b><br/>Sioux District Office<br/>Box 37, Main & First<br/>Camp Crook, SD 57724<br/>(605) 797-4432</b></p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/239840",
+        "source_retrieved_at": "2026-12-27T11:09:18Z",
+        "source_ids": [
+          "ridb:239840"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.47297,
+          44.3725
+        ]
+      },
+      "properties": {
+        "id": "ridb:262772",
+        "schema_version": 3,
+        "name": "Ft. Meade Horse Camp",
+        "type": "other",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "SD",
+        "source": "recreation.gov",
+        "facility_id": "262772",
+        "description": "<p>Alkali Creek Horsecamp (11 acres) contains six fee camping units, restrooms, water, picnic tables, fire rings, grills, and horse tie lines.</p>  <p>Alkali Creek Horsecamp is open from May 15 to September 30.</p><p>Exception: The campground is closed three weeks during the Black Hills Motorcycle Classic.</p><p>  Group Camping ProceduresReservations are accepted for group camping only, all other camping is on a first-come, first-serve basis.  A non-refundable deposit amounting to the total of the number of sites in the campground, multiplied by the current fee per site, must be paid seven days in advance of the reserved date to guarantee a group reservation. Reservation forms can be obtained from the BLM office. </p><p>Access Restrooms and limited picnic and camp sites are available for year-round use at Fort Meade Recreation Area.  Water is available from approximately May 15th to October 1st. Access to the facilities by vehicle may be limited during winter months. The access road is open year-round, with temporary closures possible due to weather and road conditions. There is no winter maintenance on the access road.</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/262772",
+        "source_retrieved_at": "2026-12-27T11:09:18Z",
+        "source_ids": [
+          "ridb:262772"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.159559,
+          45.520614
+        ]
+      },
+      "properties": {
+        "id": "ridb:270862",
+        "schema_version": 3,
+        "name": "Slim Buttes Land Unit",
+        "type": "other",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "SD",
+        "source": "recreation.gov",
+        "facility_id": "270862",
+        "description": "<p>One of the larger eight land units on the Sioux Ranger District, near Buffalo, SD</p><p>Designated recreational sites include:  Reva Gap Campground, The Castles, Rabbit Creek Dam Fishing Pond and Summit Pass which provides an area viewpoint of the surrounding landscape. </p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/270862",
+        "source_retrieved_at": "2026-12-27T11:09:18Z",
+        "source_ids": [
+          "ridb:270862"
+        ],
+        "sources": [
+          "recreation.gov"
         ]
       }
     }

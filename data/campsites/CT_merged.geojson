@@ -154,7 +154,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -215,7 +216,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/2369594509"
           }
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -247,7 +249,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -278,7 +281,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -304,7 +308,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -331,7 +336,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -358,7 +364,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -385,7 +392,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -435,7 +443,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/6022140078"
           }
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -462,7 +471,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -489,7 +499,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -516,70 +527,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.4507741,
-          42.053308
-        ]
-      },
-      "properties": {
-        "description": "8 campsites approximately\n1 group site\nBear boxes and privys available\nAn AMC host stays there from Memorial Day till Labor Day approx.",
-        "fee": "no",
-        "name": "Sage's Ravine",
-        "operator": "Appalachian Mountain Club",
-        "operator:short": "AMC",
-        "operator:type": "private",
-        "operator:wikidata": "Q2858593",
-        "operator:wikipedia": "en:Appalachian Mountain Club",
-        "tourism": "camp_site",
-        "osm_id": 4217652848,
-        "osm_type": "node",
-        "id": "osm:node:4217652848",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4217652848",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:node:4217652848"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.4376701,
-          42.0606154
-        ]
-      },
-      "properties": {
-        "description": "Privy",
-        "fee": "no",
-        "name": "Laurel Ridge Campsite",
-        "tourism": "camp_site",
-        "osm_id": 4217658289,
-        "osm_type": "node",
-        "id": "osm:node:4217658289",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4217658289",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:node:4217658289"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "CT"
       }
     },
     {
@@ -606,7 +555,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -633,7 +583,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -659,7 +610,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -689,7 +641,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -747,7 +700,8 @@
             "source_url": "https://www.openstreetmap.org/way/43440566"
           }
         ],
-        "description_source_record_id": "osm:way:43440566"
+        "description_source_record_id": "osm:way:43440566",
+        "state": "CT"
       }
     },
     {
@@ -774,7 +728,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -801,37 +756,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.433437,
-          42.0901441
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "fee": "no",
-        "internet_access": "no",
-        "name": "Race Brook Campsites",
-        "tourism": "camp_site",
-        "osm_id": 5634005823,
-        "osm_type": "node",
-        "id": "osm:node:5634005823",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5634005823",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:node:5634005823"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "CT"
       }
     },
     {
@@ -860,7 +786,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -888,7 +815,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -915,7 +843,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -941,7 +870,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -968,7 +898,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -994,7 +925,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1028,7 +960,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1055,7 +988,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1082,7 +1016,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1109,7 +1044,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1140,7 +1076,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1171,7 +1108,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1202,7 +1140,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1235,7 +1174,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1262,7 +1202,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1289,7 +1230,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1316,7 +1258,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1343,7 +1286,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1370,7 +1314,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1402,7 +1347,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1433,94 +1379,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.9328181,
-          41.0767532
-        ]
-      },
-      "properties": {
-        "name": "Montauk County Park RV Campground",
-        "natural": "beach",
-        "surface": "sand",
-        "tourism": "caravan_site",
-        "osm_id": 9970863588,
-        "osm_type": "node",
-        "id": "osm:node:9970863588",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9970863588",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:node:9970863588",
-          "osm:way:964648648"
         ],
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:way:964648648",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "fee": "yes",
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:05:57Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/way/964648648"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.5560051,
-          41.3159498
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "openfire": "yes",
-        "picnic_table": "no",
-        "power_supply": "no",
-        "sanitary_dump_station": "no",
-        "shower": "no",
-        "tents": "yes",
-        "toilets": "no",
-        "tourism": "camp_site",
-        "osm_id": 11073912558,
-        "osm_type": "node",
-        "id": "osm:node:11073912558",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11073912558",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:node:11073912558"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "CT"
       }
     },
     {
@@ -1547,7 +1407,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1574,7 +1435,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1601,7 +1463,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1628,63 +1491,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.5829577,
-          41.2530687
-        ]
-      },
-      "properties": {
-        "amenity": "shelter",
-        "name": "Camp Site #22",
-        "reservation": "yes",
-        "shelter_type": "lean_to",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 12240126542,
-        "osm_type": "node",
-        "id": "osm:node:12240126542",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/12240126542",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:node:12240126542",
-          "osm:node:12240126543"
         ],
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:node:12240126543",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "amenity": "shelter",
-              "tents": "yes",
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:05:57Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/12240126543"
-          }
-        ]
+        "state": "CT"
       }
     },
     {
@@ -1711,7 +1519,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1761,103 +1570,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/12832808938"
           }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.0862646,
-          42.0869292
-        ]
-      },
-      "properties": {
-        "addr:city": "Sturbridge",
-        "addr:housenumber": "30",
-        "addr:postcode": "01566",
-        "addr:street": "River Road",
-        "name": "Pine Lake RV Resort & Cottages",
-        "phone": "+1-508-347-9570",
-        "tourism": "caravan_site",
-        "website": "https://pinelakervresortandcottages.com/",
-        "osm_id": 29672914,
-        "osm_type": "way",
-        "id": "osm:way:29672914",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/29672914",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:way:29672914"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.9206881,
-          42.0736493
-        ]
-      },
-      "properties": {
-        "access": "customers",
-        "name": "Prospect Mountain Campground",
-        "ownership": "private",
-        "tourism": "camp_site",
-        "osm_id": 29748858,
-        "osm_type": "way",
-        "id": "osm:way:29748858",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/29748858",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:way:29748858"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.2180222,
-          42.0681342
-        ]
-      },
-      "properties": {
-        "addr:city": "Wales",
-        "addr:housenumber": "22",
-        "addr:postcode": "01081",
-        "addr:state": "MA",
-        "addr:street": "Main Street",
-        "name": "Oak Haven Family Campground",
-        "phone": "+1 413 245 7148",
-        "source": "openstreetmap",
-        "tourism": "caravan_site",
-        "website": "https://oakhavencampground.com/",
-        "osm_id": 29914574,
-        "osm_type": "way",
-        "id": "osm:way:29914574",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/29914574",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:way:29914574"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "CT"
       }
     },
     {
@@ -1887,7 +1601,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1923,7 +1638,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1955,7 +1671,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -1985,7 +1702,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2021,7 +1739,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2052,7 +1771,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2082,7 +1802,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2112,7 +1833,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2143,7 +1865,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2175,7 +1898,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2207,7 +1931,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2242,7 +1967,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2276,7 +2002,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2307,7 +2034,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2337,7 +2065,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2370,7 +2099,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2400,7 +2130,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2436,7 +2167,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2467,7 +2199,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2497,7 +2230,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2527,7 +2261,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2556,7 +2291,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2591,7 +2327,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2631,7 +2368,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2661,7 +2399,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2690,7 +2429,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2727,7 +2467,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2757,7 +2498,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2786,7 +2528,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2816,7 +2559,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2847,7 +2591,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2881,7 +2626,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2913,7 +2659,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -2945,60 +2692,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.236749,
-          41.0402672
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 320316000,
-        "osm_type": "way",
-        "id": "osm:way:320316000",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/320316000",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:way:320316000"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.3721814,
-          41.1071105
-        ]
-      },
-      "properties": {
-        "name": "Village of Greenport Mccann",
-        "tourism": "camp_site",
-        "osm_id": 323565102,
-        "osm_type": "way",
-        "id": "osm:way:323565102",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/323565102",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:way:323565102"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "CT"
       }
     },
     {
@@ -3037,7 +2732,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3063,7 +2759,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3097,7 +2794,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3126,7 +2824,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3157,7 +2856,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3184,7 +2884,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3214,7 +2915,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3241,7 +2943,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3272,7 +2975,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3301,7 +3005,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3327,7 +3032,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3361,7 +3067,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3388,7 +3095,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3422,7 +3130,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3449,7 +3158,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3476,7 +3186,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3503,7 +3214,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3530,7 +3242,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3557,7 +3270,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3584,7 +3298,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3611,7 +3326,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3638,7 +3354,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3665,7 +3382,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3692,7 +3410,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3719,7 +3438,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3746,7 +3466,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3773,7 +3494,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3800,60 +3522,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.0983,
-          42.0609517
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "massgis:ARTICLE97": "0",
-        "massgis:ASSESS_ACR": "204.27000000",
-        "massgis:ASSESS_LOT": "19,87",
-        "massgis:ASSESS_MAP": "41,48",
-        "massgis:ATT_DATE": "1995/11/13",
-        "massgis:BASE_MAP": "287-1",
-        "massgis:DCAM_ID": "0",
-        "massgis:DEED_ACRES": "0.00000000",
-        "massgis:EOEAINVOLV": "0",
-        "massgis:FEESYM": "P",
-        "massgis:FEE_OWNER": "OUTDOOR WORLD INC",
-        "massgis:FY_FUNDING": "0",
-        "massgis:LEV_PROT": "N",
-        "massgis:OS_DEED_BO": "0",
-        "massgis:OS_DEED_PA": "0",
-        "massgis:OS_ID": "287-5608",
-        "massgis:OWNER_TYPE": "P",
-        "massgis:POLY_ID": "5608",
-        "massgis:PRIM_PURP": "R",
-        "massgis:PUB_ACCESS": "L",
-        "massgis:SITE_NAME": "OUTDOOR WORLD",
-        "massgis:SOURCE_MAP": "1",
-        "massgis:TOWN_ID": "287",
-        "name": "Outdoor World",
-        "owner": "Outdoor World Inc",
-        "ownership": "private",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "osm_id": 911279299,
-        "osm_type": "way",
-        "id": "osm:way:911279299",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/911279299",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:way:911279299"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "CT"
       }
     },
     {
@@ -3887,7 +3557,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3923,7 +3594,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3958,7 +3630,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -3997,7 +3670,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4032,7 +3706,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4069,7 +3744,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4097,7 +3773,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4125,68 +3802,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.3814488,
-          41.104208
-        ]
-      },
-      "properties": {
-        "addr:city": "Greenport",
-        "addr:housenumber": "690",
-        "addr:postcode": "11944",
-        "addr:state": "NY",
-        "addr:street": "Queen Street",
-        "name": "Eastern Long Island Kampground",
-        "tourism": "camp_site",
-        "osm_id": 962754616,
-        "osm_type": "way",
-        "id": "osm:way:962754616",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/962754616",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:way:962754616"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.92485,
-          41.0795664
-        ]
-      },
-      "properties": {
-        "fee": "yes",
-        "name": "Montauk County Park RV Campground",
-        "natural": "beach",
-        "tourism": "camp_site",
-        "osm_id": 964648649,
-        "osm_type": "way",
-        "id": "osm:way:964648649",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/964648649",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:way:964648649"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "CT"
       }
     },
     {
@@ -4220,7 +3837,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4256,7 +3874,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4283,7 +3902,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4310,7 +3930,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4346,7 +3967,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4377,40 +3999,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.3813968,
-          41.0710499
-        ]
-      },
-      "properties": {
-        "addr:city": "Shelter Island Heights",
-        "addr:housenumber": "99",
-        "addr:postcode": "11965",
-        "addr:state": "NY",
-        "addr:street": "Shore Road",
-        "name": "Quinipet Camp & Retreat Center",
-        "operator": "New York Conference of the United Methodist Church",
-        "tourism": "camp_site",
-        "osm_id": 1008955995,
-        "osm_type": "way",
-        "id": "osm:way:1008955995",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1008955995",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:way:1008955995"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "CT"
       }
     },
     {
@@ -4437,7 +4027,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4465,7 +4056,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4493,7 +4085,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4521,7 +4114,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4549,7 +4143,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4577,7 +4172,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4604,7 +4200,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4639,7 +4236,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4674,7 +4272,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4705,7 +4304,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4737,61 +4337,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.0108636,
-          41.0086103
-        ]
-      },
-      "properties": {
-        "name": "Hither Hills Campground",
-        "tourism": "camp_site",
-        "osm_id": 1088265714,
-        "osm_type": "way",
-        "id": "osm:way:1088265714",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1088265714",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:way:1088265714"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.4884527,
-          41.0130998
-        ]
-      },
-      "properties": {
-        "name": "Cliff and Ed's Campground",
-        "tourism": "caravan_site",
-        "osm_id": 1088448577,
-        "osm_type": "way",
-        "id": "osm:way:1088448577",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1088448577",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:way:1088448577"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "CT"
       }
     },
     {
@@ -4831,7 +4378,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4868,7 +4416,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4903,7 +4452,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4934,7 +4484,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4962,7 +4513,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -4990,7 +4542,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5018,7 +4571,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5046,7 +4600,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5073,7 +4628,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5104,7 +4660,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5140,7 +4697,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5167,80 +4725,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.5745748,
-          41.2598521
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "capacity:persons": "8",
-        "name": "Capmpsite Lean to #11",
-        "tourism": "camp_site",
-        "osm_id": 1298935732,
-        "osm_type": "way",
-        "id": "osm:way:1298935732",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1298935732",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:way:1298935732"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.486845,
-          42.0906
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "backcountry": "yes",
-        "caravans": "no",
-        "check_date": "2024-07-14",
-        "description": "8 privative campsites with 4 jobbox containers as an anti-bear / anti-critter measures. 2 moldering outhouses at the southern end of the area. Some picnic tables and fire pit rings. Do not camp along the brook. Pack in Pack out",
-        "drinking_water": "no",
-        "fee": "no",
-        "fixme": "actually map out the area that these sites take up",
-        "name": "Primitive Campground",
-        "openfire": "yes",
-        "operator": "Mass DCR",
-        "picnic_table": "yes",
-        "reservation": "no",
-        "sanitary_dump_station": "no",
-        "shower": "no",
-        "static_caravans": "no",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 1302363141,
-        "osm_type": "way",
-        "id": "osm:way:1302363141",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1302363141",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:way:1302363141"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "CT"
       }
     },
     {
@@ -5267,39 +4753,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.5961035,
-          41.2446353
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "amenity": "shelter",
-        "building": "yes",
-        "name": "Shelter #8;Lean-To Campsite #8",
-        "operator": "Westchester County Parks Dept",
-        "shelter_type": "lean_to",
-        "tourism": "camp_site",
-        "osm_id": 1321821125,
-        "osm_type": "way",
-        "id": "osm:way:1321821125",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1321821125",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:way:1321821125"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "CT"
       }
     },
     {
@@ -5328,7 +4783,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5366,7 +4822,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5393,7 +4850,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5420,7 +4878,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5447,7 +4906,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5474,7 +4934,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5501,7 +4962,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5529,7 +4991,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5563,7 +5026,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5599,7 +5063,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5632,7 +5097,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5668,7 +5134,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5704,7 +5171,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5740,7 +5208,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5772,7 +5241,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5812,7 +5282,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5847,7 +5318,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5883,7 +5355,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5920,7 +5393,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5952,7 +5426,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -5990,7 +5465,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -6023,7 +5499,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -6050,7 +5527,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -6089,7 +5567,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -6127,7 +5606,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -6159,45 +5639,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.1047403,
-          42.0419644
-        ]
-      },
-      "properties": {
-        "addr:city": "Colebrook",
-        "addr:housenumber": "82",
-        "addr:postcode": "06021",
-        "addr:state": "CT",
-        "addr:street": "Fritz Road",
-        "leisure": "nature_reserve",
-        "name": "Bobriwka",
-        "name:uk": "Бобрівка",
-        "operator": "Bobriwka Inc.",
-        "phone": "+1-877-857-2267",
-        "tourism": "camp_site",
-        "type": "multipolygon",
-        "website": "bobriwka.com",
-        "osm_id": 18365874,
-        "osm_type": "relation",
-        "id": "osm:relation:18365874",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/18365874",
-        "source_retrieved_at": "2026-12-27T11:05:57Z",
-        "source_ids": [
-          "osm:relation:18365874"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "CT"
       }
     },
     {
@@ -6233,7 +5676,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     },
     {
@@ -6267,7 +5711,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "CT"
       }
     }
   ],

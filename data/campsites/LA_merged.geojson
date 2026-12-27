@@ -174,90 +174,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -92.14205,
-          33.057927
-        ]
-      },
-      "properties": {
-        "id": "ridb:248068",
-        "schema_version": 3,
-        "name": "Grand Marais Recreation Area",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "LA",
-        "source": "recreation.gov",
-        "facility_id": "248068",
-        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=157&agencyCode=130\" rel=\"nofollow\">Ouachita-Black River - Felsenthal Pool</a>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/248068",
-        "source_retrieved_at": "2026-12-27T11:07:42Z",
-        "source_ids": [
-          "ridb:248068"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -92.091807,
-          33.149927
-        ]
-      },
-      "properties": {
-        "id": "ridb:248069",
-        "schema_version": 3,
-        "name": "Crossett Harbor Recreation Area",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "LA",
-        "source": "recreation.gov",
-        "facility_id": "248069",
-        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=157&agencyCode=130\" rel=\"nofollow\">Ouachita-Black River - Felsenthal Pool</a>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/248069",
-        "source_retrieved_at": "2026-12-27T11:07:42Z",
-        "source_ids": [
-          "ridb:248069"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -92.5217349,
           32.2581291
         ]
@@ -277,181 +193,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.968167,
-          31.772583
-        ]
-      },
-      "properties": {
-        "name": "Boles Field Campground",
-        "operator": "USFS",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "uuid": "sonora_20130614",
-        "osm_id": 2344725082,
-        "osm_type": "node",
-        "id": "osm:node:2344725082",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2344725082",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:2344725082"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.9327,
-          31.7708
-        ]
-      },
-      "properties": {
-        "name": "Haley's Ferry Boat Ramp",
-        "operator": "USFS",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "uuid": "sonora_20130614",
-        "osm_id": 2344725090,
-        "osm_type": "node",
-        "id": "osm:node:2344725090",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2344725090",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:2344725090"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.695194,
-          31.31
-        ]
-      },
-      "properties": {
-        "name": "Indian Mounds Recreation Area",
-        "operator": "USFS",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "uuid": "sonora_20130614",
-        "osm_id": 2344725091,
-        "osm_type": "node",
-        "id": "osm:node:2344725091",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2344725091",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:2344725091"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8249,
-          31.6822
-        ]
-      },
-      "properties": {
-        "name": "Ragtown",
-        "operator": "USFS",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "uuid": "sonora_20130614",
-        "osm_id": 2344725095,
-        "osm_type": "node",
-        "id": "osm:node:2344725095",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2344725095",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:2344725095"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.831742,
-          31.473003
-        ]
-      },
-      "properties": {
-        "name": "Red Hills Lake",
-        "operator": "USFS",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "uuid": "sonora_20130614",
-        "osm_id": 2344725097,
-        "osm_type": "node",
-        "id": "osm:node:2344725097",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2344725097",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:2344725097"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.733361,
-          31.211167
-        ]
-      },
-      "properties": {
-        "name": "Willow Oak",
-        "operator": "USFS",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "uuid": "sonora_20130614",
-        "osm_id": 2344725100,
-        "osm_type": "node",
-        "id": "osm:node:2344725100",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2344725100",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:2344725100"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -512,7 +255,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/2409074711"
           }
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -539,7 +283,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -566,7 +311,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -593,7 +339,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -620,7 +367,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -651,7 +399,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -680,7 +429,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -709,7 +459,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -736,33 +487,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.4048928,
-          30.269938
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 3489274160,
-        "osm_type": "node",
-        "id": "osm:node:3489274160",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3489274160",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:3489274160"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -790,7 +516,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -817,7 +544,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -844,7 +572,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -871,45 +600,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.0220447,
-          31.7937303
-        ]
-      },
-      "properties": {
-        "addr:city": "Sandersville",
-        "addr:housenumber": "925",
-        "addr:postcode": "39477",
-        "addr:state": "MS",
-        "addr:street": "North Front Street",
-        "contact:website": "http://www.gofishrvpark.com/",
-        "internet_access": "wlan",
-        "name": "Go Fish R. V. Park",
-        "pets": "yes",
-        "phone": "+1 601-470-4443",
-        "power_supply": "yes",
-        "source": "openstreetmap",
-        "tourism": "caravan_site",
-        "website": "http://www.gofishrvpark.com/",
-        "osm_id": 4635066386,
-        "osm_type": "node",
-        "id": "osm:node:4635066386",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4635066386",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:4635066386"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -935,7 +627,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -969,7 +662,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1004,7 +698,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1034,7 +729,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1060,7 +756,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1086,7 +783,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1112,7 +810,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1142,7 +841,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1177,78 +877,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.8106332,
-          32.3310095
-        ]
-      },
-      "properties": {
-        "addr:city": "Pelahatchie",
-        "addr:housenumber": "143",
-        "addr:postcode": "39145",
-        "addr:street": "Campground Road",
-        "internet_access": "wlan",
-        "name": "Yogi On The Lake Jellystone Park",
-        "note": "Recreational activities include swimming pools, water slides, outdoor theater, seasonal haunted trail and mini golf.",
-        "phone": "+1 601 854 6859",
-        "toilets": "yes",
-        "tourism": "caravan_site",
-        "website": "https://www.jellystonems.com",
-        "wheelchair": "limited",
-        "osm_id": 7636810285,
-        "osm_type": "node",
-        "id": "osm:node:7636810285",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7636810285",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:7636810285"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.323275,
-          32.5142636
-        ]
-      },
-      "properties": {
-        "addr:city": "Flora",
-        "addr:state": "MS",
-        "capacity": "15",
-        "charge": "22 USD",
-        "fee": "yes",
-        "name": "Mississippi Petrified Forest",
-        "phone": "+1-601-879-8189",
-        "power_supply": "yes",
-        "tourism": "camp_site",
-        "osm_id": 7874303648,
-        "osm_type": "node",
-        "id": "osm:node:7874303648",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7874303648",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:7874303648"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -1282,7 +912,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1320,7 +951,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1353,7 +985,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1387,91 +1020,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.1165649,
-          31.051202
-        ]
-      },
-      "properties": {
-        "capacity": "4",
-        "name": "Moody's Landing - USFS",
-        "tourism": "camp_site",
-        "osm_id": 7933397221,
-        "osm_type": "node",
-        "id": "osm:node:7933397221",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7933397221",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:7933397221"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.4594141,
-          30.9173625
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "name": "King's Arrow Ranch",
-        "tourism": "camp_site",
-        "osm_id": 7948462909,
-        "osm_type": "node",
-        "id": "osm:node:7948462909",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7948462909",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:7948462909"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.4549376,
-          30.9124465
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "name": "King's Arrow Ranch",
-        "tourism": "camp_site",
-        "osm_id": 7948462914,
-        "osm_type": "node",
-        "id": "osm:node:7948462914",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7948462914",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:7948462914"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -1512,7 +1062,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1541,7 +1092,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1571,7 +1123,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1601,7 +1154,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1631,7 +1185,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1659,7 +1214,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1685,7 +1241,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1711,7 +1268,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1738,7 +1296,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1768,7 +1327,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1800,7 +1360,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1829,7 +1390,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1855,7 +1417,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1881,7 +1444,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1907,7 +1471,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1933,7 +1498,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -1959,33 +1525,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.1587072,
-          32.7294577
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 12596131102,
-        "osm_type": "node",
-        "id": "osm:node:12596131102",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/12596131102",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:12596131102"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -2011,7 +1552,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -2037,7 +1579,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -2063,7 +1606,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -2098,144 +1642,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.4222735,
-          31.3500545
-        ]
-      },
-      "properties": {
-        "addr:city": "Sibley",
-        "addr:country": "US",
-        "addr:state": "MS",
-        "name": "St Catherine Creek National Wildlife Refuge Campground",
-        "operator": "St Catherine Creek National Wildlife Refuge",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "website": "https://www.fws.gov/refuge/St_Catherine_Creek/",
-        "osm_id": 12926110908,
-        "osm_type": "node",
-        "id": "osm:node:12926110908",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/12926110908",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:12926110908"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.2455153,
-          31.1439966
-        ]
-      },
-      "properties": {
-        "ref": "822",
-        "tourism": "camp_site",
-        "osm_id": 13048644342,
-        "osm_type": "node",
-        "id": "osm:node:13048644342",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048644342",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:13048644342"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.1256718,
-          30.5819327
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 13156775391,
-        "osm_type": "node",
-        "id": "osm:node:13156775391",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13156775391",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:13156775391"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.0248027,
-          30.4018717
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 13156936424,
-        "osm_type": "node",
-        "id": "osm:node:13156936424",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13156936424",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:13156936424"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.1041894,
-          30.3833256
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 13156936588,
-        "osm_type": "node",
-        "id": "osm:node:13156936588",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13156936588",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:13156936588"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -2261,85 +1669,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.9654954,
-          30.1314824
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 13324985331,
-        "osm_type": "node",
-        "id": "osm:node:13324985331",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13324985331",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:13324985331"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.9465449,
-          29.9124046
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 13324985500,
-        "osm_type": "node",
-        "id": "osm:node:13324985500",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13324985500",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:13324985500"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.9339298,
-          29.9007941
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 13324985501,
-        "osm_type": "node",
-        "id": "osm:node:13324985501",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13324985501",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:13324985501"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -2368,7 +1699,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -2394,7 +1726,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -2429,7 +1762,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -2455,39 +1789,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.2741999,
-          31.2596779
-        ]
-      },
-      "properties": {
-        "capacity:caravans": "150",
-        "name": "Forrest County RV Park",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "tents": "no",
-        "toilets": "yes",
-        "tourism": "caravan_site",
-        "osm_id": 13698521659,
-        "osm_type": "node",
-        "id": "osm:node:13698521659",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13698521659",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:13698521659"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -2514,60 +1817,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.948742,
-          32.0177633
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 13816394755,
-        "osm_type": "node",
-        "id": "osm:node:13816394755",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13816394755",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:13816394755"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.2180462,
-          32.0195008
-        ]
-      },
-      "properties": {
-        "name": "Bay Springs Country Club",
-        "tourism": "camp_site",
-        "osm_id": 13981597603,
-        "osm_type": "node",
-        "id": "osm:node:13981597603",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13981597603",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:13981597603"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -2593,7 +1844,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -2619,79 +1871,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.9946325,
-          30.1326249
-        ]
-      },
-      "properties": {
-        "check_date": "2026-12-17",
-        "name": "Blue Lake RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 14499646436,
-        "osm_type": "node",
-        "id": "osm:node:14499646436",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14499646436",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:14499646436"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.3917106,
-          32.8521653
-        ]
-      },
-      "properties": {
-        "addr:city": "Yazoo City",
-        "addr:housenumber": "1322",
-        "addr:postcode": "39194",
-        "addr:state": "MS",
-        "addr:street": "Muse St",
-        "bbq": "yes",
-        "caravans": "yes",
-        "internet_access": "wlan",
-        "name": "Petermann RV Park",
-        "openfire": "no",
-        "opening_hours": "Mo-Sa 08:00-20:00; Su 13:00-20:00",
-        "phone": "+1-662-602-1492",
-        "power_supply": "yes",
-        "shower": "no",
-        "tents": "no",
-        "toilets": "no",
-        "tourism": "caravan_site",
-        "water_point": "yes",
-        "website": "https://petermannrvpark.com",
-        "osm_id": 14513476827,
-        "osm_type": "node",
-        "id": "osm:node:14513476827",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14513476827",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:node:14513476827"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -2718,7 +1899,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -2749,7 +1931,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -2784,7 +1967,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -2811,7 +1995,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -2840,33 +2025,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.7273963,
-          32.6310304
-        ]
-      },
-      "properties": {
-        "source": "openstreetmap",
-        "tourism": "caravan_site",
-        "osm_id": 442398226,
-        "osm_type": "way",
-        "id": "osm:way:442398226",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/442398226",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:442398226"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -2904,7 +2064,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -2937,7 +2098,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -2964,7 +2126,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -2990,7 +2153,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3017,7 +2181,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3043,7 +2208,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3070,7 +2236,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3096,7 +2263,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3123,7 +2291,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3149,7 +2318,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3177,49 +2347,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.146492,
-          31.3607334
-        ]
-      },
-      "properties": {
-        "addr:city": "Petal",
-        "addr:housenumber": "1870",
-        "addr:postcode": "39465",
-        "addr:state": "MS",
-        "addr:street": "MS 42",
-        "contact:website": "https://www.wagonwheelms.com/",
-        "landuse": "commercial",
-        "name": "Wagon Wheel Motel & RV Park",
-        "opening_hours": "24/7",
-        "payment:american_express": "yes",
-        "payment:cash": "yes",
-        "payment:discover_card": "yes",
-        "payment:mastercard": "yes",
-        "payment:visa": "yes",
-        "phone": "+1-601-582-8477",
-        "tourism": "motel;caravan_site",
-        "website": "https://www.wagonwheelms.com/",
-        "osm_id": 621310697,
-        "osm_type": "way",
-        "id": "osm:way:621310697",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/621310697",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:621310697"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -3247,7 +2376,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3280,7 +2410,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3309,7 +2440,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3336,7 +2468,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3366,7 +2499,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3398,7 +2532,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3425,7 +2560,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3451,80 +2587,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.216144,
-          31.5968909
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "charge": "24 USD",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Natchez State Park Campground",
-        "phone": "+1-601-442-2658",
-        "power_supply": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 683740031,
-        "osm_type": "way",
-        "id": "osm:way:683740031",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/683740031",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:683740031"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.7987545,
-          32.0888961
-        ]
-      },
-      "properties": {
-        "addr:city": "Port Gibson",
-        "addr:state": "MS",
-        "capacity": "22",
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "no",
-        "name": "Rocky Springs",
-        "operator": "Natchez Trace NP - Rocky Springs",
-        "phone": "+1-800-305-7417",
-        "power_supply": "no",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 683746121,
-        "osm_type": "way",
-        "id": "osm:way:683746121",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/683746121",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:683746121"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -3556,7 +2620,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3582,7 +2647,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3611,7 +2677,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3640,7 +2707,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3671,7 +2739,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3697,7 +2766,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3723,7 +2793,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3754,7 +2825,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3781,7 +2853,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3818,7 +2891,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3848,95 +2922,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.3698698,
-          31.4104734
-        ]
-      },
-      "properties": {
-        "operator": "Pep's Point Water Park",
-        "tourism": "caravan_site",
-        "osm_id": 888511183,
-        "osm_type": "way",
-        "id": "osm:way:888511183",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/888511183",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:888511183"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.407433,
-          31.4197224
-        ]
-      },
-      "properties": {
-        "addr:housenumber": "7836",
-        "addr:street": "US 49",
-        "name": "Shady Cove RV Park",
-        "phone": "+1-601-268-1077",
-        "tourism": "caravan_site",
-        "osm_id": 900479173,
-        "osm_type": "way",
-        "id": "osm:way:900479173",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/900479173",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:900479173"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9634359,
-          32.0142507
-        ]
-      },
-      "properties": {
-        "addr:city": "Port Gibson",
-        "addr:housenumber": "1125",
-        "addr:postcode": "39150",
-        "addr:state": "MS",
-        "addr:street": "Grand-Gulf Road",
-        "tourism": "caravan_site",
-        "osm_id": 900764908,
-        "osm_type": "way",
-        "id": "osm:way:900764908",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/900764908",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:900764908"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -3963,7 +2950,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -3990,84 +2978,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.3404451,
-          31.6877893
-        ]
-      },
-      "properties": {
-        "addr:city": "Soso",
-        "addr:housenumber": "2",
-        "addr:postcode": "39480",
-        "addr:state": "MS",
-        "addr:street": "Big Creek Water Park",
-        "alt_name": "Big Creek Water Park",
-        "amenity": "camping",
-        "contact:website": "http://www.phwd.net/big/big.html",
-        "fee": "yes",
-        "name": "Big Creek",
-        "opening_hours": "closed",
-        "operator": "Pat Harrison Waterway District",
-        "phone": "+1 601-763-8555",
-        "tourism": "camp_site",
-        "website": "http://www.phwd.net/big/big.html",
-        "osm_id": 927267658,
-        "osm_type": "way",
-        "id": "osm:way:927267658",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/927267658",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:927267658"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.9263558,
-          32.5030944
-        ]
-      },
-      "properties": {
-        "addr:city": "Brandon",
-        "addr:housenumber": "4248",
-        "addr:postcode": "39047",
-        "addr:state": "MS",
-        "addr:street": "Hwy 43 North",
-        "charge": "28 USD",
-        "fee": "yes",
-        "laundry_service": "coin",
-        "name": "Goshen Springs Campground",
-        "phone": "+1-877-829-2751",
-        "reservation": "yes",
-        "tourism": "camp_site",
-        "osm_id": 928978551,
-        "osm_type": "way",
-        "id": "osm:way:928978551",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/928978551",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:928978551"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -4094,7 +3006,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -4133,7 +3046,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -4162,7 +3076,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -4203,34 +3118,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.1338289,
-          30.7935909
-        ]
-      },
-      "properties": {
-        "name": "Perk Beach RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 997253354,
-        "osm_type": "way",
-        "id": "osm:way:997253354",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/997253354",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:997253354"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -4262,7 +3151,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -4288,7 +3178,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -4314,7 +3205,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -4340,7 +3232,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -4366,7 +3259,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -4393,33 +3287,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.1502194,
-          32.7600634
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1076332941,
-        "osm_type": "way",
-        "id": "osm:way:1076332941",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1076332941",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1076332941"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -4445,33 +3314,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.1341477,
-          30.7904861
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1107193378,
-        "osm_type": "way",
-        "id": "osm:way:1107193378",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1107193378",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1107193378"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -4501,303 +3345,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.9161893,
-          32.5072655
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "club": "outdoor",
-        "name": "Cane Creek Outdoor CLub",
-        "tourism": "caravan_site",
-        "osm_id": 1184085801,
-        "osm_type": "way",
-        "id": "osm:way:1184085801",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1184085801",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1184085801"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.9337459,
-          32.505296
-        ]
-      },
-      "properties": {
-        "name": "Sunset RV Park",
-        "tourism": "camp_site",
-        "osm_id": 1184086303,
-        "osm_type": "way",
-        "id": "osm:way:1184086303",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1184086303",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1184086303"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9212917,
-          32.2382687
-        ]
-      },
-      "properties": {
-        "name": "Rivertown Rose Campground",
-        "tourism": "camp_site",
-        "osm_id": 1184372114,
-        "osm_type": "way",
-        "id": "osm:way:1184372114",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1184372114",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1184372114"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.8958602,
-          32.2998638
-        ]
-      },
-      "properties": {
-        "name": "Quilly's Magnolia RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 1184372758,
-        "osm_type": "way",
-        "id": "osm:way:1184372758",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1184372758",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1184372758"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.8957074,
-          32.3153837
-        ]
-      },
-      "properties": {
-        "addr:city": "Vicksburg",
-        "addr:housenumber": "725",
-        "addr:postcode": "39183",
-        "addr:state": "MS",
-        "addr:street": "Lucy Bryson Street",
-        "name": "Ameristar RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 1184374213,
-        "osm_type": "way",
-        "id": "osm:way:1184374213",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1184374213",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1184374213"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.6282668,
-          32.3685484
-        ]
-      },
-      "properties": {
-        "name": "Askew's Landing RV Campground",
-        "tourism": "camp_site",
-        "osm_id": 1184551546,
-        "osm_type": "way",
-        "id": "osm:way:1184551546",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1184551546",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1184551546"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.3148206,
-          31.1903083
-        ]
-      },
-      "properties": {
-        "addr:city": "Hattiesburg",
-        "addr:country": "US",
-        "addr:housenumber": "67",
-        "addr:postcode": "39401",
-        "addr:state": "MS",
-        "addr:street": "Lomas Road",
-        "cabins": "yes",
-        "capacity:cabins": "6",
-        "contact:website": "https://www.mselks.com/elks-camp",
-        "group_only": "yes",
-        "name": "Mississippi Elks Camp",
-        "operator": "Elks Lodge",
-        "tourism": "camp_site",
-        "osm_id": 1184855391,
-        "osm_type": "way",
-        "id": "osm:way:1184855391",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1184855391",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1184855391"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.2859984,
-          31.5733485
-        ]
-      },
-      "properties": {
-        "addr:city": "Natchez",
-        "addr:housenumber": "91",
-        "addr:postcode": "39120",
-        "addr:state": "MS",
-        "addr:street": "Old U.S. 84",
-        "addr:unit": "1",
-        "name": "Lee Estates RV Park",
-        "opening_hours": "Mo-Su 09:00-17:00",
-        "phone": "+1-601-431-4424",
-        "tourism": "caravan_site",
-        "website": "https://www.leervpark.com/",
-        "osm_id": 1186108452,
-        "osm_type": "way",
-        "id": "osm:way:1186108452",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1186108452",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1186108452"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.0837202,
-          32.6090448
-        ]
-      },
-      "properties": {
-        "name": "Movietown RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 1187716215,
-        "osm_type": "way",
-        "id": "osm:way:1187716215",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1187716215",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1187716215"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.0776578,
-          32.5900177
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1187716825,
-        "osm_type": "way",
-        "id": "osm:way:1187716825",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1187716825",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1187716825"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -4823,7 +3372,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -4849,7 +3399,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -4876,7 +3427,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -4909,7 +3461,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -4936,7 +3489,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -4965,7 +3519,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -4991,7 +3546,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5017,7 +3573,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5049,7 +3606,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5082,7 +3640,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5110,7 +3669,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5146,7 +3706,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5180,7 +3741,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5216,7 +3778,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5249,7 +3812,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5285,44 +3849,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.1056549,
-          30.4864962
-        ]
-      },
-      "properties": {
-        "addr:city": "Gulfport",
-        "addr:housenumber": "14031",
-        "addr:postcode": "39503",
-        "addr:state": "MS",
-        "addr:street": "US 49",
-        "brand": "KOA",
-        "brand:wikidata": "Q16988635",
-        "internet_access": "wlan",
-        "name": "KOA Holiday",
-        "power_supply": "yes",
-        "tourism": "caravan_site",
-        "website": "https://koa.com/campgrounds/gulfport/",
-        "osm_id": 1366705124,
-        "osm_type": "way",
-        "id": "osm:way:1366705124",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1366705124",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1366705124"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -5348,33 +3876,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.1367693,
-          31.8718312
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1374856208,
-        "osm_type": "way",
-        "id": "osm:way:1374856208",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1374856208",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1374856208"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -5406,7 +3909,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5436,7 +3940,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5471,7 +3976,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5497,7 +4003,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5523,7 +4030,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5558,7 +4066,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5585,7 +4094,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5611,7 +4121,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5815,7 +4326,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1446006355"
           }
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5842,7 +4354,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5947,7 +4460,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1446015396"
           }
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -5974,7 +4488,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -6001,7 +4516,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -6051,7 +4567,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1446277579"
           }
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -6077,7 +4594,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -6103,7 +4621,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -6135,7 +4654,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -6167,7 +4687,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -6231,7 +4752,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1464189563"
           }
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -6263,7 +4785,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -6290,95 +4813,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8988319,
-          29.7626972
-        ]
-      },
-      "properties": {
-        "amenity": "parking",
-        "parking": "surface",
-        "surface": "concrete",
-        "tourism": "caravan_site",
-        "osm_id": 1470016867,
-        "osm_type": "way",
-        "id": "osm:way:1470016867",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1470016867",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1470016867"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.9297428,
-          29.8612404
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "name": "Pleasure Island RV Park",
-        "tourism": "camp_site",
-        "website": "https://www.pleasureislandtx.com/park_rv.html",
-        "osm_id": 1470362032,
-        "osm_type": "way",
-        "id": "osm:way:1470362032",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1470362032",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1470362032"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.9283162,
-          29.8699911
-        ]
-      },
-      "properties": {
-        "area": "yes",
-        "caravans": "yes",
-        "name": "Waterview RV Resorts",
-        "tourism": "camp_site",
-        "website": "https://www.pleasureislandtx.com/park_rv.html",
-        "osm_id": 1472547280,
-        "osm_type": "way",
-        "id": "osm:way:1472547280",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1472547280",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1472547280"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -6411,7 +4847,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -6440,33 +4877,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8929468,
-          29.7365862
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1485413167,
-        "osm_type": "way",
-        "id": "osm:way:1485413167",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1485413167",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1485413167"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -6500,7 +4912,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -6526,397 +4939,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.840049,
-          30.1069196
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524377772,
-        "osm_type": "way",
-        "id": "osm:way:1524377772",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524377772",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524377772"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8469381,
-          30.1214918
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524377779,
-        "osm_type": "way",
-        "id": "osm:way:1524377779",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524377779",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524377779"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8439575,
-          30.1029184
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524377781,
-        "osm_type": "way",
-        "id": "osm:way:1524377781",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524377781",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524377781"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8556146,
-          30.0453202
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524377790,
-        "osm_type": "way",
-        "id": "osm:way:1524377790",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524377790",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524377790"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8452934,
-          30.0362538
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524377791,
-        "osm_type": "way",
-        "id": "osm:way:1524377791",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524377791",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524377791"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8425926,
-          30.0288541
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524377793,
-        "osm_type": "way",
-        "id": "osm:way:1524377793",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524377793",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524377793"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8358637,
-          30.0315848
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524377794,
-        "osm_type": "way",
-        "id": "osm:way:1524377794",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524377794",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524377794"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8492657,
-          30.0195182
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524388982,
-        "osm_type": "way",
-        "id": "osm:way:1524388982",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524388982",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524388982"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8488214,
-          30.0207665
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524388983,
-        "osm_type": "way",
-        "id": "osm:way:1524388983",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524388983",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524388983"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8425882,
-          30.0132096
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524388984,
-        "osm_type": "way",
-        "id": "osm:way:1524388984",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524388984",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524388984"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8197193,
-          30.0811251
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524388988,
-        "osm_type": "way",
-        "id": "osm:way:1524388988",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524388988",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524388988"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8187347,
-          30.0860978
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524388990,
-        "osm_type": "way",
-        "id": "osm:way:1524388990",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524388990",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524388990"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8178851,
-          30.0937819
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524388991,
-        "osm_type": "way",
-        "id": "osm:way:1524388991",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524388991",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524388991"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.8193184,
-          30.0915633
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524388993,
-        "osm_type": "way",
-        "id": "osm:way:1524388993",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524388993",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524388993"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.9971746,
-          30.1419337
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1524388997,
-        "osm_type": "way",
-        "id": "osm:way:1524388997",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524388997",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1524388997"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -6949,91 +4973,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.996006,
-          31.1415397
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1534959723,
-        "osm_type": "way",
-        "id": "osm:way:1534959723",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1534959723",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1534959723"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.1435068,
-          30.7639235
-        ]
-      },
-      "properties": {
-        "name": "Mill Creek RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 1537301124,
-        "osm_type": "way",
-        "id": "osm:way:1537301124",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1537301124",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1537301124"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.3022945,
-          31.2428326
-        ]
-      },
-      "properties": {
-        "brand": "Love's",
-        "brand:wikidata": "Q1872496",
-        "capacity": "6",
-        "name": "Love's RV Hookup",
-        "tourism": "caravan_site",
-        "website": "https://www.loves.com/locations/ms/hattiesburg/loves-travel-stop-hattiesburg-565",
-        "osm_id": 1539749651,
-        "osm_type": "way",
-        "id": "osm:way:1539749651",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1539749651",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1539749651"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -7063,7 +5004,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -7094,67 +5036,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.1908497,
-          30.4192766
-        ]
-      },
-      "properties": {
-        "brand": "Love's",
-        "brand:wikidata": "Q1872496",
-        "name": "Love's RV Hookup",
-        "tourism": "caravan_site",
-        "website": "https://www.loves.com/locations/ms/gulfport/loves-travel-stop-gulfport-595",
-        "osm_id": 1539784095,
-        "osm_type": "way",
-        "id": "osm:way:1539784095",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1539784095",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1539784095"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.4867217,
-          31.1942657
-        ]
-      },
-      "properties": {
-        "brand": "Love's",
-        "brand:wikidata": "Q1872496",
-        "name": "Love's RV Stop",
-        "tourism": "caravan_site",
-        "website": "https://www.loves.com/locations/ms/mccomb/loves-travel-stop-mccomb-393",
-        "osm_id": 1539786389,
-        "osm_type": "way",
-        "id": "osm:way:1539786389",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1539786389",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1539786389"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -7181,7 +5064,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -7207,7 +5091,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -7233,7 +5118,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -7259,34 +5145,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.2963707,
-          31.1158369
-        ]
-      },
-      "properties": {
-        "name": "Black Creek RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 1570195915,
-        "osm_type": "way",
-        "id": "osm:way:1570195915",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1570195915",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1570195915"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -7313,7 +5173,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -7351,7 +5212,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -7379,7 +5241,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "LA"
       }
     },
     {
@@ -7407,71 +5270,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.2459671,
-          31.1455119
-        ]
-      },
-      "properties": {
-        "fee": "yes",
-        "name": "Paul B Johnson Camping",
-        "tourism": "camp_site",
-        "website": "https://www.mdwfp.com/parks-destinations/park/paul-b-johnson-state-park",
-        "osm_id": 1587677055,
-        "osm_type": "way",
-        "id": "osm:way:1587677055",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1587677055",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1587677055"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.1447247,
-          32.3288153
-        ]
-      },
-      "properties": {
-        "addr:city": "Jackson",
-        "addr:state": "MS",
-        "capacity": "36",
-        "charge": "22 USD",
-        "fee": "yes",
-        "name": "Lefleur's Bluff State Park",
-        "power_supply": "yes",
-        "reservation": "yes",
-        "shower": "yes",
-        "tourism": "camp_site",
-        "osm_id": 1587703031,
-        "osm_type": "way",
-        "id": "osm:way:1587703031",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1587703031",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:way:1587703031"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     },
     {
@@ -7505,66 +5305,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.1363733,
-          30.8758172
-        ]
-      },
-      "properties": {
-        "boundary": "camp_site",
-        "fee": "yes",
-        "name": "Flint Creek Water Park Campground",
-        "power_supply": "yes",
-        "tourism": "camp_site",
-        "type": "boundary",
-        "osm_id": 7681389,
-        "osm_type": "relation",
-        "id": "osm:relation:7681389",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/7681389",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:relation:7681389"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.0410025,
-          32.3878581
-        ]
-      },
-      "properties": {
-        "name": "Timberlake Campground",
-        "tourism": "camp_site",
-        "type": "multipolygon",
-        "osm_id": 16059530,
-        "osm_type": "relation",
-        "id": "osm:relation:16059530",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/16059530",
-        "source_retrieved_at": "2026-12-27T11:07:43Z",
-        "source_ids": [
-          "osm:relation:16059530"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "LA"
       }
     }
   ],
