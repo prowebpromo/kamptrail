@@ -123,13 +123,17 @@ class ServicesRecoveryTests(unittest.TestCase):
         def redirect(url):
             return services.FixedRedirect('VA').redirect_request(urllib.request.Request(URLS['VA']), None, 307, '', {}, url)
         self.assertEqual(redirect(base).full_url, base)
-        for query, named in (('?token=s3cret&t=1', 'parameters: t, token'), ('?s3cret', 'parameters: (unnamed)')):
+        for query, named in (('?token=s3cret&t=1', 'parameters: t, token'), ('?s3cret', 'parameters: (unnamed)'), ('?', 'parameters: (empty)'),
+                             ('?a\nb\x1b[31m=s3cret', 'parameters: a?b??31m'), ('?' + '&'.join(f'k{i:02}=s3cret' for i in range(50)), 'k07')):
             with self.assertRaises(services.StartupTransportFailure) as caught:
                 redirect(base + query)
             self.assertIn(named, str(caught.exception))
             self.assertNotIn('s3cret', str(caught.exception))
+            self.assertTrue(str(caught.exception).isprintable())
+            self.assertLess(len(str(caught.exception)), 500)
         # Anything but the requested file on the fixed host stays a permanent refusal, with or without a query.
-        for bad in (base.replace('virginia', 'utah'), base.replace('https:', 'http:'), base.replace('download.', 'other.')):
+        for bad in (base.replace('virginia', 'utah'), base.replace('https:', 'http:'), base.replace('download.', 'other.'),
+                    base.replace('https://', 'https://user@'), base.replace('.de/', '.de:8443/'), base.replace('/virginia/', '\\virginia/'), base + '%3Ft=1'):
             for url in (bad, bad + '?t=1', base + '?t=1#x'):
                 with self.assertRaises(ValueError):
                     redirect(url)

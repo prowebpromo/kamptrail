@@ -18,7 +18,6 @@ from pathlib import Path
 import tempfile
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from collections import Counter
 from services_regions import URLS, validate_resolved_url
@@ -83,14 +82,14 @@ def refuse_query_redirect(region, url):
     On December 27, 2026 one such answer for Virginia ended the whole national refresh. What the query means is
     not known, so log its parameter names (never their values) and leave the state to the bounded recovery rounds.
     """
-    parts = urllib.parse.urlsplit(url)
-    if not parts.query or parts.fragment:
+    base, mark, query = url.partition('?')
+    if not mark or '#' in url:
         return
     try:
-        validate_resolved_url(region, url.partition('?')[0])
+        validate_resolved_url(region, base)  # Exact text match: no userinfo, port, encoding or backslash passes.
     except ValueError:
         return  # A wrong address stays a permanent refusal.
-    names = sorted({re.sub(r'[^A-Za-z0-9_.-]', '?', part.partition('=')[0])[:40] if '=' in part else '(unnamed)' for part in parts.query.split('&')})[:8]
+    names = sorted({re.sub(r'[^A-Za-z0-9_.-]', '?', part.partition('=')[0])[:40] if '=' in part else '(unnamed)' for part in query.split('&')})[:8] if query else ['(empty)']
     raise StartupTransportFailure(f'PBF redirect added a query string to the {region} extract, not followed; parameters: {", ".join(names)}')
 
 
