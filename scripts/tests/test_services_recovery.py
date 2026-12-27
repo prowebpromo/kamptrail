@@ -138,6 +138,67 @@ class ServicesRecoveryTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     redirect(url)
 
+    def through_urllib(self, location, code=307, region='VA'):
+        """The real opener and redirect handling with only the network replaced. Returns every address requested."""
+        import email.message
+        import io
+        import time
+        import urllib.request
+        import urllib.response
+        from services_regions import URLS
+        asked = []
+        def answer(handler, request):
+            asked.append(request.full_url)
+            headers = email.message.Message()
+            first = len(asked) == 1
+            if first and location is not None:
+                headers['Location'] = location
+            response = urllib.response.addinfourl(io.BytesIO(b'' if first else b'pbf'), headers, request.full_url, code if first else 200)
+            response.msg = 'canned'
+            return response
+        error = None
+        with patch.object(urllib.request.HTTPSHandler, 'https_open', answer), patch.object(urllib.request.HTTPHandler, 'http_open', answer), \
+             patch('import_services.time.sleep', side_effect=AssertionError('no retry inside one run')):
+            try:
+                services._open_download(urllib.request.Request(URLS[region]), region, time.monotonic() + 60).close()
+            except Exception as exc:  # Every type is asserted by the caller.
+                error = exc
+        return asked, error
+
+    def test_redirects_are_judged_as_sent_before_urllib_cleans_them(self):
+        from services_regions import URLS
+        start = URLS['VA']
+        base = 'https://download.geofabrik.de/north-america/us/virginia/virginia-latest.osm.pbf'
+        dated = base.replace('latest', '261225')
+        path = base.removeprefix('https://download.geofabrik.de')
+        for code in (301, 302, 303, 307, 308):
+            for sent, want in ((base, base), (dated, dated), (path, base), ('//download.geofabrik.de' + path, base), ('virginia/virginia-latest.osm.pbf', base)):
+                with self.subTest(code=code, followed=sent):
+                    self.assertEqual(self.through_urllib(sent, code), ([start, want], None))
+            for sent, named in ((base + '?', '(empty)'), (path + '?', '(empty)'), (base + '?token=s3cret', 'token'), (base + '?s3cret', '(unnamed)'), (dated + '?t=s3cret', 't')):
+                with self.subTest(code=code, deferred=sent):
+                    asked, error = self.through_urllib(sent, code)
+                    self.assertEqual(asked, [start], 'the redirect is never requested')
+                    self.assertIs(type(error), services.StartupTransportFailure)
+                    self.assertTrue(str(error).endswith('parameters: ' + named), error)
+                    self.assertNotIn('s3cret', str(error))
+            for sent in (base + '?t=1#', base + '?#', base + '#', base + '#s3cret', base + '?t=1#s3cret', base + ';', base + ';?', base + '\t', ' ' + base, base + '%3F',
+                         base.replace('/virginia/', '/vir\tginia/'), base.replace('/us/', '/us/utah/../'), base.replace('virginia', 'utah'), base.replace('virginia', 'utah') + '?',
+                         base.replace('https:', 'http:'), base.replace('https:', 'http:') + '?', base.replace('download.', 'other.') + '?t=1', base.replace('https://', 'https://user@'),
+                         base.replace('.de/', '.de:443/'), base.replace('/virginia/', '\\virginia/'), base + '\xe9', 'file:///etc/passwd', ''):
+                with self.subTest(code=code, refused=sent):
+                    asked, error = self.through_urllib(sent, code)
+                    self.assertEqual(asked, [start], 'the redirect is never requested')
+                    self.assertIs(type(error), ValueError)
+                    self.assertNotIn('s3cret', str(error))
+                    self.assertTrue(str(error).isprintable())
+
+    def test_a_redirect_without_an_address_stays_an_http_error(self):
+        import urllib.error
+        asked, error = self.through_urllib(None)
+        self.assertEqual(len(asked), 1)
+        self.assertIsInstance(error, urllib.error.HTTPError)
+
     def test_importer_exit_75_produces_bound_retryable_receipt_and_retains_baseline(self):
         checkout = self.root / 'checkout'
         accepted = checkout / 'data/sources/services/UT.json'
