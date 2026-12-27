@@ -1,751 +1,751 @@
-id,name,operator,scout_tag,access_tag,state_file,label,basis
-osm:way:994982646,4-H Camp Palmer,,,,OH,retreat,name
-osm:relation:11533026,Arrowhead Bible Camp,,,,WI,retreat,name
-osm:relation:8558354,Asbury Hills Camp and Retreat Center,,,,SC,retreat,name
-osm:way:542694376,Association Retreat Center,,,,WI,retreat,name
-osm:way:42061945,Babtist Camp and Conference Center,,,,NJ,retreat,name
-osm:way:699146405,Bethany Bible Camp,,,,MN,retreat,name
-osm:way:1078670605,Bethel Bible Camp,,,,SD,retreat,name
-osm:way:715828379,Blackberry Creek Camp & Conference Center,,,,IL,retreat,name
-osm:node:9987528633,Bond Christian Service Camp,,,,IL,retreat,name
-osm:way:632326394,Butcher Bend 4-H Camp,,,,WV,retreat,name
-osm:way:319667144,Camp Anderson Christian Retreat,,,,FL,retreat,name
-osm:way:549415862,Camp Chi and Perlstein Retreat Center,,,,WI,retreat,name
-osm:way:1198812904,Camp J.O.Y. Bible Camp,,,,OK,retreat,name
-osm:node:5616120623,Camp Jones Gulch YMCA,,,,CA,retreat,name
-osm:node:4677482818,Camp Lebanon Retreat Center,,,,OH,retreat,name
-osm:way:1290993982,Camp Oakes (YMCA),,,,CA,retreat,name
-osm:way:43442293,Camp Ouleout (Ymca),,,,CT,retreat,name
-osm:node:7619749076,Camp Sonrise Mountain Christian Retreat Center,,,,MD,retreat,name
-osm:node:7765801332,Camp Speers YMCA,,,,PA,retreat,name
-osm:node:7549261363,Capital Camps & Retreat Center,,,,PA,retreat,name
-osm:way:795035223,Church of Christ Youth Camp,,,,VA,retreat,name
-osm:way:1495585713,Cortland Bible Club Camp,,,,NY,retreat,name
-osm:node:3448695510,Cove Valley Christian Youth Camp,,,,PA,retreat,name
-osm:node:14022201002,Covenant Point Bible Camp,,,,MI,retreat,name
-osm:relation:10571810,Crescent Lake Bible Camp,,,,WI,retreat,name
-osm:node:10702851794,CrossRoads Camp & Conference Center,,,,VA,retreat,name
-osm:relation:9627634,Crossways Lutheran Camping Ministries,,,,WI,retreat,name
-osm:node:5272807615,Crystal Springs Baptist Camp,,,,ND,retreat,name
-osm:way:512590710,Cypress Methodist Campground,,,,SC,retreat,name
-osm:way:1294803499,Des Plaines Methodist Camp Ground,,,,IL,retreat,name
-osm:way:708388032,Dickson Valley Camp & Retreat Center,,,,IL,retreat,name
-osm:way:1092594176,Don Lee Camp & Retreat Center,,,,NC,retreat,name
-osm:way:1090397579,Durley Camp and retreat center,,,,IL,retreat,name
-osm:node:10198784302,Eagle Eyrie Baptist Conference Center,,,,VA,retreat,name
-osm:node:2519016647,Eagle River Methodist Camp,,,,AK,retreat,name
-osm:way:899033497,East Iowa Bible Camp,,,,IA,retreat,name
-osm:relation:10484529,Edwards YMCA Camp and Retreat Center,,,,WI,retreat,name
-osm:way:416807315,Erie County 4H Camp,,,,OH,retreat,name
-osm:way:1580890363,Featherstone Canyon Christian Camp,,,,CA,retreat,name
-osm:node:11826595206,First Lutheran Church Camp,,,,TN,retreat,name
-osm:relation:10153085,Forest Springs Camp & Conference Center,,,,WI,retreat,name
-osm:way:730788443,Galilee Bible Camp,,,,MN,retreat,name
-osm:node:13825880901,God's Mountain Bible Camp,,,customers,MO,retreat,name
-osm:node:11946003370,Green Wood Hills Bible Camp,,,,PA,retreat,name
-osm:relation:11243031,Harford County 4-H,,,,MD,retreat,name
-osm:way:1409313888,Hargis Christian Camp,,,,AL,retreat,name
-osm:node:368989657,Haycock Camping Ministries,,,,PA,retreat,name
-osm:node:8515697441,Hickory Cove Bible Camp,,,,NC,retreat,name
-osm:way:1539862501,Hume SoCal Church Camp,,,customers,CA,retreat,name
-osm:node:806989751,Ironwood Christian Camp,,,,CA,retreat,name
-osm:way:185846001,Kenbrook Bible Camp,,,,PA,retreat,name
-osm:node:8260367050,Krislund Camp and Conference Center,,,,PA,retreat,name
-osm:way:1531059173,Lake Doniphan Conference and Retreat Center,,,,MO,retreat,name
-osm:way:43436059,Lakewood Ymca (Camp Tepee),,,,CT,retreat,name
-osm:node:3609111189,Lamoka Baptist Camp,,,,NY,retreat,name
-osm:way:541789409,Lariat Creek Christian Camp,,,,OK,retreat,name
-osm:node:12647619212,Latham Springs Camp & Retreat,,,,TX,retreat,name
-osm:way:1518801752,Lebanon Methodist Campground,,,,GA,retreat,name
-osm:way:41776731,Lindley G. Cook 4-H Camp,,,,NJ,retreat,name
-osm:node:2485996338,Loucon Camping and Retreat Center,,,,KY,retreat,name
-osm:node:5804674354,Luther Crest Bible Camp,,,,MN,retreat,name
-osm:relation:9512233,Luther Park Bible Camp,,,,WI,retreat,name
-osm:relation:9512182,Luther Park Camping and Retreat Center,,,,WI,retreat,name
-osm:way:488384253,Lutherwood Camp and Retreat Center,,,,WA,retreat,name
-osm:way:896059810,Manton Christian Camp,,,,MI,retreat,name
-osm:node:8851891026,Maranatha Bible Camp,,,,NE,retreat,name
-osm:node:14246885466,Mazama Bible Camp,,,,WA,retreat,name
-osm:node:11824848382,Merriwood Christian Camp,,,,NC,retreat,name
-osm:way:1079886834,Michiana Christian Camp,,,,MI,retreat,name
-osm:way:889753810,Midnight Sun Bible Camp,,,,AK,retreat,name
-osm:way:1370011410,Milford Park Bible Camp,,,,PA,retreat,name
-osm:way:95657688,Mill Creek Falls Retreat Center,,,,PA,retreat,name
-osm:way:1087399823,Mount Carmel Church Camp,,,,SC,retreat,name
-osm:way:1416389925,Mountain View Bible Camp,,,unknown,PA,retreat,name
-osm:node:11265544715,"Mountain View Bible Camp for Children, Inc.",,,,MD,retreat,name
-osm:way:312711710,Nevada 4-H Camp,,,,NV,retreat,name
-osm:way:730812941,New Life Bible Camp,,,,MN,retreat,name
-osm:way:265875927,Northland Camp & Conference Center,"Northland International, Inc",,,WI,retreat,name
-osm:way:1028832146,Ocean Park Camp & Retreat Center,,,,WA,retreat,name
-osm:way:469766972,Oceanwood Camp and Conference Center,TABCOM,,,ME,retreat,name
-osm:way:1186361115,Paisano Baptist Encampment,,,,TX,retreat,name
-osm:way:1136551683,Park Springs Christian Camp & Retreat Center,,,,NC,retreat,name
-osm:way:466754180,Pentecostal Church Campground,,,,ME,retreat,name
-osm:node:8169513986,Phantom Ranch Bible Camp,,,,WI,retreat,name
-osm:node:4844994681,Pine Springs Ranch - Christian Camp & Conference Center,,,,CA,retreat,name
-osm:way:1095690569,Plains Baptist Camp & Retreat Center,,,,TX,retreat,name
-osm:node:7660116133,Pleasant Valley Bible Camp,,,,MI,retreat,name
-osm:way:874962268,Point Roberts Bible Camp,,,,WA,retreat,name
-osm:way:511112407,Prairie Bible Camp,,,,ND,retreat,name
-osm:node:10047730337,Riverbend Retreat Center,Riverbend Retreat,,,TX,retreat,name
-osm:way:1295540888,Roaring Springs Camp & Retreat Center,,,,TX,retreat,name
-osm:way:276639547,Salvation Army Star Lake Camp,,,,NJ,retreat,name
-osm:way:1538499722,Samish Island Campground & Retreat Center,Community of Christ,,,WA,retreat,name
-osm:way:1382598684,Sand Hill Bible Camp,,,customers,MN,retreat,name
-osm:node:2939893067,Sherman Lake YMCA,,,,MI,retreat,name
-osm:node:2155650277,Sky Lake Camp and Retreat Center,,,,NY,retreat,name
-osm:relation:10856293,Sky Lodge Christian Camp,,,,WI,retreat,name
-osm:node:12724283363,Southern Pines Baptist Camp,,,,AZ,retreat,name
-osm:way:627594148,Summit Grove Camp & Retreat Center,,,,PA,retreat,name
-osm:relation:20590162,Tejas Camp and Retreat,,,,TX,retreat,name
-osm:node:2917986976,Upper Peninsula Bible Camp,,,,MI,retreat,name
-osm:node:7161381432,Verdugo Pines Bible Camp,,,,CA,retreat,name
-osm:way:829781783,WV Nazarene Camp,,,,WV,retreat,name
-osm:node:12113194418,Wesley Area Little Grassy United Methodist Camp,,,,IL,retreat,name
-osm:way:1262292642,White Mills Christian Camp,,,,KY,retreat,name
-osm:way:1482773623,Whited Bible Camp,,,,ME,retreat,name
-osm:way:539139609,Whitehall Camp and Conference Center,,,,PA,retreat,name
-osm:node:4401721762,Whitlash 4-H Campground,,,,MT,retreat,name
-osm:way:904149419,William R. Starr Camp and Conference Center,,,,MI,retreat,name
-osm:way:887050411,Willowbrook Bible Camp,,,,IA,retreat,name
-osm:way:952493658,Windham County 4H Camp,,,,CT,retreat,name
-osm:way:821718000,Wisconsin Christian Youth Camp,,,,WI,retreat,name
-osm:node:6641268910,YMCA Camp,,,,MA,retreat,name
-osm:way:1240510004,YMCA Camp Cory,,,customers,NY,retreat,name
-osm:relation:10442051,YMCA Camp Glacier Hollow,,,,WI,retreat,name
-osm:way:1134389165,YMCA Camp Hanes,,,,NC,retreat,name
-osm:way:43441037,YMCA Camp Ingersoll,,,,CT,retreat,name
-osm:way:549440850,YMCA Camp Jackson,,,,CO,retreat,name
-osm:way:538587680,YMCA Camp MacLean,,,,WI,retreat,name
-osm:way:795646952,YMCA Camp Mountain Laurel,,,,CT,retreat,name
-osm:way:405867548,YMCA Camp Saint Croix,,,,WI,retreat,name
-osm:relation:14552967,YMCA Camp Sea Gull,,,,NC,retreat,name
-osm:way:1316150786,YMCA Camp Seafarer,,,,NC,retreat,name
-osm:way:1296975893,YMCA Camp Tycony,,,,IN,retreat,name
-osm:way:1388152810,YMCA of the Pines,,,,NJ,retreat,name
-osm:way:330880735,YMCA of the Rockies,,,,CO,retreat,name
-osm:node:5648654631,YWCA Camp Sloggett,,,,HI,retreat,name
-osm:way:1554802833,Yellow Creek Baptist Youth Camp,,,,AL,retreat,name
-osm:node:9362996553,Yellowstone Bible Camp,,,,MT,retreat,name
-osm:way:43439641,Ymca Camp Slone (Indian Mountain Road),,,,CT,retreat,name
-osm:node:3524689367,All Saints Camp & Conference Center,"Episcopal Diocese of Dallas, Texas",,,TX,retreat,operator
-osm:way:827240132,Alpine Camp,Victory Bible Camps,,,AK,retreat,operator
-osm:way:263299361,Anderson Cabins & Camping,Green Lake Conference Center,,,WI,retreat,operator
-osm:node:8063398513,Antiochian Village Camp,Antiochian Orthodox Christian Archdiocese of North America,,,PA,retreat,operator
-osm:relation:19186722,Army Lake Camp,Salvation Army,,,WI,retreat,operator
-osm:way:428245631,Aspen Meadows Camp,LDS Church,,,UT,retreat,operator
-osm:way:428249106,Aspen View Camp,LDS Church,,,UT,retreat,operator
-osm:way:1218586280,Athens YMCA Camp,YMCA,,,GA,retreat,operator
-osm:way:428251630,Beaver Ridge East Camp,LDS Church,,,UT,retreat,operator
-osm:way:428251629,Beaver Ridge West Camp,LDS Church,,,UT,retreat,operator
-osm:way:759707230,Birchwood Camp,Alaska United Methodist Conference,,,AK,retreat,operator
-osm:way:428263051,Blue Mountain - Blanding Camp,LDS Church,,,UT,retreat,operator
-osm:way:428263052,Blue Mountain - Monticello Camp,LDS Church,,,UT,retreat,operator
-osm:way:428249423,Brighton Meadows Camp,LDS Church,,,UT,retreat,operator
-osm:way:556876076,Broom Tree Youth and Family Camp,Broom Tree Retreat Ministries,,,SD,retreat,operator
-osm:way:1291885991,CYO Camp,Catholic Youth Organization,,,MI,retreat,operator
-osm:way:428256299,Camp Aerie,LDS Church,,,UT,retreat,operator
-osm:node:7638166396,Camp Akita,First Community Church of Columbus,,,OH,retreat,operator
-osm:node:4666258151,Camp Asbury,East Ohio Conference of the United Methodist Church,,,OH,retreat,operator
-osm:way:259086989,Camp Barakel,Central Michigan Christian Camp Association,,,MI,retreat,operator
-osm:way:1508341271,Camp CONNRI,The Salvation Army,,,CT,retreat,operator
-osm:way:196972190,Camp Chingachgook,YMCA,,,NY,retreat,operator
-osm:way:1412945262,Camp Cumorah,LDS Church,,,UT,retreat,operator
-osm:way:977453756,Camp Don Bosco,Catholic Youth Organization,,,WA,retreat,operator
-osm:way:1209181513,Camp Emmaus,Pathways Bible Camps,,customers,MN,retreat,operator
-osm:way:428249230,Camp Everett,LDS Church,,,UT,retreat,operator
-osm:way:643019067,Camp Flaming Arrow,YMCA,,,TX,retreat,operator
-osm:way:1314407535,Camp Fuller - By The Sea,YMCA,,,RI,retreat,operator
-osm:way:271032012,Camp Grow,Green Lake Conference Center,,,WI,retreat,operator
-osm:way:473696649,Camp Harrison at Herring Ridge,YMCA,,,NC,retreat,operator
-osm:way:366249652,Camp Howard,Catholic Youth Organization,,,OR,retreat,operator
-osm:way:1391351825,Camp Huckins,Carroll County YMCA,,,NH,retreat,operator
-osm:relation:18364374,Camp Jewell,YMCA of Metrpolitan Hartford,,,CT,retreat,operator
-osm:way:1427164889,Camp Keller,YMCA,,,WA,retreat,operator
-osm:way:1413133089,Camp Li-Wa,Victory Ministries of Alaska,,,AK,retreat,operator
-osm:node:5716145821,Camp Liahona Redwoods,Church of Jesus Christ of Latter-Day Saints,,,CA,retreat,operator
-osm:way:349199101,Camp Linn Haven,Lutheran Church-Missouri Synod,,,NC,retreat,operator
-osm:node:356591526,Camp Lowman,Virginia Church of God of Prophecy,,,VA,retreat,operator
-osm:relation:11533212,Camp Manitou,YMCA of the Chippewa Valley,,,WI,retreat,operator
-osm:relation:18003541,Camp Menogyn,YMCA of the North,,customers,MN,retreat,operator
-osm:relation:12426764,Camp Pepin,Red Wing Family YMCA,,,WI,retreat,operator
-osm:relation:17422295,Camp Shiawassee,YMCA,,,MI,retreat,operator
-osm:relation:8731125,Camp Sturtevant,Woodson YMCA,,,WI,retreat,operator
-osm:way:530467339,Camp Surf,YMCA,,unknown,CA,retreat,operator
-osm:node:8516246208,Camp Villa Marie,catholic diocese,,,GA,retreat,operator
-osm:relation:18483370,Camp Wakeshma,YMCA,,,MI,retreat,operator
-osm:way:621261625,Camp Wanica,Corsicana YMCA,,,TX,retreat,operator
-osm:way:699919450,Camp Warren,General Assembly Church of God,,,IL,retreat,operator
-osm:node:5308439438,Camp Watchaug (Westerly YMCA),Westerly (Ocean Community) YMCA,,,RI,retreat,operator
-osm:way:266719329,Camp Wesley,West Ohio Conference of the United Methodist Church,,,OH,retreat,operator
-osm:node:13900125625,Camp West Mar,YMCA,,,MD,retreat,operator
-osm:way:1025033388,Camp Wightman,American Baptist Churches of Connecticut,,,CT,retreat,operator
-osm:way:1236834919,Camp Wingmann,Episcopal Diocese of Central Florida,,,FL,retreat,operator
-osm:relation:12696786,Camp Wright,Episcopal Church,,,MD,retreat,operator
-osm:way:428303111,Camp Zarahemla,LDS Church,,,UT,retreat,operator
-osm:way:263299355,Cedar Grove Circle,Green Lake Conference Center,,,WI,retreat,operator
-osm:way:350188133,Christ's Forty Acres,Kiamichi Mountains Christian Mission,,,OK,retreat,operator
-osm:relation:20703543,Connection Point,Church of God in Ohio,,permit,OH,retreat,operator
-osm:node:2934996704,Covenant Hills Campground,East Michigan Free Methodist Church,,,MI,retreat,operator
-osm:way:1089799978,Darby Camp,The Church of Jesus Christ of Latter-day Saints,,,WY,retreat,operator
-osm:relation:12760376,Des Moines YMCA Camp,YMCA of Greater Des Moines,,,IA,retreat,operator
-osm:node:6848806254,Double Triangle Ranch,"Putting God First Ministries, Inc.",,,SC,retreat,operator
-osm:node:6896747788,Eagle's Nest,YMCA Camp Miller,,customers,MN,retreat,operator
-osm:way:749915101,Earl Trent Assembly,Colbert-Lauderdale Baptist Association,,,AL,retreat,operator
-osm:node:4041231141,Emmanuel Christian Campgrounds,Tri-County Baptist,,,NY,retreat,operator
-osm:relation:16864104,Fairview Lake YMCA Camp,YMCA of the Oranges,,,NJ,retreat,operator
-osm:way:1240589267,Forest Lake Camp & Conference Center,Iowa Baptist Convention,,,IA,retreat,operator
-osm:way:428249233,Friendship Meadows Camp,LDS Church,,,UT,retreat,operator
-osm:node:9080496147,Hoursemaster Village,YMCA of Greatter Seattle,,permit,WA,retreat,operator
-osm:way:853527603,Inspiration Point at Spitzer Lake,Lutheran Brethren Bible Camp,,customers,MN,retreat,operator
-osm:relation:11696948,Inspiration Point at Twin Oaks,Lutheran Brethren Bible Camp,,customers,MN,retreat,operator
-osm:way:428271124,JR Properties Camp,LDS Church,,,UT,retreat,operator
-osm:way:652962124,Lakeshore Camp & Retreat Center,Tennessee-Western Kentucky Conference of The United Methodist Church,,,TN,retreat,operator
-osm:way:855623945,Legendary Lodge,Diocese of Helena,,,MT,retreat,operator
-osm:relation:21158906,Little Thunder Camp,LDS Church,,,UT,retreat,operator
-osm:way:1188525516,Lost Valley Bible Camp and Retreat Center,"Assemblies of God, Michigan District",,,MI,retreat,operator
-osm:way:685558315,Luther Woods,Luther Park Bible Camp,,,WI,retreat,operator
-osm:way:428273947,Lyman Lake Camp,LDS Church,,,UT,retreat,operator
-osm:way:1062557567,Manidokan Camp and Retreat Center,Baltimore-Washington Conference of The United Methodist Church,,,MD,retreat,operator
-osm:way:263299360,Meadowview Village,Green Lake Conference Center,,,WI,retreat,operator
-osm:way:428256300,Millcreek Pines Camp,LDS Church,,,UT,retreat,operator
-osm:relation:11696745,Moon Beach,United Church Camps,,,WI,retreat,operator
-osm:way:1324402278,Mount Morris Camp and Retreat Center,Moravian Church,,customers,WI,retreat,operator
-osm:way:1191312384,North Central 4-H Camp,4-H,,,KY,retreat,operator
-osm:way:428247931,Oakcrest Camp,LDS Church,,,UT,retreat,operator
-osm:relation:11048923,Ox Lake Bible Camp,Lake Wapogasset Lutheran Bible Camp,,,WI,retreat,operator
-osm:way:428292858,Petersen Park Camp,LDS Church,,,UT,retreat,operator
-osm:way:326178692,Pine Meadow,Green Lake Conference Center,,,WI,retreat,operator
-osm:way:428293042,Piuta Camp,LDS Church,,,UT,retreat,operator
-osm:way:1008955995,Quinipet Camp & Retreat Center,New York Conference of the United Methodist Church,,,NY,retreat,operator
-osm:way:1319176810,Ranch Camp,Victory Bible Camp,,,AK,retreat,operator
-osm:way:1412886462,Rustic Camp,LDS Church,,,UT,retreat,operator
-osm:way:492679483,Sacramento Camp and Conference Center,The United Methodist Church,,,NM,retreat,operator
-osm:way:475866366,Saint Paul Campground,Saint Paul African Methodist Episcopal Zion Church,,,SC,retreat,operator
-osm:way:263299359,Shady Oak Circle,Green Lake Conference Center,,,WI,retreat,operator
-osm:node:11409998191,Shingle Hollow Congregational Holiness Camp Ground,Shingle Hollow Congregational Holiness Church,,,NC,retreat,operator
-osm:way:428293931,Snydermill Recreation Camp,Church of Jesus Christ of Latter-day Saints,,,UT,retreat,operator
-osm:way:518083907,Soldiers' Ridge,Towson Presbyterian Church,,,MD,retreat,operator
-osm:way:150788633,Somerset Beach Campground,Southern Michigan Conference of the Free Methodist Church of North America,,,MI,retreat,operator
-osm:node:11228360787,The Pines,United Christian Youth Camp,,,AZ,retreat,operator
-osm:node:11228360788,The Summit,United Christian Youth Camp,,,AZ,retreat,operator
-osm:way:428294266,Timberlane Camp,LDS Church,,,UT,retreat,operator
-osm:way:263299354,Tower View Circle,Green Lake Conference Center,,,WI,retreat,operator
-osm:node:4846660246,Upper RV,Sacramento Camp and Conference Center,,,NM,retreat,operator
-osm:way:827240201,Venture Camp,Victory Bible Camps,,,AK,retreat,operator
-osm:relation:11048977,Wapo Bible Camp,Lake Wapogasset Bible Camp,,,WI,retreat,operator
-osm:relation:17808482,Weber River Recreation Camp,LDS Church,,,UT,retreat,operator
-osm:way:1478692105,West Piney Recreation Camp,The Church of Jesus Christ of Latter-Day Saints,,customers,ID,retreat,operator
-osm:way:1233287271,White Lake Covenanter Camp,Reformed Presbyterian Church of North America,,,NY,retreat,operator
-osm:way:430424880,Woodland Camp,LDS Church,,,UT,retreat,operator
-osm:node:88476020,YMCA Camo Shady Brook,YMCA,,,CO,retreat,operator
-osm:relation:10831070,YMCA Camp Alexander,South Wood County YMCA,,,WI,retreat,operator
-osm:node:1720932265,YMCA Camp DuNord,YMCA,,customers,MN,retreat,operator
-osm:node:6648871875,YMCA Camp Edwards,YMCA,,,CA,retreat,operator
-osm:way:897246121,YMCA Camp Fitch,YMCA,,,PA,retreat,operator
-osm:relation:20703475,YMCA Camp Kern,YMCA of Greater Dayton,no,,OH,retreat,operator
-osm:relation:11488553,YMCA Camp Minikani,YMCA of Metropolitian Milwaukee,,,WI,retreat,operator
-osm:node:356684460,YMCA Camp Roger,YMCA,,,UT,retreat,operator
-osm:way:876870430,YMCA Camp Sherwin,YMCA,,,PA,retreat,operator
-osm:way:43442411,YMCA Camp Sloper,YMCA Camp Sloper,,,CT,retreat,operator
-osm:relation:12953644,YMCA Camp Woodstock,YMCA of Greater Hartford,,,CT,retreat,operator
-osm:relation:10989983,YMCA Camp at Lake Nebagamon,Superior Douglas County Family YMCA,,,WI,retreat,operator
-osm:way:428303488,Zions Peak Camp,LDS Church,,,UT,retreat,operator
-osm:way:1536966659,B52 Scout Camping Area,USAFA,,permit,CO,scout,name
-osm:node:11967646166,BSA Camp,,,,FL,scout,name
-osm:node:7323150632,BSA Camp Hart,,,,PA,scout,name
-osm:node:8441138817,Baca Ranch Scout Camporee,,,,NM,scout,name
-osm:relation:10111220,Bear Paw Scout Camp,,,,WI,scout,name
-osm:way:1559017114,Bovay Scout Ranch,,,customers,TX,scout,name
-osm:node:4169935879,Boy Scout Camp,,,,CT,scout,name
-osm:node:3633643368,Boy Scout Camp,,,,OR,scout,name
-osm:node:3199380918,Boy Scout Camp,,,,WI,scout,name
-osm:way:398822039,Boy Scout Camp Area,,,,CA,scout,name
-osm:way:902011138,Boy Scout Camp Davy Crockett,,,,TN,scout,name
-osm:node:10271695655,Boy Scout Camping Area,,,,PA,scout,name
-osm:way:760859838,Boy Scout camp,,,,CT,scout,name
-osm:node:3987139338,Boy Scout's of America,,,,NH,scout,name
-osm:relation:21427879,Boy Scouts Camp Wah-Tut-Ca,,,,NH,scout,name
-osm:node:4814532965,Boy Scouts of America: Camp Fletcher,,,,WI,scout,name
-osm:way:1017011636,Camp Arrowhead Boy Scout Camp,,,,TX,scout,name
-osm:node:1162285036,Camp Conewago - Boy Scouts of America,,,,PA,scout,name
-osm:node:10312479863,Camp Cooper (BSA Cascade Pacific Council),Cascade Pacific Council,,,OR,scout,name
-osm:node:4498380391,"Camp Daniel Boone, BSA",,,,NC,scout,name
-osm:way:1292772979,Camp Dellwood Girl Scouts Camp,,,,IN,scout,name
-osm:node:10838995064,Camp Kern BSA,,,,CA,scout,name
-osm:node:3295730864,Camp Lakota - A Boyscouts of America Camp,,,,IL,scout,name
-osm:node:9499199654,Camp Seph Mack - Boy Scouts of America,,,,PA,scout,name
-osm:node:9750277455,Camp Trask BSA,,,,CA,scout,name
-osm:way:467545082,Capik Scout Camp,,,,NJ,scout,name
-osm:way:614491979,Elk Lick Scout Reserve,,,,PA,scout,name
-osm:relation:12201883,Fred C. Andersen Scout Camp,,,,WI,scout,name
-osm:way:43398010,Girl Scout Camp,,,,CT,scout,name
-osm:way:43437899,Girl Scout Camp,,,,CT,scout,name
-osm:way:39680065,Girl Scout Camp,,,,NJ,scout,name
-osm:node:4570918456,Girl Scout Camp,,,,VA,scout,name
-osm:node:6923864845,Gorham Scout Ranch,,,,NM,scout,name
-osm:node:1853335184,Guss Blass Scout Reservation,,,,AR,scout,name
-osm:relation:10736980,Hoard and Curtis Scout Camp,,,,WI,scout,name
-osm:way:1302892894,K-M Scout Ranch,,,,MT,scout,name
-osm:way:1243056305,Lakeside Boy Scouts Cabins,,,,OH,scout,name
-osm:way:43436682,Laurel Trails Council Girl Scouts (Camp Seeley),,,,CT,scout,name
-osm:way:476790419,Lone Tree Scout Reservation,,,,NH,scout,name
-osm:way:43440247,Long Rivers Council (Boy Scouts Of America),,,,CT,scout,name
-osm:way:1286604023,Lost Pines Scout Reservation,,,,TX,scout,name
-osm:relation:13899697,Mataguay Scout Ranch,San Diego Imperial Council,,,CA,scout,name
-osm:way:1562217621,McNair Cub Scout Adventure Camp,,,,TX,scout,name
-osm:node:2140964052,"Narragansett Council, Boy Scouts of America, Cub World",,,,RI,scout,name
-osm:way:43439597,Nw Ctgirl Scout Council (Camp Maria Pratt),,,,CT,scout,name
-osm:way:43440632,Nw Ctgirl Scout Council (Camp Maria Pratt),,,,CT,scout,name
-osm:node:4381675689,Oso Lake Scout Camp,,,,CA,scout,name
-osm:way:30756784,Pine Hill Reservation — BSA,,,,NJ,scout,name
-osm:way:816349555,Robert Woodruff Scout Reservation,,,,GA,scout,name
-osm:node:12661046327,Scout Area,,,,MO,scout,name
-osm:way:1421448965,Scout Area,,,,MO,scout,name
-osm:node:9771058682,Scout Camp (Primitive),,,,TN,scout,name
-osm:way:1222325196,Scout Camp Area,,,,FL,scout,name
-osm:way:1567794167,Scout Camp Area,,,,WV,scout,name
-osm:way:422113492,Scout Camp G2,,,,WA,scout,name
-osm:node:2608601939,Scout Campsite #1,,,,KS,scout,name
-osm:way:1327963491,Scout and Youth Campground,,,,KS,scout,name
-osm:way:454772919,Seven Mountains Scout Camp,Juniata Valley Council,,,PA,scout,name
-osm:node:12569143121,Seven Ranges Scout Reservation,Buckeye Council,,permit,OH,scout,name
-osm:way:850291141,Singing Hills Girlscout Camp,,,,AK,scout,name
-osm:way:43436497,Southwestern Ct. Girl Scouts Council-Camp Topside,,,,CT,scout,name
-osm:way:1394966185,T.L. Storer Scout Reservation,,,,NH,scout,name
-osm:way:1214498714,Tesomas Scout Camp,Samoset Camping,,,WI,scout,name
-osm:node:5700329421,Toby Tubby BSA Camp,,,,MS,scout,name
-osm:node:9795044730,Treasure Mountain Scout Camp,LDS Church,,,WY,scout,name
-osm:node:4424414179,Two Sentinels Girl Scout Camp,,,,CA,scout,name
-osm:way:616703973,Von Oven Scout Reservation,,,,IL,scout,name
-osm:way:73031018,William's Scout Reservation,,,,OK,scout,name
-osm:way:1180410640,Wright Patterson Scout Camp,,,permit,OH,scout,name
-osm:way:1086539425,'Tent City' Cabins - High Adventure Staff,Owasippe Scout Reservation,,,MI,scout,operator
-osm:node:1592039595,Abreu,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:996961972,Adirondacks,Boy Scouts of America,,,NC,scout,operator
-osm:node:1592039603,Agua Fria Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039606,Aguila Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6601693136,American Creek Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6152716076,American Creek Cow Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039610,Anasazi Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039622,Apache Springs Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6379550649,Arrowhead Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:4927732754,Ash Mountain Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039625,Aspen Springs Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:9512593849,Azurite,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039635,Backache Springs Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:10216208424,Bailout Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039644,Baldy Skyline,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6379550643,Baldy Town,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039656,Bear Caves Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039655,Bear Creek Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:2356146743,Beatty Lakes,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:9512592406,Beatty Lakes Low Impact Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1607210995,Beaubien Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039671,Bent Camp (closed),Philmont Scout Ranch,,,NM,scout,operator
-osm:node:9888108315,"Billet Camp, FSR",Monmouth Council BSA,,,NY,scout,operator
-osm:node:1592039673,Black Horse Creek Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:4590100518,Black Jacks Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039688,Black Mountain Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:3070652622,Bonita Cow Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:744488950,Boy Scout Camp Sites,Boy Scouts,,,PA,scout,operator
-osm:way:43439223,Boy Scouts of America Troop 44,Boy Scouts of America,,,CT,scout,operator
-osm:node:1592039703,Buck Creek Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:9938229422,Camp Arrowhead,Boy Scouts of America,yes,,SC,scout,operator
-osm:node:8641993092,Camp Azalea Trails,Girl Scouts of San Gorgonio,,,CA,scout,operator
-osm:way:445289508,Camp Balboa,Boy Scouts of America,,,CA,scout,operator
-osm:way:859062381,Camp Barton BSA,"Baden Powell Council, BSA",,,NY,scout,operator
-osm:way:767602153,Camp Birch Trails,Girl Scouts of the Northwestern Great Lakes,,,WI,scout,operator
-osm:relation:10409841,Camp Black Hawk,Girl Scouts of Wisconsin - Badgerland Council,,,WI,scout,operator
-osm:way:1086301958,Camp Blackhawk,Owasippe Scout Reservation,,customers,MI,scout,operator
-osm:way:995058411,Camp Bob Hardin,Boy Scouts of America - Palmetto Council,,,NC,scout,operator
-osm:way:755376928,Camp Brandenburg,Girl Scouts of Wisconsin - Badgerland Council,,,WI,scout,operator
-osm:way:673339739,Camp Buffalo Bill,Greater Wyoming Council of the Boy Scouts of America,yes,,WY,scout,operator
-osm:way:1452673783,Camp Burton,Boy Scouts,,,IA,scout,operator
-osm:relation:20701062,Camp Butterworth,Girl Scouts of Western Ohio,yes,,OH,scout,operator
-osm:way:1086301961,Camp Carlen,Owasippe Scout Reservation,,customers,MI,scout,operator
-osm:way:830620980,Camp Cherry Valley,BSA,,,CA,scout,operator
-osm:way:1391858347,Camp Comer Scout Reservation,Scouting America Greater Alabama Council,,customers,AL,scout,operator
-osm:node:5775212689,Camp Conestoga,Girl Scouts of America,,,KS,scout,operator
-osm:way:1086301962,Camp Crown,Owasippe Scout Reservation,,customers,MI,scout,operator
-osm:way:767603883,Camp Cuesta,Girl Scouts of the Northwestern Great Lakes,,,WI,scout,operator
-osm:relation:8731124,Camp Del O'Claire,Girl Scouts of the Northwestern Lakes,,,WI,scout,operator
-osm:way:608189145,Camp Durant,"Occoneechee Council, Boy Scouts of America",yes,,NC,scout,operator
-osm:relation:13666935,Camp Easton,Scouts BSA,,,ID,scout,operator
-osm:way:755465274,Camp Ehawee,Girl Scouts of Wisconsin - Badgerland Council,,,WI,scout,operator
-osm:way:893194875,Camp Emerson,"Boy Scouts of America, California Inland Empire Council",,,CA,scout,operator
-osm:way:300421754,Camp Fife,Boy Scouts of America,,,UT,scout,operator
-osm:node:636828594,Camp Friedlander,"Dan Beard Council, Boy Scouts of America",yes,,OH,scout,operator
-osm:way:561606757,Camp George Thomas,Boy Scouts of America,,,OK,scout,operator
-osm:node:2623016855,Camp Grizzly Boy Scout Camp,Boy Scouts of America,,,ID,scout,operator
-osm:way:1315385020,Camp Hardee,Girl Scouts of America,,,NC,scout,operator
-osm:node:12166177470,Camp Hayward,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:737316393,Camp Hiawatha,Boy Scouts of America,,,MI,scout,operator
-osm:node:11751908515,Camp Ho Non Wah,Boy Scouts of America,,,SC,scout,operator
-osm:node:2413697702,Camp Hoffman,Girl Scouts of Rhode Island,,,RI,scout,operator
-osm:way:128155364,Camp Hugh Taylor Birch,Tecumseh Council Boy Scouts of America,yes,,OH,scout,operator
-osm:relation:10481013,Camp Juniper Knoll,Girl Scouts of Greater Chicago and Northwest Indiana,,,WI,scout,operator
-osm:relation:16841045,Camp La-No-Che,"Central Florida Council, BSA",,,FL,scout,operator
-osm:way:462952198,Camp Lakota,Boy Scouts of America,,,IL,scout,operator
-osm:way:1323895852,Camp Lavigne,Columbia Montour Council Boy Scouts of America,,,PA,scout,operator
-osm:way:527599355,Camp Lazarus Boy Scout Reservation,"Boy Scouts of America, Simon Kenton Council",,,OH,scout,operator
-osm:node:636830365,Camp Lower Craig,"Dan Beard Council, Boy Scouts of America",yes,,OH,scout,operator
-osm:way:1356273373,Camp Mariott,"Goshen Scout Reservation, NCAC",,,VA,scout,operator
-osm:way:43436243,Camp Mary Dean Vreeland (Girl Scouts),Connecticut Valley Girl Scouts,,,CT,scout,operator
-osm:way:43438991,Camp Mattatuck,"Connecticut Rivers Council, Boy Scouts of America (Scouting America)",,,CT,scout,operator
-osm:way:762767759,Camp Maude Eaton,Girl Scouts of Eastern Massachusetts,,,MA,scout,operator
-osm:way:951327603,Camp Merrie-Wood,Girl Scouts of Connecticut,,,CT,scout,operator
-osm:node:5775203602,Camp Miles,Boy Scouts of America,,,KS,scout,operator
-osm:way:508244039,Camp Minsi,BSA Minsi Trails Council,yes,,PA,scout,operator
-osm:way:605091817,Camp Molly Lauman,Girls Scouts of Ohio's Heartland,,,OH,scout,operator
-osm:node:4179114306,Camp Mountain Run,BSA,,,PA,scout,operator
-osm:way:767605275,Camp Nawakwa,Girl Scouts of the Northwestern Great Lakes,,,WI,scout,operator
-osm:way:231284222,Camp No-Be-Bo-Sco,"Northern New Jersey Council, Boy Scouts of America",,,NJ,scout,operator
-osm:relation:11851617,Camp Northwoods,Girl Scouts of Minnesota and Wisconsin River Valleys,,,WI,scout,operator
-osm:way:1178496804,Camp Oakarro,"Northeast Illinois Council, BSA",,,IL,scout,operator
-osm:way:1153495053,Camp Oklawaha,"Gulfstream Council, BSA",,,FL,scout,operator
-osm:way:697419516,Camp Oyo,"Simon Kenton Council, Boy Scouts of America",,,OH,scout,operator
-osm:way:1021307847,Camp PMI,"Goshen Scout Reservation, NCAC",,,VA,scout,operator
-osm:node:4166165604,Camp Patiya,Boy Scouts of America,,,CO,scout,operator
-osm:node:3558464643,Camp Pioneer,"Caddo Area Council, Boy Scouts of America",,,AR,scout,operator
-osm:way:166268239,Camp Piperwood,Girl Scouts of Western New York,yes,,NY,scout,operator
-osm:way:43438499,Camp Pomeraug,Boy Scouts Of America,,,CT,scout,operator
-osm:relation:10481016,Camp Pottawatomie Hills,Girl Scouts of Wisconsin Southeast,,,WI,scout,operator
-osm:way:897739602,Camp Preston Hunt,"Caddo Area Council, BSA",,,AR,scout,operator
-osm:way:608190296,Camp Reeves,"Occoneechee Council, Boy Scouts of America",yes,,NC,scout,operator
-osm:way:1086301956,Camp Reneker,Owasippe Scout Reservation,,customers,MI,scout,operator
-osm:way:1096045857,Camp Rio Blanco,Girl Scouts of America,,permit,TX,scout,operator
-osm:way:57404570,Camp River Ranch,Girl Scouts of Western Washington,,,WA,scout,operator
-osm:way:753600770,Camp Rock Enon,Boy Scouts of America,yes,,VA,scout,operator
-osm:node:6965186302,Camp Rodney,"Del-Mar-Va Council, Boy Scouts of America",yes,,MD,scout,operator
-osm:way:1093002460,Camp Ross,NCAC-BSA,,,VA,scout,operator
-osm:way:868205857,Camp Roundelay,Girl Scouts of Minnesota and Wisconsin Lakes and Pines,,,WI,scout,operator
-osm:way:767606903,Camp Sacajawea,Girl Scouts of the Northwestern Great Lakes,,,WI,scout,operator
-osm:way:968623120,Camp Scelkit,Girl Scouts of Maine,,,ME,scout,operator
-osm:way:915597260,Camp Scherman,Girl Scouts of Orange County,,,CA,scout,operator
-osm:way:300594619,Camp Shin-Go-Beek,Des Planes Valley Council- Boy Scouts of America,,,WI,scout,operator
-osm:way:494301767,Camp Silver Brook,Girl Scouts of Wisconsin Southeast,,,WI,scout,operator
-osm:way:1001677881,Camp Stambaugh,Boy Scouts of America,,,OH,scout,operator
-osm:way:755474537,Camp Stetler,Girl Scouts of Wisconsin - Badgerland Council,,,WI,scout,operator
-osm:node:2146382727,Camp Stonybrook,Girl Scouts of Western Ohio,yes,,OH,scout,operator
-osm:way:543923637,Camp Teliogia,Girl Scouts of America,,,FL,scout,operator
-osm:node:4721628436,Camp Thunder Ridge (BSA),"Crossroads of the West Council, Boy Scouts of America",,,UT,scout,operator
-osm:way:729231999,Camp Todd,Girl Scouts of America,yes,,MD,scout,operator
-osm:way:1098967909,Camp Tolochee,Boy Scouts of America,yes,,GA,scout,operator
-osm:way:1474182313,Camp Tri-Mount,"Twin Rivers Council, Scouting America",,customers,NY,scout,operator
-osm:way:300594618,Camp Twin Lakes,Bay-Lakes Council- Boy Scouts of America,,,WI,scout,operator
-osm:way:1164528631,Camp Wakpominee,"Twin Rivers Council, Scouting America",,customers,NY,scout,operator
-osm:way:654323657,Camp Westmoreland,Greater Alabama Council Boy Scouts of America,yes,,AL,scout,operator
-osm:node:14138497007,Camp Wi-Wo-Ca,Girl Scouts of San Gorgonio Council,,,CA,scout,operator
-osm:relation:11750717,Camp Wilderness,Northern Lights Council - Boy Scouts of America,,customers,MN,scout,operator
-osm:way:758985986,Camp Winding River,Girl Scouts of Wisconsin Southeast,,,WI,scout,operator
-osm:way:767424644,Camp Winnecomac,Girl Scouts of the Northwestern Great Lakes,,,WI,scout,operator
-osm:way:1391850394,Camp Wolfeboro,BSA,,,CA,scout,operator
-osm:way:1086301959,Camp Wolverine,Owasippe Scout Reservation,,customers,MI,scout,operator
-osm:relation:18321899,Camp Workcoeman,Boy Scouts of America,yes,,CT,scout,operator
-osm:way:1059901684,Camp Yankee Trails,Girl Scouts of Connecticut,,,CT,scout,operator
-osm:node:1612273146,Campos Heck Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6391613076,Canyon Camp,Boy Scouts of America,yes,customers,IL,scout,operator
-osm:node:1592039715,Carson Meadows,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6379550648,Cathedral Rock Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:3393251535,Chase Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6379550645,Chase Cow Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6379550647,Chase Ranch,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:769768362,Chinook Program Center,Girl Scouts of Wisconsin Southeast,,,WI,scout,operator
-osm:node:1592039729,Cimarron River Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039740,Cimarroncito,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039743,Clarks Fork Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:996961973,Clear Creek,Boy Scouts of America,,,NC,scout,operator
-osm:node:1592039746,Clear Creek Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:356797071,Cole Canoe Base,Boy Scouts Michigan Crossroads Council,,,MI,scout,operator
-osm:node:1592039752,Comanche Creek Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039756,Comanche Peak Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:1279191960,Connelly Site,BSA,,,WA,scout,operator
-osm:node:1592039768,Cook Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039769,Copper Park,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039770,Cottonwood Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:10276234277,Coyote Howl Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039783,Crags Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039784,Crater Lake Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039792,Crooked Creek Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:636829626,Cub Scout Adventure World,"Dan Beard Council, Boy Scouts of America",yes,,OH,scout,operator
-osm:way:996961976,Cub World,Boy Scouts of America,,,NC,scout,operator
-osm:node:7508437114,Custaloga Town Scout Reservation,French Creek Council BSA,,,PA,scout,operator
-osm:node:1592039793,Cyphers' Mine Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:8780254998,"Dam Beard Camp, FSR",Monmouth Council BSA,,,NY,scout,operator
-osm:node:1592039794,Dan Beard,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:50056906,Dan Beard Reservation,"Dan Beard Council, Boy Scouts of America",yes,,OH,scout,operator
-osm:node:6379550654,Daves Lake,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039795,Dean Cow Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039796,Dean Cutoff Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1710523614,Dean Heck Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6379550644,Dean Skyline,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039797,Deer Lake Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039798,Deer Lake Mesa Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039800,Devils Wash Basin Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:7578428075,Divide Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:192380679,Dowling Aquatic Base,Boy Scouts of America,,,NM,scout,operator
-osm:node:4605847850,Eagle Nest Lake State Park Campground,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:972497308,Eagle River Scout Camp,Boy Scouts of America,,customers,AK,scout,operator
-osm:way:945567646,East Tent City,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:4584246610,Elkhorn,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039802,Ewells Park,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:1309042404,Family Camp,BSA,,,MO,scout,operator
-osm:way:951582932,Female Staff Tent City,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039803,Fish Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039804,Flume Canyon,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:9888891387,Forestburg Scout Reservation,Monmouth Council BSA,,,NY,scout,operator
-osm:node:1592039806,French Henry,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:133341792,Gamehaven Scout Camp,Gamehaven Council / Boy Scouts of America,,,MN,scout,operator
-osm:node:6152568572,Garcia Cow Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:994062467,Gerald L. Lawhorn Scouting Base,Boy Scouts of America,yes,,GA,scout,operator
-osm:way:1381855640,Girl Scouts of Connecticut Camp Laurel,Girl Scouts of Connecticut,,,CT,scout,operator
-osm:way:1086301957,Gray Staff Village,Owasippe Scout Reservation,,customers,MI,scout,operator
-osm:node:1592039808,Greenwood Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039810,Harlan Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:3557381682,Hawk Mountain Scout Reservation,"Hawk Mountain Scout Council, Scouting America",yes,,PA,scout,operator
-osm:node:2986045879,Hawkeye Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039812,Head of Dean,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:9513935778,Heck Meadow,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:3393251536,Hells Fire Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:732796796,Henderson Scout Reservation,Boy Scouts of America,,,NY,scout,operator
-osm:way:314929989,Henson Scout Reservation,"Del-Mar-Va Council, Boy Scouts of America",yes,,MD,scout,operator
-osm:node:9485161203,Herradura Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:405385709,Homebound Tent City,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:3070509683,Horse Canyon,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1611180328,House Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039815,Hunting Lodge,Philmont Scout Ranch,,,NM,scout,operator
-osm:relation:10541852,Indian Mound Scout Reservation,"Three Harbors Council, Boy Scouts of America",,,WI,scout,operator
-osm:node:1592039816,Indian Writings Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:405386502,Infirmary Tent City,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1611097167,Iris Park,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:860508270,Jax Camp,Bay-Lakes Council of the Boy Scouts of America,,,WI,scout,operator
-osm:way:43438968,John and Frederica Johnson Memorial Camp,Boy Scouts,,,CT,scout,operator
-osm:relation:11030401,L.E. Phillips Scout Reservation,Chippewa Valley Council of Boy Scouts of America,,,WI,scout,operator
-osm:node:8320014993,La Grulla Cow Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039817,Lamberts Mine Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:9486377583,Line Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:3070509684,Little Costilla Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:9512592407,Little Costilla Low Impact Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6379550646,Little Twin Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039818,Lookout Meadow Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039820,Lost Cabin Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:2271285280,Lost Gap Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6379550653,Lovato Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039821,Lovers Leap Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039823,Lower Bonito Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039824,Lower Sawmill Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:9485161204,Magpie,Philmont Scout Ranch,,,NM,scout,operator
-osm:relation:18363717,Many Point Scout Camp,"Northern Star Council, Boy Scouts of America",,customers,MN,scout,operator
-osm:node:1865216771,Martinez Springs Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:13070064575,Mataguay,Scouting America,,customers,CA,scout,operator
-osm:node:1592039830,Maxwell,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039831,McBride Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:4072771874,McCrystal Creek Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:3070509685,Metcalf Station,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:4072771875,Middle Ponil Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039832,Miners Park Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:4072771876,Minnette Meadows Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039833,Miranda,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:9487537189,Mistletoe Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039844,Mt Phillips Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:2356146750,NFS Cimarron Campground,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039849,New Dean,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039854,North Fork Urraca Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6379550642,North Ponil Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039857,Old Abreu Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039865,Olympia Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:relation:13093525,"Outdoor Education Center, Cornhusker Council, Scouting America","Cornhusker Council, Scouting America",,customers,NE,scout,operator
-osm:way:149654851,Phillippo Scout Reservation,BSA Northern Star Council,,,MN,scout,operator
-osm:relation:8731194,Phillips Scout Camp,Boy Scouts of America Samoset Council,,,WI,scout,operator
-osm:relation:17942939,Pine Ridge Scout Camp,Boy Scouts of America,yes,,IL,scout,operator
-osm:node:6379550655,Pinyon Flats Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:10276234278,Placer,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039870,Ponderosa Park Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039874,Ponil,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039888,Porcupine Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039889,Pueblano,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039890,Pueblano Ruins Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:9890701269,Quail Hill Scout Reservation,Monmouth Council BSA,,,NJ,scout,operator
-osm:node:7229581650,Quivira Scout Ranch,Boy Scouts of America Quivira Council,,,KS,scout,operator
-osm:node:7578428073,Rabbit Ear,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039909,Rayado River Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:1079521572,Red Bud,Falley Scout Reservation,,,KS,scout,operator
-osm:node:1592039917,Red Hills Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039921,Rich Cabins,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039926,Rimrock Park Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039929,Ring Place Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:9528543839,Ringtail,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039939,Rocky Mountain Scout Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6379550651,Saladon Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:550295243,San Isabel Scout Ranch,Rocky Mountain Council Boy Scouts of America,,,CO,scout,operator
-osm:node:1592039945,Santa Claus,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039949,Sawmill,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:996961971,Scout World,Boy Scouts of America,,,NC,scout,operator
-osm:node:1592039953,Seally Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039967,Shaefers Pass Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039969,Sioux Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1710523615,Slate Hill Heck Low Impact Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:945567597,South Tent City,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:945567647,Staff Tent City,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039977,Stockade Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:2723921873,Stockade Ridge Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039983,Stone Wall Pass,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:2861410689,Summit Bechtel Reserve,Boy Scouts of America,yes,,WV,scout,operator
-osm:way:1077845904,Tanah Keeta Scout Reservation,Gulf Stream Council - Boy Scouts of America,,,FL,scout,operator
-osm:node:1592039989,Thunder Ridge Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6379550650,Tolby Headwaters,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592039992,Tooth Ridge Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040001,Toothache Springs Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:9487537164,Touch-Me-Not Creek Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:4072771880,Trail Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:405385726,Trailbound Tent City,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:996961970,Training/Challenger,Boy Scouts of America,,,NC,scout,operator
-osm:node:1592040017,Turkey Creek Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040018,Upper Bench Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040019,Upper Clarks Fork Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040026,Upper Dean Cow,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:10766143442,Upper Greenwood Low Impact Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040029,Upper Sawmill Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040033,Urraca Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040041,Ute Park Pass,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040045,Ute Springs Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040048,Vaca Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040053,Visto Grande Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040056,Webster Lake Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040064,Webster Parks Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040065,Webster Pass,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:4072771882,Whistle Punk Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1609576584,Whiteman Vega,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040067,Wild Horse Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:6379550652,Wild Horse Park Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:node:1592040080,Zastrow Camp,Philmont Scout Ranch,,,NM,scout,operator
-osm:way:166907025,BSA Camp McConnell,,yes,,CA,scout,tag
-osm:node:9837404696,Basswoods,,yes,,MI,scout,tag
-osm:node:9837393120,Beeches,,yes,,MI,scout,tag
-osm:node:3150245913,Beeches,,yes,,OH,scout,tag
-osm:node:3150245882,Berry Patch,,yes,,OH,scout,tag
-osm:way:1098969751,Black Creek Scout Reservation,,yes,,GA,scout,tag
-osm:node:9837404695,Butternut,,yes,,MI,scout,tag
-osm:way:860295686,Camp Big Timber,,yes,customers,IL,scout,tag
-osm:node:11922833154,Camp Carpenter,Daniel Webster Council,yes,,NH,scout,tag
-osm:way:433211744,Camp Decorah,,yes,,WI,scout,tag
-osm:node:454513578,Camp Falling Rock Boy Scout Reservation,,boy,,OH,scout,tag
-osm:way:1117067942,Camp Herms BSA,,yes,,CA,scout,tag
-osm:node:442755584,Camp Ken-Jockety & Elam Environmental Center,,girl,,OH,scout,tag
-osm:way:326379664,Camp Lowden,Blackhawk Area Council,yes,,IL,scout,tag
-osm:relation:19059012,Camp Maple Dell (BSA),,yes,,UT,scout,tag
-osm:relation:14592734,Camp Sequassen,Connecticut Yankee Council,yes,,CT,scout,tag
-osm:way:1106457335,Camp Tifie,Crossroads of the West Council,yes,,UT,scout,tag
-osm:node:4382850868,Ceder Glen,,yes,,CA,scout,tag
-osm:way:1308831110,Cuyuna Scout Camp,,yes,customers,MN,scout,tag
-osm:node:9837393118,Dogwoods,,yes,,MI,scout,tag
-osm:way:115057279,Ed Bryant Scout Reservation,,yes,,WI,scout,tag
-osm:node:9837393121,Elms,,yes,,MI,scout,tag
-osm:node:4382850851,Grace Cabins,,yes,,CA,scout,tag
-osm:node:4834833468,Hale Scout Reservation,,yes,,OK,scout,tag
-osm:way:1097533352,Hickories,,yes,,MI,scout,tag
-osm:node:9837393122,Maples,,yes,,MI,scout,tag
-osm:node:9837393117,Oaks,,yes,,MI,scout,tag
-osm:node:3150245924,Quaker Ridge,,yes,,OH,scout,tag
-osm:way:394184788,Rotawanis Boy Scout Camp,,yes,,PA,scout,tag
-osm:node:3816537439,Shepherds Field,,yes,,NC,scout,tag
-osm:node:9837393119,Tulip Poplars,,yes,,MI,scout,tag
-osm:node:3150245934,Windy Heights,,yes,,OH,scout,tag
-osm:node:8278543117,Abram’s Creek Retreat & Campground,,,,WV,not labeled,
-osm:way:445129258,Alamo Area SKP Co-Op Retreat,,,,TX,not labeled,
-osm:node:14090507292,Aspen Valley RV Park,Trinity Pines Camp & Conference Center,,,ID,not labeled,
-osm:way:739604416,Bashore Scout Reservation,Scouting BSA,,permissive,PA,not labeled,
-osm:way:1242132589,Belle River Retreat,,,,MO,not labeled,
-osm:way:1204228675,Black Rock Retreat,,,,PA,not labeled,
-osm:node:8301666444,Boy Scout,United States Forest Service,,,ID,not labeled,
-osm:relation:13607682,Boy Scout  Camp Pellissippi,Great Smoky Mountains Council - Boy Scouts of America,,permissive,TN,not labeled,
-osm:way:948308788,Boy Scout Campground,United States Forest Service,,customers,UT,not labeled,
-osm:way:1259959836,Boy Scout Park RV Park,,,,TX,not labeled,
-osm:node:9309629662,Boy Scout Point,,,,MN,not labeled,
-osm:node:13568624151,Boy Scout Trail Camp,,,,CA,not labeled,
-osm:way:1409976421,Brooks Memorial State Park Retreat Center,,,,WA,not labeled,
-osm:way:957418293,Camp Cowles Scout Ranch,Inland Northwest Concuil BSA,,permissive,WA,not labeled,
-osm:way:1190015660,Camp Loll,"Trapper Trails Council, BSA",,permissive,WY,not labeled,
-osm:way:672911186,Camp Scouthaven,,,permissive,NY,not labeled,
-osm:node:13672527350,Camp Wood,YMCA,,yes,KS,not labeled,
-osm:node:11075150295,Church Creek Shelter,National Forest Service,,,WA,not labeled,
-osm:node:357753488,Church Grove,,,,NE,not labeled,
-osm:node:12001758758,Church Hill Dam (4),,,,ME,not labeled,
-osm:node:12001758755,Church Hill Ridge (1),,,,ME,not labeled,
-osm:node:7724636148,Copperhead Retreat,,,,PA,not labeled,
-osm:way:915738342,Cornerstone Conference Retreat,,,,TX,not labeled,
-osm:way:427317461,Cornerstone Retreat Family Campground,,,,IN,not labeled,
-osm:relation:21032725,Doe Bay Resort & Retreat,,,,WA,not labeled,
-osm:way:1476232146,Elysian Retreat,,,,WA,not labeled,
-osm:way:1085990428,Ensign Ranch,The Church of Jesus Christ of Latter-day Saints,,permissive,WA,not labeled,
-osm:node:5735253621,Farmington Conference Center,,,,ME,not labeled,
-osm:node:5758852121,Farmington Conference Center,,,,ME,not labeled,
-osm:way:1033631630,Ferry Beach Resort and Conference Center - Camping Site,,,,ME,not labeled,
-osm:way:681862607,Fishermans Retreat,,,,CA,not labeled,
-osm:way:1416438926,Flatonia Glamping & RV Retreat,,,,TX,not labeled,
-osm:node:7848171485,Forest Retreat RV Park,,,,TX,not labeled,
-osm:relation:10142909,Heartwood Conference Center and Retreat,,,,WI,not labeled,
-osm:node:13619008392,Hidden Lake Retreat,,,,NC,not labeled,
-osm:way:1063298148,Hocking River RV Park,Central Ohio District Church of the Nazarene,,,OH,not labeled,
-osm:way:603760978,Island Retreat RV Park,,,,AL,not labeled,
-osm:way:693022284,Kimble County Scout Grounds,Kimble County,,,TX,not labeled,
-osm:way:1531059182,Lake Maurer Retreat,,,,MO,not labeled,
-osm:way:1298146532,Lake Michigan Family Campground,Methodist Church,,yes,MI,not labeled,
-osm:node:7911631028,"Legacy Adventures Ministry, Inc",,,,AZ,not labeled,
-osm:node:10995244141,Little Emma's Sweet Retreat,Ed & Kitty,,customers,VT,not labeled,
-osm:relation:19233081,Long's Retreat,,,,OH,not labeled,
-osm:way:396313607,Lopez Canyon Conference Center and Camp,,,,CA,not labeled,
-osm:way:1125191115,Lumen Nature Retreat,,,customers,NH,not labeled,
-osm:node:1328094194,Lutheran Lakeside,,,,IA,not labeled,
-osm:relation:10481015,Lutherdale Ministries,,,customers,WI,not labeled,
-osm:way:1167235815,Marlee's RV Retreat,,,,TX,not labeled,
-osm:way:1562654495,Meade State Park Boy Scout Campground,,,,KS,not labeled,
-osm:node:9868183771,Methodist Cove Campground,,,,NE,not labeled,
-osm:node:10302088977,Moravian Falls Family Campground & Cabin Rentals,,,,NC,not labeled,
-osm:node:10606318724,Mountain Retreat RV Park,,,,NC,not labeled,
-osm:node:4236725124,Newport News Park Boy Scout Primitive Camping,Newport News Parks and Recreation.,,,VA,not labeled,
-osm:way:513706198,Northeast Campgrounds,Elkhart County 4-H Fairgrounds,,,IN,not labeled,
-osm:way:513706196,Northwest Campgrounds,Elkhart County 4-H Fairgrounds,,,IN,not labeled,
-osm:node:5620578879,Old Church Campground,,,,UT,not labeled,
-osm:node:11108220185,Old Stone Church Trailhead Camping,,,,OH,not labeled,
-osm:node:1459344232,Pete's Retreat Campground & RV Park,,,,MN,not labeled,
-osm:way:1132533036,Peters Scout Camp,Delaware Forest Service,,permit,DE,not labeled,
-osm:way:1280364285,Pleasant Valley Veterans Retreat,Pleasant Valley Veterans Retreat,,,AZ,not labeled,
-osm:node:10093505324,Plumtree Campground and Retreat,,,,NC,not labeled,
-osm:node:158575999,Presbyterian Point,,,,VA,not labeled,
-osm:node:4927803896,Quaker Cove Retreat,,,,WA,not labeled,
-osm:relation:18011289,Refreshing Mountain Retreat and Adventure Center,,,,PA,not labeled,
-osm:way:708132676,Renfro's Lakeside Retreat,,,,AK,not labeled,
-osm:node:5140494649,Retreat at 971 RV Park,,,,TX,not labeled,
-osm:node:13992288872,Roamers Retreat Campground,,,,PA,not labeled,
-osm:relation:16871727,Rocky Bottom Retreat and Conference Center for the Blind,,,,SC,not labeled,
-osm:way:1330465441,S bar F Scout Ranch,Scouting America,only,permissive,MO,not labeled,
-ridb:233968,SCOUT MOUNTAIN CAMPGROUND,Pinnacle Parks LLC,,,ID,not labeled,
-osm:node:11037217938,San Marcos River Retreat,Paula and Tom Goynes,,,TX,not labeled,
-osm:node:3334953965,Scout,,,,MO,not labeled,
-osm:node:8301666435,Scout Camp,United States Forest Service,,,ID,not labeled,
-osm:node:7419638646,Scout City Park,,,,IA,not labeled,
-osm:node:8555675834,Scout Hollow Campground,,,,MI,not labeled,
-ridb:232789,Scout Lake,,,,OR,not labeled,
-osm:way:973149618,Scout Ridge Camping Area,,,,IN,not labeled,
-osm:node:8325150713,Scout's Rest,,,,NE,not labeled,
-osm:way:882186823,Scoutcraft Area,,,,CT,not labeled,
-osm:way:819990745,Scouting Knob,,,,PA,not labeled,
-osm:node:8385871390,Scouts Point,,,,VT,not labeled,
-osm:way:351214755,Snow Mountain Ranch Guest Campground,YMCA of the Rockies,,yes,CO,not labeled,
-osm:way:513706197,South Campgrounds,Elkhart County 4-H Fairgrounds,,,IN,not labeled,
-osm:way:1098970977,Southern Retreat RV Park,,,,GA,not labeled,
-osm:node:14483572701,Spencer Lake Christian Center,,,,WI,not labeled,
-osm:node:4354450089,St Thomas Episcopal Church,,,,WY,not labeled,
-osm:way:1197155458,Stone Church Horse Campground,,,yes,OH,not labeled,
-osm:way:263153854,Summersville Lake Retreat,,,,WV,not labeled,
-osm:way:423050242,The Retreat,,,,OR,not labeled,
-osm:node:14138225128,The Retreat RV Park,,,,AL,not labeled,
-osm:way:29681711,Treasure Valley Scout Reservation,Heart of New England Council,,permissive,MA,not labeled,
-osm:way:800229221,Triple T Resort & Conference Center,,,,TX,not labeled,
-osm:way:346025022,Turn 2 Retreat,,,,MI,not labeled,
-osm:node:14280852601,Wewoka Woods Adventist Center,,,,OK,not labeled,
-osm:way:34901933,William H. Pouch Scout Camp,,,permissive,NY,not labeled,
-osm:way:971048656,Woodcrest Retreat,Woodcrest Retreat Association,,,PA,not labeled,
+id,name,operator,scout_tag,access_tag,state_file,label,basis,review_note,review_source,reviewed_on
+osm:way:994982646,4-H Camp Palmer,,,,OH,retreat,name,,,
+osm:relation:11533026,Arrowhead Bible Camp,,,,WI,retreat,name,,,
+osm:relation:8558354,Asbury Hills Camp and Retreat Center,,,,SC,retreat,name,,,
+osm:way:542694376,Association Retreat Center,,,,WI,retreat,name,,,
+osm:way:42061945,Babtist Camp and Conference Center,,,,NJ,retreat,name,,,
+osm:way:699146405,Bethany Bible Camp,,,,MN,retreat,name,,,
+osm:way:1078670605,Bethel Bible Camp,,,,SD,retreat,name,,,
+osm:way:715828379,Blackberry Creek Camp & Conference Center,,,,IL,retreat,name,,,
+osm:node:9987528633,Bond Christian Service Camp,,,,IL,retreat,name,,,
+osm:way:632326394,Butcher Bend 4-H Camp,,,,WV,retreat,name,,,
+osm:way:319667144,Camp Anderson Christian Retreat,,,,FL,retreat,name,,,
+osm:way:549415862,Camp Chi and Perlstein Retreat Center,,,,WI,retreat,name,,,
+osm:way:1198812904,Camp J.O.Y. Bible Camp,,,,OK,retreat,name,,,
+osm:node:5616120623,Camp Jones Gulch YMCA,,,,CA,retreat,name,,,
+osm:node:4677482818,Camp Lebanon Retreat Center,,,,OH,retreat,name,,,
+osm:way:1290993982,Camp Oakes (YMCA),,,,CA,retreat,name,,,
+osm:way:43442293,Camp Ouleout (Ymca),,,,CT,retreat,name,,,
+osm:node:7619749076,Camp Sonrise Mountain Christian Retreat Center,,,,MD,retreat,name,,,
+osm:node:7765801332,Camp Speers YMCA,,,,PA,retreat,name,,,
+osm:node:7549261363,Capital Camps & Retreat Center,,,,PA,retreat,name,,,
+osm:way:795035223,Church of Christ Youth Camp,,,,VA,retreat,name,,,
+osm:way:1495585713,Cortland Bible Club Camp,,,,NY,retreat,name,,,
+osm:node:3448695510,Cove Valley Christian Youth Camp,,,,PA,retreat,name,,,
+osm:node:14022201002,Covenant Point Bible Camp,,,,MI,retreat,name,,,
+osm:relation:10571810,Crescent Lake Bible Camp,,,,WI,retreat,name,,,
+osm:node:10702851794,CrossRoads Camp & Conference Center,,,,VA,retreat,name,,,
+osm:relation:9627634,Crossways Lutheran Camping Ministries,,,,WI,retreat,name,,,
+osm:node:5272807615,Crystal Springs Baptist Camp,,,,ND,retreat,name,,,
+osm:way:512590710,Cypress Methodist Campground,,,,SC,retreat,name,,,
+osm:way:1294803499,Des Plaines Methodist Camp Ground,,,,IL,retreat,name,,,
+osm:way:708388032,Dickson Valley Camp & Retreat Center,,,,IL,retreat,name,,,
+osm:way:1092594176,Don Lee Camp & Retreat Center,,,,NC,retreat,name,,,
+osm:way:1090397579,Durley Camp and retreat center,,,,IL,retreat,name,,,
+osm:node:10198784302,Eagle Eyrie Baptist Conference Center,,,,VA,retreat,name,,,
+osm:node:2519016647,Eagle River Methodist Camp,,,,AK,retreat,name,,,
+osm:way:899033497,East Iowa Bible Camp,,,,IA,retreat,name,"Kept. The operator home page describes camps and group retreats, not public campsites.",https://loveeibc.org/,2026-12-27
+osm:relation:10484529,Edwards YMCA Camp and Retreat Center,,,,WI,retreat,name,,,
+osm:way:416807315,Erie County 4H Camp,,,,OH,retreat,name,,,
+osm:way:1580890363,Featherstone Canyon Christian Camp,,,,CA,retreat,name,,,
+osm:node:11826595206,First Lutheran Church Camp,,,,TN,retreat,name,,,
+osm:relation:10153085,Forest Springs Camp & Conference Center,,,,WI,retreat,name,,,
+osm:way:730788443,Galilee Bible Camp,,,,MN,retreat,name,,,
+osm:node:13825880901,God's Mountain Bible Camp,,,customers,MO,retreat,name,,,
+osm:node:11946003370,Green Wood Hills Bible Camp,,,,PA,retreat,name,,,
+osm:relation:11243031,Harford County 4-H,,,,MD,retreat,name,,,
+osm:way:1409313888,Hargis Christian Camp,,,,AL,retreat,name,,,
+osm:node:368989657,Haycock Camping Ministries,,,,PA,retreat,name,,,
+osm:node:8515697441,Hickory Cove Bible Camp,,,,NC,retreat,name,,,
+osm:way:1539862501,Hume SoCal Church Camp,,,customers,CA,retreat,name,,,
+osm:node:806989751,Ironwood Christian Camp,,,,CA,retreat,name,,,
+osm:way:185846001,Kenbrook Bible Camp,,,,PA,retreat,name,,,
+osm:node:8260367050,Krislund Camp and Conference Center,,,,PA,retreat,name,,,
+osm:way:1531059173,Lake Doniphan Conference and Retreat Center,,,,MO,retreat,name,,,
+osm:way:43436059,Lakewood Ymca (Camp Tepee),,,,CT,retreat,name,,,
+osm:node:3609111189,Lamoka Baptist Camp,,,,NY,retreat,name,,,
+osm:way:541789409,Lariat Creek Christian Camp,,,,OK,retreat,name,,,
+osm:node:12647619212,Latham Springs Camp & Retreat,,,,TX,retreat,name,,,
+osm:way:1518801752,Lebanon Methodist Campground,,,,GA,retreat,name,,,
+osm:way:41776731,Lindley G. Cook 4-H Camp,,,,NJ,retreat,name,,,
+osm:node:2485996338,Loucon Camping and Retreat Center,,,,KY,retreat,name,,,
+osm:node:5804674354,Luther Crest Bible Camp,,,,MN,retreat,name,,,
+osm:relation:9512233,Luther Park Bible Camp,,,,WI,retreat,name,,,
+osm:relation:9512182,Luther Park Camping and Retreat Center,,,,WI,retreat,name,,,
+osm:way:488384253,Lutherwood Camp and Retreat Center,,,,WA,retreat,name,,,
+osm:way:896059810,Manton Christian Camp,,,,MI,retreat,name,,,
+osm:node:8851891026,Maranatha Bible Camp,,,,NE,retreat,name,,,
+osm:node:14246885466,Mazama Bible Camp,,,,WA,retreat,name,,,
+osm:node:11824848382,Merriwood Christian Camp,,,,NC,retreat,name,,,
+osm:way:1079886834,Michiana Christian Camp,,,,MI,retreat,name,,,
+osm:way:889753810,Midnight Sun Bible Camp,,,,AK,retreat,name,,,
+osm:way:1370011410,Milford Park Bible Camp,,,,PA,retreat,name,,,
+osm:way:95657688,Mill Creek Falls Retreat Center,,,,PA,retreat,name,,,
+osm:way:1087399823,Mount Carmel Church Camp,,,,SC,retreat,name,,,
+osm:way:1416389925,Mountain View Bible Camp,,,unknown,PA,retreat,name,,,
+osm:node:11265544715,"Mountain View Bible Camp for Children, Inc.",,,,MD,retreat,name,,,
+osm:way:312711710,Nevada 4-H Camp,,,,NV,retreat,name,,,
+osm:way:730812941,New Life Bible Camp,,,,MN,retreat,name,,,
+osm:way:265875927,Northland Camp & Conference Center,"Northland International, Inc",,,WI,retreat,name,,,
+osm:way:1028832146,Ocean Park Camp & Retreat Center,,,,WA,retreat,name,,,
+osm:way:469766972,Oceanwood Camp and Conference Center,TABCOM,,,ME,retreat,name,,,
+osm:way:1186361115,Paisano Baptist Encampment,,,,TX,retreat,name,,,
+osm:way:1136551683,Park Springs Christian Camp & Retreat Center,,,,NC,retreat,name,,,
+osm:way:466754180,Pentecostal Church Campground,,,,ME,retreat,name,,,
+osm:node:8169513986,Phantom Ranch Bible Camp,,,,WI,retreat,name,,,
+osm:node:4844994681,Pine Springs Ranch - Christian Camp & Conference Center,,,,CA,retreat,name,,,
+osm:way:1095690569,Plains Baptist Camp & Retreat Center,,,,TX,retreat,name,,,
+osm:node:7660116133,Pleasant Valley Bible Camp,,,,MI,retreat,name,,,
+osm:way:874962268,Point Roberts Bible Camp,,,,WA,retreat,name,,,
+osm:way:511112407,Prairie Bible Camp,,,,ND,retreat,name,,,
+osm:node:10047730337,Riverbend Retreat Center,Riverbend Retreat,,,TX,retreat,name,,,
+osm:way:1295540888,Roaring Springs Camp & Retreat Center,,,,TX,retreat,name,,,
+osm:way:276639547,Salvation Army Star Lake Camp,,,,NJ,retreat,name,,,
+osm:way:1538499722,Samish Island Campground & Retreat Center,Community of Christ,,,WA,retreat,name,Kept. The operator rents it to non-profit groups.,https://cofchrist-gpnw.org/campgrounds/samish-island/,2026-12-27
+osm:way:1382598684,Sand Hill Bible Camp,,,customers,MN,retreat,name,,,
+osm:node:2939893067,Sherman Lake YMCA,,,,MI,retreat,name,,,
+osm:node:2155650277,Sky Lake Camp and Retreat Center,,,,NY,retreat,name,,,
+osm:relation:10856293,Sky Lodge Christian Camp,,,,WI,retreat,name,,,
+osm:node:12724283363,Southern Pines Baptist Camp,,,,AZ,retreat,name,,,
+osm:way:627594148,Summit Grove Camp & Retreat Center,,,,PA,retreat,name,,,
+osm:relation:20590162,Tejas Camp and Retreat,,,,TX,retreat,name,,,
+osm:node:2917986976,Upper Peninsula Bible Camp,,,,MI,retreat,name,,,
+osm:node:7161381432,Verdugo Pines Bible Camp,,,,CA,retreat,name,,,
+osm:way:829781783,WV Nazarene Camp,,,,WV,retreat,name,,,
+osm:node:12113194418,Wesley Area Little Grassy United Methodist Camp,,,,IL,retreat,name,,,
+osm:way:1262292642,White Mills Christian Camp,,,,KY,retreat,name,,,
+osm:way:1482773623,Whited Bible Camp,,,,ME,retreat,name,,,
+osm:way:539139609,Whitehall Camp and Conference Center,,,,PA,retreat,name,,,
+osm:node:4401721762,Whitlash 4-H Campground,,,,MT,retreat,name,,,
+osm:way:904149419,William R. Starr Camp and Conference Center,,,,MI,retreat,name,,,
+osm:way:887050411,Willowbrook Bible Camp,,,,IA,retreat,name,,,
+osm:way:952493658,Windham County 4H Camp,,,,CT,retreat,name,,,
+osm:way:821718000,Wisconsin Christian Youth Camp,,,,WI,retreat,name,,,
+osm:node:6641268910,YMCA Camp,,,,MA,retreat,name,,,
+osm:way:1240510004,YMCA Camp Cory,,,customers,NY,retreat,name,,,
+osm:relation:10442051,YMCA Camp Glacier Hollow,,,,WI,retreat,name,,,
+osm:way:1134389165,YMCA Camp Hanes,,,,NC,retreat,name,,,
+osm:way:43441037,YMCA Camp Ingersoll,,,,CT,retreat,name,,,
+osm:way:549440850,YMCA Camp Jackson,,,,CO,retreat,name,,,
+osm:way:538587680,YMCA Camp MacLean,,,,WI,retreat,name,,,
+osm:way:795646952,YMCA Camp Mountain Laurel,,,,CT,retreat,name,,,
+osm:way:405867548,YMCA Camp Saint Croix,,,,WI,retreat,name,,,
+osm:relation:14552967,YMCA Camp Sea Gull,,,,NC,retreat,name,,,
+osm:way:1316150786,YMCA Camp Seafarer,,,,NC,retreat,name,,,
+osm:way:1296975893,YMCA Camp Tycony,,,,IN,retreat,name,,,
+osm:way:1388152810,YMCA of the Pines,,,,NJ,retreat,name,,,
+osm:way:330880735,YMCA of the Rockies,,,,CO,retreat,name,"Kept. The operator lists RV and tent sites at Snow Mountain Ranch, not clearly here at Estes Park Center.",https://www.ymcarockies.org/snow-mountain-ranch/stay/rv-and-tent-sites,2026-12-27
+osm:node:5648654631,YWCA Camp Sloggett,,,,HI,retreat,name,Kept. The operator page says tent camping is no longer available.,https://ywca-kauai.squarespace.com/camp-sloggett,2026-12-27
+osm:way:1554802833,Yellow Creek Baptist Youth Camp,,,,AL,retreat,name,,,
+osm:node:9362996553,Yellowstone Bible Camp,,,,MT,retreat,name,,,
+osm:way:43439641,Ymca Camp Slone (Indian Mountain Road),,,,CT,retreat,name,,,
+osm:node:3524689367,All Saints Camp & Conference Center,"Episcopal Diocese of Dallas, Texas",,,TX,retreat,operator,,,
+osm:way:827240132,Alpine Camp,Victory Bible Camps,,,AK,retreat,operator,,,
+osm:way:263299361,Anderson Cabins & Camping,Green Lake Conference Center,,,WI,not labeled,,Reviewed record. The operator lists Anderson Circle for individual camping.,https://quest.glcc.org/camping.html,2026-12-27
+osm:node:8063398513,Antiochian Village Camp,Antiochian Orthodox Christian Archdiocese of North America,,,PA,retreat,operator,,,
+osm:relation:19186722,Army Lake Camp,Salvation Army,,,WI,retreat,operator,,,
+osm:way:428245631,Aspen Meadows Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:428249106,Aspen View Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:1218586280,Athens YMCA Camp,YMCA,,,GA,retreat,operator,,,
+osm:way:428251630,Beaver Ridge East Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:428251629,Beaver Ridge West Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:759707230,Birchwood Camp,Alaska United Methodist Conference,,,AK,retreat,operator,,,
+osm:way:428263051,Blue Mountain - Blanding Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:428263052,Blue Mountain - Monticello Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:428249423,Brighton Meadows Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:556876076,Broom Tree Youth and Family Camp,Broom Tree Retreat Ministries,,,SD,retreat,operator,,,
+osm:way:1291885991,CYO Camp,Catholic Youth Organization,,,MI,retreat,operator,,,
+osm:way:428256299,Camp Aerie,LDS Church,,,UT,retreat,operator,,,
+osm:node:7638166396,Camp Akita,First Community Church of Columbus,,,OH,retreat,operator,,,
+osm:node:4666258151,Camp Asbury,East Ohio Conference of the United Methodist Church,,,OH,retreat,operator,,,
+osm:way:259086989,Camp Barakel,Central Michigan Christian Camp Association,,,MI,retreat,operator,,,
+osm:way:1508341271,Camp CONNRI,The Salvation Army,,,CT,retreat,operator,,,
+osm:way:196972190,Camp Chingachgook,YMCA,,,NY,retreat,operator,,,
+osm:way:1412945262,Camp Cumorah,LDS Church,,,UT,retreat,operator,,,
+osm:way:977453756,Camp Don Bosco,Catholic Youth Organization,,,WA,retreat,operator,,,
+osm:way:1209181513,Camp Emmaus,Pathways Bible Camps,,customers,MN,retreat,operator,,,
+osm:way:428249230,Camp Everett,LDS Church,,,UT,retreat,operator,,,
+osm:way:643019067,Camp Flaming Arrow,YMCA,,,TX,retreat,operator,,,
+osm:way:1314407535,Camp Fuller - By The Sea,YMCA,,,RI,retreat,operator,,,
+osm:way:271032012,Camp Grow,Green Lake Conference Center,,,WI,retreat,operator,Kept. The operator camping page does not list Camp Grow for individual camping.,https://quest.glcc.org/camping.html,2026-12-27
+osm:way:473696649,Camp Harrison at Herring Ridge,YMCA,,,NC,retreat,operator,,,
+osm:way:366249652,Camp Howard,Catholic Youth Organization,,,OR,retreat,operator,,,
+osm:way:1391351825,Camp Huckins,Carroll County YMCA,,,NH,retreat,operator,,,
+osm:relation:18364374,Camp Jewell,YMCA of Metrpolitan Hartford,,,CT,retreat,operator,,,
+osm:way:1427164889,Camp Keller,YMCA,,,WA,retreat,operator,,,
+osm:way:1413133089,Camp Li-Wa,Victory Ministries of Alaska,,,AK,retreat,operator,,,
+osm:node:5716145821,Camp Liahona Redwoods,Church of Jesus Christ of Latter-Day Saints,,,CA,retreat,operator,,,
+osm:way:349199101,Camp Linn Haven,Lutheran Church-Missouri Synod,,,NC,retreat,operator,,,
+osm:node:356591526,Camp Lowman,Virginia Church of God of Prophecy,,,VA,retreat,operator,,,
+osm:relation:11533212,Camp Manitou,YMCA of the Chippewa Valley,,,WI,retreat,operator,,,
+osm:relation:18003541,Camp Menogyn,YMCA of the North,,customers,MN,retreat,operator,,,
+osm:relation:12426764,Camp Pepin,Red Wing Family YMCA,,,WI,retreat,operator,,,
+osm:relation:17422295,Camp Shiawassee,YMCA,,,MI,retreat,operator,,,
+osm:relation:8731125,Camp Sturtevant,Woodson YMCA,,,WI,retreat,operator,,,
+osm:way:530467339,Camp Surf,YMCA,,unknown,CA,retreat,operator,,,
+osm:node:8516246208,Camp Villa Marie,catholic diocese,,,GA,retreat,operator,,,
+osm:relation:18483370,Camp Wakeshma,YMCA,,,MI,retreat,operator,,,
+osm:way:621261625,Camp Wanica,Corsicana YMCA,,,TX,retreat,operator,,,
+osm:way:699919450,Camp Warren,General Assembly Church of God,,,IL,retreat,operator,,,
+osm:node:5308439438,Camp Watchaug (Westerly YMCA),Westerly (Ocean Community) YMCA,,,RI,retreat,operator,,,
+osm:way:266719329,Camp Wesley,West Ohio Conference of the United Methodist Church,,,OH,retreat,operator,,,
+osm:node:13900125625,Camp West Mar,YMCA,,,MD,retreat,operator,,,
+osm:way:1025033388,Camp Wightman,American Baptist Churches of Connecticut,,,CT,retreat,operator,,,
+osm:way:1236834919,Camp Wingmann,Episcopal Diocese of Central Florida,,,FL,retreat,operator,,,
+osm:relation:12696786,Camp Wright,Episcopal Church,,,MD,retreat,operator,,,
+osm:way:428303111,Camp Zarahemla,LDS Church,,,UT,retreat,operator,,,
+osm:way:263299355,Cedar Grove Circle,Green Lake Conference Center,,,WI,retreat,operator,Kept. The operator calls Cedar Grove a group circle.,https://glcc.org/accommodations/lodging/cedar-grove-circle-camping/,2026-12-27
+osm:way:350188133,Christ's Forty Acres,Kiamichi Mountains Christian Mission,,,OK,retreat,operator,,,
+osm:relation:20703543,Connection Point,Church of God in Ohio,,permit,OH,retreat,operator,,,
+osm:node:2934996704,Covenant Hills Campground,East Michigan Free Methodist Church,,,MI,not labeled,,"Reviewed record. The operator listing says it is open to all visitors, and church membership is not needed.",https://mapquest.com/us/michigan/covenant-hills-camp-retreat-270828776,2026-12-27
+osm:way:1089799978,Darby Camp,The Church of Jesus Christ of Latter-day Saints,,,WY,retreat,operator,,,
+osm:relation:12760376,Des Moines YMCA Camp,YMCA of Greater Des Moines,,,IA,retreat,operator,,,
+osm:node:6848806254,Double Triangle Ranch,"Putting God First Ministries, Inc.",,,SC,retreat,operator,,,
+osm:node:6896747788,Eagle's Nest,YMCA Camp Miller,,customers,MN,retreat,operator,,,
+osm:way:749915101,Earl Trent Assembly,Colbert-Lauderdale Baptist Association,,,AL,retreat,operator,,,
+osm:node:4041231141,Emmanuel Christian Campgrounds,Tri-County Baptist,,,NY,retreat,operator,,,
+osm:relation:16864104,Fairview Lake YMCA Camp,YMCA of the Oranges,,,NJ,retreat,operator,,,
+osm:way:1240589267,Forest Lake Camp & Conference Center,Iowa Baptist Convention,,,IA,retreat,operator,,,
+osm:way:428249233,Friendship Meadows Camp,LDS Church,,,UT,retreat,operator,,,
+osm:node:9080496147,Hoursemaster Village,YMCA of Greatter Seattle,,permit,WA,retreat,operator,,,
+osm:way:853527603,Inspiration Point at Spitzer Lake,Lutheran Brethren Bible Camp,,customers,MN,retreat,operator,,,
+osm:relation:11696948,Inspiration Point at Twin Oaks,Lutheran Brethren Bible Camp,,customers,MN,retreat,operator,,,
+osm:way:428271124,JR Properties Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:652962124,Lakeshore Camp & Retreat Center,Tennessee-Western Kentucky Conference of The United Methodist Church,,,TN,retreat,operator,,,
+osm:way:855623945,Legendary Lodge,Diocese of Helena,,,MT,retreat,operator,,,
+osm:relation:21158906,Little Thunder Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:1188525516,Lost Valley Bible Camp and Retreat Center,"Assemblies of God, Michigan District",,,MI,retreat,operator,,,
+osm:way:685558315,Luther Woods,Luther Park Bible Camp,,,WI,retreat,operator,,,
+osm:way:428273947,Lyman Lake Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:1062557567,Manidokan Camp and Retreat Center,Baltimore-Washington Conference of The United Methodist Church,,,MD,retreat,operator,,,
+osm:way:263299360,Meadowview Village,Green Lake Conference Center,,,WI,retreat,operator,Kept. The operator camping page does not list Meadowview Village for individual camping.,https://quest.glcc.org/camping.html,2026-12-27
+osm:way:428256300,Millcreek Pines Camp,LDS Church,,,UT,retreat,operator,,,
+osm:relation:11696745,Moon Beach,United Church Camps,,,WI,retreat,operator,,,
+osm:way:1324402278,Mount Morris Camp and Retreat Center,Moravian Church,,customers,WI,retreat,operator,,,
+osm:way:1191312384,North Central 4-H Camp,4-H,,,KY,retreat,operator,,,
+osm:way:428247931,Oakcrest Camp,LDS Church,,,UT,retreat,operator,,,
+osm:relation:11048923,Ox Lake Bible Camp,Lake Wapogasset Lutheran Bible Camp,,,WI,retreat,operator,,,
+osm:way:428292858,Petersen Park Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:326178692,Pine Meadow,Green Lake Conference Center,,,WI,retreat,operator,Kept. The operator camping page does not list Pine Meadow for individual camping.,https://quest.glcc.org/camping.html,2026-12-27
+osm:way:428293042,Piuta Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:1008955995,Quinipet Camp & Retreat Center,New York Conference of the United Methodist Church,,,NY,retreat,operator,,,
+osm:way:1319176810,Ranch Camp,Victory Bible Camp,,,AK,retreat,operator,,,
+osm:way:1412886462,Rustic Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:492679483,Sacramento Camp and Conference Center,The United Methodist Church,,,NM,retreat,operator,,,
+osm:way:475866366,Saint Paul Campground,Saint Paul African Methodist Episcopal Zion Church,,,SC,retreat,operator,,,
+osm:way:263299359,Shady Oak Circle,Green Lake Conference Center,,,WI,retreat,operator,Kept. The operator calls Shady Oak a group circle.,https://glcc.org/accommodations/lodging/shady-oak-circle-camping/,2026-12-27
+osm:node:11409998191,Shingle Hollow Congregational Holiness Camp Ground,Shingle Hollow Congregational Holiness Church,,,NC,retreat,operator,,,
+osm:way:428293931,Snydermill Recreation Camp,Church of Jesus Christ of Latter-day Saints,,,UT,retreat,operator,,,
+osm:way:518083907,Soldiers' Ridge,Towson Presbyterian Church,,,MD,retreat,operator,,,
+osm:way:150788633,Somerset Beach Campground,Southern Michigan Conference of the Free Methodist Church of North America,,,MI,not labeled,,Reviewed record. The operator takes nightly RV and tent reservations from individual campers.,https://www.somersetbeach.org/camping,2026-12-27
+osm:node:11228360787,The Pines,United Christian Youth Camp,,,AZ,retreat,operator,,,
+osm:node:11228360788,The Summit,United Christian Youth Camp,,,AZ,retreat,operator,,,
+osm:way:428294266,Timberlane Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:263299354,Tower View Circle,Green Lake Conference Center,,,WI,not labeled,,Reviewed record. The operator lists Tower View Circle for individual camping.,https://glcc.org/accommodations/lodging/tower-view-circle-camping/,2026-12-27
+osm:node:4846660246,Upper RV,Sacramento Camp and Conference Center,,,NM,retreat,operator,,,
+osm:way:827240201,Venture Camp,Victory Bible Camps,,,AK,retreat,operator,,,
+osm:relation:11048977,Wapo Bible Camp,Lake Wapogasset Bible Camp,,,WI,retreat,operator,,,
+osm:relation:17808482,Weber River Recreation Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:1478692105,West Piney Recreation Camp,The Church of Jesus Christ of Latter-Day Saints,,customers,ID,retreat,operator,,,
+osm:way:1233287271,White Lake Covenanter Camp,Reformed Presbyterian Church of North America,,,NY,retreat,operator,,,
+osm:way:430424880,Woodland Camp,LDS Church,,,UT,retreat,operator,,,
+osm:node:88476020,YMCA Camo Shady Brook,YMCA,,,CO,retreat,operator,,,
+osm:relation:10831070,YMCA Camp Alexander,South Wood County YMCA,,,WI,retreat,operator,,,
+osm:node:1720932265,YMCA Camp DuNord,YMCA,,customers,MN,retreat,operator,,,
+osm:node:6648871875,YMCA Camp Edwards,YMCA,,,CA,retreat,operator,,,
+osm:way:897246121,YMCA Camp Fitch,YMCA,,,PA,retreat,operator,,,
+osm:relation:20703475,YMCA Camp Kern,YMCA of Greater Dayton,no,,OH,retreat,operator,,,
+osm:relation:11488553,YMCA Camp Minikani,YMCA of Metropolitian Milwaukee,,,WI,retreat,operator,,,
+osm:node:356684460,YMCA Camp Roger,YMCA,,,UT,retreat,operator,,,
+osm:way:876870430,YMCA Camp Sherwin,YMCA,,,PA,retreat,operator,,,
+osm:way:43442411,YMCA Camp Sloper,YMCA Camp Sloper,,,CT,retreat,operator,,,
+osm:relation:12953644,YMCA Camp Woodstock,YMCA of Greater Hartford,,,CT,retreat,operator,,,
+osm:relation:10989983,YMCA Camp at Lake Nebagamon,Superior Douglas County Family YMCA,,,WI,retreat,operator,,,
+osm:way:428303488,Zions Peak Camp,LDS Church,,,UT,retreat,operator,,,
+osm:way:1536966659,B52 Scout Camping Area,USAFA,,permit,CO,scout,name,,,
+osm:node:11967646166,BSA Camp,,,,FL,scout,name,,,
+osm:node:7323150632,BSA Camp Hart,,,,PA,scout,name,,,
+osm:node:8441138817,Baca Ranch Scout Camporee,,,,NM,scout,name,,,
+osm:relation:10111220,Bear Paw Scout Camp,,,,WI,scout,name,,,
+osm:way:1559017114,Bovay Scout Ranch,,,customers,TX,scout,name,,,
+osm:node:4169935879,Boy Scout Camp,,,,CT,scout,name,,,
+osm:node:3633643368,Boy Scout Camp,,,,OR,scout,name,,,
+osm:node:3199380918,Boy Scout Camp,,,,WI,scout,name,,,
+osm:way:398822039,Boy Scout Camp Area,,,,CA,scout,name,,,
+osm:way:902011138,Boy Scout Camp Davy Crockett,,,,TN,scout,name,,,
+osm:node:10271695655,Boy Scout Camping Area,,,,PA,scout,name,,,
+osm:way:760859838,Boy Scout camp,,,,CT,scout,name,,,
+osm:node:3987139338,Boy Scout's of America,,,,NH,scout,name,,,
+osm:relation:21427879,Boy Scouts Camp Wah-Tut-Ca,,,,NH,scout,name,,,
+osm:node:4814532965,Boy Scouts of America: Camp Fletcher,,,,WI,scout,name,,,
+osm:way:1017011636,Camp Arrowhead Boy Scout Camp,,,,TX,scout,name,,,
+osm:node:1162285036,Camp Conewago - Boy Scouts of America,,,,PA,scout,name,,,
+osm:node:10312479863,Camp Cooper (BSA Cascade Pacific Council),Cascade Pacific Council,,,OR,scout,name,,,
+osm:node:4498380391,"Camp Daniel Boone, BSA",,,,NC,scout,name,,,
+osm:way:1292772979,Camp Dellwood Girl Scouts Camp,,,,IN,scout,name,,,
+osm:node:10838995064,Camp Kern BSA,,,,CA,scout,name,,,
+osm:node:3295730864,Camp Lakota - A Boyscouts of America Camp,,,,IL,scout,name,,,
+osm:node:9499199654,Camp Seph Mack - Boy Scouts of America,,,,PA,scout,name,,,
+osm:node:9750277455,Camp Trask BSA,,,,CA,scout,name,,,
+osm:way:467545082,Capik Scout Camp,,,,NJ,scout,name,,,
+osm:way:614491979,Elk Lick Scout Reserve,,,,PA,scout,name,,,
+osm:relation:12201883,Fred C. Andersen Scout Camp,,,,WI,scout,name,,,
+osm:way:43398010,Girl Scout Camp,,,,CT,scout,name,,,
+osm:way:43437899,Girl Scout Camp,,,,CT,scout,name,,,
+osm:way:39680065,Girl Scout Camp,,,,NJ,scout,name,,,
+osm:node:4570918456,Girl Scout Camp,,,,VA,scout,name,,,
+osm:node:6923864845,Gorham Scout Ranch,,,,NM,scout,name,,,
+osm:node:1853335184,Guss Blass Scout Reservation,,,,AR,scout,name,,,
+osm:relation:10736980,Hoard and Curtis Scout Camp,,,,WI,scout,name,,,
+osm:way:1302892894,K-M Scout Ranch,,,,MT,scout,name,,,
+osm:way:1243056305,Lakeside Boy Scouts Cabins,,,,OH,scout,name,,,
+osm:way:43436682,Laurel Trails Council Girl Scouts (Camp Seeley),,,,CT,scout,name,,,
+osm:way:476790419,Lone Tree Scout Reservation,,,,NH,scout,name,,,
+osm:way:43440247,Long Rivers Council (Boy Scouts Of America),,,,CT,scout,name,,,
+osm:way:1286604023,Lost Pines Scout Reservation,,,,TX,scout,name,,,
+osm:relation:13899697,Mataguay Scout Ranch,San Diego Imperial Council,,,CA,scout,name,,,
+osm:way:1562217621,McNair Cub Scout Adventure Camp,,,,TX,scout,name,,,
+osm:node:2140964052,"Narragansett Council, Boy Scouts of America, Cub World",,,,RI,scout,name,,,
+osm:way:43439597,Nw Ctgirl Scout Council (Camp Maria Pratt),,,,CT,scout,name,,,
+osm:way:43440632,Nw Ctgirl Scout Council (Camp Maria Pratt),,,,CT,scout,name,,,
+osm:node:4381675689,Oso Lake Scout Camp,,,,CA,scout,name,,,
+osm:way:30756784,Pine Hill Reservation — BSA,,,,NJ,scout,name,,,
+osm:way:816349555,Robert Woodruff Scout Reservation,,,,GA,scout,name,,,
+osm:node:12661046327,Scout Area,,,,MO,scout,name,,,
+osm:way:1421448965,Scout Area,,,,MO,scout,name,,,
+osm:node:9771058682,Scout Camp (Primitive),,,,TN,scout,name,,,
+osm:way:1222325196,Scout Camp Area,,,,FL,scout,name,,,
+osm:way:1567794167,Scout Camp Area,,,,WV,scout,name,,,
+osm:way:422113492,Scout Camp G2,,,,WA,scout,name,,,
+osm:node:2608601939,Scout Campsite #1,,,,KS,scout,name,,,
+osm:way:1327963491,Scout and Youth Campground,,,,KS,scout,name,,,
+osm:way:454772919,Seven Mountains Scout Camp,Juniata Valley Council,,,PA,scout,name,,,
+osm:node:12569143121,Seven Ranges Scout Reservation,Buckeye Council,,permit,OH,scout,name,,,
+osm:way:850291141,Singing Hills Girlscout Camp,,,,AK,scout,name,,,
+osm:way:43436497,Southwestern Ct. Girl Scouts Council-Camp Topside,,,,CT,scout,name,,,
+osm:way:1394966185,T.L. Storer Scout Reservation,,,,NH,scout,name,,,
+osm:way:1214498714,Tesomas Scout Camp,Samoset Camping,,,WI,scout,name,,,
+osm:node:5700329421,Toby Tubby BSA Camp,,,,MS,scout,name,,,
+osm:node:9795044730,Treasure Mountain Scout Camp,LDS Church,,,WY,scout,name,,,
+osm:node:4424414179,Two Sentinels Girl Scout Camp,,,,CA,scout,name,,,
+osm:way:616703973,Von Oven Scout Reservation,,,,IL,scout,name,,,
+osm:way:73031018,William's Scout Reservation,,,,OK,scout,name,,,
+osm:way:1180410640,Wright Patterson Scout Camp,,,permit,OH,scout,name,,,
+osm:way:1086539425,'Tent City' Cabins - High Adventure Staff,Owasippe Scout Reservation,,,MI,scout,operator,,,
+osm:node:1592039595,Abreu,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:996961972,Adirondacks,Boy Scouts of America,,,NC,scout,operator,,,
+osm:node:1592039603,Agua Fria Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039606,Aguila Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6601693136,American Creek Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6152716076,American Creek Cow Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039610,Anasazi Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039622,Apache Springs Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6379550649,Arrowhead Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:4927732754,Ash Mountain Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039625,Aspen Springs Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:9512593849,Azurite,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039635,Backache Springs Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:10216208424,Bailout Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039644,Baldy Skyline,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6379550643,Baldy Town,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039656,Bear Caves Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039655,Bear Creek Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:2356146743,Beatty Lakes,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:9512592406,Beatty Lakes Low Impact Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1607210995,Beaubien Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039671,Bent Camp (closed),Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:9888108315,"Billet Camp, FSR",Monmouth Council BSA,,,NY,scout,operator,,,
+osm:node:1592039673,Black Horse Creek Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:4590100518,Black Jacks Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039688,Black Mountain Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:3070652622,Bonita Cow Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:744488950,Boy Scout Camp Sites,Boy Scouts,,,PA,scout,operator,,,
+osm:way:43439223,Boy Scouts of America Troop 44,Boy Scouts of America,,,CT,scout,operator,,,
+osm:node:1592039703,Buck Creek Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:9938229422,Camp Arrowhead,Boy Scouts of America,yes,,SC,scout,operator,,,
+osm:node:8641993092,Camp Azalea Trails,Girl Scouts of San Gorgonio,,,CA,scout,operator,,,
+osm:way:445289508,Camp Balboa,Boy Scouts of America,,,CA,scout,operator,,,
+osm:way:859062381,Camp Barton BSA,"Baden Powell Council, BSA",,,NY,scout,operator,,,
+osm:way:767602153,Camp Birch Trails,Girl Scouts of the Northwestern Great Lakes,,,WI,scout,operator,,,
+osm:relation:10409841,Camp Black Hawk,Girl Scouts of Wisconsin - Badgerland Council,,,WI,scout,operator,,,
+osm:way:1086301958,Camp Blackhawk,Owasippe Scout Reservation,,customers,MI,scout,operator,,,
+osm:way:995058411,Camp Bob Hardin,Boy Scouts of America - Palmetto Council,,,NC,scout,operator,,,
+osm:way:755376928,Camp Brandenburg,Girl Scouts of Wisconsin - Badgerland Council,,,WI,scout,operator,,,
+osm:way:673339739,Camp Buffalo Bill,Greater Wyoming Council of the Boy Scouts of America,yes,,WY,scout,operator,,,
+osm:way:1452673783,Camp Burton,Boy Scouts,,,IA,scout,operator,,,
+osm:relation:20701062,Camp Butterworth,Girl Scouts of Western Ohio,yes,,OH,scout,operator,,,
+osm:way:1086301961,Camp Carlen,Owasippe Scout Reservation,,customers,MI,scout,operator,,,
+osm:way:830620980,Camp Cherry Valley,BSA,,,CA,scout,operator,,,
+osm:way:1391858347,Camp Comer Scout Reservation,Scouting America Greater Alabama Council,,customers,AL,scout,operator,,,
+osm:node:5775212689,Camp Conestoga,Girl Scouts of America,,,KS,scout,operator,,,
+osm:way:1086301962,Camp Crown,Owasippe Scout Reservation,,customers,MI,scout,operator,,,
+osm:way:767603883,Camp Cuesta,Girl Scouts of the Northwestern Great Lakes,,,WI,scout,operator,,,
+osm:relation:8731124,Camp Del O'Claire,Girl Scouts of the Northwestern Lakes,,,WI,scout,operator,,,
+osm:way:608189145,Camp Durant,"Occoneechee Council, Boy Scouts of America",yes,,NC,scout,operator,,,
+osm:relation:13666935,Camp Easton,Scouts BSA,,,ID,scout,operator,,,
+osm:way:755465274,Camp Ehawee,Girl Scouts of Wisconsin - Badgerland Council,,,WI,scout,operator,,,
+osm:way:893194875,Camp Emerson,"Boy Scouts of America, California Inland Empire Council",,,CA,scout,operator,,,
+osm:way:300421754,Camp Fife,Boy Scouts of America,,,UT,scout,operator,,,
+osm:node:636828594,Camp Friedlander,"Dan Beard Council, Boy Scouts of America",yes,,OH,scout,operator,,,
+osm:way:561606757,Camp George Thomas,Boy Scouts of America,,,OK,scout,operator,,,
+osm:node:2623016855,Camp Grizzly Boy Scout Camp,Boy Scouts of America,,,ID,scout,operator,,,
+osm:way:1315385020,Camp Hardee,Girl Scouts of America,,,NC,scout,operator,,,
+osm:node:12166177470,Camp Hayward,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:737316393,Camp Hiawatha,Boy Scouts of America,,,MI,scout,operator,,,
+osm:node:11751908515,Camp Ho Non Wah,Boy Scouts of America,,,SC,scout,operator,,,
+osm:node:2413697702,Camp Hoffman,Girl Scouts of Rhode Island,,,RI,scout,operator,,,
+osm:way:128155364,Camp Hugh Taylor Birch,Tecumseh Council Boy Scouts of America,yes,,OH,scout,operator,,,
+osm:relation:10481013,Camp Juniper Knoll,Girl Scouts of Greater Chicago and Northwest Indiana,,,WI,scout,operator,,,
+osm:relation:16841045,Camp La-No-Che,"Central Florida Council, BSA",,,FL,scout,operator,,,
+osm:way:462952198,Camp Lakota,Boy Scouts of America,,,IL,scout,operator,,,
+osm:way:1323895852,Camp Lavigne,Columbia Montour Council Boy Scouts of America,,,PA,scout,operator,,,
+osm:way:527599355,Camp Lazarus Boy Scout Reservation,"Boy Scouts of America, Simon Kenton Council",,,OH,scout,operator,,,
+osm:node:636830365,Camp Lower Craig,"Dan Beard Council, Boy Scouts of America",yes,,OH,scout,operator,,,
+osm:way:1356273373,Camp Mariott,"Goshen Scout Reservation, NCAC",,,VA,scout,operator,,,
+osm:way:43436243,Camp Mary Dean Vreeland (Girl Scouts),Connecticut Valley Girl Scouts,,,CT,scout,operator,,,
+osm:way:43438991,Camp Mattatuck,"Connecticut Rivers Council, Boy Scouts of America (Scouting America)",,,CT,scout,operator,,,
+osm:way:762767759,Camp Maude Eaton,Girl Scouts of Eastern Massachusetts,,,MA,scout,operator,,,
+osm:way:951327603,Camp Merrie-Wood,Girl Scouts of Connecticut,,,CT,scout,operator,,,
+osm:node:5775203602,Camp Miles,Boy Scouts of America,,,KS,scout,operator,,,
+osm:way:508244039,Camp Minsi,BSA Minsi Trails Council,yes,,PA,scout,operator,,,
+osm:way:605091817,Camp Molly Lauman,Girls Scouts of Ohio's Heartland,,,OH,scout,operator,,,
+osm:node:4179114306,Camp Mountain Run,BSA,,,PA,scout,operator,,,
+osm:way:767605275,Camp Nawakwa,Girl Scouts of the Northwestern Great Lakes,,,WI,scout,operator,,,
+osm:way:231284222,Camp No-Be-Bo-Sco,"Northern New Jersey Council, Boy Scouts of America",,,NJ,scout,operator,,,
+osm:relation:11851617,Camp Northwoods,Girl Scouts of Minnesota and Wisconsin River Valleys,,,WI,scout,operator,,,
+osm:way:1178496804,Camp Oakarro,"Northeast Illinois Council, BSA",,,IL,scout,operator,,,
+osm:way:1153495053,Camp Oklawaha,"Gulfstream Council, BSA",,,FL,scout,operator,,,
+osm:way:697419516,Camp Oyo,"Simon Kenton Council, Boy Scouts of America",,,OH,scout,operator,,,
+osm:way:1021307847,Camp PMI,"Goshen Scout Reservation, NCAC",,,VA,scout,operator,,,
+osm:node:4166165604,Camp Patiya,Boy Scouts of America,,,CO,scout,operator,,,
+osm:node:3558464643,Camp Pioneer,"Caddo Area Council, Boy Scouts of America",,,AR,scout,operator,,,
+osm:way:166268239,Camp Piperwood,Girl Scouts of Western New York,yes,,NY,scout,operator,,,
+osm:way:43438499,Camp Pomeraug,Boy Scouts Of America,,,CT,scout,operator,,,
+osm:relation:10481016,Camp Pottawatomie Hills,Girl Scouts of Wisconsin Southeast,,,WI,scout,operator,,,
+osm:way:897739602,Camp Preston Hunt,"Caddo Area Council, BSA",,,AR,scout,operator,,,
+osm:way:608190296,Camp Reeves,"Occoneechee Council, Boy Scouts of America",yes,,NC,scout,operator,,,
+osm:way:1086301956,Camp Reneker,Owasippe Scout Reservation,,customers,MI,scout,operator,,,
+osm:way:1096045857,Camp Rio Blanco,Girl Scouts of America,,permit,TX,scout,operator,,,
+osm:way:57404570,Camp River Ranch,Girl Scouts of Western Washington,,,WA,scout,operator,,,
+osm:way:753600770,Camp Rock Enon,Boy Scouts of America,yes,,VA,scout,operator,,,
+osm:node:6965186302,Camp Rodney,"Del-Mar-Va Council, Boy Scouts of America",yes,,MD,scout,operator,,,
+osm:way:1093002460,Camp Ross,NCAC-BSA,,,VA,scout,operator,,,
+osm:way:868205857,Camp Roundelay,Girl Scouts of Minnesota and Wisconsin Lakes and Pines,,,WI,scout,operator,,,
+osm:way:767606903,Camp Sacajawea,Girl Scouts of the Northwestern Great Lakes,,,WI,scout,operator,,,
+osm:way:968623120,Camp Scelkit,Girl Scouts of Maine,,,ME,scout,operator,,,
+osm:way:915597260,Camp Scherman,Girl Scouts of Orange County,,,CA,scout,operator,,,
+osm:way:300594619,Camp Shin-Go-Beek,Des Planes Valley Council- Boy Scouts of America,,,WI,scout,operator,,,
+osm:way:494301767,Camp Silver Brook,Girl Scouts of Wisconsin Southeast,,,WI,scout,operator,,,
+osm:way:1001677881,Camp Stambaugh,Boy Scouts of America,,,OH,scout,operator,,,
+osm:way:755474537,Camp Stetler,Girl Scouts of Wisconsin - Badgerland Council,,,WI,scout,operator,,,
+osm:node:2146382727,Camp Stonybrook,Girl Scouts of Western Ohio,yes,,OH,scout,operator,,,
+osm:way:543923637,Camp Teliogia,Girl Scouts of America,,,FL,scout,operator,,,
+osm:node:4721628436,Camp Thunder Ridge (BSA),"Crossroads of the West Council, Boy Scouts of America",,,UT,scout,operator,,,
+osm:way:729231999,Camp Todd,Girl Scouts of America,yes,,MD,scout,operator,,,
+osm:way:1098967909,Camp Tolochee,Boy Scouts of America,yes,,GA,scout,operator,,,
+osm:way:1474182313,Camp Tri-Mount,"Twin Rivers Council, Scouting America",,customers,NY,scout,operator,,,
+osm:way:300594618,Camp Twin Lakes,Bay-Lakes Council- Boy Scouts of America,,,WI,scout,operator,,,
+osm:way:1164528631,Camp Wakpominee,"Twin Rivers Council, Scouting America",,customers,NY,scout,operator,,,
+osm:way:654323657,Camp Westmoreland,Greater Alabama Council Boy Scouts of America,yes,,AL,scout,operator,,,
+osm:node:14138497007,Camp Wi-Wo-Ca,Girl Scouts of San Gorgonio Council,,,CA,scout,operator,,,
+osm:relation:11750717,Camp Wilderness,Northern Lights Council - Boy Scouts of America,,customers,MN,scout,operator,,,
+osm:way:758985986,Camp Winding River,Girl Scouts of Wisconsin Southeast,,,WI,scout,operator,,,
+osm:way:767424644,Camp Winnecomac,Girl Scouts of the Northwestern Great Lakes,,,WI,scout,operator,,,
+osm:way:1391850394,Camp Wolfeboro,BSA,,,CA,scout,operator,,,
+osm:way:1086301959,Camp Wolverine,Owasippe Scout Reservation,,customers,MI,scout,operator,,,
+osm:relation:18321899,Camp Workcoeman,Boy Scouts of America,yes,,CT,scout,operator,,,
+osm:way:1059901684,Camp Yankee Trails,Girl Scouts of Connecticut,,,CT,scout,operator,,,
+osm:node:1612273146,Campos Heck Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6391613076,Canyon Camp,Boy Scouts of America,yes,customers,IL,scout,operator,,,
+osm:node:1592039715,Carson Meadows,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6379550648,Cathedral Rock Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:3393251535,Chase Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6379550645,Chase Cow Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6379550647,Chase Ranch,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:769768362,Chinook Program Center,Girl Scouts of Wisconsin Southeast,,,WI,scout,operator,,,
+osm:node:1592039729,Cimarron River Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039740,Cimarroncito,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039743,Clarks Fork Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:996961973,Clear Creek,Boy Scouts of America,,,NC,scout,operator,,,
+osm:node:1592039746,Clear Creek Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:356797071,Cole Canoe Base,Boy Scouts Michigan Crossroads Council,,,MI,scout,operator,,,
+osm:node:1592039752,Comanche Creek Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039756,Comanche Peak Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:1279191960,Connelly Site,BSA,,,WA,scout,operator,,,
+osm:node:1592039768,Cook Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039769,Copper Park,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039770,Cottonwood Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:10276234277,Coyote Howl Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039783,Crags Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039784,Crater Lake Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039792,Crooked Creek Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:636829626,Cub Scout Adventure World,"Dan Beard Council, Boy Scouts of America",yes,,OH,scout,operator,,,
+osm:way:996961976,Cub World,Boy Scouts of America,,,NC,scout,operator,,,
+osm:node:7508437114,Custaloga Town Scout Reservation,French Creek Council BSA,,,PA,scout,operator,,,
+osm:node:1592039793,Cyphers' Mine Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:8780254998,"Dam Beard Camp, FSR",Monmouth Council BSA,,,NY,scout,operator,,,
+osm:node:1592039794,Dan Beard,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:50056906,Dan Beard Reservation,"Dan Beard Council, Boy Scouts of America",yes,,OH,scout,operator,,,
+osm:node:6379550654,Daves Lake,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039795,Dean Cow Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039796,Dean Cutoff Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1710523614,Dean Heck Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6379550644,Dean Skyline,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039797,Deer Lake Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039798,Deer Lake Mesa Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039800,Devils Wash Basin Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:7578428075,Divide Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:192380679,Dowling Aquatic Base,Boy Scouts of America,,,NM,scout,operator,,,
+osm:node:4605847850,Eagle Nest Lake State Park Campground,Philmont Scout Ranch,,,NM,not labeled,,Public campground by name: a New Mexico state park. It comes before the operator.,https://www.emnrd.nm.gov/spd/find-a-park/eagle-nest-lake-state-park/,2026-12-27
+osm:way:972497308,Eagle River Scout Camp,Boy Scouts of America,,customers,AK,scout,operator,,,
+osm:way:945567646,East Tent City,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:4584246610,Elkhorn,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039802,Ewells Park,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:1309042404,Family Camp,BSA,,,MO,scout,operator,,,
+osm:way:951582932,Female Staff Tent City,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039803,Fish Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039804,Flume Canyon,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:9888891387,Forestburg Scout Reservation,Monmouth Council BSA,,,NY,scout,operator,,,
+osm:node:1592039806,French Henry,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:133341792,Gamehaven Scout Camp,Gamehaven Council / Boy Scouts of America,,,MN,scout,operator,,,
+osm:node:6152568572,Garcia Cow Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:994062467,Gerald L. Lawhorn Scouting Base,Boy Scouts of America,yes,,GA,scout,operator,,,
+osm:way:1381855640,Girl Scouts of Connecticut Camp Laurel,Girl Scouts of Connecticut,,,CT,scout,operator,,,
+osm:way:1086301957,Gray Staff Village,Owasippe Scout Reservation,,customers,MI,scout,operator,,,
+osm:node:1592039808,Greenwood Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039810,Harlan Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:3557381682,Hawk Mountain Scout Reservation,"Hawk Mountain Scout Council, Scouting America",yes,,PA,scout,operator,,,
+osm:node:2986045879,Hawkeye Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039812,Head of Dean,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:9513935778,Heck Meadow,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:3393251536,Hells Fire Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:732796796,Henderson Scout Reservation,Boy Scouts of America,,,NY,scout,operator,,,
+osm:way:314929989,Henson Scout Reservation,"Del-Mar-Va Council, Boy Scouts of America",yes,,MD,scout,operator,,,
+osm:node:9485161203,Herradura Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:405385709,Homebound Tent City,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:3070509683,Horse Canyon,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1611180328,House Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039815,Hunting Lodge,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:relation:10541852,Indian Mound Scout Reservation,"Three Harbors Council, Boy Scouts of America",,,WI,scout,operator,,,
+osm:node:1592039816,Indian Writings Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:405386502,Infirmary Tent City,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1611097167,Iris Park,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:860508270,Jax Camp,Bay-Lakes Council of the Boy Scouts of America,,,WI,scout,operator,,,
+osm:way:43438968,John and Frederica Johnson Memorial Camp,Boy Scouts,,,CT,scout,operator,,,
+osm:relation:11030401,L.E. Phillips Scout Reservation,Chippewa Valley Council of Boy Scouts of America,,,WI,scout,operator,,,
+osm:node:8320014993,La Grulla Cow Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039817,Lamberts Mine Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:9486377583,Line Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:3070509684,Little Costilla Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:9512592407,Little Costilla Low Impact Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6379550646,Little Twin Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039818,Lookout Meadow Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039820,Lost Cabin Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:2271285280,Lost Gap Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6379550653,Lovato Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039821,Lovers Leap Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039823,Lower Bonito Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039824,Lower Sawmill Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:9485161204,Magpie,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:relation:18363717,Many Point Scout Camp,"Northern Star Council, Boy Scouts of America",,customers,MN,scout,operator,,,
+osm:node:1865216771,Martinez Springs Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:13070064575,Mataguay,Scouting America,,customers,CA,scout,operator,,,
+osm:node:1592039830,Maxwell,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039831,McBride Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:4072771874,McCrystal Creek Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:3070509685,Metcalf Station,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:4072771875,Middle Ponil Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039832,Miners Park Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:4072771876,Minnette Meadows Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039833,Miranda,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:9487537189,Mistletoe Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039844,Mt Phillips Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:2356146750,NFS Cimarron Campground,Philmont Scout Ranch,,,NM,not labeled,,Public campground by name: a Forest Service campground in Carson National Forest. It comes before the operator.,https://www.fs.usda.gov/r03/carson/recreation/cimarron-campground,2026-12-27
+osm:node:1592039849,New Dean,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039854,North Fork Urraca Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6379550642,North Ponil Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039857,Old Abreu Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039865,Olympia Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:relation:13093525,"Outdoor Education Center, Cornhusker Council, Scouting America","Cornhusker Council, Scouting America",,customers,NE,scout,operator,,,
+osm:way:149654851,Phillippo Scout Reservation,BSA Northern Star Council,,,MN,scout,operator,,,
+osm:relation:8731194,Phillips Scout Camp,Boy Scouts of America Samoset Council,,,WI,scout,operator,,,
+osm:relation:17942939,Pine Ridge Scout Camp,Boy Scouts of America,yes,,IL,scout,operator,,,
+osm:node:6379550655,Pinyon Flats Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:10276234278,Placer,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039870,Ponderosa Park Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039874,Ponil,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039888,Porcupine Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039889,Pueblano,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039890,Pueblano Ruins Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:9890701269,Quail Hill Scout Reservation,Monmouth Council BSA,,,NJ,scout,operator,,,
+osm:node:7229581650,Quivira Scout Ranch,Boy Scouts of America Quivira Council,,,KS,scout,operator,,,
+osm:node:7578428073,Rabbit Ear,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039909,Rayado River Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:1079521572,Red Bud,Falley Scout Reservation,,,KS,scout,operator,,,
+osm:node:1592039917,Red Hills Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039921,Rich Cabins,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039926,Rimrock Park Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039929,Ring Place Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:9528543839,Ringtail,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039939,Rocky Mountain Scout Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6379550651,Saladon Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:550295243,San Isabel Scout Ranch,Rocky Mountain Council Boy Scouts of America,,,CO,scout,operator,,,
+osm:node:1592039945,Santa Claus,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039949,Sawmill,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:996961971,Scout World,Boy Scouts of America,,,NC,scout,operator,,,
+osm:node:1592039953,Seally Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039967,Shaefers Pass Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039969,Sioux Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1710523615,Slate Hill Heck Low Impact Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:945567597,South Tent City,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:945567647,Staff Tent City,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039977,Stockade Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:2723921873,Stockade Ridge Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039983,Stone Wall Pass,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:2861410689,Summit Bechtel Reserve,Boy Scouts of America,yes,,WV,scout,operator,,,
+osm:way:1077845904,Tanah Keeta Scout Reservation,Gulf Stream Council - Boy Scouts of America,,,FL,scout,operator,,,
+osm:node:1592039989,Thunder Ridge Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6379550650,Tolby Headwaters,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592039992,Tooth Ridge Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040001,Toothache Springs Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:9487537164,Touch-Me-Not Creek Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:4072771880,Trail Canyon Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:405385726,Trailbound Tent City,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:996961970,Training/Challenger,Boy Scouts of America,,,NC,scout,operator,,,
+osm:node:1592040017,Turkey Creek Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040018,Upper Bench Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040019,Upper Clarks Fork Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040026,Upper Dean Cow,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:10766143442,Upper Greenwood Low Impact Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040029,Upper Sawmill Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040033,Urraca Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040041,Ute Park Pass,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040045,Ute Springs Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040048,Vaca Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040053,Visto Grande Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040056,Webster Lake Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040064,Webster Parks Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040065,Webster Pass,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:4072771882,Whistle Punk Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1609576584,Whiteman Vega,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040067,Wild Horse Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:6379550652,Wild Horse Park Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:node:1592040080,Zastrow Camp,Philmont Scout Ranch,,,NM,scout,operator,,,
+osm:way:166907025,BSA Camp McConnell,,yes,,CA,scout,tag,,,
+osm:node:9837404696,Basswoods,,yes,,MI,scout,tag,,,
+osm:node:9837393120,Beeches,,yes,,MI,scout,tag,,,
+osm:node:3150245913,Beeches,,yes,,OH,scout,tag,,,
+osm:node:3150245882,Berry Patch,,yes,,OH,scout,tag,,,
+osm:way:1098969751,Black Creek Scout Reservation,,yes,,GA,scout,tag,,,
+osm:node:9837404695,Butternut,,yes,,MI,scout,tag,,,
+osm:way:860295686,Camp Big Timber,,yes,customers,IL,scout,tag,,,
+osm:node:11922833154,Camp Carpenter,Daniel Webster Council,yes,,NH,scout,tag,,,
+osm:way:433211744,Camp Decorah,,yes,,WI,scout,tag,,,
+osm:node:454513578,Camp Falling Rock Boy Scout Reservation,,boy,,OH,scout,tag,,,
+osm:way:1117067942,Camp Herms BSA,,yes,,CA,scout,tag,,,
+osm:node:442755584,Camp Ken-Jockety & Elam Environmental Center,,girl,,OH,scout,tag,,,
+osm:way:326379664,Camp Lowden,Blackhawk Area Council,yes,,IL,scout,tag,,,
+osm:relation:19059012,Camp Maple Dell (BSA),,yes,,UT,scout,tag,,,
+osm:relation:14592734,Camp Sequassen,Connecticut Yankee Council,yes,,CT,scout,tag,,,
+osm:way:1106457335,Camp Tifie,Crossroads of the West Council,yes,,UT,scout,tag,,,
+osm:node:4382850868,Ceder Glen,,yes,,CA,scout,tag,,,
+osm:way:1308831110,Cuyuna Scout Camp,,yes,customers,MN,scout,tag,,,
+osm:node:9837393118,Dogwoods,,yes,,MI,scout,tag,,,
+osm:way:115057279,Ed Bryant Scout Reservation,,yes,,WI,scout,tag,,,
+osm:node:9837393121,Elms,,yes,,MI,scout,tag,,,
+osm:node:4382850851,Grace Cabins,,yes,,CA,scout,tag,,,
+osm:node:4834833468,Hale Scout Reservation,,yes,,OK,scout,tag,,,
+osm:way:1097533352,Hickories,,yes,,MI,scout,tag,,,
+osm:node:9837393122,Maples,,yes,,MI,scout,tag,,,
+osm:node:9837393117,Oaks,,yes,,MI,scout,tag,,,
+osm:node:3150245924,Quaker Ridge,,yes,,OH,scout,tag,,,
+osm:way:394184788,Rotawanis Boy Scout Camp,,yes,,PA,scout,tag,,,
+osm:node:3816537439,Shepherds Field,,yes,,NC,scout,tag,,,
+osm:node:9837393119,Tulip Poplars,,yes,,MI,scout,tag,,,
+osm:node:3150245934,Windy Heights,,yes,,OH,scout,tag,,,
+osm:node:8278543117,Abram’s Creek Retreat & Campground,,,,WV,not labeled,,,,
+osm:way:445129258,Alamo Area SKP Co-Op Retreat,,,,TX,not labeled,,,,
+osm:node:14090507292,Aspen Valley RV Park,Trinity Pines Camp & Conference Center,,,ID,not labeled,,,,
+osm:way:739604416,Bashore Scout Reservation,Scouting BSA,,permissive,PA,not labeled,,,,
+osm:way:1242132589,Belle River Retreat,,,,MO,not labeled,,,,
+osm:way:1204228675,Black Rock Retreat,,,,PA,not labeled,,,,
+osm:node:8301666444,Boy Scout,United States Forest Service,,,ID,not labeled,,,,
+osm:relation:13607682,Boy Scout  Camp Pellissippi,Great Smoky Mountains Council - Boy Scouts of America,,permissive,TN,not labeled,,,,
+osm:way:948308788,Boy Scout Campground,United States Forest Service,,customers,UT,not labeled,,,,
+osm:way:1259959836,Boy Scout Park RV Park,,,,TX,not labeled,,,,
+osm:node:9309629662,Boy Scout Point,,,,MN,not labeled,,,,
+osm:node:13568624151,Boy Scout Trail Camp,,,,CA,not labeled,,,,
+osm:way:1409976421,Brooks Memorial State Park Retreat Center,,,,WA,not labeled,,,,
+osm:way:957418293,Camp Cowles Scout Ranch,Inland Northwest Concuil BSA,,permissive,WA,not labeled,,,,
+osm:way:1190015660,Camp Loll,"Trapper Trails Council, BSA",,permissive,WY,not labeled,,,,
+osm:way:672911186,Camp Scouthaven,,,permissive,NY,not labeled,,,,
+osm:node:13672527350,Camp Wood,YMCA,,yes,KS,not labeled,,,,
+osm:node:11075150295,Church Creek Shelter,National Forest Service,,,WA,not labeled,,,,
+osm:node:357753488,Church Grove,,,,NE,not labeled,,,,
+osm:node:12001758758,Church Hill Dam (4),,,,ME,not labeled,,,,
+osm:node:12001758755,Church Hill Ridge (1),,,,ME,not labeled,,,,
+osm:node:7724636148,Copperhead Retreat,,,,PA,not labeled,,,,
+osm:way:915738342,Cornerstone Conference Retreat,,,,TX,not labeled,,,,
+osm:way:427317461,Cornerstone Retreat Family Campground,,,,IN,not labeled,,,,
+osm:relation:21032725,Doe Bay Resort & Retreat,,,,WA,not labeled,,,,
+osm:way:1476232146,Elysian Retreat,,,,WA,not labeled,,,,
+osm:way:1085990428,Ensign Ranch,The Church of Jesus Christ of Latter-day Saints,,permissive,WA,not labeled,,,,
+osm:node:5735253621,Farmington Conference Center,,,,ME,not labeled,,,,
+osm:node:5758852121,Farmington Conference Center,,,,ME,not labeled,,,,
+osm:way:1033631630,Ferry Beach Resort and Conference Center - Camping Site,,,,ME,not labeled,,,,
+osm:way:681862607,Fishermans Retreat,,,,CA,not labeled,,,,
+osm:way:1416438926,Flatonia Glamping & RV Retreat,,,,TX,not labeled,,,,
+osm:node:7848171485,Forest Retreat RV Park,,,,TX,not labeled,,,,
+osm:relation:10142909,Heartwood Conference Center and Retreat,,,,WI,not labeled,,,,
+osm:node:13619008392,Hidden Lake Retreat,,,,NC,not labeled,,,,
+osm:way:1063298148,Hocking River RV Park,Central Ohio District Church of the Nazarene,,,OH,not labeled,,,,
+osm:way:603760978,Island Retreat RV Park,,,,AL,not labeled,,,,
+osm:way:693022284,Kimble County Scout Grounds,Kimble County,,,TX,not labeled,,,,
+osm:way:1531059182,Lake Maurer Retreat,,,,MO,not labeled,,,,
+osm:way:1298146532,Lake Michigan Family Campground,Methodist Church,,yes,MI,not labeled,,,,
+osm:node:7911631028,"Legacy Adventures Ministry, Inc",,,,AZ,not labeled,,,,
+osm:node:10995244141,Little Emma's Sweet Retreat,Ed & Kitty,,customers,VT,not labeled,,,,
+osm:relation:19233081,Long's Retreat,,,,OH,not labeled,,,,
+osm:way:396313607,Lopez Canyon Conference Center and Camp,,,,CA,not labeled,,,,
+osm:way:1125191115,Lumen Nature Retreat,,,customers,NH,not labeled,,,,
+osm:node:1328094194,Lutheran Lakeside,,,,IA,not labeled,,,,
+osm:relation:10481015,Lutherdale Ministries,,,customers,WI,not labeled,,,,
+osm:way:1167235815,Marlee's RV Retreat,,,,TX,not labeled,,,,
+osm:way:1562654495,Meade State Park Boy Scout Campground,,,,KS,not labeled,,,,
+osm:node:9868183771,Methodist Cove Campground,,,,NE,not labeled,,,,
+osm:node:10302088977,Moravian Falls Family Campground & Cabin Rentals,,,,NC,not labeled,,,,
+osm:node:10606318724,Mountain Retreat RV Park,,,,NC,not labeled,,,,
+osm:node:4236725124,Newport News Park Boy Scout Primitive Camping,Newport News Parks and Recreation.,,,VA,not labeled,,,,
+osm:way:513706198,Northeast Campgrounds,Elkhart County 4-H Fairgrounds,,,IN,not labeled,,,,
+osm:way:513706196,Northwest Campgrounds,Elkhart County 4-H Fairgrounds,,,IN,not labeled,,,,
+osm:node:5620578879,Old Church Campground,,,,UT,not labeled,,,,
+osm:node:11108220185,Old Stone Church Trailhead Camping,,,,OH,not labeled,,,,
+osm:node:1459344232,Pete's Retreat Campground & RV Park,,,,MN,not labeled,,,,
+osm:way:1132533036,Peters Scout Camp,Delaware Forest Service,,permit,DE,not labeled,,,,
+osm:way:1280364285,Pleasant Valley Veterans Retreat,Pleasant Valley Veterans Retreat,,,AZ,not labeled,,,,
+osm:node:10093505324,Plumtree Campground and Retreat,,,,NC,not labeled,,,,
+osm:node:158575999,Presbyterian Point,,,,VA,not labeled,,,,
+osm:node:4927803896,Quaker Cove Retreat,,,,WA,not labeled,,,,
+osm:relation:18011289,Refreshing Mountain Retreat and Adventure Center,,,,PA,not labeled,,,,
+osm:way:708132676,Renfro's Lakeside Retreat,,,,AK,not labeled,,,,
+osm:node:5140494649,Retreat at 971 RV Park,,,,TX,not labeled,,,,
+osm:node:13992288872,Roamers Retreat Campground,,,,PA,not labeled,,,,
+osm:relation:16871727,Rocky Bottom Retreat and Conference Center for the Blind,,,,SC,not labeled,,,,
+osm:way:1330465441,S bar F Scout Ranch,Scouting America,only,permissive,MO,not labeled,,,,
+ridb:233968,SCOUT MOUNTAIN CAMPGROUND,Pinnacle Parks LLC,,,ID,not labeled,,,,
+osm:node:11037217938,San Marcos River Retreat,Paula and Tom Goynes,,,TX,not labeled,,,,
+osm:node:3334953965,Scout,,,,MO,not labeled,,,,
+osm:node:8301666435,Scout Camp,United States Forest Service,,,ID,not labeled,,,,
+osm:node:7419638646,Scout City Park,,,,IA,not labeled,,,,
+osm:node:8555675834,Scout Hollow Campground,,,,MI,not labeled,,,,
+ridb:232789,Scout Lake,,,,OR,not labeled,,,,
+osm:way:973149618,Scout Ridge Camping Area,,,,IN,not labeled,,,,
+osm:node:8325150713,Scout's Rest,,,,NE,not labeled,,,,
+osm:way:882186823,Scoutcraft Area,,,,CT,not labeled,,,,
+osm:way:819990745,Scouting Knob,,,,PA,not labeled,,,,
+osm:node:8385871390,Scouts Point,,,,VT,not labeled,,,,
+osm:way:351214755,Snow Mountain Ranch Guest Campground,YMCA of the Rockies,,yes,CO,not labeled,,,,
+osm:way:513706197,South Campgrounds,Elkhart County 4-H Fairgrounds,,,IN,not labeled,,,,
+osm:way:1098970977,Southern Retreat RV Park,,,,GA,not labeled,,,,
+osm:node:14483572701,Spencer Lake Christian Center,,,,WI,not labeled,,,,
+osm:node:4354450089,St Thomas Episcopal Church,,,,WY,not labeled,,,,
+osm:way:1197155458,Stone Church Horse Campground,,,yes,OH,not labeled,,,,
+osm:way:263153854,Summersville Lake Retreat,,,,WV,not labeled,,,,
+osm:way:423050242,The Retreat,,,,OR,not labeled,,,,
+osm:node:14138225128,The Retreat RV Park,,,,AL,not labeled,,,,
+osm:way:29681711,Treasure Valley Scout Reservation,Heart of New England Council,,permissive,MA,not labeled,,,,
+osm:way:800229221,Triple T Resort & Conference Center,,,,TX,not labeled,,,,
+osm:way:346025022,Turn 2 Retreat,,,,MI,not labeled,,,,
+osm:node:14280852601,Wewoka Woods Adventist Center,,,,OK,not labeled,,,,
+osm:way:34901933,William H. Pouch Scout Camp,,,permissive,NY,not labeled,,,,
+osm:way:971048656,Woodcrest Retreat,Woodcrest Retreat Association,,,PA,not labeled,,,,

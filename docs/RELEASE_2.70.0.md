@@ -3,7 +3,7 @@
 Version 2.70.0, service worker cache `kt-v143`. Built on 2.69.0. Approved by Chuck on December 27, 2026: keep uncertain camps listed with a warning, and hide only camps confirmed private.
 
 ## What changes
-- 654 listings now say "Scout or group camp. Public access not confirmed." in the popup, the campsite list, route results and the state pages.
+- 648 listings now say "Scout or group camp. Public access not confirmed." in the popup, the campsite list, route results and the state pages.
 - No listing is added or removed. No id, name, fee or filter changes.
 - Camps whose own OpenStreetMap record says private, no access or military were already left out. That rule is unchanged, and a test covers it.
 
@@ -14,15 +14,32 @@ Every published OpenStreetMap listing with a Scout, church, YMCA, 4-H, retreat o
 - Before that, three changes came from the review. County 4-H fairgrounds are skipped. Tri-County Baptist counts as a church. "Girls Scouts" counts as Girl Scouts.
 - The full list, labeled and not labeled, is in `docs/audit/2.70.0-group-camps.csv`.
 
-This checks the names against the rule. It does not check whether any camp takes the public. Nobody contacted the camps.
+## Second review, after the independent check
+The first version labeled 654. The independent review found public campgrounds among them. All 654 were read again, with the operator-only matches first, and six lost the warning.
+
+| Listing | Why |
+|---|---|
+| Eagle Nest Lake State Park Campground, NM | A state park. OpenStreetMap names Philmont Scout Ranch as operator |
+| NFS Cimarron Campground, NM | A Forest Service campground. Same operator tag |
+| Somerset Beach Campground, MI | The operator takes nightly RV and tent reservations |
+| Covenant Hills Campground, MI | The operator listing says it is open to all visitors |
+| Anderson Cabins & Camping, WI | Green Lake Conference Center lists it for individual camping |
+| Tower View Circle, WI | Green Lake Conference Center lists it for individual camping |
+
+- The first two are a rule fix: a public name now comes before the operator and the `scout` tag.
+- The other four are exact records in `PUBLIC_REVIEWED`. The id and the name must both match. A private mark on the record still hides it.
+- Nine others were looked up and keep the warning. Cedar Grove and Shady Oak at Green Lake are group circles. Samish Island rents to non-profit groups. Camp Sloggett no longer offers tent camping.
+- Sources are in the audit file. A word such as "Campground" in the name is not proof of public access, so it is not a rule.
+
+This checks the names against the rule, and 15 camps against a web source. For the other labeled camps, nothing here checks whether they take the public. Nobody contacted the camps.
 
 ## The rule
 `groupCamp` in `data-quality.js`. It reads only the OpenStreetMap element's own name, operator and tags.
 
 | Basis | Listings |
 |---|---|
-| Scout group named as operator | 300 (164 are Philmont Scout Ranch) |
-| Church, YMCA, 4-H or retreat group as operator | 123 |
+| Scout group named as operator | 298 (162 are Philmont Scout Ranch) |
+| Church, YMCA, 4-H or retreat group as operator | 119 |
 | Church, YMCA, 4-H or retreat camp by name | 130 |
 | Scout camp by name | 69 |
 | OpenStreetMap `scout` tag | 32 |
