@@ -43,3 +43,6 @@ Listing by listing, against main at 23f2765: 1,052 listings removed, all outside
 - The first load of `withdrawn.json` grows from 26 KB to 74 KB compressed.
 - The download rectangles are unchanged. A campground outside every rectangle is still not found.
 - 59 groups of listings share exact coordinates. They are not changed here and stay open in #299.
+
+## A test correction
+`tests/browser/identity.spec.js` compared the index with `rig_friendly`, a raw field. The app filters by `rigFilterSet`, which also reads the Recreation.gov site counts. Tuttle Creek Campground differs between the two, on main as well. The change in this release moved it into the test's sample. The test now reads what the app uses. The app was right.

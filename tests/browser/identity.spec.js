@@ -38,7 +38,7 @@ function capture(page,ids,filters){
     const out={};
     for(const id of ids){
       const f=KampTrailData.getCampsiteById(id),p=f.properties,html=KampTrailData.popupHTML(f);
-      out[id]={id:p.id,ids:[p.id,...[...(p.legacy_ids||[])].filter(x=>x!==p.id).sort()],filter:DataQuality.amenityFilterSets(p),rig:[...p.rig_friendly].sort(),fee:p.fee_status,type:p.type,
+      out[id]={id:p.id,ids:[p.id,...[...(p.legacy_ids||[])].filter(x=>x!==p.id).sort()],filter:DataQuality.amenityFilterSets(p),rig:[...DataQuality.rigFilterSet(p)].sort(),fee:p.fee_status,type:p.type,
         claims:[...html.matchAll(/data-amenity="([a-z_]+)" data-status="([a-z_]+)"/g)].map(m=>m[1]+'='+m[2]).sort(),
         outcomes:filters.map(x=>DataQuality.applyFilters([f],{...KampTrailData.getDefaultFilters(),...x}).length)};
     }
