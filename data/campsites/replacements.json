@@ -1,0 +1,110 @@
+{
+ "version": 1,
+ "note": "Reviewed links from a retired listing to the current one. Shown as a link only. Saved stops, notes, dates and reviews are never changed. A similar name or a short distance is never enough.",
+ "replacements": [
+  {
+   "old_id": "osm:node:11300560914",
+   "new_id": "osm:way:1587703580",
+   "verified_by": "Claude, from the OpenStreetMap edit history",
+   "verified_at": "2026-12-27",
+   "source_note": "OpenStreetMap changeset 192726200 took the campground tag off the old record and created the new one, both named \"Curtis Gulch Campground\".",
+   "source_url": "https://www.openstreetmap.org/changeset/192726200"
+  },
+  {
+   "old_id": "osm:node:13113127218",
+   "new_id": "osm:way:1591481019",
+   "verified_by": "Claude, from the OpenStreetMap edit history",
+   "verified_at": "2026-12-27",
+   "source_note": "OpenStreetMap changeset 193029255 took the campground tag off the old record and created the new one, both named \"Casper East RV Park & Campground\".",
+   "source_url": "https://www.openstreetmap.org/changeset/193029255"
+  },
+  {
+   "old_id": "osm:node:2535857798",
+   "new_id": "osm:relation:22989788",
+   "verified_by": "Claude, from the OpenStreetMap edit history",
+   "verified_at": "2026-12-27",
+   "source_note": "OpenStreetMap changeset 193079028 took the campground tag off the old record and created the new one, both named \"Tough Creek Campground\".",
+   "source_url": "https://www.openstreetmap.org/changeset/193079028"
+  },
+  {
+   "old_id": "osm:node:2918151782",
+   "new_id": "osm:way:1592924474",
+   "verified_by": "Claude, from the OpenStreetMap edit history",
+   "verified_at": "2026-12-27",
+   "source_note": "OpenStreetMap changeset 193111037 took the campground tag off the old record and created the new one, both named \"Malone Bay Campground\".",
+   "source_url": "https://www.openstreetmap.org/changeset/193111037"
+  },
+  {
+   "old_id": "osm:node:3221356100",
+   "new_id": "osm:way:1595673519",
+   "verified_by": "Claude, from the OpenStreetMap edit history",
+   "verified_at": "2026-12-27",
+   "source_note": "OpenStreetMap changeset 193488143 took the campground tag off the old record and created the new one, both named \"Trail Creek Campground\".",
+   "source_url": "https://www.openstreetmap.org/changeset/193488143"
+  },
+  {
+   "old_id": "osm:node:3513610789",
+   "new_id": "osm:node:14459187101",
+   "verified_by": "Claude, from the OpenStreetMap edit history",
+   "verified_at": "2026-12-27",
+   "source_note": "OpenStreetMap changeset 192941550 took the campground tag off the old record and created the new one, both named \"Hoegee's camp\".",
+   "source_url": "https://www.openstreetmap.org/changeset/192941550"
+  },
+  {
+   "old_id": "osm:node:3674325926",
+   "new_id": "osm:node:14507722989",
+   "verified_by": "Claude, from the OpenStreetMap edit history",
+   "verified_at": "2026-12-27",
+   "source_note": "OpenStreetMap changeset 193571316 took the campground tag off the old record and created the new one, both named \"Butte Creek campground\".",
+   "source_url": "https://www.openstreetmap.org/changeset/193571316"
+  },
+  {
+   "old_id": "osm:node:6341299387",
+   "new_id": "osm:way:1595677794",
+   "verified_by": "Claude, from the OpenStreetMap edit history",
+   "verified_at": "2026-12-27",
+   "source_note": "OpenStreetMap changeset 193489095 took the campground tag off the old record and created the new one, both named \"Reno Horse Camp\".",
+   "source_url": "https://www.openstreetmap.org/changeset/193489095"
+  },
+  {
+   "old_id": "osm:node:7489794567",
+   "new_id": "osm:way:1590187777",
+   "verified_by": "Claude, from the OpenStreetMap edit history",
+   "verified_at": "2026-12-27",
+   "source_note": "OpenStreetMap changeset 192889862 took the campground tag off the old record and created the new one, both named \"Appleton Municipal Campground - Mill Pond Park\".",
+   "source_url": "https://www.openstreetmap.org/changeset/192889862"
+  },
+  {
+   "old_id": "osm:node:7888578704",
+   "new_id": "osm:way:1587703031",
+   "verified_by": "Claude, from the OpenStreetMap edit history",
+   "verified_at": "2026-12-27",
+   "source_note": "OpenStreetMap changeset 192726089 took the campground tag off the old record and created the new one, both named \"Lefleur's Bluff State Park\".",
+   "source_url": "https://www.openstreetmap.org/changeset/192726089"
+  },
+  {
+   "old_id": "osm:relation:21183300",
+   "new_id": "osm:way:1597429217",
+   "verified_by": "Claude, from the OpenStreetMap edit history",
+   "verified_at": "2026-12-27",
+   "source_note": "OpenStreetMap changeset 193774243 took the campground tag off the old record and created the new one, both named \"Antilon Lake Campground\".",
+   "source_url": "https://www.openstreetmap.org/changeset/193774243"
+  },
+  {
+   "old_id": "osm:way:1539609143",
+   "new_id": "osm:way:1587515077",
+   "verified_by": "Claude, from the OpenStreetMap edit history",
+   "verified_at": "2026-12-27",
+   "source_note": "OpenStreetMap changeset 192713506 took the campground tag off the old record and created the new one, both named \"Dogwood Family Campground\".",
+   "source_url": "https://www.openstreetmap.org/changeset/192713506"
+  },
+  {
+   "old_id": "osm:way:222071776",
+   "new_id": "osm:relation:23154989",
+   "verified_by": "Claude, from the OpenStreetMap edit history",
+   "verified_at": "2026-12-27",
+   "source_note": "OpenStreetMap changeset 193745425 took the campground tag off the old record and created the new one, both named \"Homer Spit Campground\".",
+   "source_url": "https://www.openstreetmap.org/changeset/193745425"
+  }
+ ]
+}

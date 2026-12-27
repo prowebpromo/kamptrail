@@ -1,7 +1,7 @@
 // Versioned local assets, persistent visited data, and saved USGS Topo tiles chosen by the visitor.
-const VERSION = 'kt-v143';
+const VERSION = 'kt-v144';
 // The release build replaces 'source' with a hash of every shell file (scripts/build-release.js).
-const SHELL_DIGEST = '1edc3f11ef79';
+const SHELL_DIGEST = 'dacc14510a6a';
 const TOPO_TILES = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/';
 const PREFIX = `kamptrail:${self.registration.scope}:`;
 const SHELL_CACHE = `${PREFIX}${VERSION}-${SHELL_DIGEST}`;
@@ -17,11 +17,11 @@ const PACKED_CACHE = `${PREFIX}fcc-packed-v1`;
 const COVERAGE_CACHE = `${PREFIX}fcc-tiles-v1`;
 const CLEARANCE_CACHE = `${PREFIX}clearance-v1`;
 const SHELL = [
-  './','index.html','provider-config.json','locale.add29ed2ea.js?v=2.70.0','app.bundle.7901127d71.js?v=2.70.0','analytics.bundle.js','shell.5adf2fe9a2.js?v=2.70.0','beta.268de9307a.js?v=2.70.0','map-loader.1516a2befa.js?v=2.70.0','app.335b09889b.css?v=2.70.0','data/places-us.json','manifest.json','brand-mark.svg','apple-touch-icon.png','favicon-32.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','og.png',
+  './','index.html','provider-config.json','locale.2037b58d21.js?v=2.71.0','app.bundle.680788ced6.js?v=2.71.0','analytics.bundle.js','shell.b16092d9bc.js?v=2.71.0','beta.3502426a41.js?v=2.71.0','map-loader.d45055db9f.js?v=2.71.0','app.335b09889b.css?v=2.71.0','data/places-us.json','manifest.json','brand-mark.svg','apple-touch-icon.png','favicon-32.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','og.png',
   'vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css',
   'vendor/leaflet/images/marker-icon.png','vendor/leaflet/images/marker-icon-2x.png','vendor/leaflet/images/marker-shadow.png','vendor/leaflet/images/layers.png','vendor/leaflet/images/layers-2x.png',
   'vendor/markercluster/leaflet.markercluster.js','vendor/markercluster/MarkerCluster.css','vendor/markercluster/MarkerCluster.Default.css',
-  'data/overnight/stops.json','feedback.f0dae6ed34.js?v=2.70.0','install.fd4b8e201f.js?v=2.70.0','safety.bf7543ab6e.js?v=2.70.0','how-to.html','updates.html','tools.html','guides.html','plan.html','about.html','resources.css','terms.html','safety.html','privacy.html','legal.css','excursions.bf874d047a.js?v=2.70.0','zion-access.c161609868.js?v=2.70.0','moab-access.b52ab8efa4.js?v=2.70.0','gunnison-access.78b566147c.js?v=2.70.0','plan-stay.7333a9994a.js?v=2.70.0'
+  'data/overnight/stops.json','feedback.2a22774cd1.js?v=2.71.0','install.37fac51102.js?v=2.71.0','safety.81b500c112.js?v=2.71.0','how-to.html','updates.html','tools.html','guides.html','plan.html','about.html','resources.css','terms.html','safety.html','privacy.html','legal.css','excursions.af4f180354.js?v=2.71.0','zion-access.6a24c0dd9f.js?v=2.71.0','moab-access.efc5293c48.js?v=2.71.0','gunnison-access.36602bb542.js?v=2.71.0','plan-stay.1b907bd5e2.js?v=2.71.0'
 ];
 // Cold visits also fetch the visible page. Pace all shell requests and pause both
 // workers together if the hosting service asks us to retry later.
@@ -174,7 +174,7 @@ self.addEventListener('fetch',event=>{
   if(request.method!=='GET' || url.origin!==self.location.origin || !url.href.startsWith(self.registration.scope))return;
   if(/\/locale-(?:es|fr)\.js$/.test(url.pathname)){event.respondWith(optionalLocale(request));return;}
   if(request.mode==='navigate') {event.respondWith(navigation(request));return;}
-  if(url.pathname.endsWith('.geojson') || url.pathname.endsWith('/data/campsites/index.json') || url.pathname.endsWith('/data/campsites/search-index.json') || url.pathname.endsWith('/data/campsites/identity-hosts.json') || url.pathname.endsWith('/data/campsites/site-states.json') || url.pathname.endsWith('/data/campsites/destinations.json') || url.pathname.endsWith('/data/hikes/hikes.json') || url.pathname.endsWith('/data/campsites/ridb-sites.json') || url.pathname.endsWith('/data/campsites/agency/index.json') || url.pathname.endsWith('/data/services/services.json') || url.pathname.endsWith('/data/health.json')) {
+  if(url.pathname.endsWith('.geojson') || url.pathname.endsWith('/data/campsites/index.json') || url.pathname.endsWith('/data/campsites/search-index.json') || url.pathname.endsWith('/data/campsites/identity-hosts.json') || url.pathname.endsWith('/data/campsites/site-states.json') || url.pathname.endsWith('/data/campsites/destinations.json') || url.pathname.endsWith('/data/campsites/replacements.json') || url.pathname.endsWith('/data/hikes/hikes.json') || url.pathname.endsWith('/data/campsites/ridb-sites.json') || url.pathname.endsWith('/data/campsites/agency/index.json') || url.pathname.endsWith('/data/services/services.json') || url.pathname.endsWith('/data/health.json')) {
     event.respondWith(visitedData(request,event));return;
   }
   if(/\.(js|css|png|svg|webp|jpg|jpeg|ico|json)$/.test(url.pathname))event.respondWith(asset(request));
@@ -284,6 +284,7 @@ async function visitedData(request,event) {
       : path.endsWith('search-index.json') ? data?.version===1 && Array.isArray(data.sites)
       : path.endsWith('hikes.json') ? data?.version===1 && typeof data.generation==='string' && !!data.hikes && !!data.arrivals && !!data.regions
       : path.endsWith('destinations.json') ? data?.version===1 && typeof data.generation==='string' && !!data.entries && typeof data.entries==='object' && !Array.isArray(data.entries)
+      : path.endsWith('replacements.json') ? data?.version===1 && Array.isArray(data.replacements)
       : path.endsWith('site-states.json') ? data?.version===1 && typeof data.catalogue==='string' && !!data.exceptions && typeof data.exceptions==='object' && !Array.isArray(data.exceptions)
       : path.endsWith('identity-hosts.json') ? data?.version===1 && !!data.hosts && typeof data.hosts==='object' && !Array.isArray(data.hosts)
       : path.endsWith('agency/index.json') ? data?.version===1 && Array.isArray(data.states)

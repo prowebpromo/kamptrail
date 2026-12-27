@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.70.0',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.71.0',messages:{
   "{state}, {miles} mi from {city}": "{state}, a {miles} mi de {city}",
   "{state}, {miles} mi from {city}, {cityState}": "{state}, a {miles} mi de {city}, {cityState}",
   "{miles} mi from {city}, {cityState}": "a {miles} mi de {city}, {cityState}",
@@ -321,6 +321,11 @@
   "Lookout, cabin or other lodging": "Mirador, cabaña u otro alojamiento",
   "Listing history is unavailable. Reconnect and retry before opening campsite records.": "El historial de lugares no está disponible. Vuelve a conectarte e inténtalo de nuevo antes de abrir los registros.",
   "Historical listing": "Registro histórico",
+  "This place now has a current listing": "Este lugar tiene ahora una ficha actual",
+  "Listed now as: {name}": "Aparece ahora como: {name}",
+  "Your saved stop, notes and dates stay on this older record.": "Tu parada guardada, tus notas y tus fechas siguen en este registro anterior.",
+  "Retired listings can now point to the current one": "Los registros retirados ya pueden llevar a la ficha actual",
+  "When a campground’s map record is replaced, the old listing opens as a historical record. If the replacement has been reviewed, that record now has a button to the current listing. Saved stops, notes and dates are never changed. A similar name is not enough for a link, so most historical records have none.": "Cuando se reemplaza el registro de un campamento en el mapa, el anterior se abre como registro histórico. Si el reemplazo se ha revisado, ese registro tiene ahora un botón hacia la ficha actual. Las paradas guardadas, las notas y las fechas nunca cambian. Un nombre parecido no basta para enlazar, así que la mayoría de los registros históricos no tienen botón.",
   "Close historical listing": "Cerrar registro histórico",
   "Current status is unverified. This dated record is kept for saved stops and shared links and is excluded from current campsite search. It does not establish current access, camping permission, fees or rig suitability.": "El estado actual no está verificado. Este registro fechado se conserva para las paradas guardadas y los enlaces compartidos y no aparece en la búsqueda actual de campamentos. No confirma el acceso, el permiso para acampar, las tarifas ni la idoneidad para tu vehículo en la actualidad.",
   "This listing was absent from the latest source feed.": "Este lugar no apareció en la última actualización de la fuente.",
