@@ -132,48 +132,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -76.870133,
-          42.486388
-        ]
-      },
-      "properties": {
-        "id": "ridb:249967",
-        "schema_version": 3,
-        "name": "Finger Lakes - Hector District",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "VT",
-        "source": "recreation.gov",
-        "facility_id": "249967",
-        "description": "<p>The Finger Lakes National Forest, positioned along the ridges between Cayuga Lake and Seneca Lake, offers scenic beauty and unlimited recreational opportunities any season of the year. Whether you are a hiker, cross country skier, camper, fishing or hunting enthusiast, snowmobiler, horseback rider, mountain biker, or wildlife watcher, the Forest can provide the recreational experience you are seeking!</p><p>The most popular season is autumn when the trees and pastures are ablaze with color. Hunter ejoy the woods and brush lands of the forest during this time. Summer is a popular time for camping, hiking, horseback riding, bicycling, and fishing. Winter brings out cross country skiers, snowmobiles, and snowshoe enthusiasts. In spring, the Forest bursts forth from the grip of winter with emerging leaves on the trees, bird flyway activity, and numerous wildflowers that are visible along many of the Forest trails and pastures. The first fishing days are enjoyed by a lot of people.</p><p>Spring is also mud season, which is usually short but intense. Going \"off-road\" and hiking on wet trails is not encouraged during this time.</p><p> </p><h3>Finger Lakes National Forest - Hector Ranger District Office Information</h3><p><strong>Address</strong></p><p>5218 State Route 414<br/>Hector, NY 14841</p><p><strong>Phone</strong></p><p>1-607-546-4470</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/249967",
-        "source_retrieved_at": "2026-12-27T11:13:00Z",
-        "source_ids": [
-          "ridb:249967"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -72.5011111,
           43.3811111
         ]
@@ -405,7 +363,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -434,7 +393,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -465,90 +425,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.2626587,
-          43.72554
-        ]
-      },
-      "properties": {
-        "name": "Campsite 15",
-        "tourism": "camp_site",
-        "osm_id": 419914200,
-        "osm_type": "node",
-        "id": "osm:node:419914200",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/419914200",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:419914200",
-          "osm:node:419914201",
-          "osm:node:419914203",
-          "osm:node:419914206",
-          "osm:node:419914209"
         ],
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:node:419914201",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/419914201"
-          },
-          {
-            "source_record_id": "osm:node:419914203",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/419914203"
-          },
-          {
-            "source_record_id": "osm:node:419914206",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/419914206"
-          },
-          {
-            "source_record_id": "osm:node:419914209",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/419914209"
-          }
-        ]
+        "state": "VT"
       }
     },
     {
@@ -575,7 +453,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -605,7 +484,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -631,71 +511,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.0629846,
-          42.8634969
-        ]
-      },
-      "properties": {
-        "name": "Mt Monadnock State Park Campground",
-        "tourism": "camp_site",
-        "osm_id": 1305717713,
-        "osm_type": "node",
-        "id": "osm:node:1305717713",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/1305717713",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:1305717713"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5948594,
-          44.1652241
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "caravans": "no",
-        "fee": "yes",
-        "maxtents": "10",
-        "name": "Thirteen Falls",
-        "operator": "Appalachian Mountain Club",
-        "operator:short": "AMC",
-        "operator:type": "private",
-        "operator:wikidata": "Q2858593",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 1348551789,
-        "osm_type": "node",
-        "id": "osm:node:1348551789",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/1348551789",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:1348551789"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -788,7 +605,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/10243632774"
           }
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -896,7 +714,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/1596684071"
           }
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -928,44 +747,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6467217,
-          44.1175449
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "camp_site": "basic",
-        "caravans": "no",
-        "fee": "yes",
-        "name": "Liberty Springs Tentsite",
-        "operator": "Appalachian Mountain Club",
-        "operator:short": "AMC",
-        "operator:type": "private",
-        "operator:wikidata": "Q2858593",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 1880265250,
-        "osm_type": "node",
-        "id": "osm:node:1880265250",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/1880265250",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:1880265250"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -1015,7 +798,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/2096240777"
           }
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -1047,7 +831,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -1079,7 +864,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -1107,7 +893,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -1135,336 +922,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6271405,
-          44.22649
-        ]
-      },
-      "properties": {
-        "fee": "no",
-        "tourism": "camp_site",
-        "osm_id": 2491481282,
-        "osm_type": "node",
-        "id": "osm:node:2491481282",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2491481282",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:2491481282"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6157267,
-          44.2266385
-        ]
-      },
-      "properties": {
-        "fee": "no",
-        "tourism": "camp_site",
-        "osm_id": 2491481285,
-        "osm_type": "node",
-        "id": "osm:node:2491481285",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2491481285",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:2491481285"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6224546,
-          44.226982
-        ]
-      },
-      "properties": {
-        "fee": "no",
-        "tourism": "camp_site",
-        "osm_id": 2491481288,
-        "osm_type": "node",
-        "id": "osm:node:2491481288",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2491481288",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:2491481288"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6290363,
-          44.2286403
-        ]
-      },
-      "properties": {
-        "fee": "no",
-        "tourism": "camp_site",
-        "osm_id": 2491481290,
-        "osm_type": "node",
-        "id": "osm:node:2491481290",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2491481290",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:2491481290"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6128693,
-          44.2306279
-        ]
-      },
-      "properties": {
-        "fee": "no",
-        "tourism": "camp_site",
-        "osm_id": 2491481292,
-        "osm_type": "node",
-        "id": "osm:node:2491481292",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2491481292",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:2491481292"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.610752,
-          44.2331446
-        ]
-      },
-      "properties": {
-        "fee": "no",
-        "tourism": "camp_site",
-        "osm_id": 2491481295,
-        "osm_type": "node",
-        "id": "osm:node:2491481295",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2491481295",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:2491481295"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6058281,
-          44.2341677
-        ]
-      },
-      "properties": {
-        "fee": "no",
-        "tourism": "camp_site",
-        "osm_id": 2491481297,
-        "osm_type": "node",
-        "id": "osm:node:2491481297",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2491481297",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:2491481297"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6075843,
-          44.2353672
-        ]
-      },
-      "properties": {
-        "fee": "no",
-        "tourism": "camp_site",
-        "osm_id": 2491481300,
-        "osm_type": "node",
-        "id": "osm:node:2491481300",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2491481300",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:2491481300"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6184334,
-          44.2397769
-        ]
-      },
-      "properties": {
-        "fee": "no",
-        "tourism": "camp_site",
-        "osm_id": 2491481304,
-        "osm_type": "node",
-        "id": "osm:node:2491481304",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2491481304",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:2491481304"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6201075,
-          44.2400592
-        ]
-      },
-      "properties": {
-        "fee": "no",
-        "tourism": "camp_site",
-        "osm_id": 2491481306,
-        "osm_type": "node",
-        "id": "osm:node:2491481306",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2491481306",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:2491481306"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.7319815,
-          44.216626
-        ]
-      },
-      "properties": {
-        "addr:city": "Franconia",
-        "addr:housenumber": "974",
-        "addr:postcode": "03580",
-        "addr:street": "Profile Road",
-        "name": "Fransted campground",
-        "tourism": "camp_site",
-        "website": "https://franstedcampground.com/",
-        "osm_id": 2951824092,
-        "osm_type": "node",
-        "id": "osm:node:2951824092",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2951824092",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:2951824092"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.172132,
-          43.3143213
-        ]
-      },
-      "properties": {
-        "name": "NorthStar Campground",
-        "tourism": "camp_site",
-        "osm_id": 2972447349,
-        "osm_type": "node",
-        "id": "osm:node:2972447349",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2972447349",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:2972447349"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -1493,62 +952,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5451233,
-          44.4689387
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 3624161951,
-        "osm_type": "node",
-        "id": "osm:node:3624161951",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3624161951",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:3624161951"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8824321,
-          43.6382058
-        ]
-      },
-      "properties": {
-        "capacity": "24",
-        "name": "Clark Brook Campsite",
-        "operator": "Appalachian Mountain Club",
-        "tourism": "camp_site",
-        "osm_id": 3760837678,
-        "osm_type": "node",
-        "id": "osm:node:3760837678",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3760837678",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:3760837678"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -1575,400 +980,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.24843,
-          42.719393
-        ]
-      },
-      "properties": {
-        "internet_access": "no",
-        "internet_access:fee": "no",
-        "name": "Falls Brook Shelter",
-        "sanitary_dump_station": "no",
-        "tourism": "camp_site",
-        "wheelchair": "no",
-        "osm_id": 3800670935,
-        "osm_type": "node",
-        "id": "osm:node:3800670935",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3800670935",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:3800670935"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.756669,
-          44.3456977
-        ]
-      },
-      "properties": {
-        "addr:city": "Littleton",
-        "addr:housenumber": "911",
-        "addr:postcode": "03561",
-        "addr:state": "NH",
-        "addr:street": "Broomstick Hill Road",
-        "name": "Boy Scout's of America",
-        "tourism": "camp_site",
-        "osm_id": 3987139338,
-        "osm_type": "node",
-        "id": "osm:node:3987139338",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3987139338",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:3987139338"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5494833,
-          43.7265806
-        ]
-      },
-      "properties": {
-        "name": "Camp Deerwood",
-        "tourism": "camp_site",
-        "osm_id": 4307751402,
-        "osm_type": "node",
-        "id": "osm:node:4307751402",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4307751402",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4307751402"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5329535,
-          43.7386191
-        ]
-      },
-      "properties": {
-        "capacity": "6",
-        "name": "Bowman #1",
-        "operator": "Squam Lakes Association",
-        "tourism": "camp_site",
-        "osm_id": 4310066047,
-        "osm_type": "node",
-        "id": "osm:node:4310066047",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4310066047",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4310066047",
-          "osm:node:4310066048",
-          "osm:node:4310066049",
-          "osm:node:4310066050"
-        ],
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:node:4310066048",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "capacity": "6",
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/4310066048"
-          },
-          {
-            "source_record_id": "osm:node:4310066049",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "capacity": "6",
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/4310066049"
-          },
-          {
-            "source_record_id": "osm:node:4310066050",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "capacity": "12",
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/4310066050"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5304693,
-          43.7382446
-        ]
-      },
-      "properties": {
-        "capacity": "12",
-        "name": "Bowman cabin",
-        "operator": "Squam Lakes Association",
-        "tourism": "camp_site",
-        "osm_id": 4310072607,
-        "osm_type": "node",
-        "id": "osm:node:4310072607",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4310072607",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4310072607"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5349548,
-          43.7415185
-        ]
-      },
-      "properties": {
-        "capacity": "12",
-        "name": "Moon #1",
-        "operator": "Squam Lakes Association",
-        "tourism": "camp_site",
-        "osm_id": 4310085932,
-        "osm_type": "node",
-        "id": "osm:node:4310085932",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4310085932",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4310085932",
-          "osm:node:4310085933",
-          "osm:node:4310085934"
-        ],
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:node:4310085933",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "capacity": "6",
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/4310085933"
-          },
-          {
-            "source_record_id": "osm:node:4310085934",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "capacity": "6",
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/4310085934"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5150009,
-          43.7159473
-        ]
-      },
-      "properties": {
-        "capacity": "12",
-        "name": "Wister #1",
-        "operator": "Squam Lakes Association",
-        "tourism": "camp_site",
-        "osm_id": 4310106941,
-        "osm_type": "node",
-        "id": "osm:node:4310106941",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4310106941",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4310106941",
-          "osm:node:4310106944",
-          "osm:node:4310106945",
-          "osm:node:4310106946"
-        ],
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:node:4310106944",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "capacity": "6",
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/4310106944"
-          },
-          {
-            "source_record_id": "osm:node:4310106945",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/4310106945"
-          },
-          {
-            "source_record_id": "osm:node:4310106946",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "capacity": "6",
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/4310106946"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5108323,
-          43.7148739
-        ]
-      },
-      "properties": {
-        "capacity": "6",
-        "name": "Heron Cove",
-        "operator": "Squam Lakes Association",
-        "tourism": "camp_site",
-        "osm_id": 4310106952,
-        "osm_type": "node",
-        "id": "osm:node:4310106952",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4310106952",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4310106952"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5387622,
-          43.7183458
-        ]
-      },
-      "properties": {
-        "name": "Owl's Landing Campground",
-        "tourism": "camp_site",
-        "osm_id": 4310133067,
-        "osm_type": "node",
-        "id": "osm:node:4310133067",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4310133067",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4310133067"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -1995,371 +1008,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8799245,
-          43.6498955
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4331196348,
-        "osm_type": "node",
-        "id": "osm:node:4331196348",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4331196348",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4331196348"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8800533,
-          43.6500682
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4331196349,
-        "osm_type": "node",
-        "id": "osm:node:4331196349",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4331196349",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4331196349"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8806434,
-          43.6492415
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4331196350,
-        "osm_type": "node",
-        "id": "osm:node:4331196350",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4331196350",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4331196350"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8813864,
-          43.6489406
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4331196351,
-        "osm_type": "node",
-        "id": "osm:node:4331196351",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4331196351",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4331196351"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8806166,
-          43.6496044
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4331196352,
-        "osm_type": "node",
-        "id": "osm:node:4331196352",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4331196352",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4331196352"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8816438,
-          43.649583
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4331196353,
-        "osm_type": "node",
-        "id": "osm:node:4331196353",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4331196353",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4331196353"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8813461,
-          43.6496044
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4331196354,
-        "osm_type": "node",
-        "id": "osm:node:4331196354",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4331196354",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4331196354"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8815124,
-          43.6497577
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4331196355,
-        "osm_type": "node",
-        "id": "osm:node:4331196355",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4331196355",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4331196355"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.881794,
-          43.6498936
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4331196356,
-        "osm_type": "node",
-        "id": "osm:node:4331196356",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4331196356",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4331196356"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8820515,
-          43.6500721
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4331196357,
-        "osm_type": "node",
-        "id": "osm:node:4331196357",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4331196357",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4331196357"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8823922,
-          43.6502293
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4331196358,
-        "osm_type": "node",
-        "id": "osm:node:4331196358",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4331196358",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4331196358"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8823117,
-          43.6499421
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4331196359,
-        "osm_type": "node",
-        "id": "osm:node:4331196359",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4331196359",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4331196359"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8821856,
-          43.6498101
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4331196360,
-        "osm_type": "node",
-        "id": "osm:node:4331196360",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4331196360",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4331196360"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8844441,
-          43.6494744
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4331196361,
-        "osm_type": "node",
-        "id": "osm:node:4331196361",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4331196361",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4331196361"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -2386,33 +1036,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.9746581,
-          42.7493753
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4364593424,
-        "osm_type": "node",
-        "id": "osm:node:4364593424",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4364593424",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4364593424"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -2438,7 +1063,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -2464,34 +1090,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.2629145,
-          43.7247665
-        ]
-      },
-      "properties": {
-        "name": "Campsite 6",
-        "tourism": "camp_site",
-        "osm_id": 4582218479,
-        "osm_type": "node",
-        "id": "osm:node:4582218479",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4582218479",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4582218479"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -2568,104 +1168,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/4606997186"
           }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6869203,
-          43.0493534
-        ]
-      },
-      "properties": {
-        "addr:city": "Weare",
-        "addr:housenumber": "530",
-        "addr:postcode": "03281",
-        "addr:state": "NH",
-        "addr:street": "South Stark Highway",
-        "name": "Cold Spring RV",
-        "phone": "+1-888-277-8948",
-        "tourism": "caravan_site",
-        "website": "https://coldspringsrv.com/",
-        "osm_id": 4744312061,
-        "osm_type": "node",
-        "id": "osm:node:4744312061",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4744312061",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4744312061"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.732516,
-          44.1371141
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "caravans": "no",
-        "description": "$15 per person per night",
-        "fee": "yes",
-        "name": "Kinsman Pond Tentsite",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 4800910364,
-        "osm_type": "node",
-        "id": "osm:node:4800910364",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4800910364",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4800910364"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.1504513,
-          43.1197049
-        ]
-      },
-      "properties": {
-        "cabins": "no",
-        "caravans": "no",
-        "name": "Fox Brook Tent Site",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 4986809511,
-        "osm_type": "node",
-        "id": "osm:node:4986809511",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4986809511",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:4986809511"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -2700,7 +1204,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -2735,7 +1240,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -2767,7 +1273,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -2800,7 +1307,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -2826,7 +1334,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -2853,7 +1362,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -2880,100 +1390,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.0891207,
-          43.9664566
-        ]
-      },
-      "properties": {
-        "name": "Underhill Campsite",
-        "tourism": "camp_site",
-        "osm_id": 5665244621,
-        "osm_type": "node",
-        "id": "osm:node:5665244621",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5665244621",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:5665244621"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.9328165,
-          43.4904103
-        ]
-      },
-      "properties": {
-        "addr:city": "Wilmot",
-        "addr:housenumber": "5",
-        "addr:postcode": "03287",
-        "addr:state": "NH",
-        "addr:street": "Whites Pond Road",
-        "email": "campwilmotdirector@gmail.com",
-        "fee": "yes",
-        "group_only": "yes",
-        "impromptu": "no",
-        "leisure": "summer_camp",
-        "name": "Camp Wilmot",
-        "phone": "+1-603-768-3350",
-        "tourism": "camp_site",
-        "website": "https://www.campwilmot.org/",
-        "osm_id": 5667820442,
-        "osm_type": "node",
-        "id": "osm:node:5667820442",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5667820442",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:5667820442"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.367144,
-          43.0950755
-        ]
-      },
-      "properties": {
-        "name": "Lake Lauderdale Campground",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "osm_id": 5777428081,
-        "osm_type": "node",
-        "id": "osm:node:5777428081",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5777428081",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:5777428081"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -3028,157 +1446,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1300537514"
           }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.2998897,
-          42.8407154
-        ]
-      },
-      "properties": {
-        "name": "Swanzey Lake Camping Area",
-        "tourism": "camp_site",
-        "osm_id": 5844098685,
-        "osm_type": "node",
-        "id": "osm:node:5844098685",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5844098685",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:5844098685"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.3041385,
-          42.8521693
-        ]
-      },
-      "properties": {
-        "name": "Pilgrim Pines Camping Area",
-        "tourism": "camp_site",
-        "osm_id": 5844098785,
-        "osm_type": "node",
-        "id": "osm:node:5844098785",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5844098785",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:5844098785"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.7721014,
-          43.1894933
-        ]
-      },
-      "properties": {
-        "addr:city": "Henniker",
-        "addr:housenumber": "479",
-        "addr:postcode": "03242",
-        "addr:state": "NH",
-        "addr:street": "Old W Hopkinton Road",
-        "internet_access": "yes",
-        "name": "Spacious Skies French Pond",
-        "operator": "Spacious Skies",
-        "tourism": "camp_site",
-        "website": "https://spaciousskiescampgrounds.com/french-pond/",
-        "osm_id": 5955866122,
-        "osm_type": "node",
-        "id": "osm:node:5955866122",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5955866122",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:5955866122"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5714912,
-          44.1001182
-        ]
-      },
-      "properties": {
-        "name": "Franconia Brook Tentsite",
-        "tourism": "camp_site",
-        "osm_id": 6185263278,
-        "osm_type": "node",
-        "id": "osm:node:6185263278",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6185263278",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:6185263278"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.538364,
-          44.2705297
-        ]
-      },
-      "properties": {
-        "addr:city": "Twin Mountain",
-        "addr:housenumber": "100",
-        "addr:postcode": "03595",
-        "addr:state": "NH",
-        "addr:street": "U.S. 302 East",
-        "name": "Living Water Campground",
-        "phone": "+1 603-846-5513",
-        "tourism": "camp_site",
-        "website": "http://livingwatercampground.com/",
-        "osm_id": 6395307911,
-        "osm_type": "node",
-        "id": "osm:node:6395307911",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6395307911",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:6395307911"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -3206,90 +1475,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.0803436,
-          42.7333525
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 6641140234,
-        "osm_type": "node",
-        "id": "osm:node:6641140234",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6641140234",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:6641140234"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.9579796,
-          43.9219461
-        ]
-      },
-      "properties": {
-        "name": "Ore Hill Tentsite",
-        "tourism": "camp_site",
-        "osm_id": 6679960366,
-        "osm_type": "node",
-        "id": "osm:node:6679960366",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6679960366",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:6679960366"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.1514779,
-          42.7184536
-        ]
-      },
-      "properties": {
-        "caravans": "no",
-        "fee": "no",
-        "name": "Sherman Brook Campsite",
-        "static_caravans": "no",
-        "tourism": "camp_site",
-        "osm_id": 6720041718,
-        "osm_type": "node",
-        "id": "osm:node:6720041718",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6720041718",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:6720041718"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -3317,7 +1504,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3345,7 +1533,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3373,7 +1562,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3401,7 +1591,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3429,7 +1620,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3457,7 +1649,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3485,7 +1678,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3521,7 +1715,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3552,7 +1747,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3606,7 +1802,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/7947257248"
           }
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3658,7 +1855,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/7947257252"
           }
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3693,65 +1891,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.614996,
-          43.2523992
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "name": "Camp Spaulding",
-        "operator": "The YMCA",
-        "tourism": "camp_site",
-        "osm_id": 7993180902,
-        "osm_type": "node",
-        "id": "osm:node:7993180902",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7993180902",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:7993180902"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.0397001,
-          43.8253439
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "capacity:tents": "2",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 8307445289,
-        "osm_type": "node",
-        "id": "osm:node:8307445289",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/8307445289",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:8307445289"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -3779,7 +1920,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3807,33 +1949,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.0816905,
-          42.7335792
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 8869732100,
-        "osm_type": "node",
-        "id": "osm:node:8869732100",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/8869732100",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:8869732100"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -3866,7 +1983,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3898,7 +2016,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3926,7 +2045,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3960,7 +2080,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -3990,43 +2111,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.9784953,
-          42.9841352
-        ]
-      },
-      "properties": {
-        "addr:city": "Hancock",
-        "addr:housenumber": "24",
-        "addr:postcode": "03449",
-        "addr:state": "NH",
-        "addr:street": "Longview Road",
-        "description": "Folded into the lowland hills of the watershed of the navigable Merrimack River sits tranquil Spacious Skies Seven Maples.",
-        "name": "Spacious Skies Campgrounds - Seven Maples",
-        "opening_hours": "Mo-Fr 09:00-18:00",
-        "phone": "+1-603-525-3321",
-        "tourism": "camp_site",
-        "website": "https://campatsevenmaples.com",
-        "osm_id": 9580659199,
-        "osm_type": "node",
-        "id": "osm:node:9580659199",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9580659199",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:9580659199"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -4057,7 +2143,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4117,63 +2204,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/12954752486"
           }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6357218,
-          43.9953576
-        ]
-      },
-      "properties": {
-        "name": "Tripoli Road Camping Area",
-        "tourism": "camp_site",
-        "osm_id": 10289542354,
-        "osm_type": "node",
-        "id": "osm:node:10289542354",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10289542354",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:10289542354"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6253579,
-          43.8715632
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Campton Group Campground",
-        "operator": "US Forest Service",
-        "tourism": "camp_site",
-        "osm_id": 10289594737,
-        "osm_type": "node",
-        "id": "osm:node:10289594737",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10289594737",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:10289594737"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -4203,7 +2235,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4236,7 +2269,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4269,7 +2303,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4302,7 +2337,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4339,7 +2375,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4377,67 +2414,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.0652753,
-          43.328283
-        ]
-      },
-      "properties": {
-        "name": "Mt. Sunapee Campground",
-        "tourism": "camp_site",
-        "osm_id": 11068142246,
-        "osm_type": "node",
-        "id": "osm:node:11068142246",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11068142246",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:11068142246"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5792301,
-          44.2522991
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "backcountry": "yes",
-        "capacity:persons": "15",
-        "caravans": "no",
-        "description": "Max 3 cars",
-        "name": "camping1",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 11133026533,
-        "osm_type": "node",
-        "id": "osm:node:11133026533",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11133026533",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:11133026533"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -4468,34 +2446,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.1445933,
-          43.9021794
-        ]
-      },
-      "properties": {
-        "name": "Pastures Campground",
-        "tourism": "caravan_site",
-        "osm_id": 12450604601,
-        "osm_type": "node",
-        "id": "osm:node:12450604601",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/12450604601",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:12450604601"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -4524,7 +2476,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4550,7 +2503,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4583,7 +2537,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4611,7 +2566,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4638,7 +2594,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4698,7 +2655,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/12954752488"
           }
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4758,7 +2716,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/12954752490"
           }
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4790,7 +2749,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4822,7 +2782,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4855,7 +2816,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4887,7 +2849,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -4964,63 +2927,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/12954752497"
           }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5863615,
-          43.61839
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "name": "Clearwater Campground",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 12960229412,
-        "osm_type": "node",
-        "id": "osm:node:12960229412",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/12960229412",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:12960229412"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5859968,
-          43.6203182
-        ]
-      },
-      "properties": {
-        "name": "Meredith Woods",
-        "tourism": "camp_site",
-        "osm_id": 12960229413,
-        "osm_type": "node",
-        "id": "osm:node:12960229413",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/12960229413",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:12960229413"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -5047,7 +2955,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5074,7 +2983,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5101,42 +3011,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.7517692,
-          43.2045017
-        ]
-      },
-      "properties": {
-        "addr:city": "Contoocook",
-        "addr:housenumber": "677",
-        "addr:postcode": "03229-3317",
-        "addr:state": "NH",
-        "addr:street": "Clement Hill Road",
-        "contact:facebook": "https://www.facebook.com/67402599057",
-        "name": "Sandy Beach Campground",
-        "phone": "+16037463591",
-        "tourism": "camp_site",
-        "website": "https://thousandtrails.com/new-hampshire/sandy-beach-rv-camping-resort/",
-        "osm_id": 14008146841,
-        "osm_type": "node",
-        "id": "osm:node:14008146841",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14008146841",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:14008146841"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -5167,7 +3043,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5198,7 +3075,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5230,7 +3108,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5261,7 +3140,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5292,7 +3172,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5324,7 +3205,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5356,7 +3238,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5388,7 +3271,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5418,7 +3302,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5450,7 +3335,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5482,7 +3368,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5514,7 +3401,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5544,7 +3432,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5576,7 +3465,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5608,7 +3498,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5639,7 +3530,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5670,7 +3562,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5702,7 +3595,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5734,7 +3628,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5766,7 +3661,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5798,7 +3694,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5830,7 +3727,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5862,7 +3760,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5894,7 +3793,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5926,7 +3826,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5958,7 +3859,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -5990,7 +3892,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6020,7 +3923,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6050,7 +3954,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6080,7 +3985,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6111,7 +4017,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6143,7 +4050,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6175,7 +4083,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6207,7 +4116,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6239,7 +4149,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6271,7 +4182,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6303,7 +4215,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6335,7 +4248,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6367,7 +4281,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6399,7 +4314,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6431,7 +4347,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6463,7 +4380,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6495,7 +4413,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6523,61 +4442,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5440448,
-          44.2684858
-        ]
-      },
-      "properties": {
-        "addr:city": "Twin Mountain",
-        "addr:housenumber": "149",
-        "addr:street": "US Route 3 South",
-        "name": "Amanoosec Campground",
-        "tourism": "camp_site",
-        "osm_id": 14178256401,
-        "osm_type": "node",
-        "id": "osm:node:14178256401",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14178256401",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:node:14178256401",
-          "osm:way:1125166151"
         ],
-        "check_date": "2026-09-13",
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:way:1125166151",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/way/1125166151"
-          }
-        ]
+        "state": "VT"
       }
     },
     {
@@ -6605,7 +4471,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6633,35 +4500,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.1041323,
-          44.0006071
-        ]
-      },
-      "properties": {
-        "name": "Sara Moore Canoe Lot",
-        "operator": "Town of Piermont",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "osm_id": 47798997,
-        "osm_type": "way",
-        "id": "osm:way:47798997",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/47798997",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:47798997"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -6692,34 +4532,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.2994909,
-          42.9425496
-        ]
-      },
-      "properties": {
-        "name": "Wheelock Campground",
-        "tourism": "camp_site",
-        "osm_id": 132685907,
-        "osm_type": "way",
-        "id": "osm:way:132685907",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/132685907",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:132685907"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -6749,7 +4563,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6779,7 +4594,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -6806,131 +4622,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.1096873,
-          43.3141949
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 275389627,
-        "osm_type": "way",
-        "id": "osm:way:275389627",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/275389627",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:275389627"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5467377,
-          44.4667989
-        ]
-      },
-      "properties": {
-        "access": "customers",
-        "addr:city": "Lancaster",
-        "addr:housenumber": "10",
-        "addr:postcode": "03584-3325",
-        "addr:state": "NH",
-        "addr:street": "Roger's Campground Road",
-        "caravans": "yes",
-        "fee": "yes",
-        "name": "Roger's Campground",
-        "static_caravans": "yes",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 290911129,
-        "osm_type": "way",
-        "id": "osm:way:290911129",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/290911129",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:290911129"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6846045,
-          44.1427429
-        ]
-      },
-      "properties": {
-        "addr:city": "Franconia",
-        "addr:housenumber": "9",
-        "addr:street": "Franconia Notch Parkway",
-        "alt_name": "Lafayette Place Campground",
-        "name": "Lafayette Campground",
-        "operator": "Franconia Notch State Park",
-        "tourism": "camp_site",
-        "osm_id": 291788963,
-        "osm_type": "way",
-        "id": "osm:way:291788963",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/291788963",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:291788963"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.7940456,
-          43.7896874
-        ]
-      },
-      "properties": {
-        "name": "Riverbrook RV & Camping Resort",
-        "phone": "+1-603-786-2333",
-        "tourism": "camp_site",
-        "website": "https://nervresorts.com/",
-        "osm_id": 318409507,
-        "osm_type": "way",
-        "id": "osm:way:318409507",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/318409507",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:318409507"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -6967,63 +4660,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.7938534,
-          44.0764017
-        ]
-      },
-      "properties": {
-        "name": "Wildwood Campground",
-        "operator": "National Forest Service",
-        "tourism": "camp_site",
-        "osm_id": 360962932,
-        "osm_type": "way",
-        "id": "osm:way:360962932",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/360962932",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:360962932"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5101375,
-          43.9424619
-        ]
-      },
-      "properties": {
-        "name": "Waterville Valley Campground",
-        "operator": "US Forest Service",
-        "tourism": "camp_site",
-        "osm_id": 362483608,
-        "osm_type": "way",
-        "id": "osm:way:362483608",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/362483608",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:362483608"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -7063,7 +4701,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -7093,38 +4732,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.688315,
-          44.0541919
-        ]
-      },
-      "properties": {
-        "addr:housenumber": "218",
-        "addr:street": "Daniel Webster Highway",
-        "contact:website": "http://countrybumpkins.com/",
-        "name": "Country Bumpkins Campground",
-        "sanitary_dump_station": "yes",
-        "tourism": "camp_site",
-        "osm_id": 404865159,
-        "osm_type": "way",
-        "id": "osm:way:404865159",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/404865159",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:404865159"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -7161,46 +4770,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6869517,
-          43.0530491
-        ]
-      },
-      "properties": {
-        "addr:city": "Weare",
-        "addr:housenumber": "62",
-        "addr:postcode": "03281",
-        "addr:state": "NH",
-        "addr:street": "Barnard Hill Road",
-        "email": "info@coldspringscampresort.com",
-        "fax": "+1-603-529-1155",
-        "fee": "yes",
-        "internet_access": "wlan",
-        "internet_access:fee": "no",
-        "name": "Cold Springs Camp Resort",
-        "phone": "+1-603-529-2528",
-        "tourism": "camp_site",
-        "website": "https://www.coldspringscampresort.com/",
-        "osm_id": 481501021,
-        "osm_type": "way",
-        "id": "osm:way:481501021",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/481501021",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:481501021"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -7227,35 +4798,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.0243474,
-          42.7796396
-        ]
-      },
-      "properties": {
-        "name": "Woodmere Campground",
-        "operator": "Woodmere",
-        "tourism": "camp_site",
-        "osm_id": 514591402,
-        "osm_type": "way",
-        "id": "osm:way:514591402",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/514591402",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:514591402"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -7288,7 +4832,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -7314,44 +4859,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.7719324,
-          43.1908829
-        ]
-      },
-      "properties": {
-        "access": "customers",
-        "addr:city": "Henniker",
-        "addr:housenumber": "479",
-        "addr:postcode": "03242",
-        "addr:state": "NH",
-        "addr:street": "Old W Hopkinton Road",
-        "capacity": "130",
-        "internet_access": "wlan",
-        "name": "Spacious Skies / French Pond campground",
-        "operator": "Spacious Skies",
-        "phone": "+1-800-787-4679",
-        "tourism": "camp_site",
-        "osm_id": 631441460,
-        "osm_type": "way",
-        "id": "osm:way:631441460",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/631441460",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:631441460"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -7378,7 +4887,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -7405,7 +4915,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -7437,66 +4948,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.7432927,
-          43.7760198
-        ]
-      },
-      "properties": {
-        "name": "Plymouth Sands Campground",
-        "tourism": "camp_site",
-        "osm_id": 785739511,
-        "osm_type": "way",
-        "id": "osm:way:785739511",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/785739511",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:785739511"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8296899,
-          43.8006164
-        ]
-      },
-      "properties": {
-        "fee": "yes",
-        "name": "Rumney Rattlesnake Campground",
-        "operator": "American Alpine Club",
-        "operator:wikidata": "Q2980047",
-        "tourism": "camp_site",
-        "website": "https://americanalpineclub.org/rumney-rattlesnake-campground",
-        "wikidata": "Q118912837",
-        "osm_id": 800176198,
-        "osm_type": "way",
-        "id": "osm:way:800176198",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/800176198",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:800176198"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -7530,69 +4983,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6063618,
-          42.7354121
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "operator": "Beaver Brook Association",
-        "tourism": "camp_site",
-        "osm_id": 845408836,
-        "osm_type": "way",
-        "id": "osm:way:845408836",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/845408836",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:845408836"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.177001,
-          43.6428429
-        ]
-      },
-      "properties": {
-        "cabins": "yes",
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "name": "Mascoma Lake Campground",
-        "power_supply": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 865343749,
-        "osm_type": "way",
-        "id": "osm:way:865343749",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/865343749",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:865343749"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -7621,41 +5013,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6851832,
-          42.7420733
-        ]
-      },
-      "properties": {
-        "addr:city": "Brookline",
-        "addr:housenumber": "7",
-        "addr:postcode": "03033",
-        "addr:state": "NH",
-        "addr:street": "Dupaw Gould Road",
-        "gnis:feature_id": "1915346",
-        "name": "Field & Stream RV Park",
-        "tourism": "caravan_site",
-        "website": "https://www.fsrvp.com/",
-        "osm_id": 885125133,
-        "osm_type": "way",
-        "id": "osm:way:885125133",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/885125133",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:885125133"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -7682,7 +5041,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -7722,7 +5082,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -7749,42 +5110,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.7272407,
-          42.9755947
-        ]
-      },
-      "properties": {
-        "access": "customers",
-        "addr:city": "New Boston",
-        "addr:housenumber": "88",
-        "addr:postcode": "03070",
-        "addr:state": "NH",
-        "addr:street": "Cochran Hill Road",
-        "capacity": "288",
-        "fee": "yes",
-        "name": "Friendly Beaver Campground",
-        "tourism": "camp_site",
-        "osm_id": 965292308,
-        "osm_type": "way",
-        "id": "osm:way:965292308",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/965292308",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:965292308"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -7816,7 +5143,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -7852,7 +5180,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -7883,7 +5212,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -7910,7 +5240,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -7943,370 +5274,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.0281952,
-          44.0960019
-        ]
-      },
-      "properties": {
-        "access": "customers",
-        "addr:city": "North Haverhill",
-        "addr:housenumber": "3125",
-        "addr:postcode": "03774",
-        "addr:state": "NH",
-        "addr:street": "Dartmouth College Highway;Dartmouth College Road",
-        "capacity": "123",
-        "email": "camp@rivermeadowcampground.info",
-        "fee": "yes",
-        "internet_access": "yes",
-        "name": "River Meadow Campground",
-        "openfire": "yes",
-        "phone": "+1-603-787-6700",
-        "power_supply": "yes",
-        "reservation": "required",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.rivermeadowcampground.com/",
-        "wheelchair": "yes",
-        "osm_id": 1003190470,
-        "osm_type": "way",
-        "id": "osm:way:1003190470",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1003190470",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1003190470"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8516054,
-          44.2499492
-        ]
-      },
-      "properties": {
-        "addr:city": "Lisbon",
-        "addr:housenumber": "2154",
-        "addr:postcode": "03585",
-        "addr:state": "NH",
-        "addr:street": "Route 302",
-        "brand": "KOA",
-        "brand:wikidata": "Q16988635",
-        "internet_access": "wlan",
-        "internet_access:fee": "customers",
-        "name": "Littleton / Franconia Notch KOA Holiday",
-        "power_supply": "yes",
-        "reservation": "required",
-        "sanitary_dump_station": "yes",
-        "short_name": "KOA",
-        "tourism": "caravan_site",
-        "osm_id": 1003582548,
-        "osm_type": "way",
-        "id": "osm:way:1003582548",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1003582548",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1003582548"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.4987703,
-          44.2646615
-        ]
-      },
-      "properties": {
-        "capacity": "11",
-        "name": "Zealand Campground",
-        "operator": "US Forest Service",
-        "tourism": "camp_site",
-        "osm_id": 1004215385,
-        "osm_type": "way",
-        "id": "osm:way:1004215385",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1004215385",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1004215385"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5039596,
-          44.2605152
-        ]
-      },
-      "properties": {
-        "capacity": "29",
-        "name": "Sugarloaf I Campground",
-        "operator": "US Forest Service",
-        "phone": "+1 603 536 6100",
-        "tourism": "camp_site",
-        "osm_id": 1004215386,
-        "osm_type": "way",
-        "id": "osm:way:1004215386",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1004215386",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1004215386",
-          "osm:way:1004215387"
-        ],
-        "toilets": "yes",
-        "water": "faucet",
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:way:1004215387",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "capacity": "32",
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/way/1004215387"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5364034,
-          44.2681254
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "addr:city": "Twin Mountain",
-        "addr:housenumber": "100",
-        "addr:postcode": "03595",
-        "addr:state": "NH",
-        "addr:street": "US 302 East",
-        "email": "info@twinmountaincampground.com",
-        "fee": "yes",
-        "name": "Twin Mountain Campground",
-        "phone": "+1-603-846-5513",
-        "tourism": "camp_site",
-        "website": "https://www.twinmountaincampground.com",
-        "osm_id": 1004215388,
-        "osm_type": "way",
-        "id": "osm:way:1004215388",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1004215388",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1004215388"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5594461,
-          44.2690994
-        ]
-      },
-      "properties": {
-        "addr:city": "Twin Mountain",
-        "addr:housenumber": "554",
-        "addr:postcode": "03595",
-        "addr:state": "NH",
-        "addr:street": "Route 3 South",
-        "name": "Twin Mountain Motor Court & RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 1004428883,
-        "osm_type": "way",
-        "id": "osm:way:1004428883",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1004428883",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1004428883"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5317922,
-          44.3045111
-        ]
-      },
-      "properties": {
-        "addr:city": "Twin Mountain",
-        "addr:housenumber": "372",
-        "addr:postcode": "03595",
-        "addr:state": "NH",
-        "addr:street": "State Route 115",
-        "brand": "KOA",
-        "brand:wikidata": "Q16988635",
-        "description": "We feature Big-Rig friendly 50-amp pull-through RV sites with full hookups. Our wilderness tent sites are placed among the scenic tall pines. Want to \"rough it\" a little easier? We have cozy and comfortable cabins, cottages, and lodges. A Boston & Maine R",
-        "email": "twinmountain@koa.com",
-        "internet_access": "yes",
-        "internet_access:fee": "customers",
-        "name": "Twin Mountain / Mt. Washington KOA Holiday",
-        "phone": "+1-603-838-8008",
-        "power_supply": "yes",
-        "reservation": "required",
-        "sanitary_dump_station": "yes",
-        "short_name": "KOA",
-        "tourism": "caravan_site",
-        "website": "https://koa.com/campgrounds/twin-mountain",
-        "osm_id": 1004506194,
-        "osm_type": "way",
-        "id": "osm:way:1004506194",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1004506194",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1004506194"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5755191,
-          44.2740232
-        ]
-      },
-      "properties": {
-        "description": "Come and relax with us, there is something for everyone to enjoy. From a simple campfire, swimming in the indoor pool to hiking Mount Washington.\n\nFor fishing or swimming the Ammonoosuc River is located only 100 yards from the camp entrance. For the hiker",
-        "email": "camping@beechhill.com",
-        "fee": "yes",
-        "name": "Beech Hill Campground and Cabins",
-        "openfire": "yes",
-        "payment:cash": "yes",
-        "payment:credit_cards": "yes",
-        "phone": "+1-603-846-5521",
-        "power_supply": "yes",
-        "reservation": "required",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://beechhillcampground.com/",
-        "osm_id": 1004616476,
-        "osm_type": "way",
-        "id": "osm:way:1004616476",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1004616476",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1004616476"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5539815,
-          44.2721482
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "addr:city": "Twin Mountain",
-        "addr:housenumber": "373",
-        "addr:postcode": "03595",
-        "addr:state": "NH",
-        "addr:street": "US 302",
-        "description": "The campground is mostly grassy. Some sites have trees, but we are not heavily wooded. We are a small campground, flat and easy to get around, with both sunny and shady sites. Riverfront sites sit up from the river (so no flooding) and come with electric,",
-        "email": "Stay@AlongTheRiverNH.com",
-        "fee": "yes",
-        "internet_access": "wlan",
-        "name": "Along the River Campground & Cabins",
-        "phone": "+1-603-846-1026",
-        "tourism": "camp_site",
-        "website": "https://alongtherivernh.com/",
-        "osm_id": 1006806230,
-        "osm_type": "way",
-        "id": "osm:way:1006806230",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1006806230",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1006806230"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -8336,7 +5305,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8365,7 +5335,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8394,7 +5365,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8421,7 +5393,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8448,7 +5421,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8475,7 +5449,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8507,7 +5482,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8537,7 +5513,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8564,78 +5541,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.0549497,
-          42.8701715
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "addr:city": "Dublin",
-        "addr:housenumber": "642",
-        "addr:postcode": "03444",
-        "addr:state": "NH",
-        "addr:street": "Upper Jaffrey Road",
-        "internet_access": "wlan",
-        "internet_access:fee": "customers",
-        "name": "Camp Wanocksett",
-        "openfire": "yes",
-        "operator": "Heart of New England Council",
-        "reservation": "required",
-        "shower": "yes",
-        "source": "openstreetmap",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://campwanocksett.org",
-        "osm_id": 1024695185,
-        "osm_type": "way",
-        "id": "osm:way:1024695185",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1024695185",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1024695185"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.0565803,
-          42.8658399
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "group_only": "yes",
-        "name": "CIT Village",
-        "operator": "Heart of New England Council",
-        "tourism": "camp_site",
-        "osm_id": 1024695194,
-        "osm_type": "way",
-        "id": "osm:way:1024695194",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1024695194",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1024695194"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -8664,7 +5571,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8691,7 +5599,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8718,7 +5627,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8748,7 +5658,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8780,7 +5691,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8807,7 +5719,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8840,7 +5753,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8877,7 +5791,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8907,7 +5822,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8934,7 +5850,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8966,7 +5883,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -8993,7 +5911,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9020,7 +5939,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9047,7 +5967,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9074,7 +5995,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9114,7 +6036,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9141,7 +6064,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9168,7 +6092,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9195,7 +6120,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9230,7 +6156,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9256,7 +6183,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9282,87 +6210,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.739838,
-          44.0192163
-        ]
-      },
-      "properties": {
-        "name": "Lost River Valley Campground",
-        "tourism": "camp_site",
-        "osm_id": 1039764420,
-        "osm_type": "way",
-        "id": "osm:way:1039764420",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1039764420",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1039764420",
-          "osm:way:1039764422"
         ],
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:way:1039764422",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:13:02Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/way/1039764422"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.3749622,
-          44.9520897
-        ]
-      },
-      "properties": {
-        "addr:city": "Champlain",
-        "addr:housenumber": "769",
-        "addr:street": "Lake Street",
-        "name": "Lakeview Campsites",
-        "tourism": "camp_site",
-        "osm_id": 1043578431,
-        "osm_type": "way",
-        "id": "osm:way:1043578431",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1043578431",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1043578431"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -9389,7 +6238,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9416,7 +6266,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9443,7 +6294,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9472,7 +6324,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9500,7 +6353,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9527,7 +6381,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9556,7 +6411,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9583,7 +6439,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9615,7 +6472,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9652,7 +6510,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9684,7 +6543,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9713,61 +6573,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5420486,
-          44.6678936
-        ]
-      },
-      "properties": {
-        "name": "Connolly Cabins",
-        "tourism": "camp_site",
-        "osm_id": 1101686213,
-        "osm_type": "way",
-        "id": "osm:way:1101686213",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1101686213",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1101686213"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.58589,
-          44.6843337
-        ]
-      },
-      "properties": {
-        "name": "Big Rock Campground & Store",
-        "tourism": "camp_site",
-        "osm_id": 1101686218,
-        "osm_type": "way",
-        "id": "osm:way:1101686218",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1101686218",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1101686218"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -9797,7 +6604,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9824,7 +6632,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9851,7 +6660,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9887,7 +6697,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9928,7 +6739,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -9978,323 +6790,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1124977128"
           }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6946061,
-          44.0307799
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "name": "Maple Haven Resort",
-        "tourism": "camp_site",
-        "osm_id": 1125060216,
-        "osm_type": "way",
-        "id": "osm:way:1125060216",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1125060216",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1125060216"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5958555,
-          44.0640577
-        ]
-      },
-      "properties": {
-        "fee": "yes",
-        "name": "Hancock Campground",
-        "note": "$24/night ($5.00 additional fee charged for a 2nd vehicle). Reservations not accepted. All sites first-come, first-served. water = Faucet / Handpump. toilets = Flush Toilet;Vault Toilet",
-        "operator": "US Forest Service",
-        "tourism": "camp_site",
-        "osm_id": 1125060220,
-        "osm_type": "way",
-        "id": "osm:way:1125060220",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1125060220",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1125060220"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5599909,
-          44.0483761
-        ]
-      },
-      "properties": {
-        "fee": "yes",
-        "name": "Big Rock Campground",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "water": "yes",
-        "website": "https://www.fs.usda.gov/recarea/whitemountain/recarea/?recid=74577",
-        "osm_id": 1125060221,
-        "osm_type": "way",
-        "id": "osm:way:1125060221",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1125060221",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1125060221"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5200692,
-          43.9730283
-        ]
-      },
-      "properties": {
-        "access": "permit",
-        "addr:city": "Waterville Valley",
-        "addr:postcode": "03215",
-        "addr:state": "NH",
-        "addr:street": "Tripoli Road",
-        "fee": "yes",
-        "internet_access": "no",
-        "name": "Osceola Vista Campground",
-        "operator": "National Forest",
-        "tourism": "camp_site",
-        "osm_id": 1125191110,
-        "osm_type": "way",
-        "id": "osm:way:1125191110",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1125191110",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1125191110"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6501937,
-          44.0120476
-        ]
-      },
-      "properties": {
-        "charge": "24 USD/night",
-        "fee": "yes",
-        "fixme": "Some sites can now be reserved online through recreation.gov. Any site not listed on recreation.gov is operated on a first-come, first-served policy. toilets = Flush Toilet. water = Faucet",
-        "name": "Russell Pond Campground",
-        "tourism": "camp_site",
-        "osm_id": 1125191111,
-        "osm_type": "way",
-        "id": "osm:way:1125191111",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1125191111",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1125191111"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.678604,
-          43.9691429
-        ]
-      },
-      "properties": {
-        "access": "customers",
-        "addr:city": "Woodstock",
-        "addr:housenumber": "11",
-        "addr:postcode": "03262",
-        "addr:state": "NH",
-        "addr:street": "Sugarplum Lane",
-        "backcountry": "no",
-        "cabins": "yes",
-        "camp_site": "serviced",
-        "contact:facebook": "https://www.facebook.com/LumenCamps/",
-        "contact:instagram": "https://www.instagram.com/lumencamps/",
-        "contact:tiktok": "https://www.tiktok.com/@lumencamps",
-        "dog": "leashed",
-        "drinking_water": "yes",
-        "email": "contact@stayatlumen.com",
-        "fee": "yes",
-        "name": "Lumen Nature Retreat",
-        "phone": "+1 603-633-8790",
-        "power_supply": "yes",
-        "reservation": "required",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.stayatlumen.com/",
-        "osm_id": 1125191115,
-        "osm_type": "way",
-        "id": "osm:way:1125191115",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1125191115",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1125191115"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5945266,
-          43.8834383
-        ]
-      },
-      "properties": {
-        "name": "Goose Hollow Camp & RV Park",
-        "tourism": "camp_site",
-        "osm_id": 1125195190,
-        "osm_type": "way",
-        "id": "osm:way:1125195190",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1125195190",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1125195190"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6260491,
-          43.8734439
-        ]
-      },
-      "properties": {
-        "name": "Campton Family Campground",
-        "operator": "US Forest Service",
-        "tourism": "camp_site",
-        "osm_id": 1125195193,
-        "osm_type": "way",
-        "id": "osm:way:1125195193",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1125195193",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1125195193"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.664283,
-          43.8700824
-        ]
-      },
-      "properties": {
-        "name": "Pemi River Campground",
-        "tourism": "camp_site",
-        "osm_id": 1125195195,
-        "osm_type": "way",
-        "id": "osm:way:1125195195",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1125195195",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1125195195"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6752674,
-          43.9613398
-        ]
-      },
-      "properties": {
-        "brand": "KOA",
-        "brand:wikidata": "Q16988635",
-        "name": "Lincoln / Woodstock KOA Holiday",
-        "short_name": "KOA",
-        "tourism": "caravan_site",
-        "osm_id": 1125195201,
-        "osm_type": "way",
-        "id": "osm:way:1125195201",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1125195201",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1125195201"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -10331,7 +6828,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -10363,7 +6861,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -10393,7 +6892,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -10425,7 +6925,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -10456,7 +6957,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -10487,7 +6989,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -10521,7 +7024,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -10556,7 +7060,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -10583,35 +7088,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5467358,
-          44.4683064
-        ]
-      },
-      "properties": {
-        "name": "TS 42",
-        "reference": "TS42",
-        "tourism": "camp_site",
-        "osm_id": 1235733182,
-        "osm_type": "way",
-        "id": "osm:way:1235733182",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1235733182",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1235733182"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -10647,45 +7125,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6964928,
-          44.1775042
-        ]
-      },
-      "properties": {
-        "capacity": "7",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Cannon Mountain RV Park",
-        "opening_hours": "24/7",
-        "operator": "Franconia Notch State Park",
-        "power_supply": "yes",
-        "reservation": "recommended",
-        "sanitary_dump_station": "yes",
-        "seasonal": "no",
-        "tents": "no",
-        "tourism": "caravan_site",
-        "water_point": "yes",
-        "osm_id": 1287750957,
-        "osm_type": "way",
-        "id": "osm:way:1287750957",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1287750957",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1287750957"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -10712,7 +7153,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -10746,7 +7188,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -10777,7 +7220,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -10807,7 +7251,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -10840,33 +7285,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.7599447,
-          43.1786945
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1320447415,
-        "osm_type": "way",
-        "id": "osm:way:1320447415",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1320447415",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1320447415"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -10900,7 +7320,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -10928,66 +7349,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5344269,
-          44.9930969
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "fee": "yes",
-        "name": "Champion Meadow Campground",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 1379011834,
-        "osm_type": "way",
-        "id": "osm:way:1379011834",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1379011834",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1379011834"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6173855,
-          43.7172607
-        ]
-      },
-      "properties": {
-        "name": "Edward N. Doggett Campground",
-        "operator": "Town of Ashland",
-        "tourism": "camp_site",
-        "osm_id": 1389425603,
-        "osm_type": "way",
-        "id": "osm:way:1389425603",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1389425603",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1389425603"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -11013,67 +7376,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8422202,
-          44.3267569
-        ]
-      },
-      "properties": {
-        "addr:city": "Littleton",
-        "addr:housenumber": "788",
-        "addr:postcode": "03561",
-        "addr:street": "Hilltop Road",
-        "name": "Crazy Horse Family Campground",
-        "phone": "+1 603 444 2204",
-        "tourism": "camp_site",
-        "website": "https://www.crazyhorsenh.com/",
-        "osm_id": 1415636291,
-        "osm_type": "way",
-        "id": "osm:way:1415636291",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1415636291",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1415636291"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6431841,
-          44.3457497
-        ]
-      },
-      "properties": {
-        "name": "Burns Lake Campground",
-        "tourism": "caravan_site",
-        "osm_id": 1418093887,
-        "osm_type": "way",
-        "id": "osm:way:1418093887",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1418093887",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1418093887"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -11115,34 +7419,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.6721896,
-          44.2913413
-        ]
-      },
-      "properties": {
-        "name": "Apple Hill Campground",
-        "tourism": "camp_site",
-        "osm_id": 1421878956,
-        "osm_type": "way",
-        "id": "osm:way:1421878956",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1421878956",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1421878956"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -11170,7 +7448,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -11198,89 +7477,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.7726477,
-          43.2154053
-        ]
-      },
-      "properties": {
-        "addr:city": "Contoocook",
-        "addr:housenumber": "329",
-        "addr:postcode": "03229",
-        "addr:state": "NH",
-        "addr:street": "Camp Merrimac Road",
-        "email": "office@saintmethodios.org",
-        "fee": "yes",
-        "group_only": "yes",
-        "name": "Saint Methodios Faith and Heritage Center",
-        "reservation": "required",
-        "tourism": "camp_site",
-        "website": "https://www.saintmethodios.org/",
-        "wikidata": "Q7590636",
-        "wikipedia": "en:St. Methodios Faith and Heritage Center",
-        "osm_id": 1456141922,
-        "osm_type": "way",
-        "id": "osm:way:1456141922",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1456141922",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1456141922"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.0649865,
-          43.3279077
-        ]
-      },
-      "properties": {
-        "access": "customers",
-        "addr:city": "Newbury",
-        "addr:housenumber": "250",
-        "addr:postcode": "03255",
-        "addr:state": "NH",
-        "addr:street": "Park Road",
-        "camp_site": "standard",
-        "capacity:persons": "11",
-        "caravans": "no",
-        "fee": "yes",
-        "name": "Mount Sunapee State Park Camping Area",
-        "operator": "State of New Hampshire",
-        "payment:cash": "yes",
-        "payment:travellers_cheque": "yes",
-        "static_caravans": "no",
-        "tents": "no",
-        "tourism": "camp_site",
-        "website": "https://www.nhstateparks.org/find-parks-trails/mt-sunapee-state-park",
-        "osm_id": 1495035416,
-        "osm_type": "way",
-        "id": "osm:way:1495035416",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1495035416",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1495035416"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -11315,119 +7513,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.2681377,
-          43.08582
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 1548501678,
-        "osm_type": "way",
-        "id": "osm:way:1548501678",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1548501678",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1548501678"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5581483,
-          43.3192069
-        ]
-      },
-      "properties": {
-        "camp_site": "basic",
-        "capacity:tents": "12",
-        "name": "Someday Farm and Forest",
-        "tourism": "camp_site",
-        "website": "https://www.hipcamp.com/en-US/land/new-hampshire-someday-farm-and-forest-1xmh1vjp",
-        "osm_id": 1577275418,
-        "osm_type": "way",
-        "id": "osm:way:1577275418",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1577275418",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1577275418"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -72.109933,
-          43.3141443
-        ]
-      },
-      "properties": {
-        "fee": "yes",
-        "name": "Tippicanoe Campground",
-        "tourism": "caravan_site",
-        "website": "https://www.tippicanoe.com/",
-        "osm_id": 1587649917,
-        "osm_type": "way",
-        "id": "osm:way:1587649917",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1587649917",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:way:1587649917"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.5926004,
-          44.4938997
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "type": "multipolygon",
-        "osm_id": 1821326,
-        "osm_type": "relation",
-        "id": "osm:relation:1821326",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/1821326",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
-        "source_ids": [
-          "osm:relation:1821326"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "VT"
       }
     },
     {
@@ -11461,7 +7548,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -11504,7 +7592,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -11533,7 +7622,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -11563,7 +7653,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -11613,7 +7704,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -11641,7 +7733,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -11668,7 +7761,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -11698,7 +7792,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -11734,7 +7829,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -11766,7 +7862,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "VT"
       }
     },
     {
@@ -11774,28 +7871,89 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -71.9683627,
-          42.7718246
+          -73.4086393,
+          44.0336094
         ]
       },
       "properties": {
-        "name": "Woodland Camp",
-        "operator": "Mass Audubon",
-        "tourism": "camp_site",
-        "type": "multipolygon",
-        "osm_id": 19273321,
-        "osm_type": "relation",
-        "id": "osm:relation:19273321",
+        "name": "10 Acre Campground",
+        "tourism": "caravan_site",
+        "osm_id": 1043597190,
+        "osm_type": "way",
+        "id": "osm:way:1043597190",
         "source": "openstreetmap",
         "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/19273321",
-        "source_retrieved_at": "2026-12-27T11:13:02Z",
+        "source_url": "https://www.openstreetmap.org/way/1043597190",
+        "source_retrieved_at": "2026-12-27T11:10:16Z",
         "source_ids": [
-          "osm:relation:19273321"
+          "osm:way:1043597190"
         ],
         "sources": [
           "openstreetmap"
+        ],
+        "state": "VT"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.4133615,
+          44.0555718
         ]
+      },
+      "properties": {
+        "fee": "yes",
+        "internet_access": "no",
+        "name": "D.A.R State Park",
+        "operator": "Vermont State Parks",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "payment:credit_cards": "yes",
+        "tourism": "camp_site",
+        "osm_id": 56763868,
+        "osm_type": "way",
+        "id": "osm:way:56763868",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/way/56763868",
+        "source_retrieved_at": "2026-12-27T11:10:16Z",
+        "source_ids": [
+          "osm:way:56763868"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "VT"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.6120072,
+          45.0119052
+        ]
+      },
+      "properties": {
+        "name": "Jackson's Lodge",
+        "tourism": "camp_site",
+        "osm_id": 832237566,
+        "osm_type": "way",
+        "id": "osm:way:832237566",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/way/832237566",
+        "source_retrieved_at": "2026-12-27T11:09:48Z",
+        "source_ids": [
+          "osm:way:832237566"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "VT"
       }
     }
   ],

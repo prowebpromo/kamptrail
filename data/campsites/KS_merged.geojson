@@ -2442,48 +2442,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -86.244116,
-          43.050896
-        ]
-      },
-      "properties": {
-        "id": "ridb:248014",
-        "schema_version": 3,
-        "name": "North Shore Marina",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "KS",
-        "source": "recreation.gov",
-        "facility_id": "248014",
-        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=273&agencyCode=130\" rel=\"nofollow\">Pomona Lake</a>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/248014",
-        "source_retrieved_at": "2026-12-27T11:07:23Z",
-        "source_ids": [
-          "ridb:248014"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -95.5900635,
           38.65568751
         ]
@@ -3049,7 +3007,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3076,7 +3035,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3103,7 +3063,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3130,61 +3091,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.8741347,
-          39.8313527
-        ]
-      },
-      "properties": {
-        "name": "Sky Hawk",
-        "tourism": "camp_site",
-        "osm_id": 957253844,
-        "osm_type": "node",
-        "id": "osm:node:957253844",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/957253844",
-        "source_retrieved_at": "2026-12-27T11:07:26Z",
-        "source_ids": [
-          "osm:node:957253844"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.8721874,
-          39.8358059
-        ]
-      },
-      "properties": {
-        "name": "Pueblo",
-        "tourism": "camp_site",
-        "osm_id": 957260125,
-        "osm_type": "node",
-        "id": "osm:node:957260125",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/957260125",
-        "source_retrieved_at": "2026-12-27T11:07:26Z",
-        "source_ids": [
-          "osm:node:957260125"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "KS"
       }
     },
     {
@@ -3210,7 +3118,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3237,7 +3146,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3287,7 +3197,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/2122094801"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3313,7 +3224,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3339,7 +3251,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3366,7 +3279,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3393,7 +3307,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3443,7 +3358,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/2122095717"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3470,7 +3386,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3520,7 +3437,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/2122095747"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3547,7 +3465,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3574,7 +3493,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3601,7 +3521,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3628,7 +3549,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3655,7 +3577,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3682,7 +3605,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3732,7 +3656,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/2122265731"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3759,7 +3684,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3786,7 +3712,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3813,7 +3740,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3863,7 +3791,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/2122265849"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3890,7 +3819,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3917,7 +3847,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3944,7 +3875,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3971,7 +3903,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -3998,7 +3931,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4025,7 +3959,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4052,7 +3987,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4079,7 +4015,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4106,7 +4043,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4133,7 +4071,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4160,7 +4099,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4187,7 +4127,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4214,7 +4155,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4241,7 +4183,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4267,7 +4210,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4294,7 +4238,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4320,7 +4265,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4346,7 +4292,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4372,7 +4319,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4400,7 +4348,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4428,7 +4377,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4455,7 +4405,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4483,7 +4434,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4533,7 +4485,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/2608601943"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4559,7 +4512,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4585,7 +4539,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4615,7 +4570,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4645,7 +4601,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4701,7 +4658,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/5213469328"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4729,7 +4687,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4757,7 +4716,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4786,7 +4746,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4812,7 +4773,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4841,7 +4803,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4869,7 +4832,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4904,7 +4868,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4931,7 +4896,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4958,7 +4924,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -4988,7 +4955,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5017,7 +4985,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5046,7 +5015,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5080,7 +5050,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5106,7 +5077,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5133,7 +5105,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5159,7 +5132,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5185,7 +5159,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5211,38 +5186,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.699382,
-          39.3810453
-        ]
-      },
-      "properties": {
-        "addr:city": "Platte City",
-        "addr:postcode": "64079",
-        "addr:street": "15880 Interurban Rd",
-        "name": "Bassword Resort",
-        "tourism": "camp_site",
-        "website": "https://basswoodresort.com/",
-        "osm_id": 11030515205,
-        "osm_type": "node",
-        "id": "osm:node:11030515205",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11030515205",
-        "source_retrieved_at": "2026-12-27T11:07:26Z",
-        "source_ids": [
-          "osm:node:11030515205"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "KS"
       }
     },
     {
@@ -5306,7 +5251,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1204924020"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5333,7 +5279,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5363,7 +5310,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5389,7 +5337,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5415,7 +5364,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5441,7 +5391,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5467,7 +5418,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5493,7 +5445,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5520,7 +5473,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5546,7 +5500,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5572,7 +5527,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5598,34 +5554,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.8740726,
-          39.83869
-        ]
-      },
-      "properties": {
-        "name": "Robidoux Outpost",
-        "tourism": "camp_site",
-        "osm_id": 13246205099,
-        "osm_type": "node",
-        "id": "osm:node:13246205099",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13246205099",
-        "source_retrieved_at": "2026-12-27T11:07:26Z",
-        "source_ids": [
-          "osm:node:13246205099"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "KS"
       }
     },
     {
@@ -5651,7 +5581,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5677,7 +5608,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5717,7 +5649,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5753,7 +5686,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5779,49 +5713,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.0248049,
-          39.5956587
-        ]
-      },
-      "properties": {
-        "access": "customers",
-        "addr:city": "Rushville",
-        "addr:housenumber": "14771",
-        "addr:postcode": "64484",
-        "addr:state": "MO",
-        "addr:street": "Southwest Old Highway Road",
-        "cabins": "yes",
-        "caravans": "no",
-        "drinking_water": "yes",
-        "name": "God's Mountain Bible Camp",
-        "phone": "+1-816-341-6635",
-        "power_supply": "yes",
-        "shower": "yes",
-        "tents": "no",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.godsmountainministries.com",
-        "osm_id": 13825880901,
-        "osm_type": "node",
-        "id": "osm:node:13825880901",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13825880901",
-        "source_retrieved_at": "2026-12-27T11:07:26Z",
-        "source_ids": [
-          "osm:node:13825880901"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "KS"
       }
     },
     {
@@ -5847,7 +5740,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5873,7 +5767,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5899,7 +5794,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5925,7 +5821,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -5980,7 +5877,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6015,7 +5913,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6043,7 +5942,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6070,7 +5970,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6097,7 +5998,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6124,7 +6026,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6151,7 +6054,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6178,7 +6082,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6207,7 +6112,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6234,7 +6140,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6262,7 +6169,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6293,7 +6201,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6324,7 +6233,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6370,7 +6280,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6398,7 +6309,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6424,34 +6336,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.8051545,
-          39.7588559
-        ]
-      },
-      "properties": {
-        "name": "Beacon RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 605102177,
-        "osm_type": "way",
-        "id": "osm:way:605102177",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/605102177",
-        "source_retrieved_at": "2026-12-27T11:07:26Z",
-        "source_ids": [
-          "osm:way:605102177"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "KS"
       }
     },
     {
@@ -6477,7 +6363,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6504,7 +6391,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6530,7 +6418,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6557,7 +6446,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6583,7 +6473,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6609,7 +6500,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6643,7 +6535,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6669,43 +6562,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.871073,
-          39.3955057
-        ]
-      },
-      "properties": {
-        "capacity": "37",
-        "caravans": "yes",
-        "dryer": "yes",
-        "internet_access": "no",
-        "name": "Weston Bend State Park Campground",
-        "phone": "+1 877-422-6766",
-        "power_supply": "yes",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "washing_machine": "yes",
-        "website": "https://mostateparks.com/campgrounds/weston-bend-state-park",
-        "osm_id": 692839928,
-        "osm_type": "way",
-        "id": "osm:way:692839928",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/692839928",
-        "source_retrieved_at": "2026-12-27T11:07:26Z",
-        "source_ids": [
-          "osm:way:692839928"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "KS"
       }
     },
     {
@@ -6731,7 +6589,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6757,7 +6616,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6810,7 +6670,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6852,7 +6713,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6878,7 +6740,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6904,7 +6767,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6946,7 +6810,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -6979,7 +6844,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7012,7 +6878,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7040,7 +6907,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7066,7 +6934,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7094,7 +6963,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7122,7 +6992,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7149,7 +7020,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7176,7 +7048,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7214,7 +7087,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7244,7 +7118,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7274,7 +7149,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7304,7 +7180,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7334,7 +7211,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7365,7 +7243,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7397,7 +7276,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7432,7 +7312,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7469,7 +7350,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7499,7 +7381,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7525,7 +7408,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7551,7 +7435,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7577,7 +7462,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7627,7 +7513,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1054231022"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7654,7 +7541,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7684,7 +7572,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7711,7 +7600,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7738,7 +7628,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7765,7 +7656,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7792,7 +7684,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7819,7 +7712,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7847,7 +7741,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7874,7 +7769,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7901,7 +7797,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7928,7 +7825,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7955,7 +7853,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -7982,7 +7881,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8009,7 +7909,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8036,61 +7937,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.8144924,
-          39.8528708
-        ]
-      },
-      "properties": {
-        "name": "Sharp RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 1085728882,
-        "osm_type": "way",
-        "id": "osm:way:1085728882",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1085728882",
-        "source_retrieved_at": "2026-12-27T11:07:26Z",
-        "source_ids": [
-          "osm:way:1085728882"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.8175049,
-          39.8637922
-        ]
-      },
-      "properties": {
-        "name": "AOK Campground & RV Park",
-        "tourism": "camp_site",
-        "osm_id": 1085737042,
-        "osm_type": "way",
-        "id": "osm:way:1085737042",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1085737042",
-        "source_retrieved_at": "2026-12-27T11:07:26Z",
-        "source_ids": [
-          "osm:way:1085737042"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "KS"
       }
     },
     {
@@ -8129,7 +7977,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8156,7 +8005,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8183,7 +8033,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8210,7 +8061,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8237,7 +8089,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8263,7 +8116,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8293,7 +8147,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8320,7 +8175,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8347,7 +8203,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8375,7 +8232,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8419,7 +8277,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8445,7 +8304,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8472,7 +8332,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8502,7 +8363,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8528,7 +8390,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8556,7 +8419,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8592,7 +8456,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8618,7 +8483,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8657,7 +8523,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8683,7 +8550,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8709,7 +8577,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8735,7 +8604,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8761,7 +8631,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8787,7 +8658,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8814,7 +8686,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8840,7 +8713,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8867,7 +8741,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8894,7 +8769,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8921,7 +8797,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8948,7 +8825,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -8975,7 +8853,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9002,7 +8881,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9029,7 +8909,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9056,7 +8937,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9083,7 +8965,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9110,7 +8993,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9137,7 +9021,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9187,7 +9072,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1530038982"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9214,7 +9100,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9240,7 +9127,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9266,7 +9154,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9305,7 +9194,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9332,7 +9222,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9359,7 +9250,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9386,7 +9278,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9413,7 +9306,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9439,7 +9333,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9465,7 +9360,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9491,7 +9387,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9517,7 +9414,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9543,7 +9441,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9569,7 +9468,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9595,7 +9495,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9622,7 +9523,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9648,7 +9550,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9676,7 +9579,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9704,7 +9608,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9734,7 +9639,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9761,7 +9667,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9788,7 +9695,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9816,7 +9724,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9843,7 +9752,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9870,7 +9780,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9897,7 +9808,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9924,7 +9836,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -9953,7 +9866,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10007,7 +9921,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1524226715"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10034,7 +9949,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10069,7 +9985,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10096,7 +10013,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10123,7 +10041,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10151,7 +10070,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10183,7 +10103,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10209,7 +10130,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10259,7 +10181,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1526067541"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10286,7 +10209,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10312,7 +10236,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10338,7 +10263,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10364,7 +10290,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10392,7 +10319,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10421,7 +10349,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10459,7 +10388,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10486,7 +10416,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10514,7 +10445,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10542,7 +10474,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10569,7 +10502,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10598,7 +10532,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10625,7 +10560,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10730,7 +10666,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1375467260"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10758,7 +10695,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10819,7 +10757,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1377122617"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10846,7 +10785,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10873,7 +10813,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10900,7 +10841,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10927,7 +10869,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10954,7 +10897,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -10981,7 +10925,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11008,7 +10953,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11035,7 +10981,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11062,7 +11009,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11089,7 +11037,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11116,7 +11065,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11143,7 +11093,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11170,7 +11121,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11197,7 +11149,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11226,7 +11179,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11253,7 +11207,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11280,7 +11235,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11307,7 +11263,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11358,7 +11315,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1380094701"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11385,7 +11343,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11412,7 +11371,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11439,7 +11399,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11467,7 +11428,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11495,7 +11457,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11522,7 +11485,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11550,7 +11514,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11577,7 +11542,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11604,7 +11570,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11631,7 +11598,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11658,7 +11626,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11685,7 +11654,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11746,7 +11716,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1382836676"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11773,7 +11744,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11845,7 +11817,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1382897028"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11873,7 +11846,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11901,7 +11875,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11928,7 +11903,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11955,7 +11931,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -11982,7 +11959,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12009,7 +11987,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12037,7 +12016,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12065,7 +12045,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12093,7 +12074,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12120,7 +12102,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12146,7 +12129,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12173,7 +12157,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12200,7 +12185,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12227,7 +12213,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12277,7 +12264,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1394455160"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12304,7 +12292,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12331,7 +12320,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12358,62 +12348,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.0538815,
-          39.5403833
-        ]
-      },
-      "properties": {
-        "name": "Lewis and Clark State Park Campground",
-        "tourism": "camp_site",
-        "osm_id": 1412307451,
-        "osm_type": "way",
-        "id": "osm:way:1412307451",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1412307451",
-        "source_retrieved_at": "2026-12-27T11:07:26Z",
-        "source_ids": [
-          "osm:way:1412307451"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.0095328,
-          39.4878545
-        ]
-      },
-      "properties": {
-        "name": "Covenant Cove",
-        "power_supply": "yes",
-        "tourism": "caravan_site",
-        "osm_id": 1422905121,
-        "osm_type": "way",
-        "id": "osm:way:1422905121",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1422905121",
-        "source_retrieved_at": "2026-12-27T11:07:26Z",
-        "source_ids": [
-          "osm:way:1422905121"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "KS"
       }
     },
     {
@@ -12441,7 +12377,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12468,7 +12405,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12500,7 +12438,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12527,7 +12466,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12553,7 +12493,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12580,7 +12521,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12607,7 +12549,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12634,7 +12577,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12661,7 +12605,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12688,7 +12633,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12715,7 +12661,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12741,7 +12688,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12768,7 +12716,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12795,7 +12744,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12822,7 +12772,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12849,7 +12800,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12876,7 +12828,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12903,7 +12856,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12930,7 +12884,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12957,7 +12912,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -12984,7 +12940,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13011,7 +12968,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13038,7 +12996,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13065,7 +13024,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13092,7 +13052,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13119,7 +13080,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13146,7 +13108,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13173,7 +13136,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13200,7 +13164,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13227,7 +13192,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13254,7 +13220,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13281,7 +13248,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13308,7 +13276,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13335,7 +13304,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13362,7 +13332,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13389,7 +13360,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13416,7 +13388,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13443,7 +13416,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13470,7 +13444,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13497,7 +13472,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13524,7 +13500,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13551,7 +13528,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13578,7 +13556,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13605,7 +13584,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13655,7 +13635,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1477324505"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13682,7 +13663,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13709,7 +13691,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13736,7 +13719,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13763,7 +13747,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13790,7 +13775,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13817,7 +13803,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13844,7 +13831,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13871,7 +13859,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13898,7 +13887,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13925,7 +13915,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13959,7 +13950,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -13986,7 +13978,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14013,7 +14006,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14040,7 +14034,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14067,7 +14062,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14117,7 +14113,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1493769983"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14144,7 +14141,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14171,7 +14169,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14198,7 +14197,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14225,7 +14225,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14253,7 +14254,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14281,7 +14283,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14309,7 +14312,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14336,7 +14340,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14363,7 +14368,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14390,7 +14396,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14417,7 +14424,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14444,7 +14452,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14471,7 +14480,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14498,7 +14508,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14525,7 +14536,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14552,7 +14564,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14579,7 +14592,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14606,7 +14620,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14637,7 +14652,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14668,7 +14684,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14695,7 +14712,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14722,7 +14740,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14772,7 +14791,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1527837484"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14799,7 +14819,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14826,7 +14847,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14853,7 +14875,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14881,7 +14904,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14908,7 +14932,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14935,7 +14960,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14962,7 +14988,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -14989,7 +15016,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15016,7 +15044,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15044,7 +15073,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15070,7 +15100,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15097,7 +15128,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15123,7 +15155,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15150,7 +15183,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15193,38 +15227,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.7873233,
-          39.721777
-        ]
-      },
-      "properties": {
-        "brand": "Love's",
-        "brand:wikidata": "Q1872496",
-        "capacity": "6",
-        "name": "Love's RV Hookup",
-        "tourism": "caravan_site",
-        "website": "https://www.loves.com/locations/mo/saint-joseph/loves-travel-stop-saint-joseph-235",
-        "osm_id": 1539768262,
-        "osm_type": "way",
-        "id": "osm:way:1539768262",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1539768262",
-        "source_retrieved_at": "2026-12-27T11:07:26Z",
-        "source_ids": [
-          "osm:way:1539768262"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "KS"
       }
     },
     {
@@ -15256,7 +15260,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15283,7 +15288,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15311,7 +15317,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15338,7 +15345,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15365,7 +15373,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15392,7 +15401,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15464,7 +15474,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/relation/21175770"
           }
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15491,7 +15502,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15518,7 +15530,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15544,7 +15557,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15572,7 +15586,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15598,7 +15613,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15625,7 +15641,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15652,7 +15669,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15679,7 +15697,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15706,7 +15725,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15733,7 +15753,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15760,7 +15781,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15787,7 +15809,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15814,7 +15837,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15842,7 +15866,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15869,7 +15894,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15896,7 +15922,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15923,7 +15950,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15950,7 +15978,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -15977,7 +16006,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16004,7 +16034,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16031,7 +16062,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16058,7 +16090,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16085,7 +16118,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16112,7 +16146,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16138,7 +16173,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16164,7 +16200,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16191,7 +16228,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16218,7 +16256,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16245,7 +16284,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16272,7 +16312,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16299,7 +16340,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16326,7 +16368,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16353,7 +16396,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16380,7 +16424,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16406,7 +16451,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16432,7 +16478,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16469,7 +16516,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16497,7 +16545,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16525,7 +16574,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16553,7 +16603,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16581,7 +16632,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16609,7 +16661,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16637,7 +16690,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16665,7 +16719,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16694,7 +16749,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16722,7 +16778,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "KS"
       }
     },
     {
@@ -16750,6 +16807,133 @@
         ],
         "sources": [
           "openstreetmap"
+        ],
+        "state": "KS"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.7941457,
+          37.139418
+        ]
+      },
+      "properties": {
+        "id": "ridb:244703",
+        "schema_version": 3,
+        "name": "Cimarron National Grassland",
+        "type": "other",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "KS",
+        "source": "recreation.gov",
+        "facility_id": "244703",
+        "description": "<p>Welcome to the Cimarron National Grassland, one of twenty National Grasslands administered by the U.S. Department of Agriculture, Forest Service. Located within Morton and Stevens Counties in southwestern Kansas, the Cimarron National Grassland contains 108,175 acres.</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/244703",
+        "source_retrieved_at": "2026-12-27T11:05:42Z",
+        "source_ids": [
+          "ridb:244703"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.822662,
+          37.135846
+        ]
+      },
+      "properties": {
+        "id": "ridb:244716",
+        "schema_version": 3,
+        "name": "Cimarron Recreation Area",
+        "type": "other",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "KS",
+        "source": "recreation.gov",
+        "facility_id": "244716",
+        "description": "<p>The Cimarron Recreation Area includes the Cimarron Campground, Cimarron Picnic Area, Cimarron Group Site and Cimarron Ponds. It also provides access to the Turkey Trail. See individual listings for specific information about these sites.</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/244716",
+        "source_retrieved_at": "2026-12-27T11:05:42Z",
+        "source_ids": [
+          "ridb:244716"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.562462,
+          38.668755
+        ]
+      },
+      "properties": {
+        "id": "ridb:247873",
+        "schema_version": 3,
+        "name": "San Bernanrdino County Recreation Area",
+        "type": "other",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "KS",
+        "source": "recreation.gov",
+        "facility_id": "247873",
+        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=468&agencyCode=130\" rel=\"nofollow\">Prado Dam</a>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/247873",
+        "source_retrieved_at": "2026-12-27T11:05:08Z",
+        "source_ids": [
+          "ridb:247873"
+        ],
+        "sources": [
+          "recreation.gov"
         ]
       }
     }
