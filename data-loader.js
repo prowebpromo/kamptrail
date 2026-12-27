@@ -835,7 +835,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.68.0',
+    version:'2.68.1',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
@@ -1032,8 +1032,9 @@
     nearestServices(items,lat,lng,selected=KampTrailServices.getCategories()){
       const best={};
       for(const item of items){if(!KampTrailServices.matches(item,selected))continue;const miles=KampTrailServices.distance([lng,lat],item.coordinates);if(miles>30)continue;for(const key of item.categories){if(!selected.includes(key))continue;
-        // A dump station reviewed as closed is offered only when no other one is in range.
-        const closed=key==='dump'&&!!KampTrailServices.dumpClosed?.(item),old=best[key];if(!old||(closed===old.closed?miles<old.miles:old.closed))best[key]={item,miles,closed};}}
+        // Three steps for dump stations: one with nothing against it, then an unreviewed pin next to a closed
+        // station, then a closed station. Distance decides within a step. The last two always carry their note.
+        const rank=key==='dump'?KampTrailServices.dumpRank?.(item)||0:0,old=best[key];if(!old||rank<old.rank||rank===old.rank&&miles<old.miles)best[key]={item,miles,rank};}}
       return best;
     },
     renderNearbyServices(box,lat,lng,force=false){

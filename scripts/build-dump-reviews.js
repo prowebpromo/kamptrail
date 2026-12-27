@@ -39,6 +39,23 @@ function osmIdentity(record) {
   const m = /^osm_([wr]?)([1-9]\d*)$/.exec(record.source_record_id || '');
   return m ? `osm:${{'': 'node', w: 'way', r: 'relation'}[m[1]]}:${m[2]}` : null;
 }
+function meters(a, b) {
+  const p = Math.PI / 180, h = Math.sin((b[1] - a[1]) * p / 2) ** 2 + Math.cos(a[1] * p) * Math.cos(b[1] * p) * Math.sin((b[0] - a[0]) * p / 2) ** 2;
+  return 2 * 6371008.8 * Math.asin(Math.sqrt(h));
+}
+// Unreviewed dump pins within 100 m of a station reviewed as closed. OpenStreetMap often maps several at one campground.
+// The pin gets no status of its own. It only points at the nearest closed station, with the distance between them.
+// Worked out here and not in the browser, so the note cannot come and go at the edge of a map view or a search radius.
+function besideClosed(records, stations) {
+  const closed = Object.keys(records).filter(id => records[id].status === 'closed').map(id => stations.get(id)), beside = {};
+  for (const id of [...stations.keys()].sort()) {
+    if (records[id]) continue;
+    const at = stations.get(id).coordinates;
+    const near = closed.map(c => ({id: c.id, meters: meters(at, c.coordinates)})).filter(n => n.meters <= Services.BESIDE_METERS).sort((a, b) => a.meters - b.meters || (a.id < b.id ? -1 : 1))[0];
+    if (near) beside[id] = {id: near.id, meters: Math.round(near.meters)};
+  }
+  return beside;
+}
 function review(record, match) {
   const out = {match, finder_id: record.id, status: record.status, access: record.access, reviewed: day(record.snapshot)};
   for (const [key, max] of [['name', 120], ['price', 240], ['hours', 480], ['notes', 900]]) { const v = clean(record[key], max); if (v && !(key === 'name' && /^dump station$/i.test(v))) out[key] = v; }
@@ -75,14 +92,14 @@ function build(feed, items) {
     if (use.length !== 1) { counts.conflicting += list.length; continue; }
     records[id] = use[0]; counts[use[0].match]++;
   }
-  return {records, counts};
+  return {records, counts, beside: besideClosed(records, stations)};
 }
 function servedItems(dir = path.join(root, 'data/services')) {
   const manifest = Services.validateManifest(JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')));
   return manifest.shards.flatMap(s => JSON.parse(fs.readFileSync(path.join(dir, s.url), 'utf8')).items);
 }
-function wrap(feed, records, retrieved) {
-  return Services.validateReviews({version: 1, source: {name: 'Boondock or Bust', url: FINDER, license: 'ODbL-1.0', feed_revision: Number.isSafeInteger(feed.revision) ? feed.revision : null}, retrieved_at: retrieved, count: Object.keys(records).length, records});
+function wrap(feed, records, retrieved, beside = {}) {
+  return Services.validateReviews({version: 1, source: {name: 'Boondock or Bust', url: FINDER, license: 'ODbL-1.0', feed_revision: Number.isSafeInteger(feed.revision) ? feed.revision : null}, retrieved_at: retrieved, count: Object.keys(records).length, beside, records});
 }
 const encode = data => { const {records, ...head} = data; return JSON.stringify(head).slice(0, -1) + ',"records":{\n' + Object.entries(records).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}}\n'; };
 
@@ -95,15 +112,15 @@ async function fetchFeed() {
 async function main(argv) {
   const at = argv.indexOf('--feed'), file = path.join(root, 'data/services/dump-reviews.json');
   const feed = at >= 0 ? JSON.parse(fs.readFileSync(argv[at + 1], 'utf8')) : await fetchFeed();
-  const {records, counts} = build(feed, servedItems());
-  const next = wrap(feed, records, new Date().toISOString().slice(0, 19) + 'Z');
+  const {records, counts, beside} = build(feed, servedItems());
+  const next = wrap(feed, records, new Date().toISOString().slice(0, 19) + 'Z', beside);
   const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
   invariant(next.count > 0 && (!old || argv.includes('--allow-shrink') || next.count >= old.count * KEEP_SHARE), `Reviews fell from ${old?.count} to ${next.count}; saved file kept`);
-  console.log(JSON.stringify(counts));
-  if (old && JSON.stringify(old.records) === JSON.stringify(next.records)) { console.log(`dump reviews: ${next.count}, unchanged`); return; }
+  console.log(JSON.stringify({...counts, beside: Object.keys(beside).length}));
+  if (old && JSON.stringify([old.records, old.beside]) === JSON.stringify([next.records, next.beside])) { console.log(`dump reviews: ${next.count}, unchanged`); return; }
   const raw = encode(next); invariant(Buffer.byteLength(raw) <= Services.REVIEW_LIMIT, 'Reviews over the client size limit');
   fs.writeFileSync(file + '.tmp', raw); fs.renameSync(file + '.tmp', file);
   console.log(`dump reviews: ${next.count} stations, ${Buffer.byteLength(raw)} bytes`);
 }
-module.exports = {build, wrap, encode, osmIdentity, EDITORIAL};
+module.exports = {build, wrap, encode, osmIdentity, meters, EDITORIAL};
 if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
