@@ -18,6 +18,7 @@ from pathlib import Path
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import Counter
 from services_regions import URLS, validate_resolved_url
@@ -76,6 +77,23 @@ def categories(tags):
     return [category for category in CATEGORIES if category in found]
 
 
+def refuse_query_redirect(region, url):
+    """The right file with a query string added: never followed, but tried again later on a fresh runner.
+
+    On December 27, 2026 one such answer for Virginia ended the whole national refresh. What the query means is
+    not known, so log its parameter names (never their values) and leave the state to the bounded recovery rounds.
+    """
+    parts = urllib.parse.urlsplit(url)
+    if not parts.query or parts.fragment:
+        return
+    try:
+        validate_resolved_url(region, url.partition('?')[0])
+    except ValueError:
+        return  # A wrong address stays a permanent refusal.
+    names = sorted({re.sub(r'[^A-Za-z0-9_.-]', '?', part.partition('=')[0])[:40] if '=' in part else '(unnamed)' for part in parts.query.split('&')})[:8]
+    raise StartupTransportFailure(f'PBF redirect added a query string to the {region} extract, not followed; parameters: {", ".join(names)}')
+
+
 class FixedRedirect(urllib.request.HTTPRedirectHandler):
     def __init__(self, region=None):
         super().__init__()
@@ -87,6 +105,7 @@ class FixedRedirect(urllib.request.HTTPRedirectHandler):
         if region is None or req is None:
             raise ValueError('PBF redirect outside fixed same-state public extract')
         validate_resolved_url(region, req.full_url)
+        refuse_query_redirect(region, newurl)
         validate_resolved_url(region, newurl)
         self.redirects += 1
         if self.redirects > 3:
@@ -353,7 +372,7 @@ def cli():
     try:
         main()
     except StartupTransportFailure as exc:
-        print(f'{exc}: {exc.__cause__}', file=sys.stderr)
+        print(f'{exc}: {exc.__cause__}' if exc.__cause__ else str(exc), file=sys.stderr)
         return TEMPORARY_DOWNLOAD_EXIT
     return 0
 
