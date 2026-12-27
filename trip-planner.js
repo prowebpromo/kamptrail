@@ -588,7 +588,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     if(codes.length)Promise.resolve(window.KampTrailData?.loadStates?.(codes)).then(()=>{if(captureMissingSnapshots())save();render();drawRoute();}).catch(()=>{});
   }
   window.KampTrailTrip={
-    version:'2.67.0',
+    version:'2.68.0',
     getRevision(){return syncRevision();},
     init(map) {
       if(st.el)return;
