@@ -11,12 +11,12 @@ const items=[dump(1,[-111.88,40.755]),dump(2,[-111.86,40.76],'Open park'),dump(3
 const reviews={version:1,source:{name:'Boondock or Bust',url:'https://boondockorbust.com/rv-water-dump-station-finder/',license:'ODbL-1.0',feed_revision:1},retrieved_at:'2026-01-02T00:00:00Z',count:2,records:{
  'osm:node:1':{match:'osm_id',finder_id:'wt-1',status:'closed',access:'public',reviewed:'2026-01-01',name:'Hill <img src=x onerror=alert(1)> Park',notes:'The county closes it for winter.',closure_type:'seasonal',source_url:'https://example.gov/hill'},
  'osm:node:2':{match:'osm_id',finder_id:'wt-2',status:'listed',access:'campers_only',reviewed:'2026-01-01',price:'$5.'}}};
-async function open(page,context,{mobile=false,missing=false,stations=items}={}){
+async function open(page,context,{mobile=false,missing=false,stations=items,file=reviews}={}){
  if(mobile)await page.setViewportSize({width:390,height:844});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
  const raw=JSON.stringify({version:2,snapshot_id:snapshot,shard_id:'utah',items:stations});
  const index={version:2,snapshot_id:snapshot,generated_at:stamp,source:{name:'OpenStreetMap contributors',license:'ODbL-1.0',copyright_url:'https://www.openstreetmap.org/copyright'},total:stations.length,coverage:[{region:'UT',kind:'geofabrik',url:'https://download.geofabrik.de/north-america/us/utah-latest.osm.pbf',extract_timestamp:stamp,retrieved_at:stamp,sha256:'b'.repeat(64),license:'ODbL-1.0',categories:kinds,count:stations.length}],shards:[{id:'utah',url:`snapshots/${snapshot}/utah.json`,bbox:[-112,40,-111,41],sha256:createHash('sha256').update(raw).digest('hex'),bytes:Buffer.byteLength(raw),count:stations.length,counts:Object.fromEntries(kinds.map(k=>[k,k==='dump'?stations.length:0]))}]};
- await page.route('**/data/services/**',r=>{const u=r.request().url();if(u.endsWith('dump-reviews.json'))return missing?r.fulfill({status:404,body:''}):r.fulfill({contentType:'application/json',body:JSON.stringify(reviews)});return r.fulfill({contentType:'application/json',body:u.endsWith('index.json')?JSON.stringify(index):raw});});
+ await page.route('**/data/services/**',r=>{const u=r.request().url();if(u.endsWith('dump-reviews.json'))return missing?r.fulfill({status:404,body:''}):r.fulfill({contentType:'application/json',body:JSON.stringify(file)});return r.fulfill({contentType:'application/json',body:u.endsWith('index.json')?JSON.stringify(index):raw});});
  const camp={type:'Feature',geometry:{type:'Point',coordinates:[-111.88,40.75]},properties:{id:'camp:pilot',name:'Pilot campground',schema_version:3,type:'established',source:'US Forest Service',camping_activity:'Campground Camping',amenities:[],rig_friendly:[]}};
  const json=(r,d)=>r.fulfill({contentType:'application/json',body:JSON.stringify(d)});
  await page.route('**/data/campsites/index.json',r=>json(r,{states:[{state:'UT',count:1}],total_sites:1}));
@@ -82,4 +82,11 @@ test('a popup survives a pan that brings a close neighbour into view, then the n
 test('panning the station being read out of view reloads the services there',async({page,context})=>{
  await open(page,context);await popupFor(page,'osm:node:2');await page.evaluate(()=>map.setView([40.76,-111.905],15,{animate:false}));
  await expect.poll(()=>page.evaluate(()=>KampTrailLayers.serviceIds().join())).toBe('osm:node:3');await expect(page.locator('.kt-svc-popup')).toHaveCount(0);
+});
+for(const mobile of [false,true])test('an unreviewed pin next to a closed station keeps its normal marker and says what is beside it, '+(mobile?'mobile':'desktop'),async({page,context})=>{
+ const file={...reviews,beside:{'osm:node:3':{id:'osm:node:1',meters:25}}},errors=await open(page,context,{mobile,file});
+ await expect(page.locator('.kt-svc-icon-closed')).toHaveCount(1);const popup=await popupFor(page,'osm:node:3');
+ await expect(popup.locator('.kt-svc-review-beside strong')).toHaveText('This pin is not reviewed');await expect(popup).toContainText('Another dump station about 80 ft away was marked closed for the season. Boondock or Bust review, 2026-01-01.');
+ await expect(popup.locator('.kt-svc-review-closed')).toHaveCount(0);await expect(popup.getByRole('link',{name:'Source checked'})).toHaveCount(0);await expect(popup.getByText('Unreviewed',{exact:true})).toBeVisible();
+ expect((await new AxeBuilder({page}).include('.kt-svc-popup').analyze()).violations).toEqual([]);expect(errors).toEqual([]);
 });

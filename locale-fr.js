@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.68.0', messages:{
+  global.KampTrailI18nFr = {version:'2.68.1', messages:{
   "{state}, {miles} mi from {city}": "{state}, à {miles} mi de {city}",
   "{state}, {miles} mi from {city}, {cityState}": "{state}, à {miles} mi de {city}, {cityState}",
   "{miles} mi from {city}, {cityState}": "à {miles} mi de {city}, {cityState}",
@@ -13,6 +13,13 @@
   "Saved on this device. Each saved stop shows as a heart on the map. Confirm current access before traveling.": "Enregistré sur cet appareil. Chaque arrêt enregistré apparaît sous forme de cœur sur la carte. Confirmez l’accès actuel avant de partir.",
   "No saved stops yet. Save a campsite from its listing or map popup, save a trailhead from its TH marker, long-press the map to save any spot, or import a GPX file.": "Aucun arrêt enregistré pour le moment. Enregistrez un site de camping depuis sa fiche ou la fenêtre de la carte, enregistrez un départ de sentier depuis son repère TH, appuyez longuement sur la carte pour enregistrer un endroit, ou importez un fichier GPX.",
   "Showing {shown} of {total} campsite names.": "{shown} noms de campings affichés sur {total}.",
+  "This pin is not reviewed": "Ce point n’a pas été vérifié",
+  "Another dump station about {feet} ft away was marked closed for the season. Boondock or Bust review, {date}.": "Une autre station de vidange à environ {feet} pieds a été signalée comme fermée pour la saison. Vérification de Boondock or Bust, {date}.",
+  "Another dump station about {feet} ft away was marked temporarily closed. Boondock or Bust review, {date}.": "Une autre station de vidange à environ {feet} pieds a été signalée comme temporairement fermée. Vérification de Boondock or Bust, {date}.",
+  "Another dump station about {feet} ft away was marked permanently closed. Boondock or Bust review, {date}.": "Une autre station de vidange à environ {feet} pieds a été signalée comme définitivement fermée. Vérification de Boondock or Bust, {date}.",
+  "Another dump station about {feet} ft away was marked not available. Boondock or Bust review, {date}.": "Une autre station de vidange à environ {feet} pieds a été signalée comme non disponible. Vérification de Boondock or Bust, {date}.",
+  "Dump station pins next to a closed one now say so": "Les points de vidange voisins d’une station fermée le signalent désormais",
+  "OpenStreetMap sometimes shows several dump station pins at one campground. When one of them is reviewed as closed, an unreviewed pin within about 330 feet now points to that review and gives the distance and date. The pin keeps its normal marker, because it has no review of its own. The nearby list prefers other dump stations first.": "OpenStreetMap affiche parfois plusieurs points de vidange dans un même camping. Lorsque l’un d’eux a été vérifié et signalé comme fermé, un point non vérifié situé à environ 330 pieds ou moins renvoie désormais à cette vérification, avec la distance et la date. Le point garde son marqueur normal, car il n’a pas de vérification propre. La liste des services proches donne la priorité aux autres stations de vidange.",
   "Dump station closed for the season": "Station de vidange fermée pour la saison",
   "Dump station temporarily closed": "Station de vidange temporairement fermée",
   "Dump station permanently closed": "Station de vidange définitivement fermée",
