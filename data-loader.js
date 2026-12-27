@@ -664,6 +664,7 @@
       ${window.KampTrailMoab?.listing(p)?'<p class="kt-stay-warn">'+esc(window.KampTrailMoab.caution(p))+'</p>':''}
       ${window.KampTrailGunnison?.listing(p)?'<p class="kt-stay-warn">'+esc(window.KampTrailGunnison.caution(p))+'</p>':''}
       ${access?`<div class="kt-access-restriction"><strong>${esc(t("Access, in BLM’s words:"))}</strong> “${esc(access.text)}” <span class="kt-muted">(${esc(t("Bureau of Land Management"))}${access.retrieved_at?t(", imported {0}", {"0":(esc(access.retrieved_at))}):''})</span><br>${esc(routing.kind==='map_point'?t("BLM describes arrival by river or on foot, so no driving directions are offered. The map link shows the point only. Confirm access with the BLM field office."):t("BLM names four-wheel drive for this site. Directions do not check the road or your vehicle. Confirm access with the BLM field office."))}</div>`:''}
+      ${p.group_camp?`<div class="kt-group-camp"><strong>${esc(t("Scout or group camp. Public access not confirmed."))}</strong> ${esc(t("This comes from the camp’s name, operator or tags in OpenStreetMap. Ask the operator before you plan a stay."))}</div>`:''}
       ${p.record_override?.note?'<p class="kt-record-scope">'+esc(t(p.record_override.note))+'</p>':''}
       ${p.record_override?.state_applied?`<div class="kt-fine"><a href="${esc(safeUrl(p.record_override.source_url))}" target="_blank" rel="noopener noreferrer">${t('State correction source')}</a> · ${esc(p.record_override.checked_at)}</div>`:''}
       ${closure?`<div class="kt-closure-notice"><strong>${ownClosure?.current_record_supports_notice===false?t("Earlier agency notice:"):t("Agency reports:")} ${esc(closure)}.</strong> ${ownClosure?.current_record_supports_notice===false?t("Current status is unverified. Confirm reopening with the operator."):t("Confirm reopening with the operator.")}${ownClosure?.notice_date?t(" Notice dated {0}.", {"0":(esc(ownClosure.notice_date))}):''}${p.season?t(" Season reported: {0}.", {"0":(esc(p.season))}):''}</div>`:''}
@@ -838,7 +839,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.69.0',
+    version:'2.70.0',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
