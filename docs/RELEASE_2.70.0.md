@@ -22,7 +22,7 @@ The first version labeled 654. The independent review found public campgrounds a
 | Eagle Nest Lake State Park Campground, NM | A state park. OpenStreetMap names Philmont Scout Ranch as operator |
 | NFS Cimarron Campground, NM | A Forest Service campground. Same operator tag |
 | Somerset Beach Campground, MI | The operator takes nightly RV and tent reservations |
-| Covenant Hills Campground, MI | The operator listing says it is open to all visitors |
+| Covenant Hills Campground, MI | The operator lists RV and tent sites with nightly rates and online reservations |
 | Anderson Cabins & Camping, WI | Green Lake Conference Center lists it for individual camping |
 | Tower View Circle, WI | Green Lake Conference Center lists it for individual camping |
 
