@@ -19,6 +19,34 @@ test('a record that states public access, or a public operator, is not labeled',
   assert.equal(kind('North Campgrounds',{operator:'Elkhart County 4-H Fairgrounds'}),null);
   for(const access of ['customers','permit',undefined])assert.equal(kind('Bear Paw Scout Camp',{access}),'scout','still unconfirmed for the public');
 });
+test('a public campground gets no warning when its operator is a Scout or church group',()=>{
+  for(const [name,operator] of [['Eagle Nest Lake State Park Campground','Philmont Scout Ranch'],['NFS Cimarron Campground','Philmont Scout Ranch'],['Big Bend National Park Group Site','Boy Scouts of America'],['Lake County Park Camp','LDS Church']])assert.equal(kind(name,{operator}),null,name);
+  // The public name counts. A public place in the operator's own name does not, and nearby Philmont camps keep the warning.
+  for(const [name,operator] of [['Cimarron River Camp','Philmont Scout Ranch'],['McCrystal Creek Camp','Philmont Scout Ranch'],['Ponderosa Park Camp','Philmont Scout Ranch']])assert.equal(kind(name,{operator}),'scout',name);
+  assert.equal(kind('Camp Pine',{scout:'yes'}),'scout');assert.equal(kind('Pine State Park Camp',{scout:'yes'}),null,'a public name comes before the scout tag');
+});
+test('a reviewed record loses the warning by exact id and name, and nothing around it does',()=>{
+  const glcc={operator:'Green Lake Conference Center'},at=(id,name,extra)=>DQ.groupCamp({...osm(name,extra),id})?.kind||null;
+  const michigan={operator:'Southern Michigan Conference of the Free Methodist Church of North America'};
+  assert.equal(at('osm:way:150788633','Somerset Beach Campground',michigan),null);
+  assert.equal(at('osm:node:2934996704','Covenant Hills Campground',{operator:'East Michigan Free Methodist Church'}),null);
+  assert.equal(at('osm:way:263299361','Anderson Cabins & Camping',glcc),null);assert.equal(at('osm:way:263299354','Tower View Circle',glcc),null);
+  for(const [id,name] of [['osm:way:263299355','Cedar Grove Circle'],['osm:way:263299359','Shady Oak Circle'],['osm:way:263299360','Meadowview Village'],['osm:way:326178692','Pine Meadow'],['osm:way:271032012','Camp Grow']])assert.equal(at(id,name,glcc),'retreat',name);
+  assert.equal(at('osm:way:1','Somerset Beach Campground',michigan),'retreat','another record with the same name');
+  assert.equal(at('osm:way:150788633','Somerset Youth Camp',michigan),'retreat','the same record under another name');
+  assert.equal(DQ.normalizeFeature(feature({...osm('Somerset Beach Campground',{...michigan,access:'private'}),id:'osm:way:150788633',osm_id:150788633})),null,'a review never overrides a private mark');
+});
+test('the audit file matches the published labels and gives a source for every review',()=>{
+  const lines=fs.readFileSync(path.join(root,'docs/audit/2.70.0-group-camps.csv'),'utf8').trim().split('\n').map(line=>[...line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map(m=>m[1]!==undefined?m[1].replaceAll('""','"'):m[2]));
+  const [head,...rows]=lines.map(cells=>cells),col=name=>head.indexOf(name);assert.equal(rows.length,750);
+  const reviewed=rows.filter(r=>r[col('review_note')]);assert.equal(reviewed.length,15);
+  for(const r of reviewed)assert.match(r[col('review_source')],/^https:\/\//,r[col('name')]);
+  for(const r of rows)if(r[col('id')].startsWith('osm:')){
+    const got=DQ.groupCamp({...osm(r[col('name')],{operator:r[col('operator')],scout:r[col('scout_tag')],access:r[col('access_tag')]}),id:r[col('id')]});
+    if(r[col('basis')])assert.deepEqual([got?.kind,got?.basis],[r[col('label')],r[col('basis')]],r[col('name')]);
+    else assert.equal(got,null,r[col('name')]);
+  }
+});
 test('only the OpenStreetMap element itself is read',()=>{
   assert.equal(DQ.groupCamp({id:'ridb:1',source:'recreation.gov',name:'Boy Scout Camp'}),null);assert.equal(DQ.groupCamp(null),null);
 });
