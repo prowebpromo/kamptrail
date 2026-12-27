@@ -90,3 +90,13 @@ test('a saved redirect opens active details when the host file is unavailable, w
   await expect(active).toBeVisible();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('kt_trip')))).toEqual([stop]);
 });
+
+test('a saved place outside the 50 states opens with the reason, and the saved stop is untouched',async({page})=>{
+ const outside={...record,name:'Provincial Park Camp',reason:'no_longer_in_current_catalogue',note:'outside_50_states'},body=JSON.stringify({version:1,listings:[outside]})+'\n',digest=createHash('sha256').update(body).digest('hex');
+ await fixture(page);
+ await page.route('**/data/campsites/withdrawn.json',r=>r.fulfill({contentType:'application/json',body}));
+ await page.route('**/data/campsites/index.json',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({states:[{state:'NY',count:1}],total_sites:1,history_sha256:digest,source_sha256:{'data/campsites/NY_merged.geojson':stateHash}})}));
+ await page.goto('/?source=pwa#site=osm:node:99');const popup=page.locator('.kt-historical-listing');
+ await expect(popup).toContainText('This place is outside the 50 U.S. states, the area KampTrail covers.');await expect(popup).not.toContainText('no longer in the current catalogue');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('kt_trip')))).toEqual([saved]);
+});

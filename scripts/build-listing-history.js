@@ -52,13 +52,19 @@ function reviewedRemovals(root){
   for(const row of data.removed)if(!row||typeof row.id!=='string'||!/^blm-site:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(row.id)||!['reason','reviewed_by','reviewed_at'].every(key=>typeof row[key]==='string'&&row[key].trim())||!reviewDate(row.reviewed_at))throw Error('Invalid reviewed removal entry');
   return new Set(data.removed.map(row=>row.id));
 }
+// Ids whose point is outside all 50 states (scripts/assign-campsite-states.js).
+function outsideStates(root){
+  const file=path.join(root,'data/sources/outside-50-states.json');
+  if(!fs.existsSync(file))return new Set();
+  return new Set(require('./assign-campsite-states.js').validateLog(JSON.parse(fs.readFileSync(file,'utf8'))).listings.map(row=>row.id));
+}
 // Ledger hosts a person has approved for archiving while a member is still published.
 function hostRetirements(root){
   const file=path.join(root,'data/campsites/identity-review-holds.json');
   if(!fs.existsSync(file))return new Set();
   return new Set((require('./build-identity-merges.js').validateHolds(JSON.parse(fs.readFileSync(file,'utf8'))).host_retirements||[]).map(row=>row.host));
 }
-function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listings:[]},previousRecords=[],currentRecords=[],scopes=new Set(),archivedAt,reviewedRemovals:cleared=new Set(),declaredHosts=new Map(),hostRetirements=new Set()}){
+function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listings:[]},previousRecords=[],currentRecords=[],scopes=new Set(),archivedAt,reviewedRemovals:cleared=new Set(),outside=new Set(),declaredHosts=new Map(),hostRetirements=new Set()}){
   History.validateHistory(priorHistory);
   if(!Array.isArray(previousIndex?.sites)||!Array.isArray(currentIndex?.sites))throw Error('Invalid history build index');
   const result={version:1,listings:structuredClone(priorHistory.listings)},reserved=History.historyMap(priorHistory);
@@ -84,10 +90,12 @@ function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listin
     // passing fault, so one that leaves the catalogue is archived only after a review names it.
     if(source==='blm_sites'&&!cleared.has(site.id))throw Error('BLM primitive campsite left the catalogue without a review; nothing archived: '+site.id);
     if(!source||!old.length)throw Error('Missing original own source evidence for '+site.id);
+    // A record outside the 50 states is still in its source. The boundary, not a source refresh, retires it.
+    const left=outside.has(site.id);
     const states=[...new Set(old.map(row=>row.state).filter(Boolean))];
     const needed=['usfs','blm','blm_sites'].includes(source)?[`${source}:US`]:states.map(state=>`${source}:${state}`);
-    if(!needed.length||needed.some(scope=>!scopes.has(scope)))throw Error('Source refresh not successful for lost listing '+site.id);
-    if(now.some(row=>{
+    if(!left&&(!needed.length||needed.some(scope=>!scopes.has(scope))))throw Error('Source refresh not successful for lost listing '+site.id);
+    if(!left&&now.some(row=>{
       const normalized=DQ.normalizeFeature(row.feature,{state:row.state});
       return normalized&&normalized.properties.camping_classification==='campsite';
     }))throw Error('Current own record remains publishable; fix identity merge instead of archiving '+site.id);
@@ -97,7 +105,7 @@ function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listin
       provenance.source_dates.push(...own.source_dates);provenance.source_urls.push(...own.source_urls);
     }
     result.listings.push({id:site.id,legacy_ids:[...(site.legacy_ids||[]),...(redirectedIds.get(site.id)||[])],name:site.name,lat:site.lat,lng:site.lng,
-      states:[...site.states],...provenance,reason:now.length?'no_longer_in_current_catalogue':'source_absent_latest_feed',archived_at:archivedAt});
+      states:[...site.states],...provenance,reason:left||now.length?'no_longer_in_current_catalogue':'source_absent_latest_feed',...(left?{note:'outside_50_states'}:{}),archived_at:archivedAt});
   }
   // Never alter/reactivate prior historical rows, even when their source reappears.
   History.validateHistory(result);
@@ -134,7 +142,7 @@ function buildFromCheckout({root,baselineRoot=root,baseRef,previousIndexPath,out
   const health=JSON.parse(fs.readFileSync(path.join(root,'data/health.json'),'utf8'));
   const result=buildHistory({previousIndex:previous,currentIndex:current,priorHistory:prior,
     previousRecords:readRecords(names,name=>git('show',`${baseRef}:${name}`)),currentRecords:readRecords(currentNames,name=>fs.readFileSync(path.join(root,name),'utf8')),
-    scopes:successfulScopes(health),archivedAt,reviewedRemovals:reviewedRemovals(root),declaredHosts:require('./build-search-index.js').readDeclaredHosts(path.join(root,'data/campsites'))||new Map(),hostRetirements:hostRetirements(root)});
+    scopes:successfulScopes(health),archivedAt,reviewedRemovals:reviewedRemovals(root),outside:outsideStates(root),declaredHosts:require('./build-search-index.js').readDeclaredHosts(path.join(root,'data/campsites'))||new Map(),hostRetirements:hostRetirements(root)});
   fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output+'.tmp',History.serializeHistory(result));fs.renameSync(output+'.tmp',output);
   return result;
 }
@@ -146,4 +154,4 @@ if(require.main===module){
     const result=buildFromCheckout(opts);console.log(`Historical listings: ${result.listings.length}; reserved identities: ${History.reservedIds(result).size}.`);
   }catch(error){console.error('Listing history build failed: '+error.message);process.exitCode=1;}
 }
-module.exports={hostRetirements,buildHistory,buildFromCheckout,successfulScopes,readRecords,recordId,reviewedRemovals,reviewDate};
+module.exports={outsideStates,hostRetirements,buildHistory,buildFromCheckout,successfulScopes,readRecords,recordId,reviewedRemovals,reviewDate};

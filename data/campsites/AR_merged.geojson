@@ -2421,48 +2421,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -94.64,
-          34.7644806
-        ]
-      },
-      "properties": {
-        "id": "ridb:245081",
-        "schema_version": 3,
-        "name": "Oklahoma Ranger District",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "AR",
-        "source": "recreation.gov",
-        "facility_id": "245081",
-        "description": "<p>The Oklahoma Ranger District consists of about 363,000 acres located on the west side of the Ouachita Mountains in southeastern Oklahoma.  The district is split into three areas: the northern unit is within LeFlore County and has many hiking trails and camp grounds, natural areas and a national recreation area; the central unit contains the large and beautiful Broken Bow Lake that provides thousands of people great fishing and water sports opportunities; the southern unit is more coastal plains with good timber production and a large wildlife area called Red Slough.  Annually we have timber sales of about 15 MMBF (million board feet), prescribed burns of 25,000 – 30,000 acres, diverse wildlife and fisheries programs, and many OHV trails/roads. The district has two offices: Hodgen and the main office in Hochatown.  Hiking, camping, fishing, hunting, canoeing, and water sports such as swimming, scuba diving, and boating attract people from all over the south and midwest to the district.  Come on down and enjoy the beautiful vistas on the Talimena Scenic Drive, fish, camp, hike, drive, or hunt in southeastern Oklahoma.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/245081",
-        "source_retrieved_at": "2026-12-27T11:04:36Z",
-        "source_ids": [
-          "ridb:245081"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -93.0622667,
           34.7080583
         ]
@@ -4479,33 +4437,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -90.4156712,
-          34.8182956
-        ]
-      },
-      "properties": {
-        "name": "Sam's Town RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 280815404,
-        "osm_type": "node",
-        "id": "osm:node:280815404",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/280815404",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:280815404"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -93.2387918,
           34.9612021
         ]
@@ -4545,7 +4476,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4577,7 +4509,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4604,7 +4537,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4634,7 +4568,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4661,7 +4596,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4688,7 +4624,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4715,7 +4652,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4741,7 +4679,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4768,7 +4707,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4795,7 +4735,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4821,7 +4762,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4847,7 +4789,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4877,7 +4820,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4903,7 +4847,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4935,7 +4880,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4965,7 +4911,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -4995,7 +4942,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5024,33 +4972,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.6486236,
-          36.189544
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 4023752889,
-        "osm_type": "node",
-        "id": "osm:node:4023752889",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4023752889",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:4023752889"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -5076,7 +4999,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5105,7 +5029,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5133,7 +5058,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5162,7 +5088,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5190,7 +5117,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5245,7 +5173,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1419287980"
           }
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5279,7 +5208,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5305,7 +5235,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5331,7 +5262,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5361,7 +5293,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5387,178 +5320,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.7901954,
-          34.1267993
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 5235293392,
-        "osm_type": "node",
-        "id": "osm:node:5235293392",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5235293392",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:5235293392"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.1142584,
-          34.7745283
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "fee": "yes",
-        "internet_access": "no",
-        "motor_vehicle": "yes",
-        "name": "Dub Patton Campground",
-        "openfire": "yes",
-        "operator": "US Army Corps of Engineers",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 5645872378,
-        "osm_type": "node",
-        "id": "osm:node:5645872378",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5645872378",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:5645872378"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.6948216,
-          34.4288976
-        ]
-      },
-      "properties": {
-        "addr:state": "MS",
-        "fee": "yes",
-        "name": "Clear Creek Campground",
-        "tourism": "camp_site",
-        "osm_id": 5700308238,
-        "osm_type": "node",
-        "id": "osm:node:5700308238",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5700308238",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:5700308238"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.6954275,
-          34.4257271
-        ]
-      },
-      "properties": {
-        "name": "Toby Tubby BSA Camp",
-        "tourism": "camp_site",
-        "osm_id": 5700329421,
-        "osm_type": "node",
-        "id": "osm:node:5700329421",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5700329421",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:5700329421"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.6947852,
-          34.4243656
-        ]
-      },
-      "properties": {
-        "addr:state": "MS",
-        "tourism": "camp_site",
-        "osm_id": 5700329422,
-        "osm_type": "node",
-        "id": "osm:node:5700329422",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5700329422",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:5700329422"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.7392208,
-          34.3389993
-        ]
-      },
-      "properties": {
-        "addr:state": "MS",
-        "name": "Rebel Campground",
-        "tourism": "camp_site",
-        "osm_id": 5706500592,
-        "osm_type": "node",
-        "id": "osm:node:5706500592",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5706500592",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:5706500592"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -5584,7 +5347,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5610,7 +5374,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5637,7 +5402,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5664,7 +5430,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5690,7 +5457,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5719,7 +5487,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5746,7 +5515,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5776,7 +5546,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5806,7 +5577,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5833,7 +5605,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5862,7 +5635,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5890,7 +5664,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5925,7 +5700,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5960,7 +5736,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -5995,7 +5772,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6030,7 +5808,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6065,7 +5844,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6092,7 +5872,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6119,127 +5900,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.902144,
-          34.1367525
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 9906496749,
-        "osm_type": "node",
-        "id": "osm:node:9906496749",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9906496749",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:9906496749"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.8925056,
-          34.1637047
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 9906497583,
-        "osm_type": "node",
-        "id": "osm:node:9906497583",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9906497583",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:9906497583"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.8849995,
-          34.1352337
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 9906514387,
-        "osm_type": "node",
-        "id": "osm:node:9906514387",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/9906514387",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:9906514387"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.5468026,
-          34.4362298
-        ]
-      },
-      "properties": {
-        "addr:city": "Watson",
-        "addr:housenumber": "7247",
-        "addr:postcode": "74963",
-        "addr:state": "OK",
-        "addr:street": "SH-4",
-        "contact:facebook": "willowswatsonR",
-        "contact:instagram": "mntviewrvpark",
-        "description": "types of payments also Online Payment Portal",
-        "email": "stay@mountainviewrvparkok.com",
-        "name": "Mountain View RV Park",
-        "opening_hours": "24/7",
-        "payment:cash": "yes",
-        "payment:cheque": "yes",
-        "phone": "+1-580-247-2047",
-        "start_date": "2021",
-        "tourism": "camp_site",
-        "website": "https://mountainviewrvparkok.com",
-        "osm_id": 10169100574,
-        "osm_type": "node",
-        "id": "osm:node:10169100574",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10169100574",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:10169100574"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -6267,7 +5929,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6295,7 +5958,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6323,7 +5987,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6351,7 +6016,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6379,7 +6045,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6407,7 +6074,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6435,7 +6103,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6463,7 +6132,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6490,7 +6160,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6521,7 +6192,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6550,7 +6222,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6582,7 +6255,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6614,7 +6288,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6646,7 +6321,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6678,7 +6354,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6710,7 +6387,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6742,7 +6420,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6774,7 +6453,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6806,7 +6486,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6838,7 +6519,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6870,7 +6552,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6902,7 +6585,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6934,7 +6618,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6966,7 +6651,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -6998,7 +6684,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7030,7 +6717,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7062,7 +6750,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7094,7 +6783,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7126,7 +6816,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7158,7 +6849,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7190,7 +6882,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7222,7 +6915,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7254,7 +6948,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7286,7 +6981,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7318,7 +7014,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7350,7 +7047,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7382,7 +7080,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7414,7 +7113,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7446,7 +7146,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7478,7 +7179,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7511,7 +7213,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7543,7 +7246,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7575,7 +7279,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7607,7 +7312,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7639,7 +7345,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7671,7 +7378,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7703,7 +7411,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7732,7 +7441,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7761,7 +7471,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7790,7 +7501,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7819,7 +7531,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7846,7 +7559,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7873,7 +7587,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7900,7 +7615,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7926,7 +7642,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7952,7 +7669,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -7978,7 +7696,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8004,7 +7723,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8033,7 +7753,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8062,7 +7783,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8091,7 +7813,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8120,7 +7843,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8149,7 +7873,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8178,7 +7903,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8207,7 +7933,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8236,7 +7963,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8265,7 +7993,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8294,7 +8023,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8323,7 +8053,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8352,7 +8083,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8381,7 +8113,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8410,7 +8143,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8439,7 +8173,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8469,7 +8204,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8498,7 +8234,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8527,7 +8264,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8556,7 +8294,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8585,7 +8324,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8614,7 +8354,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8643,7 +8384,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8672,7 +8414,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8701,7 +8444,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8730,7 +8474,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8759,7 +8504,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8788,7 +8534,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8817,7 +8564,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8846,7 +8594,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8875,7 +8624,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8904,7 +8654,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8933,7 +8684,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8962,7 +8714,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -8991,7 +8744,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9020,7 +8774,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9049,7 +8804,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9076,7 +8832,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9107,7 +8864,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9135,7 +8893,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9162,7 +8921,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9191,7 +8951,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9220,7 +8981,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9249,7 +9011,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9278,7 +9041,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9307,7 +9071,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9336,7 +9101,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9366,7 +9132,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9394,7 +9161,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9421,7 +9189,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9453,38 +9222,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.5865964,
-          34.8987838
-        ]
-      },
-      "properties": {
-        "addr:housenumber": "18758",
-        "addr:street": "Runestone Road",
-        "name": "Runestone RV Park",
-        "phone": "+1-918-649-7940",
-        "tourism": "camp_site",
-        "website": "https://www.runestonervpark.com/",
-        "osm_id": 12191553456,
-        "osm_type": "node",
-        "id": "osm:node:12191553456",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/12191553456",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:12191553456"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -9510,7 +9249,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9536,7 +9276,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9562,33 +9303,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.1955735,
-          33.3900485
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 12384804308,
-        "osm_type": "node",
-        "id": "osm:node:12384804308",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/12384804308",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:12384804308"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -9615,7 +9331,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9646,7 +9363,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9674,7 +9392,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9707,7 +9426,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9792,7 +9512,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/12645956732"
           }
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9831,7 +9552,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9857,7 +9579,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9883,7 +9606,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9915,7 +9639,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9948,7 +9673,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -9974,7 +9700,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -10006,7 +9733,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -10039,7 +9767,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -10078,7 +9807,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -10110,7 +9840,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -10144,7 +9875,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -10172,7 +9904,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -10268,7 +10001,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/13022033876"
           }
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -10308,7 +10042,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -10448,7 +10183,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/13022033884"
           }
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -10488,7 +10224,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -10515,7 +10252,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -10542,7 +10280,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -10568,481 +10307,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9361698,
-          33.1635999
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "10",
-        "tourism": "camp_site",
-        "osm_id": 13048347918,
-        "osm_type": "node",
-        "id": "osm:node:13048347918",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347918",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347918"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.936425,
-          33.1636203
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "8",
-        "tourism": "camp_site",
-        "osm_id": 13048347919,
-        "osm_type": "node",
-        "id": "osm:node:13048347919",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347919",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347919"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9362684,
-          33.1635624
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "9",
-        "tourism": "camp_site",
-        "osm_id": 13048347920,
-        "osm_type": "node",
-        "id": "osm:node:13048347920",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347920",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347920"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9363433,
-          33.1647779
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "1",
-        "tourism": "camp_site",
-        "osm_id": 13048347921,
-        "osm_type": "node",
-        "id": "osm:node:13048347921",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347921",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347921"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9362857,
-          33.1644936
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "2",
-        "tourism": "camp_site",
-        "osm_id": 13048347922,
-        "osm_type": "node",
-        "id": "osm:node:13048347922",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347922",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347922"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9363267,
-          33.1643604
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "3",
-        "tourism": "camp_site",
-        "osm_id": 13048347923,
-        "osm_type": "node",
-        "id": "osm:node:13048347923",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347923",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347923"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.936343,
-          33.1641858
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "4",
-        "tourism": "camp_site",
-        "osm_id": 13048347924,
-        "osm_type": "node",
-        "id": "osm:node:13048347924",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347924",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347924"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9363711,
-          33.1640506
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "5",
-        "tourism": "camp_site",
-        "osm_id": 13048347925,
-        "osm_type": "node",
-        "id": "osm:node:13048347925",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347925",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347925"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.936415,
-          33.1639421
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "6",
-        "tourism": "camp_site",
-        "osm_id": 13048347926,
-        "osm_type": "node",
-        "id": "osm:node:13048347926",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347926",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347926"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9364676,
-          33.1637771
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "7",
-        "tourism": "camp_site",
-        "osm_id": 13048347927,
-        "osm_type": "node",
-        "id": "osm:node:13048347927",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347927",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347927"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9362458,
-          33.1641972
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "13",
-        "tourism": "camp_site",
-        "osm_id": 13048347928,
-        "osm_type": "node",
-        "id": "osm:node:13048347928",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347928",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347928"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9361547,
-          33.1651999
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "16",
-        "tourism": "camp_site",
-        "osm_id": 13048347929,
-        "osm_type": "node",
-        "id": "osm:node:13048347929",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347929",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347929"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9361391,
-          33.163868
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "11",
-        "tourism": "camp_site",
-        "osm_id": 13048347930,
-        "osm_type": "node",
-        "id": "osm:node:13048347930",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347930",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347930"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9362082,
-          33.1639799
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "12",
-        "tourism": "camp_site",
-        "osm_id": 13048347931,
-        "osm_type": "node",
-        "id": "osm:node:13048347931",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347931",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347931"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9361986,
-          33.1647285
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "14",
-        "tourism": "camp_site",
-        "osm_id": 13048347932,
-        "osm_type": "node",
-        "id": "osm:node:13048347932",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347932",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347932"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.9362633,
-          33.1648284
-        ]
-      },
-      "properties": {
-        "motorhome": "yes",
-        "ref": "15",
-        "tourism": "camp_site",
-        "osm_id": 13048347933,
-        "osm_type": "node",
-        "id": "osm:node:13048347933",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13048347933",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13048347933"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.9995518,
-          34.9427072
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 13119698877,
-        "osm_type": "node",
-        "id": "osm:node:13119698877",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13119698877",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13119698877"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -11068,7 +10334,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11094,7 +10361,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11120,7 +10388,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11146,7 +10415,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11172,7 +10442,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11198,7 +10469,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11224,7 +10496,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11264,7 +10537,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11290,7 +10564,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11316,7 +10591,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11346,7 +10622,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11376,7 +10653,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11402,59 +10680,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.9946738,
-          34.9932348
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 13363727893,
-        "osm_type": "node",
-        "id": "osm:node:13363727893",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13363727893",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13363727893"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.9675321,
-          34.6953669
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 13446615727,
-        "osm_type": "node",
-        "id": "osm:node:13446615727",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13446615727",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13446615727"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -11487,7 +10714,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11520,7 +10748,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11554,7 +10783,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11586,60 +10816,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.4171352,
-          34.8120641
-        ]
-      },
-      "properties": {
-        "name": "Hollywood Casino RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 13752967178,
-        "osm_type": "node",
-        "id": "osm:node:13752967178",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13752967178",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13752967178"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.5774767,
-          34.499699
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 13753091214,
-        "osm_type": "node",
-        "id": "osm:node:13753091214",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13753091214",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13753091214"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -11665,33 +10843,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.8652024,
-          35.3285065
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 13814939809,
-        "osm_type": "node",
-        "id": "osm:node:13814939809",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13814939809",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:node:13814939809"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -11717,7 +10870,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11743,7 +10897,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11769,7 +10924,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11795,7 +10951,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11825,7 +10982,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11851,7 +11009,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11878,7 +11037,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11906,7 +11066,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -11932,33 +11093,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.2125663,
-          33.5317883
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 233676009,
-        "osm_type": "way",
-        "id": "osm:way:233676009",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/233676009",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:233676009"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -11987,33 +11123,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.7595475,
-          33.7375509
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 321050983,
-        "osm_type": "way",
-        "id": "osm:way:321050983",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/321050983",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:321050983"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -12045,7 +11156,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12081,7 +11193,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12146,7 +11259,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/412180135"
           }
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12188,7 +11302,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12214,74 +11329,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.127629,
-          35.0588749
-        ]
-      },
-      "properties": {
-        "capacity": "45",
-        "caravans": "yes",
-        "fee": "yes",
-        "name": "T. O. Fuller State Park Campground",
-        "power_supply": "yes",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "website": "https://tnstateparks.com/parks/campground/t-o-fuller",
-        "osm_id": 535008757,
-        "osm_type": "way",
-        "id": "osm:way:535008757",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/535008757",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:535008757"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.0460537,
-          35.3451255
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "addr:state": "TN",
-        "camp_site": "serviced",
-        "caravans": "yes",
-        "fee": "yes",
-        "name": "Dogwood Ridge Campground",
-        "operator": "Meeman-Shelby Forest State Park",
-        "static_caravans": "no",
-        "tourism": "camp_site",
-        "osm_id": 549642612,
-        "osm_type": "way",
-        "id": "osm:way:549642612",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/549642612",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:549642612"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -12307,7 +11356,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12333,7 +11383,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12359,7 +11410,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12386,7 +11438,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12423,7 +11476,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12464,7 +11518,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12490,7 +11545,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12516,7 +11572,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12542,7 +11599,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12568,7 +11626,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12595,7 +11654,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12627,34 +11687,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.8597254,
-          35.6264044
-        ]
-      },
-      "properties": {
-        "name": "Fort Pillow State Park Campground",
-        "tourism": "camp_site",
-        "osm_id": 647855526,
-        "osm_type": "way",
-        "id": "osm:way:647855526",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/647855526",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:647855526"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -12680,7 +11714,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12717,7 +11752,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12750,7 +11786,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12789,7 +11826,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12815,7 +11853,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12842,7 +11881,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12869,7 +11909,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12899,7 +11940,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12929,7 +11971,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12959,7 +12002,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -12989,7 +12033,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13017,7 +12062,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13045,7 +12091,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13082,7 +12129,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13109,7 +12157,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13136,33 +12185,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.6990974,
-          36.3077834
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 759752232,
-        "osm_type": "way",
-        "id": "osm:way:759752232",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/759752232",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:759752232"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -13201,7 +12225,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13227,7 +12252,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13253,7 +12279,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13279,7 +12306,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13308,7 +12336,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13338,7 +12367,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13368,7 +12398,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13398,7 +12429,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13431,7 +12463,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13457,7 +12490,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13483,7 +12517,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13510,232 +12545,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.1365544,
-          33.4694412
-        ]
-      },
-      "properties": {
-        "addr:city": "Texarkana",
-        "addr:housenumber": "5100",
-        "addr:postcode": "75503",
-        "addr:state": "TX",
-        "addr:street": "North Kings Highway",
-        "name": "El Chaparral Mobile Home Park",
-        "tourism": "caravan_site",
-        "osm_id": 945146331,
-        "osm_type": "way",
-        "id": "osm:way:945146331",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/945146331",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:945146331"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.0770419,
-          33.3877593
-        ]
-      },
-      "properties": {
-        "addr:city": "Texarkana",
-        "addr:housenumber": "2505",
-        "addr:postcode": "75501",
-        "addr:state": "TX",
-        "addr:street": "Bender Road",
-        "name": "Glenn Acres Manufactured Home Community",
-        "tourism": "caravan_site",
-        "osm_id": 946993635,
-        "osm_type": "way",
-        "id": "osm:way:946993635",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/946993635",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:946993635"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.1327033,
-          33.4331328
-        ]
-      },
-      "properties": {
-        "addr:city": "Nash",
-        "addr:housenumber": "1041",
-        "addr:postcode": "75569",
-        "addr:state": "TX",
-        "addr:street": "North Kings Highway",
-        "name": "Pine Ridge Estates",
-        "toilets": "no",
-        "tourism": "caravan_site",
-        "osm_id": 947951678,
-        "osm_type": "way",
-        "id": "osm:way:947951678",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/947951678",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:947951678"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.1182994,
-          33.4412776
-        ]
-      },
-      "properties": {
-        "addr:city": "Nash",
-        "addr:housenumber": "700",
-        "addr:postcode": "75569",
-        "addr:state": "TX",
-        "addr:street": "East New Boston Road",
-        "name": "Oakwood Park",
-        "tourism": "caravan_site",
-        "osm_id": 947990435,
-        "osm_type": "way",
-        "id": "osm:way:947990435",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/947990435",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:947990435"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.1175655,
-          33.4419506
-        ]
-      },
-      "properties": {
-        "addr:city": "Nash",
-        "addr:housenumber": "920",
-        "addr:postcode": "75569",
-        "addr:state": "TX",
-        "addr:street": "East New Boston Road",
-        "name": "Woodland Estates",
-        "tourism": "caravan_site",
-        "osm_id": 947990436,
-        "osm_type": "way",
-        "id": "osm:way:947990436",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/947990436",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:947990436"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.1099463,
-          33.4421688
-        ]
-      },
-      "properties": {
-        "addr:city": "Nash",
-        "addr:housenumber": "1400",
-        "addr:postcode": "75569",
-        "addr:state": "TX",
-        "addr:street": "East New Boston Road",
-        "name": "Ridgeview Village",
-        "tourism": "caravan_site",
-        "osm_id": 947991808,
-        "osm_type": "way",
-        "id": "osm:way:947991808",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/947991808",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:947991808"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.1126429,
-          33.3856216
-        ]
-      },
-      "properties": {
-        "addr:city": "Texarkana",
-        "addr:housenumber": "5000",
-        "addr:postcode": "75501",
-        "addr:state": "TX",
-        "addr:street": "US Highway 59",
-        "name": "Texarkana RV Park & Event Center",
-        "tourism": "caravan_site",
-        "osm_id": 949541695,
-        "osm_type": "way",
-        "id": "osm:way:949541695",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/949541695",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:949541695"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -13761,7 +12572,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13789,7 +12601,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -13817,97 +12630,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.0138803,
-          34.9452354
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 1049493234,
-        "osm_type": "way",
-        "id": "osm:way:1049493234",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1049493234",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1049493234"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.1376873,
-          33.443392
-        ]
-      },
-      "properties": {
-        "addr:city": "Nash",
-        "addr:housenumber": "6500",
-        "addr:postcode": "75569",
-        "addr:state": "TX",
-        "addr:street": "West New Boston Road",
-        "name": "Deerfield Village",
-        "tourism": "caravan_site",
-        "osm_id": 1054094528,
-        "osm_type": "way",
-        "id": "osm:way:1054094528",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1054094528",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1054094528"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.1512958,
-          33.2520748
-        ]
-      },
-      "properties": {
-        "addr:city": "Queen City",
-        "addr:housenumber": "21700",
-        "addr:postcode": "75572",
-        "addr:state": "TX",
-        "addr:street": "US Highway 59 North",
-        "name": "RV Corral",
-        "tourism": "caravan_site",
-        "osm_id": 1055471182,
-        "osm_type": "way",
-        "id": "osm:way:1055471182",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1055471182",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1055471182"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -13934,60 +12658,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.781092,
-          33.8055104
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 1080804031,
-        "osm_type": "way",
-        "id": "osm:way:1080804031",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1080804031",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1080804031"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.7775864,
-          33.8472165
-        ]
-      },
-      "properties": {
-        "name": "North Abutment Campground",
-        "tourism": "camp_site",
-        "osm_id": 1080819411,
-        "osm_type": "way",
-        "id": "osm:way:1080819411",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1080819411",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1080819411"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -14018,7 +12690,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14045,7 +12718,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14076,7 +12750,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14109,7 +12784,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14181,7 +12857,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1095291033"
           }
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14239,34 +12916,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1095291035"
           }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.6432666,
-          33.4487241
-        ]
-      },
-      "properties": {
-        "name": "Willie's Last Resort",
-        "tourism": "caravan_site",
-        "osm_id": 1111617507,
-        "osm_type": "way",
-        "id": "osm:way:1111617507",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1111617507",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1111617507"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -14292,36 +12943,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.0285769,
-          35.0485551
-        ]
-      },
-      "properties": {
-        "addr:housenumber": "3691",
-        "addr:street": "Elvis Presley Boulevard",
-        "name": "Graceland RV Park and Campground",
-        "tourism": "caravan_site",
-        "osm_id": 1133927457,
-        "osm_type": "way",
-        "id": "osm:way:1133927457",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1133927457",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1133927457"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -14348,7 +12971,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14375,7 +12999,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14401,7 +13026,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14427,7 +13053,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14453,7 +13080,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14479,7 +13107,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14505,7 +13134,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14531,7 +13161,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14557,7 +13188,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14583,7 +13215,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14609,7 +13242,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14635,7 +13269,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14661,7 +13296,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14687,7 +13323,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14714,7 +13351,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14740,7 +13378,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14767,7 +13406,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14799,7 +13439,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14825,7 +13466,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14851,33 +13493,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.0224997,
-          35.2384049
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1228280580,
-        "osm_type": "way",
-        "id": "osm:way:1228280580",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1228280580",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1228280580"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -14903,33 +13520,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.8401597,
-          33.8623476
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1261931022,
-        "osm_type": "way",
-        "id": "osm:way:1261931022",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1261931022",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1261931022"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -14957,7 +13549,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -14985,7 +13578,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15013,7 +13607,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15041,34 +13636,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.2939855,
-          34.8443746
-        ]
-      },
-      "properties": {
-        "name": "Mid-South RV Park (Closed)",
-        "tourism": "caravan_site",
-        "osm_id": 1285721140,
-        "osm_type": "way",
-        "id": "osm:way:1285721140",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1285721140",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1285721140"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -15095,7 +13664,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15127,36 +13697,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.4711412,
-          33.2666505
-        ]
-      },
-      "properties": {
-        "ele": "71",
-        "gnis:feature_id": "2030075",
-        "name": "Thomas Lake Park",
-        "tourism": "camp_site",
-        "osm_id": 1300046284,
-        "osm_type": "way",
-        "id": "osm:way:1300046284",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1300046284",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1300046284"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -15196,7 +13738,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15229,7 +13772,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15267,7 +13811,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15293,7 +13838,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15319,7 +13865,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15345,7 +13892,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15371,7 +13919,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15397,7 +13946,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15423,7 +13973,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15449,7 +14000,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15475,7 +14027,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15512,7 +14065,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15544,7 +14098,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15570,7 +14125,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15607,7 +14163,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15634,7 +14191,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15660,7 +14218,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15687,7 +14246,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15721,7 +14281,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15748,7 +14309,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15774,7 +14336,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15804,7 +14367,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15831,7 +14395,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15857,7 +14422,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15883,7 +14449,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -15913,33 +14480,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.6487044,
-          36.1895769
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1459902811,
-        "osm_type": "way",
-        "id": "osm:way:1459902811",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1459902811",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1459902811"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -15965,34 +14507,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.1239255,
-          35.0605594
-        ]
-      },
-      "properties": {
-        "camp_site": "basic",
-        "tourism": "camp_site",
-        "osm_id": 1462882025,
-        "osm_type": "way",
-        "id": "osm:way:1462882025",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1462882025",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1462882025"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -16018,7 +14534,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16053,7 +14570,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16084,7 +14602,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16111,7 +14630,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16137,7 +14657,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16164,7 +14685,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16190,7 +14712,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16216,7 +14739,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16250,97 +14774,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.1515095,
-          33.2640398
-        ]
-      },
-      "properties": {
-        "addr:city": "Queen City",
-        "addr:housenumber": "22406",
-        "addr:postcode": "75572",
-        "addr:state": "TX",
-        "addr:street": "US Highway 59 North",
-        "name": "Love's RV Hookup",
-        "phone": "+1-903-796-1385",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "tourism": "caravan_site",
-        "website": "https://www.camplife.com/campground/Love%2527s+RV+Hookup-Domino+TX+673",
-        "osm_id": 1495270818,
-        "osm_type": "way",
-        "id": "osm:way:1495270818",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1495270818",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1495270818"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.7215125,
-          35.8849557
-        ]
-      },
-      "properties": {
-        "name": "Harrison Family Campground",
-        "tourism": "camp_site",
-        "osm_id": 1502569972,
-        "osm_type": "way",
-        "id": "osm:way:1502569972",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1502569972",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1502569972"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.6320181,
-          35.8112411
-        ]
-      },
-      "properties": {
-        "name": "Barr Road Campground",
-        "tourism": "camp_site",
-        "osm_id": 1502961064,
-        "osm_type": "way",
-        "id": "osm:way:1502961064",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1502961064",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1502961064"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -16367,7 +14802,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16394,7 +14830,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16420,41 +14857,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -94.0474969,
-          33.4730935
-        ]
-      },
-      "properties": {
-        "addr:city": "Texarkana",
-        "addr:housenumber": "500",
-        "addr:postcode": "75503",
-        "addr:state": "TX",
-        "addr:street": "Saint Michael Drive",
-        "brand": "KOA",
-        "brand:wikidata": "Q16988635",
-        "name": "KOA Journey",
-        "tourism": "caravan_site",
-        "osm_id": 1524788753,
-        "osm_type": "way",
-        "id": "osm:way:1524788753",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1524788753",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1524788753"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -16485,7 +14889,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16516,7 +14921,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16543,73 +14949,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.0272676,
-          35.3656357
-        ]
-      },
-      "properties": {
-        "access": "no",
-        "camp_site": "standard",
-        "group_only": "yes",
-        "name": "Mississippi River Group Camp",
-        "operator": "Meeman-Shelby Forest State Park",
-        "tourism": "camp_site",
-        "osm_id": 1547786689,
-        "osm_type": "way",
-        "id": "osm:way:1547786689",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1547786689",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1547786689"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.0423971,
-          35.3401419
-        ]
-      },
-      "properties": {
-        "access": "permit",
-        "camp_site": "serviced",
-        "caravans": "no",
-        "fee": "yes",
-        "group_only": "yes",
-        "name": "Piersol Group Camp",
-        "operator": "Meeman-Shelby Forest State Park",
-        "static_caravans": "no",
-        "tents": "no",
-        "tourism": "camp_site",
-        "osm_id": 1554371934,
-        "osm_type": "way",
-        "id": "osm:way:1554371934",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1554371934",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1554371934"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -16648,7 +14989,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16679,7 +15021,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16706,7 +15049,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16733,62 +15077,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.0365119,
-          36.2348689
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1595621715,
-        "osm_type": "way",
-        "id": "osm:way:1595621715",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1595621715",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:way:1595621715"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -89.8041579,
-          35.1269005
-        ]
-      },
-      "properties": {
-        "name": "Agricenter Rv Park",
-        "operator": "Agricenter International",
-        "tourism": "caravan_site",
-        "type": "multipolygon",
-        "osm_id": 11815712,
-        "osm_type": "relation",
-        "id": "osm:relation:11815712",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/11815712",
-        "source_retrieved_at": "2026-12-27T11:04:39Z",
-        "source_ids": [
-          "osm:relation:11815712"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "AR"
       }
     },
     {
@@ -16816,7 +15106,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16843,7 +15134,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "AR"
       }
     },
     {
@@ -16870,6 +15162,133 @@
         ],
         "sources": [
           "openstreetmap"
+        ],
+        "state": "AR"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.7961111,
+          36.4944444
+        ]
+      },
+      "properties": {
+        "id": "ridb:232535",
+        "schema_version": 3,
+        "name": "BUCK CREEK (MO)",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "AR",
+        "source": "recreation.gov",
+        "facility_id": "232535",
+        "description": "<h2>Overview</h2>\nRelax in the shaded campsites at Buck Creek, on the Arkansas side of the massive Bull Shoals Lake. Here, there's plenty of opportunities for water sports, hiking and picnicking. \n<br/><br/>\nThe Peel Ferry, the last remaining state-operated ferry in Arkansas, leaves from Buck Creek. It connects Highway 125 from Arkansas to Missouri for convenient access to the lowers stretches of the lake. <h2>Recreation</h2>\nBull Shoals Lake has great appeal to jet skiers, water skiers, fishermen, birders, hikers and those who just want to \"get away from it all.\" <br/><br/>\nFall foliage in the area attracts lots of visitors for an annual celebration called the Flaming Fall Revue. <h2>Facilities</h2>\nAll but two of the 38 sites have electric hookups. The campground caters to kids with a playground and swimming area, and campers with boats can make use of the launch ramp.<h2>Natural Features</h2>\nBull Shoals Lake, spanning upwards of 71,000 acres, is fed from the White River. The river flows from northwest Arkansas to south-central Missouri, and then loops back into central Arkansas where it eventually flows into the Mississippi River. The lake is lined with hardwoods and cedar. \n<h2>Nearby Attractions</h2>\nVisit the Bull Shoals-White River State Park and explore its two hiking trails. The Big Bluff Trail presents views of the White River below Bull Shoals Dam, and the Lakeside Trail meanders along the shores of the lake. <h2>Charges & Cancellations</h2>\n<p>Cancellations up to 2 days before a reservation start date incur a $10.00 cancellation fee.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/232535",
+        "source_retrieved_at": "2026-12-27T11:08:59Z",
+        "source_ids": [
+          "ridb:232535"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.14205,
+          33.057927
+        ]
+      },
+      "properties": {
+        "id": "ridb:248068",
+        "schema_version": 3,
+        "name": "Grand Marais Recreation Area",
+        "type": "other",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "AR",
+        "source": "recreation.gov",
+        "facility_id": "248068",
+        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=157&agencyCode=130\" rel=\"nofollow\">Ouachita-Black River - Felsenthal Pool</a>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/248068",
+        "source_retrieved_at": "2026-12-27T11:07:42Z",
+        "source_ids": [
+          "ridb:248068"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.091807,
+          33.149927
+        ]
+      },
+      "properties": {
+        "id": "ridb:248069",
+        "schema_version": 3,
+        "name": "Crossett Harbor Recreation Area",
+        "type": "other",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "AR",
+        "source": "recreation.gov",
+        "facility_id": "248069",
+        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=157&agencyCode=130\" rel=\"nofollow\">Ouachita-Black River - Felsenthal Pool</a>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/248069",
+        "source_retrieved_at": "2026-12-27T11:07:42Z",
+        "source_ids": [
+          "ridb:248069"
+        ],
+        "sources": [
+          "recreation.gov"
         ]
       }
     }

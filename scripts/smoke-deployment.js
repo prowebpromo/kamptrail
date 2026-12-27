@@ -12,8 +12,8 @@ async function saveNamedResult(page,name){
 async function checkSourceListingCount(page){
   const sourceListings=await page.evaluate(()=>Object.values(KampTrailData.getStateTotals()).reduce((sum,count)=>sum+count,0));
   if(!Number.isSafeInteger(sourceListings)||sourceListings<=0)throw new Error('Source catalogue totals unavailable');
-  const expected='About '+sourceListings.toLocaleString('en-US')+' source listings';
-  if(!(await page.locator('#catalogue-summary').textContent()).includes(expected))throw new Error('Data panel source-listing count mismatch');
+  const expected=sourceListings.toLocaleString('en-US')+' campsite listings';
+  if(!(await page.locator('#catalogue-summary').textContent()).startsWith(expected))throw new Error('Data panel listing count mismatch');
   return sourceListings;
 }
 
@@ -39,6 +39,7 @@ async function smokeDeployment(){
     const catalogue=await page.evaluate(async()=> (await (await fetch('data/campsites/search-index.json')).json()));
     await page.locator('#about-data').click();
     const sourceListings=await checkSourceListingCount(page);
+    if(sourceListings!==catalogue.sites.length)throw new Error('State counts do not add up to the number of listings');
     await page.getByRole('button',{name:'Close data information'}).click();
     const campsite=catalogue.sites.find(s=>s.states.length===1&&s.states[0]==='CA'&&s.name.length>8);
     await page.locator('#destination').fill(campsite.name);await page.locator('#search-form button').click();await page.getByRole('button',{name:`${campsite.name} · Campsite`,exact:true}).first().click();

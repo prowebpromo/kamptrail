@@ -132,48 +132,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -111.733631,
-          41.748231
-        ]
-      },
-      "properties": {
-        "id": "ridb:10150488",
-        "schema_version": 3,
-        "name": "Bridger Campground",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "10150488",
-        "description": "<p>This campground has firewood available to purchase.</p><p> </p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/10150488",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:10150488"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -108.072033,
           44.869439
         ]
@@ -2792,48 +2750,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -106.03378983,
-          40.51664181
-        ]
-      },
-      "properties": {
-        "id": "ridb:235696",
-        "schema_version": 3,
-        "name": "Aspen Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "235696",
-        "description": "<p>Aspen Campground is a 7-unit facility located near Gould, CO.  It is approximately 22 miles southeast of Walden and is adjacent to the South Fork of the Michigan River.  The elevation here is 9,200 ft.</p><p>This campground is located in the Gould Area and is managed by Parks Ranger District.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/235696",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:235696"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -109.550076,
           41.094596
         ]
@@ -2865,258 +2781,6 @@
         "source_retrieved_at": "2026-12-27T11:14:05Z",
         "source_ids": [
           "ridb:236556"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -109.7133333,
-          40.92333333
-        ]
-      },
-      "properties": {
-        "id": "ridb:236563",
-        "schema_version": 3,
-        "name": "Willows Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "236563",
-        "description": "<p>This campground is ran by a concessionaire. Garbage service is available. <em><strong>No Water.</strong></em></p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/236563",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:236563"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -109.615406,
-          40.702305
-        ]
-      },
-      "properties": {
-        "id": "ridb:236577",
-        "schema_version": 3,
-        "name": "Kaler Hollow Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "236577",
-        "description": "<p>There are 4 tent sites at the north end of the Taylor Mountain Plateau. The Old Carter Military Trail passes by the campground. Consult the forest map for details about specific hikes. OHV use is permitted in the area north and south of the campground. The Forest Service offers a free detailed map of the areas open to unrestricted use.  Please contact the Forest Service for information about exploring the Big Brush Creek Cave.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/236577",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:236577"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -109.623593,
-          40.742166
-        ]
-      },
-      "properties": {
-        "id": "ridb:236578",
-        "schema_version": 3,
-        "name": "Oaks Park Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "236578",
-        "description": "<p>There are 11 campsites on the south shore of large and lovely Oaks Park Reservoir. There is a pump handle well on the west shore of the reservoir.  Trails lead north from the lake, and the area is open to OHV use. A trail leads south from the campground to the Big Brush Creek Cave.   If you are interested in caving, please contact the Forest Service.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/236578",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:236578"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -109.174817,
-          40.543988
-        ]
-      },
-      "properties": {
-        "id": "ridb:236592",
-        "schema_version": 3,
-        "name": "Stonefly II River Camp",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "236592",
-        "description": "<p>Stonefly II  is on the north side of river 8.2 miles below dam and 1.0 miles below Little Hole.  Site has one table, one fire ring, two tent pads, a portable toilet screen and one bench.  <strong>Capacity: 6-8 people</strong></p><p>Hike in from Little Hole or boat in from the Spillway or Little Hole.  Sites are along the banks of the Green River on Section B, downstream from Little Hole.  Vegetation is Pinyon pine, juniper, sagebrush, Ponderosa pine and river bottom shrubs and grasses.</p><p>Reservations may be made for six sites (Bootleg, Cats Paw, Cottonwood, Big Pine I, Big Pine II, and Trail's End) by calling 1-877-444-6777 or go online at \"http://www.recreation.gov\".  All other sites are first come, first served.  Registration for campsite use must be made the day of use at Little Hole on the Camp Registration Board.</p><p>All campers are required to have a portable toilet system.  There are no garbage facilities.  <strong>Please pack out your garbage.</strong></p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/236592",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:236592"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.07291,
-          43.17134
-        ]
-      },
-      "properties": {
-        "id": "ridb:238999",
-        "schema_version": 3,
-        "name": "Blowout Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "238999",
-        "description": "<p>Blowout Campground is located on Highwy 26, approxiametly 58 miles southeast of Idaho Falls, ID.  Aspens and tall lodgepole pines partially shade the campground.  Blowout Boat Ramp is located down the hill from the campgroud and is on the Palisades Reservoir. Fishing for Yellowstone Cutthroat Trout, Brown Trout, Lake Trout and Kokanee, motorized and non-motorized boating activities are all popular on the reservoir.  The Blowout Campground has 11 single units and 4 double units. Full time campground host located on site. Firewood is for sale at campground.</p><p> </p><p>First Come/First Served; Dry Camping (No Host, Bathrooms locked); No Fee after Fall Closure</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/238999",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:238999"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.3989,
-          44.3912
-        ]
-      },
-      "properties": {
-        "id": "ridb:239002",
-        "schema_version": 3,
-        "name": "Box Canyon Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "239002",
-        "description": "<p>The Box Canyon Campground is situated on the canyon rim above the Henry's Fork of the Snake River.  There are 16 single and 2 double units, each having tent and camper pads, fire rings, grills and picnic tables. Two of the single campsites are pull throughs. Campsites near the canyon rim are shaded by lodgepole pine and Douglas-fir. There are 2 vault toilets, water hydrants, and a bear-proof dumpster.  The area is wheelchair accessible. This campground has several short trails that leave the Box Canyon Trail to access the Henry's Fork.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/239002",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:239002"
         ],
         "sources": [
           "recreation.gov"
@@ -3189,132 +2853,6 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1185551384"
           }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.1003,
-          43.1849
-        ]
-      },
-      "properties": {
-        "id": "ridb:239049",
-        "schema_version": 3,
-        "name": "McCoy Creek Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "239049",
-        "description": "<p>The McCoy Creek Campground is located on the south end of the Palisades Reservoir. From Alpine, WY, take Highway 89 south to Salt River - McCoy Road #087  go west approximately 6 miles the campground. There is a primitive boat ramp at the campground and it is possible to launch small watercraft; rafts, kayaks and canoes. McCoy Creek and Palisades Reservoir offers great fishing. There is very limited shade in the campground. All sites have a gravel surface. There are 17 single units, a full time campground host and firewood is available for sale at the campground.</p><p>First Come/First Served; Dry Camping (No Host, Bathrooms Locked); No Fee after Fall Closure</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/239049",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:239049"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.2053835,
-          43.57278356
-        ]
-      },
-      "properties": {
-        "id": "ridb:239072",
-        "schema_version": 3,
-        "name": "Pine Creek Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "239072",
-        "description": "<p>The Pine Creek Campground has 10 single units and restrooms</p><p>No Host; No Services; Dispersed Camping allowed in off season</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/239072",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:239072"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.4567,
-          44.0713
-        ]
-      },
-      "properties": {
-        "id": "ridb:239109",
-        "schema_version": 3,
-        "name": "Ashton/Island Park RD",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "239109",
-        "description": "<p>Recreation opportunities abound on the 700,000 acre Ashton/Island Park Ranger District. Fishing, camping, floating, sightseeing, hiking, hunting, cross country skiing and snowmobiling are the most popular activities. Big Springs, Upper and Lower Mesa Falls are the most visited scenic attractions.</p><p>There are 615 miles of roads open to motorized travel and 172 miles of hiking trails on the district.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/239109",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:239109"
-        ],
-        "sources": [
-          "recreation.gov"
         ]
       }
     },
@@ -3708,258 +3246,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -111.654081,
-          41.662097
-        ]
-      },
-      "properties": {
-        "id": "ridb:246945",
-        "schema_version": 3,
-        "name": "Spring Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "246945",
-        "description": "<p>This campground is located up Left Hand Fork of Blacksmith Fork Canyon and there is no water available.</p><p> </p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/246945",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:246945"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -110.814763,
-          40.846399
-        ]
-      },
-      "properties": {
-        "id": "ridb:247011",
-        "schema_version": 3,
-        "name": "Wolverine ATV Trailhead/Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "247011",
-        "description": "<p>This timbered trailhead is popular for hiking. Dry camp at ATV trailhead. This campground has not water available</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/247011",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:247011"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.654881,
-          41.773639
-        ]
-      },
-      "properties": {
-        "id": "ridb:247012",
-        "schema_version": 3,
-        "name": "Wood Camp Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "247012",
-        "description": "<p>This campground is located off Logan Canyon Scenic Byway.</p><p> </p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/247012",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:247012"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -110.853735,
-          40.830388
-        ]
-      },
-      "properties": {
-        "id": "ridb:247042",
-        "schema_version": 3,
-        "name": "Hayden Fork Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "247042",
-        "description": "<p>this campground is equipped with picnic tables. Recreation activities within 5 miles from the campground include hiking, fishing, backpacking, and mountain biking.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/247042",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:247042"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -110.112264,
-          40.922234
-        ]
-      },
-      "properties": {
-        "id": "ridb:247058",
-        "schema_version": 3,
-        "name": "Hoop Lake Trailhead",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "247058",
-        "description": "<p>No fire restrictions are in place at this time.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/247058",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:247058"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -110.6135419,
-          40.93464078
-        ]
-      },
-      "properties": {
-        "id": "ridb:247125",
-        "schema_version": 3,
-        "name": "Lyman Lake",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "247125",
-        "description": "<p>This is a dispersed camping site, no picnic tables, water, firerings or restroom facilities.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/247125",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:247125"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -110.583369,
           41.005205
         ]
@@ -4002,90 +3288,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -110.830017,
-          40.910075
-        ]
-      },
-      "properties": {
-        "id": "ridb:247184",
-        "schema_version": 3,
-        "name": "Bear River Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "247184",
-        "description": "<p>This campground is equipped with picnic tables. Recreation activities within 5 miles from the campground include hiking, fishing, backpacking, and mountain biking.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/247184",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:247184"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.654881,
-          41.773639
-        ]
-      },
-      "properties": {
-        "id": "ridb:247316",
-        "schema_version": 3,
-        "name": "Preston Valley Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "247316",
-        "description": "<p>This campground has firewood available to purchase.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/247316",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:247316"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -110.366206,
           41.033706
         ]
@@ -4117,132 +3319,6 @@
         "source_retrieved_at": "2026-12-27T11:14:05Z",
         "source_ids": [
           "ridb:247341"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -110.829319,
-          40.911892
-        ]
-      },
-      "properties": {
-        "id": "ridb:247367",
-        "schema_version": 3,
-        "name": "East Fork Bear River Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "247367",
-        "description": "<p>This campground has picnic tables. Local popular recreation activities include hiking, fishing, backpacking, and mountain biking.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/247367",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:247367"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -110.538415,
-          40.884468
-        ]
-      },
-      "properties": {
-        "id": "ridb:247369",
-        "schema_version": 3,
-        "name": "East Fork Blacks Fork Trailhead",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "247369",
-        "description": "<p>This timbered trailhead is popular for local fishing, stream and hiking. It provides wilderness access.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/247369",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:247369"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -109.313792,
-          40.911781
-        ]
-      },
-      "properties": {
-        "id": "ridb:248861",
-        "schema_version": 3,
-        "name": "Green River Camps",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "248861",
-        "description": "<p></p><p>Take a step back in time and traverse the same waters that explorers such as John Wesley Powell and William Ashley once explored. Navigate the waters and cast a rod in an adventure the whole family can enjoy. The Green River provides spectacular fishing and river-running opportunities, as well as unique geology, outlaw history and Native American rock art.</p><p>The Green River Float-In campsites contain 17 sites for river goers to float and camp along the mighty Green River. Some of these sites can be reached on foot but most of these sites can only be reached by boat.The campsites are nestled alongside the beautiful Green River in an area typical of a high desert environment. These sites are surrounded by shady juniper, cottonwood and ponderosa pine trees and during the summer various species of wildflowers dot the landscape.</p><p><b><i>Section “A” (Flaming Gorge Dam to Little hole Boat Launch) </i></b>The A section of the Green River begins just below the Flaming Gorge Dam and proceeds seven miles through a narrow breathtaking canyon to the Little Hole take-out. The towering red canyon cliffs, ponderosa pine, glassy clear water, abundant trout and rapids (class I and II) are what make section \"A\" of the Green River world famous. The Little Hole National Recreation Trail allows foot access to all 7 miles of this stretch of river.</p><p><b><i>Section “B” (Little Hole to Brown’s Park) </i></b>It’s a little more remote but that means there are a lot fewer people, if that’s the experience you’re looking for. Limited access in this section allows for healthy brown trout populations to thrive. There are 17 river camps in Section B that can be accessed only by hiking or floating in. Remember to reserve your site on the camp registration board at Little Hole or reserve certain sites in advance here on recreation.gov.</p><p><b><i>Section “C” (Browns Park to the Utah/Colorado Border) </i></b>Section C is the longest of the three sections. It meanders through the high desert valley of Browns Park to the Colorado state line, with wide open features and a lot of flat water. It’s considered the best place to catch a football size trout on a dry fly, but it is also said to be the most challenging for fishing.<br/><br/>The Green River offers excellent fishing for rainbow, brown and cutthroat trout. For more information on fishing the Green River, please visit <a href=\"http://wildlife.utah.gov/hotspots/detailed.php?id=1153258471\" title=\"Utah DWR Website\">Utah’s Department of Wildlife Resources website </a>.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/248861",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:248861"
         ],
         "sources": [
           "recreation.gov"
@@ -4338,48 +3414,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -106.282595231,
-          40.736584593
-        ]
-      },
-      "properties": {
-        "id": "ridb:252098",
-        "schema_version": 3,
-        "name": "Parks Ranger District",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "252098",
-        "description": "<p>The Parks Ranger District is nestled into the Northwest Central Mountains of Colorado, bordered on the north by Wyoming, the Medicine Bow Mountains and the Rawah Wilderness on the east, the Zirkel Wilderness on the west, and the Park and Rabbit Ears ranges to the south (also known as the Troublesome Area).  </p><p>These National Forest lands encircle what is known as \"North Park,\" an open, sagebrush upland of 40 square miles.  It is one of three parks in Colorado, joining \"Middle Park\" and \"South Park\" in the trio.   Parks Ranger District is one of six Ranger Districts on the Medicine Bow-Routt National Forest, and is situated east of the Continental Divide.  There are three Ranger Districts in Colorado and three in Wyoming. The Parks Ranger District Office is located in Walden, the only incorporated town in North Park.</p><ul><li>Forest Service Maps for the Medicine Bow or Routt National Forests may be obtained at any of our district offices for $14.00 over the phone with a credit card. </li><li>Motor Vehicle Use Maps (or MVUMs) can quickly tell you if a motorized route is open or if dispersed camping is allowed along a particluar road, and are free to you at your request. </li><li>Please call the Parks Ranger District at 970-723-8204 for more detailed information.</li><li>There are numerous recreation activities available on the Parks Ranger District.  Select <strong>Mount Zirkel/Park Range</strong>, <b>Snowy Range,</b> or <b>Troublesome</b> under 'Areas & Activities' in the right-hand sidebar to find recreation sites on the Parks Ranger District.</li></ul><p>Scroll down for area-specific activities, locations and maps.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/252098",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:252098"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -105.48568,
           42.2558
         ]
@@ -4464,48 +3498,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -107.119431455,
-          40.030868655
-        ]
-      },
-      "properties": {
-        "id": "ridb:252159",
-        "schema_version": 3,
-        "name": "Cold Springs Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "252159",
-        "description": "<p><strong>ABOUT:</strong> Cold Springs Campground is located approximately 16.5 miles outside of Yampa, Colorado with views of the Flat Tops Wilderness. This is a small, very popular campground with 5 campsites. The area accesses some great fishing and hiking, with a nearby boat launch at the Yamcolo Reservoir as well as 2 other reservoirs nearby.</p><p><strong>AMENITIES: </strong>1 vault toilet, potable water, and each campsite has a picnic table and fire grate. No electric or showers.</p><p><strong>HIKING:</strong> This is a prime area as the campground is close to the Stillwater and Smith Lake Trailheads on Forest Service Rd 900. Paper trail guides for hiking as well as other information are available at the Yampa Ranger Station in downtown Yampa.</p><p><strong>DIRECTIONS: </strong>From downtown Yampa, take County Road 7 just behind the local General Store, (Montgomery’s Grocery) for approximately 6 miles. The paved road turns into gravel where it becomes Forest Service Road 900. Cold Springs Campground is 16 miles on the right side after passing Bear Lake and Horseshoe Campgrounds.</p><p> </p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/252159",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:252159"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -106.80375407,
           41.43783319
         ]
@@ -4548,258 +3540,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -106.682818062,
-          40.105560832
-        ]
-      },
-      "properties": {
-        "id": "ridb:252205",
-        "schema_version": 3,
-        "name": "Lynx Pass Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "252205",
-        "description": "<p><strong>DESCRIPTION:</strong> Located in the Gore Pass area on the Routt National Forest. Lynx Pass campground is a small campground hosting 11 sites and can be found on Forest Service Road 270 between the towns of Kremmling, CO and Yampa, CO (off  HWY 134)</p><p>The Lynx Pass Campground and surrounding area offers outdoor enthusiasts an opportunity to enjoy the simple pleasure of being outside. The campground is surrounded in lodgepole pine offering mostly shade, with a secluded, natural and primitive feel and can accommodate tents, campers, and trailers. This campground is popular for big game hunting in the fall. </p><p><strong>Max Length for campers/trailers:</strong> 18 feet<br/> </p><p><strong>Amenities:</strong></p><ul><li>Picnic table at each site</li><li>Fire grate at each site</li><li>Potable water </li><li>Trash service</li><li>1 vault toilet</li><li>Several trailheads nearby</li></ul><p><strong>Elevation & Weather: </strong>At 8,989 ft, campers can expect cold evenings and cool mornings even during the warm summer months and snow-covered sites into the 2nd week of June.<br/> </p><p><strong>Recreation Opportunities at Lynx Pass:</strong></p><ul><li>Mountain biking: <a href=\"https://www.fs.usda.gov/recarea/mbr/recreation/bicycling/recarea/?recid=34104&actid=24\" rel=\"nofollow\">Tepee Creek Trail #1173 </a>, <a href=\"https://www.fs.usda.gov/recarea/mbr/recreation/bicycling/recarea/?recid=23072&actid=24\" rel=\"nofollow\">Morrison Divide (Muddy Slide) Trail #1174 </a></li><li>E-Biking (allowed on motorized trails and roads ONLY): <a href=\"https://www.fs.usda.gov/recarea/mbr/recreation/bicycling/recarea/?recid=23072&actid=24\" rel=\"nofollow\">Morrison Divide (Muddy Slide) Trail #1174 </a></li><li>ATV Trail: <a href=\"https://www.fs.usda.gov/recarea/mbr/recreation/bicycling/recarea/?recid=23072&actid=24\" rel=\"nofollow\">Morrison Divide (Muddy Slide) Trail #1174 (usda.gov)</a> <strong>PLEASE NOTE: Trail is narrow and ALL ATVS MUST BE UNDER </strong><strong>50” in width</strong>. <strong>Violators will be fined. ATV's MUST BE TRAILERED FROM THE CAMPGROUND TO THE TRAILHEAD.</strong></li><li>Hiking trails (30-minute drive to the Sarvis Creek Wilderness Area near Stagecoach Reservoir): <a href=\"https://www.fs.usda.gov/recarea/mbr/recreation/hiking/recarea/?recid=80839&actid=50\" rel=\"nofollow\">Sarvis Creek Wilderness </a></li><li>Fishing is popular at Lagunita Lake just a short walk from the campground.</li></ul><p><strong>Other Recreation Areas Nearby:</strong></p><ul><li>3.5 miles - Rock Creek Recreation Area </li><li>6 miles - Blacktail Creek Campground</li><li>Red Dirt Reservoir and dispersed camping recreation area</li></ul><p><br/><strong>Closest Towns:</strong></p><ul><li>Toponas, CO</li><li>Yampa, CO</li><li>Kremmling, CO<br/> </li></ul><p><strong>Directions: </strong>Lynx Pass Campground can be accessed on its northern end via County Road 16 from Stagecoach State Park/Oak Creek, and from the southern end via State Highway 134. State Highway 134 can be accessed from either HWY 40 (Kremmling, CO) or from Steamboat Springs or Yampa, CO via HWY 131.</p><p> </p><p> </p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/252205",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:252205"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -106.91171486,
-          40.15343435
-        ]
-      },
-      "properties": {
-        "id": "ridb:252213",
-        "schema_version": 3,
-        "name": "Yampa Ranger District",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "252213",
-        "description": "<p>The Yampa Ranger District is the southern-most district of the Medicine Bow-Routt National Forests & Thunder Basin National Grassland administrative unit. The District manages Routt National Forest lands, which consist of nearly 400,000 acres of varied terrain, ranging from sagebrush flats to forested mountains to alpine tundra. A variety of year-round recreation opportunities are available to visitors. The Ranger District office is in Yampa, Colorado and hosts 9 campgrounds, several fishing reservoirs, and popular hikes.</p><p><strong>OTHER INFORMATION:<br/><br/><strong>FIRE RESTRICTIONS: </strong></strong>Before your arrival, please check with the Yampa Ranger Station to find out if there are fire restrictions 970-638-4516<br/><br/><br/><strong><strong>BOAT REGULATIONS</strong>: Electric trolling motors <strong><em>are</em></strong> allowed. Internal combustion engines are <strong><em>not </em></strong>allowed. <em>(Combustion engines only allowed at Yamcolo Reservoir).</em></strong></p><p> </p><p>Scroll down for area-specific activities, locations and maps...</p><p>Select <b>Flat Tops</b> or <b>Gore Range</b> under 'Areas & Activities' in the right-hand sidebar to find recreation sites on the Yampa Ranger District.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/252213",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:252213"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -106.81686043,
-          40.44753798
-        ]
-      },
-      "properties": {
-        "id": "ridb:252243",
-        "schema_version": 3,
-        "name": "Hahns Peak/Bears Ears Ranger District",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "252243",
-        "description": "<p>The Hahns Peak/Bears Ears Ranger District includes about 500,000 acres of the Routt National Forest, and terrain ranges from sagebrush flats to forested mountains. There are a wide variety of year-round recreation opportunities available to visitors. The Ranger District office is in Steamboat Springs, Colo.</p><p> </p><p>Scroll down for area-specific activities, locations and maps...</p><p>Select <strong>California Park/Black Mountain</strong>, <strong>Mount Zirkel/Park Range</strong>, <b>North Routt,</b> or <b>Steamboat</b> under 'Areas & Activities' in the right-hand sidebar to find recreation sites on the Hahns Peak/Bears Ears Ranger District.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/252243",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:252243"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.8456029,
-          44.1448048
-        ]
-      },
-      "properties": {
-        "id": "ridb:253807",
-        "schema_version": 3,
-        "name": "Black Fox Campground",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "253807",
-        "description": "<p>The Black Fox Campground has nine camp sites.  Restroom facilities are available. The campground is in a remote location within a spruce forest on South Fork Rapid Creek.  The Black Fox Botanical Area is adjacent to the campground. A snowmobile trail with a warming hut is available. The campground is popular on weekends.</p><p><a href=\"http://www.fs.usda.gov/Internet/FSE_MEDIA/fseprd615759\" rel=\"nofollow\"><img alt=\"Black Fox Campground\" src=\"http://www.fs.usda.gov/Internet/FSE_MEDIA/fseprd615759.jpg\"/></a></p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/253807",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:253807"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.515,
-          43.776
-        ]
-      },
-      "properties": {
-        "id": "ridb:253831",
-        "schema_version": 3,
-        "name": "Bismarck Lake",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "253831",
-        "description": "<p>Bismarck Lake</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/253831",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:253831"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.612,
-          43.775
-        ]
-      },
-      "properties": {
-        "id": "ridb:253841",
-        "schema_version": 3,
-        "name": "Southern Hills - Custer",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "253841",
-        "description": "<p>The Hell Canyon Ranger District is located in the southern third of the Black Hills National Forest, with offices in both Newcastle, WY and Custer, SD.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/253841",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:253841"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -104.35709162,
           44.41216587
         ]
@@ -4831,90 +3571,6 @@
         "source_retrieved_at": "2026-12-27T11:14:05Z",
         "source_ids": [
           "ridb:253842"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.25496307,
-          44.00598155
-        ]
-      },
-      "properties": {
-        "id": "ridb:253867",
-        "schema_version": 3,
-        "name": "Central Hills - Rapid City",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "253867",
-        "description": "<p>The Mystic Ranger District is located in the central portion of the Black Hills National Forest and has an office south of Rapid City, SD.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/253867",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:253867"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.86075642,
-          44.50102949
-        ]
-      },
-      "properties": {
-        "id": "ridb:253870",
-        "schema_version": 3,
-        "name": "Northern Hills-Spearfish",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "WY",
-        "source": "recreation.gov",
-        "facility_id": "253870",
-        "description": "<p>The Northern Hills Ranger District covers the northern portion of the Black Hills on the South Dakota side. Spearfish has nearby access to over 300 miles of snowmobile trails, groomed and ungroomed cross-country ski trails, a 100 mile long hiking trail (Centennial Trail) and many other trails, a 110 mile long biking, hiking and horseback trail (Mickelson Trail), and 2 downhill ski areas (ski areas are near Deadwood, SD - 15 miles away).</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/253870",
-        "source_retrieved_at": "2026-12-27T11:14:05Z",
-        "source_ids": [
-          "ridb:253870"
         ],
         "sources": [
           "recreation.gov"
@@ -6667,7 +5323,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -6694,7 +5351,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -6724,7 +5382,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -6751,7 +5410,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -6779,7 +5439,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -6809,7 +5470,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -6837,7 +5499,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -6865,7 +5528,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -6894,7 +5558,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -6930,7 +5595,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -6963,7 +5629,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -6999,7 +5666,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7063,7 +5731,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/3064201412"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7127,7 +5796,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/3064201413"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7156,7 +5826,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7185,7 +5856,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7211,7 +5883,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7240,7 +5913,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7272,7 +5946,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7301,7 +5976,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7330,7 +6006,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7357,7 +6034,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7386,7 +6064,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7413,7 +6092,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7442,7 +6122,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7469,7 +6150,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7530,7 +6212,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/3015674188"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7557,7 +6240,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7584,7 +6268,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7610,7 +6295,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7636,7 +6322,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7665,7 +6352,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7694,7 +6382,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7754,7 +6443,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/9941394724"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7790,7 +6480,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7826,7 +6517,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7890,7 +6582,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/3064201085"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7927,7 +6620,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -7964,7 +6658,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8000,7 +6695,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8036,7 +6732,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8072,7 +6769,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8108,7 +6806,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8144,7 +6843,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8180,7 +6880,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8214,7 +6915,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8250,7 +6952,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8286,7 +6989,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8325,7 +7029,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8364,7 +7069,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8400,7 +7106,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8436,7 +7143,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8475,7 +7183,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8514,7 +7223,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8542,7 +7252,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8578,7 +7289,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8614,7 +7326,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8651,7 +7364,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8687,7 +7401,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8723,7 +7438,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8759,7 +7475,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8795,7 +7512,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8834,7 +7552,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8870,7 +7589,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8906,7 +7626,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8942,7 +7663,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -8978,7 +7700,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9017,73 +7740,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -110.5165016,
-          44.9927481
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "capacity": "12",
-        "caravans": "no",
-        "fee": "yes",
-        "name": "W Cottonwood Creek",
-        "openfire": "no",
-        "operator": "National Park Service",
-        "ref": "1R1",
-        "reservation": "required",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.nps.gov/yell/planyourvisit/backcountryhiking.htm",
-        "osm_id": 3064201131,
-        "osm_type": "node",
-        "id": "osm:node:3064201131",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3064201131",
-        "source_retrieved_at": "2026-12-27T11:14:07Z",
-        "source_ids": [
-          "osm:node:3064201131",
-          "osm:node:3064201132"
         ],
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:node:3064201132",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "backcountry": "yes",
-              "capacity": "6",
-              "caravans": "no",
-              "fee": "yes",
-              "openfire": "no",
-              "tents": "yes",
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:14:07Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/3064201132"
-          }
-        ]
+        "state": "WY"
       }
     },
     {
@@ -9120,81 +7778,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -110.574401,
-          44.9962868
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "capacity": "6",
-        "caravans": "no",
-        "fee": "yes",
-        "name": "Yellowstone River Bridge",
-        "openfire": "no",
-        "operator": "National Park Service",
-        "ref": "1Y5",
-        "reservation": "required",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.nps.gov/yell/planyourvisit/backcountryhiking.htm",
-        "osm_id": 3064201337,
-        "osm_type": "node",
-        "id": "osm:node:3064201337",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3064201337",
-        "source_retrieved_at": "2026-12-27T11:14:07Z",
-        "source_ids": [
-          "osm:node:3064201337"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -110.5708679,
-          44.9938115
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "capacity": "6",
-        "caravans": "no",
-        "fee": "yes",
-        "name": "E of Blacktail Cabin",
-        "openfire": "no",
-        "operator": "National Park Service",
-        "ref": "1Y6",
-        "reservation": "required",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.nps.gov/yell/planyourvisit/backcountryhiking.htm",
-        "osm_id": 3064201338,
-        "osm_type": "node",
-        "id": "osm:node:3064201338",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3064201338",
-        "source_retrieved_at": "2026-12-27T11:14:07Z",
-        "source_ids": [
-          "osm:node:3064201338"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "WY"
       }
     },
     {
@@ -9231,7 +7816,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9268,44 +7854,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -110.547012,
-          44.9935798
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "capacity": "8",
-        "caravans": "no",
-        "fee": "yes",
-        "name": "Yellowstone River Trail",
-        "openfire": "no",
-        "operator": "National Park Service",
-        "ref": "1Y9",
-        "reservation": "required",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.nps.gov/yell/planyourvisit/backcountryhiking.htm",
-        "osm_id": 3064201341,
-        "osm_type": "node",
-        "id": "osm:node:3064201341",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3064201341",
-        "source_retrieved_at": "2026-12-27T11:14:07Z",
-        "source_ids": [
-          "osm:node:3064201341"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "WY"
       }
     },
     {
@@ -9371,7 +7921,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/3064201347"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9408,7 +7959,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9445,7 +7997,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9511,7 +8064,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/3064201351"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9548,7 +8102,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9585,7 +8140,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9621,7 +8177,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9657,7 +8214,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9693,7 +8251,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9729,7 +8288,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9768,7 +8328,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9804,7 +8365,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9840,7 +8402,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9876,7 +8439,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9912,7 +8476,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9948,7 +8513,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -9984,7 +8550,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10048,7 +8615,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/3064201369"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10084,7 +8652,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10120,7 +8689,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10159,7 +8729,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10195,7 +8766,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10231,7 +8803,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10267,7 +8840,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10303,7 +8877,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10339,7 +8914,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10373,7 +8949,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10409,7 +8986,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10445,7 +9023,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10481,7 +9060,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10517,7 +9097,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10553,7 +9134,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10587,7 +9169,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10623,7 +9206,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10659,7 +9243,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10695,7 +9280,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10731,7 +9317,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10770,7 +9357,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10806,7 +9394,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10840,7 +9429,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10876,7 +9466,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10912,7 +9503,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10949,7 +9541,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -10986,7 +9579,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11023,7 +9617,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11060,7 +9655,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11096,7 +9692,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11132,7 +9729,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11166,7 +9764,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11202,7 +9801,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11238,7 +9838,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11274,7 +9875,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11310,7 +9912,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11346,7 +9949,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11383,7 +9987,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11419,7 +10024,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11455,7 +10061,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11491,7 +10098,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11528,7 +10136,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11564,7 +10173,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11600,7 +10210,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11636,7 +10247,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11672,7 +10284,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11708,7 +10321,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11744,7 +10358,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11780,7 +10395,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11816,7 +10432,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11852,7 +10469,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11888,7 +10506,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11924,7 +10543,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11958,7 +10578,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -11994,7 +10615,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12030,7 +10652,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12066,7 +10689,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12102,7 +10726,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12138,7 +10763,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12174,7 +10800,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12210,7 +10837,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12246,7 +10874,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12282,7 +10911,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12318,7 +10948,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12354,7 +10985,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12390,7 +11022,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12426,7 +11059,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12462,7 +11096,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12498,7 +11133,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12534,7 +11170,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12570,7 +11207,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12606,7 +11244,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12642,7 +11281,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12678,7 +11318,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12714,7 +11355,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12753,7 +11395,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12789,7 +11432,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12825,7 +11469,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12861,7 +11506,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12897,7 +11543,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12934,7 +11581,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -12970,7 +11618,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13006,7 +11655,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13042,7 +11692,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13078,7 +11729,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13114,7 +11766,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13150,7 +11803,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13186,7 +11840,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13222,7 +11877,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13258,7 +11914,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13297,7 +11954,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13338,7 +11996,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13379,7 +12038,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13415,7 +12075,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13451,7 +12112,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13487,7 +12149,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13523,7 +12186,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13559,7 +12223,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13595,7 +12260,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13631,7 +12297,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13667,7 +12334,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13703,7 +12371,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13739,7 +12408,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13775,7 +12445,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13811,7 +12482,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13847,7 +12519,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13883,7 +12556,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13919,7 +12593,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13955,7 +12630,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -13991,7 +12667,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14027,7 +12704,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14063,7 +12741,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14099,7 +12778,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14135,7 +12815,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14171,7 +12852,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14207,7 +12889,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14251,7 +12934,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14322,7 +13006,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/3064201493"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14358,7 +13043,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14394,7 +13080,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14444,7 +13131,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14494,7 +13182,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14530,7 +13219,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14569,7 +13259,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14605,7 +13296,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14642,7 +13334,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14679,7 +13372,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14715,7 +13409,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14751,7 +13446,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14788,7 +13484,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14825,7 +13522,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14862,7 +13560,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14898,7 +13597,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14937,7 +13637,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -14973,7 +13674,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15009,7 +13711,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15045,7 +13748,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15081,7 +13785,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15117,7 +13822,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15153,7 +13859,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15189,7 +13896,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15225,7 +13933,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15261,7 +13970,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15297,7 +14007,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15333,7 +14044,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15369,7 +14081,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15405,7 +14118,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15441,7 +14155,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15477,7 +14192,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15513,7 +14229,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15549,7 +14266,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15585,7 +14303,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15621,7 +14340,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15658,7 +14378,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15694,7 +14415,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15730,7 +14452,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15766,7 +14489,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15802,7 +14526,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15838,7 +14563,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15874,7 +14600,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15910,7 +14637,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15946,7 +14674,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -15982,7 +14711,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16047,7 +14777,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/3064201540"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16083,7 +14814,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16119,115 +14851,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.0727162,
-          44.3298348
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "capacity": "12",
-        "caravans": "no",
-        "fee": "yes",
-        "name": "Buffalo Lake",
-        "operator": "National Park Service",
-        "ref": "9A5",
-        "reservation": "required",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.nps.gov/yell/planyourvisit/backcountryhiking.htm",
-        "osm_id": 3064201543,
-        "osm_type": "node",
-        "id": "osm:node:3064201543",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3064201543",
-        "source_retrieved_at": "2026-12-27T11:14:07Z",
-        "source_ids": [
-          "osm:node:3064201543"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.0918764,
-          44.231494
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "capacity": "12",
-        "caravans": "no",
-        "fee": "yes",
-        "name": "Robinson Creek",
-        "operator": "National Park Service",
-        "ref": "9A6",
-        "reservation": "required",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.nps.gov/yell/planyourvisit/backcountryhiking.htm",
-        "osm_id": 3064201544,
-        "osm_type": "node",
-        "id": "osm:node:3064201544",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3064201544",
-        "source_retrieved_at": "2026-12-27T11:14:07Z",
-        "source_ids": [
-          "osm:node:3064201544"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.0811462,
-          44.1905512
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "capacity": "12",
-        "caravans": "no",
-        "fee": "yes",
-        "name": "Little Robinson Creek",
-        "operator": "National Park Service",
-        "ref": "9A7",
-        "reservation": "required",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "website": "https://www.nps.gov/yell/planyourvisit/backcountryhiking.htm",
-        "osm_id": 3064201545,
-        "osm_type": "node",
-        "id": "osm:node:3064201545",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3064201545",
-        "source_retrieved_at": "2026-12-27T11:14:07Z",
-        "source_ids": [
-          "osm:node:3064201545"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "WY"
       }
     },
     {
@@ -16292,7 +14917,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/3064201547"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16357,7 +14983,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/3064201549"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16396,7 +15023,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16432,7 +15060,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16468,7 +15097,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16504,7 +15134,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16540,7 +15171,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16576,7 +15208,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16641,7 +15274,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/3064201558"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16677,7 +15311,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16704,7 +15339,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16738,7 +15374,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16774,7 +15411,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16810,7 +15448,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16846,7 +15485,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16882,7 +15522,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16918,7 +15559,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16954,7 +15596,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -16990,7 +15633,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17026,7 +15670,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17060,7 +15705,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17089,7 +15735,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17120,7 +15767,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17149,7 +15797,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17178,7 +15827,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17209,7 +15859,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17239,7 +15890,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17268,7 +15920,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17297,7 +15950,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17326,7 +15980,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17355,7 +16010,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17381,7 +16037,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17407,7 +16064,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17433,7 +16091,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17460,7 +16119,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17487,7 +16147,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17516,7 +16177,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17544,7 +16206,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17573,7 +16236,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17602,7 +16266,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17635,7 +16300,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17662,7 +16328,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17688,7 +16355,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17714,7 +16382,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17741,7 +16410,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17776,7 +16446,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17807,7 +16478,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17836,7 +16508,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17864,7 +16537,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17892,7 +16566,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17950,7 +16625,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/968600754"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -17977,7 +16653,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18005,7 +16682,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18032,7 +16710,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18059,7 +16738,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18086,7 +16766,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18116,7 +16797,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18146,7 +16828,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18176,7 +16859,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18203,7 +16887,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18231,7 +16916,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18259,7 +16945,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18285,7 +16972,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18312,7 +17000,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18346,7 +17035,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18379,7 +17069,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18432,7 +17123,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/8213637486"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18460,7 +17152,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18490,7 +17183,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18520,7 +17214,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18548,7 +17243,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18589,7 +17285,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18619,7 +17316,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18646,7 +17344,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18673,7 +17372,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18701,7 +17401,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18729,7 +17430,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18760,7 +17462,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18787,7 +17490,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18815,7 +17519,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18852,7 +17557,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18881,7 +17587,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18934,7 +17641,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/11298727680"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -18962,7 +17670,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19023,7 +17732,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/11300560910"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19050,7 +17760,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19079,7 +17790,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19107,7 +17819,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19137,7 +17850,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19164,7 +17878,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19193,7 +17908,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19223,7 +17939,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19250,7 +17967,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19277,7 +17995,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19304,7 +18023,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19333,7 +18053,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19361,7 +18082,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19390,7 +18112,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19416,7 +18139,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19446,7 +18170,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19473,7 +18198,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19499,7 +18225,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19525,7 +18252,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19551,7 +18279,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19577,7 +18306,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19603,7 +18333,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19629,7 +18360,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19655,7 +18387,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19681,7 +18414,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19707,7 +18441,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19733,7 +18468,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19759,7 +18495,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19785,7 +18522,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19811,7 +18549,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19837,7 +18576,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19863,33 +18603,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.05225,
-          43.1499004
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 6587773090,
-        "osm_type": "node",
-        "id": "osm:node:6587773090",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6587773090",
-        "source_retrieved_at": "2026-12-27T11:14:07Z",
-        "source_ids": [
-          "osm:node:6587773090"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "WY"
       }
     },
     {
@@ -19921,7 +18636,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19956,7 +18672,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -19990,7 +18707,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20025,7 +18743,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20058,7 +18777,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20085,7 +18805,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20119,7 +18840,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20146,7 +18868,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20172,7 +18895,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20201,7 +18925,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20230,7 +18955,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20259,7 +18985,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20301,7 +19028,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20344,7 +19072,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20370,7 +19099,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20399,7 +19129,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20429,7 +19160,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20458,7 +19190,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20484,7 +19217,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20513,7 +19247,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20542,7 +19277,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20568,7 +19304,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20597,7 +19334,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20630,7 +19368,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20657,7 +19396,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20683,7 +19423,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20709,7 +19450,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20742,7 +19484,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20776,7 +19519,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20803,7 +19547,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20830,7 +19575,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20856,7 +19602,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20882,7 +19629,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20916,7 +19664,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20942,7 +19691,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20968,7 +19718,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -20994,7 +19745,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21022,7 +19774,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21051,7 +19804,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21080,7 +19834,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21108,7 +19863,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21136,7 +19892,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21164,7 +19921,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21191,7 +19949,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21218,7 +19977,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21244,7 +20004,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21271,7 +20032,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21298,7 +20060,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21327,7 +20090,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21383,7 +20147,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/9888601817"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21410,7 +20175,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21437,7 +20203,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21464,34 +20231,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.0645048,
-          43.3460703
-        ]
-      },
-      "properties": {
-        "backcountry": "yes",
-        "tourism": "camp_site",
-        "osm_id": 10561708220,
-        "osm_type": "node",
-        "id": "osm:node:10561708220",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10561708220",
-        "source_retrieved_at": "2026-12-27T11:14:07Z",
-        "source_ids": [
-          "osm:node:10561708220"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "WY"
       }
     },
     {
@@ -21518,7 +20259,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21545,7 +20287,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21572,7 +20315,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21601,7 +20345,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21628,7 +20373,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21655,7 +20401,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21682,7 +20429,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21732,67 +20480,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/11024158949"
           }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.0821103,
-          43.1685554
-        ]
-      },
-      "properties": {
-        "name": "Hoffman Campgroud",
-        "tourism": "camp_site",
-        "osm_id": 11126669561,
-        "osm_type": "node",
-        "id": "osm:node:11126669561",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11126669561",
-        "source_retrieved_at": "2026-12-27T11:14:07Z",
-        "source_ids": [
-          "osm:node:11126669561"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -107.3585627,
-          41.0026547
-        ]
-      },
-      "properties": {
-        "cabins": "yes",
-        "caravans": "yes",
-        "motorhome": "yes",
-        "name": "Riverbend campground",
-        "phone": "+1-307-640-8407",
-        "shower": "yes",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 11210941489,
-        "osm_type": "node",
-        "id": "osm:node:11210941489",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11210941489",
-        "source_retrieved_at": "2026-12-27T11:14:07Z",
-        "source_ids": [
-          "osm:node:11210941489"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "WY"
       }
     },
     {
@@ -21818,7 +20507,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21845,7 +20535,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21879,7 +20570,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21906,7 +20598,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21932,7 +20625,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21958,7 +20652,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -21984,7 +20679,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22016,7 +20712,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22044,7 +20741,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22072,7 +20770,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22100,7 +20799,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22128,7 +20828,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22155,7 +20856,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22182,7 +20884,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22209,7 +20912,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22235,7 +20939,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22261,7 +20966,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22287,7 +20993,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22313,7 +21020,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22341,7 +21049,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22368,7 +21077,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22402,7 +21112,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22430,7 +21141,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22458,7 +21170,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22486,7 +21199,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22514,7 +21228,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22542,7 +21257,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22570,7 +21286,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22598,7 +21315,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22626,7 +21344,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22654,7 +21373,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22682,7 +21402,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22710,7 +21431,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22738,7 +21460,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22766,7 +21489,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22793,7 +21517,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22822,7 +21547,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22848,7 +21574,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22874,7 +21601,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22900,7 +21628,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22926,7 +21655,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -22952,7 +21682,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23004,7 +21735,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/12957110501"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23036,7 +21768,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23062,7 +21795,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23090,7 +21824,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23117,7 +21852,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23143,7 +21879,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23169,7 +21906,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23195,7 +21933,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23228,7 +21967,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23254,7 +21994,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23287,7 +22028,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23313,7 +22055,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23339,7 +22082,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23365,7 +22109,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23392,7 +22137,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23419,7 +22165,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23445,7 +22192,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23471,7 +22219,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23497,7 +22246,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23524,7 +22274,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23561,7 +22312,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23588,7 +22340,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23620,7 +22373,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23646,7 +22400,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23672,7 +22427,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23698,7 +22454,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23724,7 +22481,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23750,7 +22508,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23778,7 +22537,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23806,7 +22566,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23832,37 +22593,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.1001148,
-          44.7054202
-        ]
-      },
-      "properties": {
-        "name": "Baker's Hole",
-        "operator": "Hebgen Basin Campgrounds",
-        "phone": "+1 406-823-6961",
-        "tourism": "camp_site",
-        "website": "https://www.hebgenbasincampgrounds.com/",
-        "osm_id": 224149719,
-        "osm_type": "way",
-        "id": "osm:way:224149719",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/224149719",
-        "source_retrieved_at": "2026-12-27T11:14:07Z",
-        "source_ids": [
-          "osm:way:224149719"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "WY"
       }
     },
     {
@@ -23891,7 +22623,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23920,7 +22653,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -23974,7 +22708,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24014,7 +22749,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24040,7 +22776,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24080,7 +22817,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24113,7 +22851,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24144,7 +22883,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24173,7 +22913,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24217,7 +22958,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24245,7 +22987,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24274,7 +23017,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24303,7 +23047,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24332,7 +23077,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24361,7 +23107,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24388,7 +23135,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24415,7 +23163,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24445,7 +23194,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24476,7 +23226,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24505,7 +23256,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24533,7 +23285,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24564,7 +23317,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24591,7 +23345,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24627,7 +23382,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24668,7 +23424,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24694,7 +23451,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24721,7 +23479,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24749,7 +23508,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24777,7 +23537,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24811,7 +23572,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24838,7 +23600,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24869,7 +23632,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24907,7 +23671,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24936,7 +23701,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24965,7 +23731,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -24994,7 +23761,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25026,7 +23794,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25053,7 +23822,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25082,7 +23852,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25110,7 +23881,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25140,7 +23912,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25169,7 +23942,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25196,7 +23970,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25231,7 +24006,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25282,7 +24058,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25313,7 +24090,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25356,7 +24134,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25383,7 +24162,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25410,7 +24190,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25438,7 +24219,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25465,7 +24247,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25491,7 +24274,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25526,7 +24310,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25553,7 +24338,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25583,7 +24369,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25610,7 +24397,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25643,33 +24431,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.0692058,
-          43.5563116
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 508495160,
-        "osm_type": "way",
-        "id": "osm:way:508495160",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/508495160",
-        "source_retrieved_at": "2026-12-27T11:14:07Z",
-        "source_ids": [
-          "osm:way:508495160"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "WY"
       }
     },
     {
@@ -25713,7 +24476,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25740,7 +24504,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25768,7 +24533,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25824,7 +24590,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/516776906"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25851,7 +24618,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25879,7 +24647,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25920,7 +24689,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25946,7 +24716,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25973,7 +24744,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -25999,7 +24771,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26025,7 +24798,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26051,7 +24825,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26081,7 +24856,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26107,7 +24883,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26133,7 +24910,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26159,7 +24937,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26202,7 +24981,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26230,7 +25010,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26258,7 +25039,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26298,7 +25080,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26329,7 +25112,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26355,7 +25139,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26384,7 +25169,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26420,7 +25206,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26446,7 +25233,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26475,7 +25263,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26503,7 +25292,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26531,7 +25321,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26559,7 +25350,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26586,7 +25378,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26614,7 +25407,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26642,7 +25436,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26668,39 +25463,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -111.0978089,
-          44.6574115
-        ]
-      },
-      "properties": {
-        "addr:housenumber": "101",
-        "addr:state": "MT",
-        "addr:street": "South Canyon Street",
-        "name": "Buffalo Crossing RV Park",
-        "phone": "+1 406-646-4300",
-        "tourism": "caravan_site",
-        "website": "https://www.buffalocrossingrvpark.com/",
-        "osm_id": 822947955,
-        "osm_type": "way",
-        "id": "osm:way:822947955",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/822947955",
-        "source_retrieved_at": "2026-12-27T11:14:07Z",
-        "source_ids": [
-          "osm:way:822947955"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "WY"
       }
     },
     {
@@ -26728,7 +25492,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26755,7 +25520,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26782,7 +25548,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26810,7 +25577,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26837,7 +25605,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26863,7 +25632,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26906,7 +25676,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26943,7 +25714,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26969,7 +25741,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -26995,7 +25768,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27022,7 +25796,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27053,7 +25828,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27079,7 +25855,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27105,7 +25882,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27132,7 +25910,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27178,7 +25957,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27205,7 +25985,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27234,7 +26015,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27261,7 +26043,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27288,7 +26071,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27315,7 +26099,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27342,7 +26127,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27368,7 +26154,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27399,7 +26186,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27426,7 +26214,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27453,7 +26242,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27479,7 +26269,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27505,7 +26296,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27532,7 +26324,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27561,7 +26354,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27587,7 +26381,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27618,7 +26413,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27649,7 +26445,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27682,7 +26479,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27720,7 +26518,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27760,7 +26559,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27795,7 +26595,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27827,7 +26628,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27859,7 +26661,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27891,7 +26694,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27918,7 +26722,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27946,7 +26751,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -27972,7 +26778,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28004,7 +26811,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28036,7 +26844,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28065,7 +26874,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28102,7 +26912,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28132,7 +26943,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28159,7 +26971,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28186,7 +26999,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28217,7 +27031,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28243,7 +27058,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28271,7 +27087,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28297,7 +27114,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28324,7 +27142,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28351,7 +27170,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28382,7 +27202,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28413,7 +27234,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28444,7 +27266,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28474,7 +27297,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28505,7 +27329,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28532,7 +27357,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28563,7 +27389,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28594,7 +27421,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28625,7 +27453,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28656,7 +27485,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28687,7 +27517,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28717,7 +27548,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28746,7 +27578,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28807,7 +27640,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1187069861"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28839,7 +27673,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28867,7 +27702,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28895,7 +27731,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28921,7 +27758,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28949,7 +27787,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -28978,7 +27817,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29005,7 +27845,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29031,7 +27872,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29066,7 +27908,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29095,7 +27938,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29121,7 +27965,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29147,7 +27992,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29173,7 +28019,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29199,7 +28046,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29226,7 +28074,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29256,7 +28105,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29282,7 +28132,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29308,7 +28159,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29342,7 +28194,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29371,7 +28224,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29397,7 +28251,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29431,7 +28286,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29459,7 +28315,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29487,7 +28344,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29515,7 +28373,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29543,7 +28402,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29569,7 +28429,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29595,7 +28456,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29622,7 +28484,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29649,7 +28512,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29699,7 +28563,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/1320120562"
           }
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29725,7 +28590,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29757,7 +28623,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29791,7 +28658,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29821,7 +28689,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29852,7 +28721,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29881,7 +28751,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29908,7 +28779,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29941,7 +28813,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29967,7 +28840,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -29998,7 +28872,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30034,7 +28909,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30071,7 +28947,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30105,7 +28982,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30148,7 +29026,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30179,7 +29058,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30208,7 +29088,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30234,7 +29115,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30260,7 +29142,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30297,7 +29180,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30323,7 +29207,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30349,7 +29234,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30375,7 +29261,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30401,7 +29288,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30427,7 +29315,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30453,7 +29342,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30486,7 +29376,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30522,7 +29413,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30558,7 +29450,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30595,7 +29488,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30627,7 +29521,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30660,7 +29555,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30690,7 +29586,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30718,7 +29615,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30746,7 +29644,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30774,7 +29673,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "WY"
       }
     },
     {
@@ -30802,6 +29702,394 @@
         ],
         "sources": [
           "openstreetmap"
+        ],
+        "state": "WY"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.0552527,
+          41.8980627
+        ]
+      },
+      "properties": {
+        "name": "Packers Lake",
+        "tourism": "camp_site",
+        "osm_id": 11941112766,
+        "osm_type": "node",
+        "id": "osm:node:11941112766",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/node/11941112766",
+        "source_retrieved_at": "2026-12-27T11:09:30Z",
+        "source_ids": [
+          "osm:node:11941112766"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "WY"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.0832834,
+          44.6582095
+        ]
+      },
+      "properties": {
+        "tourism": "caravan_site",
+        "osm_id": 14476893723,
+        "osm_type": "node",
+        "id": "osm:node:14476893723",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/node/14476893723",
+        "source_retrieved_at": "2026-12-27T11:11:58Z",
+        "source_ids": [
+          "osm:node:14476893723"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "WY"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -110.1070027,
+          45.001204
+        ]
+      },
+      "properties": {
+        "backcountry": "yes",
+        "capacity": "6",
+        "caravans": "no",
+        "fee": "yes",
+        "name": "Bliss Pass Jct",
+        "operator": "National Park Service",
+        "ref": "3P3",
+        "reservation": "required",
+        "tents": "yes",
+        "tourism": "camp_site",
+        "website": "https://www.nps.gov/yell/planyourvisit/backcountryhiking.htm",
+        "osm_id": 3064201384,
+        "osm_type": "node",
+        "id": "osm:node:3064201384",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/node/3064201384",
+        "source_retrieved_at": "2026-12-27T11:09:22Z",
+        "source_ids": [
+          "osm:node:3064201384"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "WY"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.0925397,
+          44.5159621
+        ]
+      },
+      "properties": {
+        "tourism": "camp_site",
+        "osm_id": 4852084726,
+        "osm_type": "node",
+        "id": "osm:node:4852084726",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/node/4852084726",
+        "source_retrieved_at": "2026-12-27T11:11:58Z",
+        "source_ids": [
+          "osm:node:4852084726"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "WY"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.0837206,
+          44.5167653
+        ]
+      },
+      "properties": {
+        "addr:city": "Beulah",
+        "addr:state": "WY",
+        "backcountry": "yes",
+        "fee": "no",
+        "name": "Sand Creek Public Access - East Oxbow - WGF",
+        "reservation": "no",
+        "toilets": "vault",
+        "tourism": "camp_site",
+        "osm_id": 4852084728,
+        "osm_type": "node",
+        "id": "osm:node:4852084728",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/node/4852084728",
+        "source_retrieved_at": "2026-12-27T11:11:58Z",
+        "source_ids": [
+          "osm:node:4852084728"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "WY"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.097872,
+          44.5158014
+        ]
+      },
+      "properties": {
+        "tourism": "camp_site",
+        "osm_id": 4852084730,
+        "osm_type": "node",
+        "id": "osm:node:4852084730",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/node/4852084730",
+        "source_retrieved_at": "2026-12-27T11:11:58Z",
+        "source_ids": [
+          "osm:node:4852084730"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "WY"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.089128,
+          44.5158779
+        ]
+      },
+      "properties": {
+        "addr:city": "Beulah",
+        "addr:state": "WY",
+        "backcountry": "yes",
+        "drinking_water": "no",
+        "name": "Sand Creek Public Access - Rogers - WGF",
+        "reservation": "no",
+        "toilets": "vault",
+        "tourism": "camp_site",
+        "osm_id": 4852084731,
+        "osm_type": "node",
+        "id": "osm:node:4852084731",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/node/4852084731",
+        "source_retrieved_at": "2026-12-27T11:11:58Z",
+        "source_ids": [
+          "osm:node:4852084731"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "WY"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.0938181,
+          44.5453704
+        ]
+      },
+      "properties": {
+        "tourism": "camp_site",
+        "type": "multipolygon",
+        "osm_id": 3537530,
+        "osm_type": "relation",
+        "id": "osm:relation:3537530",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/relation/3537530",
+        "source_retrieved_at": "2026-12-27T11:11:58Z",
+        "source_ids": [
+          "osm:relation:3537530"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "WY"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.0676327,
+          44.0868858
+        ]
+      },
+      "properties": {
+        "capacity:caravans": "8",
+        "caravans": "yes",
+        "name": "Mallo Campground",
+        "shower": "yes",
+        "toilets": "yes",
+        "tourism": "camp_site",
+        "website": "https://www.mallocamp.com/camping",
+        "osm_id": 1319940371,
+        "osm_type": "way",
+        "id": "osm:way:1319940371",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/way/1319940371",
+        "source_retrieved_at": "2026-12-27T11:11:58Z",
+        "source_ids": [
+          "osm:way:1319940371"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "WY"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.0562507,
+          41.1834108
+        ]
+      },
+      "properties": {
+        "name": "Pine Bluffs RV Resort",
+        "tourism": "caravan_site",
+        "osm_id": 1382388955,
+        "osm_type": "way",
+        "id": "osm:way:1382388955",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/way/1382388955",
+        "source_retrieved_at": "2026-12-27T11:09:30Z",
+        "source_ids": [
+          "osm:way:1382388955"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "WY"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.0411111,
+          43.1963889
+        ]
+      },
+      "properties": {
+        "id": "ridb:232210",
+        "schema_version": 3,
+        "name": "ALPINE NORTH LOOP",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WY",
+        "source": "recreation.gov",
+        "facility_id": "232210",
+        "description": "<h2>Overview</h2>\nAlpine North Loop Campground is located in beautiful Star Valley, Wyoming at an elevation of 5,640 feet. The cozy town of Alpine is just 2 miles west. Visitors enjoy boating and fishing on Palisades Reservoir, and day-tripping to Jackson and Grand Teton National Park.<h2>Recreation</h2>\nPalisades Reservoir is very close, with excellent boating, water skiing, swimming and canoeing. Lake and shore fishing for wild and stocked cutthroat trout is very popular. Brown trout, Kokanee salmon and Mackinaw trout can also be found.\n<br/><br/>\nBoat ramps are located 2 miles away in Alpine and about 10 miles away near Blowout Campground, off Highway 26.<br/>\n<br/>\nThe Grey's River, Salt River and Snake River merge nearby, offering great fishing and wildlife viewing opportunities.<br/>\n<br/>\nThe Palisades Creek Trail begins nearby, leading hikers, mountain bikers and horseback riders to beautiful Upper Palisades Lake and expansive views of Swan Valley.<h2>Facilities</h2>\nThe campground offers three group sites that can accommodate up to 50 people each, with picnic tables and campfire rings with grills. Single and double sites are available as well, some have stairs from the parking spur to the site pad. <br/>\n<br/>\nVault toilets, drinking water and trash collection are provided, but there is no electricity. Roads and parking spurs within the site are gravel. Firewood is available for purchase from the host.<h2>Natural Features</h2>\nThe campground is situated near Palisades Reservoir in a forest of lodgepole pines, which provide partial shade. The campground is relatively flat and some sites offer views of Star Valley. Summer wildflowers are abundant. Wind and summer thunderstorms should be expected. \n<h2>Nearby Attractions</h2>\nThe town of Alpine is just 2 miles east. The popular Mountain Days Celebration is held annually in June, complete with arts and crafts shows, food, live music, a horseshoe tournament, authentic pioneer village and Native American dancers.<br/>\n<br/>\nJackson, Wyoming is 40 miles north, with restaurants, shops, galleries and ski resorts with summer activities. <br/>\n<br/>\nGrand Teton National Park is approximately 55 miles north, with boating, fishing, hiking, canoeing and outstanding mountain scenery. <br/>\n<br/>\nThe Snake River and Swan Valley offer more great fishing and boating, as well as rafting, canoeing and numerous trails for hiking, biking, horseback and ATV riding. \n<h2>Contact Info</h2>\nFor facility specific information, please call (541) 351-1182.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/232210",
+        "source_retrieved_at": "2026-12-27T11:06:46Z",
+        "source_ids": [
+          "ridb:232210"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.0222222,
+          44.0630556
+        ]
+      },
+      "properties": {
+        "id": "ridb:234303",
+        "schema_version": 3,
+        "name": "SQUIRREL MEADOWS CABIN",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WY",
+        "source": "recreation.gov",
+        "facility_id": "234303",
+        "description": "<h2>Overview</h2>\n<p>Squirrel Meadows Cabin is located 24 miles east of Ashton, Idaho, just off the Ashton-Flagg Ranch Road. The current cabin was built in 1934, but the site has been used for administrative purposes since 1907. It's listed on the National Register of Historic Places. Only one other cabin in Wyoming was constructed with the same building plan. The 2-room cabin is made of lodgepole pine and features a wood shingled roof.</p>\n<p>Guests can drive to the cabin from mid-May through mid-November, although about 10 miles of the trip are on gravel roads. Snowmobiles and cross-country skis are required to access the cabin from approximately early December through mid-May. The trek from the nearest available parking at the snowmobile trailhead to the cabin is 10 miles.</p>\n<h2>Recreation</h2>\nThe cabin provides access to a variety of year-round recreational activities, including horseback riding, cross-country skiing and snowshoeing. Berry picking is available in late summer.   \nSome of the other activities located within a few miles include off-road vehicle and motorcycle riding, snowmobiling, hiking and mountain biking.  Game and game bird hunting is a popular pastime in season.<h2>Facilities</h2>\nThis cabin sleeps six and provides bunkbeds, mattresses, a wood stove for cooking, table and chairs, and firewood. A hand pump, vault toilet, picnic table and horse corrals are located outside. \nElectricity is not provided. Guests may wish to bring battery or propane-powered lighting. Bedding, matches, and emergency items like a first aid kit are not provided. Trash bags are needed to pack out garbage.<h2>Natural Features</h2>\nSquirrel Meadows Cabin is situated at 6,500 feet on the Yellowstone Plateau of southwest Wyoming. The cabin sits in a meadow surrounded by pine trees. Guests can enjoy views of the distant mountains. \nWildlife in the area includes black bear, wolf, elk, moose, mule deer, and grizzly bear.\n<h2>Contact Info</h2>\nFor local information, please call (208) 715-3986 or call (208) 499-2138 for general information.\n<h2>Nearby Attractions</h2>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/234303",
+        "source_retrieved_at": "2026-12-27T11:06:46Z",
+        "source_ids": [
+          "ridb:234303"
+        ],
+        "sources": [
+          "recreation.gov"
         ]
       }
     }

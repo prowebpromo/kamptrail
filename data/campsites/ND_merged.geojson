@@ -1182,44 +1182,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -97.0314252,
-          47.9312446
-        ]
-      },
-      "properties": {
-        "addr:city": "East Grand Forks",
-        "addr:state": "MN",
-        "capacity": "114",
-        "charge": "33 USD",
-        "description": "$19-$33",
-        "fee": "yes",
-        "name": "Red River SRA - Sherlock Park",
-        "phone": "+1-218-773-4950",
-        "power_supply": "yes",
-        "reservation": "yes",
-        "shower": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 1975925865,
-        "osm_type": "node",
-        "id": "osm:node:1975925865",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/1975925865",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:node:1975925865"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -100.0664256,
           48.9876409
         ]
@@ -1238,7 +1200,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1266,7 +1229,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1294,7 +1258,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1321,7 +1286,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1347,7 +1313,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1374,7 +1341,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1431,7 +1399,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/618628521"
           }
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1457,93 +1426,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.946647,
-          48.7768735
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 6818242644,
-        "osm_type": "node",
-        "id": "osm:node:6818242644",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6818242644",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:node:6818242644"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.8825952,
-          48.4519695
-        ]
-      },
-      "properties": {
-        "name": "Northwest Acres",
-        "tourism": "caravan_site",
-        "osm_id": 6818408034,
-        "osm_type": "node",
-        "id": "osm:node:6818408034",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/6818408034",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:node:6818408034"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.7947147,
-          47.2679159
-        ]
-      },
-      "properties": {
-        "capacity": "4",
-        "charge": "free Lst night, $15",
-        "drinking_water": "yes",
-        "name": "Hendrum Community Park Campground",
-        "phone": "+1-218-861-6210",
-        "power_supply": "yes",
-        "toilets:disposal": "flush",
-        "tourism": "camp_site",
-        "osm_id": 7143795236,
-        "osm_type": "node",
-        "id": "osm:node:7143795236",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/7143795236",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:node:7143795236"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "ND"
       }
     },
     {
@@ -1569,7 +1453,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1595,7 +1480,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1652,7 +1538,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/505886564"
           }
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1686,7 +1573,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1720,7 +1608,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1754,7 +1643,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1788,7 +1678,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1820,7 +1711,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1855,7 +1747,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1888,7 +1781,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1924,7 +1818,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1958,7 +1853,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -1992,7 +1888,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2029,7 +1926,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2066,7 +1964,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2100,7 +1999,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2134,7 +2034,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2168,7 +2069,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2200,7 +2102,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2234,7 +2137,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2268,7 +2172,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2306,7 +2211,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2338,7 +2244,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2371,7 +2278,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2402,7 +2310,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2434,7 +2343,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2467,7 +2377,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2500,7 +2411,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2531,7 +2443,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2566,7 +2479,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2598,7 +2512,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2633,7 +2548,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2666,7 +2582,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2701,7 +2618,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2734,7 +2652,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2766,7 +2685,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2796,7 +2716,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2829,7 +2750,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2864,7 +2786,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2901,7 +2824,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2927,7 +2851,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2953,7 +2878,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -2979,7 +2905,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3006,7 +2933,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3033,7 +2961,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3059,7 +2988,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3085,7 +3015,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3135,7 +3066,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/9375136684"
           }
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3161,7 +3093,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3216,7 +3149,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/511585403"
           }
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3250,7 +3184,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3278,7 +3213,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3309,7 +3245,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3335,7 +3272,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3362,7 +3300,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3388,7 +3327,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3416,7 +3356,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3460,7 +3401,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3487,7 +3429,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3529,39 +3472,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -97.0314809,
-          47.9309451
-        ]
-      },
-      "properties": {
-        "addr:city": "East Grand Forks",
-        "addr:state": "MN",
-        "leisure": "park",
-        "name": "Red River State Recreation Area",
-        "tourism": "camp_site",
-        "wikidata": "Q7304864",
-        "wikipedia": "en:Red River State Recreation Area",
-        "osm_id": 136138933,
-        "osm_type": "way",
-        "id": "osm:way:136138933",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/136138933",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:way:136138933"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "ND"
       }
     },
     {
@@ -3588,7 +3500,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3614,7 +3527,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3640,7 +3554,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3673,7 +3588,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3701,7 +3617,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3751,7 +3668,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/311568097"
           }
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3778,7 +3696,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3810,7 +3729,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3841,7 +3761,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3867,7 +3788,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3893,7 +3815,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3919,7 +3842,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3945,7 +3869,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3972,7 +3897,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -3998,7 +3924,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4032,7 +3959,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4058,7 +3986,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4090,7 +4019,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4116,7 +4046,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4142,7 +4073,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4168,7 +4100,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4194,7 +4127,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4220,7 +4154,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4246,7 +4181,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4292,7 +4228,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4335,7 +4272,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4371,7 +4309,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4397,7 +4336,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4423,7 +4363,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4449,7 +4390,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4475,7 +4417,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4501,7 +4444,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4527,7 +4471,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4553,7 +4498,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4582,7 +4528,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4608,7 +4555,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4634,7 +4582,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4660,7 +4609,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4686,7 +4636,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4712,7 +4663,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4738,7 +4690,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4764,7 +4717,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4790,7 +4744,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4817,7 +4772,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4843,7 +4799,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4869,7 +4826,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4895,7 +4853,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4932,7 +4891,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4961,7 +4921,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -4990,7 +4951,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5016,7 +4978,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5047,7 +5010,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5073,7 +5037,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5101,7 +5066,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5127,7 +5093,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5153,7 +5120,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5179,7 +5147,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5205,7 +5174,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5232,7 +5202,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5258,7 +5229,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5284,7 +5256,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5310,7 +5283,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5336,7 +5310,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5386,7 +5361,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5412,33 +5388,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.7605857,
-          48.2046728
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 641338479,
-        "osm_type": "way",
-        "id": "osm:way:641338479",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/641338479",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:way:641338479"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "ND"
       }
     },
     {
@@ -5465,7 +5416,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5491,7 +5443,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5519,7 +5472,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5545,7 +5499,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5571,44 +5526,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.6023982,
-          47.773707
-        ]
-      },
-      "properties": {
-        "addr:city": "Crookston",
-        "addr:postcode": "56716",
-        "addr:state": "MN",
-        "capacity": "16",
-        "charge": "20 USD",
-        "description": "$12-$20",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "internet_access": "wlan",
-        "name": "Central Park Campground",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 692064137,
-        "osm_type": "way",
-        "id": "osm:way:692064137",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/692064137",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:way:692064137"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "ND"
       }
     },
     {
@@ -5642,7 +5561,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5678,7 +5598,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5704,7 +5625,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5730,7 +5652,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5756,7 +5679,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -5782,220 +5706,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.8827418,
-          48.4520145
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 727594999,
-        "osm_type": "way",
-        "id": "osm:way:727594999",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/727594999",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:way:727594999"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.7981808,
-          48.8636659
-        ]
-      },
-      "properties": {
-        "addr:city": "Lancaster",
-        "addr:state": "MN",
-        "capacity": "28",
-        "charge": "20 USD",
-        "description": "$15-$20",
-        "fee": "yes",
-        "name": "Lancaster City Campground",
-        "power_supply": "yes",
-        "shower": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 730298953,
-        "osm_type": "way",
-        "id": "osm:way:730298953",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/730298953",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:way:730298953"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.6280452,
-          48.7247043
-        ]
-      },
-      "properties": {
-        "name": "Lakeside Extension Campground",
-        "tourism": "caravan_site",
-        "osm_id": 730329406,
-        "osm_type": "way",
-        "id": "osm:way:730329406",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/730329406",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:way:730329406"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.6256757,
-          48.7226677
-        ]
-      },
-      "properties": {
-        "name": "Lakeside Campground",
-        "operator": "Minnesota Department of Natural Resources",
-        "reservation": "yes",
-        "tourism": "caravan_site",
-        "osm_id": 730788417,
-        "osm_type": "way",
-        "id": "osm:way:730788417",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/730788417",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:way:730788417"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.6110759,
-          48.728393
-        ]
-      },
-      "properties": {
-        "name": "Galilee Bible Camp",
-        "tourism": "camp_site",
-        "osm_id": 730788443,
-        "osm_type": "way",
-        "id": "osm:way:730788443",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/730788443",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:way:730788443"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.6223765,
-          48.7249447
-        ]
-      },
-      "properties": {
-        "name": "New Life Bible Camp",
-        "tourism": "camp_site",
-        "osm_id": 730812941,
-        "osm_type": "way",
-        "id": "osm:way:730812941",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/730812941",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:way:730812941"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.6029069,
-          48.7260519
-        ]
-      },
-      "properties": {
-        "addr:city": "Lake Bronson",
-        "addr:housenumber": "3793",
-        "addr:postcode": "56734",
-        "addr:state": "MN",
-        "addr:street": "230th St",
-        "capacity": "152",
-        "charge": "20 USD",
-        "description": "$16-$20",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "name": "Two Rivers Campground",
-        "phone": "+1-218-754-2200",
-        "power_supply": "yes",
-        "reservation": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 730812972,
-        "osm_type": "way",
-        "id": "osm:way:730812972",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/730812972",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:way:730812972"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "ND"
       }
     },
     {
@@ -6032,7 +5744,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6058,7 +5771,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6084,7 +5798,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6110,7 +5825,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6136,7 +5852,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6162,7 +5879,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6188,7 +5906,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6214,7 +5933,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6240,7 +5960,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6266,7 +5987,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6292,7 +6014,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6318,7 +6041,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6344,7 +6068,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6370,7 +6095,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6396,7 +6122,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6422,7 +6149,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6448,7 +6176,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6474,7 +6203,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6511,7 +6241,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6537,7 +6268,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6563,7 +6295,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6589,7 +6322,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6615,7 +6349,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6665,7 +6400,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/859355328"
           }
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6691,7 +6427,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6717,7 +6454,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6743,7 +6481,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6769,7 +6508,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6795,7 +6535,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6821,7 +6562,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6847,7 +6589,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6873,7 +6616,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6899,7 +6643,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6925,7 +6670,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6951,7 +6697,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -6980,7 +6727,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7006,7 +6754,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7032,7 +6781,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7058,7 +6808,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7084,7 +6835,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7110,7 +6862,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7136,7 +6889,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7162,7 +6916,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7188,7 +6943,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7214,7 +6970,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7240,7 +6997,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7278,7 +7036,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7304,7 +7063,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7330,7 +7090,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7356,7 +7117,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7382,7 +7144,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7408,7 +7171,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7434,7 +7198,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7473,7 +7238,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7499,7 +7265,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7531,7 +7298,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7557,7 +7325,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7594,7 +7363,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7620,7 +7390,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7646,7 +7417,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7672,7 +7444,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7698,7 +7471,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7724,7 +7498,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7750,7 +7525,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7776,7 +7552,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7802,7 +7579,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7828,7 +7606,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7854,7 +7633,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7880,7 +7660,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7906,7 +7687,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7932,7 +7714,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7958,7 +7741,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -7984,7 +7768,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8010,7 +7795,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8036,7 +7822,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8062,7 +7849,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8088,7 +7876,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8123,7 +7912,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8157,7 +7947,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8183,7 +7974,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8209,7 +8001,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8235,7 +8028,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8261,7 +8055,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8287,7 +8082,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8313,7 +8109,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8339,7 +8136,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8365,7 +8163,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8391,7 +8190,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8417,7 +8217,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8443,7 +8244,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8469,7 +8271,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8495,7 +8298,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8521,7 +8325,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8547,7 +8352,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8576,7 +8382,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8602,7 +8409,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8628,7 +8436,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8654,7 +8463,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8680,7 +8490,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8706,7 +8517,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8732,7 +8544,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8758,7 +8571,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8792,7 +8606,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8818,7 +8633,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8848,7 +8664,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8874,7 +8691,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8900,7 +8718,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8927,7 +8746,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8953,7 +8773,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -8979,7 +8800,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9005,7 +8827,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9031,7 +8854,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9057,7 +8881,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9083,7 +8908,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9111,7 +8937,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9138,7 +8965,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9168,7 +8996,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9195,7 +9024,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9222,7 +9052,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9264,7 +9095,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9293,7 +9125,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9321,7 +9154,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9348,7 +9182,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9377,7 +9212,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9403,7 +9239,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9429,7 +9266,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9456,7 +9294,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9484,7 +9323,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9511,7 +9351,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9540,7 +9381,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9574,7 +9416,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9600,7 +9443,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9631,7 +9475,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9657,7 +9502,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9690,7 +9536,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9716,7 +9563,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9747,7 +9595,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9782,7 +9631,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9808,7 +9658,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9845,7 +9696,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9871,7 +9723,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9898,7 +9751,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9925,7 +9779,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9952,7 +9807,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -9979,7 +9835,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -10006,7 +9863,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -10033,7 +9891,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -10059,7 +9918,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -10086,7 +9946,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -10113,7 +9974,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -10153,7 +10015,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -10180,7 +10043,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -10208,34 +10072,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.6567579,
-          48.4276692
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "type": "multipolygon",
-        "osm_id": 19086841,
-        "osm_type": "relation",
-        "id": "osm:relation:19086841",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/19086841",
-        "source_retrieved_at": "2026-12-27T11:10:44Z",
-        "source_ids": [
-          "osm:relation:19086841"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "ND"
       }
     },
     {
@@ -10263,7 +10101,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -10291,7 +10130,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -10319,7 +10159,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "ND"
       }
     },
     {
@@ -10347,6 +10188,235 @@
         ],
         "sources": [
           "openstreetmap"
+        ],
+        "state": "ND"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.5979942,
+          46.2883596
+        ]
+      },
+      "properties": {
+        "addr:city": "Wahpeton",
+        "addr:state": "ND",
+        "capacity": "8",
+        "charge": "$10-$25",
+        "name": "Kidder Rec Area",
+        "phone": "+1-701-642-2811",
+        "power_supply": "yes",
+        "reservation": "yes",
+        "toilets:type": "flush",
+        "tourism": "camp_site",
+        "osm_id": 7489465946,
+        "osm_type": "node",
+        "id": "osm:node:7489465946",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/node/7489465946",
+        "source_retrieved_at": "2026-12-27T11:08:30Z",
+        "source_ids": [
+          "osm:node:7489465946"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "ND"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.5984384,
+          46.2737559
+        ]
+      },
+      "properties": {
+        "addr:city": "Wahpeton",
+        "addr:state": "ND",
+        "capacity": "6",
+        "fee": "yes",
+        "name": "Chahinkapa Park Campground",
+        "phone": "+1 701-642-8709",
+        "power_supply": "yes",
+        "reservation": "yes",
+        "shower": "yes",
+        "toilets:disposal": "flush",
+        "tourism": "camp_site",
+        "osm_id": 7489465947,
+        "osm_type": "node",
+        "id": "osm:node:7489465947",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/node/7489465947",
+        "source_retrieved_at": "2026-12-27T11:08:30Z",
+        "source_ids": [
+          "osm:node:7489465947"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "ND"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.5982711,
+          46.2737421
+        ]
+      },
+      "properties": {
+        "name": "Chahinkapa Zoo Campground",
+        "sanitary_dump_station": "yes",
+        "tourism": "camp_site",
+        "osm_id": 369375831,
+        "osm_type": "way",
+        "id": "osm:way:369375831",
+        "source": "openstreetmap",
+        "schema_version": 3,
+        "source_url": "https://www.openstreetmap.org/way/369375831",
+        "source_retrieved_at": "2026-12-27T11:08:30Z",
+        "source_ids": [
+          "osm:way:369375831"
+        ],
+        "sources": [
+          "openstreetmap"
+        ],
+        "state": "ND"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.790042,
+          46.744758
+        ]
+      },
+      "properties": {
+        "id": "ridb:248361",
+        "schema_version": 3,
+        "name": "General Sibley Park",
+        "type": "other",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "ND",
+        "source": "recreation.gov",
+        "facility_id": "248361",
+        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=292&agencyCode=130\" rel=\"nofollow\">Lake Oahe</a>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/248361",
+        "source_retrieved_at": "2026-12-27T11:11:55Z",
+        "source_ids": [
+          "ridb:248361"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.71129239,
+          46.64451707
+        ]
+      },
+      "properties": {
+        "id": "ridb:248362",
+        "schema_version": 3,
+        "name": "Graner Bottom",
+        "type": "other",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "ND",
+        "source": "recreation.gov",
+        "facility_id": "248362",
+        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=292&agencyCode=130\" rel=\"nofollow\">Lake Oahe</a>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/248362",
+        "source_retrieved_at": "2026-12-27T11:11:55Z",
+        "source_ids": [
+          "ridb:248362"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.57973326,
+          46.26615973
+        ]
+      },
+      "properties": {
+        "id": "ridb:248363",
+        "schema_version": 3,
+        "name": "Prairie Knights Marina (Walker Bottom)",
+        "type": "other",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "ND",
+        "source": "recreation.gov",
+        "facility_id": "248363",
+        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=292&agencyCode=130\" rel=\"nofollow\">Lake Oahe</a>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/248363",
+        "source_retrieved_at": "2026-12-27T11:11:55Z",
+        "source_ids": [
+          "ridb:248363"
+        ],
+        "sources": [
+          "recreation.gov"
         ]
       }
     }
