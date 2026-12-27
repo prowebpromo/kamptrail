@@ -20,7 +20,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
-from services_regions import URLS, validate_resolved_url
+from services_regions import URLS, QueryRedirect, validate_resolved_url
 
 from build_agency_states import StateBoundaries, valid_point, STATES
 
@@ -34,7 +34,7 @@ TEMPORARY_DOWNLOAD_EXIT = 75
 
 
 class StartupTransportFailure(Exception):
-    """Only exhausted whitelisted transport errors before a response was opened."""
+    """Only exhausted whitelisted transport errors, or query-string redirects to the state's own file, before a response was opened."""
 
 
 def utc_now():
@@ -102,9 +102,9 @@ def _open_download(request, region, deadline):
             raise ValueError('PBF download budget exceeded')
         try:
             return urllib.request.build_opener(FixedRedirect(region)).open(request, timeout=min(60, remaining))
-        except OSError as exc:
+        except (OSError, QueryRedirect) as exc:
             reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
-            transient = isinstance(reason, TimeoutError) or (
+            transient = isinstance(reason, (TimeoutError, QueryRedirect)) or (
                 isinstance(reason, OSError) and reason.errno in (
                     errno.ENETDOWN, errno.ENETUNREACH, errno.EHOSTUNREACH,
                     errno.ECONNRESET, errno.ECONNABORTED, errno.ECONNREFUSED,

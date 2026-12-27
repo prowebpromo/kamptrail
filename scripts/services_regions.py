@@ -15,6 +15,17 @@ for state, row in REGISTRY['regions'].items():
         raise ValueError('Invalid pinned public region registry')
 
 
+class QueryRedirect(ValueError):
+    """The requested state's own file, but with a query string added. Never followed; the download may be asked for again."""
+
+
+def query_names(query):
+    """Parameter names for the log, never their values."""
+    names = [re.sub(r'[^A-Za-z0-9_.-]', '_', part.partition('=')[0])[:40] if '=' in part else 'unnamed'
+             for part in query.split('&') if part]
+    return ', '.join(names[:8]) or 'none'
+
+
 def validate_resolved_url(region, url):
     """Only requested canonical extract, or its valid same-region dated variant."""
     canonical = URLS[region]
@@ -30,7 +41,12 @@ def validate_resolved_url(region, url):
             break
     else:
         # Name the refused address, without any query string: on December 6, 2026 the log did not say where it pointed.
-        raise ValueError(f'PBF redirect outside fixed same-state public extract: {url.partition("?")[0][:200]}')
+        address, mark, query = url.partition('?')
+        if mark:
+            # On December 27, 2026 one request was sent to Virginia's own file with a query string.
+            validate_resolved_url(region, address)  # Any other address is refused as before.
+            raise QueryRedirect(f'PBF redirect added a query string to {address} (parameters: {query_names(query)})')
+        raise ValueError(f'PBF redirect outside fixed same-state public extract: {address[:200]}')
     try:
         day = dt.datetime.strptime(match[1], '%y%m%d').date()
     except ValueError as exc:
