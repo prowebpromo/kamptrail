@@ -1,0 +1,12 @@
+name: Diagnostic, one Geofabrik request
+on:
+  push:
+    branches: [diag/geofabrik-one-request]
+permissions: {}
+jobs:
+  head:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - run: |
+          curl -sS -I --max-redirs 0 -m 60 -A 'KampTrail-services/2.14 (+https://www.openstreetmap.org/copyright)' https://download.geofabrik.de/north-america/us/virginia-latest.osm.pbf | sed -E 's/^(set-cookie: [^=]+=).*/\1[hidden]/I'
