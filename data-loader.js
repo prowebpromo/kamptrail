@@ -839,7 +839,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.70.0',
+    version:'2.71.0',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
@@ -942,6 +942,17 @@
       return feature?{kind:'active',feature}:{kind:'missing'};
     },
     getHistoricalById:id=>historyIds.get(String(id)),
+    // 2.71.0: the current listing reviewed as the same place as a retired one, or null. A failure or a listing that has
+    // itself retired gives null, so the notice simply shows no link. Nothing saved is read or changed here.
+    async currentReplacement(oldId){
+      const generation=catalogueGeneration;
+      try{
+        const data=window.KampTrailListingHistory.validateReplacements(await fetchJSON('data/campsites/replacements.json'));
+        const row=data.replacements.find(item=>item.old_id===String(oldId));if(!row)return null;
+        const result=await api.resolveListing(row.new_id);
+        return generation===catalogueGeneration&&result.kind==='active'?result.feature:null;
+      }catch{return null;}
+    },
     async retryHistory(){catalogueGeneration++;searchLoad?.replace();searchLoad=null;resolvedRedirects.clear();history=null;historyTask=null;indexTask=null;historyDigest=null;historyIds=new Map();state.historyMismatch=false;state.index=null;state.searchIndexPromise=null;Object.assign(check,{states:null,statesTask:null,meta:null,index:null});announceCheck(true,true);identity=null;identityTask=null;stateInputs.clear();mergedRaw.clear();agencyRaw.clear();agencyFailed.clear();state.agencyStates=new Set();state.agencyIndex='pending';delete state.agencyIndexError;state.agencyRetry=null;state.loading.clear();state.loadedStates.clear();state.failed.clear();state.allCampsites=[];updateMarkers();await ensureAdmission();await loadAgencyIndex();state.historyStatus='ready';ensureIdentity(true);await onView();notify();return api.getLoadStatus();},
     getIdentityStatus:()=>({hosts:identity?'published':'fallback',shown:shownIds.size}),
     getDestinationStatus:()=>({ledger:DataQuality.destinationGeneration()?'loaded':'pending',generation:DataQuality.destinationGeneration()}),

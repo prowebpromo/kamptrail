@@ -100,3 +100,23 @@ test('a saved place outside the 50 states opens with the reason, and the saved s
  await expect(popup).toContainText('This place is outside the 50 U.S. states, the area KampTrail covers.');await expect(popup).not.toContainText('no longer in the current catalogue');
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('kt_trip')))).toEqual([saved]);
 });
+
+const link={version:1,replacements:[{old_id:'osm:node:99',new_id:'ridb:123',verified_by:'A reviewer',verified_at:'2026-12-27',source_note:'Same edit'}]};
+for(const width of [390,1280])test(`a reviewed replacement is offered as a link and the saved stop is untouched at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:844});await fixture(page);await page.route('**/data/campsites/replacements.json',r=>r.fulfill({json:link}));
+ await page.goto('/?source=pwa#site=old-saved-id');const popup=page.locator('.kt-historical-listing');
+ const button=popup.getByRole('button',{name:'This place now has a current listing',exact:true});await expect(button).toBeVisible();
+ await expect(popup).toContainText('Listed now as: Current Campground');await expect(popup).toContainText('Your saved stop, notes and dates stay on this older record.');
+ const AxeBuilder=require('@axe-core/playwright').default;expect((await new AxeBuilder({page}).include('.kt-current-listing').analyze()).violations).toEqual([]);
+ await page.screenshot({path:test.info().outputPath(`replacement-${width}.png`)});
+ await button.click();await expect(page.locator('.leaflet-popup-content [data-kt-action=trip][data-siteid="ridb:123"]')).toBeVisible();await expect(popup).toHaveCount(0);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('kt_trip')))).toEqual([saved]);
+ expect(await page.evaluate(async()=>(await KampTrailData.resolveListing('old-saved-id')).kind)).toBe('historical');
+});
+for(const [why,reply] of [['the list is missing',r=>r.fulfill({status:404,body:''})],['the row is for another place',r=>r.fulfill({json:{...link,replacements:[{...link.replacements[0],old_id:'osm:node:1'}]}})],['the list has a loop',r=>r.fulfill({json:{...link,replacements:[...link.replacements,{...link.replacements[0],old_id:'ridb:123',new_id:'osm:node:99'}]}})],['the current listing is gone',r=>r.fulfill({json:{...link,replacements:[{...link.replacements[0],new_id:'ridb:404'}]}})]])
+test(`no link is shown when ${why}`,async({page})=>{
+ await fixture(page);await page.route('**/data/campsites/replacements.json',reply);await page.goto('/?source=pwa#site=old-saved-id');
+ await expect(page.locator('.kt-historical-listing')).toContainText(record.name);
+ expect(await page.evaluate(()=>KampTrailData.currentReplacement('osm:node:99'))).toBeNull();
+ await expect(page.locator('.kt-current-listing')).toBeEmpty();
+});
