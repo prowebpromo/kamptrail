@@ -116,6 +116,24 @@ class ServicesRecoveryTests(unittest.TestCase):
                 with self.assertRaises(type(failure)):
                     staging.cli()
 
+    def test_a_query_string_on_the_right_file_is_deferred_and_never_followed(self):
+        import urllib.request
+        from services_regions import URLS
+        base = 'https://download.geofabrik.de/north-america/us/virginia/virginia-latest.osm.pbf'
+        def redirect(url):
+            return services.FixedRedirect('VA').redirect_request(urllib.request.Request(URLS['VA']), None, 307, '', {}, url)
+        self.assertEqual(redirect(base).full_url, base)
+        for query, named in (('?token=s3cret&t=1', 'parameters: t, token'), ('?s3cret', 'parameters: (unnamed)')):
+            with self.assertRaises(services.StartupTransportFailure) as caught:
+                redirect(base + query)
+            self.assertIn(named, str(caught.exception))
+            self.assertNotIn('s3cret', str(caught.exception))
+        # Anything but the requested file on the fixed host stays a permanent refusal, with or without a query.
+        for bad in (base.replace('virginia', 'utah'), base.replace('https:', 'http:'), base.replace('download.', 'other.')):
+            for url in (bad, bad + '?t=1', base + '?t=1#x'):
+                with self.assertRaises(ValueError):
+                    redirect(url)
+
     def test_importer_exit_75_produces_bound_retryable_receipt_and_retains_baseline(self):
         checkout = self.root / 'checkout'
         accepted = checkout / 'data/sources/services/UT.json'
