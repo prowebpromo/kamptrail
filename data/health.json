@@ -2,269 +2,269 @@
  "version": 1,
  "stale_after_days": 45,
  "run": {
-  "started": "2026-11-29T12:41:18.399Z",
+  "started": "2026-12-27T11:03:56.083Z",
   "counts": {
-   "fresh": 110,
-   "failed": 7
+   "fresh": 117,
+   "failed": 2
   }
  },
  "sources": {
   "ridb": {
    "scopes": {
     "AL": {
-     "last_attempt": "2026-11-29T12:41:20.245Z",
-     "last_success": "2026-11-29T12:41:20.245Z",
+     "last_attempt": "2026-12-27T11:03:57.186Z",
+     "last_success": "2026-12-27T11:03:57.186Z",
      "outcome": "fresh"
     },
     "AK": {
-     "last_attempt": "2026-11-29T12:42:17.751Z",
-     "last_success": "2026-11-29T12:42:17.751Z",
+     "last_attempt": "2026-12-27T11:04:12.950Z",
+     "last_success": "2026-12-27T11:04:12.950Z",
      "outcome": "fresh"
     },
     "AZ": {
-     "last_attempt": "2026-11-29T12:43:18.763Z",
-     "last_success": "2026-11-29T12:43:18.763Z",
+     "last_attempt": "2026-12-27T11:04:24.855Z",
+     "last_success": "2026-12-27T11:04:24.855Z",
      "outcome": "fresh"
     },
     "AR": {
-     "last_attempt": "2026-11-29T12:44:16.893Z",
-     "last_success": "2026-11-29T12:44:16.893Z",
+     "last_attempt": "2026-12-27T11:04:37.314Z",
+     "last_success": "2026-12-27T11:04:37.314Z",
      "outcome": "fresh"
     },
     "CA": {
-     "last_attempt": "2026-11-29T12:45:55.905Z",
-     "last_success": "2026-11-29T12:45:55.905Z",
+     "last_attempt": "2026-12-27T11:05:09.212Z",
+     "last_success": "2026-12-27T11:05:09.212Z",
      "outcome": "fresh"
     },
     "CO": {
-     "last_attempt": "2026-11-29T12:52:09.053Z",
-     "last_success": "2026-11-29T12:52:09.053Z",
+     "last_attempt": "2026-12-27T11:05:43.202Z",
+     "last_success": "2026-12-27T11:05:43.202Z",
      "outcome": "fresh"
     },
     "CT": {
-     "last_attempt": "2026-11-29T12:53:07.602Z",
-     "last_success": "2026-11-29T12:53:07.602Z",
+     "last_attempt": "2026-12-27T11:05:56.648Z",
+     "last_success": "2026-12-27T11:05:56.648Z",
      "outcome": "fresh"
     },
     "FL": {
-     "last_attempt": "2026-11-29T12:55:09.342Z",
-     "last_success": "2026-11-29T12:55:09.342Z",
+     "last_attempt": "2026-12-27T11:06:10.306Z",
+     "last_success": "2026-12-27T11:06:10.306Z",
      "outcome": "fresh"
     },
     "GA": {
-     "last_attempt": "2026-11-29T12:56:14.707Z",
-     "last_success": "2026-11-29T12:56:14.707Z",
+     "last_attempt": "2026-12-27T11:06:20.705Z",
+     "last_success": "2026-12-27T11:06:20.705Z",
      "outcome": "fresh"
     },
     "HI": {
-     "last_attempt": "2026-11-29T13:02:25.956Z",
-     "last_success": "2026-11-29T13:02:25.956Z",
+     "last_attempt": "2026-12-27T11:06:28.656Z",
+     "last_success": "2026-12-27T11:06:28.656Z",
      "outcome": "fresh"
     },
     "ID": {
-     "last_attempt": "2026-11-29T13:03:34.695Z",
-     "last_success": "2026-11-29T13:03:34.695Z",
+     "last_attempt": "2026-12-27T11:06:47.074Z",
+     "last_success": "2026-12-27T11:06:47.074Z",
      "outcome": "fresh"
     },
     "IL": {
-     "last_attempt": "2026-11-29T13:04:36.449Z",
-     "last_success": "2026-11-29T13:04:36.449Z",
+     "last_attempt": "2026-12-27T11:06:57.922Z",
+     "last_success": "2026-12-27T11:06:57.922Z",
      "outcome": "fresh"
     },
     "IN": {
-     "last_attempt": "2026-11-29T13:05:33.993Z",
-     "last_success": "2026-11-29T13:05:33.993Z",
+     "last_attempt": "2026-12-27T11:07:05.959Z",
+     "last_success": "2026-12-27T11:07:05.959Z",
      "outcome": "fresh"
     },
     "IA": {
-     "last_attempt": "2026-11-29T13:10:13.335Z",
-     "last_success": "2026-11-29T13:10:13.335Z",
+     "last_attempt": "2026-12-27T11:07:13.527Z",
+     "last_success": "2026-12-27T11:07:13.527Z",
      "outcome": "fresh"
     },
     "KS": {
-     "last_attempt": "2026-11-29T13:14:03.233Z",
-     "last_success": "2026-11-29T13:14:03.233Z",
+     "last_attempt": "2026-12-27T11:07:23.865Z",
+     "last_success": "2026-12-27T11:07:23.865Z",
      "outcome": "fresh"
     },
     "KY": {
-     "last_attempt": "2026-11-29T13:17:57.918Z",
-     "last_success": "2026-11-29T13:17:57.918Z",
+     "last_attempt": "2026-12-27T11:07:35.060Z",
+     "last_success": "2026-12-27T11:07:35.060Z",
      "outcome": "fresh"
     },
     "LA": {
-     "last_attempt": "2026-11-29T13:18:38.606Z",
-     "last_success": "2026-11-29T13:18:38.606Z",
+     "last_attempt": "2026-12-27T11:07:43.071Z",
+     "last_success": "2026-12-27T11:07:43.071Z",
      "outcome": "fresh"
     },
     "ME": {
-     "last_attempt": "2026-11-29T13:19:36.331Z",
-     "last_success": "2026-11-29T13:19:36.331Z",
+     "last_attempt": "2026-12-27T11:07:50.322Z",
+     "last_success": "2026-12-27T11:07:50.322Z",
      "outcome": "fresh"
     },
     "MD": {
-     "last_attempt": "2026-11-29T13:20:36.652Z",
-     "last_success": "2026-11-29T13:20:36.652Z",
+     "last_attempt": "2026-12-27T11:07:57.996Z",
+     "last_success": "2026-12-27T11:07:57.996Z",
      "outcome": "fresh"
     },
     "MA": {
-     "last_attempt": "2026-11-29T13:21:37.492Z",
-     "last_success": "2026-11-29T13:21:37.492Z",
+     "last_attempt": "2026-12-27T11:08:05.681Z",
+     "last_success": "2026-12-27T11:08:05.681Z",
      "outcome": "fresh"
     },
     "MI": {
-     "last_attempt": "2026-11-29T13:22:32.358Z",
-     "last_success": "2026-11-29T13:22:32.358Z",
+     "last_attempt": "2026-12-27T11:08:15.192Z",
+     "last_success": "2026-12-27T11:08:15.192Z",
      "outcome": "fresh"
     },
     "MN": {
-     "last_attempt": "2026-11-29T13:23:43.739Z",
-     "last_success": "2026-11-29T13:23:43.739Z",
+     "last_attempt": "2026-12-27T11:08:29.029Z",
+     "last_success": "2026-12-27T11:08:29.029Z",
      "outcome": "fresh"
     },
     "MS": {
-     "last_attempt": "2026-11-29T13:24:45.951Z",
-     "last_success": "2026-11-29T13:24:45.951Z",
+     "last_attempt": "2026-12-27T11:08:51.445Z",
+     "last_success": "2026-12-27T11:08:51.445Z",
      "outcome": "fresh"
     },
     "MO": {
-     "last_attempt": "2026-11-29T13:30:02.685Z",
-     "last_success": "2026-11-29T13:30:02.685Z",
+     "last_attempt": "2026-12-27T11:09:00.438Z",
+     "last_success": "2026-12-27T11:09:00.438Z",
      "outcome": "fresh"
     },
     "MT": {
-     "last_attempt": "2026-11-29T13:34:58.622Z",
-     "last_success": "2026-11-29T13:34:58.622Z",
+     "last_attempt": "2026-12-27T11:09:19.235Z",
+     "last_success": "2026-12-27T11:09:19.235Z",
      "outcome": "fresh"
     },
     "NE": {
-     "last_attempt": "2026-11-29T13:40:08.732Z",
-     "last_success": "2026-11-29T13:40:08.732Z",
+     "last_attempt": "2026-12-27T11:09:29.867Z",
+     "last_success": "2026-12-27T11:09:29.867Z",
      "outcome": "fresh"
     },
     "NV": {
-     "last_attempt": "2026-11-29T13:40:46.593Z",
-     "last_success": "2026-11-29T13:40:46.593Z",
+     "last_attempt": "2026-12-27T11:09:37.253Z",
+     "last_success": "2026-12-27T11:09:37.253Z",
      "outcome": "fresh"
     },
     "NH": {
-     "last_attempt": "2026-11-29T13:45:26.947Z",
-     "last_success": "2026-11-29T13:45:26.947Z",
+     "last_attempt": "2026-12-27T11:09:46.232Z",
+     "last_success": "2026-12-27T11:09:46.232Z",
      "outcome": "fresh"
     },
     "NJ": {
-     "last_attempt": "2026-11-29T13:46:11.923Z",
-     "last_success": "2026-11-29T13:46:11.923Z",
+     "last_attempt": "2026-12-27T11:09:55.319Z",
+     "last_success": "2026-12-27T11:09:55.319Z",
      "outcome": "fresh"
     },
     "NM": {
-     "last_attempt": "2026-11-29T13:51:29.630Z",
-     "last_success": "2026-11-29T13:51:29.630Z",
+     "last_attempt": "2026-12-27T11:10:04.724Z",
+     "last_success": "2026-12-27T11:10:04.724Z",
      "outcome": "fresh"
     },
     "NY": {
-     "last_attempt": "2026-11-29T13:52:28.445Z",
-     "last_success": "2026-11-29T13:52:28.445Z",
+     "last_attempt": "2026-12-27T11:10:15.131Z",
+     "last_success": "2026-12-27T11:10:15.131Z",
      "outcome": "fresh"
     },
     "NC": {
-     "last_attempt": "2026-11-29T13:54:00.861Z",
-     "last_success": "2026-11-29T13:54:00.861Z",
+     "last_attempt": "2026-12-27T11:10:30.964Z",
+     "last_success": "2026-12-27T11:10:30.964Z",
      "outcome": "fresh"
     },
     "ND": {
-     "last_attempt": "2026-11-29T13:54:54.381Z",
-     "last_success": "2026-11-29T13:54:54.381Z",
+     "last_attempt": "2026-12-27T11:10:40.642Z",
+     "last_success": "2026-12-27T11:10:40.642Z",
      "outcome": "fresh"
     },
     "OH": {
-     "last_attempt": "2026-11-29T13:55:57.820Z",
-     "last_success": "2026-11-29T13:55:57.820Z",
+     "last_attempt": "2026-12-27T11:10:50.947Z",
+     "last_success": "2026-12-27T11:10:50.947Z",
      "outcome": "fresh"
     },
     "OK": {
-     "last_attempt": "2026-11-29T13:57:43.350Z",
-     "last_success": "2026-11-29T13:57:43.350Z",
+     "last_attempt": "2026-12-27T11:11:02.054Z",
+     "last_success": "2026-12-27T11:11:02.054Z",
      "outcome": "fresh"
     },
     "OR": {
-     "last_attempt": "2026-11-29T13:59:02.284Z",
-     "last_success": "2026-11-29T13:59:02.284Z",
+     "last_attempt": "2026-12-27T11:11:22.105Z",
+     "last_success": "2026-12-27T11:11:22.105Z",
      "outcome": "fresh"
     },
     "PA": {
-     "last_attempt": "2026-11-29T14:04:34.589Z",
-     "last_success": "2026-11-29T14:04:34.589Z",
+     "last_attempt": "2026-12-27T11:11:34.701Z",
+     "last_success": "2026-12-27T11:11:34.701Z",
      "outcome": "fresh"
     },
     "SC": {
-     "last_attempt": "2026-11-29T14:06:21.734Z",
-     "last_success": "2026-11-29T14:06:21.734Z",
+     "last_attempt": "2026-12-27T11:11:49.219Z",
+     "last_success": "2026-12-27T11:11:49.219Z",
      "outcome": "fresh"
     },
     "SD": {
-     "last_attempt": "2026-11-29T14:07:29.746Z",
-     "last_success": "2026-11-29T14:07:29.746Z",
+     "last_attempt": "2026-12-27T11:11:56.552Z",
+     "last_success": "2026-12-27T11:11:56.552Z",
      "outcome": "fresh"
     },
     "TN": {
-     "last_attempt": "2026-11-29T14:12:45.991Z",
-     "last_success": "2026-11-29T14:12:45.991Z",
+     "last_attempt": "2026-12-27T11:12:06.668Z",
+     "last_success": "2026-12-27T11:12:06.668Z",
      "outcome": "fresh"
     },
     "TX": {
-     "last_attempt": "2026-11-29T14:19:21.169Z",
-     "last_success": "2026-11-29T14:19:21.169Z",
+     "last_attempt": "2026-12-27T11:12:19.992Z",
+     "last_success": "2026-12-27T11:12:19.992Z",
      "outcome": "fresh"
     },
     "UT": {
-     "last_attempt": "2026-11-29T14:20:53.036Z",
-     "last_success": "2026-11-29T14:20:53.036Z",
+     "last_attempt": "2026-12-27T11:12:48.967Z",
+     "last_success": "2026-12-27T11:12:48.967Z",
      "outcome": "fresh"
     },
     "VT": {
-     "last_attempt": "2026-11-29T14:22:12.451Z",
-     "last_success": "2026-11-29T14:22:12.451Z",
+     "last_attempt": "2026-12-27T11:13:01.168Z",
+     "last_success": "2026-12-27T11:13:01.168Z",
      "outcome": "fresh"
     },
     "VA": {
-     "last_attempt": "2026-11-29T14:23:17.458Z",
-     "last_success": "2026-11-29T14:23:17.458Z",
+     "last_attempt": "2026-12-27T11:13:11.196Z",
+     "last_success": "2026-12-27T11:13:11.196Z",
      "outcome": "fresh"
     },
     "WA": {
-     "last_attempt": "2026-11-29T14:24:42.179Z",
-     "last_success": "2026-11-29T14:24:42.179Z",
+     "last_attempt": "2026-12-27T11:13:25.907Z",
+     "last_success": "2026-12-27T11:13:25.907Z",
      "outcome": "fresh"
     },
     "WV": {
-     "last_attempt": "2026-11-29T14:25:51.567Z",
-     "last_success": "2026-11-29T14:25:51.567Z",
+     "last_attempt": "2026-12-27T11:13:41.564Z",
+     "last_success": "2026-12-27T11:13:41.564Z",
      "outcome": "fresh"
     },
     "WI": {
-     "last_attempt": "2026-11-29T14:26:40.424Z",
-     "last_success": "2026-11-29T14:26:40.424Z",
+     "last_attempt": "2026-12-27T11:13:49.869Z",
+     "last_success": "2026-12-27T11:13:49.869Z",
      "outcome": "fresh"
     },
     "WY": {
-     "last_attempt": "2026-11-29T14:27:59.806Z",
-     "last_success": "2026-11-29T14:27:59.806Z",
+     "last_attempt": "2026-12-27T11:14:06.024Z",
+     "last_success": "2026-12-27T11:14:06.024Z",
      "outcome": "fresh"
     },
     "DE": {
-     "last_attempt": "2026-11-29T12:54:11.473Z",
+     "last_attempt": "2026-12-27T11:06:03.318Z",
      "last_success": "2026-11-22T10:51:01.052Z",
      "outcome": "failed"
     },
     "RI": {
-     "last_attempt": "2026-11-29T14:05:32.155Z",
+     "last_attempt": "2026-12-27T11:11:42.236Z",
      "last_success": "2026-11-22T11:45:59.442Z",
      "outcome": "failed"
     }
    },
    "label": "Recreation.gov campgrounds",
    "oldest_success": "2026-11-22T10:51:01.052Z",
-   "newest_success": "2026-11-29T14:27:59.806Z",
+   "newest_success": "2026-12-27T11:14:06.024Z",
    "never_succeeded": 0,
    "last_outcomes": {
     "fresh": 48,
@@ -274,276 +274,275 @@
   "osm": {
    "scopes": {
     "AL": {
-     "last_attempt": "2026-11-29T12:41:58.846Z",
-     "last_success": "2026-11-29T12:41:58.846Z",
+     "last_attempt": "2026-12-27T11:03:58.525Z",
+     "last_success": "2026-12-27T11:03:58.525Z",
      "outcome": "fresh"
     },
     "AK": {
-     "last_attempt": "2026-11-29T12:43:05.817Z",
-     "last_success": "2026-11-29T12:43:05.817Z",
+     "last_attempt": "2026-12-27T11:04:14.153Z",
+     "last_success": "2026-12-27T11:04:14.153Z",
      "outcome": "fresh"
     },
     "AZ": {
-     "last_attempt": "2026-11-29T12:44:03.603Z",
-     "last_success": "2026-11-29T12:44:03.603Z",
+     "last_attempt": "2026-12-27T11:04:26.113Z",
+     "last_success": "2026-12-27T11:04:26.113Z",
      "outcome": "fresh"
     },
     "AR": {
-     "last_attempt": "2026-11-29T12:45:14.654Z",
-     "last_success": "2026-11-29T12:45:14.654Z",
+     "last_attempt": "2026-12-27T11:04:39.802Z",
+     "last_success": "2026-12-27T11:04:39.802Z",
      "outcome": "fresh"
     },
     "CA": {
-     "last_attempt": "2026-11-29T12:51:33.957Z",
-     "last_success": "2026-11-29T12:51:33.957Z",
+     "last_attempt": "2026-12-27T11:05:10.641Z",
+     "last_success": "2026-12-27T11:05:10.641Z",
      "outcome": "fresh"
     },
     "CO": {
-     "last_attempt": "2026-11-29T12:52:56.144Z",
-     "last_success": "2026-11-29T12:52:56.144Z",
+     "last_attempt": "2026-12-27T11:05:44.655Z",
+     "last_success": "2026-12-27T11:05:44.655Z",
      "outcome": "fresh"
     },
     "CT": {
-     "last_attempt": "2026-11-29T12:54:04.968Z",
-     "last_success": "2026-11-29T12:54:04.968Z",
+     "last_attempt": "2026-12-27T11:05:57.496Z",
+     "last_success": "2026-12-27T11:05:57.496Z",
      "outcome": "fresh"
     },
     "DE": {
-     "last_attempt": "2026-11-29T12:55:02.358Z",
-     "last_success": "2026-11-29T12:55:02.358Z",
+     "last_attempt": "2026-12-27T11:06:04.018Z",
+     "last_success": "2026-12-27T11:06:04.018Z",
      "outcome": "fresh"
     },
     "FL": {
-     "last_attempt": "2026-11-29T12:56:04.056Z",
-     "last_success": "2026-11-29T12:56:04.056Z",
+     "last_attempt": "2026-12-27T11:06:11.584Z",
+     "last_success": "2026-12-27T11:06:11.584Z",
      "outcome": "fresh"
     },
     "GA": {
-     "last_attempt": "2026-11-29T13:02:18.500Z",
-     "last_success": "2026-11-29T13:02:18.500Z",
+     "last_attempt": "2026-12-27T11:06:21.647Z",
+     "last_success": "2026-12-27T11:06:21.647Z",
      "outcome": "fresh"
     },
     "HI": {
-     "last_attempt": "2026-11-29T13:03:08.353Z",
-     "last_success": "2026-11-29T13:03:08.353Z",
+     "last_attempt": "2026-12-27T11:06:29.319Z",
+     "last_success": "2026-12-27T11:06:29.319Z",
      "outcome": "fresh"
     },
     "ID": {
-     "last_attempt": "2026-11-29T13:04:26.910Z",
-     "last_success": "2026-11-29T13:04:26.910Z",
+     "last_attempt": "2026-12-27T11:06:48.322Z",
+     "last_success": "2026-12-27T11:06:48.322Z",
      "outcome": "fresh"
     },
     "IL": {
-     "last_attempt": "2026-11-29T13:05:26.670Z",
-     "last_success": "2026-11-29T13:05:26.670Z",
+     "last_attempt": "2026-12-27T11:06:59.049Z",
+     "last_success": "2026-12-27T11:06:59.049Z",
      "outcome": "fresh"
     },
     "IN": {
-     "last_attempt": "2026-11-29T13:10:05.886Z",
-     "last_success": "2026-11-22T10:57:06.078Z",
-     "outcome": "failed"
+     "last_attempt": "2026-12-27T11:07:06.950Z",
+     "last_success": "2026-12-27T11:07:06.950Z",
+     "outcome": "fresh"
     },
     "IA": {
-     "last_attempt": "2026-11-29T13:13:53.229Z",
-     "last_success": "2026-11-22T10:58:09.363Z",
-     "outcome": "failed"
+     "last_attempt": "2026-12-27T11:07:15.428Z",
+     "last_success": "2026-12-27T11:07:15.428Z",
+     "outcome": "fresh"
     },
     "KS": {
-     "last_attempt": "2026-11-29T13:17:47.848Z",
-     "last_success": "2026-11-22T10:59:14.135Z",
-     "outcome": "failed"
+     "last_attempt": "2026-12-27T11:07:26.769Z",
+     "last_success": "2026-12-27T11:07:26.769Z",
+     "outcome": "fresh"
     },
     "KY": {
-     "last_attempt": "2026-11-29T13:18:31.384Z",
-     "last_success": "2026-11-29T13:18:31.384Z",
+     "last_attempt": "2026-12-27T11:07:36.154Z",
+     "last_success": "2026-12-27T11:07:36.154Z",
      "outcome": "fresh"
     },
     "LA": {
-     "last_attempt": "2026-11-29T13:19:29.167Z",
-     "last_success": "2026-11-29T13:19:29.167Z",
+     "last_attempt": "2026-12-27T11:07:43.984Z",
+     "last_success": "2026-12-27T11:07:43.984Z",
      "outcome": "fresh"
     },
     "ME": {
-     "last_attempt": "2026-11-29T13:20:29.018Z",
-     "last_success": "2026-11-29T13:20:29.018Z",
+     "last_attempt": "2026-12-27T11:07:51.352Z",
+     "last_success": "2026-12-27T11:07:51.352Z",
      "outcome": "fresh"
     },
     "MD": {
-     "last_attempt": "2026-11-29T13:21:30.127Z",
-     "last_success": "2026-11-29T13:21:30.127Z",
+     "last_attempt": "2026-12-27T11:07:59.026Z",
+     "last_success": "2026-12-27T11:07:59.026Z",
      "outcome": "fresh"
     },
     "MA": {
-     "last_attempt": "2026-11-29T13:22:22.250Z",
-     "last_success": "2026-11-29T13:22:22.250Z",
+     "last_attempt": "2026-12-27T11:08:06.582Z",
+     "last_success": "2026-12-27T11:08:06.582Z",
      "outcome": "fresh"
     },
     "MI": {
-     "last_attempt": "2026-11-29T13:23:31.659Z",
-     "last_success": "2026-11-29T13:23:31.659Z",
+     "last_attempt": "2026-12-27T11:08:16.829Z",
+     "last_success": "2026-12-27T11:08:16.829Z",
      "outcome": "fresh"
     },
     "MN": {
-     "last_attempt": "2026-11-29T13:24:25.261Z",
-     "last_success": "2026-11-29T13:24:25.261Z",
+     "last_attempt": "2026-12-27T11:08:30.914Z",
+     "last_success": "2026-12-27T11:08:30.914Z",
      "outcome": "fresh"
     },
     "MS": {
-     "last_attempt": "2026-11-29T13:29:52.459Z",
-     "last_success": "2026-11-29T13:29:52.459Z",
+     "last_attempt": "2026-12-27T11:08:52.216Z",
+     "last_success": "2026-12-27T11:08:52.216Z",
      "outcome": "fresh"
     },
     "MO": {
-     "last_attempt": "2026-11-29T13:34:34.671Z",
-     "last_success": "2026-11-16T02:35:06.388Z",
-     "outcome": "failed"
+     "last_attempt": "2026-12-27T11:09:01.555Z",
+     "last_success": "2026-12-27T11:09:01.555Z",
+     "outcome": "fresh"
     },
     "MT": {
-     "last_attempt": "2026-11-29T13:40:00.742Z",
-     "last_success": "2026-11-29T13:40:00.742Z",
+     "last_attempt": "2026-12-27T11:09:22.519Z",
+     "last_success": "2026-12-27T11:09:22.519Z",
      "outcome": "fresh"
     },
     "NE": {
-     "last_attempt": "2026-11-29T13:40:39.296Z",
-     "last_success": "2026-11-29T13:40:39.296Z",
+     "last_attempt": "2026-12-27T11:09:30.712Z",
+     "last_success": "2026-12-27T11:09:30.712Z",
      "outcome": "fresh"
     },
     "NV": {
-     "last_attempt": "2026-11-29T13:45:18.909Z",
-     "last_success": "2026-11-22T11:17:27.501Z",
-     "outcome": "failed"
+     "last_attempt": "2026-12-27T11:09:38.506Z",
+     "last_success": "2026-12-27T11:09:38.506Z",
+     "outcome": "fresh"
     },
     "NH": {
-     "last_attempt": "2026-11-29T13:46:04.764Z",
-     "last_success": "2026-11-29T13:46:04.764Z",
+     "last_attempt": "2026-12-27T11:09:48.904Z",
+     "last_success": "2026-12-27T11:09:48.904Z",
      "outcome": "fresh"
     },
     "NJ": {
-     "last_attempt": "2026-11-29T13:51:19.706Z",
-     "last_success": "2026-11-29T13:51:19.706Z",
+     "last_attempt": "2026-12-27T11:09:56.196Z",
+     "last_success": "2026-12-27T11:09:56.196Z",
      "outcome": "fresh"
     },
     "NM": {
-     "last_attempt": "2026-11-29T13:52:20.729Z",
-     "last_success": "2026-11-29T13:52:20.729Z",
+     "last_attempt": "2026-12-27T11:10:08.091Z",
+     "last_success": "2026-12-27T11:10:08.091Z",
      "outcome": "fresh"
     },
     "NY": {
-     "last_attempt": "2026-11-29T13:53:41.728Z",
-     "last_success": "2026-11-29T13:53:41.728Z",
+     "last_attempt": "2026-12-27T11:10:16.736Z",
+     "last_success": "2026-12-27T11:10:16.736Z",
      "outcome": "fresh"
     },
     "NC": {
-     "last_attempt": "2026-11-29T13:54:44.929Z",
-     "last_success": "2026-11-29T13:54:44.929Z",
+     "last_attempt": "2026-12-27T11:10:32.244Z",
+     "last_success": "2026-12-27T11:10:32.244Z",
      "outcome": "fresh"
     },
     "ND": {
-     "last_attempt": "2026-11-29T13:55:50.414Z",
-     "last_success": "2026-11-29T13:55:50.414Z",
+     "last_attempt": "2026-12-27T11:10:44.511Z",
+     "last_success": "2026-12-27T11:10:44.511Z",
      "outcome": "fresh"
     },
     "OH": {
-     "last_attempt": "2026-11-29T13:57:30.711Z",
-     "last_success": "2026-11-29T13:57:30.711Z",
+     "last_attempt": "2026-12-27T11:10:52.067Z",
+     "last_success": "2026-12-27T11:10:52.067Z",
      "outcome": "fresh"
     },
     "OK": {
-     "last_attempt": "2026-11-29T13:58:36.162Z",
-     "last_success": "2026-11-29T13:58:36.162Z",
+     "last_attempt": "2026-12-27T11:11:03.108Z",
+     "last_success": "2026-12-27T11:11:03.108Z",
      "outcome": "fresh"
     },
     "OR": {
-     "last_attempt": "2026-11-29T14:04:23.386Z",
-     "last_success": "2026-11-29T14:04:23.386Z",
+     "last_attempt": "2026-12-27T11:11:23.714Z",
+     "last_success": "2026-12-27T11:11:23.714Z",
      "outcome": "fresh"
     },
     "PA": {
-     "last_attempt": "2026-11-29T14:05:25.171Z",
-     "last_success": "2026-11-29T14:05:25.171Z",
+     "last_attempt": "2026-12-27T11:11:35.788Z",
+     "last_success": "2026-12-27T11:11:35.788Z",
      "outcome": "fresh"
     },
     "RI": {
-     "last_attempt": "2026-11-29T14:06:14.649Z",
-     "last_success": "2026-11-29T14:06:14.649Z",
+     "last_attempt": "2026-12-27T11:11:42.923Z",
+     "last_success": "2026-12-27T11:11:42.923Z",
      "outcome": "fresh"
     },
     "SC": {
-     "last_attempt": "2026-11-29T14:07:22.516Z",
-     "last_success": "2026-11-29T14:07:22.516Z",
+     "last_attempt": "2026-12-27T11:11:50.109Z",
+     "last_success": "2026-12-27T11:11:50.109Z",
      "outcome": "fresh"
     },
     "SD": {
-     "last_attempt": "2026-11-29T14:12:35.990Z",
-     "last_success": "2026-11-29T14:12:35.990Z",
+     "last_attempt": "2026-12-27T11:11:58.401Z",
+     "last_success": "2026-12-27T11:11:58.401Z",
      "outcome": "fresh"
     },
     "TN": {
-     "last_attempt": "2026-11-29T14:19:05.552Z",
-     "last_success": "2026-11-29T14:19:05.552Z",
+     "last_attempt": "2026-12-27T11:12:07.930Z",
+     "last_success": "2026-12-27T11:12:07.930Z",
      "outcome": "fresh"
     },
     "TX": {
-     "last_attempt": "2026-11-29T14:20:17.482Z",
-     "last_success": "2026-11-29T14:20:17.482Z",
+     "last_attempt": "2026-12-27T11:12:21.689Z",
+     "last_success": "2026-12-27T11:12:21.689Z",
      "outcome": "fresh"
     },
     "UT": {
-     "last_attempt": "2026-11-29T14:22:01.044Z",
-     "last_success": "2026-11-29T14:22:01.044Z",
+     "last_attempt": "2026-12-27T11:12:50.662Z",
+     "last_success": "2026-12-27T11:12:50.662Z",
      "outcome": "fresh"
     },
     "VT": {
-     "last_attempt": "2026-11-29T14:23:07.475Z",
-     "last_success": "2026-11-29T14:23:07.475Z",
+     "last_attempt": "2026-12-27T11:13:03.048Z",
+     "last_success": "2026-12-27T11:13:03.048Z",
      "outcome": "fresh"
     },
     "VA": {
-     "last_attempt": "2026-11-29T14:24:25.493Z",
-     "last_success": "2026-11-29T14:24:25.493Z",
+     "last_attempt": "2026-12-27T11:13:12.474Z",
+     "last_success": "2026-12-27T11:13:12.474Z",
      "outcome": "fresh"
     },
     "WA": {
-     "last_attempt": "2026-11-29T14:25:33.292Z",
-     "last_success": "2026-11-29T14:25:33.292Z",
+     "last_attempt": "2026-12-27T11:13:27.385Z",
+     "last_success": "2026-12-27T11:13:27.385Z",
      "outcome": "fresh"
     },
     "WV": {
-     "last_attempt": "2026-11-29T14:26:32.138Z",
-     "last_success": "2026-11-29T14:26:32.138Z",
+     "last_attempt": "2026-12-27T11:13:42.590Z",
+     "last_success": "2026-12-27T11:13:42.590Z",
      "outcome": "fresh"
     },
     "WI": {
-     "last_attempt": "2026-11-29T14:27:41.391Z",
-     "last_success": "2026-11-29T14:27:41.391Z",
+     "last_attempt": "2026-12-27T11:13:50.998Z",
+     "last_success": "2026-12-27T11:13:50.998Z",
      "outcome": "fresh"
     },
     "WY": {
-     "last_attempt": "2026-11-29T14:28:55.936Z",
-     "last_success": "2026-11-29T14:28:55.936Z",
+     "last_attempt": "2026-12-27T11:14:07.211Z",
+     "last_success": "2026-12-27T11:14:07.211Z",
      "outcome": "fresh"
     }
    },
    "label": "OpenStreetMap campsites",
-   "oldest_success": "2026-11-16T02:35:06.388Z",
-   "newest_success": "2026-11-29T14:28:55.936Z",
+   "oldest_success": "2026-12-27T11:03:58.525Z",
+   "newest_success": "2026-12-27T11:14:07.211Z",
    "never_succeeded": 0,
    "last_outcomes": {
-    "fresh": 45,
-    "failed": 5
+    "fresh": 50
    }
   },
   "usfs": {
    "scopes": {
     "US": {
-     "last_attempt": "2026-11-29T14:29:30.942Z",
-     "last_success": "2026-11-29T14:29:30.942Z",
+     "last_attempt": "2026-12-27T11:14:38.720Z",
+     "last_success": "2026-12-27T11:14:38.720Z",
      "outcome": "fresh"
     }
    },
    "label": "Forest Service recreation sites",
-   "oldest_success": "2026-11-29T14:29:30.942Z",
-   "newest_success": "2026-11-29T14:29:30.942Z",
+   "oldest_success": "2026-12-27T11:14:38.720Z",
+   "newest_success": "2026-12-27T11:14:38.720Z",
    "never_succeeded": 0,
    "last_outcomes": {
     "fresh": 1
@@ -552,14 +551,14 @@
   "blm": {
    "scopes": {
     "US": {
-     "last_attempt": "2026-11-29T14:29:33.996Z",
-     "last_success": "2026-11-29T14:29:33.996Z",
+     "last_attempt": "2026-12-27T11:14:41.437Z",
+     "last_success": "2026-12-27T11:14:41.437Z",
      "outcome": "fresh"
     }
    },
    "label": "BLM recreation sites",
-   "oldest_success": "2026-11-29T14:29:33.996Z",
-   "newest_success": "2026-11-29T14:29:33.996Z",
+   "oldest_success": "2026-12-27T11:14:41.437Z",
+   "newest_success": "2026-12-27T11:14:41.437Z",
    "never_succeeded": 0,
    "last_outcomes": {
     "fresh": 1
@@ -568,14 +567,14 @@
   "ridb_sites": {
    "scopes": {
     "US": {
-     "last_attempt": "2026-11-29T14:30:03.444Z",
-     "last_success": "2026-11-29T14:30:03.444Z",
+     "last_attempt": "2026-12-27T11:15:22.013Z",
+     "last_success": "2026-12-27T11:15:22.013Z",
      "outcome": "fresh"
     }
    },
    "label": "Recreation.gov site details",
-   "oldest_success": "2026-11-29T14:30:03.444Z",
-   "newest_success": "2026-11-29T14:30:03.444Z",
+   "oldest_success": "2026-12-27T11:15:22.013Z",
+   "newest_success": "2026-12-27T11:15:22.013Z",
    "never_succeeded": 0,
    "last_outcomes": {
     "fresh": 1
@@ -1015,74 +1014,74 @@
   "rest_areas": {
    "scopes": {
     "TX": {
-     "last_attempt": "2026-11-29T14:32:07.888Z",
-     "last_success": "2026-11-29T14:32:07.888Z",
+     "last_attempt": "2026-12-27T11:16:19.751Z",
+     "last_success": "2026-12-27T11:16:19.751Z",
      "outcome": "fresh"
     },
     "FL": {
-     "last_attempt": "2026-11-29T14:32:14.727Z",
-     "last_success": "2026-11-29T14:32:14.727Z",
+     "last_attempt": "2026-12-27T11:16:25.738Z",
+     "last_success": "2026-12-27T11:16:25.738Z",
      "outcome": "fresh"
     },
     "ID": {
-     "last_attempt": "2026-11-29T14:32:21.851Z",
-     "last_success": "2026-11-29T14:32:21.851Z",
+     "last_attempt": "2026-12-27T11:16:32.136Z",
+     "last_success": "2026-12-27T11:16:32.136Z",
      "outcome": "fresh"
     },
     "MT": {
-     "last_attempt": "2026-11-29T14:32:35.847Z",
-     "last_success": "2026-11-29T14:32:35.847Z",
+     "last_attempt": "2026-12-27T11:16:45.022Z",
+     "last_success": "2026-12-27T11:16:45.022Z",
      "outcome": "fresh"
     },
     "OH": {
-     "last_attempt": "2026-11-29T14:32:46.927Z",
-     "last_success": "2026-11-29T14:32:46.927Z",
+     "last_attempt": "2026-12-27T11:16:57.986Z",
+     "last_success": "2026-12-27T11:16:57.986Z",
      "outcome": "fresh"
     },
     "CA": {
-     "last_attempt": "2026-11-29T14:32:11.566Z",
-     "last_success": "2026-11-29T14:32:11.566Z",
+     "last_attempt": "2026-12-27T11:16:22.830Z",
+     "last_success": "2026-12-27T11:16:22.830Z",
      "outcome": "fresh"
     },
     "IA": {
-     "last_attempt": "2026-11-29T14:32:18.266Z",
-     "last_success": "2026-11-29T14:32:18.266Z",
+     "last_attempt": "2026-12-27T11:16:28.815Z",
+     "last_success": "2026-12-27T11:16:28.815Z",
      "outcome": "fresh"
     },
     "IN": {
-     "last_attempt": "2026-11-29T14:32:25.399Z",
-     "last_success": "2026-11-29T14:32:25.399Z",
+     "last_attempt": "2026-12-27T11:16:35.232Z",
+     "last_success": "2026-12-27T11:16:35.232Z",
      "outcome": "fresh"
     },
     "KS": {
-     "last_attempt": "2026-11-29T14:32:28.847Z",
-     "last_success": "2026-11-29T14:32:28.847Z",
+     "last_attempt": "2026-12-27T11:16:38.445Z",
+     "last_success": "2026-12-27T11:16:38.445Z",
      "outcome": "fresh"
     },
     "MI": {
-     "last_attempt": "2026-11-29T14:32:32.342Z",
-     "last_success": "2026-11-29T14:32:32.342Z",
+     "last_attempt": "2026-12-27T11:16:41.557Z",
+     "last_success": "2026-12-27T11:16:41.557Z",
      "outcome": "fresh"
     },
     "NV": {
-     "last_attempt": "2026-11-29T14:32:41.734Z",
-     "last_success": "2026-11-29T14:32:41.734Z",
+     "last_attempt": "2026-12-27T11:16:54.494Z",
+     "last_success": "2026-12-27T11:16:54.494Z",
      "outcome": "fresh"
     },
     "SD": {
-     "last_attempt": "2026-11-29T14:32:50.493Z",
-     "last_success": "2026-11-29T14:32:50.493Z",
+     "last_attempt": "2026-12-27T11:17:01.387Z",
+     "last_success": "2026-12-27T11:17:01.387Z",
      "outcome": "fresh"
     },
     "WA": {
-     "last_attempt": "2026-11-29T14:32:53.960Z",
-     "last_success": "2026-11-29T14:32:53.960Z",
+     "last_attempt": "2026-12-27T11:17:04.568Z",
+     "last_success": "2026-12-27T11:17:04.568Z",
      "outcome": "fresh"
     }
    },
    "label": "Official state rest-area locations",
-   "oldest_success": "2026-11-29T14:32:07.888Z",
-   "newest_success": "2026-11-29T14:32:53.960Z",
+   "oldest_success": "2026-12-27T11:16:19.751Z",
+   "newest_success": "2026-12-27T11:17:04.568Z",
    "never_succeeded": 0,
    "last_outcomes": {
     "fresh": 13
@@ -1091,14 +1090,14 @@
   "usfs_sites": {
    "scopes": {
     "US": {
-     "last_attempt": "2026-11-29T14:30:07.660Z",
-     "last_success": "2026-11-29T14:30:07.660Z",
+     "last_attempt": "2026-12-27T11:15:24.738Z",
+     "last_success": "2026-12-27T11:15:24.738Z",
      "outcome": "fresh"
     }
    },
    "label": "Forest Service site water and restroom statements",
-   "oldest_success": "2026-11-29T14:30:07.660Z",
-   "newest_success": "2026-11-29T14:30:07.660Z",
+   "oldest_success": "2026-12-27T11:15:24.738Z",
+   "newest_success": "2026-12-27T11:15:24.738Z",
    "never_succeeded": 0,
    "last_outcomes": {
     "fresh": 1
@@ -1107,37 +1106,37 @@
   "blm_sites": {
    "scopes": {
     "US": {
-     "last_attempt": null,
-     "last_success": "2026-12-15T00:00:00.000Z",
-     "outcome": "not_recorded"
+     "last_attempt": "2026-12-27T11:14:42.729Z",
+     "last_success": "2026-12-27T11:14:42.729Z",
+     "outcome": "fresh"
     }
    },
    "label": "BLM primitive campsites",
-   "oldest_success": "2026-12-15T00:00:00.000Z",
-   "newest_success": "2026-12-15T00:00:00.000Z",
+   "oldest_success": "2026-12-27T11:14:42.729Z",
+   "newest_success": "2026-12-27T11:14:42.729Z",
    "never_succeeded": 0,
    "last_outcomes": {
-    "not_recorded": 1
+    "fresh": 1
    }
   },
   "dump_reviews": {
    "scopes": {
     "US": {
-     "last_attempt": "2026-12-26T15:22:15.975Z",
-     "last_success": "2026-12-26T15:22:15.975Z",
+     "last_attempt": "2026-12-27T11:16:16.040Z",
+     "last_success": "2026-12-27T11:16:16.040Z",
      "outcome": "fresh"
     }
    },
    "label": "Reviewed dump stations (Boondock or Bust)",
-   "oldest_success": "2026-12-26T15:22:15.975Z",
-   "newest_success": "2026-12-26T15:22:15.975Z",
+   "oldest_success": "2026-12-27T11:16:16.040Z",
+   "newest_success": "2026-12-27T11:16:16.040Z",
    "never_succeeded": 0,
    "last_outcomes": {
     "fresh": 1
    }
   }
  },
- "generated": "2026-12-26T15:22:15.978Z",
+ "generated": "2026-12-27T11:17:04.569Z",
  "services_run": {
   "started": "2026-11-29T14:32:02.288Z",
   "counts": {

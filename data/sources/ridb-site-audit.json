@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generation": "46ac1c9ae8f9d06d",
+ "generation": "5452df7ead988469",
  "rows": [
   {
    "facility_id": "14545",
@@ -20479,15 +20479,6 @@
   },
   {
    "facility_id": "232465",
-   "campsite_id": "2594",
-   "name": "C029",
-   "type": "MANAGEMENT",
-   "role": "unknown",
-   "reason": "status Not Available",
-   "rv_equipment": true
-  },
-  {
-   "facility_id": "232465",
    "campsite_id": "2614",
    "name": "A003",
    "type": "MANAGEMENT",
@@ -20511,15 +20502,6 @@
    "type": "MANAGEMENT",
    "role": "nonvisitor",
    "reason": "status",
-   "rv_equipment": true
-  },
-  {
-   "facility_id": "232465",
-   "campsite_id": "2639",
-   "name": "A045",
-   "type": "MANAGEMENT",
-   "role": "unknown",
-   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -36248,8 +36230,8 @@
  ],
  "counts": {
   "nonvisitor": 2266,
-  "unknown": 1761,
-  "length_conflicts": 3807
+  "unknown": 1759,
+  "length_conflicts": 3825
  },
  "length_conflicts_file": "ridb-length-conflicts.csv"
 }
