@@ -41,7 +41,7 @@
   "Short name: only whole-word matches are listed. Type more of the campground name.": "Nombre corto: solo se muestran coincidencias de palabras completas. Escribe más del nombre del campamento.",
   "Check the state of this result before you open it.": "Comprueba el estado de este resultado antes de abrirlo.",
   "The state could not be confirmed. Check the result before you open it.": "No se pudo confirmar el estado. Comprueba el resultado antes de abrirlo.",
-  "State not confirmed for these results. They come from the state's download area, which reaches past its borders.": "Estado no confirmado para estos resultados. Proceden del área de descarga del estado, que se extiende más allá de sus límites.",
+  "State not confirmed for these results. The file that confirms each state could not be checked.": "Estado no confirmado para estos resultados. No se pudo comprobar el archivo que confirma cada estado.",
   "Trip date": "Fecha del viaje",
   "Today": "Hoy",
   "Calendar for {zone}. Check availability and road conditions before traveling.": "Calendario de {zone}. Comprueba la disponibilidad y el estado de las carreteras antes de viajar.",
