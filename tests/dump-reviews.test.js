@@ -117,3 +117,41 @@ test('state dump station pages show each review beside its station and never cal
   assert.doesNotMatch(pages.files.get('rv-dump-stations/ohio.html'),/id="reviews"/,'no claim of reviews where there are none');
   for(const [rel,page] of pages.files)if(rel.startsWith('rv-water-fill/'))assert.doesNotMatch(page,/id="reviews"|scope="col">Review/,rel);
 });
+
+// 2.68.1: an unreviewed pin next to a closed station points at that review and stays unreviewed.
+const north=m=>40.5+m/111195.08;
+const pins=[station(1,[-111.5,40.5],{name:'Closed one'}),station(2,[-111.5,north(30)]),station(3,[-111.5,north(99.6)]),station(4,[-111.5,north(101)]),station(5,[-111.5,north(-40)]),station(6,[-111.5,north(20)],{categories:['water'],tags:{amenity:'water_point'}}),station(7,[-111.5,north(60)])];
+const nearFeed=()=>feed(finder('osm_1',0,0,{status:'closed',closure_type:'seasonal',closure_effective_date:'2026-11-01'}),finder('osm_5',0,0,{access:'public'}),finder('osm_7',0,0,{status:'closed'}));
+test('the importer notes unreviewed dump pins within 100 m of a closed station, and nothing else',()=>{
+  const {records,beside,counts}=B.build(nearFeed(),pins);
+  assert.deepEqual(beside,{'osm:node:2':{id:'osm:node:1',meters:30},'osm:node:3':{id:'osm:node:7',meters:40},'osm:node:4':{id:'osm:node:7',meters:41}},'nearest closed station wins');
+  assert.ok(!('osm:node:5' in beside),'a pin with its own review keeps it');assert.ok(!('osm:node:6' in beside),'a water point is not a dump station');
+  assert.ok(!Object.hasOwn(records,'osm:node:2'),'the pin gets no review');assert.equal(counts.osm_id,3);
+  const one=B.build(feed(finder('osm_1',0,0,{status:'closed'})),pins).beside;assert.deepEqual(Object.keys(one),['osm:node:2','osm:node:3','osm:node:5','osm:node:7'],'101 m is out of range');
+  assert.deepEqual(B.build(feed(finder('osm_1',0,0)),pins).beside,{},'an open station leaves no note');
+});
+test('the schema refuses a note on a reviewed pin, to an open or missing station, too far, or with extra facts',()=>{
+  const {records,beside}=B.build(nearFeed(),pins),make=b=>()=>B.wrap({revision:1},records,'2026-12-26T00:00:00Z',b);
+  assert.ok(make(beside)());assert.ok(S.validateReviews({...make({})(),beside:undefined}),'a file from before 2.68.1 still loads');
+  for(const b of [{'osm:node:5':{id:'osm:node:1',meters:40}},{'osm:node:2':{id:'osm:node:5',meters:40}},{'osm:node:2':{id:'osm:node:99',meters:40}},{'osm:node:2':{id:'osm:node:1',meters:101}},{'osm:node:2':{id:'osm:node:1',meters:30,status:'closed'}},{'bad':{id:'osm:node:1',meters:30}},[]])assert.throws(make(b),/Invalid services review neighbor/);
+});
+test('the note says the pin is not reviewed, gives distance and date, and never classifies the pin',async()=>{
+  const {records,beside}=B.build(nearFeed(),pins),k=client(pins,B.wrap({revision:1},records,'2026-12-26T00:00:00Z',beside)).make(),r=await k.loadBounds(bounds),by=Object.fromEntries(r.items.map(i=>[i.osm_id,i]));
+  assert.equal(by[2].review,undefined);assert.equal(by[2].name,'','no borrowed name');assert.ok(!k.dumpClosed(by[2]));assert.deepEqual(by[2].tags,pins[1].tags);
+  assert.equal(k.reviewStatus(by[2]),'','no status of its own');assert.ok(k.matches(by[2],['dump'],false));
+  assert.match(k.describe(by[2],r.manifest),/^This pin is not reviewed\. Another dump station about 100 ft away was marked closed for the season\. Boondock or Bust review, 2026-12-26\. · /);
+  assert.match(k.describe(by[3],r.manifest),/about 130 ft away was marked not available\./);
+  assert.match(k.feature(by[2],r.manifest).properties.service_evidence,/^This pin is not reviewed/);
+  assert.deepEqual([1,2,3,4,5].map(n=>k.dumpRank(by[n])),[2,1,1,1,0]);assert.equal(by[6].beside,undefined);
+});
+test('nearby ranks a plain station, then a pin next to a closed one, then the closed one, and distance decides within a step',()=>{
+  const vm=require('node:vm'),context={console,URL,AbortController,setTimeout,clearTimeout,document:{addEventListener(){},createElement:()=>({}),querySelectorAll:()=>[]},addEventListener(){},KampTrailServices:S};context.window=context;vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(root,'data-loader.js'),'utf8'),context);
+  const near=context.KampTrailData.nearestServices,closed=reviews.records['osm:node:1'],at=(id,lng,extra={})=>({...station(id,[lng,40.5]),...extra});
+  const shut=at(1,-111.5,{review:closed}),twin=at(2,-111.5003,{beside:{id:'osm:node:1',meters:25,review:closed}}),farTwin=at(3,-111.4,{beside:{id:'osm:node:1',meters:25,review:closed}}),plain=at(4,-111.2),pick=list=>near(list,40.5,-111.5,['dump']).dump.item.osm_id;
+  for(const flip of [x=>x,x=>[...x].reverse()]){assert.equal(pick(flip([shut,twin,farTwin,plain])),'4');assert.equal(pick(flip([shut,farTwin,twin])),'2');assert.equal(pick(flip([shut,farTwin])),'3');assert.equal(pick(flip([shut])),'1');}
+});
+test('a state page row for a pin next to a closed one stays "Not reviewed" and names the other',()=>{
+  const index=JSON.parse(fs.readFileSync(path.join(root,'data/services/index.json'),'utf8')),ids=index.shards.flatMap(s=>JSON.parse(fs.readFileSync(path.join(root,'data/services',s.url),'utf8')).items).filter(i=>i.categories.includes('dump')&&i.states[0]==='WI').map(i=>i.id).slice(0,2);
+  const fixed=B.wrap({revision:1},{[ids[0]]:reviews.records['osm:node:1']},'2026-12-26T00:00:00Z',{[ids[1]]:{id:ids[0],meters:10}}),html=require('../scripts/build-service-pages.js').build({reviews:fixed}).files.get('rv-dump-stations/wisconsin.html');
+  assert.match(html,/<td>Not reviewed\. Another about 35 ft away: closed for the season, December 26, 2026<\/td>/);assert.match(html,/has reviewed 1 of these/,'the note does not count as a review');
+});
