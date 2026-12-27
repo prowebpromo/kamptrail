@@ -25,7 +25,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -58,7 +59,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -87,7 +89,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -121,65 +124,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8451562,
-          41.4249565
-        ]
-      },
-      "properties": {
-        "description": "Private, Open To Public With Fee",
-        "magic:CATEGORY": "General Recreation",
-        "name": "Mystic KOA Holiday",
-        "old_name": "Highland Orchards",
-        "operator": "Kampgrounds of America, Inc.",
-        "source": "openstreetmap",
-        "tourism": "camp_site",
-        "osm_id": 4968149921,
-        "osm_type": "node",
-        "id": "osm:node:4968149921",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4968149921",
-        "source_retrieved_at": "2026-12-27T11:11:42Z",
-        "source_ids": [
-          "osm:node:4968149921",
-          "osm:way:43440566"
         ],
-        "addr:housenumber": "118",
-        "addr:postcode": "06359",
-        "addr:state": "CT",
-        "addr:street": "Pendleton Hill Road",
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "member_evidence": [
-          {
-            "source_record_id": "osm:way:43440566",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:11:42Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/way/43440566"
-          }
-        ],
-        "description_source_record_id": "osm:way:43440566"
+        "state": "RI"
       }
     },
     {
@@ -212,34 +158,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8657262,
-          41.6058307
-        ]
-      },
-      "properties": {
-        "name": "Frog Hollow Horse Camp",
-        "tourism": "camp_site",
-        "osm_id": 5316305634,
-        "osm_type": "node",
-        "id": "osm:node:5316305634",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/5316305634",
-        "source_retrieved_at": "2026-12-27T11:11:42Z",
-        "source_ids": [
-          "osm:node:5316305634"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "RI"
       }
     },
     {
@@ -266,7 +186,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -293,7 +214,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -320,7 +242,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -346,7 +269,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -383,7 +307,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -411,7 +336,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -439,7 +365,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -467,7 +394,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -495,7 +423,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -523,7 +452,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -551,7 +481,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -579,7 +510,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -607,7 +539,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -635,7 +568,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -663,7 +597,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -691,7 +626,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -719,7 +655,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -747,7 +684,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -775,7 +713,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -803,7 +742,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -831,7 +771,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -859,7 +800,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -887,7 +829,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -915,7 +858,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -943,7 +887,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -971,7 +916,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -999,7 +945,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1027,7 +974,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1055,7 +1003,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1083,7 +1032,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1111,7 +1061,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1139,7 +1090,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1167,7 +1119,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1195,7 +1148,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1223,7 +1177,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1251,7 +1206,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1279,7 +1235,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1307,7 +1264,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1335,7 +1293,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1363,7 +1322,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1391,7 +1351,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1419,7 +1380,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1447,7 +1409,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1475,7 +1438,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1503,7 +1467,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1531,7 +1496,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1559,7 +1525,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1587,7 +1554,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1615,7 +1583,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1643,7 +1612,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1671,7 +1641,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1699,7 +1670,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1729,7 +1701,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1757,7 +1730,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1784,7 +1758,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1817,7 +1792,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1852,7 +1828,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -1879,238 +1856,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.886944,
-          41.5632692
-        ]
-      },
-      "properties": {
-        "addr:city": "Griswold",
-        "addr:housenumber": "75",
-        "addr:postcode": "06351",
-        "addr:state": "CT",
-        "addr:street": "Cook Hill Road",
-        "name": "Countryside RV Park",
-        "phone": "+1 860 376 0029",
-        "tourism": "camp_site",
-        "website": "https://www.countrysidervcamp.com",
-        "osm_id": 911886938,
-        "osm_type": "way",
-        "id": "osm:way:911886938",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/911886938",
-        "source_retrieved_at": "2026-12-27T11:11:42Z",
-        "source_ids": [
-          "osm:way:911886938"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.9007842,
-          41.5488881
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "addr:city": "Griswold",
-        "addr:housenumber": "262",
-        "addr:postcode": "06351",
-        "addr:state": "CT",
-        "addr:street": "Shetucket Turnpike",
-        "email": "BenW@westfordmgt.com",
-        "name": "Pachaug Marina and Campground",
-        "phone": "+1 860 207 4017",
-        "tourism": "camp_site",
-        "website": "http://www.pachaugmarina.net",
-        "osm_id": 912115985,
-        "osm_type": "way",
-        "id": "osm:way:912115985",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/912115985",
-        "source_retrieved_at": "2026-12-27T11:11:42Z",
-        "source_ids": [
-          "osm:way:912115985"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8079605,
-          41.6891211
-        ]
-      },
-      "properties": {
-        "leisure": "nature_reserve",
-        "name": "River's Edge Campground",
-        "tourism": "camp_site",
-        "osm_id": 952825549,
-        "osm_type": "way",
-        "id": "osm:way:952825549",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/952825549",
-        "source_retrieved_at": "2026-12-27T11:11:42Z",
-        "source_ids": [
-          "osm:way:952825549"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8142678,
-          41.8533126
-        ]
-      },
-      "properties": {
-        "addr:city": "Killingly",
-        "addr:housenumber": "1060",
-        "addr:postcode": "06243",
-        "addr:state": "CT",
-        "addr:street": "North Road",
-        "name": "Hide-Away-Cove Family Campground",
-        "phone": "+1 860 774 1128",
-        "tourism": "caravan_site",
-        "website": "https://hide-away-cove.squarespace.com",
-        "osm_id": 966070560,
-        "osm_type": "way",
-        "id": "osm:way:966070560",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/966070560",
-        "source_retrieved_at": "2026-12-27T11:11:42Z",
-        "source_ids": [
-          "osm:way:966070560"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8692427,
-          41.5930154
-        ]
-      },
-      "properties": {
-        "name": "Mount Misery Campground",
-        "tourism": "camp_site",
-        "osm_id": 1009528134,
-        "osm_type": "way",
-        "id": "osm:way:1009528134",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1009528134",
-        "source_retrieved_at": "2026-12-27T11:11:42Z",
-        "source_ids": [
-          "osm:way:1009528134"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8698614,
-          41.5089835
-        ]
-      },
-      "properties": {
-        "addr:city": "Griswold",
-        "addr:housenumber": "207",
-        "addr:postcode": "06451",
-        "addr:state": "CT",
-        "addr:street": "Coal Pit Hill Road",
-        "leisure": "nature_reserve",
-        "name": "Camp Wightman",
-        "operator": "American Baptist Churches of Connecticut",
-        "tourism": "camp_site",
-        "website": "https://www.campwightman.org",
-        "osm_id": 1025033388,
-        "osm_type": "way",
-        "id": "osm:way:1025033388",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1025033388",
-        "source_retrieved_at": "2026-12-27T11:11:42Z",
-        "source_ids": [
-          "osm:way:1025033388"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.7970535,
-          41.7451529
-        ]
-      },
-      "properties": {
-        "addr:city": "Sterling",
-        "addr:housenumber": "131",
-        "addr:postcode": "06377",
-        "addr:state": "CT",
-        "addr:street": "Calvin French Road",
-        "email": "sunridge1@hotmail.com",
-        "leisure": "nature_reserve",
-        "name": "Sun Ridge Resort",
-        "nudism": "yes",
-        "phone": "+1 860 779 1512",
-        "tourism": "camp_site",
-        "website": "https://sunridgeresortct.com",
-        "osm_id": 1095773777,
-        "osm_type": "way",
-        "id": "osm:way:1095773777",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1095773777",
-        "source_retrieved_at": "2026-12-27T11:11:42Z",
-        "source_ids": [
-          "osm:way:1095773777"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "RI"
       }
     },
     {
@@ -2138,7 +1885,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -2171,7 +1919,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -2197,7 +1946,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -2230,7 +1980,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -2258,77 +2009,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8121145,
-          41.9544076
-        ]
-      },
-      "properties": {
-        "ele": "138",
-        "gnis:feature_id": "210034",
-        "leisure": "nature_reserve",
-        "name": "Quaddick State Park",
-        "operator": "Connecticut Department of Energy and Environmental Protection",
-        "ownership": "state",
-        "park:type": "state_park",
-        "source": "openstreetmap",
-        "source_ref": "http://www.ct.gov/dep/cwp/view.asp?a=2698&q=322898&depNav_GID=1707",
-        "tourism": "camp_site",
-        "type": "multipolygon",
-        "wikidata": "Q14715099",
-        "wikipedia": "en:Quaddick State Park",
-        "osm_id": 13333940,
-        "osm_type": "relation",
-        "id": "osm:relation:13333940",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/13333940",
-        "source_retrieved_at": "2026-12-27T11:11:42Z",
-        "source_ids": [
-          "osm:relation:13333940"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -71.8490963,
-          41.4694618
-        ]
-      },
-      "properties": {
-        "dog": "no",
-        "leisure": "nature_reserve",
-        "magic:CATEGORY": "General Recreation",
-        "name": "Tefftweald at Birchenturn",
-        "operator": "Avalonia Land Conservancy",
-        "operator:type": "public",
-        "tourism": "camp_site",
-        "type": "multipolygon",
-        "osm_id": 16543222,
-        "osm_type": "relation",
-        "id": "osm:relation:16543222",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/16543222",
-        "source_retrieved_at": "2026-12-27T11:11:42Z",
-        "source_ids": [
-          "osm:relation:16543222"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "RI"
       }
     },
     {
@@ -2356,7 +2038,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     },
     {
@@ -2383,7 +2066,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "RI"
       }
     }
   ],

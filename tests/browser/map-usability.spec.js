@@ -762,11 +762,23 @@ const byKey=once(()=>Map.groupBy(placed(),s=>s.key));
 const shared=once(()=>choose('osm:node:4988753123',s=>s.state==='WY'&&s.states.includes('WY')&&stateByLines(s.lat,s.lng)==='WY'&&/^[a-z ]+ campground$/i.test(s.name)&&s.lng>-109.5&&s.lng<-105.5&&s.lat>42.5&&s.lat<44.6
   &&byKey().get(s.key).filter(o=>o.states.includes('WY')||o.state==='WY').length===1&&byKey().get(s.key).some(o=>o.state&&o.state!=='WY'),'a Wyoming campground with a shared name'));
 const sharedView=()=>({lat:Math.round(shared().lat*10)/10,lng:Math.round(shared().lng*10)/10,zoom:9});
-// A listing in Wyoming's file that stands in another state, with no listing of that name in Wyoming. One whose name is
-// used again in its own state is preferred, so the search has several matches to list.
-const acrossBorder=once(()=>choose('ridb:238999',s=>s.states.includes('WY')&&s.state&&s.state!=='WY'&&s.state===stateByLines(s.lat,s.lng)&&/^[a-z ]+ campground$/i.test(s.name)
-  &&placed().filter(o=>o.key.includes(s.key)&&(o.states.includes('WY')||o.state==='WY')).length===1&&byKey().get(s.key).length<=8&&placed().every(o=>o.state!==s.state||!o.key.includes(s.key)||o.name===s.name),'listed under Wyoming and placed in another state',
-  s=>byKey().get(s.key).filter(o=>o.state===s.state).length>1));
+// Serves the real state file with some listings placed in another state. Since 2.69.0 each record is filed once, in the
+// state it stands in, so the published data no longer has such listings to choose from. The app still has to answer from
+// the state file and not from the listing's own files, because a move that would hide a listing is held.
+async function placeIn(page,...moves){
+  const moved=new Set(moves.flatMap(([,ids])=>ids)),exceptions=Object.fromEntries(Object.entries(stateFile.exceptions).map(([code,list])=>[code,list.filter(id=>!moved.has(id))]));
+  for(const [state,ids] of moves)exceptions[state]=[...(exceptions[state]||[]),...ids];
+  await page.route('**/data/campsites/site-states.json',route=>route.fulfill({json:{...stateFile,exceptions}}));
+}
+// A campground in Wyoming's file, with no other listing of that name in Wyoming, and the state the test places it in. A
+// state that has the same name again is preferred, so the search has several matches to list.
+const acrossBorder=once(()=>{
+  const site=choose('osm:node:4988753123',s=>s.states.includes('WY')&&s.state==='WY'&&/^[a-z ]+ campground$/i.test(s.name)&&byKey().get(s.key).length<=8
+    &&placed().filter(o=>o.key.includes(s.key)&&(o.states.includes('WY')||o.state==='WY')).length===1
+    &&byKey().get(s.key).some(o=>o.state&&o.state!=='WY'&&placed().every(p=>p.state!==o.state||!p.key.includes(s.key)||p.name===s.name)),'a Wyoming campground whose name another state uses too');
+  const state=byKey().get(site.key).find(o=>o.state&&o.state!=='WY'&&placed().every(p=>p.state!==o.state||!p.key.includes(site.key)||p.name===site.name)).state;
+  return {...site,state};
+});
 // A listing far from Wyoming, found by the start of its name alone, in one state and nationwide.
 const longName=once(()=>choose('osm:way:1446277578',s=>{
   const start=s.key.split(' ').slice(0,-1).join(' ');
@@ -874,6 +886,7 @@ test('2.67.0: a state file that matches the name list but not the catalogue meta
   await unverifiedSearch(page);
 });
 test('2.67.0: a campground in Wyoming\'s file that sits in another state: a verified search finds it only under its own state',async({page})=>{
+  await placeIn(page,[acrossBorder().state,[acrossBorder().id]]);
   await ready(page,wyoming);
   const box=page.locator('#destination'),toast=page.locator('#toast'),popup=page.locator('.kt-site-popup');
   const record=acrossBorder();
@@ -1118,6 +1131,7 @@ async function searchBeforeMetadata(page,query){
   await expect.poll(()=>verified(page),{timeout:40000}).toBe(true);
 }
 test('2.67.0: a search sent before the catalogue metadata arrives ends without a listing in another state',async({page})=>{
+  await placeIn(page,[acrossBorder().state,[acrossBorder().id]]);
   await searchBeforeMetadata(page,acrossBorder().name+', WY');
   const results=page.locator('#search-results');
   await expect(results).toContainText('No match.');
@@ -1132,6 +1146,12 @@ test('2.67.0: a count sent before the catalogue metadata arrives is the count in
   for(const label of await labelsOf(page))expect(label).toContain(' · Campsite · CA, ');
 });
 test('2.67.0: matches on screen are found again when a mismatched catalogue is replaced by the right one',async({page})=>{
+  // Three campgrounds in California's file are placed in Nevada, so the count from California's file and the confirmed
+  // count differ: the page must show the first with a warning, and the second only after the state file is trusted.
+  const listed=placed().filter(s=>s.states.includes('CA')&&s.key.includes('campground')),away=listed.filter(s=>s.state==='CA').slice(0,3).map(s=>s.id);
+  const confirmed=inState('campground','CA').length-away.length;
+  expect(away).toHaveLength(3);expect(confirmed).toBeGreaterThan(8);expect(listed.length).not.toBe(confirmed);
+  await placeIn(page,['NV',away],[acrossBorder().state,[acrossBorder().id]]);
   const wrong=dataFile('campsites/index.json');wrong.source_sha256['data/campsites/AK_merged.geojson']='1'.repeat(64);
   await page.route(metadataURL,route=>route.fulfill({json:wrong}));
   await ready(page,wyoming);
@@ -1139,9 +1159,10 @@ test('2.67.0: matches on screen are found again when a mismatched catalogue is r
   const recover=async()=>{await page.unroute(metadataURL);await page.evaluate(async()=>{await KampTrailData.retryHistory();});};
   await box.fill('campground, ca');await box.press('Enter');
   await expect(hint).toContainText('State not confirmed for these results.',{timeout:40000});
-  await expect(hint).not.toContainText(' of '+inState('campground','CA').length+' campsite names.');
+  await expect(hint).toContainText('Showing 8 of '+listed.length+' campsite names.',{timeout:40000});
+  await expect(hint).not.toContainText(' of '+confirmed+' campsite names.');
   await recover();
-  await expect(hint).toContainText('Showing 8 of '+inState('campground','CA').length+' campsite names.',{timeout:40000});
+  await expect(hint).toContainText('Showing 8 of '+confirmed+' campsite names.',{timeout:40000});
   await expect(hint).not.toContainText('State not confirmed');
   // The same for a match that turns out to be in another state. It had keyboard focus, which goes back to the box.
   await page.route(metadataURL,route=>route.fulfill({json:wrong}));await page.evaluate(async()=>{await KampTrailData.retryHistory();});
@@ -1255,10 +1276,13 @@ test('2.67.0: with a state, a campsite opens by itself only by its whole name',a
 });
 for(const focused of [true,false])
 test('2.67.0: the count follows the national list when it arrives, '+(focused?'with':'without')+' a focused match',async({page})=>{
+  // Listings from Wyoming's file, loaded with the map, that count as Utah's.
+  const early=placed().filter(s=>s.states.includes('WY')&&s.state==='WY'&&s.key.includes('campground')).slice(0,6).map(s=>s.id);expect(early).toHaveLength(6);
+  await placeIn(page,['UT',early]);
   let release;const gate=new Promise(resolve=>{release=resolve;});
   await page.route(searchIndexURL,async route=>{await gate;await route.continue();});
   await ready(page,wyoming);
-  const box=page.locator('#destination'),hint=page.locator('#search-results .kt-search-hint'),total=inState('campground','UT').length;
+  const box=page.locator('#destination'),hint=page.locator('#search-results .kt-search-hint'),total=inState('campground','UT').length+early.length;
   expect(total).toBeGreaterThan(100);
   await box.fill('campground, ut');
   await expect(siteChoices(page).first()).toBeVisible({timeout:40000});
@@ -1270,11 +1294,16 @@ test('2.67.0: the count follows the national list when it arrives, '+(focused?'w
   else await expect(box).toBeFocused();
 });
 test('2.67.0: a focused match that still qualifies keeps focus while the national list fills in around it',async({page})=>{
+  // One listing from Wyoming's file, loaded with the map, that counts as Utah's, and a word of its name that one to four
+  // listings in Utah's own file have too. All of them fit in the list of five.
+  const named=(word,state)=>placed().filter(s=>s.state===state&&s.key.includes(word));
+  const [early,word]=placed().filter(s=>s.states.includes('WY')&&s.state==='WY').flatMap(s=>s.key.split(' ').filter(w=>/^[a-z]{6,}$/.test(w)).map(w=>[s,w])).find(([,w])=>named(w,'WY').length===1&&named(w,'UT').length>0&&named(w,'UT').length<5);
+  await placeIn(page,['UT',[early.id]]);
   let release;const gate=new Promise(resolve=>{release=resolve;});
   await page.route(searchIndexURL,async route=>{await gate;await route.continue();});
   await ready(page,wyoming);
   const box=page.locator('#destination');
-  await box.fill('bridger, ut');
+  await box.fill(word+', ut');
   await expect(siteChoices(page).first()).toBeVisible({timeout:40000});
   const before=await siteChoices(page).count(),name=(await labelsOf(page))[0].split(' · ')[0];
   await box.press('ArrowDown');await page.evaluate(()=>{window.__focused=document.activeElement;});

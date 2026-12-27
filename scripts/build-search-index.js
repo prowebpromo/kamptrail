@@ -225,6 +225,13 @@ function buildFromDirectory(directory, options = {}) {
 
 // Builds everything, then replaces the published files. A build that stops, for a declared merge that needs
 // review or for any other reason, replaces nothing: the last good catalogue stays as it was.
+let BOUNDS=null;
+function stateCounts(sites) {
+  const {loadBoundaries,stateOf}=require('./build-site-states.js');BOUNDS||=loadBoundaries();
+  const counts=new Map();
+  for(const site of sites){const state=stateOf(site,BOUNDS);if(state)counts.set(state,(counts.get(state)||0)+1);}
+  return counts;
+}
 function publish(directory, options = {}) {
   const historyPath=path.join(directory,'withdrawn.json');
   const history=fs.existsSync(historyPath)?History.validateHistory(JSON.parse(fs.readFileSync(historyPath,'utf8'))):{version:1,listings:[]};
@@ -243,8 +250,12 @@ function publish(directory, options = {}) {
     if (result.independent_agencies) metadata.independent_agencies=result.independent_agencies;
     else delete metadata.independent_agencies;
     if(Array.isArray(metadata.states)){
-      metadata.states=metadata.states.map(row=>({...row,count:result.sites.filter(site=>site.states.includes(row.state)).length}));
+      // Every listing counts once, in the state whose Census boundary holds its point, so the counts add up to the
+      // number of listings. A row's own states say which files to load, and a listing can need two (2.69.0).
+      const counts=stateCounts(result.sites);
+      metadata.states=metadata.states.map(row=>({...row,count:counts.get(row.state)||0}));
       metadata.total_sites=metadata.states.reduce((total,row)=>total+row.count,0);
+      if(metadata.total_sites!==result.sites.length)throw new Error(`State counts add up to ${metadata.total_sites} for ${result.sites.length} listings. Run scripts/assign-campsite-states.js first.`);
     }
     metadataText=JSON.stringify(metadata,null,2)+'\n';
   }

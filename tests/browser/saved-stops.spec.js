@@ -91,12 +91,12 @@ test('deployment smoke saves the named card after results reorder',async({page})
   await expect(page.locator('#kt-trip-list')).toHaveText('Camp [A].*');
 });
 
-test('deployment smoke distinguishes source listings from the deduplicated catalogue',async({page})=>{
-  await page.setContent('<p id="catalogue-summary">About 69,574 source listings across 50 states, before duplicates are merged.</p>');
+test('deployment smoke compares the data panel with the state counts',async({page})=>{
+  await page.setContent('<p id="catalogue-summary">69,574 campsite listings across 50 states in the current catalogue. Each is counted once.</p>');
   await page.evaluate(()=>{window.KampTrailData={getStateTotals:()=>({NY:40000,CA:29574})};});
   expect(await checkSourceListingCount(page)).toBe(69574);
-  await page.locator('#catalogue-summary').evaluate(el=>{el.textContent='About 33,286 source listings across 50 states.';});
-  await expect(checkSourceListingCount(page)).rejects.toThrow('Data panel source-listing count mismatch');
+  await page.locator('#catalogue-summary').evaluate(el=>{el.textContent='33,286 campsite listings across 50 states.';});
+  await expect(checkSourceListingCount(page)).rejects.toThrow('Data panel listing count mismatch');
 });
 
 test('deployment smoke does not accept unavailable source totals as a zero count',async({page})=>{

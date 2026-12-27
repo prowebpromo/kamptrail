@@ -154,6 +154,10 @@ jobs:
           done
           echo "Source refresh failures: $failures. Failed sources retained their saved data." >> "$GITHUB_STEP_SUMMARY"
           echo 'Merged snapshots rebuilt for the requested states. No merged output copied over raw sources.' >> "$GITHUB_STEP_SUMMARY"
+      - name: File each record once, in its own state
+        # Download boxes overlap neighbouring states, Canada and Mexico. Census boundaries decide the state.
+        # Any fault stops here with every file unchanged, before the index is built.
+        run: node scripts/assign-campsite-states.js
       - name: Rebuild index from all saved merged snapshots
         shell: bash
         run: |

@@ -258,48 +258,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -102.7952,
-          43.7101
-        ]
-      },
-      "properties": {
-        "id": "ridb:243185",
-        "schema_version": 3,
-        "name": "Buffalo Gap National Grassland",
-        "type": "other",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "NE",
-        "source": "recreation.gov",
-        "facility_id": "243185",
-        "description": "<p>This area is divided into two areas located in southern South Dakota.  One area is south and northeast of Hot Springs and the other is south and west of Wall.  There are few developed recreation sites, but plenty of space for all kinds of recreational opportunities.</p>",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/243185",
-        "source_retrieved_at": "2026-12-27T11:09:29Z",
-        "source_ids": [
-          "ridb:243185"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -96.859866,
           40.961017
         ]
@@ -741,7 +699,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -770,7 +729,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -822,7 +782,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/1277217608"
           }
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -849,7 +810,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -876,7 +838,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -906,7 +869,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -933,7 +897,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -960,7 +925,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1011,7 +977,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/2014592152"
           }
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1037,7 +1004,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1063,7 +1031,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1089,7 +1058,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1115,7 +1085,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1141,7 +1112,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1167,7 +1139,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1194,7 +1167,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1220,7 +1194,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1246,67 +1221,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.4669532,
-          42.5592745
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "name": "Stone State Park Campground",
-        "power_supply": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 2528749675,
-        "osm_type": "node",
-        "id": "osm:node:2528749675",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2528749675",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:2528749675"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.6790654,
-          40.6830058
-        ]
-      },
-      "properties": {
-        "name": "Waubonsie State Park Campground",
-        "note": "Horse Camp",
-        "tourism": "camp_site",
-        "osm_id": 2530171314,
-        "osm_type": "node",
-        "id": "osm:node:2530171314",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/2530171314",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:2530171314"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -1333,33 +1249,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.1553385,
-          42.8033923
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 3008091548,
-        "osm_type": "node",
-        "id": "osm:node:3008091548",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3008091548",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:3008091548"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -1385,7 +1276,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1411,7 +1303,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1437,7 +1330,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1463,7 +1357,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1490,7 +1385,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1517,7 +1413,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1544,7 +1441,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1576,7 +1474,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1608,7 +1507,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1635,33 +1535,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.1592817,
-          40.623302
-        ]
-      },
-      "properties": {
-        "source": "openstreetmap",
-        "tourism": "caravan_site",
-        "osm_id": 3780494785,
-        "osm_type": "node",
-        "id": "osm:node:3780494785",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/3780494785",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:3780494785"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -1688,7 +1563,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1715,7 +1591,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1741,7 +1618,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1767,7 +1645,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1793,7 +1672,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1819,7 +1699,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1855,7 +1736,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1882,7 +1764,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1913,7 +1796,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1939,7 +1823,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -1965,7 +1850,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2023,7 +1909,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/425679960"
           }
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2049,7 +1936,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2075,7 +1963,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2101,7 +1990,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2127,7 +2017,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2153,7 +2044,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2181,85 +2073,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.5923808,
-          41.0045305
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 4716446148,
-        "osm_type": "node",
-        "id": "osm:node:4716446148",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4716446148",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:4716446148"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.737556,
-          41.0450066
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 4716954331,
-        "osm_type": "node",
-        "id": "osm:node:4716954331",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4716954331",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:4716954331"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.4478267,
-          41.5006979
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 4737277683,
-        "osm_type": "node",
-        "id": "osm:node:4737277683",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/4737277683",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:4737277683"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -2285,7 +2100,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2317,7 +2133,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2343,7 +2160,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2377,7 +2195,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2411,7 +2230,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2437,7 +2257,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2463,7 +2284,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2513,7 +2335,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/5065371007"
           }
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2541,7 +2364,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2567,7 +2391,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2597,7 +2422,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2629,7 +2455,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2661,7 +2488,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2688,7 +2516,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2715,7 +2544,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2741,7 +2571,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2768,7 +2599,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2795,7 +2627,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2822,7 +2655,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2850,7 +2684,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2877,7 +2712,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2904,7 +2740,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2931,7 +2768,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2958,7 +2796,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -2985,7 +2824,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3012,7 +2852,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3039,7 +2880,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3066,7 +2908,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3093,7 +2936,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3120,7 +2964,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3147,7 +2992,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3177,7 +3023,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3213,7 +3060,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3251,7 +3099,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3278,7 +3127,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3305,7 +3155,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3332,7 +3183,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3359,7 +3211,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3394,7 +3247,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3421,7 +3275,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3448,7 +3303,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3475,7 +3331,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3502,7 +3359,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3529,7 +3387,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3556,7 +3415,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3583,7 +3443,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3610,7 +3471,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3638,7 +3500,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3664,59 +3527,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.6879059,
-          40.6733109
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 8571885370,
-        "osm_type": "node",
-        "id": "osm:node:8571885370",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/8571885370",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:8571885370"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.6892684,
-          40.6637704
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 8571885371,
-        "osm_type": "node",
-        "id": "osm:node:8571885371",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/8571885371",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:8571885371"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -3742,7 +3554,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3768,7 +3581,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3795,7 +3609,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3822,7 +3637,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3850,7 +3666,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3877,7 +3694,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3904,7 +3722,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3932,7 +3751,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3959,7 +3779,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -3985,7 +3806,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4017,7 +3839,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4043,33 +3866,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.8565748,
-          40.9946992
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 10003406792,
-        "osm_type": "node",
-        "id": "osm:node:10003406792",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10003406792",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:10003406792"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -4095,86 +3893,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.5000131,
-          42.991831
-        ]
-      },
-      "properties": {
-        "cabins": "no",
-        "capacity:caravans": "16",
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "internet_access": "no",
-        "name": "Eagle View Campground",
-        "operator": "Sioux County Conservation Board",
-        "power_supply": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 10612879170,
-        "osm_type": "node",
-        "id": "osm:node:10612879170",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10612879170",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:10612879170"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.4986312,
-          42.9963197
-        ]
-      },
-      "properties": {
-        "addr:housenumber": "84",
-        "addr:street": "W 10th Street",
-        "cabins": "no",
-        "capacity:caravans": "19",
-        "caravans": "yes",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "internet_access": "no",
-        "name": "Meadowlark Campground",
-        "operator": "Sioux County Conservation Board",
-        "power_supply": "yes",
-        "sanitary_dump_station": "yes",
-        "shower": "yes",
-        "tents": "yes",
-        "toilets": "yes",
-        "tourism": "camp_site",
-        "osm_id": 10612889157,
-        "osm_type": "node",
-        "id": "osm:node:10612889157",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/10612889157",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:10612889157"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -4222,7 +3942,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4251,7 +3972,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4278,7 +4000,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4304,7 +4027,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4330,7 +4054,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4356,7 +4081,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4382,7 +4108,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4408,7 +4135,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4434,7 +4162,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4460,7 +4189,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4486,7 +4216,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4512,7 +4243,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4538,7 +4270,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4564,7 +4297,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4597,7 +4331,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4623,7 +4358,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4649,7 +4385,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4717,125 +4454,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/node/11701123969"
           }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.6862132,
-          40.6706566
-        ]
-      },
-      "properties": {
-        "caravans": "no",
-        "drinking_water": "yes",
-        "name": "Organized Youth Camping",
-        "power_supply": "no",
-        "shower": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 11832124800,
-        "osm_type": "node",
-        "id": "osm:node:11832124800",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11832124800",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:11832124800"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.6947161,
-          41.1452006
-        ]
-      },
-      "properties": {
-        "charge": "$10",
-        "fee": "yes",
-        "name": "Wabash Trace Nature Trail Mineola Campground",
-        "payment:cash": "yes",
-        "payment:venmo": "yes",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 11908167449,
-        "osm_type": "node",
-        "id": "osm:node:11908167449",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11908167449",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:11908167449"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.4297722,
-          40.8799997
-        ]
-      },
-      "properties": {
-        "name": "Wabash Trace Nature Trail Imogene Campground",
-        "tourism": "camp_site",
-        "osm_id": 11908167451,
-        "osm_type": "node",
-        "id": "osm:node:11908167451",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11908167451",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:11908167451"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.0552527,
-          41.8980627
-        ]
-      },
-      "properties": {
-        "name": "Packers Lake",
-        "tourism": "camp_site",
-        "osm_id": 11941112766,
-        "osm_type": "node",
-        "id": "osm:node:11941112766",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/11941112766",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:11941112766"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -4861,7 +4481,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -4888,175 +4509,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.8649102,
-          41.4057931
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "backcountry": "yes",
-        "tourism": "camp_site",
-        "osm_id": 13530270448,
-        "osm_type": "node",
-        "id": "osm:node:13530270448",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13530270448",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:13530270448"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.8717368,
-          41.410167
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "backcountry": "yes",
-        "tourism": "camp_site",
-        "osm_id": 13530270449,
-        "osm_type": "node",
-        "id": "osm:node:13530270449",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13530270449",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:13530270449"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.8664714,
-          41.4160624
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "backcountry": "yes",
-        "tourism": "camp_site",
-        "osm_id": 13530270450,
-        "osm_type": "node",
-        "id": "osm:node:13530270450",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13530270450",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:13530270450"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.8650601,
-          41.421827
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "backcountry": "yes",
-        "tourism": "camp_site",
-        "osm_id": 13530270451,
-        "osm_type": "node",
-        "id": "osm:node:13530270451",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13530270451",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:13530270451"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.8635046,
-          41.4225105
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "backcountry": "yes",
-        "tourism": "camp_site",
-        "osm_id": 13530270452,
-        "osm_type": "node",
-        "id": "osm:node:13530270452",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13530270452",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:13530270452"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.8621034,
-          41.4172846
-        ]
-      },
-      "properties": {
-        "access": "permissive",
-        "backcountry": "yes",
-        "tourism": "camp_site",
-        "osm_id": 13530270454,
-        "osm_type": "node",
-        "id": "osm:node:13530270454",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/13530270454",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:13530270454"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -5093,7 +4547,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -5121,7 +4576,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -5163,276 +4619,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.5913613,
-          42.6491426
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "camp_site": "serviced",
-        "capacity:caravans": "31",
-        "caravans": "yes",
-        "name": "Full Hookup",
-        "tourism": "camp_site",
-        "osm_id": 14090029799,
-        "osm_type": "node",
-        "id": "osm:node:14090029799",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14090029799",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:14090029799"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.3883926,
-          42.7296904
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "camp_site": "basic",
-        "caravans": "no",
-        "charge": "$10/night",
-        "dog": "leashed",
-        "fee": "yes",
-        "payment:cash": "yes",
-        "payment:cheque": "yes",
-        "payment:credit_cards": "yes",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 14090029819,
-        "osm_type": "node",
-        "id": "osm:node:14090029819",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14090029819",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:14090029819"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.4632982,
-          42.8523598
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "cabins": "yes",
-        "camp_site": "serviced",
-        "caravans": "yes",
-        "charge": "$30/night",
-        "dog": "leashed",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "internet_access": "wlan",
-        "payment:cash": "yes",
-        "payment:cheque": "yes",
-        "payment:credit_cards": "yes",
-        "payment:debit_cards": "yes",
-        "picnic_table": "yes",
-        "power_supply": "yes",
-        "reservation": "yes",
-        "static_caravans": "yes",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 14090029821,
-        "osm_type": "node",
-        "id": "osm:node:14090029821",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14090029821",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:14090029821"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.4693769,
-          42.8525705
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "camp_site": "standard",
-        "caravans": "no",
-        "charge": "$10/night",
-        "dog": "leashed",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "internet_access": "no",
-        "name": "Campground 1",
-        "payment:cash": "yes",
-        "payment:cheque": "yes",
-        "payment:credit_cards": "yes",
-        "payment:debit_cards": "yes",
-        "reservation": "no",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 14090029822,
-        "osm_type": "node",
-        "id": "osm:node:14090029822",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14090029822",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:14090029822",
-          "osm:node:14090029823"
-        ],
-        "sources": [
-          "openstreetmap"
-        ],
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "type": null,
-        "data_conflicts": [],
-        "field_provenance": {
-          "cost": "unknown"
-        },
-        "description": "",
-        "member_evidence": [
-          {
-            "source_record_id": "osm:node:14090029823",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "access": "yes",
-              "caravans": "no",
-              "charge": "$10/night",
-              "drinking_water": "yes",
-              "fee": "yes",
-              "internet_access": "no",
-              "static_caravans": "no",
-              "tents": "yes",
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:09:30Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/node/14090029823"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.4740095,
-          42.8483046
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "camp_site": "standard",
-        "caravans": "no",
-        "charge": "$10/night",
-        "dog": "leashed",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "internet_access": "no",
-        "name": "Campground 3",
-        "payment:cash": "yes",
-        "payment:cheque": "yes",
-        "payment:credit_cards": "yes",
-        "payment:debit_cards": "yes",
-        "reservation": "no",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 14090029824,
-        "osm_type": "node",
-        "id": "osm:node:14090029824",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14090029824",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:14090029824"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.4673501,
-          42.8481471
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "camp_site": "standard",
-        "caravans": "no",
-        "charge": "$10/night",
-        "dog": "leashed",
-        "drinking_water": "yes",
-        "fee": "yes",
-        "internet_access": "no",
-        "name": "Campground 4",
-        "payment:cash": "yes",
-        "payment:cheque": "yes",
-        "payment:credit_cards": "yes",
-        "payment:debit_cards": "yes",
-        "reservation": "no",
-        "static_caravans": "no",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 14090029825,
-        "osm_type": "node",
-        "id": "osm:node:14090029825",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/node/14090029825",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:node:14090029825"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -5458,7 +4646,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -5484,7 +4673,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -5510,88 +4700,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.3242156,
-          42.6428873
-        ]
-      },
-      "properties": {
-        "name": "Deer Ridge Campground",
-        "tourism": "camp_site",
-        "osm_id": 41216499,
-        "osm_type": "way",
-        "id": "osm:way:41216499",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/41216499",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:41216499"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.3183385,
-          42.6373529
-        ]
-      },
-      "properties": {
-        "name": "Bur Oak Campground",
-        "tourism": "camp_site",
-        "osm_id": 41216505,
-        "osm_type": "way",
-        "id": "osm:way:41216505",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/41216505",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:41216505"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.3137432,
-          42.6344209
-        ]
-      },
-      "properties": {
-        "name": "Beaver Creek Campground",
-        "tourism": "camp_site",
-        "osm_id": 41229720,
-        "osm_type": "way",
-        "id": "osm:way:41229720",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/41229720",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:41229720"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -5619,7 +4729,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -5645,7 +4756,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -5681,121 +4793,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.2716006,
-          42.6586606
-        ]
-      },
-      "properties": {
-        "name": "Pipe Dream Camping & Tubing",
-        "phone": "+1-712-490-1877",
-        "tourism": "camp_site",
-        "website": "http://www.pipedreamcamping.com/",
-        "osm_id": 223210375,
-        "osm_type": "way",
-        "id": "osm:way:223210375",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/223210375",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:223210375"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -97.3597399,
-          42.8760328
-        ]
-      },
-      "properties": {
-        "brand": "KOA",
-        "brand:wikidata": "Q16988635",
-        "name": "KOA Holiday",
-        "operator": "KOA",
-        "short_name": "KOA",
-        "tourism": "caravan_site",
-        "osm_id": 271867526,
-        "osm_type": "way",
-        "id": "osm:way:271867526",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/271867526",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:271867526"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.9379777,
-          42.7862401
-        ]
-      },
-      "properties": {
-        "name": "Lion's Park Campground",
-        "phone": "+1-605-677-7082",
-        "tourism": "camp_site",
-        "osm_id": 301869425,
-        "osm_type": "way",
-        "id": "osm:way:301869425",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/301869425",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:301869425"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.8539626,
-          41.4210656
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 322760574,
-        "osm_type": "way",
-        "id": "osm:way:322760574",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/322760574",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:322760574"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -5822,7 +4821,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -5851,7 +4851,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -5880,7 +4881,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -5907,7 +4909,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -5934,7 +4937,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -5963,7 +4967,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -5992,7 +4997,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6025,7 +5031,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6052,92 +5059,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.3187827,
-          42.0301857
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 395010839,
-        "osm_type": "way",
-        "id": "osm:way:395010839",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/395010839",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:395010839"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.3174604,
-          42.0292597
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 395010840,
-        "osm_type": "way",
-        "id": "osm:way:395010840",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/395010840",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:395010840"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.7848786,
-          41.0725436
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "caravans": "yes",
-        "charge": "12 USD",
-        "fee": "yes",
-        "name": "Pony Creek Park",
-        "opening_hours": "Apr 01-Nov 01",
-        "tourism": "camp_site",
-        "website": "https://www.mycountyparks.com/County/Mills/Park/Pony-Creek-Park.aspx",
-        "osm_id": 402656849,
-        "osm_type": "way",
-        "id": "osm:way:402656849",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/402656849",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:402656849"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -6163,7 +5086,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6196,7 +5120,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6228,7 +5153,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6261,7 +5187,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6288,7 +5215,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6316,7 +5244,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6343,7 +5272,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6380,7 +5310,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6410,7 +5341,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6437,7 +5369,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6464,7 +5397,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6491,7 +5425,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6518,7 +5453,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6545,7 +5481,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6572,7 +5509,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6599,7 +5537,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6626,7 +5565,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6653,7 +5593,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6680,7 +5621,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6707,7 +5649,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6734,7 +5677,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6761,7 +5705,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6788,7 +5733,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6815,7 +5761,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6842,7 +5789,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6869,7 +5817,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6896,7 +5845,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6923,7 +5873,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6950,7 +5901,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -6977,7 +5929,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7004,7 +5957,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7031,7 +5985,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7058,7 +6013,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7085,7 +6041,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7152,7 +6109,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/511170892"
           }
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7185,7 +6143,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7214,7 +6173,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7241,7 +6201,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7281,7 +6242,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7308,7 +6270,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7336,7 +6299,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7364,7 +6328,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7391,7 +6356,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7418,7 +6384,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7446,7 +6413,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7474,7 +6442,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7502,7 +6471,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7530,7 +6500,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7558,7 +6529,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7586,7 +6558,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7614,7 +6587,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7642,7 +6616,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7670,7 +6645,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7698,7 +6674,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7726,7 +6703,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7754,7 +6732,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7782,7 +6761,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7810,7 +6790,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7838,7 +6819,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7866,7 +6848,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7894,7 +6877,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7922,7 +6906,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7951,7 +6936,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -7979,7 +6965,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -8033,277 +7020,8 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/722599244"
           }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.0834592,
-          40.3702825
-        ]
-      },
-      "properties": {
-        "name": "Dunes Group Campground",
-        "tourism": "caravan_site",
-        "osm_id": 779392978,
-        "osm_type": "way",
-        "id": "osm:way:779392978",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/779392978",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:779392978"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.0898684,
-          40.3815994
-        ]
-      },
-      "properties": {
-        "name": "Lakeside Campground",
-        "tourism": "caravan_site",
-        "osm_id": 779392989,
-        "osm_type": "way",
-        "id": "osm:way:779392989",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/779392989",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:779392989"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.0927103,
-          40.3861471
-        ]
-      },
-      "properties": {
-        "name": "Cove Campground",
-        "tourism": "camp_site",
-        "osm_id": 779392991,
-        "osm_type": "way",
-        "id": "osm:way:779392991",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/779392991",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:779392991"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.092245,
-          40.3890291
-        ]
-      },
-      "properties": {
-        "name": "Pelican Campground",
-        "tourism": "caravan_site",
-        "osm_id": 779392993,
-        "osm_type": "way",
-        "id": "osm:way:779392993",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/779392993",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:779392993"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.094763,
-          40.3947742
-        ]
-      },
-      "properties": {
-        "name": "Sandpiper Campground",
-        "tourism": "caravan_site",
-        "osm_id": 779392997,
-        "osm_type": "way",
-        "id": "osm:way:779392997",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/779392997",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:779392997"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.0950854,
-          40.397546
-        ]
-      },
-      "properties": {
-        "name": "Fox Hills Campground",
-        "tourism": "caravan_site",
-        "osm_id": 779393000,
-        "osm_type": "way",
-        "id": "osm:way:779393000",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/779393000",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:779393000"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.0951791,
-          40.400952
-        ]
-      },
-      "properties": {
-        "name": "Northview Campground",
-        "tourism": "caravan_site",
-        "osm_id": 779393003,
-        "osm_type": "way",
-        "id": "osm:way:779393003",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/779393003",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:779393003"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.2747229,
-          40.7648404
-        ]
-      },
-      "properties": {
-        "name": "Inlet Cove Campground",
-        "tourism": "caravan_site",
-        "osm_id": 779417166,
-        "osm_type": "way",
-        "id": "osm:way:779417166",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/779417166",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:779417166"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.2743742,
-          40.7671482
-        ]
-      },
-      "properties": {
-        "name": "Chimney View Campground",
-        "tourism": "caravan_site",
-        "osm_id": 779417167,
-        "osm_type": "way",
-        "id": "osm:way:779417167",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/779417167",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:779417167"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.2651957,
-          40.792792
-        ]
-      },
-      "properties": {
-        "name": "Elks Campground",
-        "tourism": "caravan_site",
-        "osm_id": 779417168,
-        "osm_type": "way",
-        "id": "osm:way:779417168",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/779417168",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:779417168"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -8330,7 +7048,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -8358,7 +7077,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -8385,7 +7105,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -8412,7 +7133,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -8439,91 +7161,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -102.225736,
-          40.0628898
-        ]
-      },
-      "properties": {
-        "source": "openstreetmap",
-        "tourism": "caravan_site",
-        "osm_id": 886061666,
-        "osm_type": "way",
-        "id": "osm:way:886061666",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/886061666",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:886061666"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.1753415,
-          42.0322114
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "capacity": "100",
-        "fee": "yes",
-        "name": "Sunset at Blue Oasis RV Park",
-        "tourism": "camp_site",
-        "osm_id": 1054302355,
-        "osm_type": "way",
-        "id": "osm:way:1054302355",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1054302355",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1054302355"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.1635853,
-          42.0471059
-        ]
-      },
-      "properties": {
-        "fee": "yes",
-        "name": "Lewis & Clark Campground",
-        "tourism": "camp_site",
-        "osm_id": 1054304559,
-        "osm_type": "way",
-        "id": "osm:way:1054304559",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1054304559",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1054304559"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -8550,7 +7189,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -8577,7 +7217,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -8604,7 +7245,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -8634,7 +7276,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -8672,7 +7315,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -8703,7 +7347,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -8734,7 +7379,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -8766,245 +7412,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.5654626,
-          40.4054028
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 1092225173,
-        "osm_type": "way",
-        "id": "osm:way:1092225173",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1092225173",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1092225173"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.8055989,
-          40.8916021
-        ]
-      },
-      "properties": {
-        "source": "openstreetmap",
-        "tourism": "caravan_site",
-        "osm_id": 1092225970,
-        "osm_type": "way",
-        "id": "osm:way:1092225970",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1092225970",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1092225970"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.8189189,
-          41.0501725
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1092228311,
-        "osm_type": "way",
-        "id": "osm:way:1092228311",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1092228311",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1092228311"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.8565569,
-          41.2209196
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1092228404,
-        "osm_type": "way",
-        "id": "osm:way:1092228404",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1092228404",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1092228404"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.8259654,
-          40.9704359
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1092254711,
-        "osm_type": "way",
-        "id": "osm:way:1092254711",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1092254711",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1092254711"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.8606123,
-          41.1978276
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1092255713,
-        "osm_type": "way",
-        "id": "osm:way:1092255713",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1092255713",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1092255713"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.0596476,
-          41.8015166
-        ]
-      },
-      "properties": {
-        "fee": "yes",
-        "name": "Woodland Campground",
-        "tourism": "camp_site",
-        "website": "https://www.woodlandlittlesioux.com/",
-        "osm_id": 1092257995,
-        "osm_type": "way",
-        "id": "osm:way:1092257995",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1092257995",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1092257995"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.1252059,
-          42.0254196
-        ]
-      },
-      "properties": {
-        "name": "On-Ur-Wa RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 1092301511,
-        "osm_type": "way",
-        "id": "osm:way:1092301511",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1092301511",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1092301511"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.2352976,
-          42.2269039
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1092303847,
-        "osm_type": "way",
-        "id": "osm:way:1092303847",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1092303847",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1092303847"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -9033,35 +7442,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.32767,
-          42.4931306
-        ]
-      },
-      "properties": {
-        "landuse": "recreation_ground",
-        "name": "Camp High Hopes",
-        "tourism": "camp_site",
-        "osm_id": 1106667019,
-        "osm_type": "way",
-        "id": "osm:way:1106667019",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1106667019",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1106667019"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -9088,7 +7470,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9115,7 +7498,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9151,7 +7535,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9177,7 +7562,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9211,7 +7597,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9247,7 +7634,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9283,7 +7671,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9314,33 +7703,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.4871658,
-          42.5338605
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1235349928,
-        "osm_type": "way",
-        "id": "osm:way:1235349928",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1235349928",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1235349928"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -9366,7 +7730,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9392,7 +7757,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9420,7 +7786,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9446,7 +7813,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9483,59 +7851,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -97.4590328,
-          42.87404
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1308303705,
-        "osm_type": "way",
-        "id": "osm:way:1308303705",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1308303705",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1308303705"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.0098011,
-          41.4837297
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "osm_id": 1311510393,
-        "osm_type": "way",
-        "id": "osm:way:1311510393",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1311510393",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1311510393"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -9562,7 +7879,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9590,7 +7908,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9616,7 +7935,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9642,7 +7962,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9668,7 +7989,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9701,7 +8023,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9727,7 +8050,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9753,7 +8077,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9779,7 +8104,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9805,7 +8131,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9832,7 +8159,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9858,7 +8186,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9885,7 +8214,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -9911,35 +8241,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -97.6030057,
-          42.8688944
-        ]
-      },
-      "properties": {
-        "group_only": "yes",
-        "name": "Crazy Horse",
-        "tourism": "camp_site",
-        "osm_id": 1314714748,
-        "osm_type": "way",
-        "id": "osm:way:1314714748",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1314714748",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1314714748"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -9965,92 +8268,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.8793176,
-          40.251664
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "osm_id": 1335845350,
-        "osm_type": "way",
-        "id": "osm:way:1335845350",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1335845350",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1335845350"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.5841769,
-          40.4746293
-        ]
-      },
-      "properties": {
-        "access": "yes",
-        "caravans": "yes",
-        "operator": "MIssouri Department of Conservation",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 1336350885,
-        "osm_type": "way",
-        "id": "osm:way:1336350885",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1336350885",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1336350885"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.5549281,
-          40.4596146
-        ]
-      },
-      "properties": {
-        "caravans": "yes",
-        "operator": "Missouri Department of Conservation",
-        "tents": "yes",
-        "tourism": "camp_site",
-        "osm_id": 1336367956,
-        "osm_type": "way",
-        "id": "osm:way:1336367956",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1336367956",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1336367956"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -10077,34 +8296,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.2663522,
-          42.1123032
-        ]
-      },
-      "properties": {
-        "name": "Hildreth RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 1343897002,
-        "osm_type": "way",
-        "id": "osm:way:1343897002",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1343897002",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1343897002"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -10130,89 +8323,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.0562507,
-          41.1834108
-        ]
-      },
-      "properties": {
-        "name": "Pine Bluffs RV Resort",
-        "tourism": "caravan_site",
-        "osm_id": 1382388955,
-        "osm_type": "way",
-        "id": "osm:way:1382388955",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1382388955",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1382388955"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.343326,
-          40.0814794
-        ]
-      },
-      "properties": {
-        "name": "Big Lake State Park Campground",
-        "operator": "Missouri State Parks",
-        "tourism": "camp_site",
-        "osm_id": 1412631873,
-        "osm_type": "way",
-        "id": "osm:way:1412631873",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1412631873",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1412631873"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.5259956,
-          42.5746084
-        ]
-      },
-      "properties": {
-        "tourism": "camp_site",
-        "website": "https://parkjeffcampground.com/",
-        "osm_id": 1414344988,
-        "osm_type": "way",
-        "id": "osm:way:1414344988",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1414344988",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1414344988"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -10238,7 +8350,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10264,7 +8377,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10290,7 +8404,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10316,7 +8431,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10342,7 +8458,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10372,7 +8489,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10399,7 +8517,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10425,7 +8544,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10451,7 +8571,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10477,7 +8598,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10513,7 +8635,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10539,7 +8662,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10565,7 +8689,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10591,7 +8716,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10617,34 +8743,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.0365962,
-          40.1254807
-        ]
-      },
-      "properties": {
-        "name": "Longmeadow Game Resort, Clays Club, And Event Center",
-        "tourism": "caravan_site",
-        "osm_id": 1540169875,
-        "osm_type": "way",
-        "id": "osm:way:1540169875",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1540169875",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1540169875"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -10670,155 +8770,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -97.4455028,
-          42.8480874
-        ]
-      },
-      "properties": {
-        "name": "Larson's Landing RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 1551167696,
-        "osm_type": "way",
-        "id": "osm:way:1551167696",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1551167696",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1551167696"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.7796204,
-          42.9212635
-        ]
-      },
-      "properties": {
-        "fee": "yes",
-        "name": "Union Grove Campground",
-        "tourism": "camp_site",
-        "osm_id": 1558616277,
-        "osm_type": "way",
-        "id": "osm:way:1558616277",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1558616277",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1558616277"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -97.4393515,
-          42.8742652
-        ]
-      },
-      "properties": {
-        "name": "3 Sons RV Park",
-        "tourism": "caravan_site",
-        "osm_id": 1560001533,
-        "osm_type": "way",
-        "id": "osm:way:1560001533",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1560001533",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1560001533"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.5719681,
-          42.820224
-        ]
-      },
-      "properties": {
-        "addr:city": "Akron",
-        "addr:housenumber": "701",
-        "addr:state": "IA",
-        "addr:street": "State Highway 12",
-        "name": "Lazy H Campground",
-        "tourism": "caravan_site",
-        "website": "https://www.lazyhcampground.com/",
-        "osm_id": 1563811684,
-        "osm_type": "way",
-        "id": "osm:way:1563811684",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1563811684",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1563811684"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -95.8239875,
-          41.0478753
-        ]
-      },
-      "properties": {
-        "addr:city": "Pacific Junction",
-        "addr:housenumber": "57876",
-        "addr:state": "IA",
-        "addr:street": "190th Street",
-        "contact:facebook": "https://www.facebook.com/people/LFH-Campground/100090675108065/",
-        "name": "LFH Campground",
-        "phone": "+1-712-527-4833",
-        "tents": "yes",
-        "tourism": "caravan_site",
-        "osm_id": 1587952415,
-        "osm_type": "way",
-        "id": "osm:way:1587952415",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/way/1587952415",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:way:1587952415"
-        ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -10847,7 +8800,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10876,7 +8830,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10916,7 +8871,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -10950,34 +8906,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.7736609,
-          40.2663399
-        ]
-      },
-      "properties": {
-        "tourism": "caravan_site",
-        "type": "multipolygon",
-        "osm_id": 16218789,
-        "osm_type": "relation",
-        "id": "osm:relation:16218789",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/16218789",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:relation:16218789"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -11011,43 +8941,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -96.501774,
-          42.5359773
-        ]
-      },
-      "properties": {
-        "addr:city": "North Sioux City",
-        "addr:housenumber": "675",
-        "addr:postcode": "57049",
-        "addr:state": "SD",
-        "addr:street": "Streeter Drive",
-        "brand": "KOA",
-        "brand:wikidata": "Q16988635",
-        "name": "KOA Holiday Sioux City North",
-        "short_name": "KOA",
-        "tourism": "caravan_site",
-        "type": "multipolygon",
-        "osm_id": 17294628,
-        "osm_type": "relation",
-        "id": "osm:relation:17294628",
-        "source": "openstreetmap",
-        "schema_version": 3,
-        "source_url": "https://www.openstreetmap.org/relation/17294628",
-        "source_retrieved_at": "2026-12-27T11:09:30Z",
-        "source_ids": [
-          "osm:relation:17294628"
         ],
-        "sources": [
-          "openstreetmap"
-        ]
+        "state": "NE"
       }
     },
     {
@@ -11074,7 +8969,8 @@
         ],
         "sources": [
           "openstreetmap"
-        ]
+        ],
+        "state": "NE"
       }
     },
     {
@@ -11101,6 +8997,49 @@
         ],
         "sources": [
           "openstreetmap"
+        ],
+        "state": "NE"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.57652121,
+          42.83493343
+        ]
+      },
+      "properties": {
+        "id": "ridb:248369",
+        "schema_version": 3,
+        "name": "Weigand",
+        "type": "other",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "NE",
+        "source": "recreation.gov",
+        "facility_id": "248369",
+        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=291&agencyCode=130\" rel=\"nofollow\">Lewis and Clark Lake</a>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/248369",
+        "source_retrieved_at": "2026-12-27T11:11:55Z",
+        "source_ids": [
+          "ridb:248369"
+        ],
+        "sources": [
+          "recreation.gov"
         ]
       }
     }
