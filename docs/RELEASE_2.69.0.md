@@ -46,3 +46,7 @@ Listing by listing, against main at 23f2765: 1,052 listings removed, all outside
 
 ## A test correction
 `tests/browser/identity.spec.js` compared the index with `rig_friendly`, a raw field. The app filters by `rigFilterSet`, which also reads the Recreation.gov site counts. Tuttle Creek Campground differs between the two, on main as well. The change in this release moved it into the test's sample. The test now reads what the app uses. The app was right.
+
+## Test corrections after the first full CI run
+- Seven browser tests in `map-usability.spec.js` looked in the published data for a listing filed under Wyoming that stands in another state, or for Utah listings in Wyoming's file. This release removes that duplication, so none are left. The tests now place the listings themselves, through the state file, and check the same behavior.
+- The search hint for unconfirmed states said results come from a download area that reaches past the border. That is no longer true. It now says that the file that confirms each state could not be checked.

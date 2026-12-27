@@ -716,7 +716,7 @@
     choices.forEach(choice=>relabel(choice,resolve));if(shown.found.wanted)shown.found.unverified=!resolve.known;writeHint();
   }
   const shortHint=found=>found.short?t('Short name: only whole-word matches are listed. Type more of the campground name.')+' ':'';
-  const siteHint=found=>shortHint(found)+(unverifiedHint(found)?t("State not confirmed for these results. They come from the state's download area, which reaches past its borders.")+' ':'')+(found.siteTotal>found.sites.length?t("Showing {shown} of {total} campsite names.",{shown:found.sites.length,total:found.siteTotal})+' ':'')+t("Add a state to narrow campsite names, for example: South Fork Campground, WY. Miles are straight-line to the nearest city of 5,000 or more people.");
+  const siteHint=found=>shortHint(found)+(unverifiedHint(found)?t("State not confirmed for these results. The file that confirms each state could not be checked.")+' ':'')+(found.siteTotal>found.sites.length?t("Showing {shown} of {total} campsite names.",{shown:found.sites.length,total:found.siteTotal})+' ':'')+t("Add a state to narrow campsite names, for example: South Fork Campground, WY. Miles are straight-line to the nearest city of 5,000 or more people.");
   // Suggestions while typing use the city list and listings already on this device. Nothing typed is sent anywhere.
   function suggest(){
     const run=dismissSearch();
