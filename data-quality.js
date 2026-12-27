@@ -53,11 +53,21 @@
   const RETREAT_NAME = new RegExp('\\b' + FAITH + '\\b.*\\b(?:camps?|camp ?grounds?|retreat|conference|assembly|encampment|ministries)\\b|\\bretreat (?:center|centre|ministries)\\b|\\bcamps?\\b.*\\b(?:conference (?:center|centre)|retreat)\\b|\\b(?:ymca|ywca|4-?h|salvation army)\\b|\\bcamping ministries\\b', 'i');
   const RETREAT_OPERATOR = new RegExp('\\b(?:ymca|ywca|4-?h|salvation army|diocese|archdiocese|ministr(?:y|ies)|' + FAITH + '|assembl(?:y|ies) of god|latter-day saints|retreat (?:center|centre)|conference (?:center|centre))\\b', 'i');
   const COMMERCIAL_OR_PUBLIC_NAME = /\brv (?:park|retreat|resort|campground)\b|\bfairgrounds?\b|\b(?:state|national|county|city|regional) (?:park|forest)\b|\bresort\b/i;
+  // A public campground can carry a Scout or church operator in OpenStreetMap: Philmont is named on a state park and on a
+  // Forest Service campground its crews use. The public name comes first.
+  const PUBLIC_NAME = /\b(?:state|national|county|city|regional) (?:park|forest)\b|\b(?:nfs|usfs|forest service)\b/i;
+  // Exact records whose operator says it takes individual campers. The sources are in docs/audit/2.70.0-group-camps.csv.
+  // The name must still match, so a record that is reused for another place gets its warning back.
+  const PUBLIC_REVIEWED = new Map([
+    ['osm:way:150788633', 'Somerset Beach Campground'], ['osm:node:2934996704', 'Covenant Hills Campground'],
+    ['osm:way:263299361', 'Anderson Cabins & Camping'], ['osm:way:263299354', 'Tower View Circle']
+  ]);
   const PUBLIC_OPERATOR = /\b(?:forest service|park service|bureau of land|blm|usfs|nps|army corps|usace|state (?:parks?|forests?)|department|dept|county|parks (?:and|&) rec\w*|city of|town of|tva|fish and wildlife)\b/i;
   const OPEN_ACCESS = new Set(['yes', 'public', 'permissive', 'destination']);
   function groupCamp(raw) {
     if (!/^openstreetmap$/i.test(String(raw?.source || '')) || !/^osm:/.test(String(raw.id || ''))) return null;
     const lower = value => String(value ?? '').trim().toLowerCase(), name = String(raw.name || ''), operator = String(raw.operator || '');
+    if (PUBLIC_NAME.test(name) || PUBLIC_REVIEWED.get(String(raw.id)) === name) return null;
     if (OPEN_ACCESS.has(lower(raw.access)) || ['government', 'public'].includes(lower(raw['operator:type']))) return null;
     const found = (kind, basis) => ({kind, basis, public_access: 'unconfirmed'});
     if (SCOUT_ORG.test(operator)) return found('scout', 'operator');
