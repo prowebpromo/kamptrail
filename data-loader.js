@@ -137,8 +137,9 @@
   //    never keeps out one that does, whenever either was requested.
   // 2. Between two copies that belong equally, the one requested later stays. The time is kept with the copy. A time
   //    ahead of the clock is ignored, or a corrected clock would hold back every later save.
-  // 3. A new listing history waits in memory for its metadata, and the two are saved together, so a visit that ends
-  //    between them leaves the earlier set usable.
+  // 3. The saved metadata decides which history is in use: the copy stored under the hash it names, or withdrawn.json
+  //    when there is none (the only copy that versions before 2.71.1 kept). A new history waits in memory for its
+  //    metadata, and replacePair saves the two so that a failure or an end of the visit at any step leaves one usable pair.
   const cacheWrites=new Map(),REQUESTED='X-KampTrail-Requested';
   const IN_SET=['history','index','search','identityHosts','geojson'];
   let pendingHistory=null;
@@ -157,18 +158,40 @@
     return cache.put(url,new Response(copy.body,{status:copy.status,statusText:copy.statusText,headers}));
   }
   const readSaved=async copy=>{try{return copy?await copy.json():null;}catch{return null;}};
-  const savedHistoryHash=async cache=>{const saved=await cache.match(savedURL('withdrawn.json'));return saved?textHash(await saved.text()):null;};
+  const HISTORY_COPY=/\/withdrawn\.([a-f0-9]{64})\.json$/;
+  async function savedHistory(cache){
+    const named=(await readSaved(await cache.match(savedURL('index.json'))))?.history_sha256;
+    return (named&&await cache.match(savedURL(`withdrawn.${named}.json`)))||cache.match(savedURL('withdrawn.json'));
+  }
+  const savedHistoryHash=async cache=>{const saved=await savedHistory(cache);return saved?textHash(await saved.text()):null;};
   async function saveHistory(cache,target,copy,data,load){
-    if(isOlder(await cache.match(target.url),load.asked))return;
+    if(isOlder(await savedHistory(cache),load.asked))return;
     const hash=historyDigests.get(data),index=await readSaved(await cache.match(savedURL('index.json')));
     if(index?.history_sha256&&index.history_sha256!==hash){pendingHistory={hash,copy,asked:load.asked,generation:load.generation};return;}
     pendingHistory=null;await putCopy(cache,target.url,copy,load.asked);
   }
-  // Saves the waiting history when this metadata was made for it and no later history was saved meanwhile.
-  async function savePendingHistory(cache,data){
-    const waiting=pendingHistory;if(!waiting||waiting.hash!==data.history_sha256||waiting.generation!==catalogueGeneration)return;
-    const url=savedURL('withdrawn.json');if(isOlder(await cache.match(url),waiting.asked))return;
-    await putCopy(cache,url,waiting.copy,waiting.asked);pendingHistory=null;
+  async function saveIndex(cache,target,copy,data,load,url){
+    const waiting=pendingHistory,replaces=waiting?.hash===data.history_sha256&&waiting?.generation===catalogueGeneration&&!isOlder(await savedHistory(cache),waiting.asked);
+    if(replaces)return replacePair(cache,target,copy,load,waiting);
+    if(await belongsToSet(cache,target,data,load,url)&&load.current())await putCopy(cache,target.url,copy,load.asked);
+  }
+  // The history goes under its own name first, where it changes nothing. Saving the metadata is the one step that
+  // switches the pair. withdrawn.json follows for versions before 2.71.1; until it does, the named copy is used.
+  async function replacePair(cache,target,copy,load,waiting){
+    try{
+      await putCopy(cache,savedURL(`withdrawn.${waiting.hash}.json`),waiting.copy.clone(),waiting.asked);
+      if(!load.current())return;
+      await putCopy(cache,target.url,copy,load.asked);
+      if(pendingHistory===waiting)pendingHistory=null;
+      await putCopy(cache,savedURL('withdrawn.json'),waiting.copy,waiting.asked);
+    }finally{await dropUnusedHistories(cache);}
+  }
+  // Removes named copies that the saved metadata does not use. A copy left behind is only spent space.
+  async function dropUnusedHistories(cache){
+    try{
+      const used=(await readSaved(await cache.match(savedURL('index.json'))))?.history_sha256;if(!used)return;
+      for(const {url} of await cache.keys()){const hash=HISTORY_COPY.exec(url)?.[1];if(hash&&hash!==used)await cache.delete(url);}
+    }catch{}
   }
   async function belongsToSet(cache,target,data,load,url){
     const index=target.kind==='index'?null:await readSaved(await cache.match(savedURL('index.json')));
@@ -190,7 +213,7 @@
       await acrossTabs(target,async()=>{
         if(!load.current())return;
         if(target.kind==='history')return saveHistory(cache,target,copy,data,load);
-        if(target.kind==='index')await savePendingHistory(cache,data);
+        if(target.kind==='index')return saveIndex(cache,target,copy,data,load,url);
         const wanted=IN_SET.includes(target.kind)?await belongsToSet(cache,target,data,load,url):!isOlder(await cache.match(target.url),load.asked);
         if(wanted&&load.current())await putCopy(cache,target.url,copy,load.asked);
       });
@@ -231,8 +254,11 @@
       load.check();
       if (target && !(target.kind==='search' && error.historyBinding)) {
         try {
-          const cache=await window.caches.open(target.name), cached=await cache.match(target.url);
-          if (cached?.ok) { const data=await decodeDataset(cached,target,url);load.check();if(validDataset(data,target))return data; }
+          const cache=await window.caches.open(target.name), cached=await (target.kind==='history'?savedHistory(cache):cache.match(target.url));
+          if (cached?.ok) { const data=await decodeDataset(cached,target,url);load.check();
+            // A saved name file for another history counts as not saved. The history and metadata in use are fine.
+            const belongs=!['search','identityHosts'].includes(target.kind)||data?.history_sha256===historyDigest;
+            if(belongs&&validDataset(data,target))return data; }
         } catch(cacheError) { console.warn('Saved data could not be read:',cacheError.message); }
       }
       load.check();

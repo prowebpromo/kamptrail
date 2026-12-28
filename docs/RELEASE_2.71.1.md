@@ -9,7 +9,9 @@ Version 2.71.1, service worker cache `kt-v145`. Built on 2.71.0. Five follow-ups
 4. Two open tabs (`saveResponse` in `data-loader.js`, `keepsSet` in `service-worker.js`). A tab opened before a data update could save its older files over the newer ones, and offline lookup then said that listing history was unavailable. The saved catalogue files are now one set: the listing history, the metadata and name files made for it, and the listing files whose hashes the metadata names.
    - A file is saved only when it belongs to the saved set. Belonging counts before age.
    - Between two copies that belong equally, the one requested later stays. The time is taken when the file itself is requested and is kept with the copy.
-   - A new listing history waits for its metadata, and the two are saved together.
+   - The saved metadata decides which listing history is in use. A new history waits for its metadata. It is then saved first under its own name (`withdrawn.<hash>.json`), where it changes nothing. Saving the metadata is the single step that switches to the new pair. `withdrawn.json` is updated after that, for earlier versions. A failure or an interruption at any step leaves one complete pair (`replacePair` and `savedHistory`).
+   - Copies saved by earlier versions have only `withdrawn.json`. They are read as before.
+   - A saved name list or merge file made for another history counts as not saved. It no longer makes the listing history look unavailable.
    - The page loader is the only writer of the set. The service worker passes its requests through. A plain request, for example from a page of an earlier version, can add a missing file or replace one that does not belong. It cannot break the set.
    - Tabs take turns with a browser lock where the browser has one.
 5. Replaced name-list requests (`loadSearchIndex` in `data-loader.js`). When the replacement failed, the first caller could receive the older list already in memory. It now fails with its replacement. The generation check is unchanged.
@@ -22,10 +24,16 @@ The 2.67.0 notes say that "R.V.", "R V" and "RV" give the same matches. That hol
 - P2. The service worker saved an older `index.json` before the page refused it. This is also in 2.71.0. The loader now owns these files, and the worker checks plain requests.
 - Found while checking other orders: a visit that ended between a new listing history and its metadata broke the earlier saved set, and a listing file could replace the one the metadata names. Both are fixed. Both are also in 2.71.0.
 
+## Second review (Codex, head 6926ed22, verdict HOLD) and what changed
+- Both first findings are closed.
+- P1. The history and its metadata were two writes. When storage was full, or the page was reset between them, the saved set had the new history and the old metadata, and offline use said that listing history was unavailable. This is also in 2.71.0. The switch is now one write, as described in item 4.
+- Found while failing every write step: when the metadata was new but the saved merge file (`identity-hosts.json`) or name list was still the earlier one, offline use also said that listing history was unavailable. Both are also in 2.71.0. Both are fixed.
+
 ## Limits
+- The saved listing history takes about 0.7 MB more, because it is kept under two names after a data update.
 - A dotted state without a comma (`Albany N.Y.`) is still read as part of the name.
 - If a visit saves a newer listing history and its metadata but never loads the name list, the older saved list is refused offline, as before. In the same way, saved listing files of states not visited since a data update are refused offline.
-- A tab still running an earlier version keeps that version's saving rules until it is reloaded.
+- A tab still running an earlier version keeps that version's saving rules until it is reloaded. The same is true of an earlier service worker until the update takes over.
 - On a browser without the lock, two tabs that save at the same instant can still cross.
 - Phone checks used emulated phones, not a physical one.
 - Spanish and French strings for this release have no native review.

@@ -440,6 +440,82 @@ test('with the service worker, the loader saves the set itself and reads it back
  online=false;const next=tab(through,{navigator:controlled});await next.api.init(next.map);
  assert.equal(next.api.getLoadStatus().history,'ready');assert.equal(next.api.getAllCampsites().length,1);assert.equal((await next.api.loadSearchIndex()).sites.length,1);
 });
+// Codex review of head 6926ed22: the history and its metadata are two writes, and each can fail or never happen.
+// around(step,apply) runs in place of each change to the saved copies, counted from 0. The step names the file.
+function faultyStore(set,around){
+ let count=0;const steps=[];
+ const caches={...set.caches,async open(name){const cache=await set.caches.open(name),change=(kind,url,apply)=>{const step={n:count++,kind,file:url.split('/').pop().replace(/[a-f0-9]{64}/,'<hash>')};steps.push(step);return around(step,apply);};
+  return {...cache,put:(url,copy)=>change('put',url,()=>cache.put(url,copy)),delete:url=>change('delete',url,()=>cache.delete(url))};}};
+ return {caches,steps};
+}
+const full=()=>{throw Object.assign(new Error('The quota has been exceeded.'),{name:'QuotaExceededError'});};
+const namedHistories=set=>[...set.caches.stores.get(dataKey).keys()].filter(url=>/withdrawn\.[a-f0-9]{64}\.json$/.test(url)).map(url=>url.match(/[a-f0-9]{64}/)[0]);
+// A new tab without a network always has the history and its metadata. The name list and the listings come with them
+// when their saved files belong to that metadata, and are never a reason to call the history unavailable.
+async function readOffline(set,why){
+ const now=await set.saved(),h=set.tab(async()=>{throw new TypeError('Offline');});await h.api.init(h.map);await settled();
+ assert.equal(h.api.getLoadStatus().history,'ready',why);assert.equal(h.api.getAllCampsites().length,now.listing===now.source?1:0,why);
+ const names=await h.api.loadSearchIndex().then(list=>list.sites.length,()=>0);assert.equal(names,now.search===now.index?1:0,why);
+ assert.equal(h.api.getLoadStatus().history,'ready',why);return now;
+}
+test('storage that fails while the new metadata is saved leaves the earlier catalogue usable offline',async()=>{
+ const set=catalogueSet(),{publish,tab,saved,visit,offline}=set,before=publish('Before',0),after=publish('After',1);await visit(before);await offline();
+ const complete=await saved(),store=faultyStore(set,(step,apply)=>step.kind==='put'&&step.file==='index.json'?full():apply());
+ const h=tab(after.fetcher,{caches:store.caches});await h.api.init(h.map);await h.api.loadSearchIndex();assert.equal(h.api.getAllCampsites().length,1,'the visit itself goes on');
+ assert.ok(store.steps.some(step=>step.file==='index.json'));assert.deepEqual(await saved(),complete);assert.deepEqual(namedHistories(set),[],'the unused new history is removed');await offline();
+ await visit(after);assert.equal((await saved()).index,after.hash);assert.deepEqual(namedHistories(set),[after.hash]);await offline();
+});
+test('a reset between the two writes, without a network, leaves the earlier catalogue usable offline',async()=>{
+ const set=catalogueSet(),{publish,tab,saved,visit,offline}=set,before=publish('Before',0),after=publish('After',1);await visit(before);
+ const complete=await saved(),held=gate();let online=true,written=false;
+ const store=faultyStore(set,async(step,apply)=>{await apply();if(!written&&/^withdrawn/.test(step.file)){written=true;await held.wait;}});
+ const h=tab(async url=>{if(!online)throw new TypeError('Offline');return after.fetcher(url);},{caches:store.caches}),work=h.api.init(h.map).catch(()=>{});
+ await until(()=>written,'the new history is written');online=false;
+ assert.equal((await h.api.retryHistory()).history,'ready');held.open();await work;await settled();
+ assert.deepEqual(await saved(),complete);await offline();
+});
+// Copies as 2.71.0 leaves them: plain responses under the published names only.
+const asEarlierVersion=async set=>{const store=set.caches.stores.get(dataKey);for(const [url,copy] of [...store]){if(/withdrawn\.[a-f0-9]{64}/.test(url))store.delete(url);else store.set(url,new Response(await copy.text()));}};
+for(const [what,data] of [['the same listing files',0],['other listing files',1]])for(const earlier of [false,true])
+test('a failure or an end at any step of saving a new catalogue with '+what+(earlier?' over copies from 2.71.0':'')+' leaves a usable one',async()=>{
+ const faults={
+  'fails':{around:(at,step,apply)=>step.n===at?full():apply()},
+  'and all later ones fail':{around:(at,step,apply)=>step.n>=at?full():apply()},
+  'never happens because the tab ends':{ends:true,around:(at,step,apply)=>step.n>=at?new Promise(()=>{}):apply()},
+  'is the last before the tab ends':{ends:true,around:async(at,step,apply)=>{if(step.n<=at)await apply();if(step.n>=at)await new Promise(()=>{});}},
+  'waits while the page resets without a network':{resets:true,around:async(at,step,apply,held)=>{if(step.n===at)await held.wait;return apply();}},
+  'is done when the page resets without a network':{resets:true,around:async(at,step,apply,held)=>{await apply();if(step.n===at)await held.wait;}},
+ };
+ for(const [name,fault] of Object.entries(faults)){
+  const kept=new Set();let at=0;
+  for(;;at++){
+   const set=catalogueSet(),{publish,tab,saved,visit,offline}=set,before=publish('Before',0),after=publish('After',data);await visit(before);if(earlier){await asEarlierVersion(set);await readOffline(set,'before');}
+   const complete=await saved();
+   const held=gate();let online=true,idle=false;const store=faultyStore(set,(step,apply)=>fault.around(at,step,apply,held));
+   // The page goes on without the merge file after 3 seconds. Here that wait is short.
+   const h=tab(async url=>{if(!online)throw new TypeError('Offline');return after.fetcher(url);},{caches:store.caches,setTimeout:(run,ms,...rest)=>setTimeout(run,ms===3000?50:ms,...rest)});
+   const work=h.api.init(h.map).then(()=>h.api.loadSearchIndex()).catch(()=>{}).then(()=>{idle=true;});
+   await until(()=>idle||store.steps.length>at,name);if(store.steps.length<=at)break;
+   const step=store.steps[at],why=`${step.kind} ${step.file} (${at}) ${name}`;
+   if(fault.resets){online=false;await settled();await readOffline(set,why+', during the wait');assert.equal((await h.api.retryHistory()).history,'ready',why);held.open();}
+   if(fault.ends)await settled();else await work;await settled();
+   // Until the new metadata is saved, the whole earlier catalogue is still there.
+   const now=await readOffline(set,why);kept.add(now.index===before.hash?'before':'after');if(now.index===before.hash)assert.deepEqual(now,complete,why);
+   await visit(after);assert.deepEqual(await saved(),{history:after.hash,index:after.hash,search:after.hash,source:after.source,names:after.source,listing:after.source},why);
+   assert.deepEqual(namedHistories(set),[after.hash],why);await offline(why);
+  }
+  assert.ok(at>=6,name+': '+at+' steps');assert.ok(kept.has('before')&&kept.has('after'),name+': the switch is among the steps');
+ }
+});
+test('the service worker reads the history that the saved metadata names',async()=>{
+ const set=catalogueSet(),{publish,tab,visit,savedHistory}=set,before=publish('Before',0),after=publish('After',1);await visit(before);
+ // withdrawn.json could not be replaced, so it is still the earlier one.
+ const store=faultyStore(set,(step,apply)=>step.file==='withdrawn.json'?full():apply()),h=tab(after.fetcher,{caches:store.caches});await h.api.init(h.map);await h.api.loadSearchIndex();
+ assert.equal(await savedHistory('withdrawn.json'),before.hash);assert.equal(await savedHistory('index.json'),after.hash);
+ const through=withWorker(set,before.fetcher);for(const name of ['index.json','search-index.json','identity-hosts.json'])await through('data/campsites/'+name);await settled();
+ for(const name of ['index.json','search-index.json','identity-hosts.json'])assert.equal(await savedHistory(name),after.hash,name);
+ await set.offline();
+});
 test('settleVerification waits for metadata that is still on its way',async()=>{
  const f=verificationFixture(),held=gate();
  const h=harness(async url=>{const answer=await f.fetcher(url);if(url==='data/campsites/index.json')await held.wait;return answer;},{historyFixture:false});
@@ -620,7 +696,7 @@ function cacheStorage() {
   const stores=new Map(),writes=[];
   return {stores,writes,async open(name){
     if(!stores.has(name))stores.set(name,new Map());const records=stores.get(name);
-    return {async put(url,response){writes.push(url);records.set(url,response.clone());},async match(url){return records.get(url)?.clone();}};
+    return {async put(url,response){writes.push(url);records.set(url,response.clone());},async match(url){return records.get(url)?.clone();},async delete(url){return records.delete(url);},async keys(){return [...records.keys()].map(url=>({url}));}};
   }};
 }
 const indexed=()=>new Response(JSON.stringify({states:[{state:'NY',count:1}],total_sites:1}),{headers:{'Content-Type':'application/json'}});

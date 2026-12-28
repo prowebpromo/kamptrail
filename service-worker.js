@@ -280,7 +280,9 @@ async function keepsSet(cache,path,response,saved) {
     return !sources || sources[path.slice(new URL(self.registration.scope).pathname.length)]===await digest(response);
   }
   if(!['index.json','search-index.json','identity-hosts.json'].some(name=>path===new URL(name,scope).pathname))return true;
-  const history=await read('withdrawn.json');if(!history)return true;
+  // The saved metadata names the history in use, as in the loader.
+  const named=(await (await read('index.json'))?.json())?.history_sha256;
+  const history=(named&&await read(`withdrawn.${named}.json`))||await read('withdrawn.json');if(!history)return true;
   const hash=await digest(history);if((await response.json()).history_sha256!==hash)return false;
   return !saved || (await saved.json()).history_sha256!==hash;
 }
