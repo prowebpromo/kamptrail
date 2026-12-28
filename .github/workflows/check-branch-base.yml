@@ -1,0 +1,35 @@
+name: Check branch base
+
+# Fails when a branch was made from an out-of-date copy of this repository. The fix is to clone the repository
+# again and reapply the change there.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  base:
+    name: Branch comes from a current copy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check the commit list
+        env:
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          MARKER: 7e23a6adc66986a77fd9d4ad33e5fbc0e84197ae6808d8aacdad1608eea4ec47
+        run: |
+          set -euo pipefail
+          git init -q --bare history.git
+          # Commits only, without files.
+          git -C history.git fetch -q --no-tags --filter=tree:0 "$REPO_URL" "$HEAD_SHA"
+          git -C history.git rev-list FETCH_HEAD > commits.txt
+          python3 - <<'PY'
+          import hashlib, os, sys
+          commits = open('commits.txt').read().split()
+          print(len(commits), 'commits checked')
+          if not commits or any(hashlib.sha256(c.encode()).hexdigest() == os.environ['MARKER'] for c in commits):
+              sys.exit('::error::This branch was made from an out-of-date copy. Do not merge it. Clone the repository again and reapply the change.')
+          PY
