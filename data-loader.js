@@ -63,11 +63,15 @@
   let history=null,historyTask=null,historyIds=new Map(),historyDigest=null,indexTask=null,catalogueGeneration=0;
   const historyDigests=new WeakMap();
   const historyUnavailable=(binding=false)=>Object.assign(new Error(t('Listing history is unavailable. Reconnect and retry before opening campsite records.')),{historyBinding:binding});
+  function useHistory(data){
+    history=window.KampTrailListingHistory.validateHistory(data);historyDigest=historyDigests.get(data);
+    historyIds=window.KampTrailListingHistory.historyMap(history);state.historyStatus='ready';return history;
+  }
   async function ensureHistory(){
     if(history)return history;
     if(!historyTask){const generation=catalogueGeneration;historyTask=(async()=>{
       state.historyStatus='loading';
-      try{const data=await fetchJSON('data/campsites/withdrawn.json');if(generation!==catalogueGeneration)throw historyUnavailable();history=window.KampTrailListingHistory.validateHistory(data);historyDigest=historyDigests.get(data);historyIds=window.KampTrailListingHistory.historyMap(history);state.historyStatus='ready';return history;}
+      try{const data=await fetchJSON('data/campsites/withdrawn.json');if(generation!==catalogueGeneration)throw historyUnavailable();return useHistory(data);}
       catch(error){if(generation===catalogueGeneration)state.historyStatus='unavailable';throw historyUnavailable();}
       finally{if(generation===catalogueGeneration){historyTask=null;notify();}}
     })();}
@@ -136,13 +140,17 @@
   // 1. A file is saved only when it belongs to the saved set. Belonging counts before age: a copy that does not belong
   //    never keeps out one that does, whenever either was requested.
   // 2. Between two copies that belong equally, the one requested later stays. The time is kept with the copy. A time
-  //    ahead of the clock is ignored, or a corrected clock would hold back every later save.
+  //    ahead of the clock is ignored, or a corrected clock would hold back every later save. A publication is as old as
+  //    the latest request that returned its history, so a repeat visit makes the saved one newer.
   // 3. The saved metadata decides which history is in use: the copy stored under the hash it names, or withdrawn.json
   //    when there is none (the only copy that versions before 2.71.1 kept). A new history waits in memory for its
   //    metadata, and replacePair saves the two so that a failure or an end of the visit at any step leaves one usable pair.
+  // 4. Metadata read from the saved copies comes with the saved history it names (readSavedPair), so a reader that
+  //    overlaps a switch by another tab never combines two publications.
   const cacheWrites=new Map(),REQUESTED='X-KampTrail-Requested';
   const IN_SET=['history','index','search','identityHosts','geojson'];
   let pendingHistory=null;
+  const savedReads=new WeakSet(); // Data that came from the saved copies, not from the network.
   const savedURL=name=>new URL('data/campsites/'+name,window.location.href).href;
   async function acrossTabs(target,write){
     const locks=globalThis.navigator?.locks;if(!locks?.request)return write();
@@ -164,15 +172,30 @@
     return (named&&await cache.match(savedURL(`withdrawn.${named}.json`)))||cache.match(savedURL('withdrawn.json'));
   }
   const savedHistoryHash=async cache=>{const saved=await savedHistory(cache);return saved?textHash(await saved.text()):null;};
+  // Whether the history in use was requested after this time. It can be saved twice, and either copy can be the later one.
+  async function historyIsNewer(cache,asked){
+    const used=await savedHistory(cache);if(!used||isOlder(used,asked))return !!used;
+    const other=await cache.match(savedURL('withdrawn.json'));
+    return isOlder(other,asked)&&await textHash(await other.text())===await textHash(await used.text());
+  }
   async function saveHistory(cache,target,copy,data,load){
-    if(isOlder(await savedHistory(cache),load.asked))return;
+    if(await historyIsNewer(cache,load.asked))return;
     const hash=historyDigests.get(data),index=await readSaved(await cache.match(savedURL('index.json')));
     if(index?.history_sha256&&index.history_sha256!==hash){pendingHistory={hash,copy,asked:load.asked,generation:load.generation};return;}
-    pendingHistory=null;await putCopy(cache,target.url,copy,load.asked);
+    pendingHistory=null;await renewHistory(cache,hash,copy,load.asked);
+  }
+  // The history in use again: both copies take the new time. A tab of an earlier version writes withdrawn.json without one.
+  async function renewHistory(cache,hash,copy,asked){
+    const named=savedURL(`withdrawn.${hash}.json`),again=await cache.match(named)&&copy.clone();
+    await putCopy(cache,savedURL('withdrawn.json'),copy,asked);if(again)await putCopy(cache,named,again,asked);
   }
   async function saveIndex(cache,target,copy,data,load,url){
-    const waiting=pendingHistory,replaces=waiting?.hash===data.history_sha256&&waiting?.generation===catalogueGeneration&&!isOlder(await savedHistory(cache),waiting.asked);
-    if(replaces)return replacePair(cache,target,copy,load,waiting);
+    const waiting=pendingHistory;
+    if(waiting?.hash===data.history_sha256&&waiting?.generation===catalogueGeneration&&!await historyIsNewer(cache,waiting.asked)){
+      if(await savedHistoryHash(cache)!==waiting.hash)return replacePair(cache,target,copy,load,waiting);
+      // Another tab saved this history meanwhile. Its metadata can be the later one, so the ordinary rules decide.
+      pendingHistory=null;await renewHistory(cache,waiting.hash,waiting.copy,waiting.asked);
+    }
     if(await belongsToSet(cache,target,data,load,url)&&load.current())await putCopy(cache,target.url,copy,load.asked);
   }
   // The history goes under its own name first, where it changes nothing. Saving the metadata is the one step that
@@ -185,6 +208,17 @@
       if(pendingHistory===waiting)pendingHistory=null;
       await putCopy(cache,savedURL('withdrawn.json'),waiting.copy,waiting.asked);
     }finally{await dropUnusedHistories(cache);}
+  }
+  // The saved metadata and its history, read again when another tab switches the pair between the two reads.
+  async function readSavedPair(){
+    const target=datasetCacheTarget('data/campsites/index.json'),cache=await window.caches.open(target.name);
+    for(let turn=0;turn<3;turn++){
+      const index=await readSaved(await cache.match(target.url)),copy=index&&await savedHistory(cache);
+      if(!copy||!validDataset(index,target))return null;
+      const data=await decodeDataset(copy,{kind:'history'});
+      if(historyDigests.get(data)===index.history_sha256)return {index,history:data};
+    }
+    return null;
   }
   // Removes named copies that the saved metadata does not use. A copy left behind is only spent space.
   async function dropUnusedHistories(cache){
@@ -258,7 +292,7 @@
           if (cached?.ok) { const data=await decodeDataset(cached,target,url);load.check();
             // A saved name file for another history counts as not saved. The history and metadata in use are fine.
             const belongs=!['search','identityHosts'].includes(target.kind)||data?.history_sha256===historyDigest;
-            if(belongs&&validDataset(data,target))return data; }
+            if(belongs&&validDataset(data,target)){savedReads.add(data);return data;} }
         } catch(cacheError) { console.warn('Saved data could not be read:',cacheError.message); }
       }
       load.check();
@@ -271,7 +305,7 @@
     if(typeof CustomEvent==='function')window.dispatchEvent(new CustomEvent('kamptrail:dataupdated',{detail}));
   }
   async function loadIndex() {
-    if(!indexTask){const generation=catalogueGeneration;indexTask=(async()=>{await ensureHistory();const data=await fetchJSON('data/campsites/index.json');if(generation!==catalogueGeneration)throw historyUnavailable();checkHistoryBinding(data);state.index=data;if(check.states)checkMetadata().then(()=>announceCheck());return data;})().catch(error=>{if(generation===catalogueGeneration)state.historyStatus='unavailable';throw historyUnavailable();}).finally(()=>{if(generation===catalogueGeneration)indexTask=null;});}
+    if(!indexTask){const generation=catalogueGeneration;indexTask=(async()=>{await ensureHistory();let data=await fetchJSON('data/campsites/index.json');if(generation!==catalogueGeneration)throw historyUnavailable();if(savedReads.has(data)&&data.history_sha256!==historyDigest){const pair=await readSavedPair().catch(()=>null);if(generation!==catalogueGeneration)throw historyUnavailable();if(pair){useHistory(pair.history);data=pair.index;}}checkHistoryBinding(data);state.index=data;if(check.states)checkMetadata().then(()=>announceCheck());return data;})().catch(error=>{if(generation===catalogueGeneration)state.historyStatus='unavailable';throw historyUnavailable();}).finally(()=>{if(generation===catalogueGeneration)indexTask=null;});}
     return indexTask;
   }
   // 2.67.0: whether the state of a listing may be shown. One answer for the whole app, kept here because every path
@@ -551,6 +585,11 @@
       state.usfsDetails=data;
     }catch(err){console.warn('Forest Service site evidence unavailable; listings still load.',err.message);}
   }
+  let followedSwitch=false;
+  async function savedCopiesSwitched(){
+    const pair=await readSavedPair().catch(()=>null),key=index=>JSON.stringify([index?.history_sha256,index?.source_sha256]);
+    return !!pair&&key(pair.index)!==key(state.index);
+  }
   async function loadState(code,{retry=false}={}) {
     if(!STATE_BOUNDS[code])return;
     ensureIdentity(retry);
@@ -574,6 +613,12 @@
         updateMarkers(); // Terrain lookup must not delay otherwise usable campsite markers.
         await loadElevation(code,retry);
       }catch(error){
+        if(generation!==catalogueGeneration)return;
+        // Another tab switched the saved copies after this one read their metadata. With no listings shown yet, start
+        // again once from the current ones.
+        if(!followedSwitch&&state.index&&!error.historyBinding&&!state.loadedStates.size&&await savedCopiesSwitched()&&generation===catalogueGeneration&&!state.loadedStates.size){
+          followedSwitch=true;await api.retryHistory().catch(()=>{});return;
+        }
         if(generation!==catalogueGeneration)return;
         const message=error.name==='AbortError'?'Request timed out':error.message;
         state.failed.set(code,{error:message,at:Date.now()});

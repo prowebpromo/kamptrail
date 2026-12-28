@@ -8,7 +8,8 @@ Version 2.71.1, service worker cache `kt-v145`. Built on 2.71.0. Five follow-ups
 3. "RV" before a state code. `RV LA` found nothing while `R.V. LA` and `RV, LA` found 37. All of them now give the same matches. The exception is for "RV" only. Other short first words ("El", "La", "Mt") begin place names, so a two-letter code still needs two words before it.
 4. Two open tabs (`saveResponse` in `data-loader.js`, `keepsSet` in `service-worker.js`). A tab opened before a data update could save its older files over the newer ones, and offline lookup then said that listing history was unavailable. The saved catalogue files are now one set: the listing history, the metadata and name files made for it, and the listing files whose hashes the metadata names.
    - A file is saved only when it belongs to the saved set. Belonging counts before age.
-   - Between two copies that belong equally, the one requested later stays. The time is taken when the file itself is requested and is kept with the copy.
+   - Between two copies that belong equally, the one requested later stays. The time is taken when the file itself is requested and is kept with the copy. A repeat visit gives the saved history the new time, so a delayed answer from before that visit cannot replace it.
+   - Metadata read from the saved copies always comes with the saved history it names (`readSavedPair`). An offline page that overlaps a switch by another tab uses one publication.
    - The saved metadata decides which listing history is in use. A new history waits for its metadata. It is then saved first under its own name (`withdrawn.<hash>.json`), where it changes nothing. Saving the metadata is the single step that switches to the new pair. `withdrawn.json` is updated after that, for earlier versions. A failure or an interruption at any step leaves one complete pair (`replacePair` and `savedHistory`).
    - Copies saved by earlier versions have only `withdrawn.json`. They are read as before.
    - A saved name list or merge file made for another history counts as not saved. It no longer makes the listing history look unavailable.
@@ -29,7 +30,15 @@ The 2.67.0 notes say that "R.V.", "R V" and "RV" give the same matches. That hol
 - P1. The history and its metadata were two writes. When storage was full, or the page was reset between them, the saved set had the new history and the old metadata, and offline use said that listing history was unavailable. This is also in 2.71.0. The switch is now one write, as described in item 4.
 - Found while failing every write step: when the metadata was new but the saved merge file (`identity-hosts.json`) or name list was still the earlier one, offline use also said that listing history was unavailable. Both are also in 2.71.0. Both are fixed.
 
+## Third review (Codex, head eaa9aa26, verdict HOLD) and what changed
+- The paired-write finding is closed.
+- P1. A delayed answer from an older tab could replace a catalogue that had been visited again later. The repeat visit renewed the time on `withdrawn.json`, but the age was read from the copy under its own name. Both copies now take the new time, and the later of the two counts. 2.71.0 has the same result for another reason.
+- P2. An offline page that read the history, and then the metadata after another tab had switched both, said that listing history was unavailable. This is also in 2.71.0. It now reads the saved pair again. Metadata from the network that does not fit the history is still refused.
+- Found while testing orders in combination: metadata requested earlier could replace later metadata when two publications share a new history, and an offline page whose listing file was replaced before it was read showed no listings. In the second case the page starts again once from the current copies, if it shows no listings yet.
+
 ## Limits
+- If saving `withdrawn.json` fails after the switch, a tab of 2.71.0 finds no usable history offline until the next complete visit. Version 2.71.1 is not affected. Codex accepted this as a disclosed limit.
+- An open page keeps the publication it loaded. Offline, it does not use name lists or listing files that another tab saved for a newer one until the page is loaded again.
 - The saved listing history takes about 0.7 MB more, because it is kept under two names after a data update.
 - A dotted state without a comma (`Albany N.Y.`) is still read as part of the name.
 - If a visit saves a newer listing history and its metadata but never loads the name list, the older saved list is refused offline, as before. In the same way, saved listing files of states not visited since a data update are refused offline.

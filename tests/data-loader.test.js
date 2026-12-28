@@ -516,6 +516,92 @@ test('the service worker reads the history that the saved metadata names',async(
  for(const name of ['index.json','search-index.json','identity-hosts.json'])assert.equal(await savedHistory(name),after.hash,name);
  await set.offline();
 });
+// Codex review of head eaa9aa26: how old the saved publication is, and readers that overlap a switch.
+const turns=()=>{let queue=Promise.resolve();return {locks:{request:(name,options,run)=>{const turn=queue.then(run);queue=turn.catch(()=>{});return turn;}}};};
+for(const locked of [false,true])for(const earlier of [false,true])
+test('a delayed answer cannot replace a catalogue that was visited again later'+(locked?', with browser locks':'')+(earlier?', also after a tab of 2.71.0 saved withdrawn.json again':''),async()=>{
+ const set=catalogueSet(),{publish,tab,saved,visit,offline,caches}=set,before=publish('Before',0),after=publish('After',1),extra=locked?{navigator:turns()}:{};
+ await visit(before,extra);await visit(after,extra);
+ const wait=gate();let asked=false;const old=tab(async url=>{if(url.endsWith('withdrawn.json')){asked=true;await wait.wait;}return before.fetcher(url);},extra);
+ const work=old.api.init(old.map).then(()=>old.api.loadSearchIndex()).catch(()=>{});await until(()=>asked,'the older tab asked for its history');
+ await visit(after,extra);const complete=await saved();assert.equal(complete.index,after.hash);await offline();
+ if(earlier){const store=caches.stores.get(dataKey),url=set.root+'data/campsites/withdrawn.json';store.set(url,new Response(await store.get(url).clone().text()));}
+ wait.open();await work;await settled();assert.deepEqual(await saved(),complete);await offline();
+});
+test('metadata requested earlier cannot replace later metadata for the same new history',async()=>{
+ const set=catalogueSet(),{publish,tab,saved,visit,offline}=set,middle=publish('After',1),late=publish('After',2);await visit(publish('Before',0));
+ const hold=(publication,file)=>{const wait=gate(),h=tab(async url=>{if(url===file&&!hold[file]){hold[file]=true;await wait.wait;}return publication.fetcher(url);});return {wait,work:h.api.init(h.map).then(()=>h.api.loadSearchIndex()).catch(()=>{})};};
+ const HISTORY='data/campsites/withdrawn.json',INDEX='data/campsites/index.json';
+ const second=hold(late,HISTORY);await until(()=>hold[HISTORY]);const first=hold(middle,INDEX);await until(()=>hold[INDEX]);
+ second.wait.open();await second.work;await settled();const complete=await saved();assert.equal(complete.source,late.source);
+ first.wait.open();await first.work;await settled();assert.deepEqual(await saved(),complete);await offline();
+});
+for(const earlier of [false,true])
+test('an offline reader that overlaps a switch by another tab uses one publication'+(earlier?', from copies of 2.71.0':''),async()=>{
+ const set=catalogueSet(),{publish,saved,visit,offline}=set,before=publish('Before',0),after=publish('After',1);await visit(before);if(earlier)await asEarlierVersion(set);
+ // The history is read. The request for the metadata fails and stops before the saved copy is read.
+ const wait=gate();let asked=false;const h=set.tab(async url=>{if(url==='data/campsites/index.json'&&!asked){asked=true;await wait.wait;}throw new TypeError('Offline');});
+ const work=h.api.init(h.map);await until(()=>asked,'the reader has its history');await settled();
+ await visit(after);wait.open();await work;await settled();
+ assert.equal(h.api.getLoadStatus().history,'ready');assert.equal(h.api.getAllCampsites().length,1);assert.equal((await h.api.loadSearchIndex()).sites.length,1);
+ assert.equal((await h.api.resolveListing('ridb:123')).kind,'active');assert.equal((await saved()).index,after.hash);await offline();
+});
+test('an offline reader whose listing file was replaced before it was read starts again once',async()=>{
+ const set=catalogueSet(),{publish,visit}=set,before=publish('Before',0),after=publish('After',1);await visit(before);
+ const wait=gate();let asked=false;const h=set.tab(async url=>{if(url.endsWith('NY_merged.geojson')&&!asked){asked=true;await wait.wait;}throw new TypeError('Offline');});
+ const work=h.api.init(h.map);await until(()=>asked,'the reader has its metadata');await visit(after);wait.open();await work;await settled();
+ assert.equal(h.api.getLoadStatus().history,'ready');assert.equal(h.api.getAllCampsites().length,1);assert.equal(h.api.getLoadStatus().failedStates.length,0);assert.equal((await h.api.loadSearchIndex()).sites.length,1);
+});
+test('metadata from the network that does not fit the history is still refused',async()=>{
+ const set=catalogueSet(),{publish,tab,saved,visit,offline}=set,before=publish('Before',0),after=publish('After',1);await visit(before);const complete=await saved();
+ const h=tab(async url=>(url.endsWith('withdrawn.json')?before:after).fetcher(url));await h.api.init(h.map);
+ assert.equal(h.api.getLoadStatus().history,'unavailable');assert.equal(h.api.getAllCampsites().length,0);assert.deepEqual(await saved(),complete);await offline();
+});
+test('visits, repeat visits, slow answers and offline readers in random order never bring an earlier publication back',async()=>{
+ let seed=Number(process.env.KT_SEED)||5;const random=n=>{seed=(seed*48271)%2147483647;return seed%n;},pause=async n=>{for(let i=random(n);i>0;i--)await new Promise(r=>setImmediate(r));};
+ for(let round=0;round<(Number(process.env.KT_ROUNDS)||60);round++){
+  const set=catalogueSet(),{publish,tab,visit,saved,offline}=set,why='round '+round,navigator=turns();
+  // Publications 0 and 1 share a listing history, and so do 2 and 3. All differ in their listing files.
+  const pages=[0,1,2,3].map(i=>publish('History '+(i>>1),i)),number=source=>pages.findIndex(page=>page.source===source);let live=0,last=0;await visit(pages[0]);
+  const caches={...set.caches,async open(name){const cache=await set.caches.open(name);return {...cache,
+   async match(url){await pause(3);return cache.match(url);},
+   async put(url,copy){await pause(3);await cache.put(url,copy);
+    if(!url.endsWith('campsites/index.json'))return;
+    const now=number((await saved()).source);if(now<last)last=Infinity;else last=now;}};}};
+  // The site answers with what was published when it was asked. The answer can take long.
+  const online=async url=>{const page=pages[live];await pause(random(4)?6:60);return page.fetcher(url);};
+  const people=[];
+  for(let i=0;i<6;i++){
+   await pause(25);if(live<3&&random(2))live++;
+   const offlineReader=random(3)===0,h=tab(offlineReader?async()=>{await pause(20);throw new TypeError('Offline');}:online,{caches,navigator});
+   people.push(h.api.init(h.map).then(async()=>{
+    if(offlineReader){assert.equal(h.api.getLoadStatus().history,'ready',why+', reader '+i);return;}
+    await h.api.loadSearchIndex().catch(()=>{});if(random(2))await h.api.retryHistory().then(()=>h.api.loadSearchIndex(true)).catch(()=>{});
+   }));
+  }
+  await Promise.all(people);await settled();assert.notEqual(last,Infinity,why+': an earlier publication came back');
+  const h=tab(online,{navigator});await h.api.init(h.map);await h.api.loadSearchIndex();await settled();
+  const now=await saved();assert.equal(number(now.source),live,why);assert.equal(now.history,now.index,why);assert.equal(now.names,now.source,why);assert.equal(now.listing,now.source,why);await offline(why);
+ }
+});
+test('tabs that keep getting an earlier publication never replace one whose history was requested and saved later',async()=>{
+ let seed=Number(process.env.KT_SEED)||5;const random=n=>{seed=(seed*48271)%2147483647;return seed%n;},pause=async n=>{for(let i=random(n);i>0;i--)await new Promise(r=>setImmediate(r));};
+ for(let round=0;round<(Number(process.env.KT_ROUNDS)||60);round++){
+  const set=catalogueSet(),{publish,tab,saved,offline}=set,why='round '+round,navigator=turns(),pages=['Before','After'].map((note,i)=>publish(note,i));
+  // For each publication: the latest request for its history, and the latest one whose visit is complete.
+  let time=0,using=null,wrong=null;const asked=[0,0],completed=[0,0];
+  const caches={...set.caches,async open(name){const cache=await set.caches.open(name);return {...cache,async match(url){await pause(3);return cache.match(url);},async put(url,copy){await pause(3);await cache.put(url,copy);
+   if(!url.endsWith('campsites/index.json'))return;const hash=await set.savedHistory('index.json'),now=pages.findIndex(page=>page.hash===hash);
+   if(using!==null&&using!==now&&completed[using]>asked[now])wrong=`publication ${now} replaced ${using}`;using=now;}};}};
+  const people=[];
+  for(let i=0;i<7;i++){
+   const page=i<2?i:random(2);let mine=0;const h=tab(async url=>{if(url.endsWith('withdrawn.json'))asked[page]=mine=++time;await pause(url.endsWith('withdrawn.json')&&random(2)?250:8);return pages[page].fetcher(url);},{caches,navigator});
+   const visit=h.api.init(h.map).then(()=>h.api.loadSearchIndex()).catch(()=>{}).then(()=>{completed[page]=Math.max(completed[page],mine);});people.push(visit);
+   if(i<2||random(2))await visit;else await pause(20);
+  }
+  await Promise.all(people);await settled();assert.equal(wrong,null,why);const now=await saved();assert.equal(now.history,now.index,why);assert.equal(now.listing,now.source,why);assert.equal(now.names,now.source,why);await offline(why);
+ }
+});
 test('settleVerification waits for metadata that is still on its way',async()=>{
  const f=verificationFixture(),held=gate();
  const h=harness(async url=>{const answer=await f.fetcher(url);if(url==='data/campsites/index.json')await held.wait;return answer;},{historyFixture:false});
