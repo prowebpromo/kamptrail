@@ -124,41 +124,75 @@
   let loadOrder=0;
   function startLoad(){
     const generation=catalogueGeneration;let replaced=false;
-    const load={order:++loadOrder,asked:Date.now(),generation,abort:null,
+    const load={order:++loadOrder,asked:0,generation,abort:null,
       current:()=>!replaced&&generation===catalogueGeneration,
       check(){if(!load.current())throw historyUnavailable();},
       replace(){replaced=true;load.abort?.();}};
     return load;
   }
-  // Saved copies are written one at a time per file, and never by an older request over a newer one.
-  // Other open tabs write the same copies. There an older request is told by the time it was made, kept with the copy,
-  // and a file made for one listing history is saved only beside that history, so the set on the device stays usable.
-  // The time is ignored when it lies ahead of the clock, or a corrected clock would hold back every later save.
+  // The saved copies are shared by every open tab. The catalogue files among them form one set: the listing history, the
+  // metadata (index.json) and name files made for that history, and the listing files whose hashes the metadata names.
+  // Only this loader writes that set. The service worker passes the loader's requests through.
+  // 1. A file is saved only when it belongs to the saved set. Belonging counts before age: a copy that does not belong
+  //    never keeps out one that does, whenever either was requested.
+  // 2. Between two copies that belong equally, the one requested later stays. The time is kept with the copy. A time
+  //    ahead of the clock is ignored, or a corrected clock would hold back every later save.
+  // 3. A new listing history waits in memory for its metadata, and the two are saved together, so a visit that ends
+  //    between them leaves the earlier set usable.
   const cacheWrites=new Map(),REQUESTED='X-KampTrail-Requested';
-  async function acrossTabs(target,data,write){
+  const IN_SET=['history','index','search','identityHosts','geojson'];
+  let pendingHistory=null;
+  const savedURL=name=>new URL('data/campsites/'+name,window.location.href).href;
+  async function acrossTabs(target,write){
     const locks=globalThis.navigator?.locks;if(!locks?.request)return write();
-    const name=target.name+(target.kind==='history'||data.history_sha256?'':':'+target.url);
+    // One turn for the whole set. Listing files only read the metadata, so they can share a turn with each other.
+    const name=target.name+(IN_SET.includes(target.kind)?'':':'+target.url),mode=target.kind==='geojson'?'shared':'exclusive';
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3000);
-    try{return await locks.request(name,{signal:controller.signal},()=>{clearTimeout(timer);return write();});}finally{clearTimeout(timer);}
+    try{return await locks.request(name,{mode,signal:controller.signal},()=>{clearTimeout(timer);return write();});}finally{clearTimeout(timer);}
   }
-  async function mayReplace(cache,target,data,load){
-    const asked=Number((await cache.match(target.url))?.headers?.get(REQUESTED));
-    if(asked>load.asked&&asked<=Date.now())return false;
-    if(target.kind==='history'||!data.history_sha256)return true;
-    const saved=await cache.match(new URL('data/campsites/withdrawn.json',window.location.href).href);
-    return !saved||data.history_sha256===await textHash(await saved.text());
+  const isOlder=(saved,asked)=>{const at=Number(saved?.headers?.get(REQUESTED));return at>asked&&at<=Date.now();};
+  function putCopy(cache,url,copy,asked){
+    if(!copy.headers)return cache.put(url,copy);
+    const headers=new Headers(copy.headers);headers.set(REQUESTED,String(asked));
+    return cache.put(url,new Response(copy.body,{status:copy.status,statusText:copy.statusText,headers}));
   }
-  function saveResponse(target,copy,data,load){
+  const readSaved=async copy=>{try{return copy?await copy.json():null;}catch{return null;}};
+  const savedHistoryHash=async cache=>{const saved=await cache.match(savedURL('withdrawn.json'));return saved?textHash(await saved.text()):null;};
+  async function saveHistory(cache,target,copy,data,load){
+    if(isOlder(await cache.match(target.url),load.asked))return;
+    const hash=historyDigests.get(data),index=await readSaved(await cache.match(savedURL('index.json')));
+    if(index?.history_sha256&&index.history_sha256!==hash){pendingHistory={hash,copy,asked:load.asked,generation:load.generation};return;}
+    pendingHistory=null;await putCopy(cache,target.url,copy,load.asked);
+  }
+  // Saves the waiting history when this metadata was made for it and no later history was saved meanwhile.
+  async function savePendingHistory(cache,data){
+    const waiting=pendingHistory;if(!waiting||waiting.hash!==data.history_sha256||waiting.generation!==catalogueGeneration)return;
+    const url=savedURL('withdrawn.json');if(isOlder(await cache.match(url),waiting.asked))return;
+    await putCopy(cache,url,waiting.copy,waiting.asked);pendingHistory=null;
+  }
+  async function belongsToSet(cache,target,data,load,url){
+    const index=target.kind==='index'?null:await readSaved(await cache.match(savedURL('index.json')));
+    // decodeDataset has checked this file against the metadata in use, so that hash is the file's own.
+    if(target.kind==='geojson')return !index?.source_sha256||index.source_sha256[url]===state.index?.source_sha256?.[url];
+    const hash=await savedHistoryHash(cache),sources=index&&JSON.stringify(index.source_sha256);
+    // 0: made for another history. 1: made for the saved history. 2: also from the same listing files as the metadata.
+    const fit=file=>!file||(hash&&file.history_sha256!==hash)?0:target.kind==='search'&&sources&&JSON.stringify(file.source_sha256)===sources?2:1;
+    const own=fit(data),best=target.kind==='search'&&sources?2:1;if(!own)return false;
+    const saved=await cache.match(target.url),older=isOlder(saved,load.asked);if(!saved||(own===best&&!older))return true;
+    const other=fit(await readSaved(saved));return own===other?!older:own>other;
+  }
+  function saveResponse(target,copy,data,load,url){
     const last=cacheWrites.get(target.url)||{order:0,done:Promise.resolve()};
     const done=last.done.then(async()=>{
       const cache=await window.caches.open(target.name),entry=cacheWrites.get(target.url);
       if(!load.current()||load.order<entry.order)return;
       entry.order=load.order;
-      await acrossTabs(target,data,async()=>{
-        if(!load.current()||!await mayReplace(cache,target,data,load))return;
-        if(!copy.headers)return cache.put(target.url,copy);
-        const headers=new Headers(copy.headers);headers.set(REQUESTED,String(load.asked));
-        await cache.put(target.url,new Response(copy.body,{status:copy.status,statusText:copy.statusText,headers}));
+      await acrossTabs(target,async()=>{
+        if(!load.current())return;
+        if(target.kind==='history')return saveHistory(cache,target,copy,data,load);
+        if(target.kind==='index')await savePendingHistory(cache,data);
+        const wanted=IN_SET.includes(target.kind)?await belongsToSet(cache,target,data,load,url):!isOlder(await cache.match(target.url),load.asked);
+        if(wanted&&load.current())await putCopy(cache,target.url,copy,load.asked);
       });
     }).catch(error=>console.warn('Offline data cache unavailable:',error.message));
     cacheWrites.set(target.url,Object.assign(last,{done}));
@@ -166,13 +200,18 @@
   }
   async function fetchJSON(url,load=startLoad()) {
     const controller=new AbortController(), target=datasetCacheTarget(url);
-    const timer=setTimeout(()=>controller.abort(),12000);load.abort=()=>controller.abort();
+    // The time the file itself is requested. What the load waited for before that does not make it older.
+    load.asked=Date.now();
+    const controlled=!!globalThis.navigator?.serviceWorker?.controller;
+    // Behind the worker these files always fell back to the saved copy after 8 seconds.
+    const patience=controlled&&['index','identityHosts','geojson'].includes(target?.kind)?8000:12000;
+    const timer=setTimeout(()=>controller.abort(),patience);load.abort=()=>controller.abort();
     try {
       // Ask the worker to signal network loss even if navigator.onLine is still true.
       // Validation, exact-byte history binding and cache ownership stay here.
-      const pageOwned=['history','amenityEvidence','usfsSiteEvidence','search'].includes(target?.kind);
+      const pageOwned=[...IN_SET,'amenityEvidence','usfsSiteEvidence'].includes(target?.kind);
       const options={signal:controller.signal};
-      if(pageOwned && globalThis.navigator?.serviceWorker?.controller)
+      if(pageOwned && controlled)
         options.headers={'X-KampTrail-Fallback':'page'};
       const response=await fetch(url,options);load.check();
       if(pageOwned && response.status===204 && response.headers.get('X-KampTrail-Offline')==='1')
@@ -186,7 +225,7 @@
       // A name list for another listing history is refused here, so it is never saved.
       if(target?.kind==='search')checkHistoryBinding(data);
       // Persist the original, validated response even before a service worker controls this visit.
-      if (target && copy) {await saveResponse(target,copy,data,load);load.check();}
+      if (target && copy) {await saveResponse(target,copy,data,load,url);load.check();}
       return data;
     } catch(error) {
       load.check();

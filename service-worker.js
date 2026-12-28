@@ -157,9 +157,10 @@ self.addEventListener('fetch',event=>{
   if(url.href===new URL('data/campsites/coordinate-index.json',self.registration.scope).href)return;
   // Only the page validates and stores these datasets. An opted-in loader can
   // distinguish transport loss from HTTP failures without an uncaught resource error.
-  // The national name list joins them when the loader asks for it. A plain request for it is still answered below.
+  // The other catalogue files join them when the loader asks. A plain request for one is still answered below.
   const fromLoader=request.method==='GET' && request.headers?.get('X-KampTrail-Fallback')==='page';
-  if(['ridb-amenities.json','usfs-site-amenities.json','withdrawn.json',...(fromLoader?['search-index.json']:[])].some(name=>
+  const listingFile=url.href.startsWith(new URL('data/campsites/',self.registration.scope).href) && url.pathname.endsWith('.geojson');
+  if((fromLoader && listingFile) || ['ridb-amenities.json','usfs-site-amenities.json','withdrawn.json',...(fromLoader?['search-index.json','index.json','identity-hosts.json']:[])].some(name=>
     url.href===new URL('data/campsites/'+name,self.registration.scope).href)){
     if(fromLoader){
       event.respondWith(fetch(request).catch(error=>{
@@ -269,6 +270,24 @@ async function asset(request) {
     return new Response('',{status:503,statusText:'Unavailable offline'});
   }
 }
+// The page loader owns the saved catalogue set (data-loader.js). A plain request, for example from a page of an earlier
+// version, may add a missing file that belongs to the set or replace one that does not. It never breaks the set.
+async function keepsSet(cache,path,response,saved) {
+  const scope=new URL('data/campsites/',self.registration.scope),read=name=>cache.match(new URL(name,scope).href);
+  const digest=async copy=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',await copy.arrayBuffer()))].map(v=>v.toString(16).padStart(2,'0')).join('');
+  if(path.endsWith('.geojson')){
+    const index=await (await read('index.json'))?.json(),sources=index?.source_sha256;
+    return !sources || sources[path.slice(new URL(self.registration.scope).pathname.length)]===await digest(response);
+  }
+  if(!['index.json','search-index.json','identity-hosts.json'].some(name=>path===new URL(name,scope).pathname))return true;
+  const history=await read('withdrawn.json');if(!history)return true;
+  const hash=await digest(history);if((await response.json()).history_sha256!==hash)return false;
+  return !saved || (await saved.json()).history_sha256!==hash;
+}
+async function setTurn(write) {
+  const locks=self.navigator?.locks;if(!locks?.request)return write();
+  return locks.request(DATA_CACHE,{signal:AbortSignal.timeout(3000)},write);
+}
 // Two requests for one file can finish out of order. The later request's answer is the one that stays saved, and
 // answers are written one at a time.
 let dataOrder=0;const dataSaved=new Map();
@@ -295,7 +314,9 @@ async function visitedData(request,event) {
     if(!valid)throw new Error('Invalid dataset');
     const last=dataSaved.get(path);
     if(!last||order>last.order){
-      const copy=response.clone(),done=Promise.resolve(last?.done).catch(()=>{}).then(()=>cache.put(request,copy));
+      const copy=response.clone(),done=Promise.resolve(last?.done).catch(()=>{}).then(()=>setTurn(async()=>{
+        if(await keepsSet(cache,path,copy.clone(),await cache.match(request,{ignoreSearch:true})))await cache.put(request,copy);
+      })).catch(()=>{});
       dataSaved.set(path,{order,done});await done;
     }
     return response;
