@@ -299,8 +299,11 @@ test('a replaced request fails with its replacement, also when an older list is 
 // Two open tabs share the saved copies. Each harness is a tab. The older one was published with another listing history.
 function twoTabs(){
  const caches=cacheStorage(),location={href:'https://example.test/kamptrail/'},digest=raw=>require('node:crypto').createHash('sha256').update(raw).digest('hex');
- const publish=note=>{
-  const f=historicalFixture(),raw=JSON.stringify({...f.history,listings:f.history.listings.map(l=>({...l,name:note}))})+'\n',hash=digest(raw);
+ // withdrawn: this publication also retires ridb:123, the one current listing of the fixture.
+ const publish=(note,{withdrawn=false}={})=>{
+  const f=historicalFixture(),retired=f.history.listings.map(l=>({...l,name:note}));
+  if(withdrawn)retired.push({...retired[0],id:'ridb:123',legacy_ids:[],name:'Current Campground',source_dates:[{source_record_id:'ridb:123',retrieved_at:'2026-12-01',updated_at:null}],source_urls:[{source_record_id:'ridb:123',url:'https://www.recreation.gov/camping/campgrounds/123'}],reason:'source_absent_latest_feed',archived_at:'2026-12-20T12:00:00Z'});
+  const raw=JSON.stringify({...f.history,listings:retired})+'\n',hash=digest(raw);
   return {hash,fetcher:async url=>{
    if(url.endsWith('withdrawn.json'))return new Response(raw);
    const answer=await f.fetcher(url);if(!/(?:campsites\/index|search-index|identity-hosts)\.json$/.test(url))return answer;
@@ -348,8 +351,8 @@ test('saves that belong to one listing history take turns across tabs, and a stu
 function catalogueSet(){
  const base=twoTabs(),digest=raw=>require('node:crypto').createHash('sha256').update(raw).digest('hex'),NY='data/campsites/NY_merged.geojson',root='https://example.test/kamptrail/';
  let clock=1e12;class Clock extends Date{static now(){return ++clock;}}
- const publish=(note,data)=>{
-  const from=base.publish(note),raw=historicalFixture().sourceRaw+' '.repeat(data),source_sha256={[NY]:digest(raw)};
+ const publish=(note,data,options)=>{
+  const from=base.publish(note,options),raw=historicalFixture().sourceRaw+' '.repeat(data),source_sha256={[NY]:digest(raw)};
   return {hash:from.hash,source:digest(raw),fetcher:async url=>{
    if(url===NY)return new Response(raw);
    const answer=await from.fetcher(url);if(!/campsites\/(?:index|search-index)\.json$/.test(url))return answer;
@@ -462,7 +465,7 @@ test('storage that fails while the new metadata is saved leaves the earlier cata
  const set=catalogueSet(),{publish,tab,saved,visit,offline}=set,before=publish('Before',0),after=publish('After',1);await visit(before);await offline();
  const complete=await saved(),store=faultyStore(set,(step,apply)=>step.kind==='put'&&step.file==='index.json'?full():apply());
  const h=tab(after.fetcher,{caches:store.caches});await h.api.init(h.map);await h.api.loadSearchIndex();assert.equal(h.api.getAllCampsites().length,1,'the visit itself goes on');
- assert.ok(store.steps.some(step=>step.file==='index.json'));assert.deepEqual(await saved(),complete);assert.deepEqual(namedHistories(set),[],'the unused new history is removed');await offline();
+ assert.ok(store.steps.some(step=>step.file==='index.json'));assert.deepEqual(await saved(),complete);assert.deepEqual(namedHistories(set),[after.hash],'the new history is kept for its withdrawals');await offline();
  await visit(after);assert.equal((await saved()).index,after.hash);assert.deepEqual(namedHistories(set),[after.hash]);await offline();
 });
 test('a reset between the two writes, without a network, leaves the earlier catalogue usable offline',async()=>{
@@ -601,6 +604,123 @@ test('tabs that keep getting an earlier publication never replace one whose hist
   }
   await Promise.all(people);await settled();assert.equal(wrong,null,why);const now=await saved();assert.equal(now.history,now.index,why);assert.equal(now.listing,now.source,why);assert.equal(now.names,now.source,why);await offline(why);
  }
+});
+// Final review: every reader and writer against the rules in docs/RELEASE_2.71.1.md, in each of these conditions.
+const conditions=[];for(const worker of [false,true])for(const locked of [false,true])for(const earlier of [false,true])conditions.push({worker,locked,earlier,name:[worker?'service worker':'no worker',locked?'locks':'no locks',earlier?'copies of 2.71.0':'current copies'].join(', ')});
+// One site, many tabs. visit(network) opens a tab; look() is what a visitor finds there.
+function visitors({worker,locked,earlier}){
+ const set=catalogueSet(),shared=locked?turns():{},down=async()=>{throw new TypeError('Failed to fetch');};
+ const open=(network,caches=set.caches)=>set.tab(worker?withWorker(set,network):network,{caches,navigator:{...shared,...(worker?controlled:{})}});
+ const start=async(network,caches)=>{const h=open(network,caches);await h.api.init(h.map);await h.api.loadSearchIndex().catch(()=>{});await settled();return h;};
+ const look=async h=>({history:h.api.getLoadStatus().history,listing:await h.api.resolveListing('ridb:123').then(found=>found.kind,()=>'refused'),shown:h.api.getAllCampsites().length,names:await h.api.loadSearchIndex().then(list=>list.sites.length,()=>'refused')});
+ const seed=async publication=>{await start(publication.fetcher);if(earlier)await asEarlierVersion(set);};
+ return {...set,set,open,start,look,seed,down,cold:async()=>look(await start(down))};
+}
+const ACTIVE={history:'ready',listing:'active',shown:1,names:1},RETIRED={history:'ready',listing:'historical',shown:0,names:0};
+// Only these files arrive. After stop() nothing does.
+const only=(publication,...files)=>{const fetcher=async url=>{if(!files.some(file=>url.endsWith(file)))throw new TypeError('Failed to fetch');return publication.fetcher(url);};fetcher.stop=()=>{files=[];};return fetcher;};
+for(const condition of conditions){
+ test('a withdrawal confirmed by the network stays in force when its metadata fails ('+condition.name+')',async()=>{
+  const v=visitors(condition),before=v.publish('Before',0),after=v.publish('After',1,{withdrawn:true});await v.seed(before);assert.deepEqual(await v.cold(),ACTIVE);
+  const network=only(after,'withdrawn.json'),h=await v.start(network),found=await v.look(h);
+  assert.equal(found.history,'unavailable','the network history is not exchanged for a saved one');assert.equal(found.listing,'historical');assert.equal(found.shown,0);
+  // The earlier pair is still there for an offline visit, without the listing that was withdrawn.
+  assert.equal((await v.saved()).index,before.hash);assert.deepEqual(await v.cold(),RETIRED);
+  await assert.rejects(h.api.retryHistory(),'the same answer is refused again');network.stop();await h.api.retryHistory();assert.deepEqual(await v.look(h),RETIRED,'also after a reset without a network');
+  assert.deepEqual(await v.look(await v.start(after.fetcher)),RETIRED);assert.deepEqual(await v.cold(),RETIRED);assert.equal((await v.saved()).index,after.hash);
+  // A later publication can list it again.
+  const later=v.publish('Later',2);await v.start(later.fetcher);assert.deepEqual(await v.cold(),ACTIVE);assert.deepEqual(namedHistories(v.set),[later.hash]);
+ });
+ test('a withdrawal stays in force when storage is full for its history ('+condition.name+')',async()=>{
+  const v=visitors(condition),before=v.publish('Before',0),after=v.publish('After',1,{withdrawn:true});await v.seed(before);
+  const store=faultyStore(v.set,(step,apply)=>step.kind==='put'?full():apply()),network=only(after,'withdrawn.json'),h=await v.start(network,store.caches);
+  assert.equal((await v.look(h)).listing,'historical');network.stop();await h.api.retryHistory();assert.deepEqual(await v.look(h),RETIRED,'the tab that received it still knows it');
+  assert.equal((await v.saved()).index,before.hash);assert.equal((await v.cold()).history,'ready');
+ });
+ test('a saved history with metadata of another publication from the network is refused ('+condition.name+')',async()=>{
+  const v=visitors(condition),before=v.publish('Before',0),after=v.publish('After',1);await v.seed(before);const complete=await v.saved();
+  const h=await v.start(only(after,'campsites/index.json','search-index.json','_merged.geojson','identity-hosts.json')),found=await v.look(h);
+  assert.equal(found.history,'unavailable');assert.equal(found.shown,0);assert.notEqual(found.listing,'active');assert.deepEqual(await v.saved(),complete);assert.deepEqual(await v.cold(),ACTIVE);
+ });
+ test('an offline reader that overlaps a switch follows the withdrawal in it ('+condition.name+')',async()=>{
+  for(const file of ['campsites/index.json','_merged.geojson']){
+   const v=visitors(condition),before=v.publish('Before',0),after=v.publish('After',1,{withdrawn:true});await v.seed(before);
+   const wait=gate();let asked=false;const h=v.open(async url=>{if(url.endsWith(file)&&!asked){asked=true;await wait.wait;}return v.down();});
+   const work=h.api.init(h.map);await until(()=>asked,file);await settled();await v.start(after.fetcher);wait.open();await work;await settled();
+   assert.deepEqual(await v.look(h),RETIRED,file);assert.deepEqual(await v.cold(),RETIRED,file);
+  }
+ });
+ for(const broken of ['withdrawn.json','withdrawn.<hash>.json'])
+ test('a repeat visit protects the saved catalogue although '+broken+' could not be renewed ('+condition.name+')',async()=>{
+  const v=visitors(condition),before=v.publish('Before',0),after=v.publish('After',1);await v.seed(before);await v.start(after.fetcher);
+  const wait=gate();let asked=false;const old=v.open(async url=>{if(url.endsWith('withdrawn.json')){asked=true;await wait.wait;}return before.fetcher(url);});
+  const work=old.api.init(old.map).then(()=>old.api.loadSearchIndex()).catch(()=>{});await until(()=>asked);
+  const store=faultyStore(v.set,(step,apply)=>step.kind==='put'&&step.file===broken?full():apply());await v.start(after.fetcher,store.caches);
+  assert.ok(store.steps.some(step=>step.file===broken),'the write was tried');const complete=await v.saved();assert.deepEqual(await v.cold(),ACTIVE);
+  wait.open();await work;await settled();assert.deepEqual(await v.saved(),complete);assert.equal(complete.index,after.hash);assert.deepEqual(await v.cold(),ACTIVE);
+ });
+ test('three overlapping publications end at the one requested last ('+condition.name+')',async()=>{
+  for(const order of [[0,1],[1,0]]){
+   const v=visitors(condition),first=v.publish('First',0),middle=[v.publish('Second',1,{withdrawn:true}),v.publish('Third',2,{withdrawn:true})],last=v.publish('Fourth',3);await v.seed(first);
+   const held=middle.map(page=>{const wait=gate(),h=v.open(async url=>{if(url.endsWith('withdrawn.json')){wait.asked=true;await wait.wait;}return page.fetcher(url);});return {wait,work:h.api.init(h.map).then(()=>h.api.loadSearchIndex()).catch(()=>{})};});
+   await until(()=>held.every(item=>item.wait.asked));await v.start(last.fetcher);
+   for(const i of order){held[i].wait.open();await held[i].work;await settled();assert.equal((await v.saved()).index,last.hash);assert.deepEqual(await v.cold(),ACTIVE,'an older withdrawal does not count against a later publication');}
+  }
+ });
+ test('a reset during recovery ends, and keeps the withdrawal ('+condition.name+')',async()=>{
+  const v=visitors(condition),before=v.publish('Before',0),after=v.publish('After',1,{withdrawn:true});await v.seed(before);await v.start(only(after,'withdrawn.json'));
+  // The offline tab is reset at each of its first reads of saved copies.
+  let at=0;for(;;at++){
+   const wait=gate();let reads=0,stopped=false,ended=false;const caches={...v.set.caches,async open(name){const cache=await v.set.caches.open(name);return {...cache,async match(url){if(reads++===at){stopped=true;await wait.wait;}return cache.match(url);}};}};
+   const h=v.open(v.down,caches),work=h.api.init(h.map).finally(()=>{ended=true;});await until(()=>stopped||ended,'read '+at);if(!stopped)break;
+   const again=h.api.retryHistory();wait.open();await again;await work;await settled();assert.deepEqual(await v.look(h),RETIRED,'read '+at);
+  }
+  assert.ok(at>=12,at+' reads');
+ });
+}
+test('a tab that lost its network keeps the newer publication it loaded, and does not restart from older saved copies',async()=>{
+ const v=visitors(conditions[0]),before=v.publish('Before',0),after=v.publish('After',1,{withdrawn:true});await v.seed(before);
+ // The new publication loads, but its metadata cannot be saved, and the network ends before the listings.
+ const store=faultyStore(v.set,(step,apply)=>step.kind==='put'&&step.file==='index.json'?full():apply()),h=await v.start(only(after,'withdrawn.json','campsites/index.json'),store.caches);
+ assert.equal((await v.look(h)).listing,'historical');assert.equal(h.api.getAllCampsites().length,0);assert.equal(h.api.getHistoricalById('ridb:123').name,'Current Campground');
+ const cold=await v.cold();assert.equal(cold.listing,'historical');assert.equal(cold.shown,0);
+});
+test('a history that a tab of 2.71.0 saved without its metadata still withdraws its listings',async()=>{
+ const v=visitors(conditions[0]),before=v.publish('Before',0),middle=v.publish('Middle',0),after=v.publish('After',1,{withdrawn:true});await v.seed(before);await v.start(middle.fetcher);
+ v.caches.stores.get(dataKey).set(v.root+'data/campsites/withdrawn.json',await after.fetcher('data/campsites/withdrawn.json'));assert.deepEqual(await v.cold(),RETIRED);
+});
+test('visits that lose their network at any file, resets and offline readers in random order never show a withdrawn listing',async()=>{
+ let seed=Number(process.env.KT_SEED)||3;const random=n=>{seed=(seed*48271)%2147483647;return seed%n;},pause=async n=>{for(let i=random(n);i>0;i--)await new Promise(r=>setImmediate(r));};
+ let unusable=0;const failing=Number(process.env.KT_FAIL)||0; // One in this many writes fails. Then only the tab itself has to know.
+ for(let round=0;round<(Number(process.env.KT_ROUNDS)||40);round++){
+  const v=visitors(conditions[round%conditions.length]),why='round '+round+', '+conditions[round%conditions.length].name;
+  const pages=[0,1,2,3].map(i=>({withdrawn:i>0&&random(2)===1,...v.publish('History '+i+' '+round,i,{withdrawn:false})}));
+  for(const [i,page] of pages.entries())if(page.withdrawn)Object.assign(page,v.publish('History '+i+' '+round,i,{withdrawn:true}));
+  let live=0,time=0,newest={at:0,page:pages[0]};await v.seed(pages[0]);
+  const store=faultyStore(v.set,async(step,apply)=>{await pause(3);if(failing&&step.kind==='put'&&random(failing)===0)full();return apply();});
+  const people=[];
+  for(let i=0;i<6;i++){
+   await pause(25);if(live<3&&random(2))live++;
+   const mine={at:0,page:null};let left=random(3)?99:random(6),on=random(4)>0;
+   const h=v.open(async url=>{
+    if(!on||left--<=0){await pause(12);throw new TypeError('Failed to fetch');}
+    const page=pages[live],at=++time;await pause(random(4)?6:60);const answer=await page.fetcher(url);
+    if(url.endsWith('withdrawn.json')){if(at>mine.at)Object.assign(mine,{at,page});if(at>newest.at)newest={at,page};}
+    return answer;
+   },store.caches);
+   people.push((async()=>{
+    await h.api.init(h.map);await h.api.loadSearchIndex().catch(()=>{});if(random(2)){if(random(2))on=false;await h.api.retryHistory().catch(()=>{});}
+    // A tab may know a later history than its own last one, from the saved copies. It never knows less.
+    if(mine.page?.withdrawn&&newest.at===mine.at){const found=await v.look(h);assert.notEqual(found.listing,'active',why+', tab '+i);assert.equal(found.shown,0,why+', tab '+i);}
+   })());
+  }
+  await Promise.all(people);await settled();const cold=await v.cold();
+  // Failed writes and several tabs without browser locks at the same moment are not covered (see the limits).
+  if(failing&&!conditions[round%conditions.length].locked){if(cold.history!=='ready')unusable++;}else assert.equal(cold.history,'ready',why);
+  if(!failing)assert.equal(cold.listing,newest.page.withdrawn?'historical':cold.listing,why);
+  const end=await v.look(await v.start(pages[live].fetcher));assert.deepEqual(end,pages[live].withdrawn?RETIRED:ACTIVE,why);assert.deepEqual(await v.cold(),end,why);
+ }
+ if(failing)console.log('without locks and with failed writes, not usable offline until the next visit: '+unusable);
 });
 test('settleVerification waits for metadata that is still on its way',async()=>{
  const f=verificationFixture(),held=gate();
