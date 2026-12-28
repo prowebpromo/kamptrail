@@ -1746,8 +1746,18 @@
   }
   // "south fork campground, wy" asks for a name in one state. A comma always marks the state. Without a comma,
   // a full state name at the end counts, and a two-letter code counts only after two or more other words,
-  // because "or", "in", "me" and "ok" are also words in campground names.
+  // because "or", "in", "me" and "ok" are also words in campground names. "RV" is the exception: "rv la" is read like
+  // "r.v. la", which is three words. Other short first words ("El", "La", "Mt") begin place names, so they keep the rule.
+  // "Albany, N.Y." is "Albany, NY". Only two single letters after the last comma that together are a state code (or DC)
+  // are joined. Everything else, a name with initials or a city's other name included, stays as typed.
+  function plainState(query, stateNames) {
+    const text = String(query), hit = text.match(/^(.*\S.*),\s*([a-z])\s*\.?\s*([a-z])[\s.]*$/i);
+    if (!hit) return text;
+    const code = (hit[2] + hit[3]).toUpperCase();
+    return code === 'DC' || Object.hasOwn(stateNames, code) ? hit[1] + ', ' + code : text;
+  }
   function stateQualifier(query, stateNames, normalize) {
+    query = plainState(query, stateNames);
     const names = Object.entries(stateNames).map(([code, name]) => [code, normalize(name)]);
     const find = (text, codes) => { const key = normalize(text); if (!key) return null; const hit = names.find(([code, name]) => name === key || (codes && code.toLowerCase() === key)); return hit ? hit[0] : null; };
     const comma = String(query).lastIndexOf(',');
@@ -1757,11 +1767,11 @@
     const words = normalize(query).split(' ').filter(Boolean);
     for (const take of [3, 2, 1]) {
       if (words.length <= take) continue;
-      const state = find(words.slice(-take).join(' '), take === 1 && words.length >= 3);
+      const state = find(words.slice(-take).join(' '), take === 1 && (words.length >= 3 || words[0] === 'rv'));
       if (state) return {name: words.slice(0, -take).join(' '), state};
     }
     return null;
   }
-  global.DataQuality={groupCamp,nearestPlace,fixedTrig,validSiteStates,siteStateResolver,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.71.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={groupCamp,nearestPlace,fixedTrig,validSiteStates,siteStateResolver,plainState,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.71.1',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

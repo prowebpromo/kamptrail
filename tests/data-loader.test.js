@@ -8,7 +8,7 @@ function harness(fetcher, overrides={}) {
   const events=[], cluster={layers:[],addLayers(items){this.layers.push(...items);},removeLayer(item){this.layers=this.layers.filter(x=>x!==item);}};
   const bounds={getSouth:()=>42.9,getNorth:()=>43.1,getWest:()=>-75.2,getEast:()=>-75,contains:([lat,lng])=>lat>=42.9&&lat<=43.1&&lng>=-75.2&&lng<=-75};
   const map=evented({getBounds:()=>bounds,addLayer(){},removeLayer(){},hasLayer(){return false;},getZoom:()=>10,setView(){},closePopup(){const marker=this._popup;if(marker){this._popup=null;marker.opened=false;marker.fire('popupclose');this.fire('popupclose');}}});
-  const context={console:{warn(){},log(){}},fetch:fetcher,setTimeout,clearTimeout,AbortController,URL,CustomEvent:class{constructor(type,opts){this.type=type;this.detail=opts.detail;}},document:{addEventListener(){}},dispatchEvent:e=>events.push(e),L:{markerClusterGroup:()=>cluster,divIcon:o=>o,marker:(coords,opts)=>evented({coords,opts,bindPopup(html){this.html=html;return this;},setPopupContent(html){this.html=html;return this;},isPopupOpen(){return !!this.opened;},isOpen(){return !!this.opened;},openPopup(){this.opened=true;map._popup=this;return this;}})}};
+  const context={console:{warn(){},log(){}},fetch:fetcher,Response,Headers,setTimeout,clearTimeout,AbortController,URL,CustomEvent:class{constructor(type,opts){this.type=type;this.detail=opts.detail;}},document:{addEventListener(){}},dispatchEvent:e=>events.push(e),L:{markerClusterGroup:()=>cluster,divIcon:o=>o,marker:(coords,opts)=>evented({coords,opts,bindPopup(html){this.html=html;return this;},setPopupContent(html){this.html=html;return this;},isPopupOpen(){return !!this.opened;},isOpen(){return !!this.opened;},openPopup(){this.opened=true;map._popup=this;return this;}})}};
   Object.assign(context,overrides);
   if(overrides.historyFixture!==false)context.fetch=withEmptyHistory(context.fetch);context.crypto=webcrypto;context.TextEncoder=TextEncoder;
   context.window=context;
@@ -280,6 +280,68 @@ test('a request from before a reset fails even when a new one has already starte
  const reset=h.api.retryHistory();await settled();const after=h.api.loadSearchIndex();
  held.open();await reset;await asked(2);requests[1].mark='b';requests[1].open();
  await assert.rejects(before);assert.equal(markOf(await after),'b');await settled();assert.equal(await saved(),'b');
+});
+// 2.71.1: follow-ups from the last review of 2.67.0.
+test('a replaced request fails with its replacement, also when an older list is loaded',async()=>{
+ const {h,caches,requests,asked,markOf,saved}=racedIndex();await h.api.init(h.map);
+ const good=h.api.loadSearchIndex();await asked(1);requests[0].mark='c';requests[0].open();await good;
+ // A stops in its cache write, B is refused for another history, then A is released.
+ const held=gate(),open=caches.open.bind(caches);let slow=true;
+ const first=h.api.loadSearchIndex(true);const firstEnd=first.then(()=>'list',()=>'failed');await asked(2);
+ caches.open=async name=>{if(slow){slow=false;await held.wait;}return open(name);};
+ requests[1].mark='a';requests[1].open();await settled();
+ const second=h.api.loadSearchIndex(true),secondEnd=second.then(()=>'list',()=>'failed');await asked(3);requests[2].mark='b';requests[2].history='0'.repeat(64);requests[2].open();
+ assert.equal(await secondEnd,'failed');held.open();assert.equal(await firstEnd,'failed');await settled();
+ assert.equal(await saved(),'c','the last good copy stays');assert.equal(markOf(h.api.getSearchIndex()),'c');
+ // The next request is an ordinary one.
+ const next=h.api.loadSearchIndex();await asked(4);requests[3].mark='d';requests[3].open();assert.equal(markOf(await next),'d');
+});
+// Two open tabs share the saved copies. Each harness is a tab. The older one was published with another listing history.
+function twoTabs(){
+ const caches=cacheStorage(),location={href:'https://example.test/kamptrail/'},digest=raw=>require('node:crypto').createHash('sha256').update(raw).digest('hex');
+ const publish=note=>{
+  const f=historicalFixture(),raw=JSON.stringify({...f.history,listings:f.history.listings.map(l=>({...l,name:note}))})+'\n',hash=digest(raw);
+  return {hash,fetcher:async url=>{
+   if(url.endsWith('withdrawn.json'))return new Response(raw);
+   const answer=await f.fetcher(url);if(!/(?:campsites\/index|search-index|identity-hosts)\.json$/.test(url))return answer;
+   return new Response(JSON.stringify({...await answer.json(),history_sha256:hash}));
+  }};
+ };
+ const tab=fetcher=>harness(fetcher,{historyFixture:false,caches,location});
+ const savedHistory=async name=>{const copy=await caches.stores.get(dataKey).get('https://example.test/kamptrail/data/campsites/'+name).clone().text();return name==='withdrawn.json'?digest(copy):JSON.parse(copy).history_sha256;};
+ return {caches,publish,tab,savedHistory};
+}
+for(const held of ['search-index.json','campsites/index.json','withdrawn.json'])
+test('an older tab whose '+held+' arrives last leaves the newer saved set usable offline',async()=>{
+ const {publish,tab,savedHistory}=twoTabs(),before=publish('Before'),after=publish('After'),wait=gate();let asked=false;
+ assert.notEqual(before.hash,after.hash);
+ const old=tab(async url=>{if(url.endsWith(held)){asked=true;await wait.wait;}return before.fetcher(url);});
+ const oldEnd=old.api.init(old.map).then(()=>old.api.loadSearchIndex()).catch(()=>{});
+ for(let i=0;i<200&&!asked;i++)await new Promise(r=>setTimeout(r,2));assert.equal(asked,true);await settled();
+ const recent=tab(after.fetcher);await recent.api.init(recent.map);await recent.api.loadSearchIndex();
+ wait.open();await oldEnd;await settled();
+ for(const name of ['withdrawn.json','index.json','search-index.json'])assert.equal(await savedHistory(name),after.hash,name);
+ const offline=tab(async()=>{throw new TypeError('Offline');});await offline.api.init(offline.map);
+ assert.equal(offline.api.getLoadStatus().history,'ready');assert.equal((await offline.api.loadSearchIndex()).sites.length,1);
+ assert.equal((await offline.api.resolveListing('ridb:123')).kind,'active');
+});
+test('a saved copy dated ahead of the clock does not hold back later saves',async()=>{
+ const {caches,publish,tab,savedHistory}=twoTabs(),before=publish('Before'),after=publish('After');
+ const first=tab(before.fetcher);await first.api.init(first.map);await first.api.loadSearchIndex();
+ for(const [url,copy] of caches.stores.get(dataKey))caches.stores.get(dataKey).set(url,new Response(await copy.text(),{headers:{'X-KampTrail-Requested':String(Date.now()+864e5)}}));
+ const next=tab(after.fetcher);await next.api.init(next.map);await next.api.loadSearchIndex();
+ for(const name of ['withdrawn.json','index.json','search-index.json'])assert.equal(await savedHistory(name),after.hash,name);
+});
+test('saves that belong to one listing history take turns across tabs, and a stuck turn never blocks loading',async()=>{
+ const {publish,savedHistory,caches}=twoTabs(),after=publish('After'),location={href:'https://example.test/kamptrail/'},names=[];
+ const navigator={locks:{request:async(name,options,run)=>{names.push(name);return run();}}};
+ const h=harness(after.fetcher,{historyFixture:false,caches,location,navigator});await h.api.init(h.map);await h.api.loadSearchIndex();
+ assert.equal(names.filter(name=>name===dataKey).length>=3,true,'history, metadata and name list share one turn');
+ assert.ok(names.some(name=>name.endsWith('NY_merged.geojson')));assert.equal(await savedHistory('search-index.json'),after.hash);
+ const stuck={locks:{request:(name,{signal})=>new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(new Error('aborted'))))}};
+ const quick=(run,ms,...rest)=>setTimeout(run,ms===3000?5:ms,...rest);
+ const other=harness(after.fetcher,{historyFixture:false,caches:cacheStorage(),location,navigator:stuck,setTimeout:quick});
+ await other.api.init(other.map);assert.equal((await other.api.loadSearchIndex()).sites.length,1);
 });
 test('settleVerification waits for metadata that is still on its way',async()=>{
  const f=verificationFixture(),held=gate();

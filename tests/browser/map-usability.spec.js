@@ -1442,3 +1442,84 @@ test('2.67.0: a saved stop keeps a heart on the map at every zoom, after reload,
   await expect(hearts).toHaveCount(0);
   expect(await page.evaluate(id=>{const stop=KampTrailData.getCampsiteById(id);const holder=document.createElement('div');holder.innerHTML=KampTrailData.popupHTML(stop);return holder.querySelector('[data-kt-action="trip"]').textContent;},shared().id)).toBe('Save stop');
 });
+
+// 2.71.1: the details of a chosen campsite open inside the visible screen, however the campsite was chosen.
+const inView=page=>page.evaluate(()=>{const {top,bottom}=document.querySelector('.leaflet-popup').getBoundingClientRect();return top>=0&&bottom<=innerHeight;});
+for(const [phone,viewport] of [['iPhone 13',{width:390,height:664}],['Pixel 7',{width:412,height:839}]])
+test('2.71.1: on a phone, campsite details open on screen from search, the list and a shared link, '+phone,async({browser})=>{
+  const context=await browser.newContext({viewport,hasTouch:true,isMobile:true,serviceWorkers:'block'});
+  try{
+    await context.route(/^https:\/\//,r=>r.fulfill({contentType:'image/png',body:pixel}));
+    const page=await context.newPage(),popup=page.locator('.kt-site-popup');
+    await ready(page,wyoming);
+    const {name,state}=longName();
+    await page.locator('#destination').fill(name+', '+state);
+    const match=siteChoices(page).first();await expect(match).toBeVisible({timeout:40000});
+    // As much of the map as a visitor sees while typing.
+    await page.evaluate(()=>scrollBy({top:document.getElementById('map').getBoundingClientRect().top-(innerHeight-320),behavior:'instant'}));
+    await match.tap();
+    await expect(popup).toBeVisible({timeout:40000});
+    await expect.poll(()=>inView(page)).toBe(true);
+    const id=await popup.getAttribute('data-kt-place-id');
+    await page.evaluate(()=>{map.closePopup();scrollTo({top:0,behavior:'instant'});});
+    await expect(popup).toHaveCount(0);
+    // The scroll moves the map under the finger, so the guard against a second quick tap starts again.
+    expect(await page.evaluate(id=>{const from=KampTrailSearchPin.guard().from;KampTrailData.focusCampsite(id);return KampTrailSearchPin.guard().from>from;},id)).toBe(true);
+    await expect(popup).toBeVisible();await expect.poll(()=>inView(page)).toBe(true);
+    await page.goto('/how-to.html');await page.goto('/#site='+encodeURIComponent(id),{waitUntil:'domcontentloaded'});
+    await expect(popup).toBeVisible({timeout:40000});await expect.poll(()=>inView(page)).toBe(true);
+  }finally{await context.close();}
+});
+test('2.71.1: the page does not scroll for a campsite when the whole map is on screen',async({page})=>{
+  await ready(page,wyoming);
+  const box=page.locator('#destination'),{name,state}=longName();
+  await page.evaluate(()=>document.getElementById('map').scrollIntoView({block:'end',behavior:'instant'}));
+  const before=await page.evaluate(()=>scrollY);
+  await page.evaluate(([value])=>{const box=document.getElementById('destination');box.value=value;document.getElementById('search-form').requestSubmit();},[name+', '+state]);
+  await expect(page.locator('.kt-site-popup')).toBeVisible({timeout:40000});
+  expect(await page.evaluate(()=>scrollY)).toBe(before);await expect(box).toBeAttached();
+});
+test('2.71.1: a dotted state after a comma gives the same answer as the plain code',async({page})=>{
+  await ready(page,wyoming);
+  const box=page.locator('#destination'),toast=page.locator('#toast'),results=page.locator('#search-results'),pin=page.locator('#map .kt-search-pin');
+  for(const query of ['New Port Richey, N.Y.','New Port Richey, NY','Mountain View, N.V.','Mountain View, NV']){
+    await box.fill(query);await box.press('Enter');
+    await expect(results).toBeVisible({timeout:40000});await expect(results).not.toHaveText('Loading…',{timeout:40000});await page.waitForTimeout(300);
+    expect((await results.innerText()).match(/, (?:FL|CA) · City/),query).toBe(null);
+    await expect(pin,query).toHaveCount(0);await expect(toast,query).not.toContainText('Opened');
+  }
+  for(const [query,city] of [['Albany, N.Y.','Albany, NY'],['Casper, W.Y.','Casper, WY'],['Albany, NY','Albany, NY'],['Washington, D.C.','Washington, DC']]){
+    await box.fill(query);await box.press('Enter');await expect(toast).toContainText('Opened '+city+' · City',{timeout:40000});await expect(pin).toHaveCount(1);
+  }
+});
+test('2.71.1: RV with a state code lists the same campgrounds with or without the comma or dots',async({page})=>{
+  await ready(page,wyoming);
+  const box=page.locator('#destination'),results=page.locator('#search-results'),total=inState('rv','LA').length;expect(total).toBeGreaterThan(8);
+  const ask=async query=>{await box.fill(query);await box.press('Enter');await expect(results).toContainText('Showing 8 of '+total+' campsite names.',{timeout:40000});await expect(page.locator('.kt-site-popup')).toHaveCount(0);return labelsOf(page);};
+  const want=await ask('RV, LA');
+  for(const query of ['R.V., LA','R.V. LA','RV LA','rv la'])expect(await ask(query),query).toEqual(want);
+});
+test('2.71.1: an older tab does not replace the newer saved name list, and the newer list works offline',async({context})=>{
+  const digest=text=>require('node:crypto').createHash('sha256').update(text).digest('hex'),raw=name=>require('node:fs').readFileSync(require('node:path').join(__dirname,'../../data/campsites',name),'utf8');
+  // The older publication: the same data under another listing history.
+  const history=raw('withdrawn.json')+' ',was=digest(raw('withdrawn.json')),hash=digest(history),bound=name=>raw(name).replace(was,hash);
+  expect(bound('search-index.json')).toContain(hash);
+  const json=body=>route=>route.fulfill({contentType:'application/json',body});
+  let release;const gate=new Promise(resolve=>{release=resolve;});
+  const older=await context.newPage(),newer=await context.newPage();
+  await older.route('**/data/campsites/withdrawn.json',json(history));
+  for(const name of ['index.json','identity-hosts.json'])await older.route('**/data/campsites/'+name,json(bound(name)));
+  await older.route(searchIndexURL,async route=>{await gate;await json(bound('search-index.json'))(route).catch(()=>{});});
+  await ready(older,wyoming);
+  const asked=older.waitForRequest(searchIndexURL);
+  await older.evaluate(()=>{window.__list=KampTrailData.loadSearchIndex().then(()=>'list',()=>'failed');});await asked;
+  await ready(newer,wyoming);await newer.evaluate(async()=>{await KampTrailData.loadSearchIndex();});
+  const saved=()=>newer.evaluate(async()=>(await (await caches.match(new URL('data/campsites/search-index.json',location.href).href)).json()).history_sha256);
+  expect(await saved()).toBe(was);
+  release();expect(await older.evaluate(()=>window.__list)).toBe('list');
+  expect(await saved()).toBe(was);
+  // The newer tab reads its saved copies when the server is out of reach.
+  await newer.route('**/data/campsites/**',route=>route.abort());
+  const offline=await newer.evaluate(async()=>{await KampTrailData.retryHistory();return [(await KampTrailData.loadSearchIndex()).sites.length,KampTrailData.getLoadStatus().history];});
+  expect(offline[0]).toBeGreaterThan(30000);expect(offline[1]).toBe('ready');
+});

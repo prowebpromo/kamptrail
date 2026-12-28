@@ -76,15 +76,16 @@
   const activeFeature=feature=>history?window.KampTrailListingHistory.filterActiveFeature(feature,history):null;
   function checkHistoryBinding(data){if(!historyDigest||data?.history_sha256!==historyDigest){state.historyMismatch=true;throw historyUnavailable(true);}}
   async function ensureAdmission(){await ensureHistory();if(!state.index)await loadIndex();checkHistoryBinding(state.index);state.historyStatus='ready';}
+  const textHash=async text=>[...new Uint8Array(await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(v=>v.toString(16).padStart(2,'0')).join('');
   async function decodeDataset(response,target,url){
     if(target?.kind==='geojson'){
-      const raw=await response.text(),hash=[...new Uint8Array(await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)))].map(v=>v.toString(16).padStart(2,'0')).join('');
+      const raw=await response.text(),hash=await textHash(raw);
       if(state.index?.source_sha256?.[url]!==hash)throw historyUnavailable(true);
       return JSON.parse(raw);
     }
     if(target?.kind!=='history')return response.json();
     const raw=await response.text(),data=JSON.parse(raw);window.KampTrailListingHistory.validateHistory(data);
-    historyDigests.set(data,[...new Uint8Array(await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)))].map(v=>v.toString(16).padStart(2,'0')).join(''));return data;
+    historyDigests.set(data,await textHash(raw));return data;
   }
   function getVisibleStates(map=state.map) {
     if(!map)return [];
@@ -123,20 +124,42 @@
   let loadOrder=0;
   function startLoad(){
     const generation=catalogueGeneration;let replaced=false;
-    const load={order:++loadOrder,generation,abort:null,
+    const load={order:++loadOrder,asked:Date.now(),generation,abort:null,
       current:()=>!replaced&&generation===catalogueGeneration,
       check(){if(!load.current())throw historyUnavailable();},
       replace(){replaced=true;load.abort?.();}};
     return load;
   }
   // Saved copies are written one at a time per file, and never by an older request over a newer one.
-  const cacheWrites=new Map();
-  function saveResponse(target,copy,load){
+  // Other open tabs write the same copies. There an older request is told by the time it was made, kept with the copy,
+  // and a file made for one listing history is saved only beside that history, so the set on the device stays usable.
+  // The time is ignored when it lies ahead of the clock, or a corrected clock would hold back every later save.
+  const cacheWrites=new Map(),REQUESTED='X-KampTrail-Requested';
+  async function acrossTabs(target,data,write){
+    const locks=globalThis.navigator?.locks;if(!locks?.request)return write();
+    const name=target.name+(target.kind==='history'||data.history_sha256?'':':'+target.url);
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3000);
+    try{return await locks.request(name,{signal:controller.signal},()=>{clearTimeout(timer);return write();});}finally{clearTimeout(timer);}
+  }
+  async function mayReplace(cache,target,data,load){
+    const asked=Number((await cache.match(target.url))?.headers?.get(REQUESTED));
+    if(asked>load.asked&&asked<=Date.now())return false;
+    if(target.kind==='history'||!data.history_sha256)return true;
+    const saved=await cache.match(new URL('data/campsites/withdrawn.json',window.location.href).href);
+    return !saved||data.history_sha256===await textHash(await saved.text());
+  }
+  function saveResponse(target,copy,data,load){
     const last=cacheWrites.get(target.url)||{order:0,done:Promise.resolve()};
     const done=last.done.then(async()=>{
       const cache=await window.caches.open(target.name),entry=cacheWrites.get(target.url);
       if(!load.current()||load.order<entry.order)return;
-      entry.order=load.order;await cache.put(target.url,copy);
+      entry.order=load.order;
+      await acrossTabs(target,data,async()=>{
+        if(!load.current()||!await mayReplace(cache,target,data,load))return;
+        if(!copy.headers)return cache.put(target.url,copy);
+        const headers=new Headers(copy.headers);headers.set(REQUESTED,String(load.asked));
+        await cache.put(target.url,new Response(copy.body,{status:copy.status,statusText:copy.statusText,headers}));
+      });
     }).catch(error=>console.warn('Offline data cache unavailable:',error.message));
     cacheWrites.set(target.url,Object.assign(last,{done}));
     return done;
@@ -163,7 +186,7 @@
       // A name list for another listing history is refused here, so it is never saved.
       if(target?.kind==='search')checkHistoryBinding(data);
       // Persist the original, validated response even before a service worker controls this visit.
-      if (target && copy) {await saveResponse(target,copy,load);load.check();}
+      if (target && copy) {await saveResponse(target,copy,data,load);load.check();}
       return data;
     } catch(error) {
       load.check();
@@ -839,7 +862,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.71.0',
+    version:'2.71.1',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
@@ -873,7 +896,7 @@
       if(force){searchLoad?.replace();state.searchIndexPromise=null;resolvedRedirects.clear();}
       if(!state.searchIndexPromise){
         const load=searchLoad=startLoad();
-        state.searchIndexPromise=(async()=>{
+        state.searchIndexPromise=load.result=(async()=>{
           try{
             await ensureAdmission();load.check();
             const d=await fetchJSON('data/campsites/search-index.json',load);load.check();
@@ -885,8 +908,9 @@
             return data;
           }catch(error){
             if(load.current()){state.searchIndexPromise=null;throw error;}
-            // A caller of a replaced request gets the list that replaced it. After a reset there is none to give.
-            if(searchLoad!==load&&searchLoad?.current()&&searchLoad.generation===load.generation){const now=state.searchIndexPromise||check.index?.data;if(now)return now;}
+            // A caller of a replaced request gets the answer of the request that replaced it, a failure included.
+            // After a reset there is none to give.
+            if(searchLoad!==load&&searchLoad?.current()&&searchLoad.generation===load.generation)return searchLoad.result;
             throw historyUnavailable();
           }
         })();
@@ -1003,6 +1027,13 @@
     loadStates:async codes=>{const result=await loadBatch(codes,true);if(detailVisible()&&window.KampTrailForecast?.active(api.getCurrentFilters()))await window.KampTrailForecast.ensureStates(codes);return result;},
     refresh:()=>detailVisible()?loadBatch(getVisibleStates(),true):Promise.resolve(api.getLoadStatus()),
     getStateTotals:stateTotals,
+    // Brings the whole map into view, or its top when it is taller than the screen. A popup opens low in the map, so a
+    // map that is only partly on screen can hide it. Every way of opening a listing passes through here.
+    showMap(){
+      const box=state.map?.getContainer?.();if(!box?.scrollIntoView)return;
+      const {top,bottom,height}=box.getBoundingClientRect();if(top>-1&&bottom<innerHeight+1)return;
+      box.scrollIntoView({block:height<=innerHeight?'nearest':'start',behavior:'instant'});state.config.onShowMap?.();
+    },
     // `current`, when given, is the caller's check that it still wants this campsite (2.66.3, WO-08 M11).
     // A superseded request resets no filters, moves nothing and opens no popup.
     focusCampsite(id,{preserveFilters=false,current=null}={}){
@@ -1013,7 +1044,7 @@
       if(!marker && !preserveFilters && typeof window.KampTrailFilters?.reset==='function') {window.KampTrailFilters.reset();marker=state.markers.get(site.properties.id);}
       if(!marker) {window.showToast?.(t("This campsite is hidden by your filters. Reset Filters to view it on the map."),'info',7000);return false;}
       const focusSeq=state.focusSeq=(state.focusSeq||0)+1;
-      state.map.closePopup();
+      state.map.closePopup();api.showMap();
       // Open the popup against final map coordinates; a concurrent zoom reset can undo its autopan.
       const [lon,lat]=site.geometry.coordinates;state.map.setView([lat,lon],14,{animate:false});syncMode();
       // Chunked cluster loading can lag behind a focus request, so wait until the marker is placed.
