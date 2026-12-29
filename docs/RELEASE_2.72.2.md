@@ -22,6 +22,7 @@ Based on 2.72.1 (`fix/entity-facts`). Cache kt-v148. No listing id, routing, sav
 
 - `/hikes/` now links Zion, Moab and Gunnison as well as South Lake Tahoe.
 - Zion, Moab and Gunnison guides state the reviewed facts in plain language (`scripts/hike-copy.js`). The review record stays on each page, folded. The copy is tied to a catalog revision, so a catalog change stops the build until the copy is reread.
+- South Lake Tahoe guides say "not confirmed" or "not stated" in place of the capital UNKNOWN label.
 
 ## Verification
 

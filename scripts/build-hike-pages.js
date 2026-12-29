@@ -22,7 +22,7 @@ function build(ledger = readJson('docs/hikes/ledger.json')) {
   const files = new Map(), urls = [SITE + '/hikes/'], rows = [];
   const area = data.regions[region].name;
   const trails = Object.keys(paths).map(id => ({...data.hikes[id], id}));
-  const distanceLabel = hike => hike.distance.text + (hike.distance.type === 'unstated' ? ' (one way or round trip UNKNOWN)' : '');
+  const distanceLabel = hike => hike.distance.text + (hike.distance.type === 'unstated' ? ' (one way or round trip not stated)' : '');
   for (const [id, slug] of Object.entries(paths)) {
     const hike = data.hikes[id];
     const drive = hike?.access.filter(x => x.mode !== 'walk_from_camp') || [];
@@ -47,13 +47,13 @@ function build(ledger = readJson('docs/hikes/ledger.json')) {
     const walks = hike.access.filter(a => a.mode === 'walk_from_camp');
     for (const r of [hike.distance, ...walks, ...hike.permits, ...lot.fees, ...lot.schedule, ...lot.conditions, ...lot.restrictions]) cite(r);
     const distance = distanceLabel(hike);
-    const fee = lot.fees.map(f => f.amount || f.text).join(' ') || 'UNKNOWN';
-    const limits = lot.restrictions.map(r => (r.kind === 'unknown' ? 'UNKNOWN. ' : r.kind === 'disputed' ? 'Disputed. ' : '') + r.text).join(' ') || 'Vehicle limits UNKNOWN.';
+    const fee = lot.fees.map(f => f.amount || f.text).join(' ') || 'Fee not confirmed';
+    const limits = lot.restrictions.map(r => (r.kind === 'unknown' ? 'Not confirmed. ' : r.kind === 'disputed' ? 'Disputed. ' : '') + r.text).join(' ') || 'Vehicle limits not confirmed.';
     const description = `${hike.name} is listed as ${distance}. Parking at ${lot.name} · ${fee}`;
     const faq = [
       ['What parking rules apply at ' + lot.name + '?', limits + ' Confirm vehicle fit before driving.'],
-      ['When is parking available?', [...lot.conditions, ...lot.schedule].map(x => x.text).join(' ') || 'Season UNKNOWN.'],
-      ['Is a permit required for ' + hike.name + '?', hike.permits.map(p => p.text).join(' ') || 'UNKNOWN. Check with ' + hike.agency + ' before your hike.']
+      ['When is parking available?', [...lot.conditions, ...lot.schedule].map(x => x.text).join(' ') || 'Season not confirmed.'],
+      ['Is a permit required for ' + hike.name + '?', hike.permits.map(p => p.text).join(' ') || 'Not confirmed. Check with ' + hike.agency + ' before your hike.']
     ];
     // First Tahoe content release (#267, Eastern date). A rebuild alone is not a content change.
     const modified = ['2026-12-18', ...dates, ...refs.values()].sort().pop();
@@ -79,7 +79,7 @@ function build(ledger = readJson('docs/hikes/ledger.json')) {
 <p>${esc(description)}</p>
 ${walks.map(w => `<p>${esc(w.text)}</p>`).join('')}
 <p>Last verified <time datetime="${verified}">${verified}</time> · ${esc(hike.agency)}</p>
-<p id="parking">Parking coordinates (latitude, longitude) · ${lot.point.join(', ')}. Current road status UNKNOWN. Check closures before leaving camp.</p>
+<p id="parking">Parking coordinates (latitude, longitude) · ${lot.point.join(', ')}. Current road status not checked. Check closures before leaving camp.</p>
 ${faq.map(([q,a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('\n')}
 ${planner([id])}
 ${compareHikes('Compare other ' + area + ' hikes', trails, {id}, t => 'hikes/' + paths[t.id] + '.html', distanceLabel)}
@@ -102,7 +102,7 @@ ${compareHikes('Compare other ' + area + ' hikes', trails, {id}, t => 'hikes/' +
 <h2 id="regions">Zion, Moab and Gunnison</h2>
 <ul>${regions.map(([href, name, text]) => `<li><a href="${href}">${esc(name)}</a>. ${esc(text)}</li>`).join('')}</ul>
 <h2 id="tahoe">${esc(area)}</h2>
-<p>UNKNOWN means KampTrail has not confirmed it. It does not mean unrestricted.</p>
+<p>Not confirmed means KampTrail found no source for it. It does not mean unrestricted.</p>
 <div class="resource-grid">${rows.join('\n')}</div>${planner(Object.keys(paths))}` + foot);
   return {files, urls};
 }

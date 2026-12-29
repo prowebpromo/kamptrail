@@ -35,9 +35,9 @@ test('Tahoe pages have self-canonicals, visible sourced answers and only reviewe
     const [place, trip, faq] = schema(html)['@graph'];
     assert.deepEqual([place,trip,faq].map(x => x['@type']), ['Place','TouristTrip','FAQPage']);
     assert.doesNotMatch(JSON.stringify(schema(html)), /"(?:aggregateRating|ratingValue|reviewRating|rating|distance)"\s*:/i);
-    const distance = hike.distance.text + (hike.distance.type === 'unstated' ? ' (one way or round trip UNKNOWN)' : '');
+    const distance = hike.distance.text + (hike.distance.type === 'unstated' ? ' (one way or round trip not stated)' : '');
     assert.equal(trip.description, hike.name + ' is listed as ' + distance + '. Parking at ' + lot.name + ' · ' +
-      (lot.fees.map(f => f.amount || f.text).join(' ') || 'UNKNOWN'));
+      (lot.fees.map(f => f.amount || f.text).join(' ') || 'Fee not confirmed'));
     assert.equal(faq.lastReviewed, html.match(/Last verified <time datetime="([^"]+)"/)[1]);
     assert.equal(new Date(faq.dateModified).toISOString().slice(0, 10), faq.dateModified);
     assert.ok(faq.dateModified >= faq.lastReviewed);
@@ -53,7 +53,7 @@ test('Tahoe pages have self-canonicals, visible sourced answers and only reviewe
   assert.match(bayview, /retrieved 2026-12-18/);
   assert.doesNotMatch(bayview, /objectid%3D5070918/);
   assert.match(files.get('hikes/vikingsholm.html'), /No trailers\. Disputed\./);
-  assert.match(files.get('hikes/lake-of-the-sky-trail.html'), /one way or round trip UNKNOWN/);
+  assert.match(files.get('hikes/lake-of-the-sky-trail.html'), /one way or round trip not stated/);
   assert.match(files.get('hikes/moraine-trail.html'), /Parking fee applies. Amount unknown/);
 });
 
@@ -93,7 +93,7 @@ test('each hike compares sibling guides without changing its selected trail or l
       assert.match(html, /Separate distance not confirmed/);
     }
     if (region === 'zion') assert.match(files.get('hikes/zion-parus.html'), /Watchman Trail<\/a> · Watchman Trail closed pending repairs/);
-    if (region === 'hike') assert.match(files.get('hikes/moraine-trail.html'), /one way or round trip UNKNOWN/);
+    if (region === 'hike') assert.match(files.get('hikes/moraine-trail.html'), /one way or round trip not stated/);
     if (region === 'gunnison') assert.match(files.get('hikes/gunnison-neversink.html'), /map lists 1.0 mi/);
   }
   assert.equal(descriptions.size, 20);

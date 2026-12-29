@@ -15,7 +15,7 @@ function build() {
     const question=h?'How do I reach '+h.name+'?':'Can I drive an RV to every Zion trailhead?';
     const answer=h?review({hike:h.key}).guidance+(h.key==='canyon-overlook'?' KampTrail has not confirmed the entrance to the north lot.':h.key==='riverside'?' Over 19 ft beyond Zion Lodge requires authorization.':''):
       'No. Use the Visitor Center for pedestrian access to Pa\'rus. During shuttle service, start the Grotto Trail at stop 5 and Riverside Walk at stop 9. Watchman Trail is closed pending repairs.';
-    const description=h?answer:'Which Zion trailheads RV campers can reach on foot or by shuttle, the vehicle size limits on the Zion-Mt. Carmel Highway, and campground closure dates.';
+    const description=h?(answer.length>200?answer.split(/(?<=\.) /).slice(0,2).join(' '):answer):'Which Zion trailheads RV campers can reach on foot or by shuttle, the vehicle size limits on the Zion-Mt. Carmel Highway, and campground closure dates.';
     const selected=h?[h]:c.trails;
     const sources=[...c.sources,...selected.map(x=>[x.name,x.url]),...c.records.map(x=>[x.name,x.url])];
     const jsonld={'@context':'https://schema.org','@graph':[
