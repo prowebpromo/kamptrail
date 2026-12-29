@@ -34,13 +34,13 @@ Balancing reads `tests/browser/durations.json` (seconds per file, from the verif
 
 | Job | Role |
 |---|---|
-| resolve | Pins the one commit for the run: the pushed commit, or main's head after a refresh. Classifies a push. Holds a newly requested FCC adoption for its own workflow, as before |
+| resolve | Pins the one commit for the run: the pushed commit, or main's head after an FCC refresh. Classifies a push. Holds a newly requested FCC adoption for its own workflow, as before |
 | docs | Documentation-only push: parses every docs JSON file and runs `npm test` (several unit tests read docs). No deployment |
 | validate | Calls `test.yml` once for the pinned commit |
 | build | Builds the production package (`KAMPTRAIL_PUBLIC_URL`, FCC packaging) from the same commit, beside the tests, and records that commit |
 | publish | Runs only after validate and build both pass. Confirms the package names the validated commit, then publishes. The only job with `contents: write`. It installs nothing |
 
-Unchanged: the refresh triggers, the FCC adoption hold, one release at a time (`kamptrail-hostinger-release`), release history on the `hostinger` branch, the package checks in `scripts/publish-hostinger.js`, and rollback by redeploying an earlier release commit in Hostinger.
+[Reviewed data refreshes](MAIN_REFRESH_REVIEW.md) publish through a merged main push. The FCC completion triggers remain in place. Retained controls include the FCC adoption hold, one release at a time (`kamptrail-hostinger-release`), release history on the `hostinger` branch, the package checks in `scripts/publish-hostinger.js`, and rollback by redeploying an earlier release commit in Hostinger.
 
 ### Stale publication
 `scripts/publish-hostinger.js` reads the live `release.json` from the `hostinger` branch before it publishes. It refuses a commit that is older than the live release or that does not descend from it. A rerun of an old workflow run therefore cannot replace newer files. `--expect-source` refuses a checkout that is not the validated commit.

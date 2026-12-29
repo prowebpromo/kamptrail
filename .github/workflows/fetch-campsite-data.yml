@@ -334,23 +334,11 @@ jobs:
           git add -A data/campsites
           if ! git diff --staged --quiet; then
             git commit -m 'Refresh sourced campsite data and merged snapshots'
-            # main can move during a long refresh. Data paths are written only by this workflow, so rebase and retry.
-            for attempt in 1 2 3 4 5; do
-              if [[ -f "$RUNNER_TEMP/national-service-summary.json" ]]; then
-                git fetch origin main
-                python scripts/promote_services.py --candidate "$RUNNER_TEMP/national-service-candidate" --batch "$SERVICES_BATCH" --accepted-ref origin/main --check-only > /dev/null
-              fi
-              if git push; then exit 0; fi
-              echo "Push rejected (attempt $attempt); rebasing on the latest main"
+            if [[ -f "$RUNNER_TEMP/national-service-summary.json" ]]; then
               git fetch origin main
-              git rebase origin/main
-              # The rebased tree combines this refresh with newer main and has never been tested.
-              # Verify it again, against the new main's published index, before the next push.
-              bash scripts/verify-refresh.sh origin/main
-              sleep $((attempt * 5))
-            done
-            echo 'Could not push the refreshed data after 5 attempts' >&2
-            exit 1
+              python scripts/promote_services.py --candidate "$RUNNER_TEMP/national-service-candidate" --batch "$SERVICES_BATCH" --accepted-ref origin/main --check-only > /dev/null
+            fi
+            bash scripts/stage-refresh-candidate.sh --workflow
           fi
       - name: Keep the unverified refresh for review when verification fails
         if: ${{ failure() && (steps.facility_index.outcome == 'failure' || steps.history_build.outcome == 'failure' || steps.verify_refresh.outcome == 'failure' || steps.commit_refresh.outcome == 'failure') }}
@@ -435,7 +423,7 @@ jobs:
         run: |
           node scripts/record_health.js record usfs US fresh
           node scripts/record_health.js record blm US fresh
-      - name: Commit only to the selected branch
+      - name: Stage agency data for review or update the selected non-main branch
         id: commit
         run: |
           set -euo pipefail
@@ -447,7 +435,7 @@ jobs:
           git add data/campsites/withdrawn.json data/campsites/index.json data/campsites/coordinate-index.json data/campsites/destinations.json data/sources/destination-pins.json
           if ! git diff --staged --quiet; then
             git commit -m 'Refresh complete official agency camping evidence and search snapshots'
-            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+            bash scripts/stage-refresh-candidate.sh --workflow
           fi
           printf 'commit_sha=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           printf 'Agency data commit: `%s`\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
@@ -577,7 +565,7 @@ jobs:
           set -euo pipefail
           npm ci
           bash scripts/verify-refresh.sh HEAD
-      - name: Commit elevation only to the unchanged selected branch
+      - name: Stage elevation for review or update the selected non-main branch
         id: commit
         timeout-minutes: 5
         run: |
@@ -591,7 +579,7 @@ jobs:
           git add data/campsites/withdrawn.json data/campsites/index.json data/campsites/coordinate-index.json
           if ! git diff --staged --quiet; then
             git commit -m 'Add validated USGS elevation evidence and search snapshots'
-            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+            bash scripts/stage-refresh-candidate.sh --workflow
           fi
           printf 'commit_sha=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           printf 'Elevation data commit: `%s`\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
@@ -652,7 +640,7 @@ jobs:
             data/services/index.json
           retention-days: 7
           if-no-files-found: error
-      - name: Commit services only to the unchanged selected branch
+      - name: Stage services for review or update the selected non-main branch
         id: commit
         run: |
           set -euo pipefail
@@ -663,7 +651,7 @@ jobs:
           git add -A data/sources/services data/services data/health.json
           if ! git diff --staged --quiet; then
             git commit -m 'Publish dated US service evidence and spatial snapshots'
-            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+            bash scripts/stage-refresh-candidate.sh --workflow
           fi
           printf 'commit_sha=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           printf 'Services data commit: `%s`\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"

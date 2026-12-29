@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# Verify a refreshed tree before it may be pushed. Used by the weekly refresh before its first
-# commit and again after every rebase onto a newer main, so a pushed tree is always a tested tree.
+# Verify a refreshed tree before staging. A stale candidate must be rebuilt on current main.
 # Usage: scripts/verify-refresh.sh <baseline-ref>
 #   <baseline-ref> is the commit whose published index the refresh must keep resolving
-#   (HEAD before the refresh commit, then origin/main after each rebase).
+#   (HEAD before the refresh commit).
 set -euo pipefail
 baseline="${1:?baseline ref required}"
 tmp="$(mktemp -d)"

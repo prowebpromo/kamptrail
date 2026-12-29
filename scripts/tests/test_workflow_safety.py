@@ -154,7 +154,7 @@ class WorkflowSafetyTests(unittest.TestCase):
         self.assertNotIn('import_services.py --region legacy',normal)
         self.assertIn('promote_services.py',normal)
         self.assertIn('--accepted-ref origin/main --check-only',normal)
-        self.assertIn('git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"',commit)
+        self.assertIn('bash scripts/stage-refresh-candidate.sh --workflow',commit)
         self.assertNotIn('--force',commit)
         verify=jobs['verify-services']
         self.assertEqual(verify['permissions'],{'contents':'read'})
@@ -187,11 +187,11 @@ class WorkflowSafetyTests(unittest.TestCase):
         trigger = yaml.load(staged_text, Loader=yaml.BaseLoader)['on']
         self.assertIn('workflow_call', trigger)
         self.assertNotIn('schedule', trigger)
-        # Preserve RIDB duplicate cleanup and the existing serialized rebase/retry owner.
+        # Preserve RIDB duplicate cleanup and the existing serialized refresh owner.
         self.assertIn('rm -f "data/campsites/${state}(1).geojson"', OWNER.read_text())
         self.assertIn('git add -A data/campsites', OWNER.read_text())
-        # The serialized rebase/retry owner is kept, and every rebase is re-verified (see below).
-        self.assertIn('git rebase origin/main', OWNER.read_text())
+        # Reject stale candidates instead of promoting a changed tree.
+        self.assertNotIn('git rebase', OWNER.read_text())
 
     def test_elevation_uses_owner_lock_and_selected_branch(self):
         workflow = yaml.safe_load(OWNER.read_text())
@@ -205,7 +205,7 @@ class WorkflowSafetyTests(unittest.TestCase):
         self.assertEqual(checkout['with']['ref'], '${{ github.ref_name }}')
         commit = next(s for s in steps if s.get('id') == 'commit')['run']
         self.assertIn('git rev-parse FETCH_HEAD', commit)
-        self.assertIn('git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"', commit)
+        self.assertIn('bash scripts/stage-refresh-candidate.sh --workflow', commit)
         self.assertNotIn('--force', commit)
         self.assertNotRegex(commit, r'\bmain\b')
         self.assertIn('git add -A data/sources/elevation.json data/campsites/elevation data/campsites/search-index.json', commit)
@@ -297,11 +297,11 @@ class WorkflowSafetyTests(unittest.TestCase):
         self.assertEqual(len(default), 50)
         self.assertEqual(set(default), set(states))
 
-    def test_release_covers_bot_refreshes_and_only_builds_main(self):
+    def test_release_excludes_staging_and_only_builds_main(self):
         release = (WORKFLOWS / 'publish-hostinger.yml').read_text()
         for file in WORKFLOWS.glob('fetch-*.yml'):
             name = re.search(r'^name: (.+)$', file.read_text(), re.M).group(1)
-            self.assertIn(f'      - {name}\n', release)
+            self.assertNotIn(f'      - {name}\n', release)
         self.assertIn("github.event.workflow_run.conclusion == 'success'", release)
         self.assertIn('    branches: [main]', release)
         jobs = yaml.safe_load(release)['jobs']
@@ -358,18 +358,6 @@ class WorkflowSafetyTests(unittest.TestCase):
                        "python -m unittest discover -s scripts/tests -p 'test_*.py'", 'set -euo pipefail'):
             self.assertIn(needed, script)
 
-    def test_every_rebase_is_verified_before_the_next_push(self):
-        commit = self._fetch_data_steps()[0]['Commit successful source and snapshot updates']['run']
-        self.assertNotIn('git pull --rebase', commit)
-        lines = [line.strip() for line in commit.splitlines()]
-        rebases = [i for i, line in enumerate(lines) if line.startswith('git rebase')]
-        self.assertTrue(rebases)
-        for i in rebases:
-            rest = lines[i + 1:]
-            verify = next(j for j, line in enumerate(rest) if line.startswith('bash scripts/verify-refresh.sh origin/main'))
-            pushes = [j for j, line in enumerate(rest) if 'git push' in line]
-            self.assertTrue(all(j > verify for j in pushes), 'a push can follow the rebase before verification')
-
     def test_failure_artifact_keeps_every_path_the_commit_stages(self):
         steps, _ = self._fetch_data_steps()
         commit = steps['Commit successful source and snapshot updates']
@@ -407,6 +395,7 @@ class WorkflowSafetyTests(unittest.TestCase):
                 (seed / f).write_text('k\n')
             (seed / 'data' / 'campsites' / 'x').write_text('old\n')
             (seed / 'data' / 'campsites' / 'keep').write_text('k\n')
+            (seed / 'scripts/stage-refresh-candidate.sh').write_bytes((ROOT / 'scripts/stage-refresh-candidate.sh').read_bytes())
             (seed / 'validator').write_text('lenient\n')
             (seed / 'scripts' / 'verify-refresh.sh').write_text(
                 'set -e\nif [ "$(cat data/campsites/x)" = refreshed ] && [ "$(cat validator)" = strict ]; then echo FAIL; exit 1; fi\n')
@@ -421,21 +410,22 @@ class WorkflowSafetyTests(unittest.TestCase):
                 g(other, *c)
             (other / concurrent_change[0]).write_text(concurrent_change[1])
             g(other, 'add', '-A'); g(other, 'commit', '-qm', 'concurrent main change'); g(other, 'push', '-q', 'origin', 'main')
-            env = {**os.environ, 'RUNNER_TEMP': str(tmp / 'runner'), 'SERVICES_BATCH': 'test'}
+            env = {**os.environ, 'RUNNER_TEMP': str(tmp / 'runner'), 'SERVICES_BATCH': 'test', 'GITHUB_REF_TYPE':'branch', 'GITHUB_REF':'refs/heads/main', 'GITHUB_REF_NAME':'main'}
             (tmp / 'runner').mkdir()
             result = subprocess.run(['bash', '-c', run], cwd=refresh, env=env, capture_output=True, text=True)
             remote_x = g(tmp, '--git-dir', str(tmp / 'remote.git'), 'show', 'main:data/campsites/x').stdout.strip()
             return result, remote_x
 
-    def test_rebased_tree_that_fails_verification_is_never_pushed(self):
+    def test_concurrent_validation_change_stops_refresh(self):
         result, remote_x = self._run_commit_step(('validator', 'strict\n'))
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(remote_x, 'old')
 
-    def test_rebased_tree_that_passes_verification_is_pushed(self):
+    def test_even_an_unrelated_main_change_requires_new_candidate(self):
         result, remote_x = self._run_commit_step(('unrelated', 'u\n'))
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertEqual(remote_x, 'refreshed')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Rebuild and revalidate', result.stderr)
+        self.assertEqual(remote_x, 'old')
 
     def test_exactly_one_data_schedule(self):
         scheduled = [file.name for file in WORKFLOWS.glob('fetch-*.yml')

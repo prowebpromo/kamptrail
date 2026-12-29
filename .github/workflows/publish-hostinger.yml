@@ -17,19 +17,11 @@ on:
         description: Dry run only. Classify the change against this commit in place of the live release
         type: string
         default: ''
-  # Bot data commits do not trigger push workflows. Completion of every refresh
-  # entry point does, so refreshed data goes through the same validation gate.
+  # Only FCC publishes outside main. Reviewed data merges use the ordinary main push.
   workflow_run:
     workflows:
       - Refresh FCC mobile coverage
       - Refresh lower 48 FCC mobile coverage
-      - Refresh campsite data
-      - Refresh all states (manual)
-      - Refresh selected OSM states (manual)
-      - Refresh one state (manual)
-      - Refresh Florida OSM (manual)
-      - Refresh Recreation.gov (manual)
-      - Refresh Recreation.gov API (manual)
     types: [completed]
     branches: [main]
 
