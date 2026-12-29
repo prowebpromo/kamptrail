@@ -37,7 +37,9 @@ const KINDS = {
 // closed point are left out before anything is counted. The map still shows them with their own source tags.
 const {STOCK_TANK} = require('../services.js');
 const notFillable = s => STOCK_TANK.test(s.name) || s.drinking === 'no' || ['private', 'no'].includes(s.access);
+// `freeSlugs` may map each camping page to its free count. A page with none is a dispersed camping page.
 // A one or two character name is a bay or lane number, such as “4F”, so the pin counts as unnamed.
+const campingLink = (freeSlugs, slug, name) => `<a href="/free-camping/${slug}.html">${freeSlugs.get?.(slug) === 0 ? 'Dispersed' : 'Free'} camping in ${esc(name)}</a>`;
 const usableName = name => { const text = String(name || '').trim(); return text.length < 3 ? '' : text; };
 
 const NOT_VERIFIED = {
@@ -219,7 +221,7 @@ function clip(text, max) {
   return text.length <= max ? text : text.slice(0, max - 1).trimEnd() + '…';
 }
 
-function statePage(kind, other, name, items, src, otherExists, freeExists, version, crossBorder, restExists) {
+function statePage(kind, other, name, items, src, otherExists, freeLink, version, crossBorder, restExists) {
   const slug = slugOf(name), url = `${SITE}/${kind.dir}/${slug}.html`;
   const n = items.length, places = countPlaces(items), unnamed = items.filter(s => !s.name && !s.review?.name).length;
   const {told, bare} = split(items);
@@ -245,7 +247,7 @@ ${kind === KINDS.dump ? reviewBlock(items) : ''}${beforeYouGo(kind)}${methodBloc
   const links = [];
   if (otherExists) links.push(`<a href="/${other.dir}/${other === KINDS.water ? '#' + slug : slug + '.html'}">${esc(other.heading)} in ${esc(name)}</a>`);
   if (restExists) links.push(`<a href="/rest-areas/${slug}.html">${name === "Florida" ? "Florida Turnpike service plazas" : "Rest areas in " + esc(name)}</a>`);
-  if (freeExists) links.push(`<a href="/free-camping/${slug}.html">Free camping in ${esc(name)}</a>`);
+  if (freeLink) links.push(freeLink);
   links.push(`<a href="/${kind.dir}/">${esc(kind.hubName)}</a>`);
   html += `<section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Plan the trip</h2>
 <p>Save stops on the <a href="/#explore">KampTrail map</a>, then send the route to Google Maps in legs or export GPX. See <a href="/plan.html">how to plan a trip</a>.</p>
@@ -273,7 +275,7 @@ function bareList(kind, bare) {
 
 // Water fill has few qualifying states, so one page holds every state list. A single-state page carried the same
 // warnings and method text four times. The old addresses redirect to the sections (hosting.htaccess).
-function waterPage(sections, dumpSlugs, freeSlugs, dates, version, left) {
+function waterPage(sections, dumpSlugs, freeSlugs, dates, version, left, arizona) {
   const kind = KINDS.water, url = `${SITE}/${kind.dir}/`, rows = sections.map(s => s.row);
   const total = rows.reduce((n, r) => n + r.count, 0), places = rows.reduce((n, r) => n + r.places, 0);
   const lo = dates[0], hi = dates.at(-1), dateText = lo === hi ? longDate(hi) : `${longDate(lo)} to ${longDate(hi)}`;
@@ -289,7 +291,7 @@ function waterPage(sections, dumpSlugs, freeSlugs, dates, version, left) {
     const unnamed = items.filter(s => !s.name).length, links = [];
     const {told, bare} = split(items);
     if (dumpSlugs.has(row.slug)) links.push(`<a href="/${KINDS.dump.dir}/${row.slug}.html">${KINDS.dump.heading} in ${esc(row.name)}</a>`);
-    if (freeSlugs.has(row.slug)) links.push(`<a href="/free-camping/${row.slug}.html">Free camping in ${esc(row.name)}</a>`);
+    if (freeSlugs.has(row.slug)) links.push(campingLink(freeSlugs, row.slug, row.name));
     return `<h2 id="${row.slug}">${esc(kind.heading)} in ${esc(row.name)}</h2>
 ${pinNote(kind, row.count, row.places, unnamed)}<p>OpenStreetMap extract retrieved ${esc(longDate(src.retrieved))}.${links.length ? ' Also see ' + links.join(' · ') + '.' : ''}</p>
 ${table(kind, told, `${kind.heading} in ${row.name}${bare.length ? ', points with a name, a landmark or a restriction' : ''}`)}${bare.length ? `\n<p>${fmt(bare.length)} more ${bare.length === 1 ? 'pin has' : 'pins have'} no name, landmark or access note in the source, so ${bare.length === 1 ? 'it is' : 'they are'} only on the <a href="/#explore">map</a>.</p>` : ''}`;
@@ -300,7 +302,9 @@ ${table(kind, told, `${kind.heading} in ${row.name}${bare.length ? ', points wit
 ${caution(kind)}<p class="kt-asof">Data as of ${esc(dateText)}. Each list is sorted by nearest city of 5,000 or more people.</p>
 <nav aria-label="On this page" class="resource-jump">${rows.map(r => `<a href="#${r.slug}">${esc(r.name)} (${fmt(r.count)})</a>`).join('')}<a href="#before-you-go">Before you go</a><a href="#method">Method</a></nav>
 ${body}
-<p>A state list requires at least ${MIN_ITEMS} pins, including ${MIN_NAMED} named in OpenStreetMap. This page leaves out ${fmt(left)} points: stock or wildlife tanks, water tagged as not for drinking, and private or closed points. Those and the water points in other states are on the <a href="/#explore">map</a> with their source tags.</p>
+${arizona === null ? '' : `<h2 id="arizona">Why there is no Arizona list</h2>
+<p>KampTrail used to list Arizona. Several of its named points turned out to be stock or wildlife tanks. Without them, too few points have a name in OpenStreetMap to make a useful list. The ${fmt(arizona)} points that remain are on the <a href="/#explore">map</a>.</p>
+`}<p>A state list requires at least ${MIN_ITEMS} pins, including ${MIN_NAMED} named in OpenStreetMap. This page leaves out ${fmt(left)} points: stock or wildlife tanks, water tagged as not for drinking, and private or closed points. Those and the water points in other states are on the <a href="/#explore">map</a> with their source tags.</p>
 ${beforeYouGo(kind)}<h2 id="method">How KampTrail counts ${kind.plural}</h2>
 <p><strong>Method.</strong> KampTrail compiled this list from OpenStreetMap contributors through Geofabrik state extracts. KampTrail counted every item the source tags as a ${kind.singular}, except the points it leaves out as described above. Each item was assigned to a state by its coordinates against Census Bureau state boundaries.</p>
 <p><strong>Not verified.</strong> KampTrail has not independently verified ${notVerified(kind)}. Nobody from KampTrail visited each site. The map point may not be the entrance.</p>
@@ -396,8 +400,8 @@ function build(options = {}) {
       const items = per[kk][code];
       const cityKey = s => s.near ? s.near.name : '￿';
       items.sort((a, b) => cityKey(a).localeCompare(cityKey(b), 'en') || (a.name || '￿').localeCompare(b.name || '￿', 'en') || a.lat - b.lat || a.lng - b.lng);
-      const freeExists = freeSlugs.has(slug);
-      if (kk === 'dump') files.set(`${kind.dir}/${slug}.html`, statePage(kind, other, name, items, src, qualifying[otherKey].has(code), freeExists, version, [...related.get(code)].sort(), options.restSlugs?.has(slug)));
+      const freeLink = freeSlugs.has(slug) ? campingLink(freeSlugs, slug, name) : '';
+      if (kk === 'dump') files.set(`${kind.dir}/${slug}.html`, statePage(kind, other, name, items, src, qualifying[otherKey].has(code), freeLink, version, [...related.get(code)].sort(), options.restSlugs?.has(slug)));
       const row = {kind: kk, code, name, slug, count: items.length, places: countPlaces(items), url: kk === 'water' ? `${SITE}/${kind.dir}/#${slug}` : `${SITE}/${kind.dir}/${slug}.html`, retrieved: src.retrieved,
         coords: items.map(s => [s.lat, s.lng])};
       if (kk === 'water') waterSections.push({row, items, src});
@@ -406,7 +410,7 @@ function build(options = {}) {
     hubDates[kk].sort();
   }
   files.set(`${KINDS.dump.dir}/index.html`, hubPage(KINDS.dump, KINDS.water, rows.filter(r => r.kind === 'dump'), waterSections.length > 0, hubDates.dump, version));
-  if (waterSections.length) files.set(`${KINDS.water.dir}/index.html`, waterPage(waterSections, new Set([...qualifying.dump].map(c => slugOf(STATES[c]))), freeSlugs, hubDates.water, version, leftOut));
+  if (waterSections.length) files.set(`${KINDS.water.dir}/index.html`, waterPage(waterSections, new Set([...qualifying.dump].map(c => slugOf(STATES[c]))), freeSlugs, hubDates.water, version, leftOut, qualifying.water.has('AZ') ? null : (per.water.AZ || []).length));
   const dataDate = longDate(hubDates.dump.concat(hubDates.water).sort().at(-1));
   last = {files, rows, dataDate, dropped, ignored, skipped};
   return last;

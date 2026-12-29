@@ -62,8 +62,8 @@ test('internal links resolve to a repo file or a generated page, and the sitemap
   }
   const map=sp.sitemap(built.files);
   assert.equal((map.match(/<url>/g)||[]).length,(map.match(/<\/loc><lastmod>20\d\d-\d\d-\d\d<\/lastmod><\/url>/g)||[]).length);
-  assert.doesNotMatch(map,/louisiana/);
-  assert.match(fs.readFileSync('hosting.htaccess','utf8'),/\^free-camping\/louisiana\\\.html\$ \/free-camping\/ \[R=301,QSD,L\]/);
+  assert.match(map,/free-camping\/louisiana\.html/);
+  assert.doesNotMatch(fs.readFileSync('hosting.htaccess','utf8'),/louisiana/);
   assert.throws(()=>sp.sitemap(new Map([['x.html','<html></html>']])),/No dateModified/);
   assert.doesNotMatch(sp.sitemap(new Map([['x.html','<meta name="robots" content="noindex, follow"/>']])),/x\.html/);
   for(const f of pageFiles){const url='https://kamptrail.com/'+(f.endsWith('index.html')?f.replace('index.html',''):f);assert.ok(map.includes(`<loc>${url}</loc>`),url);}
@@ -87,13 +87,17 @@ test('every state page in all four sets links once to its own Boondock or Bust o
   assert.ok(n>=90,String(n));
 });
 
-test('every published state has a free listing, and pages say compiled, not checked',()=>{
-  for(const r of built.rows)assert.ok(r.free>0,r.name);
-  assert.ok(!built.files.has('free-camping/louisiana.html'));
-  for(const [rel,html] of built.files){
-    assert.doesNotMatch(html.match(/<meta content="([^"]*)" name="description"/)[1],/Checked/,rel);
-    assert.doesNotMatch(html,/href="\/free-camping\/louisiana\.html"/,rel);
+test('a state with no confirmed free listing keeps its page, never promises free camping and says the fee is not stated',()=>{
+  const empty=built.rows.filter(r=>r.free===0);
+  assert.deepEqual(empty.map(r=>r.name),['Louisiana']);
+  for(const r of empty){
+    const html=built.files.get(`free-camping/${sp.slugOf(r.name)}.html`);
+    assert.ok(html.includes(`<h1>Dispersed camping in ${r.name}, fee not stated</h1>`));
+    assert.ok(html.includes(`<title>Dispersed camping in ${r.name}, fee not stated | KampTrail</title>`));
+    assert.match(html,/content="max-image-preview:large"/);
+    assert.doesNotMatch(html,/id="free"|href="#free"| 0 /,r.name);
   }
+  for(const [rel,html] of built.files)assert.doesNotMatch(html.match(/<meta content="([^"]*)" name="description"/)[1],/Checked/,rel);
 });
 test('points of one area share a row, far apart or different records do not, and no two rows look the same',()=>{
   const at=(id,lat,name='Bear Creek',extra={})=>({id,name,lat,lng:-110,m:{t:'dispersed'},facts:{notes:[],manager:null},...extra});

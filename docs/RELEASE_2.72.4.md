@@ -6,14 +6,14 @@ Fixes from the outside quality rater audit of December 29, 2026 (items KT-FIX-01
 
 | Item | Pages | Change |
 |---|---|---|
-| 01 | `/rv-water-fill/` | Stock and wildlife tanks, water tagged as not for drinking, and private or closed points are left out before counting. Unnamed pins with no landmark or note are a count, not rows. Arizona falls under the 8-name minimum, so its section is gone. The map still shows every point, and a stock tank there now carries a warning. |
+| 01 | `/rv-water-fill/` | Stock and wildlife tanks, water tagged as not for drinking, and private or closed points are left out before counting. Unnamed pins with no landmark or note are a count, not rows. Arizona falls under the 8-name minimum, so a short note at the old anchor says why the list is gone. The map still shows every point, and a stock tank there now carries a warning. |
 | 02 | All generated pages, sitemap | `dateModified` is the newest of the data date, the rule read dates and the review dates. Every sitemap entry has `lastmod`. |
 | 03 | 4 hike guides | Linked from state, rest-area, plan and guides pages. |
 | 04 | Generated pages, how-to, privacy, terms, safety | Name line “Compiled by KampTrail, created by Chuck Price”, publisher and author in the structured data, and feedback links. The how-to video data was already complete. |
 | 05 | Dump stations | A name under 3 characters (B1, 1F to 9F, 15) counts as unnamed. |
 | 06 | 10 root pages, app, hike guides | Large image previews, `mobile-web-app-capable`, a name on every form control, and 3 new share images. |
-| 07 | Louisiana, New Hampshire, 7 thin states | Louisiana has no free listing, so its page redirects to the hub. The 7 thin states carry agency rules. New Hampshire labels hike-in and backcountry sites. |
-| 08 | Free camping | Rules for 21 more states (38 in all, 37 with a page), each with its own read date. Listings that share a name, manager and details within 10 miles share a row, and each keeps its map link. Day use sites and scout or group camps are listed apart and not counted. |
+| 07 | Louisiana, New Hampshire, 7 thin states | Louisiana has no free listing. It keeps its address and stays indexed as “Dispersed camping in Louisiana, fee not stated”, by owner decision. The 7 thin states carry agency rules. New Hampshire labels hike-in and backcountry sites. |
+| 08 | Free camping | Rules for 21 more states (38 in all), each with its own read date. Listings that share a name, manager and details within 10 miles share a row, and each keeps its map link. Day use sites and scout or group camps are listed apart and not counted. |
 | 09 | Dump stations | Pins with only a position are links grouped by city. Kansas, Oklahoma, Pennsylvania and Texas have no reviewed station yet. They stay indexed by owner decision. |
 | 10 | Rest areas | Florida’s interstate rule sits in its own section. Michigan cites the state’s statement that no rules exist yet. |
 
@@ -33,6 +33,6 @@ Fixes from the outside quality rater audit of December 29, 2026 (items KT-FIX-01
 ## Check after publication
 
 - `release.json` shows the merge commit.
-- `/free-camping/louisiana.html` and `/rv-water-fill/arizona.html` return 301 to their hubs, with and without a query string.
-- `sitemap.xml` has a `lastmod` on every entry and does not list the Louisiana free-camping page.
+- `/free-camping/louisiana.html` returns 200 with its new title. `/rv-water-fill/arizona.html` returns 301 to the note at `/rv-water-fill/#arizona`.
+- `sitemap.xml` has a `lastmod` on every entry.
 - `/rv-water-fill/`, `/free-camping/new-hampshire.html`, `/rest-areas/florida.html` and `/hikes/zion.html` load on a phone and a desktop.

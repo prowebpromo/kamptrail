@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const sp=require('../scripts/build-state-pages.js'),svc=require('../scripts/build-service-pages.js');
-const freeSlugs=new Set(sp.build().rows.map(r=>sp.slugOf(r.name)));
+const freeSlugs=new Map(sp.build().rows.map(r=>[sp.slugOf(r.name),r.free]));
 const services=svc.build({freeSlugs});
 const withLinks=sp.build({services:services.rows});
 const ld=html=>JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1].replace(/\\u003c/g,'<'));
@@ -158,7 +158,9 @@ test('the water page lists no stock tank, undrinkable or private point, and reti
   assert.doesNotMatch(html,/\bJ?TUB\b|Not for drinking<|Access: private/i);
   assert.match(html,/This page leaves out \d+ points/);
   const rules=fs.readFileSync('hosting.htaccess','utf8'),anchored=rules.match(/\^rv-water-fill\/\(([a-z|]+)\)/)[1].split('|');
-  assert.deepEqual(anchored,services.rows.filter(r=>r.kind==='water').map(r=>r.slug));
+  for(const slug of anchored)assert.ok(html.includes(`<h2 id="${slug}"`),slug);
+  assert.match(html,/Why there is no Arizona list/);
+  assert.match(services.files.get('rv-dump-stations/louisiana.html'),/>Dispersed camping in Louisiana</);
 });
 // Mr Price decided on December 29, 2026 to keep the dump lists with no review yet in search.
 test('a bay number is not a name, and a dump list with no review stays indexed and shows no review section',()=>{
