@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.71.0',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.71.1',messages:{
   "{state}, {miles} mi from {city}": "{state}, a {miles} mi de {city}",
   "{state}, {miles} mi from {city}, {cityState}": "{state}, a {miles} mi de {city}, {cityState}",
   "{miles} mi from {city}, {cityState}": "a {miles} mi de {city}, {cityState}",
@@ -324,6 +324,8 @@
   "This place now has a current listing": "Este lugar tiene ahora una ficha actual",
   "Listed now as: {name}": "Aparece ahora como: {name}",
   "Your saved stop, notes and dates stay on this older record.": "Tu parada guardada, tus notas y tus fechas siguen en este registro anterior.",
+  "Campsite details open where you can see them": "Los detalles del campamento se abren donde puedes verlos",
+  "On a phone, choosing a campsite from search, the list, a saved stop or a shared link now brings the map into view, so its details no longer open below the screen. Search also reads a state typed with periods, for example: Albany, N.Y. “RV” with a state code finds the same campgrounds with or without the comma or periods. With KampTrail open in two tabs, an older tab no longer replaces the newer list saved for offline use.": "En un teléfono, al elegir un campamento en la búsqueda, la lista, una parada guardada o un enlace compartido, el mapa ahora aparece en pantalla, así que los detalles ya no se abren debajo de ella. La búsqueda también entiende un estado escrito con puntos, por ejemplo: Albany, N.Y. “RV” con el código de un estado encuentra los mismos campamentos con o sin la coma o los puntos. Con KampTrail abierto en dos pestañas, una pestaña antigua ya no reemplaza la lista más reciente guardada para usar sin conexión.",
   "Retired listings can now point to the current one": "Los registros retirados ya pueden llevar a la ficha actual",
   "When a campground’s map record is replaced, the old listing opens as a historical record. If the replacement has been reviewed, that record now has a button to the current listing. Saved stops, notes and dates are never changed. A similar name is not enough for a link, so most historical records have none.": "Cuando se reemplaza el registro de un campamento en el mapa, el anterior se abre como registro histórico. Si el reemplazo se ha revisado, ese registro tiene ahora un botón hacia la ficha actual. Las paradas guardadas, las notas y las fechas nunca cambian. Un nombre parecido no basta para enlazar, así que la mayoría de los registros históricos no tienen botón.",
   "Close historical listing": "Cerrar registro histórico",

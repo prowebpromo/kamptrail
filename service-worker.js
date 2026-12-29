@@ -1,7 +1,7 @@
 // Versioned local assets, persistent visited data, and saved USGS Topo tiles chosen by the visitor.
-const VERSION = 'kt-v144';
+const VERSION = 'kt-v145';
 // The release build replaces 'source' with a hash of every shell file (scripts/build-release.js).
-const SHELL_DIGEST = 'dacc14510a6a';
+const SHELL_DIGEST = '494508eac35b';
 const TOPO_TILES = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/';
 const PREFIX = `kamptrail:${self.registration.scope}:`;
 const SHELL_CACHE = `${PREFIX}${VERSION}-${SHELL_DIGEST}`;
@@ -17,11 +17,11 @@ const PACKED_CACHE = `${PREFIX}fcc-packed-v1`;
 const COVERAGE_CACHE = `${PREFIX}fcc-tiles-v1`;
 const CLEARANCE_CACHE = `${PREFIX}clearance-v1`;
 const SHELL = [
-  './','index.html','provider-config.json','locale.2037b58d21.js?v=2.71.0','app.bundle.680788ced6.js?v=2.71.0','analytics.bundle.js','shell.b16092d9bc.js?v=2.71.0','beta.3502426a41.js?v=2.71.0','map-loader.d45055db9f.js?v=2.71.0','app.335b09889b.css?v=2.71.0','data/places-us.json','manifest.json','brand-mark.svg','apple-touch-icon.png','favicon-32.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','og.png',
+  './','index.html','provider-config.json','locale.80df2fe3ab.js?v=2.71.1','app.bundle.9b39cf21a1.js?v=2.71.1','analytics.bundle.js','shell.fc02a0b5a4.js?v=2.71.1','beta.19e45fb891.js?v=2.71.1','map-loader.cd9390b21b.js?v=2.71.1','app.335b09889b.css?v=2.71.1','data/places-us.json','manifest.json','brand-mark.svg','apple-touch-icon.png','favicon-32.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','og.png',
   'vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css',
   'vendor/leaflet/images/marker-icon.png','vendor/leaflet/images/marker-icon-2x.png','vendor/leaflet/images/marker-shadow.png','vendor/leaflet/images/layers.png','vendor/leaflet/images/layers-2x.png',
   'vendor/markercluster/leaflet.markercluster.js','vendor/markercluster/MarkerCluster.css','vendor/markercluster/MarkerCluster.Default.css',
-  'data/overnight/stops.json','feedback.2a22774cd1.js?v=2.71.0','install.37fac51102.js?v=2.71.0','safety.81b500c112.js?v=2.71.0','how-to.html','updates.html','tools.html','guides.html','plan.html','about.html','resources.css','terms.html','safety.html','privacy.html','legal.css','excursions.af4f180354.js?v=2.71.0','zion-access.6a24c0dd9f.js?v=2.71.0','moab-access.efc5293c48.js?v=2.71.0','gunnison-access.36602bb542.js?v=2.71.0','plan-stay.1b907bd5e2.js?v=2.71.0'
+  'data/overnight/stops.json','feedback.73292c661b.js?v=2.71.1','install.f02d1e0e01.js?v=2.71.1','safety.403cf5ea8f.js?v=2.71.1','how-to.html','updates.html','tools.html','guides.html','plan.html','about.html','resources.css','terms.html','safety.html','privacy.html','legal.css','excursions.d007b2aad9.js?v=2.71.1','zion-access.2e1b0b9e03.js?v=2.71.1','moab-access.eefa0bea84.js?v=2.71.1','gunnison-access.0a6e822576.js?v=2.71.1','plan-stay.e69ce65f8a.js?v=2.71.1'
 ];
 // Cold visits also fetch the visible page. Pace all shell requests and pause both
 // workers together if the hosting service asks us to retry later.
@@ -157,9 +157,10 @@ self.addEventListener('fetch',event=>{
   if(url.href===new URL('data/campsites/coordinate-index.json',self.registration.scope).href)return;
   // Only the page validates and stores these datasets. An opted-in loader can
   // distinguish transport loss from HTTP failures without an uncaught resource error.
-  // The national name list joins them when the loader asks for it. A plain request for it is still answered below.
+  // The other catalogue files join them when the loader asks. A plain request for one is still answered below.
   const fromLoader=request.method==='GET' && request.headers?.get('X-KampTrail-Fallback')==='page';
-  if(['ridb-amenities.json','usfs-site-amenities.json','withdrawn.json',...(fromLoader?['search-index.json']:[])].some(name=>
+  const listingFile=url.href.startsWith(new URL('data/campsites/',self.registration.scope).href) && url.pathname.endsWith('.geojson');
+  if((fromLoader && listingFile) || ['ridb-amenities.json','usfs-site-amenities.json','withdrawn.json',...(fromLoader?['search-index.json','index.json','identity-hosts.json']:[])].some(name=>
     url.href===new URL('data/campsites/'+name,self.registration.scope).href)){
     if(fromLoader){
       event.respondWith(fetch(request).catch(error=>{
@@ -269,6 +270,26 @@ async function asset(request) {
     return new Response('',{status:503,statusText:'Unavailable offline'});
   }
 }
+// The page loader owns the saved catalogue set (data-loader.js). A plain request, for example from a page of an earlier
+// version, may add a missing file that belongs to the set or replace one that does not. It never breaks the set.
+async function keepsSet(cache,path,response,saved) {
+  const scope=new URL('data/campsites/',self.registration.scope),read=name=>cache.match(new URL(name,scope).href);
+  const digest=async copy=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',await copy.arrayBuffer()))].map(v=>v.toString(16).padStart(2,'0')).join('');
+  if(path.endsWith('.geojson')){
+    const index=await (await read('index.json'))?.json(),sources=index?.source_sha256;
+    return !sources || sources[path.slice(new URL(self.registration.scope).pathname.length)]===await digest(response);
+  }
+  if(!['index.json','search-index.json','identity-hosts.json'].some(name=>path===new URL(name,scope).pathname))return true;
+  // The saved metadata names the history in use, as in the loader.
+  const named=(await (await read('index.json'))?.json())?.history_sha256;
+  const history=(named&&await read(`withdrawn.${named}.json`))||await read('withdrawn.json');if(!history)return true;
+  const hash=await digest(history);if((await response.json()).history_sha256!==hash)return false;
+  return !saved || (await saved.json()).history_sha256!==hash;
+}
+async function setTurn(write) {
+  const locks=self.navigator?.locks;if(!locks?.request)return write();
+  return locks.request(DATA_CACHE,{signal:AbortSignal.timeout(3000)},write);
+}
 // Two requests for one file can finish out of order. The later request's answer is the one that stays saved, and
 // answers are written one at a time.
 let dataOrder=0;const dataSaved=new Map();
@@ -295,7 +316,9 @@ async function visitedData(request,event) {
     if(!valid)throw new Error('Invalid dataset');
     const last=dataSaved.get(path);
     if(!last||order>last.order){
-      const copy=response.clone(),done=Promise.resolve(last?.done).catch(()=>{}).then(()=>cache.put(request,copy));
+      const copy=response.clone(),done=Promise.resolve(last?.done).catch(()=>{}).then(()=>setTurn(async()=>{
+        if(await keepsSet(cache,path,copy.clone(),await cache.match(request,{ignoreSearch:true})))await cache.put(request,copy);
+      })).catch(()=>{});
       dataSaved.set(path,{order,done});await done;
     }
     return response;
