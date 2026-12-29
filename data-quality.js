@@ -317,6 +317,27 @@
   const DON_CARTER_ELEMENT = 'osm:way:456269017'; // independently published listing in NC
   const discoverable = p => p.camping_classification === 'campsite' || p.camping_classification === 'published_pending_review';
   const ACCOMMODATION_NAME = /\b(?:cabins?|lodges?|lookouts?|guard\s+stations?|hotels?|motels?|chalets?|yurts?|huts?|houses?|bunkhouses?)\s*$/i;
+  // Event camps, such as the theme camps mapped in Black Rock City. An OpenStreetMap end_date is the day a place stops
+  // existing. The record leaves when that day had passed at its own source read, so every build and browser agrees and
+  // no clock is involved. A record with a later end date leaves too when it says no tents, no RVs and no cabins.
+  // Two camps in the same event city carry no date. They are named exactly, by id and name (docs/RELEASE_2.72.3.md).
+  const EVENT_CAMP_REVIEWED = new Set(['osm:node:14025117429|Palinka Lounge','osm:node:13991802795|VICE: Vietnamese Iced Coffee Experience']);
+  // The last day a YYYY, YYYY-MM or YYYY-MM-DD value covers. Any other wording gives no date.
+  function lastDay(value) {
+    const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(String(value ?? '').trim());
+    if (!m) return null;
+    const month = m[2] ? Number(m[2]) : 12, end = new Date(Date.UTC(Number(m[1]), month, 0)).getUTCDate(), day = m[3] ? Number(m[3]) : end;
+    if (month < 1 || month > 12 || day < 1 || day > end) return null;
+    return `${m[1]}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  }
+  function temporaryPlace(raw, name) {
+    if (raw?.osm_id == null) return null;
+    if (EVENT_CAMP_REVIEWED.has(`osm:${raw.osm_type}:${raw.osm_id}|${name}`)) return 'reviewed_event_camp';
+    const ends = lastDay(raw.end_date), read = /^\d{4}-\d{2}-\d{2}/.exec(String(raw.source_retrieved_at || ''))?.[0];
+    if (!ends) return null;
+    if (read && ends < read) return 'temporary_place_ended';
+    return ['tents', 'caravans', 'cabins'].every(k => String(raw[k]).toLowerCase() === 'no') ? 'temporary_place_no_camping' : null;
+  }
   function classifyCampingRecord(raw, name, {osm = false, ridb = false, overnightSites = 0} = {}) {
     const access = String(raw.access || '').trim().toLowerCase();
     const accessInfo = {
@@ -343,7 +364,9 @@
     const ridbOvernight = ridb && raw.facility_id != null && ['established', 'dispersed', 'backcountry'].includes(ownType) && Number.isInteger(overnightSites) && overnightSites > 0;
     const accommodation = (ridbOvernight || (agencyCamping && raw.facility_id != null && overnightSites > 0)) && !campingName && !campingIntro && !/\bscreen\s+cabins?\b/i.test(name) && ACCOMMODATION_NAME.test(name) ? name.match(ACCOMMODATION_NAME)[0].toLowerCase() : null;
     let exclusion_reason = null;
+    const temporary = temporaryPlace(raw, name);
     if (['private', 'no', 'military'].includes(access)) exclusion_reason = `access_${access}`;
+    else if (temporary) exclusion_reason = temporary;
     else if (/^(yes|true|1)$/i.test(String(raw.disused || raw.abandoned || '')) || raw['disused:tourism'] || raw['abandoned:tourism'] || String(raw.camping).toLowerCase() === 'no' || /\b(?:camping (?:is )?(?:not (?:allowed|permitted)|prohibited)|no overnight camping)\b/i.test(intro)) exclusion_reason = 'camping_not_operating_or_prohibited';
     // An explicit campsite tag is stronger evidence than a facility's ambiguous name.
     // Do not infer public access from private ownership, a business name, or a fee.
@@ -1772,6 +1795,6 @@
     }
     return null;
   }
-  global.DataQuality={groupCamp,nearestPlace,fixedTrig,validSiteStates,siteStateResolver,plainState,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.72.2',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={groupCamp,lastDay,temporaryPlace,nearestPlace,fixedTrig,validSiteStates,siteStateResolver,plainState,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.72.3',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

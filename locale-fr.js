@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.72.2', messages:{
+  global.KampTrailI18nFr = {version:'2.72.3', messages:{
   "Statewide overnight rules not reviewed. Check posted signs and the operator’s guidance.": "Règles de stationnement de nuit de l’État non vérifiées. Consultez les panneaux et le gestionnaire.",
   "Facility page checked {date}: overnight parking {parking}; sleeping in a vehicle {sleeping}; camping {camping}.": "Page du site vérifiée le {date}. Stationnement de nuit : {parking}, dormir dans un véhicule : {sleeping}, camping : {camping}.",
   "Loading facility details\u2026": "Chargement des détails du site…",
@@ -329,6 +329,7 @@
   "Current status is unverified. This dated record is kept for saved stops and shared links and is excluded from current campsite search. It does not establish current access, camping permission, fees or rig suitability.": "L’état actuel n’est pas vérifié. Cette fiche datée est conservée pour les étapes enregistrées et les liens partagés et ne figure pas dans la recherche actuelle de campings. Elle ne confirme ni l’accès actuel, ni l’autorisation de camper, ni les tarifs, ni la compatibilité avec votre véhicule.",
   "This listing was absent from the latest source feed.": "Ce lieu était absent de la dernière mise à jour de la source.",
   "This place is outside the 50 U.S. states, the area KampTrail covers.": "Ce lieu se trouve hors des 50 États des États-Unis, la zone couverte par KampTrail.",
+  "The source lists this as a temporary place with an end date of {date}.": "La source indique un lieu temporaire dont la date de fin est le {date}.",
   "This listing is no longer in the current catalogue.": "Ce lieu ne figure plus dans le catalogue actuel.",
   "This historical listing’s identity still needs reconciliation.": "L’identité de cette fiche historique reste à rapprocher des sources.",
   "Original listing ID: {id}": "Identifiant original du lieu : {id}",

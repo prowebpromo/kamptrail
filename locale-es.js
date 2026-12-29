@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.72.2',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.72.3',messages:{
   "Statewide overnight rules not reviewed. Check posted signs and the operator’s guidance.": "No se revisaron las normas estatales para pasar la noche. Consulta las señales y al operador.",
   "Facility page checked {date}: overnight parking {parking}; sleeping in a vehicle {sleeping}; camping {camping}.": "Página de la instalación revisada el {date}. Estacionamiento nocturno: {parking}, dormir en un vehículo: {sleeping}, acampar: {camping}.",
   "Loading facility details\u2026": "Cargando datos del lugar…",
@@ -341,6 +341,7 @@
   "Current status is unverified. This dated record is kept for saved stops and shared links and is excluded from current campsite search. It does not establish current access, camping permission, fees or rig suitability.": "El estado actual no está verificado. Este registro fechado se conserva para las paradas guardadas y los enlaces compartidos y no aparece en la búsqueda actual de campamentos. No confirma el acceso, el permiso para acampar, las tarifas ni la idoneidad para tu vehículo en la actualidad.",
   "This listing was absent from the latest source feed.": "Este lugar no apareció en la última actualización de la fuente.",
   "This place is outside the 50 U.S. states, the area KampTrail covers.": "Este lugar está fuera de los 50 estados de EE. UU., la zona que cubre KampTrail.",
+  "The source lists this as a temporary place with an end date of {date}.": "La fuente indica que es un lugar temporal con fecha de fin {date}.",
   "This listing is no longer in the current catalogue.": "Este lugar ya no figura en el catálogo actual.",
   "This historical listing’s identity still needs reconciliation.": "La identidad de este registro histórico aún debe conciliarse.",
   "Original listing ID: {id}": "ID original del lugar: {id}",
