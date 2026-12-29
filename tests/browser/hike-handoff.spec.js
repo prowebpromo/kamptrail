@@ -4,9 +4,10 @@ const {build} = require('../../scripts/build-hike-pages.js');
 const {decode} = require('../../plan-stay.js');
 const profiles = require('../../rig-profile.js');
 
-for (const [path, html] of build().files) {
-  if (path === 'hikes/index.html') continue;
-  test('Tahoe handoff preserves My rig and saved stay: ' + path, async ({page, context}) => {
+const path = 'hikes/south-lake-tahoe.html';
+const html = build().files.get(path);
+for (const [, key] of html.matchAll(/<section id="([a-z-]+)"><h[23]>/g)) {
+  test('Tahoe handoff preserves My rig and saved stay: ' + key, async ({page, context}) => {
     test.setTimeout(90000);
     const profile = profiles.create();
     profile.name = 'Existing camper van';
@@ -24,7 +25,7 @@ for (const [path, html] of build().files) {
       sessionStorage.setItem('rig-seeded', 'yes');
     }, {key:profiles.KEY,raw,saved});
     await page.goto('/' + path, {waitUntil:'domcontentloaded'});
-    const link = page.getByRole('link', {name:'Open this hike in Plan a stay'});
+    const link = page.locator('#' + key + ' a[href^="/#stay="]');
     const target = decode((await link.getAttribute('href')).slice(1));
     expect(target.hikes).toHaveLength(1);
     await link.click();

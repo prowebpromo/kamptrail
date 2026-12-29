@@ -7,6 +7,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
+const {loadRecords, facts, isTemporary} = require('./listing-facts.js');
+const {READ, RULES} = require('./state-camping-rules.js');
 
 const root = path.resolve(__dirname, '..');
 const SITE = 'https://kamptrail.com';
@@ -133,7 +135,7 @@ const bobGuide = name => `<p>Stopping for the night on the way? Read the <a href
 
 function amenityText(m) {
   const list = (m.a || []).map(a => AMENITY[a]).filter(Boolean);
-  return list.length ? list.join(', ') : 'None listed';
+  return list.join(', ');
 }
 function elevationText(m) {
   const meters = m.e && typeof m.e.m === 'number' ? m.e.m : null;
@@ -147,47 +149,86 @@ function nearText(site) {
 function nameCaution(name) {
   if (/\bscout (?:ranch|reservation)\b/i.test(name)) return '<br><small>Scout or group camp. Public access not confirmed.</small>';
   const dayUse = /\b(?:picnic (?:area|site)|day[ -]use|day camp)\b/i.test(name) && !/\bcamp(?:ground|site|ing)\b/i.test(name);
+  if (/\bKOA\b|\bRV (?:park|resort)\b|\bmobile (?:home|estates)\b/i.test(name)) return '<br><small>The name suggests a commercial park. Call to confirm the fee.</small>';
   return dayUse ? '<br><small>The name suggests day use. Overnight camping not confirmed.</small>' : '';
 }
 function table(rows, caption) {
-  const body = rows.map(s => `<tr><th scope="row">${esc(s.name)}${s.m.h ? '<br><small>Scout or group camp. Public access not confirmed.</small>' : nameCaution(s.name)}</th><td>${esc(TYPE[s.m.t] || 'Other')}</td><td>${esc(nearText(s))}</td><td>${esc(amenityText(s.m))}</td><td>${esc(elevationText(s.m))}</td><td><a href="/#site=${encodeURIComponent(s.id)}">Open on map</a></td></tr>`).join('\n');
+  const body = rows.map(s => `<tr><th scope="row">${esc(s.name)}${s.m.h ? '<br><small>Scout or group camp. Public access not confirmed.</small>' : nameCaution(s.name)}</th><td>${esc(TYPE[s.m.t] || 'Other')}</td><td>${esc(nearText(s))}</td><td>${esc(s.facts.manager?.name || 'Not stated')}</td><td>${[amenityText(s.m), ...s.facts.notes].filter(Boolean).map(esc).join('<br>') || 'None listed'}</td><td>${esc(elevationText(s.m))}</td><td><a href="/#site=${encodeURIComponent(s.id)}">Open on map</a></td></tr>`).join('\n');
   return `<div class="kt-table-wrap"><table class="kt-listings"><caption>${esc(caption)}</caption>
-<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Nearest city of 5,000+</th><th scope="col">Amenities in the source record</th><th scope="col">Elevation</th><th scope="col">Map</th></tr></thead>
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Nearest city of 5,000+</th><th scope="col">Managed by</th><th scope="col">Details in the source record</th><th scope="col">Elevation</th><th scope="col">Map</th></tr></thead>
 <tbody>
 ${body}
 </tbody></table></div>`;
 }
 
-const AGENCY_RULES = `<h2 id="stay-limits">Stay limits and who manages the land</h2>
-<p>Free does not mean unlimited. The managing agency sets stay limits and camping rules.</p>
+// The general BLM and Forest Service lines appear only where the page lists land they manage.
+function rulesBlock(name, rules, groups) {
+  const own = rules.length ? `<p>${esc(name)} rules below were read on the agency’s own page on ${esc(longDate(READ))}. They can change, and a local closure or fire order comes first.</p>
 <ul>
-<li>BLM says dispersed camping is generally limited to 14 days within any 28-day period, and limits vary by state and field office. Source: <a href="https://www.blm.gov/camping">BLM camping</a>.</li>
-<li>Each national forest sets its own stay limits and dispersed camping rules. Check that forest’s current orders and its Motor Vehicle Use Map. Source: <a href="https://www.fs.usda.gov/visit/know-before-you-go">Forest Service know before you go</a>.</li>
-<li>State, county and city land has its own rules. A public-land boundary on a map does not establish permission to camp.</li>
+${rules.map(r => `<li><strong>${esc(r.land)}.</strong> ${esc(r.text)} Source: <a href="${esc(r.url)}">${esc(r.source)}</a>.</li>`).join('\n')}
 </ul>
-<p>On the <a href="/#explore">KampTrail map</a>, long-press or right-click a point to look up who manages the land there.</p>
+` : '';
+  const general = [];
+  if (groups.has('BLM')) general.push('<li>BLM says dispersed camping is generally limited to 14 days within any 28-day period, and limits vary by state and field office. Source: <a href="https://www.blm.gov/camping">BLM camping</a>.</li>');
+  if (groups.has('Forest Service')) general.push('<li>Each national forest sets its own stay limits. Check that forest’s current orders and its Motor Vehicle Use Map. Source: <a href="https://www.fs.usda.gov/visit/know-before-you-go">Forest Service know before you go</a>.</li>');
+  return `<h2 id="stay-limits">${rules.length ? `Camping rules in ${esc(name)}` : 'Stay limits and who manages the land'}</h2>
+${own}${general.length ? `<ul>\n${general.join('\n')}\n</ul>\n` : ''}<p>A public-land boundary on a map does not establish permission to camp. On the <a href="/#explore">KampTrail map</a>, long-press or right-click a point to look up who manages the land there.</p>
 `;
+}
+
+// Who manages the listed places, what the records say about RVs, permits and stay limits. Counts only what a record states.
+function recordSummary(name, sites) {
+  const n = sites.length, by = new Map(), named = new Map();
+  for (const s of sites) {
+    const m = s.facts.manager;
+    if (!m) continue;
+    const key = m.group === 'other' ? m.name : m.group;
+    by.set(key, (by.get(key) || 0) + 1);
+    if (m.group !== 'other' && m.name !== m.group) { if (!named.has(key)) named.set(key, new Map()); named.get(key).set(m.name, (named.get(key).get(m.name) || 0) + 1); }
+  }
+  const order = map => [...map].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'en'));
+  const known = [...by.values()].reduce((a, b) => a + b, 0), top = order(by), shown = top.slice(0, 8), rest = top.slice(8).reduce((a, r) => a + r[1], 0);
+  const items = shown.map(([key, count]) => {
+    const parts = order(named.get(key) || new Map());
+    return `<li>${esc(key)}: ${fmt(count)}${parts.length ? `. Named units: ${parts.slice(0, 6).map(([unit, c]) => `${esc(unit)} (${fmt(c)})`).join(', ')}${parts.length > 6 ? ` and ${fmt(parts.length - 6)} more` : ''}` : ''}</li>`;
+  });
+  if (rest) items.push(`<li>Other named managers: ${fmt(rest)}</li>`);
+  if (n > known) items.push(`<li>No manager in the record: ${fmt(n - known)}</li>`);
+  const count = test => sites.filter(test).length, list = (test, max = 6) => { const hit = sites.filter(test).map(s => s.name); return hit.slice(0, max).map(esc).join(', ') + (hit.length > max ? ` and ${fmt(hit.length - max)} more` : ''); };
+  const no = count(s => s.facts.rv === 'no'), yes = count(s => s.facts.rv === 'yes'), permit = count(s => s.facts.permit), day = count(s => s.facts.dayUse), limits = count(s => s.facts.limit);
+  const lines = [];
+  if (no || yes) lines.push(`RVs: ${no ? fmt(no) : 'none of the'} ${no === 1 ? 'record says' : 'records say'} no and ${yes ? fmt(yes) : 'none'} ${yes === 1 ? 'says' : 'say'} yes. The other ${fmt(n - no - yes)} do not say.${yes ? ` The records that say yes: ${list(s => s.facts.rv === 'yes')}.` : ''}`);
+  if (permit) lines.push(`Permit: ${fmt(permit)} ${permit === 1 ? 'record says it needs one' : 'records say they need one'}: ${list(s => s.facts.permit)}.`);
+  if (limits) lines.push(`Stay limit: ${fmt(limits)} ${limits === 1 ? 'record gives' : 'records give'} one. Short ones are shown in the list.`);
+  if (day) lines.push(`Day use: ${fmt(day)} ${day === 1 ? 'record is' : 'records are'} listed as day use by the source: ${list(s => s.facts.dayUse)}.`);
+  return `<h2 id="who-manages">Who manages these ${fmt(n)} places</h2>
+<ul>
+${items.join('\n')}
+</ul>
+${lines.length ? `<h2 id="rv-access">RVs, permits and limits in the records</h2>
+<ul>
+${lines.map(l => `<li>${l}</li>`).join('\n')}
+</ul>
+` : ''}`;
+}
 
 function methodBlock(state, dataDate, counts) {
   return `<h2 id="how-we-count">How KampTrail counts free campsites</h2>
-<p><strong>Method.</strong> KampTrail compiled these ${state} records from Recreation.gov facility data, Forest Service and BLM recreation data, and OpenStreetMap, then published the combined list on ${esc(dataDate)}. The ${fmt(counts.all)} ${esc(state)} listings in the published index were sorted by the fee status each listing’s own record carries.</p>
-<ul>
-<li><strong>Free:</strong> the listing’s own source record states no fee.</li>
-<li><strong>Conditional:</strong> the record shows a fee only in some cases, for example by season or site.</li>
-<li><strong>Fee not stated:</strong> the record says nothing about a fee. These listings are not counted as free.</li>
-</ul>
-<p>Fee wording from a different map element never classifies a listing. Nobody from KampTrail visited each site. Fees, closures and access change, so confirm with the operator before you drive out.</p>
-<p>Records whose names have fewer than three letters, such as “#1”, are left off this page and stay on the map. “Nearest city” is a straight-line distance to the closest city of 5,000 or more people, not a driving distance. City data: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0. Campsite data includes OpenStreetMap contributors (ODbL).</p>
+<p><strong>Method.</strong> KampTrail sorted the ${fmt(counts.all)} ${esc(state)} listings in its index, published ${esc(dataDate)}, by the fee status each listing’s own record carries. Records come from Recreation.gov, the Forest Service, BLM and OpenStreetMap. Fee wording from a different map element never classifies a listing. A record that says nothing about a fee is not counted as free. <a href="/free-camping/#how-we-count">Read the full method</a>.</p>
+${counts.temporary ? `<p>This page leaves out ${fmt(counts.temporary)} ${counts.temporary === 1 ? 'record that carries' : 'records that carry'} an end date in OpenStreetMap, such as temporary event camps.</p>
+` : ''}<p>Nobody from KampTrail visited each site. “Nearest city” is a straight-line distance to a city of 5,000 or more people. City data: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0. Campsite data includes OpenStreetMap contributors (ODbL).</p>
 `;
 }
 
 function statePage(code, name, groups, counts, version, dataDate, isoDate, services = []) {
+  const all = [...groups.free, ...groups.conditional, ...groups.dispersedOther];
+  const agencies = new Set(all.map(s => s.facts.manager?.group));
   const slug = slugOf(name), url = `${SITE}/free-camping/${slug}.html`;
   const total = groups.free.length;
   const none = total === 0, areas = groups.dispersedOther.length;
   const heading = none ? `Dispersed camping in ${name}` : `Free camping in ${name}`;
   const title = none ? `${heading}: ${fmt(areas)} areas, fee not stated | KampTrail` : `Free camping in ${name}: ${fmt(total)} no-fee sites | KampTrail`;
-  const description = none ? `${fmt(areas)} dispersed camping areas in ${name} with no fee stated in their source records. KampTrail has no ${name} campsite confirmed as free. Compiled ${dataDate}.` : `${fmt(total)} ${name} campsites show no fee in their source records${groups.dispersedOther.length ? `, plus ${fmt(groups.dispersedOther.length)} dispersed areas with no fee stated` : ''}. Compiled ${dataDate}.`;
+  const description = none ? `${fmt(areas)} dispersed camping areas in ${name} with no fee stated in their source records. KampTrail has no ${name} campsite confirmed as free. Compiled ${dataDate}.` : `${fmt(total)} ${name} campsites show no fee in their source records${groups.dispersedOther.length ? `, plus ${fmt(groups.dispersedOther.length)} dispersed ${groups.dispersedOther.length === 1 ? 'area' : 'areas'} with no fee stated` : ''}. Compiled ${dataDate}.`;
   const freeDispersed = groups.free.filter(s => s.m.t === 'dispersed').length;
   const withToilet = groups.free.filter(s => (s.m.a || []).includes('toilet')).length;
   const withWater = groups.free.filter(s => (s.m.a || []).includes('water')).length;
@@ -198,12 +239,12 @@ function statePage(code, name, groups, counts, version, dataDate, isoDate, servi
   let html = head({title, description, canonical: url, version, jsonld});
   html += `<p class="resource-eyebrow"><a href="/free-camping/">Free camping by state</a></p>
 <h1>${esc(heading)}</h1>
-<p class="kt-summary"><strong>${none ? `No ${esc(name)} campsite in KampTrail’s data has a source record that shows no fee.` : `KampTrail’s ${esc(name)} data lists ${fmt(total)} campsites whose own source record shows no fee, ${fmt(freeDispersed)} of them dispersed areas.`}</strong>${groups.conditional.length || groups.dispersedOther.length ? (none ? ' It lists ' : ' It also lists ') + [groups.conditional.length ? fmt(groups.conditional.length) + ' with a conditional fee' : '', groups.dispersedOther.length ? fmt(groups.dispersedOther.length) + ' dispersed areas with no fee stated' : ''].filter(Boolean).join(' and ') + '.' : ''} Data compiled ${esc(dataDate)}. Confirm fees, closures and rules with the managing agency before you go.</p>
+<p class="kt-summary"><strong>${none ? `No ${esc(name)} campsite in KampTrail’s data has a source record that shows no fee.` : `KampTrail’s ${esc(name)} data lists ${fmt(total)} campsites whose own source record shows no fee, ${freeDispersed ? fmt(freeDispersed) : 'none'} of them dispersed areas.`}</strong>${groups.conditional.length || groups.dispersedOther.length ? (none ? ' It lists ' : ' It also lists ') + [groups.conditional.length ? fmt(groups.conditional.length) + ' with a conditional fee' : '', groups.dispersedOther.length ? fmt(groups.dispersedOther.length) + (groups.dispersedOther.length === 1 ? ' dispersed area' : ' dispersed areas') + ' with no fee stated' : ''].filter(Boolean).join(' and ') + '.' : ''} Data compiled ${esc(dataDate)}. Confirm fees, closures and rules with the managing agency before you go.</p>
 <p class="kt-asof">Data as of ${esc(dataDate)}. Free status comes from each listing’s source record.</p>
-<nav aria-label="On this page" class="resource-jump">${none ? '' : `<a href="#free">Free (${fmt(total)})</a>`}${groups.conditional.length ? `<a href="#conditional">Conditional (${fmt(groups.conditional.length)})</a>` : ''}${groups.dispersedOther.length ? `<a href="#dispersed">Dispersed, fee not stated (${fmt(groups.dispersedOther.length)})</a>` : ''}<a href="#stay-limits">Stay limits</a><a href="#how-we-count">Method</a></nav>
-`;
+<nav aria-label="On this page" class="resource-jump">${none ? '' : `<a href="#free">Free (${fmt(total)})</a>`}${groups.conditional.length ? `<a href="#conditional">Conditional (${fmt(groups.conditional.length)})</a>` : ''}${groups.dispersedOther.length ? `<a href="#dispersed">Dispersed, fee not stated (${fmt(groups.dispersedOther.length)})</a>` : ''}<a href="#who-manages">Who manages them</a><a href="#stay-limits">Rules</a><a href="#how-we-count">Method</a></nav>
+${recordSummary(name, all)}`;
   if (!none) html += `<h2 id="free">Campsites and areas with no fee in the source record</h2>
-<p>Of these ${fmt(total)} listings, ${fmt(withToilet)} list a toilet and ${fmt(withWater)} list water in their source records. An amenity missing from a record is not proof the site lacks it.</p>
+<p>Of these ${fmt(total)} listings, ${withToilet ? fmt(withToilet) : 'none'} ${withToilet === 1 ? 'lists' : 'list'} a toilet and ${withWater ? fmt(withWater) : 'none'} ${withWater === 1 ? 'lists' : 'list'} water in their source records. An amenity missing from a record is not proof the site lacks it.</p>
 ${table(groups.free, `Free camping in ${name}, ${fmt(total)} listings`)}
 `;
   if (groups.conditional.length) html += `<h2 id="conditional">Fee depends on conditions</h2>
@@ -214,7 +255,7 @@ ${table(groups.conditional, `Conditional fee listings in ${name}`)}
 <p>These dispersed camping records do not state a fee either way. KampTrail does not count them as free. Check the managing agency before you go.</p>
 ${table(groups.dispersedOther, `Dispersed areas in ${name} with no fee stated`)}
 `;
-  html += AGENCY_RULES + methodBlock(name, dataDate, counts);
+  html += rulesBlock(name, RULES[code] || [], agencies) + methodBlock(name, dataDate, counts);
   html += `<section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Plan the trip</h2>
 <p>Save stops on the <a href="/#explore">KampTrail map</a>, then send the route to Google Maps in legs or export GPX. See <a href="/plan.html">how to plan a trip</a> or read the <a href="/guides.html">camping guides</a>.</p>
 ${services.length ? '<p>Also in ' + esc(name) + ': ' + services.map(r => `<a href="${r.url}">${r.kind === 'dump' ? 'RV dump stations' : r.kind === 'rest' ? 'Rest area locations' : 'RV water fill points'} (${fmt(r.places ?? r.count)})</a>`).join(' · ') + '</p>' : ''}
@@ -245,9 +286,9 @@ function hubPage(rows, version, dataDate, isoDate, totals) {
 ${body}
 </tbody></table></div>
 <p>States with fewer than ${MIN_LISTINGS} qualifying listings have no page yet. Their listings are still on the <a href="/#explore">map</a>.</p>
-${AGENCY_RULES}
+${rulesBlock('', [], new Set(['BLM', 'Forest Service']))}
 <h2 id="how-we-count">How KampTrail counts free campsites</h2>
-<p><strong>Method.</strong> KampTrail compiled these records from Recreation.gov facility data, Forest Service and BLM recreation data, and OpenStreetMap, then published the combined list on ${esc(dataDate)}. Each listing was assigned to one state by its coordinates against Census Bureau state boundaries, then sorted by the fee status its own record carries: free, conditional, or not stated. A record with no fee statement is never counted as free. Nobody from KampTrail visited each site.</p>
+<p><strong>Method.</strong> KampTrail compiled these records from Recreation.gov facility data, Forest Service and BLM recreation data, and OpenStreetMap, then published the combined list on ${esc(dataDate)}. Each listing was assigned to one state by its coordinates against Census Bureau state boundaries, then sorted by the fee status its own record carries: free, conditional, or not stated. A record with no fee statement is never counted as free. A record that carries an end date in OpenStreetMap, such as a temporary event camp, is left off these pages. Records whose names have fewer than three letters, such as “#1”, stay on the map only. The managing agency, stay limit, season and RV details come from each listing’s own record. Nobody from KampTrail visited each site.</p>
 ` + foot;
 }
 
@@ -258,11 +299,13 @@ function build(options = {}) {
   const meta = readJson('data/campsites/index.json');
   const isoDate = String(meta.generated).slice(0, 10), dataDate = longDate(isoDate);
   const bounds = loadBoundaries();
-  const per = {};
+  const records = loadRecords(), per = {}, temporary = {};
   let unassigned = 0;
-  for (const site of index.sites) {
+  for (const entry of index.sites) {
+    const site = {...entry, facts: facts(records.get(entry.id))};
     const code = assignState(site, bounds);
     if (!code) { unassigned++; continue; }
+    if (isTemporary(records.get(site.id))) { if (usableName(site.name) && ['free', 'conditional'].includes(site.m.f)) temporary[code] = (temporary[code] || 0) + 1; continue; }
     (per[code] ||= []).push(site);
   }
   const byName = (a, b) => a.name.localeCompare(b.name, 'en') || a.id.localeCompare(b.id, 'en');
@@ -279,7 +322,7 @@ function build(options = {}) {
     if (qualifying < MIN_LISTINGS) continue;
     const name = STATES[code];
     rows.push({code, name, free: groups.free.length, dispersedFree: groups.free.filter(s => s.m.t === 'dispersed').length, conditional: groups.conditional.length, dispersedOther: groups.dispersedOther.length});
-    out.set(`free-camping/${slugOf(name)}.html`, statePage(code, name, groups, {all: allSites.length, named: sites.length}, version, dataDate, isoDate, services.filter(r => r.code === code)));
+    out.set(`free-camping/${slugOf(name)}.html`, statePage(code, name, groups, {all: allSites.length, temporary: temporary[code] || 0}, version, dataDate, isoDate, services.filter(r => r.code === code)));
   }
   // Published neighbors only. Keep fee classifications and state ownership separate.
   const borders = 'AZ-CA AZ-NV AZ-UT AZ-NM AR-LA AR-MO AR-TN AR-OK AR-TX CA-OR CA-NV CO-WY CO-UT CO-NM CO-OK FL-GA GA-SC GA-NC GA-TN ID-WA ID-OR ID-MT ID-WY ID-UT ID-NV IA-MN IA-WI IA-IL IA-MO IA-SD IL-MO IL-WI LA-TX ME-NH MA-NH MA-NY MD-PA MD-VA MD-WV MI-OH MI-WI MN-ND MN-SD MN-WI MO-TN MO-OK MT-ND MT-SD MT-WY NC-SC NC-TN NC-VA ND-SD NM-OK NM-TX NV-OR NV-UT NY-PA OH-PA OH-WV OK-TX OR-WA PA-WV SD-WY TN-VA UT-WY VA-WV'.split(' ').map(pair => pair.split('-'));

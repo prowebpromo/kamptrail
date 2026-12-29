@@ -100,7 +100,7 @@ async function run(engine,device,stop) {
     const article=await context.newPage();
     try{
       for(const h of [null,...Z.catalog.trails]){
-        const rel='hikes/gunnison'+(h?'-'+h.key:'')+'.html';
+        const rel='hikes/gunnison.html';
         const result=await article.goto(origin+rel,nav);
         await expect(article.locator('main')).toContainText(Z.catalog.reference);
         for(const c of Z.catalog.records)await expect(article.locator('main')).toContainText(c.description);
@@ -112,14 +112,14 @@ async function run(engine,device,stop) {
         assert(!fs.existsSync(path.join(root,'sitemap.xml')));
         assert(fs.readFileSync(path.resolve('dist/kamptrail/sitemap.xml'),'utf8').includes('<loc>'+url+'</loc>'));
         const graph=JSON.parse(await article.locator('script[type="application/ld+json"]').textContent())['@graph'];
-        assert(graph.length>=2 && graph.every(n=>n.dateModified===Z.catalog.verified));
+        assert(graph.length>=2 && graph.filter(n=>n['@type']!=='ItemList').every(n=>n.dateModified===Z.catalog.verified));
         await expect(article.locator('main')).toContainText(graph[0].mainEntity[0].acceptedAnswer.text);
         assert(await article.locator('main a[href*="nps.gov"]').count()>0);
         const gaps=await article.evaluate(()=>[...document.querySelectorAll('header a, nav a, main a, footer a')]
           .filter(a=>a.getBoundingClientRect().height<44||a.getBoundingClientRect().width<44).map(a=>a.textContent));
         assert.deepEqual(gaps,[]);
         assert(await article.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
-        await article.locator('a[href^="/#stay="]').click();
+        await article.locator((h?'#'+h.key+' ':'')+'a[href^="/#stay="]').first().click();
         await expect(article.locator('#kt-stay-hikes input:checked')).toHaveCount(h?1:5,{timeout:30000});
         const state=await article.evaluate(()=>[KampTrailStay.plan(),JSON.parse(localStorage.getItem(KampTrailStay.KEY))]);
         assert.deepEqual(state[0].hikes,h?[h.id]:plan.hikes);

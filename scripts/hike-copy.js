@@ -66,6 +66,12 @@ const sectionsHtml = copy => copy.sections.map(([title, text, items, after]) =>
   '<h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' +
   (items ? '<ul>' + items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' : '') +
   (after ? '<p>' + esc(after) + '</p>' : '')).join('');
+// One section per trail on the region guide. The id is the anchor that the retired single-trail address redirects to.
+const trailsHtml = rows => '<h2 id="trails">Trails</h2>' + rows.map(r =>
+  '<section id="' + esc(r.key) + '"><h3>' + esc(r.name) + '</h3>' + r.text.filter(Boolean).map(t => '<p>' + esc(t) + '</p>').join('') +
+  '<p><a href="/#' + r.hash + '">Plan a stay for ' + esc(r.name) + '</a> · <a href="' + esc(r.url) + '">Agency page</a></p></section>').join('');
+const trailList = (canonical, rows) => ({'@type':'ItemList', numberOfItems:rows.length,
+  itemListElement:rows.map((r, i) => ({'@type':'ListItem', position:i + 1, name:r.name, url:canonical + '#' + r.key}))});
 const campsHtml = (copy, catalog) => '<h2 id="campgrounds">Campgrounds</h2>' +
   catalog.records.map(r => '<h3>' + esc(r.name) + '</h3><p>' + esc(copy.camps[r.key]) + '</p>').join('');
 // The reviewed record stays on the page word for word, folded, so the plain text above can be checked against it.
@@ -73,4 +79,4 @@ const recordHtml = catalog => '<details><summary>Review record behind this page<
   esc(catalog.warning) + '</p><p>' + esc(catalog.reference) + '</p>' +
   catalog.records.map(r => '<p>' + esc(r.name) + '. ' + esc(r.description) + '</p>').join('') + '</details>';
 
-module.exports = {hikeCopy, sectionsHtml, campsHtml, recordHtml};
+module.exports = {hikeCopy, sectionsHtml, trailsHtml, trailList, campsHtml, recordHtml};

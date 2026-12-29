@@ -176,7 +176,7 @@ const files=['googled752656373e8ed52.html','consent-analytics.js','consent-contr
     for(const [rel,src] of pages){
       const file=path.join(out,rel),html=await fs.readFile(file,'utf8');
       if(html.includes('analytics.bundle.js')||html.split('</body>').length!==2)throw new Error(`Cannot add the analytics bundle exactly once to ${rel}`);
-      await fs.writeFile(file,html.replace('</body>',`<script defer src="${src}?v=${version}"></script>\n</body>`));
+      await fs.writeFile(file,require('./phone-tables.js').phoneTables(html).replace('</body>',`<script defer src="${src}?v=${version}"></script>\n</body>`));
     }
   }
   // Ship only the browser-safe access module from scripts, fingerprinted with the shell.

@@ -91,3 +91,40 @@ test('every generated footer links to the correction form',()=>{
   for(const [rel,html] of built.files)assert.match(html,/<footer>.*href="\/#feedback-panel">Report a correction<\/a>/,rel);
   assert.match(fs.readFileSync('index.html','utf8'),/id="feedback-panel"/);
 });
+
+test('listing details come from the listing\'s own record, and one place has one manager name',()=>{
+  const F=require('../scripts/listing-facts.js');
+  const name=operator=>F.manager({operator})?.name;
+  assert.equal(name('USDA Forest Service Eldorado National Forest'),'Eldorado National Forest');
+  assert.equal(name('USFS (White River NF)'),'White River National Forest');
+  assert.equal(name('Bureau oo Land Management'),name('BLM'));
+  assert.equal(name('NPS'),'National Park Service');
+  assert.equal(F.manager({operator:'Mount Rogers National Recreation Area'}).group,F.manager({operator:'USFS'}).group);
+  assert.equal(F.manager({operator:'N/A'}),null);
+  assert.equal(F.facts(null).manager,null);
+  assert.equal(F.facts({stay_limit:'Day use only'}).dayUse,true);
+});
+test('a temporary event camp is never listed as a place to camp, and the page says how many were left off',()=>{
+  const F=require('../scripts/listing-facts.js'),records=F.loadRecords();
+  let temporary=0;
+  for(const [id,r] of records)if(F.isTemporary(r)){temporary++;for(const [rel,html] of built.files)assert.ok(!html.includes('#site='+encodeURIComponent(id)+'"'),rel+' '+id);}
+  assert.ok(temporary>0);
+  assert.match(built.files.get('free-camping/nevada.html'),/104 /);
+});
+test('state rules carry an official source and the date it was read, only for the 17 states that were read',()=>{
+  const {READ,RULES}=require('../scripts/state-camping-rules.js');
+  assert.match(READ,/^2026-\d\d-\d\d$/);
+  assert.equal(Object.keys(RULES).length,17);
+  // nmstatelands.org is the New Mexico State Land Office's own site.
+  for(const [state,rows] of Object.entries(RULES))for(const row of rows)
+    assert.match(new URL(row.url).hostname,/\.gov$|\.state\.fl\.us$|^www\.nmstatelands\.org$/,state);
+});
+test('the release names the column in every table cell so a stacked phone row still reads, and keeps the text',()=>{
+  const {phoneTables}=require('../scripts/phone-tables.js'),strip=h=>h.replace(/<style>[^]*?<\/style>\n/,'').replace(/ data-label="[^"]*"/g,'');
+  const html=built.files.get('free-camping/colorado.html'),out=phoneTables(html);
+  assert.equal(strip(out),html);
+  assert.equal((out.match(/<td>/g)||[]).length,0);
+  assert.match(out,/data-label="Managed by"/);
+  assert.equal(phoneTables('<p>No table</p>'),'<p>No table</p>');
+  assert.throws(()=>phoneTables('<table class="kt-listings"><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><th scope="row">x</th></tr></tbody></table>'),/1 cells under 2 columns/);
+});
