@@ -33,7 +33,32 @@ const KINDS = {
   }
 };
 
-const NOT_VERIFIED = 'open hours, fees, whether RVs fit, whether the site is open to non-customers';
+const NOT_VERIFIED = {
+  dump: 'open hours, fees, whether RVs fit, or whether the site is open to non-customers',
+  water: 'open hours, fees, whether RVs fit, whether the site is open to non-customers, or whether the water is drinkable'
+};
+const notVerified = kind => NOT_VERIFIED[kind === KINDS.water ? 'water' : 'dump'];
+
+// OpenStreetMap often holds several pins for one campground or plaza. Count pins that sit within 100 meters
+// of each other as one place, for the page totals only. No pin is merged, moved or removed.
+const PLACE_METERS = 100;
+function countPlaces(items) {
+  const parent = items.map((_, i) => i), rad = Math.PI / 180;
+  const find = i => { while (parent[i] !== i) i = parent[i] = parent[parent[i]]; return i; };
+  for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+    const a = items[i], b = items[j];
+    if (Math.abs(a.lat - b.lat) > 0.002) continue;
+    const h = Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lng - a.lng) * rad / 2) ** 2;
+    if (2 * 6371008.8 * Math.asin(Math.sqrt(h)) <= PLACE_METERS) parent[find(i)] = find(j);
+  }
+  return new Set(items.map((_, i) => find(i))).size;
+}
+function pinNote(kind, n, places, unnamed) {
+  const notes = [];
+  if (places < n) notes.push(`These ${fmt(n)} map pins mark about ${fmt(places)} separate places. Pins within 100 meters of each other count as one place here, because OpenStreetMap often has several pins at one campground or plaza.`);
+  if (unnamed) notes.push(`${fmt(unnamed)} of the ${fmt(n)} pins ${unnamed === 1 ? 'has' : 'have'} no name in the source.`);
+  return notes.length ? `<p>${notes.join(' ')}</p>\n` : '';
+}
 
 const dateOnly = iso => String(iso).slice(0, 10);
 
@@ -109,8 +134,8 @@ function methodBlock(kind, place, src, count) {
     ? `an extract dated ${esc(longDate(src.extract))}, retrieved ${esc(longDate(src.retrieved))}`
     : `an extract retrieved ${esc(longDate(src.retrieved))}`;
   return `<h2 id="method">How KampTrail counts ${kind.plural}</h2>
-<p><strong>Method.</strong> KampTrail compiled this list from OpenStreetMap contributors through a Geofabrik extract of ${esc(place)}, using ${dateText}. KampTrail counted every item the source tags as a ${kind.singular}. That gave ${fmt(count)} ${kind.plural} in ${esc(place)}. Each item was assigned to a state by its coordinates against Census Bureau state boundaries.</p>
-<p><strong>Not verified.</strong> KampTrail has not independently verified ${NOT_VERIFIED}${kind === KINDS.water ? ', or whether the water is drinkable' : ''}. Nobody from KampTrail visited each site. The map point may not be the entrance.</p>
+<p><strong>Method.</strong> KampTrail compiled this list from OpenStreetMap contributors through a Geofabrik extract of ${esc(place)}, using ${dateText}. KampTrail counted every item the source tags as a ${kind.singular}. That gave ${fmt(count)} map pins in ${esc(place)}. Each item was assigned to a state by its coordinates against Census Bureau state boundaries.</p>
+<p><strong>Not verified.</strong> KampTrail has not independently verified ${notVerified(kind)}. Nobody from KampTrail visited each site. The map point may not be the entrance.</p>
 ${credits()}
 `;
 }
@@ -146,13 +171,13 @@ function clip(text, max) {
 
 function statePage(kind, other, name, items, src, otherExists, freeExists, version, crossBorder, restExists) {
   const slug = slugOf(name), url = `${SITE}/${kind.dir}/${slug}.html`;
-  const n = items.length;
+  const n = items.length, places = countPlaces(items), unnamed = items.filter(s => !s.name && !s.review?.name).length;
   const dateText = longDate(src.retrieved);
   const latestReview = items.map(s => s.review?.reviewed).filter(Boolean).sort().at(-1);
   const modified = latestReview > src.retrieved ? latestReview : src.retrieved;
-  let title = `${kind.heading} in ${name}: ${fmt(n)} mapped locations | KampTrail`;
-  if (title.length > 70) title = `${kind.heading} in ${name}: ${fmt(n)} mapped | KampTrail`;
-  const description = clip(`${fmt(n)} ${kind.plural} in ${name} from OpenStreetMap, listed by nearest city with map links. Compiled ${dateText}. Confirm hours and RV access.`, 160);
+  let title = `${kind.heading} in ${name}: ${fmt(places)} mapped places | KampTrail`;
+  if (title.length > 70) title = `${kind.heading} in ${name}: ${fmt(places)} mapped | KampTrail`;
+  const description = clip(`${places < n ? `${fmt(n)} map pins at about ${fmt(places)} places` : `${fmt(n)} ${kind.plural}`} in ${name}, from OpenStreetMap, by nearest city with map links. Compiled ${dateText}. Confirm hours and RV access.`, 160);
   const jsonld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'CollectionPage', name: title, url, description, dateModified: modified, inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'}, about: {'@type': 'State', name}},
     breadcrumb([['KampTrail', SITE + '/'], [kind.hubName, `${SITE}/${kind.dir}/`], [name, url]])
@@ -160,11 +185,11 @@ function statePage(kind, other, name, items, src, otherExists, freeExists, versi
   let html = head({title, description, canonical: url, version, jsonld});
   html += `<p class="resource-eyebrow"><a href="/${kind.dir}/">${esc(kind.hubName)}</a></p>
 <h1>${esc(kind.heading)} in ${esc(name)}</h1>
-<p class="kt-summary"><strong>KampTrail’s ${esc(name)} data lists ${fmt(n)} ${kind.plural} from OpenStreetMap, compiled ${esc(dateText)}.</strong> Confirm hours, fees and RV access with the operator.</p>
+<p class="kt-summary"><strong>KampTrail’s ${esc(name)} data lists ${places < n ? `${fmt(n)} map pins for ${kind.plural}, at about ${fmt(places)} separate places,` : `${fmt(n)} ${kind.plural}`} from OpenStreetMap, compiled ${esc(dateText)}.</strong> Confirm hours, fees and RV access with the operator.</p>
 ${caution(kind)}<p class="kt-asof">Data as of ${esc(dateText)}.${latestReview ? ` Latest dump station review: ${esc(longDate(latestReview))}.` : ''} Sorted by nearest city of 5,000 or more people.</p>
 <nav aria-label="On this page" class="resource-jump"><a href="#list">List (${fmt(n)})</a>${kind === KINDS.dump && items.some(s => s.review) ? '<a href="#reviews">Reviewed stations</a>' : ''}<a href="#before-you-go">Before you go</a><a href="#method">Method</a></nav>
 <h2 id="list">${esc(kind.heading)} in ${esc(name)}</h2>
-${table(kind, items, `${kind.heading} in ${name}, ${fmt(n)} locations`)}
+${pinNote(kind, n, places, unnamed)}${table(kind, items, `${kind.heading} in ${name}, ${fmt(n)} map pins`)}
 ${kind === KINDS.dump ? reviewBlock(items) : ''}${beforeYouGo(kind)}${methodBlock(kind, name, src, n)}`;
   const links = [];
   if (otherExists) links.push(`<a href="/${other.dir}/${slug}.html">${esc(other.heading)} in ${esc(name)}</a>`);
@@ -182,31 +207,31 @@ ${crossBorder.length ? `<p>Looking near the state line? See ${kind.plural} in ${
 
 function hubPage(kind, other, rows, otherHubExists, dates, version) {
   const url = `${SITE}/${kind.dir}/`;
-  const total = rows.reduce((n, r) => n + r.count, 0);
+  const total = rows.reduce((n, r) => n + r.count, 0), places = rows.reduce((n, r) => n + r.places, 0);
   const lo = dates[0], hi = dates.at(-1);
   const dateText = lo === hi ? longDate(hi) : `${longDate(lo)} to ${longDate(hi)}`;
-  let title = `${kind.heading} by state: ${fmt(total)} mapped locations | KampTrail`;
-  if (title.length > 70) title = `${kind.heading} by state: ${fmt(total)} mapped | KampTrail`;
-  const description = clip(`${fmt(total)} ${kind.plural} across ${rows.length} states from OpenStreetMap, with map links. Compiled ${dateText}. Confirm hours and RV access.`, 160);
+  let title = `${kind.heading} by state: ${fmt(places)} mapped places | KampTrail`;
+  if (title.length > 70) title = `${kind.heading} by state: ${fmt(places)} mapped | KampTrail`;
+  const description = clip(`${fmt(total)} map pins at about ${fmt(places)} places in ${rows.length} states, from OpenStreetMap, with map links. Compiled ${dateText}. Confirm hours and RV access.`, 160);
   const jsonld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'CollectionPage', name: title, url, description, dateModified: hi, inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'},
       mainEntity: {'@type': 'ItemList', numberOfItems: rows.length, itemListElement: rows.map((r, i) => ({'@type': 'ListItem', position: i + 1, name: `${kind.heading} in ${r.name}`, url: `${SITE}/${kind.dir}/${slugOf(r.name)}.html`}))}},
     breadcrumb([['KampTrail', SITE + '/'], [kind.hubName, url]])
   ]};
-  const body = rows.map(r => `<tr><th scope="row"><a href="/${kind.dir}/${slugOf(r.name)}.html">${esc(r.name)}</a></th><td>${fmt(r.count)}</td></tr>`).join('\n');
+  const body = rows.map(r => `<tr><th scope="row"><a href="/${kind.dir}/${slugOf(r.name)}.html">${esc(r.name)}</a></th><td>${fmt(r.places)}</td><td>${fmt(r.count)}</td></tr>`).join('\n');
   let html = head({title, description, canonical: url, version, jsonld}) + `<p class="resource-eyebrow">KampTrail public beta</p>
 <h1>${esc(kind.hubName)}</h1>
-<p class="kt-summary"><strong>KampTrail’s data lists ${fmt(total)} ${kind.plural} from OpenStreetMap across ${rows.length} states, compiled ${esc(dateText)}.</strong> Confirm hours, fees and RV access with the operator.</p>
+<p class="kt-summary"><strong>KampTrail’s data lists ${fmt(total)} map pins for ${kind.plural}, at about ${fmt(places)} separate places across ${rows.length} states, from OpenStreetMap, compiled ${esc(dateText)}.</strong> Confirm hours, fees and RV access with the operator.</p>
 ${caution(kind)}<p class="kt-asof">Data as of ${esc(dateText)}.</p>
 <div class="kt-table-wrap"><table class="kt-listings"><caption>${esc(kind.heading)} by state</caption>
-<thead><tr><th scope="col">State</th><th scope="col">${esc(kind.heading)} mapped</th></tr></thead>
+<thead><tr><th scope="col">State</th><th scope="col">Separate places, about</th><th scope="col">Map pins</th></tr></thead>
 <tbody>
 ${body}
 </tbody></table></div>
-<p>A state list requires at least ${MIN_ITEMS} ${kind.plural}, including ${MIN_NAMED} named in OpenStreetMap. Explore other locations on the <a href="/#explore">map</a>.</p>
+<p>Pins within 100 meters of each other count as one place, because OpenStreetMap often has several pins at one campground or plaza. A state list requires at least ${MIN_ITEMS} pins, including ${MIN_NAMED} named in OpenStreetMap. Explore other locations on the <a href="/#explore">map</a>.</p>
 ${beforeYouGo(kind)}<h2 id="method">How KampTrail counts ${kind.plural}</h2>
 <p><strong>Method.</strong> KampTrail compiled this list from OpenStreetMap contributors through Geofabrik state extracts retrieved ${esc(dateText)}. KampTrail counted every item the source tags as a ${kind.singular}. Each item was assigned to a state by its coordinates against Census Bureau state boundaries.</p>
-<p><strong>Not verified.</strong> KampTrail has not independently verified ${NOT_VERIFIED}${kind === KINDS.water ? ', or whether the water is drinkable' : ''}. Nobody from KampTrail visited each site.</p>
+<p><strong>Not verified.</strong> KampTrail has not independently verified ${notVerified(kind)}. Nobody from KampTrail visited each site.</p>
 ${credits()}
 <section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Related lists</h2>
 <p>${otherHubExists ? `<a href="/${other.dir}/">${esc(other.hubName)}</a> · ` : ''}<a href="/free-camping/">Free camping by state</a> · <a href="/#explore">KampTrail map</a></p></section>
@@ -267,7 +292,7 @@ function build(options = {}) {
       items.sort((a, b) => cityKey(a).localeCompare(cityKey(b), 'en') || (a.name || '￿').localeCompare(b.name || '￿', 'en') || a.lat - b.lat || a.lng - b.lng);
       const freeExists = freeSlugs.has(slug);
       files.set(`${kind.dir}/${slug}.html`, statePage(kind, other, name, items, src, qualifying[otherKey].has(code), freeExists, version, [...related.get(code)].sort(), options.restSlugs?.has(slug)));
-      const row = {kind: kk, code, name, slug, count: items.length, url: `${SITE}/${kind.dir}/${slug}.html`, retrieved: src.retrieved,
+      const row = {kind: kk, code, name, slug, count: items.length, places: countPlaces(items), url: `${SITE}/${kind.dir}/${slug}.html`, retrieved: src.retrieved,
         coords: items.map(s => [s.lat, s.lng])};
       kindRows.push(row); rows.push(row); hubDates[kk].push(src.retrieved);
     }
@@ -310,4 +335,4 @@ if (require.main === module) {
   console.log(`skipped under ${MIN_ITEMS}: dump [${result.skipped.dump.join(' ')}], water [${result.skipped.water.join(' ')}]`);
   console.log(`data date: ${result.dataDate}`);
 }
-module.exports = {build, sitemapUrls, KINDS, MIN_ITEMS};
+module.exports = {build, sitemapUrls, KINDS, MIN_ITEMS, countPlaces};

@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import rest_area_policy as policy
 
 BUNDLE = json.loads(policy.POLICIES.read_text())
-NOW = dt.datetime(2026, 11, 1, tzinfo=dt.timezone.utc)
+# After the newest evidence date in the fixture. Evidence from the future is refused.
+NOW = dt.datetime(2026, 12, 30, tzinfo=dt.timezone.utc)
 
 
 def resolve(state='MT', operator='mdt', kind='rest_area', **kwargs):
@@ -92,15 +93,19 @@ class StatePolicies(unittest.TestCase):
     def test_statute_backed_scopes_keep_unstated_activities_unknown(self):
         expected = {('WA', 'wsdot', 'safety_rest_area'): ('unknown', 'unknown', 'unknown', None),
                     ('SD', 'sddot', 'rest_area'): ('unknown', 'unknown', 'prohibited', None),
-                    ('NV', 'ndot', 'rest_area'): ('unknown', 'unknown', 'unknown', None)}
+                    ('NV', 'ndot', 'rest_area'): ('unknown', 'unknown', 'unknown', None),
+                    # 21 CCR 2205: no camping; the 8-in-24-hour limit stays a condition.
+                    ('CA', 'caltrans', 'safety_roadside_rest_area'): ('unknown', 'unknown', 'prohibited', None),
+                    # K.A.R. 36-32-2: overnight camping one night only, 24-hour parking limit.
+                    ('KS', 'kdot', 'rest_area'): ('unknown', 'unknown', 'allowed', 24)}
         for (state, operator, kind), want in expected.items():
             with self.subTest(state=state):
                 r = resolve(state, operator, kind)['rules']
                 self.assertEqual((r['overnight_parking'], r['sleeping_in_vehicle'], r['camping'], r['max_stay_hours']), want)
 
     def test_location_only_scopes_keep_every_permission_unknown(self):
-        scopes = [('CA', 'caltrans', 'safety_roadside_rest_area'), ('IA', 'iowa_dot', 'rest_area'),
-                  ('IN', 'indot', 'rest_area_or_welcome_center'), ('KS', 'kdot', 'rest_area'),
+        scopes = [('IA', 'iowa_dot', 'rest_area'),
+                  ('IN', 'indot', 'rest_area_or_welcome_center'),
                   ('MI', 'mdot', 'rest_area_or_welcome_center')]
         for state, operator, kind in scopes:
             with self.subTest(state=state):

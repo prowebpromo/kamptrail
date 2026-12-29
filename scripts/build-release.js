@@ -20,7 +20,7 @@ const files=['googled752656373e8ed52.html','consent-analytics.js','consent-contr
     // Keep the link and its generated destination in the same release.
     const guideFile=path.join(out,'guides.html'),guideHtml=await fs.readFile(guideFile,'utf8');
     if(!hikePages.files.has('hikes/index.html')||!guideHtml.includes('</h1>'))throw new Error('Missing Tahoe hub or guide heading');
-    await fs.writeFile(guideFile,guideHtml.replace('</h1>','</h1>\n  <p><a href="/hikes/">South Lake Tahoe hikes, trailhead parking and RV access</a></p>\n  <p><a href="/hikes/zion.html">Zion hikes, shuttle stops and RV access</a></p>\n  <p><a href="/hikes/moab.html">Moab hikes and Arches parking</a></p>\n  <p><a href="/hikes/gunnison.html">Gunnison hikes and Curecanti camping</a></p>'));
+    await fs.writeFile(guideFile,guideHtml.replace('</h1>','</h1>\n  <p><a href="/hikes/">Hikes for RV campers, including South Lake Tahoe trailhead parking</a></p>\n  <p><a href="/hikes/zion.html">Zion hikes, shuttle stops and RV access</a></p>\n  <p><a href="/hikes/moab.html">Moab hikes and Arches parking</a></p>\n  <p><a href="/hikes/gunnison.html">Gunnison hikes and Curecanti camping</a></p>'));
     await fs.writeFile(path.join(out,'sitemap.xml'),statePages.sitemap(built.rows,[...servicePages.sitemapUrls(services),...restPages.sitemapUrls(rest),...hikePages.urls,...zionPages.urls,...moabPages.urls,...gunnisonPages.urls]));
   }
   await fs.mkdir(path.join(out,'data','campsites'),{recursive:true});

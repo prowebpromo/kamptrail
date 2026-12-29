@@ -119,7 +119,7 @@ function head({title, description, canonical, version, jsonld, image = SITE + "/
 `;
 }
 const foot = `</main>
-<footer><a href="/#explore">Back to the map</a> · <a href="/free-camping/">Free camping by state</a> · <a href="/updates.html">What’s new</a> · <a href="/privacy.html">About &amp; Privacy</a> · <a href="/#kt-analytics-settings">Analytics choices</a></footer>
+<footer><a href="/#explore">Back to the map</a> · <a href="/free-camping/">Free camping by state</a> · <a href="/updates.html">What’s new</a> · <a href="/privacy.html">About &amp; Privacy</a> · <a href="/#feedback-panel">Report a correction</a> · <a href="/#kt-analytics-settings">Analytics choices</a></footer>
 </body>
 </html>
 `;
@@ -143,8 +143,14 @@ function nearText(site) {
   const n = nearestPlace(site);
   return n ? (n.miles < 1 ? `In or next to ${n.name}, ${n.state}` : `${fmt(n.miles)} mi from ${n.name}, ${n.state}`) : 'n/a';
 }
+// Caution labels read only the listing's own name. They never change its type, fee status or place in the list.
+function nameCaution(name) {
+  if (/\bscout (?:ranch|reservation)\b/i.test(name)) return '<br><small>Scout or group camp. Public access not confirmed.</small>';
+  const dayUse = /\b(?:picnic (?:area|site)|day[ -]use|day camp)\b/i.test(name) && !/\bcamp(?:ground|site|ing)\b/i.test(name);
+  return dayUse ? '<br><small>The name suggests day use. Overnight camping not confirmed.</small>' : '';
+}
 function table(rows, caption) {
-  const body = rows.map(s => `<tr><th scope="row">${esc(s.name)}${s.m.h ? '<br><small>Scout or group camp. Public access not confirmed.</small>' : ''}</th><td>${esc(TYPE[s.m.t] || 'Other')}</td><td>${esc(nearText(s))}</td><td>${esc(amenityText(s.m))}</td><td>${esc(elevationText(s.m))}</td><td><a href="/#site=${encodeURIComponent(s.id)}">Open on map</a></td></tr>`).join('\n');
+  const body = rows.map(s => `<tr><th scope="row">${esc(s.name)}${s.m.h ? '<br><small>Scout or group camp. Public access not confirmed.</small>' : nameCaution(s.name)}</th><td>${esc(TYPE[s.m.t] || 'Other')}</td><td>${esc(nearText(s))}</td><td>${esc(amenityText(s.m))}</td><td>${esc(elevationText(s.m))}</td><td><a href="/#site=${encodeURIComponent(s.id)}">Open on map</a></td></tr>`).join('\n');
   return `<div class="kt-table-wrap"><table class="kt-listings"><caption>${esc(caption)}</caption>
 <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Nearest city of 5,000+</th><th scope="col">Amenities in the source record</th><th scope="col">Elevation</th><th scope="col">Map</th></tr></thead>
 <tbody>
@@ -178,8 +184,10 @@ function methodBlock(state, dataDate, counts) {
 function statePage(code, name, groups, counts, version, dataDate, isoDate, services = []) {
   const slug = slugOf(name), url = `${SITE}/free-camping/${slug}.html`;
   const total = groups.free.length;
-  const title = `Free camping in ${name}: ${fmt(total)} no-fee sites | KampTrail`;
-  const description = `${fmt(total)} ${name} campsites show no fee in their source records${groups.dispersedOther.length ? `, plus ${fmt(groups.dispersedOther.length)} dispersed areas with no fee stated` : ''}. Checked ${dataDate}.`;
+  const none = total === 0, areas = groups.dispersedOther.length;
+  const heading = none ? `Dispersed camping in ${name}` : `Free camping in ${name}`;
+  const title = none ? `${heading}: ${fmt(areas)} areas, fee not stated | KampTrail` : `Free camping in ${name}: ${fmt(total)} no-fee sites | KampTrail`;
+  const description = none ? `${fmt(areas)} dispersed camping areas in ${name} with no fee stated in their source records. KampTrail has no ${name} campsite confirmed as free. Compiled ${dataDate}.` : `${fmt(total)} ${name} campsites show no fee in their source records${groups.dispersedOther.length ? `, plus ${fmt(groups.dispersedOther.length)} dispersed areas with no fee stated` : ''}. Compiled ${dataDate}.`;
   const freeDispersed = groups.free.filter(s => s.m.t === 'dispersed').length;
   const withToilet = groups.free.filter(s => (s.m.a || []).includes('toilet')).length;
   const withWater = groups.free.filter(s => (s.m.a || []).includes('water')).length;
@@ -189,11 +197,12 @@ function statePage(code, name, groups, counts, version, dataDate, isoDate, servi
   ]};
   let html = head({title, description, canonical: url, version, jsonld});
   html += `<p class="resource-eyebrow"><a href="/free-camping/">Free camping by state</a></p>
-<h1>Free camping in ${esc(name)}</h1>
-<p class="kt-summary"><strong>KampTrail’s ${esc(name)} data lists ${fmt(total)} campsites whose own source record shows no fee, ${fmt(freeDispersed)} of them dispersed areas.</strong>${groups.conditional.length || groups.dispersedOther.length ? ' It also lists ' + [groups.conditional.length ? fmt(groups.conditional.length) + ' with a conditional fee' : '', groups.dispersedOther.length ? fmt(groups.dispersedOther.length) + ' dispersed areas with no fee stated' : ''].filter(Boolean).join(' and ') + '.' : ''} Data compiled ${esc(dataDate)}. Confirm fees, closures and rules with the managing agency before you go.</p>
+<h1>${esc(heading)}</h1>
+<p class="kt-summary"><strong>${none ? `No ${esc(name)} campsite in KampTrail’s data has a source record that shows no fee.` : `KampTrail’s ${esc(name)} data lists ${fmt(total)} campsites whose own source record shows no fee, ${fmt(freeDispersed)} of them dispersed areas.`}</strong>${groups.conditional.length || groups.dispersedOther.length ? (none ? ' It lists ' : ' It also lists ') + [groups.conditional.length ? fmt(groups.conditional.length) + ' with a conditional fee' : '', groups.dispersedOther.length ? fmt(groups.dispersedOther.length) + ' dispersed areas with no fee stated' : ''].filter(Boolean).join(' and ') + '.' : ''} Data compiled ${esc(dataDate)}. Confirm fees, closures and rules with the managing agency before you go.</p>
 <p class="kt-asof">Data as of ${esc(dataDate)}. Free status comes from each listing’s source record.</p>
-<nav aria-label="On this page" class="resource-jump"><a href="#free">Free (${fmt(total)})</a>${groups.conditional.length ? `<a href="#conditional">Conditional (${fmt(groups.conditional.length)})</a>` : ''}${groups.dispersedOther.length ? `<a href="#dispersed">Dispersed, fee not stated (${fmt(groups.dispersedOther.length)})</a>` : ''}<a href="#stay-limits">Stay limits</a><a href="#how-we-count">Method</a></nav>
-<h2 id="free">Campsites and areas with no fee in the source record</h2>
+<nav aria-label="On this page" class="resource-jump">${none ? '' : `<a href="#free">Free (${fmt(total)})</a>`}${groups.conditional.length ? `<a href="#conditional">Conditional (${fmt(groups.conditional.length)})</a>` : ''}${groups.dispersedOther.length ? `<a href="#dispersed">Dispersed, fee not stated (${fmt(groups.dispersedOther.length)})</a>` : ''}<a href="#stay-limits">Stay limits</a><a href="#how-we-count">Method</a></nav>
+`;
+  if (!none) html += `<h2 id="free">Campsites and areas with no fee in the source record</h2>
 <p>Of these ${fmt(total)} listings, ${fmt(withToilet)} list a toilet and ${fmt(withWater)} list water in their source records. An amenity missing from a record is not proof the site lacks it.</p>
 ${table(groups.free, `Free camping in ${name}, ${fmt(total)} listings`)}
 `;
@@ -208,7 +217,7 @@ ${table(groups.dispersedOther, `Dispersed areas in ${name} with no fee stated`)}
   html += AGENCY_RULES + methodBlock(name, dataDate, counts);
   html += `<section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Plan the trip</h2>
 <p>Save stops on the <a href="/#explore">KampTrail map</a>, then send the route to Google Maps in legs or export GPX. See <a href="/plan.html">how to plan a trip</a> or read the <a href="/guides.html">camping guides</a>.</p>
-${services.length ? '<p>Also in ' + esc(name) + ': ' + services.map(r => `<a href="${r.url}">${r.kind === 'dump' ? 'RV dump stations' : r.kind === 'rest' ? 'Rest area locations' : 'RV water fill points'} (${fmt(r.count)})</a>`).join(' · ') + '</p>' : ''}
+${services.length ? '<p>Also in ' + esc(name) + ': ' + services.map(r => `<a href="${r.url}">${r.kind === 'dump' ? 'RV dump stations' : r.kind === 'rest' ? 'Rest area locations' : 'RV water fill points'} (${fmt(r.places ?? r.count)})</a>`).join(' · ') + '</p>' : ''}
 ${bobGuide(name)}
 <p><a href="/free-camping/">Free camping in other states</a></p></section>
 `;
@@ -219,10 +228,10 @@ ${bobGuide(name)}
 function hubPage(rows, version, dataDate, isoDate, totals) {
   const url = SITE + '/free-camping/';
   const title = `Free camping by state: ${fmt(totals.free)} mapped free campsites | KampTrail`;
-  const description = `Browse ${fmt(totals.free)} campsites that show no fee in their source records across ${rows.length} states. Free status comes from agency and map records. Checked ${dataDate}.`;
+  const description = `Browse ${fmt(totals.free)} campsites that show no fee in their source records across ${rows.length} states. Free status comes from agency and map records. Compiled ${dataDate}.`;
   const jsonld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'CollectionPage', name: title, url, description, dateModified: isoDate, inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'},
-      mainEntity: {'@type': 'ItemList', numberOfItems: rows.length, itemListElement: rows.map((r, i) => ({'@type': 'ListItem', position: i + 1, name: `Free camping in ${r.name}`, url: `${SITE}/free-camping/${slugOf(r.name)}.html`}))}},
+      mainEntity: {'@type': 'ItemList', numberOfItems: rows.length, itemListElement: rows.map((r, i) => ({'@type': 'ListItem', position: i + 1, name: `${r.free ? 'Free' : 'Dispersed'} camping in ${r.name}`, url: `${SITE}/free-camping/${slugOf(r.name)}.html`}))}},
     breadcrumb([['KampTrail', SITE + '/'], ['Free camping by state', url]])
   ]};
   const body = rows.map(r => `<tr><th scope="row"><a href="/free-camping/${slugOf(r.name)}.html">${esc(r.name)}</a></th><td>${fmt(r.free)}</td><td>${fmt(r.dispersedFree)}</td><td>${fmt(r.conditional)}</td><td>${fmt(r.dispersedOther)}</td></tr>`).join('\n');
