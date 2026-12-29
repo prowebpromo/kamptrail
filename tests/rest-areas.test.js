@@ -117,3 +117,15 @@ test('INDOT facility pages tighten overnight parking only at the 16 matched reco
   const bad=structuredClone(policies);bad.exceptions[0].conditions=['x'.repeat(501)];assert.throws(()=>rest.validatePolicies(bad,policyNow));
   assert.equal(rest.resolvePolicy(policies,{state:'IN',operator:'indot',facility_kind:'rest_area_or_welcome_center',facility_id:policies.exceptions[0].facility_id},Date.parse('2027-05-01T00:00:00Z')).rules.overnight_parking,'unknown');
 });
+
+test('a location list is not a checked statewide policy, even with a facility exception',()=>{
+  for(const region of ['CA','IA','KS','MI','IN']){
+    const d={...require('../data/rest-areas/'+region+'.json'),region,state_policies:policies};
+    for(const r of d.records){
+      const p=rest.policyFor(r,d,policyNow),text=rest.policyDescription(p);
+      assert.match(text,/Statewide overnight rules not reviewed/);
+      assert.doesNotMatch(text,/State policy checked/);
+      assert.equal(text.includes('Facility page checked'),!!p.facility_sources);
+    }
+  }
+});

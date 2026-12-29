@@ -55,3 +55,56 @@ test('service pages need enough named rows and no placeholder site names appear 
   for(const r of services.rows){const h=services.files.get(`${svc.KINDS[r.kind].dir}/${r.slug}.html`);assert.ok((h.match(/Unnamed /g)||[]).length<=r.count-8,r.slug);}
   for(const [rel,html] of withLinks.files)assert.ok(!/>(?:Camp)?Sites? #?\d+</i.test(html),rel);
 });
+
+test('every water directory warns before the first table and retains the detailed warning',()=>{
+  for(const [rel,html] of services.files)if(rel.startsWith('rv-water-fill/')){
+    const first=html.indexOf('<table');
+    assert.match(html.slice(0,first),/Water quality and public access are unverified/,rel);
+    assert.match(html.slice(first),/Whether the water is drinkable is not verified/,rel);
+  }
+});
+
+test('map identities, source restrictions and review citations belong to that exact service',()=>{
+  const {items}=require('../data/services/services.json');
+  const {records}=require('../data/services/dump-reviews.json');
+  const points=new Map(items.filter(i=>['d','w'].includes(i[2])).map(i=>[i[2]+':osm:'+i[4].t+':'+i[4].o,i]));
+  for(const [rel,html] of services.files){
+    if(rel.endsWith('index.html'))continue;
+    const dates=[];
+    for(const [row] of html.matchAll(/<tr><th scope="row">[\s\S]*?<\/tr>/g)){
+      const link=row.match(/href="\/#spot=([^&]+)&amp;facility=([^"]+)"/);
+      assert.ok(link,rel);
+      const key=decodeURIComponent(link[2]),point=points.get(key);
+      assert.ok(point,key);
+      assert.equal(point[2],rel.startsWith('rv-water-fill/')?'w':'d');
+      assert.equal(link[1],point[1].toFixed(5)+','+point[0].toFixed(5));
+      if(point[4].dw==='no')assert.match(row,/Not for drinking/);
+      if(point[4].a==='private')assert.match(row,/Access: private/);
+      const review=point[2]==='d'&&records[key.slice(2)];
+      assert.equal(row.includes('<details>'),Boolean(review),key);
+      if(review){
+        dates.push(review.reviewed);
+        if(review.source_url)assert.ok(row.includes('href="'+sp.helpers.esc(review.source_url)+'"'),key);
+        if(review.notes)assert.ok(row.includes(sp.helpers.esc(review.notes)),key);
+      }else assert.doesNotMatch(row,/Source checked/);
+    }
+    if(dates.length){
+      const latest=dates.sort().at(-1);
+      assert.ok(html.includes('Latest dump station review: '+sp.helpers.longDate(latest)));
+      assert.ok(ld(html)['@graph'][0].dateModified>=latest);
+    }
+  }
+});
+
+test('cross-border service links are reciprocal and lead to published lists',()=>{
+  let links=0;
+  for(const [rel,html] of services.files){
+    const block=html.match(/<p>Looking near the state line\?.*?<\/p>/)?.[0]||'';
+    for(const [,other] of block.matchAll(/href="\/([^"]+)"/g)){
+      assert.notEqual(rel,other);
+      assert.ok(services.files.get(other)?.includes('href="/'+rel+'"'),other);
+      links++;
+    }
+  }
+  assert.ok(links>0);
+});

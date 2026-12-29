@@ -93,7 +93,7 @@ test('an INDOT facility page tightens overnight parking with its own dated link'
   await expect(p).toContainText(site.name);await expect(p).toContainText('overnight parking Prohibited');await expect(p).toContainText('sleeping in a vehicle Unknown');await expect(p).toContainText('camping Unknown');
   await expect(p).toContainText('"Overnight Parking: No"');
   await expect(p.getByRole('link',{name:'Facility page checked '+e.sources[0].retrieved_at.slice(0,10),exact:true})).toHaveAttribute('href',e.sources[0].url);
-  await expect(p.getByRole('link',{name:'State policy source 1',exact:true})).toBeVisible();
+  await expect(p.getByRole('link',{name:'State policy source 1',exact:true})).toHaveCount(0);await expect(p).toContainText('Statewide overnight rules not reviewed');
   expect(errors).toEqual([]);
 });
 

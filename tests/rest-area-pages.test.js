@@ -75,3 +75,48 @@ test('guides page links every state list hub',()=>{
   const html=fs.readFileSync('guides.html','utf8');
   for(const h of ['free-camping/','rest-areas/','rv-dump-stations/'])assert.ok(html.includes(`href="${h}"`),h);
 });
+test('unreviewed rules never become a title promise or a claim of source silence',()=>{
+  for(const r of out.rows){
+    const html=out.files.get(`rest-areas/${r.slug}.html`);
+    const page=ld(html)['@graph'][0];
+    assert.ok(html.includes(`<title>${page.name}</title>`),r.code);
+    for(const tag of ['og','twitter']){
+      assert.ok(html.includes(`content="${page.name}" ${tag==='og'?'property':'name'}="${tag}:title"`),r.code);
+      assert.ok(html.includes(`content="${page.description}" ${tag==='og'?'property':'name'}="${tag}:description"`),r.code);
+    }
+    if(r.reviewed)continue;
+    assert.doesNotMatch(page.name,/overnight/i);
+    assert.doesNotMatch(html.match(/<h1>(.*?)<\/h1>/)[1],/overnight/i);
+    assert.match(page.description,/not (?:been )?reviewed/i);
+    const records=JSON.parse(fs.readFileSync(`data/rest-areas/${r.code}.json`)).records;
+    const unreviewed=records.filter(x=>!policies.exceptions.some(e=>e.facility_id===x.id));
+    assert.equal((html.match(/<td>Not reviewed<\/td>/g)||[]).length,unreviewed.length,r.code);
+    assert.doesNotMatch(html,/Not stated for this facility/);
+  }
+});
+test('hub separates permission from time limits and keeps operator-specific jurisdictions',()=>{
+  const hub=out.files.get('rest-areas/index.html');
+  assert.match(hub,/where we reviewed overnight rules and where we did not/);
+  assert.match(hub,/NDOT<\/td><td>Not stated<\/td><td>Not stated/);
+  assert.match(hub,/WSDOT<\/td><td>Not stated<\/td><td>Restricted unless WSDOT authorizes/);
+  assert.match(hub,/time limit alone does not grant permission/);
+  const wa=out.files.get('rest-areas/washington.html');
+  assert.match(wa,/summary below covers RCW 47\.38\.020/);
+  assert.doesNotMatch(wa,/statute is quoted/);
+  const fl=out.files.get('rest-areas/florida.html');
+  assert.match(fl,/<h1>Florida Turnpike service plazas and overnight parking<\/h1>/);
+  assert.match(ld(fl)['@graph'][0].name,/Florida Turnpike service plazas/);
+  assert.match(hub,/Florida Turnpike service plazas/);
+  for(const html of out.files.values()){
+    for(const [,ref] of html.matchAll(/href="\/(rest-areas\/[^"#]+\.html)(?:#rules)?"/g))assert.ok(out.files.has(ref),ref);
+  }
+});
+test('rest links preserve exact facility identities even for shared coordinates',()=>{
+  for(const r of out.rows){
+    const html=out.files.get(`rest-areas/${r.slug}.html`);
+    const records=JSON.parse(fs.readFileSync(`data/rest-areas/${r.code}.json`)).records;
+    for(const {coordinates:[lon,lat],id} of records){
+      assert.ok(html.includes(`href="/#spot=${lat.toFixed(5)},${lon.toFixed(5)}&amp;facility=${encodeURIComponent('rest:'+id)}"`),id);
+    }
+  }
+});

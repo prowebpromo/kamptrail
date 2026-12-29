@@ -1,4 +1,5 @@
 'use strict';
+const {compareHikes} = require('./hike-comparisons.js');
 // The release gate rebuilds reviewed hikes. Keep this pilot limited to the five original Tahoe slugs.
 const {helpers: {SITE, esc, head, foot, readJson}} = require('./build-state-pages.js');
 const {build: compile} = require('./build-hikes.js');
@@ -20,6 +21,8 @@ function build(ledger = readJson('docs/hikes/ledger.json')) {
   if (data.generation !== readJson('data/hikes/hikes.json').generation) throw new Error('Stale published hike data');
   const files = new Map(), urls = [SITE + '/hikes/'], rows = [];
   const area = data.regions[region].name;
+  const trails = Object.keys(paths).map(id => ({...data.hikes[id], id}));
+  const distanceLabel = hike => hike.distance.text + (hike.distance.type === 'unstated' ? ' (one way or round trip UNKNOWN)' : '');
   for (const [id, slug] of Object.entries(paths)) {
     const hike = data.hikes[id];
     const drive = hike?.access.filter(x => x.mode !== 'walk_from_camp') || [];
@@ -43,7 +46,7 @@ function build(ledger = readJson('docs/hikes/ledger.json')) {
     }
     const walks = hike.access.filter(a => a.mode === 'walk_from_camp');
     for (const r of [hike.distance, ...walks, ...hike.permits, ...lot.fees, ...lot.schedule, ...lot.conditions, ...lot.restrictions]) cite(r);
-    const distance = hike.distance.text + (hike.distance.type === 'unstated' ? ' (one way or round trip UNKNOWN)' : '');
+    const distance = distanceLabel(hike);
     const fee = lot.fees.map(f => f.amount || f.text).join(' ') || 'UNKNOWN';
     const limits = lot.restrictions.map(r => (r.kind === 'unknown' ? 'UNKNOWN. ' : r.kind === 'disputed' ? 'Disputed. ' : '') + r.text).join(' ') || 'Vehicle limits UNKNOWN.';
     const description = `${hike.name} is listed as ${distance}. Parking at ${lot.name} · ${fee}`;
@@ -79,6 +82,7 @@ ${walks.map(w => `<p>${esc(w.text)}</p>`).join('')}
 <p id="parking">Parking coordinates (latitude, longitude) · ${lot.point.join(', ')}. Current road status UNKNOWN. Check closures before leaving camp.</p>
 ${faq.map(([q,a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('\n')}
 ${planner([id])}
+${compareHikes('Compare other ' + area + ' hikes', trails, {id}, t => 'hikes/' + paths[t.id] + '.html', distanceLabel)}
 <h2>Sources</h2><ul>${sources}</ul>` + foot);
     rows.push(`<article class="resource-card"><h2><a href="/${rel}">${esc(hike.name)}</a></h2>
 <p>${esc(distance)} · ${esc(lot.name)}</p><p>${esc(fee)}</p><p>Last verified ${verified}</p></article>`);
