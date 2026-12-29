@@ -99,12 +99,12 @@ async function run(engine,device,stop) {
     const article=await context.newPage();
     try{
       for(const h of [null,...Z.catalog.trails]){
-        const rel='hikes/zion'+(h?'-'+h.key:'')+'.html';
+        const rel='hikes/zion.html';
         const result=await article.goto(origin+rel,nav);
         assert.equal(result.status(),200);
         await expect(article.locator('main')).toContainText(Z.catalog.reference);
         await expect(article.locator('main')).toContainText('Mar 14, 2027');
-        await article.locator('a[href^="/#stay="]').click();
+        await article.locator((h?'#'+h.key+' ':'')+'a[href^="/#stay="]').first().click();
         await expect(article.locator('#kt-stay-hikes input:checked')).toHaveCount(h?1:5,{timeout:30000});
         const state=await article.evaluate(()=>[KampTrailStay.plan(),JSON.parse(localStorage.getItem(KampTrailStay.KEY))]);
         assert.deepEqual(state[0].hikes,h?[h.id]:plan.hikes);

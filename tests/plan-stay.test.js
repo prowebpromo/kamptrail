@@ -114,10 +114,10 @@ test('Zion passenger estimates never use the trailer, a centroid or an unreviewe
     assert.deepEqual(Z.compare([{...records[0],point}],trails,day,'2027-07-15').batches[0].arrivals,[]);
 });
 
-test('Zion hub and all five articles have dated schema, canonical sitemap URLs and exact planner choices',()=>{
+test('Zion guide has dated schema, a canonical sitemap URL and exact planner choices for the region and each trail',()=>{
   const {files,urls}=require('../scripts/build-zion-pages.js').build();
   const xml=require('../scripts/build-state-pages.js').sitemap([],urls);
-  assert.equal(files.size,6);
+  assert.equal(files.size,1);
   const {catalog}=require('../scripts/zion-access.js');
   for(const [path,html] of files){
     const url='https://kamptrail.com/'+path;
@@ -129,14 +129,19 @@ test('Zion hub and all five articles have dated schema, canonical sitemap URLs a
     assert.doesNotMatch(html,/aggregateRating|undefined/);
     const p=S.decode(html.match(/href="\/(#stay=[^"]+)"/)[1]);
     assert.equal(p.region,'zion');
-    assert.deepEqual(p.hikes,catalog.trails.filter(t=>path==='hikes/zion.html'||path==='hikes/zion-'+t.key+'.html').map(t=>t.id));
+    assert.deepEqual(p.hikes,catalog.trails.map(t=>t.id));
+    for(const t of catalog.trails){
+      const section=html.match(new RegExp('<section id="'+t.key+'">[^]*?</section>'))[0];
+      const own=S.decode(section.match(/href="\/(#stay=[^"]+)"/)[1]);
+      assert.deepEqual([own.region,own.hikes],['zion',[t.id]]);
+    }
   }
 });
 
-test('Moab hub and all five articles have dated schema, canonical sitemap URLs and exact planner choices',()=>{
+test('Moab guide has dated schema, a canonical sitemap URL and exact planner choices for the region and each trail',()=>{
   const {files,urls}=require('../scripts/build-moab-pages.js').build();
   const xml=require('../scripts/build-state-pages.js').sitemap([],urls);
-  assert.equal(files.size,6);
+  assert.equal(files.size,1);
   const {catalog}=require('../scripts/moab-access.js');
   for(const [path,html] of files){
     const url='https://kamptrail.com/'+path;
@@ -149,15 +154,20 @@ test('Moab hub and all five articles have dated schema, canonical sitemap URLs a
     const p=S.decode(html.match(/href="\/(#stay=[^"]+)"/)[1]);
     assert.equal(p.region,'moab');
     assert.ok(html.includes(catalog.reference));
-    assert.ok(graph.every(item=>item.dateModified===catalog.verified));
-    assert.deepEqual(p.hikes,catalog.trails.filter(t=>path==='hikes/moab.html'||path==='hikes/moab-'+t.key+'.html').map(t=>t.id));
+    assert.ok(graph.filter(item=>item['@type']!=='ItemList').every(item=>item.dateModified===catalog.verified));
+    assert.deepEqual(p.hikes,catalog.trails.map(t=>t.id));
+    for(const t of catalog.trails){
+      const section=html.match(new RegExp('<section id="'+t.key+'">[^]*?</section>'))[0];
+      const own=S.decode(section.match(/href="\/(#stay=[^"]+)"/)[1]);
+      assert.deepEqual([own.region,own.hikes],['moab',[t.id]]);
+    }
   }
 });
 
-test('Gunnison hub and all five articles have dated schema, canonical sitemap URLs and exact planner choices',()=>{
+test('Gunnison guide has dated schema, a canonical sitemap URL and exact planner choices for the region and each trail',()=>{
   const {files,urls}=require('../scripts/build-gunnison-pages.js').build();
   const xml=require('../scripts/build-state-pages.js').sitemap([],urls);
-  assert.equal(files.size,6);
+  assert.equal(files.size,1);
   const {catalog}=require('../scripts/gunnison-access.js');
   for(const [path,html] of files){
     const url='https://kamptrail.com/'+path;
@@ -170,8 +180,13 @@ test('Gunnison hub and all five articles have dated schema, canonical sitemap UR
     const p=S.decode(html.match(/href="\/(#stay=[^"]+)"/)[1]);
     assert.equal(p.region,'gunnison');
     assert.ok(html.includes(catalog.reference));
-    assert.ok(graph.every(item=>item.dateModified===catalog.verified));
-    assert.deepEqual(p.hikes,catalog.trails.filter(t=>path==='hikes/gunnison.html'||path==='hikes/gunnison-'+t.key+'.html').map(t=>t.id));
+    assert.ok(graph.filter(item=>item['@type']!=='ItemList').every(item=>item.dateModified===catalog.verified));
+    assert.deepEqual(p.hikes,catalog.trails.map(t=>t.id));
+    for(const t of catalog.trails){
+      const section=html.match(new RegExp('<section id="'+t.key+'">[^]*?</section>'))[0];
+      const own=S.decode(section.match(/href="\/(#stay=[^"]+)"/)[1]);
+      assert.deepEqual([own.region,own.hikes],['gunnison',[t.id]]);
+    }
   }
 });
 
@@ -206,7 +221,7 @@ test('2.66.2: one Bayview citation mapping, with its recheck date, feeds the fie
   for (const url of ['https://www.fs.usda.gov/r05/laketahoebasin/recreation/bayview-trailhead-and-day-use-area', 'https://www.parks.ca.gov/?page_id=506'])
     assert.deepEqual(S.citation(url, '2026-12-17'), {url, retrieved: '2026-12-17'});
   // The guide cites the same URL with the same date.
-  const page = build().files.get('hikes/cascade-falls.html');
+  const page = build().files.get('hikes/south-lake-tahoe.html');
   const fee = hikes.arrivals['arrival:usfs:bayview-trailhead'].fees[0].evidence[0];
   const mapped = S.citation(fee.url, fee.retrieved);
   assert.ok(page.includes(mapped.url.replace(/&/g, '&amp;')) || page.includes(mapped.url), 'guide cites the mapped URL');

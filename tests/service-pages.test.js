@@ -6,7 +6,7 @@ const withLinks=sp.build({services:services.rows});
 const ld=html=>JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1].replace(/\\u003c/g,'<'));
 
 test('service pages have one h1, canonical, valid structured data, as-of date and no active free-camping nav state',()=>{
-  assert.ok(services.files.size>=40);
+  assert.ok(services.files.size>=36);
   for(const [rel,html] of services.files){
     assert.equal((html.match(/<h1\b/g)||[]).length,1,rel);
     const url='https://kamptrail.com/'+(rel.endsWith('index.html')?rel.replace('index.html',''):rel);
@@ -25,11 +25,22 @@ test('service pages state what is not verified and make no fee, hours or drinkab
   }
 });
 test('hub counts equal the sum of state page rows for each kind',()=>{
-  for(const kind of ['dump','water']){
+  for(const kind of ['dump']){
     const rows=services.rows.filter(r=>r.kind===kind);assert.ok(rows.length>=3,kind);
     let tableRows=0;
     for(const r of rows){const html=services.files.get(`${svc.KINDS[kind].dir}/${r.slug}.html`);assert.ok(html,r.slug);const n=(html.match(/\/#spot=/g)||[]).length;assert.equal(n,r.count,r.slug);tableRows+=n;assert.ok(r.count>=svc.MIN_ITEMS,r.slug);}
     const hub=services.files.get(`${svc.KINDS[kind].dir}/index.html`);assert.ok(hub.includes(tableRows.toLocaleString('en-US')),kind);
+  }
+});
+test('all water fill points sit on one page, in a section per state, and no pin is dropped or repeated',()=>{
+  assert.deepEqual([...services.files.keys()].filter(f=>f.startsWith('rv-water-fill/')),['rv-water-fill/index.html']);
+  const html=services.files.get('rv-water-fill/index.html'),rows=services.rows.filter(r=>r.kind==='water');assert.ok(rows.length>=3);
+  const pins=[...html.matchAll(/facility=([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(pins).size,pins.length);
+  assert.equal(pins.length,rows.reduce((n,r)=>n+r.count,0));
+  for(const r of rows){
+    const section=html.split('<h2 ').find(part=>part.startsWith('id="'+r.slug+'"'));assert.ok(section,r.slug);
+    assert.equal((section.match(/\/#spot=/g)||[]).length,r.count,r.slug);
   }
 });
 test('every spot link carries valid coordinates inside the lower 48, Alaska or Hawaii range',()=>{
@@ -52,7 +63,7 @@ test('state page titles stay under 70 characters and no generated copy claims un
   for(const [rel,html] of withLinks.files){const t=html.match(/<title>(.*?)<\/title>/)[1];assert.ok(t.length<=70,rel+' '+t.length);assert.ok(!/charge nothing/.test(html),rel);}
 });
 test('service pages need enough named rows and no placeholder site names appear on free pages',()=>{
-  for(const r of services.rows){const h=services.files.get(`${svc.KINDS[r.kind].dir}/${r.slug}.html`);assert.ok((h.match(/Unnamed /g)||[]).length<=r.count-8,r.slug);}
+  for(const r of services.rows.filter(r=>r.kind==='dump')){const h=services.files.get(`${svc.KINDS[r.kind].dir}/${r.slug}.html`);assert.ok((h.match(/Unnamed /g)||[]).length<=r.count-8,r.slug);}
   for(const [rel,html] of withLinks.files)assert.ok(!/>(?:Camp)?Sites? #?\d+</i.test(html),rel);
 });
 
@@ -69,7 +80,7 @@ test('map identities, source restrictions and review citations belong to that ex
   const {records}=require('../data/services/dump-reviews.json');
   const points=new Map(items.filter(i=>['d','w'].includes(i[2])).map(i=>[i[2]+':osm:'+i[4].t+':'+i[4].o,i]));
   for(const [rel,html] of services.files){
-    if(rel.endsWith('index.html'))continue;
+    if(rel==='rv-dump-stations/index.html')continue;
     const dates=[];
     for(const [row] of html.matchAll(/<tr><th scope="row">[\s\S]*?<\/tr>/g)){
       const link=row.match(/href="\/#spot=([^&]+)&amp;facility=([^"]+)"/);
@@ -114,7 +125,7 @@ test('titles and hub rows count separate places, keep every pin, and use a 100 m
   assert.equal(svc.countPlaces([near,same,far]),2);
   assert.equal(svc.countPlaces([near,far]),2);
   assert.equal(svc.countPlaces([]),0);
-  for(const r of services.rows){
+  for(const r of services.rows.filter(r=>r.kind==='dump')){
     const html=services.files.get(`${svc.KINDS[r.kind].dir}/${r.slug}.html`),title=html.match(/<title>(.*?)<\/title>/)[1];
     assert.ok(r.places<=r.count,r.slug);
     assert.match(title,new RegExp(': '+r.places.toLocaleString('en-US')+' mapped'),r.slug);
