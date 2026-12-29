@@ -17,6 +17,7 @@ Based on 2.72.1 (`fix/entity-facts`). Cache kt-v148. No listing id, routing, sav
 - Free-camping descriptions say "Compiled", not "Checked". Nobody checked each listing on that date.
 - Louisiana has no listing confirmed as free, so its page is titled "Dispersed camping in Louisiana".
 - Listings whose own names suggest day use or a scout property carry a caution. Type, fee status and position do not change.
+- Every directory and hike page footer links to "Report a correction".
 
 ## Hikes
 

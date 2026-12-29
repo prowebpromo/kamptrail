@@ -87,3 +87,7 @@ test('a listing whose own name suggests day use or a scout property carries a ca
   assert.match(row('washington','Camp Cowles Scout Ranch'),/Public access not confirmed/);
   assert.doesNotMatch(row('montana','Cow Creek Campground And Picnic Area'),/not confirmed/);
 });
+test('every generated footer links to the correction form',()=>{
+  for(const [rel,html] of built.files)assert.match(html,/<footer>.*href="\/#feedback-panel">Report a correction<\/a>/,rel);
+  assert.match(fs.readFileSync('index.html','utf8'),/id="feedback-panel"/);
+});

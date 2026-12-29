@@ -119,7 +119,7 @@ function head({title, description, canonical, version, jsonld, image = SITE + "/
 `;
 }
 const foot = `</main>
-<footer><a href="/#explore">Back to the map</a> · <a href="/free-camping/">Free camping by state</a> · <a href="/updates.html">What’s new</a> · <a href="/privacy.html">About &amp; Privacy</a> · <a href="/#kt-analytics-settings">Analytics choices</a></footer>
+<footer><a href="/#explore">Back to the map</a> · <a href="/free-camping/">Free camping by state</a> · <a href="/updates.html">What’s new</a> · <a href="/privacy.html">About &amp; Privacy</a> · <a href="/#feedback-panel">Report a correction</a> · <a href="/#kt-analytics-settings">Analytics choices</a></footer>
 </body>
 </html>
 `;
