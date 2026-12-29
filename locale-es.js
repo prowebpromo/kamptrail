@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.72.0',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.72.1',messages:{
   "Statewide overnight rules not reviewed. Check posted signs and the operator’s guidance.": "No se revisaron las normas estatales para pasar la noche. Consulta las señales y al operador.",
   "Facility page checked {date}: overnight parking {parking}; sleeping in a vehicle {sleeping}; camping {camping}.": "Página de la instalación revisada el {date}. Estacionamiento nocturno: {parking}, dormir en un vehículo: {sleeping}, acampar: {camping}.",
   "Loading facility details\u2026": "Cargando datos del lugar…",
@@ -526,7 +526,7 @@
   "Safety Disclaimer":"Aviso de seguridad",
   "Privacy Policy":"Política de privacidad",
   "About & Privacy":"Acerca de y privacidad",
-  "Owned and operated by Adirondack Mfg Corp":"Propiedad de Adirondack Mfg Corp, que también lo opera",
+  "Owned and operated by Adirondack Manufacturing Corporation":"Propiedad de Adirondack Manufacturing Corporation, que también lo opera",
   "I have read and agree to the Terms of Use and acknowledge the Safety Disclaimer.":"He leído y acepto las Condiciones de uso y reconozco el Aviso de seguridad.",
   "Continue":"Continuar",
   "Your acknowledgement could not be saved on this device. It applies only to this session.":"No se pudo guardar su aceptación en este dispositivo. Solo se aplica a esta sesión.",
