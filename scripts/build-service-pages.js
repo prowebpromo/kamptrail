@@ -233,8 +233,7 @@ function statePage(kind, other, name, items, src, otherExists, freeExists, versi
     {'@type': 'CollectionPage', name: title, url, description, dateModified: modified, inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'}, about: {'@type': 'State', name}},
     breadcrumb([['KampTrail', SITE + '/'], [kind.hubName, `${SITE}/${kind.dir}/`], [name, url]])
   ]};
-  // A dump list with no reviewed station only repeats the source, so search engines are asked to skip it until one is reviewed.
-  let html = head({title, description, canonical: url, version, jsonld, noindex: kind === KINDS.dump && !latestReview});
+  let html = head({title, description, canonical: url, version, jsonld});
   html += `<p class="resource-eyebrow"><a href="/${kind.dir}/">${esc(kind.hubName)}</a></p>
 <h1>${esc(kind.heading)} in ${esc(name)}</h1>
 <p class="kt-summary"><strong>KampTrail’s ${esc(name)} data lists ${places < n ? `${fmt(n)} map pins for ${kind.plural}, at about ${fmt(places)} separate places,` : `${fmt(n)} ${kind.plural}`} from OpenStreetMap, compiled ${esc(dateText)}.</strong> Confirm hours, fees and RV access with the operator.</p>

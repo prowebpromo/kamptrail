@@ -50,9 +50,9 @@ test('state free-camping pages link to the service pages that exist for the same
   const html=withLinks.files.get('free-camping/colorado.html');
   assert.match(html,/RV dump stations \(\d+\)/);
 });
-test('sitemap includes every indexable service page',()=>{
+test('sitemap includes every service page',()=>{
   const map=sp.sitemap(new Map([...withLinks.files,...services.files]));
-  for(const [rel,html] of services.files){if(html.includes('content="noindex'))continue;const url='https://kamptrail.com/'+(rel.endsWith('index.html')?rel.replace('index.html',''):rel);assert.ok(map.includes(`<loc>${url}</loc>`),url);}
+  for(const [rel] of services.files){const url='https://kamptrail.com/'+(rel.endsWith('index.html')?rel.replace('index.html',''):rel);assert.ok(map.includes(`<loc>${url}</loc>`),url);}
 });
 
 test('service state pages link to the free-camping page for the same state',()=>{
@@ -160,14 +160,14 @@ test('the water page lists no stock tank, undrinkable or private point, and reti
   const rules=fs.readFileSync('hosting.htaccess','utf8'),anchored=rules.match(/\^rv-water-fill\/\(([a-z|]+)\)/)[1].split('|');
   assert.deepEqual(anchored,services.rows.filter(r=>r.kind==='water').map(r=>r.slug));
 });
-test('a bay number is not a name, and a dump list with no review is noindex, follow',()=>{
-  const reviewed=new Set(Object.keys(require('../data/services/dump-reviews.json').records));
-  let hidden=[];
+// Mr Price decided on December 29, 2026 to keep the dump lists with no review yet in search.
+test('a bay number is not a name, and a dump list with no review stays indexed and shows no review section',()=>{
+  const none=[];
   for(const r of services.rows.filter(r=>r.kind==='dump')){
-    const html=services.files.get(`rv-dump-stations/${r.slug}.html`),has=/<details><summary>Review details/.test(html);
-    assert.equal(html.includes('<meta name="robots" content="noindex, follow"/>'),!has,r.slug);
-    if(!has)hidden.push(r.slug);
+    const html=services.files.get(`rv-dump-stations/${r.slug}.html`);
+    assert.ok(html.includes('<meta name="robots" content="max-image-preview:large"/>'),r.slug);
+    if(!/<details><summary>Review details/.test(html)){none.push(r.slug);assert.doesNotMatch(html,/id="reviews"/,r.slug);}
     for(const m of html.matchAll(/<th scope="row">([^<]*)/g))assert.ok(m[1].trim().length>=3,r.slug+': '+m[1]);
   }
-  assert.ok(reviewed.size>0);assert.deepEqual(hidden,['kansas','oklahoma','pennsylvania','texas']);
+  assert.ok(none.includes('texas'));
 });

@@ -14,7 +14,7 @@ Fixes from the outside quality rater audit of December 29, 2026 (items KT-FIX-01
 | 06 | 10 root pages, app, hike guides | Large image previews, `mobile-web-app-capable`, a name on every form control, and 3 new share images. |
 | 07 | Louisiana, New Hampshire, 7 thin states | Louisiana has no free listing, so its page redirects to the hub. The 7 thin states carry agency rules. New Hampshire labels hike-in and backcountry sites. |
 | 08 | Free camping | Rules for 21 more states (38 in all, 37 with a page), each with its own read date. Listings that share a name, manager and details within 10 miles share a row, and each keeps its map link. Day use sites and scout or group camps are listed apart and not counted. |
-| 09 | Dump stations | Pins with only a position are links grouped by city. A state with no reviewed station (Kansas, Oklahoma, Pennsylvania, Texas) is `noindex, follow` and leaves the sitemap. It returns by itself after a review. |
+| 09 | Dump stations | Pins with only a position are links grouped by city. Kansas, Oklahoma, Pennsylvania and Texas have no reviewed station yet. They stay indexed by owner decision. |
 | 10 | Rest areas | Florida’s interstate rule sits in its own section. Michigan cites the state’s statement that no rules exist yet. |
 
 ## Rules to keep
@@ -34,5 +34,5 @@ Fixes from the outside quality rater audit of December 29, 2026 (items KT-FIX-01
 
 - `release.json` shows the merge commit.
 - `/free-camping/louisiana.html` and `/rv-water-fill/arizona.html` return 301 to their hubs, with and without a query string.
-- `sitemap.xml` has a `lastmod` on every entry and lists none of the 4 noindex pages.
+- `sitemap.xml` has a `lastmod` on every entry and does not list the Louisiana free-camping page.
 - `/rv-water-fill/`, `/free-camping/new-hampshire.html`, `/rest-areas/florida.html` and `/hikes/zion.html` load on a phone and a desktop.

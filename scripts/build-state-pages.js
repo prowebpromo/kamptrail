@@ -98,8 +98,7 @@ function longDate(iso) {
 const PUBLISHER = {'@type': 'Organization', '@id': SITE + '/#organization', name: 'Adirondack Manufacturing Corporation', url: SITE + '/'};
 const CREATOR = {'@type': 'Person', '@id': SITE + '/about.html#chuck-price', name: 'Chuck Price', url: 'https://boondockorbust.com/about/'};
 const PAGE_TYPES = new Set(['CollectionPage', 'WebPage', 'FAQPage']);
-const robotsMeta = noindex => `<meta name="robots" content="${noindex ? 'noindex, follow' : 'max-image-preview:large'}"/>`;
-function head({title, description, canonical, version, jsonld, image = SITE + "/og.png", noindex = false}) {
+function head({title, description, canonical, version, jsonld, image = SITE + "/og.png"}) {
   for (const page of jsonld['@graph'] || [jsonld]) {
     if (page.isPartOf?.['@type'] === 'WebSite' && page.isPartOf.url === SITE + '/') { page.isPartOf['@id'] = SITE + '/#website'; page.isPartOf.creator = CREATOR; }
     if (PAGE_TYPES.has(page['@type'])) { page.author = PUBLISHER; page.publisher = PUBLISHER; }
@@ -116,7 +115,7 @@ function head({title, description, canonical, version, jsonld, image = SITE + "/
 <link href="/legal.css" rel="stylesheet"/>
 <link href="/resources.css?v=${version}" rel="stylesheet"/>
 <link href="/state-pages.css?v=${version}" rel="stylesheet"/>
-${robotsMeta(noindex)}
+<meta name="robots" content="max-image-preview:large"/>
 <meta content="website" property="og:type"/><meta content="KampTrail" property="og:site_name"/><meta content="${esc(title)}" property="og:title"/><meta content="${esc(description)}" property="og:description"/><meta content="${canonical}" property="og:url"/><meta content="${esc(image)}" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="${esc(title)}" name="twitter:title"/><meta content="${esc(description)}" name="twitter:description"/><meta content="${esc(image)}" name="twitter:image"/>
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 </head>
