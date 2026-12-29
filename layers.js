@@ -87,9 +87,9 @@
       };
       if (style) {
         node.rel = 'stylesheet';
-        node.href = file + '?v=' + encodeURIComponent('2.71.1');
+        node.href = file + '?v=' + encodeURIComponent('2.72.0');
       } else {
-        node.src = file + '?v=' + encodeURIComponent('2.71.1');
+        node.src = file + '?v=' + encodeURIComponent('2.72.0');
       }
       document.head.appendChild(node);
     });
@@ -187,6 +187,43 @@
   }
 
   // ---- Check this spot ----
+  async function openFacility({spot,facility}) {
+    const [lat,lng]=spot, water=facility.startsWith('w:');
+    const size=st.map.getSize(),message=document.createElement('p');
+    message.textContent=t("Loading facility details…");
+    const popup=L.popup({maxWidth:Math.max(180,Math.min(300,size.x-70)),maxHeight:Math.max(140,size.y-150),
+      autoPanPaddingTopLeft:[12,80],autoPanPaddingBottomRight:[12,28]}).setLatLng(spot).setContent(message).openOn(st.map);
+    let box;
+    try {
+      if(facility.startsWith('rest:')){
+        box=await st.overlays['Official rest areas'].directoryPopup(facility.slice(5),lat,lng);
+      }else{
+        const category=water?'water':'dump',delta=0.00001;
+        const result=await KampTrailServices.loadBounds({south:lat-delta,north:lat+delta,west:lng-delta,east:lng+delta},
+          {categories:[category],includeRestricted:true});
+        const item=result.items.find(x=>x.id===facility.slice(2) && x.categories.includes(category) &&
+          +x.coordinates[1].toFixed(5)===lat && +x.coordinates[0].toFixed(5)===lng);
+        if(item){
+          box=servicePopup(item,result.manifest);
+          if(!water && !item.review){
+            const note=document.createElement('p');
+            note.textContent=t("No confirmed dump access. Check with the operator.");
+            box.querySelector('h2').after(note);
+          }
+        }
+      }
+    } catch { /* A missing catalogue must never resolve to a different facility. */ }
+    if(!popup.isOpen())return;
+    if(!box){
+      message.textContent=t("Facility details unavailable. Check the source before traveling.")+(water?' '+t("Water quality and access are unverified. Check with the operator before drinking or cooking."):'');
+      popup.update();return;
+    }
+    const share=document.createElement('button');share.type='button';share.textContent=t("Share");
+    share.onclick=()=>window.KampTrailShare.share({spot,facility},box.querySelector('h2').textContent);
+    box.querySelector('.kt-popup-actions').append(share);
+    popup.setContent(box);
+  }
+
   function openSpot(latlng) {
     const lat = latlng.lat, lng = ((latlng.lng + 540) % 360) - 180;
     const box = document.createElement('div');
@@ -331,5 +368,5 @@
       st.overnight = null;
     }
   }
-  window.KampTrailLayers = {closableLegend, getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.71.1', init, openSpot, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
+  window.KampTrailLayers = {closableLegend, getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.72.0', init, openSpot, openFacility, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
 })();

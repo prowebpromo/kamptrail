@@ -6,8 +6,11 @@
   // Links carry the listing's id in the published index, whichever member this browser shows.
   const publishedId = id => String(window.KampTrailData?.publishedId?.(id) ?? id);
   function baseUrl() { return location.href.split('#')[0].split('?')[0]; }
+  // A directory identity is a lookup key only. Never trust a name or policy in a URL.
+  const facilityKey = key => typeof key === 'string' && /^(?:[dw]:osm:(?:node|way|relation):[1-9]\d{0,19}|rest:[a-z_]+:[\w.:-]{1,100})$/.test(key);
   function linkFor(target) {
     let hash=target.site!=null?'site='+encodeURIComponent(publishedId(target.site)):Array.isArray(target.spot)?'spot='+target.spot[0].toFixed(5)+','+target.spot[1].toFixed(5):'';
+    if(hash.startsWith('spot=') && facilityKey(target.facility))hash+='&facility='+encodeURIComponent(target.facility);
     const f=target.elevation||window.kamptrailFilters||{},range=window.DataQuality?.elevationRange(f);
     if(hash&&range?.active&&range.valid){if(range.min!==null)hash+='&emin='+range.min;if(range.max!==null)hash+='&emax='+range.max;hash+='&eunit='+(f.elevationUnit==='m'?'m':'ft');}
     const forecast=target.forecast||window.kamptrailFilters||{},bounds=window.KampTrailForecast?.range(forecast);
@@ -31,6 +34,10 @@
     if(spot){const lat=+spot[1],lng=+spot[2];if(Math.abs(lat)<=90&&Math.abs(lng)<=180)target={spot:[lat,lng]};}
     if(!target)return null;
     const params=new URLSearchParams(parts.join('&'));
+    if(target.spot && params.has('facility')){
+      if(params.getAll('facility').length!==1 || !facilityKey(params.get('facility')))return null;
+      target.facility=params.get('facility');
+    }
     if(params.has('emin')||params.has('emax')){
       if(['emin','emax','eunit'].some(k=>params.getAll(k).length>1))return null;
       const number=k=>!params.has(k)?null:/^-?\d+(?:\.\d+)?$/.test(params.get(k))?Number(params.get(k)):NaN;
@@ -62,5 +69,5 @@
     }
     return `${REPO}/issues/new?${p}`;
   }
-  window.KampTrailShare = {version: '2.71.1', linkFor, share, parse, issueUrl, REPO};
+  window.KampTrailShare = {version: '2.72.0', linkFor, share, parse, issueUrl, REPO};
 })();
