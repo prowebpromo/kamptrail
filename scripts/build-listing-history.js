@@ -99,13 +99,15 @@ function buildHistory({previousIndex,currentIndex,priorHistory={version:1,listin
       const normalized=DQ.normalizeFeature(row.feature,{state:row.state});
       return normalized&&normalized.properties.camping_classification==='campsite';
     }))throw Error('Current own record remains publishable; fix identity merge instead of archiving '+site.id);
+    // The own record's end date, when it is why the record can no longer be published.
+    const ended=now.map(row=>row.feature.properties).find(p=>DQ.temporaryPlace(p,String(p.name||'').trim())&&DQ.lastDay(p.end_date));
     const provenance={source_dates:[],source_urls:[]};
     for(const id of [site.id,...(site.legacy_ids||[])]){
       const own=evidence(ownRecords(previousRecords,id),id);
       provenance.source_dates.push(...own.source_dates);provenance.source_urls.push(...own.source_urls);
     }
     result.listings.push({id:site.id,legacy_ids:[...(site.legacy_ids||[]),...(redirectedIds.get(site.id)||[])],name:site.name,lat:site.lat,lng:site.lng,
-      states:[...site.states],...provenance,reason:left||now.length?'no_longer_in_current_catalogue':'source_absent_latest_feed',...(left?{note:'outside_50_states'}:{}),archived_at:archivedAt});
+      states:[...site.states],...provenance,reason:left||now.length?'no_longer_in_current_catalogue':'source_absent_latest_feed',...(left?{note:'outside_50_states'}:{}),...(!left&&ended?{source_end_date:DQ.lastDay(ended.end_date)}:{}),archived_at:archivedAt});
   }
   // Never alter/reactivate prior historical rows, even when their source reappears.
   History.validateHistory(result);

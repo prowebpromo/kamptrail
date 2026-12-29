@@ -8,6 +8,7 @@
   const reasons = new Set(['source_absent_latest_feed', 'historical_identity_pending_reconciliation', 'no_longer_in_current_catalogue']);
   // Why a listing left, in more detail than its reason. Optional, so a page from an older release still reads the file.
   const notes = new Set(['outside_50_states']);
+  // source_end_date (2.72.3): the end date in the listing's own source record. Optional. Older pages ignore it.
   function validateHistory(data) {
     if (!data || data.version !== 1 || !Array.isArray(data.listings) || data.listings.length > 200000) throw Error('Invalid listing history');
     const claimed = new Set();
@@ -16,7 +17,7 @@
           || typeof row.name !== 'string' || !row.name.trim() || row.name.length > 1000
           || !Number.isFinite(row.lat) || !Number.isFinite(row.lng) || Math.abs(row.lat) > 90 || Math.abs(row.lng) > 180
           || !Array.isArray(row.states) || !row.states.length || row.states.length > 50 || row.states.some(code => !/^[A-Z]{2}$/.test(code))
-          || !reasons.has(row.reason) || (row.note !== undefined && !notes.has(row.note)) || !dateText(row.archived_at) || !row.archived_at.includes('T')
+          || !reasons.has(row.reason) || (row.note !== undefined && !notes.has(row.note)) || (row.source_end_date !== undefined && (!dateText(row.source_end_date) || row.source_end_date.length !== 10)) || !dateText(row.archived_at) || !row.archived_at.includes('T')
           || !Array.isArray(row.source_dates) || row.source_dates.length > 4096 || !Array.isArray(row.source_urls) || row.source_urls.length > 4096) throw Error('Invalid historical listing');
       const ids = [row.id, ...row.legacy_ids];
       for (const id of ids) {
@@ -76,7 +77,7 @@
     return data;
   }
   function serializeHistory(data) { return JSON.stringify(validateHistory(data)) + '\n'; }
-  const api = {version:'2.72.2', validateHistory, historyMap, reservedIds, filterActiveFeature, historicalFeature, validateReplacements, serializeHistory};
+  const api = {version:'2.72.3', validateHistory, historyMap, reservedIds, filterActiveFeature, historicalFeature, validateReplacements, serializeHistory};
   global.KampTrailListingHistory = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -24,7 +24,8 @@ const RIG_TAG = /^(?:tents|caravans|motorhome|capacity|backcountry|group_only|st
 const rigTag = k => RIG_TAG.test(k);
 const feeAccessTag = k => /(^|:)(fee|charge)(:|$)/.test(k) || /^access(:|$)/.test(k);
 const osmTag = k => k === 'tourism' || feeAccessTag(k) || amenityTag(k) || rigTag(k);
-const ownedOsmField = k => osmTag(k) || ['osm_id','osm_type','fee_status','cost','fee_text','fee_source','fee_source_record_id','fee_checked','fee_evidence','fee_evidence_records','fee_conflict'].includes(k);
+// end_date says when one element stops existing. An absorbed element's date never ends the retained record.
+const ownedOsmField = k => osmTag(k) || ['end_date','osm_id','osm_type','fee_status','cost','fee_text','fee_source','fee_source_record_id','fee_checked','fee_evidence','fee_evidence_records','fee_conflict'].includes(k);
 
 // Retain observations on their source element. A proximity match grants no
 // ownership of a member's tags, including when the retained record is RIDB.
