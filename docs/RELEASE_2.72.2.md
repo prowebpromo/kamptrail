@@ -27,4 +27,14 @@ Based on 2.72.1 (`fix/entity-facts`). Cache kt-v148. No listing id, routing, sav
 
 ## Verification
 
-Run npm test and the release build. After publication check release.json, rest-areas/california.html, rest-areas/kansas.html and hikes/. Live results belong here after deployment.
+Run npm test and the release build. After publication check release.json, rest-areas/california.html, rest-areas/kansas.html and hikes/.
+
+Live on 2026-12-29: release.json showed 6eb23d79, version 2.72.2, cache kt-v148. The text of 20 live pages matched the release build, including the California, Kansas, Texas, Michigan and Iowa rest-area pages, `hikes/` and the North Dakota dump-station page.
+
+## Page text after 2.72.2
+
+No app, cache or data change, so the version stays 2.72.2.
+
+- Rest areas: Indiana, Michigan and Nevada say what their location lists leave out. Michigan cites rulemaking record 2025-30 TP.
+- Dump stations and water: unnamed pins at one place share a table row, and each pin keeps its own map link. An unnamed row names the closest campground in KampTrail's index within 250 meters, with the distance. The page says that is a landmark and not an operator.
+- Hikes: the Grotto and Riverside Walk guides point to their shuttle dates instead of saying the schedule is UNKNOWN.

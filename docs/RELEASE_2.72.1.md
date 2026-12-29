@@ -13,3 +13,5 @@ Based on 27354006 (2.72.0). Cache kt-v147. No data, routing, saved-ID or policy 
 ## Verification
 
 Run npm test and the release build. After publication check release.json and the how-to.html JSON-LD. Live results belong here after deployment.
+
+Live on 2026-12-29: release.json showed 33004be0, version 2.72.1, cache kt-v147. The About, Terms, Privacy and Safety pages name Adirondack Manufacturing Corporation.

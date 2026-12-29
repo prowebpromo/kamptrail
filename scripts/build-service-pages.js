@@ -42,21 +42,61 @@ const notVerified = kind => NOT_VERIFIED[kind === KINDS.water ? 'water' : 'dump'
 // OpenStreetMap often holds several pins for one campground or plaza. Count pins that sit within 100 meters
 // of each other as one place, for the page totals only. No pin is merged, moved or removed.
 const PLACE_METERS = 100;
-function countPlaces(items) {
-  const parent = items.map((_, i) => i), rad = Math.PI / 180;
+const rad = Math.PI / 180;
+function meters(a, b) {
+  const h = Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lng - a.lng) * rad / 2) ** 2;
+  return 2 * 6371008.8 * Math.asin(Math.sqrt(h));
+}
+// One place key per item. Items share a key when a chain of pins 100 meters apart or less joins them.
+function placeKeys(items) {
+  const parent = items.map((_, i) => i);
   const find = i => { while (parent[i] !== i) i = parent[i] = parent[parent[i]]; return i; };
   for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
     const a = items[i], b = items[j];
     if (Math.abs(a.lat - b.lat) > 0.002) continue;
-    const h = Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lng - a.lng) * rad / 2) ** 2;
-    if (2 * 6371008.8 * Math.asin(Math.sqrt(h)) <= PLACE_METERS) parent[find(i)] = find(j);
+    if (meters(a, b) <= PLACE_METERS) parent[find(i)] = find(j);
   }
-  return new Set(items.map((_, i) => find(i))).size;
+  return items.map((_, i) => find(i));
+}
+const countPlaces = items => new Set(placeKeys(items)).size;
+
+// An unnamed pin gets the closest named campground in KampTrail's own index, with the distance. It is a
+// landmark, not an owner: the row never says the campground runs the station or lets visitors use it.
+const LANDMARK_METERS = 250;
+let landmarkGrid = null;
+function landmark(s) {
+  if (!landmarkGrid) {
+    landmarkGrid = new Map();
+    for (const c of readJson('data/campsites/search-index.json').sites) {
+      if (c.m?.t !== 'established' || !c.name || /^(?:unnamed|(?:camp)?sites? #?\d+|campground|campsite|rv park)\b\s*$/i.test(c.name)) continue;
+      const key = `${Math.floor(c.lat * 100)},${Math.floor(c.lng * 100)}`;
+      if (!landmarkGrid.has(key)) landmarkGrid.set(key, []);
+      landmarkGrid.get(key).push(c);
+    }
+  }
+  let best = null;
+  const y = Math.floor(s.lat * 100), x = Math.floor(s.lng * 100);
+  for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const c of landmarkGrid.get(`${y + i},${x + j}`) || []) {
+    const d = meters(s, c);
+    if (d <= LANDMARK_METERS && (!best || d < best.d || d === best.d && c.id < best.c.id)) best = {c, d};
+  }
+  return best && {name: best.c.name, feet: Math.max(50, Math.round(best.d * 3.28084 / 50) * 50)};
+}
+const isPlain = s => !s.name && !s.review && !s.beside && !restrictions(s) && Boolean(s.id);
+// Plain unnamed pins at one place share a row. Every pin keeps its own map link.
+function tableRows(items) {
+  const keys = placeKeys(items), groups = new Map(), rows = [];
+  items.forEach((s, i) => {
+    if (!isPlain(s)) { rows.push([s]); return; }
+    const own = groups.get(keys[i]);
+    if (own) own.push(s); else { const row = [s]; groups.set(keys[i], row); rows.push(row); }
+  });
+  return rows;
 }
 function pinNote(kind, n, places, unnamed) {
   const notes = [];
-  if (places < n) notes.push(`These ${fmt(n)} map pins mark about ${fmt(places)} separate places. Pins within 100 meters of each other count as one place here, because OpenStreetMap often has several pins at one campground or plaza.`);
-  if (unnamed) notes.push(`${fmt(unnamed)} of the ${fmt(n)} pins ${unnamed === 1 ? 'has' : 'have'} no name in the source.`);
+  if (places < n) notes.push(`These ${fmt(n)} map pins mark about ${fmt(places)} separate places. Pins within 100 meters of each other count as one place here, because OpenStreetMap often has several pins at one campground or plaza. Unnamed pins at one place share a row, and each keeps its own map link.`);
+  if (unnamed) notes.push(`${fmt(unnamed)} of the ${fmt(n)} pins ${unnamed === 1 ? 'has' : 'have'} no name in the source. Where a campground in KampTrail’s data is within ${fmt(Math.round(LANDMARK_METERS * 3.28084 / 10) * 10)} feet, the row names it as a landmark. That does not mean the campground runs the ${kind.singular} or lets visitors use it.`);
   return notes.length ? `<p>${notes.join(' ')}</p>\n` : '';
 }
 
@@ -112,11 +152,14 @@ function evidence(review) {
 
 function table(kind, items, caption) {
   const reviewed = kind === KINDS.dump;
-  const body = items.map(s => {
-    const name = s.name || s.review?.name ? esc(s.name || s.review.name) : kind.unnamed;
-    const facility = s.id ? '&amp;facility=' + encodeURIComponent(kind.code + ':' + s.id) : '';
-    const link = `/#spot=${s.lat.toFixed(5)},${s.lng.toFixed(5)}${facility}`;
-    return `<tr><th scope="row">${name}${restrictions(s)}</th><td>${esc(cityText(s.near))}</td><td>${s.lat.toFixed(4)}, ${s.lng.toFixed(4)}</td>${reviewed ? `<td>${esc(reviewText(s.review, s.beside))}</td>` : ''}<td><a href="${link}">Open on map</a>${evidence(s.review)}</td></tr>`;
+  const linkOf = s => `/#spot=${s.lat.toFixed(5)},${s.lng.toFixed(5)}${s.id ? '&amp;facility=' + encodeURIComponent(kind.code + ':' + s.id) : ''}`;
+  const body = tableRows(items).map(group => {
+    const s = group[0], label = s.name || s.review?.name;
+    const by = label ? null : group.map(landmark).filter(Boolean).sort((a, b) => a.feet - b.feet || a.name.localeCompare(b.name, 'en'))[0];
+    const name = (label ? esc(label) : kind.unnamed) + (group.length > 1 ? `, ${fmt(group.length)} pins` : '') + (by ? `<br><small>About ${fmt(by.feet)} ft from ${esc(by.name)}</small>` : '');
+    const link = linkOf(s);
+    const more = group.length > 1 ? `<br><small>Same place: ${group.slice(1).map((o, i) => `<a href="${linkOf(o)}">pin ${i + 2}</a>`).join(' · ')}</small>` : '';
+    return `<tr><th scope="row">${name}${restrictions(s)}</th><td>${esc(cityText(s.near))}</td><td>${s.lat.toFixed(4)}, ${s.lng.toFixed(4)}</td>${reviewed ? `<td>${esc(reviewText(s.review, s.beside))}</td>` : ''}<td><a href="${link}">Open on map</a>${more}${evidence(s.review)}</td></tr>`;
   }).join('\n');
   return `<div class="kt-table-wrap"><table class="kt-listings"><caption>${esc(caption)}</caption>
 <thead><tr><th scope="col">Name</th><th scope="col">Nearest city of 5,000+</th><th scope="col">Coordinates</th>${reviewed ? '<th scope="col">Review</th>' : ''}<th scope="col">${reviewed ? 'Map and evidence' : 'Map'}</th></tr></thead>
@@ -335,4 +378,4 @@ if (require.main === module) {
   console.log(`skipped under ${MIN_ITEMS}: dump [${result.skipped.dump.join(' ')}], water [${result.skipped.water.join(' ')}]`);
   console.log(`data date: ${result.dataDate}`);
 }
-module.exports = {build, sitemapUrls, KINDS, MIN_ITEMS, countPlaces};
+module.exports = {build, sitemapUrls, KINDS, MIN_ITEMS, countPlaces, tableRows, landmark, LANDMARK_METERS};
