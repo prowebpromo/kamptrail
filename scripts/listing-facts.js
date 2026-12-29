@@ -38,11 +38,23 @@ function manager(record) {
 // An end date in the source marks something that stops existing on that day, such as an event camp.
 const isTemporary = record => Boolean(record && record.end_date);
 const DAY_USE = /^(?:full day|day[ -]use(?: only)?)\.?$/i;
+// Row notes stay short. The state page explains once what they mean for a vehicle.
+// A shelter, tent site or cabin whose own description puts it on a trail, or a site the source tags as backcountry.
+const ON_FOOT = /\b(?:hike[- ]?in|walk[- ]?in|[Tt]rail(?:head)?|\(AT\)|backpack(?:ing|ers?)?)\b/;
+const SHELTER = /\b(?:shelters?|tent ?sites?|lean-?tos?)\b/i;
+function footAccess(record) {
+  if (record.backcountry === 'yes') return 'Backcountry';
+  if (/\b(?:shelters?|tent ?sites?|lean-?tos?|cabin|campsites?)\b/i.test(record.name || '') && ON_FOOT.test(record.description || '')) return 'Hike-in';
+  return '';
+}
 function facts(record) {
-  if (!record) return {manager: null, notes: [], rv: null, dayUse: false, permit: false};
+  if (!record) return {manager: null, notes: [], rv: null, dayUse: false, permit: false, onFoot: false};
   const notes = [], limit = String(record.stay_limit || record.maxstay || '').replace(/\s+/g, ' ').trim(), dayUse = DAY_USE.test(limit);
   if (dayUse) notes.push('The source lists this as day use. Overnight camping not confirmed.');
   else if (limit && limit.length <= 90 && /[a-z]/i.test(limit)) notes.push('Stay limit: ' + limit.replace(/^(?:stay limit(?: is|:)?|camping is limited to) /i, '').replace(/[.]+$/, ''));
+  const foot = dayUse ? '' : footAccess(record);
+  if (foot) notes.push(foot);
+  else if (!dayUse && SHELTER.test(record.name || '')) notes.push('Vehicle access not confirmed');
   const rvValue = String(record.caravans || record.motorhome || '').toLowerCase();
   const rv = rvValue === 'no' ? 'no' : /^(?:yes|designated)$/.test(rvValue) ? 'yes' : null;
   if (rv) notes.push(rv === 'yes' ? 'RVs: yes' : 'RVs: no');
@@ -51,6 +63,6 @@ function facts(record) {
   if (record.access === 'customers') notes.push('Customers only');
   const season = String(record.season || '').replace(/\s+/g, ' ').trim();
   if (/ to |year[ -]?round|-/i.test(season) && season.length <= 45) notes.push('Season: ' + season.replace(/[.]+$/, ''));
-  return {manager: manager(record), notes, rv, dayUse, permit, limit: limit && !dayUse ? limit : ''};
+  return {manager: manager(record), notes, rv, dayUse, permit, onFoot: Boolean(foot), limit: limit && !dayUse ? limit : ''};
 }
 module.exports = {loadRecords, manager, facts, isTemporary};

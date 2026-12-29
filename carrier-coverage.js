@@ -1,7 +1,7 @@
 /* FCC provider-reported mobile coverage. Each selected carrier uses its published tiles only. */
 (function (global) {
   'use strict';
-  const VERSION = '2.72.3';
+  const VERSION = '2.72.4';
   const ROOT = 'data/fcc-coverage/';
   const CARRIERS = {verizon: 'Verizon', att: 'AT&T', 't-mobile': 'T-Mobile'};
   const t = (key, params) => global.KampTrailI18n?.t(key, params) ??
@@ -162,9 +162,11 @@
     const readout = doc.getElementById('fcc-coverage-readout');
     if (!panel || !readout) return;
     const select = doc.createElement('select'), label = doc.createElement('label');
+    select.name = 'coverage-provider';
     label.className = 'kt-coverage-picker';
     label.append(t('FCC mobile coverage'), select);
     const areas = doc.createElement('select'), areaLabel = doc.createElement('label');
+    areas.name = 'coverage-area';
     areaLabel.className = 'kt-coverage-area';
     areaLabel.append(t('Published coverage area'), areas);
     areas.addEventListener('change', () => {

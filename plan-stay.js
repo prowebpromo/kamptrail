@@ -5,7 +5,7 @@
    to another device as a link that holds only choices and measurements, never names, places visited or tokens. */
 (function (global) {
   'use strict';
-  const VERSION = '2.72.3', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
+  const VERSION = '2.72.4', KEY = 'kt_stay_v1', MAX_HIKES = 5, SHARE_PREFIX = 'stay=';
   const doc = global.document;
   // Resolves once every script in the page has run (DOMContentLoaded), or at once if the page has fully loaded.
   const domReady = doc ? new Promise(r => { if (doc.readyState === 'complete') return r(); doc.addEventListener('DOMContentLoaded', r, {once: true}); global.addEventListener?.('load', r, {once: true}); }) : Promise.resolve();
@@ -197,18 +197,18 @@
       <p class="kt-stay-note" id="kt-stay-origin" role="status" aria-live="polite"></p>
       <p class="kt-stay-warn" id="kt-stay-linknote" role="status" hidden>${esc(t('This plan link is damaged or incomplete, so it was not opened. Ask for the link again, or plan here.'))}</p>
       <section class="kt-stay-step"><h3>1. ${esc(t('Camping rig'))}</h3>
-        <div class="kt-stay-row"><label>${esc(t('Type'))} <select id="kt-stay-rig-type">${RIG_TYPES.map(k => `<option value="${k}">${esc(t(RIG_LABEL[k]))}</option>`).join('')}</select></label>
-        <label>${esc(t('Length (ft)'))} <input id="kt-stay-rig-length" type="number" inputmode="decimal" min="1" max="80" step="any"></label></div>
+        <div class="kt-stay-row"><label>${esc(t('Type'))} <select id="kt-stay-rig-type" name="kt-stay-rig-type">${RIG_TYPES.map(k => `<option value="${k}">${esc(t(RIG_LABEL[k]))}</option>`).join('')}</select></label>
+        <label>${esc(t('Length (ft)'))} <input id="kt-stay-rig-length" name="kt-stay-rig-length" type="number" inputmode="decimal" min="1" max="80" step="any"></label></div>
         <fieldset class="kt-stay-row" aria-describedby="kt-stay-hookup-hint"><legend>${esc(t('Hookups you need'))}</legend>${HOOKUPS.map(h => `<label class="kt-inline"><input type="checkbox" name="kt-stay-hookup" value="${h}"> ${esc(t(h[0].toUpperCase() + h.slice(1)))}</label>`).join('')}</fieldset>
         <p class="kt-fine" id="kt-stay-hookup-hint">${esc(t('Leave all boxes unchecked if you do not need hookups.'))}</p>
         <button type="button" class="kt-linkbtn" data-act="from-profile">${esc(t('Use My rig'))}</button></section>
       <section class="kt-stay-step"><h3>2. ${esc(t('Day vehicle for trailheads'))}</h3>
-        <div class="kt-stay-row"><label>${esc(t('Vehicle'))} <select id="kt-stay-day-kind">${Object.keys(DAY_LABEL).map(k => `<option value="${k}">${esc(t(DAY_LABEL[k]))}</option>`).join('')}</select></label>
-        <label>${esc(t('Length (ft)'))} <input id="kt-stay-day-length" type="number" inputmode="decimal" min="1" max="80" step="any" placeholder="${esc(t('Unknown'))}"></label></div>
-        <label class="kt-inline"><input type="checkbox" id="kt-stay-day-towing"> ${esc(t('I will tow the rig to trailheads'))}</label>
+        <div class="kt-stay-row"><label>${esc(t('Vehicle'))} <select id="kt-stay-day-kind" name="kt-stay-day-kind">${Object.keys(DAY_LABEL).map(k => `<option value="${k}">${esc(t(DAY_LABEL[k]))}</option>`).join('')}</select></label>
+        <label>${esc(t('Length (ft)'))} <input id="kt-stay-day-length" name="kt-stay-day-length" type="number" inputmode="decimal" min="1" max="80" step="any" placeholder="${esc(t('Unknown'))}"></label></div>
+        <label class="kt-inline"><input type="checkbox" id="kt-stay-day-towing" name="kt-stay-day-towing"> ${esc(t('I will tow the rig to trailheads'))}</label>
         <p class="kt-fine">${esc(t('Kept apart from your camping rig. Changing it keeps your campgrounds and hikes.'))}</p></section>
-      <section class="kt-stay-step"><h3>3. ${esc(t('Area'))}</h3><select id="kt-stay-region"></select>
-        <div class="kt-stay-row"><label>${esc(t('Trip date'))}<input type="date" required id="kt-stay-trip-date" aria-describedby="kt-stay-date-hint"></label>
+      <section class="kt-stay-step"><h3>3. ${esc(t('Area'))}</h3><select id="kt-stay-region" name="kt-stay-region"></select>
+        <div class="kt-stay-row"><label>${esc(t('Trip date'))}<input type="date" required id="kt-stay-trip-date" name="kt-stay-trip-date" aria-describedby="kt-stay-date-hint"></label>
         <button type="button" class="btn" data-act="today">${esc(t('Today'))}</button></div>
         <p class="kt-fine" id="kt-stay-date-hint"></p></section>
       <section class="kt-stay-step"><h3>4. ${esc(t('Base and backup campground'))}</h3><div id="kt-stay-camps" aria-live="polite"></div></section>
@@ -220,7 +220,7 @@
 <button type="button" class="btn" data-act="print">${esc(t('Print field sheet'))}</button><button type="button" class="btn" data-act="save">${esc(t('Save plan'))}</button><button type="button" class="btn" data-act="copy">${esc(t('Copy link'))}</button><button type="button" class="btn" data-act="share"${global.navigator?.share ? '' : ' hidden'}>${esc(t('Share…'))}</button></div>
       <p class="kt-stay-small" id="kt-stay-status" role="status" aria-live="polite"></p>
       <p class="kt-stay-small">${esc(t('Links include campgrounds, hikes, vehicle details and any selected trip date. No name, location history or account.'))}</p>
-      <label class="kt-stay-copybox" hidden>${esc(t('Copy this link:'))} <input type="text" id="kt-stay-link" readonly></label>`;
+      <label class="kt-stay-copybox" hidden>${esc(t('Copy this link:'))} <input type="text" id="kt-stay-link" name="kt-stay-link" readonly></label>`;
     doc.body.append(dialog);
     global.addEventListener('beforeprint', prepareSheet);
     global.addEventListener('afterprint', clearSheet);
@@ -397,7 +397,7 @@
   }
   function renderHikes() {
     const box = $('#kt-stay-hikes'), list = hikeList();
-    box.innerHTML = list.length ? list.map(h => `<label class="kt-stay-hike"><input type="checkbox" value="${esc(h.id)}"${plan.hikes.includes(h.id) ? ' checked' : ''}> <span><strong>${esc(h.name)}</strong> · ${esc(h.distance.text)}</span></label>`).join('')
+    box.innerHTML = list.length ? list.map(h => `<label class="kt-stay-hike"><input type="checkbox" name="kt-stay-hike" value="${esc(h.id)}"${plan.hikes.includes(h.id) ? ' checked' : ''}> <span><strong>${esc(h.name)}</strong> · ${esc(h.distance.text)}</span></label>`).join('')
       + `<p class="kt-fine">${esc(t(list.length === 1 ? '{n} reviewed hike in this area.' : '{n} reviewed hikes in this area.', {n: list.length}))}</p>` : `<p>${esc(t('No reviewed hikes in this area yet.'))}</p>`;
     box.querySelectorAll('input').forEach(n => { n.onchange = () => {
       const on = [...box.querySelectorAll('input:checked')].map(x => x.value);

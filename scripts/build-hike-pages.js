@@ -1,7 +1,7 @@
 'use strict';
 // The release gate rebuilds reviewed hikes. One guide covers the five Tahoe trails. Each key is the trail's section
 // anchor, and the retired single-trail address redirects to it (hosting.htaccess).
-const {helpers: {SITE, esc, head, foot, readJson}} = require('./build-state-pages.js');
+const {modifiedOf, helpers: {SITE, esc, head, foot, readJson}} = require('./build-state-pages.js');
 const {build: compile} = require('./build-hikes.js');
 const {encode, citation} = require('../plan-stay.js');
 const region = 'south-lake-tahoe';
@@ -82,7 +82,7 @@ ${plan([id], 'Open ' + hike.name + ' in Plan a stay')}
   }
   const guideName = area + ' hikes: parking and RV access', guideDescription = 'Trailhead parking, vehicle length limits, fees and permits for ' +
     overview.slice(0, -1).map(o => o.name).join(', ') + ' and ' + overview.at(-1).name + '.';
-  files.set('hikes/south-lake-tahoe.html', intro({title: guideName + ' | KampTrail', description: guideDescription, canonical: guide,
+  files.set('hikes/south-lake-tahoe.html', intro({title: guideName + ' | KampTrail', description: guideDescription, canonical: guide, image: SITE + '/media/south-lake-tahoe-parking.png',
     jsonld: {'@context':'https://schema.org','@graph':[...graph,
       {'@type':'FAQPage',url:guide,lastReviewed:allDates.sort()[0],dateModified:allModified.sort().at(-1),mainEntity:questions.map(([name,text]) =>
         ({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]}}) +
@@ -106,8 +106,9 @@ ${sections.join('\n')}` + foot);
   ];
   const title = 'Hikes for RV campers: Tahoe, Zion, Moab, Gunnison | KampTrail', heading = 'Hikes for RV campers',
     description = 'Trail distances, trailhead parking and RV limits for hikes near South Lake Tahoe, Zion, Moab and Gunnison. Compare them before choosing a base camp.';
+  const hubModified = [...allModified, ...['zion', 'moab', 'gunnison'].map(key => modifiedOf(require('./build-' + key + '-pages.js').build().files.get('hikes/' + key + '.html')))].map(d => String(d).slice(0, 10)).sort().at(-1);
   files.set('hikes/index.html', intro({title, description, canonical:urls[0],
-    jsonld:{'@context':'https://schema.org','@type':'CollectionPage',name:title,description,url:urls[0]}}) +
+    jsonld:{'@context':'https://schema.org','@type':'CollectionPage',name:title,description,url:urls[0],dateModified:hubModified}}) +
     `<h1>${esc(heading)}</h1><p>${esc(description)}</p>
 <h2 id="regions">Choose a region</h2>
 <ul>${regions.map(([href, name, text]) => `<li><a href="${href}">${esc(name)} hikes for RV campers</a>. ${esc(text)}</li>`).join('')}</ul>

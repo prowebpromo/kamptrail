@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  const VERSION = '2.72.3';
+  const VERSION = '2.72.4';
   const categories = Object.freeze({
     dump: {label: t("Dump station"), letter: 'D', color: '#6b3fa0'},
     water: {label: t("Water fill"), letter: 'W', color: '#1f6fb2'},
@@ -12,6 +12,7 @@
     groceries: {label: t('Groceries'), letter: 'G', color: '#34733e'},
     fuel: {label: t('Fuel'), letter: 'F', color: '#a13b43'}
   });
+  const STOCK_TANK = /^J?TUB\b/i; // OpenStreetMap names Arizona stock and wildlife tanks “Tub 66” or “JTUB 078”.
   const KEYS = Object.keys(categories), TAGS = new Set('amenity tourism sanitary_dump_station waterway drinking_water fuel fuel:lpg shop laundry self_service access access:conditional fee charge opening_hours operator brand website phone wheelchair shower'.split(' '));
   const STATES=new Set('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
   const ITEM_KEYS=new Set('id osm_type osm_id osm_version edited_at coordinates name categories tags states source_region retrieved_at'.split(' '));
@@ -142,6 +143,7 @@
     if(tags.self_service)parts.push(t("Self service: {0}", {"0":(tags.self_service)}));
     if(item.categories.includes('water'))parts.push(t("Drinking water: {0}", {"0":(tags.drinking_water==='yes'?t("tagged yes"):tags.drinking_water==='no'?t("tagged no (non-potable)"):tags.drinking_water||t("not stated"))}));
     if(item.categories.includes('water'))parts.push(t("Water quality and access are unverified. Check with the operator before drinking or cooking."));
+    if(item.categories.includes('water')&&STOCK_TANK.test(item.name||tags.name||''))parts.push(t("The name suggests a stock or wildlife tank. RV use not confirmed."));
     if(item.categories.includes('lpg'))parts.push(t("Cylinder refill not verified"));
     if(tags.opening_hours)parts.push(t("Hours reported: {0} (not live status)", {"0":(tags.opening_hours)}));
     if(tags.operator)parts.push(`Operator: ${tags.operator}`);
@@ -230,7 +232,7 @@
     function loadRoute(points,miles,options={}){check(Array.isArray(points)&&points.length>0&&points.length<=150000&&points.every(coord)&&Number.isFinite(miles)&&miles>=0&&miles<=100,'route');const index=routeIndex(points,miles);return load(s=>index.select(s),p=>index.accept(p),{maxShards:128,maxBytes:12*1024*1024,...options});}
     return {version:VERSION,categories,categoryDefinitions:categories,getCategories,setCategories,matches,feature,describe,describeSource,dumpClosed,dumpRank,reviewStatus,reviewElement,distance,distanceToRoute,radiusBounds,loadBounds,loadRoute,retry:()=>{current=null;reviews=null;},getStatus:()=>lastStatus,clearMemory:()=>{memory.clear();memoryBytes=0;current=null;reviews=null;},_cacheSettled:()=>cacheWrites};
   }
-  const exported={version:VERSION,categories,createClient,validateManifest,validateItem,validateShard,validateReviews,REVIEW_LIMIT,BESIDE_METERS,attachReview,dumpClosed,dumpRank,besideText,reviewStatus,reviewDetail,reviewElement,matches,feature,describe,describeSource,distance,distanceToRoute,radiusBounds,normalizeBounds,intersects};
+  const exported={STOCK_TANK,version:VERSION,categories,createClient,validateManifest,validateItem,validateShard,validateReviews,REVIEW_LIMIT,BESIDE_METERS,attachReview,dumpClosed,dumpRank,besideText,reviewStatus,reviewDetail,reviewElement,matches,feature,describe,describeSource,distance,distanceToRoute,radiusBounds,normalizeBounds,intersects};
   if(typeof module==='object'&&module.exports)module.exports=exported;
   if(root?.document)root.KampTrailServices=createClient(root);
 })(typeof window==='object'?window:globalThis);

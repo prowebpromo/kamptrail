@@ -8,7 +8,7 @@
   const reasons = new Set(['source_absent_latest_feed', 'historical_identity_pending_reconciliation', 'no_longer_in_current_catalogue']);
   // Why a listing left, in more detail than its reason. Optional, so a page from an older release still reads the file.
   const notes = new Set(['outside_50_states']);
-  // source_end_date (2.72.3): the end date in the listing's own source record. Optional. Older pages ignore it.
+  // source_end_date (2.72.4): the end date in the listing's own source record. Optional. Older pages ignore it.
   function validateHistory(data) {
     if (!data || data.version !== 1 || !Array.isArray(data.listings) || data.listings.length > 200000) throw Error('Invalid listing history');
     const claimed = new Set();
@@ -77,7 +77,7 @@
     return data;
   }
   function serializeHistory(data) { return JSON.stringify(validateHistory(data)) + '\n'; }
-  const api = {version:'2.72.3', validateHistory, historyMap, reservedIds, filterActiveFeature, historicalFeature, validateReplacements, serializeHistory};
+  const api = {version:'2.72.4', validateHistory, historyMap, reservedIds, filterActiveFeature, historicalFeature, validateReplacements, serializeHistory};
   global.KampTrailListingHistory = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

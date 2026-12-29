@@ -1,12 +1,13 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.72.3', messages:{
+  global.KampTrailI18nFr = {version:'2.72.4', messages:{
   "Statewide overnight rules not reviewed. Check posted signs and the operator’s guidance.": "Règles de stationnement de nuit de l’État non vérifiées. Consultez les panneaux et le gestionnaire.",
   "Facility page checked {date}: overnight parking {parking}; sleeping in a vehicle {sleeping}; camping {camping}.": "Page du site vérifiée le {date}. Stationnement de nuit : {parking}, dormir dans un véhicule : {sleeping}, camping : {camping}.",
   "Loading facility details\u2026": "Chargement des détails du site…",
   "No confirmed dump access. Check with the operator.": "Accès à la vidange non confirmé. Consultez le gestionnaire.",
   "Facility details unavailable. Check the source before traveling.": "Détails du site indisponibles. Consultez la source avant de partir.",
+  "The name suggests a stock or wildlife tank. RV use not confirmed.": "Le nom évoque un réservoir pour le bétail ou la faune sauvage. Usage en camping-car non confirmé.",
   "Water quality and access are unverified. Check with the operator before drinking or cooking.": "Qualité de l’eau et accès non vérifiés. Consultez le gestionnaire avant de boire ou de cuisiner.",
   "More detail at each stop": "Plus de détails à chaque arrêt",
   "Open a water point, dump station or rest area from a state list to see its source details on the map. Check access before you go.": "Ouvrez un point d’eau, une station de vidange ou une aire de repos depuis la liste par État pour voir les sources sur la carte. Vérifiez l’accès avant de partir.",
