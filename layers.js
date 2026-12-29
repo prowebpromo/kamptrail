@@ -31,7 +31,7 @@
       el.setAttribute('role', 'note');
       el.innerHTML = `<strong>${t("Public land")}</strong><span><i style="background:#fee679"></i>BLM</span><span><i style="background:#ccebc5"></i>${t("Forest Service")}</span><span><i style="background:#cabddc"></i>${t("National Park")}</span><small>${t("Tap the map to check who manages a spot.")}</small>`;
       const label=document.createElement('label');label.textContent=t("Public land opacity");
-      const slider=document.createElement('input');slider.type='range';slider.min='10';slider.max='100';slider.step='5';slider.value=String(Math.round((st.overlays['Public land (BLM, USFS, NPS)']?.options.opacity||0.55)*100));
+      const slider=document.createElement('input');slider.type='range';slider.name='land-opacity';slider.min='10';slider.max='100';slider.step='5';slider.value=String(Math.round((st.overlays['Public land (BLM, USFS, NPS)']?.options.opacity||0.55)*100));
       slider.oninput=()=>{const opacity=Number(slider.value)/100;st.overlays['Public land (BLM, USFS, NPS)']?.setOpacity(opacity);const prefs=readPrefs();prefs.landOpacity=opacity;writePrefs(prefs);};label.append(slider);el.append(label);
       L.DomEvent.disableClickPropagation(el);
       closableLegend(el,'land',t("Public land key"));
@@ -87,9 +87,9 @@
       };
       if (style) {
         node.rel = 'stylesheet';
-        node.href = file + '?v=' + encodeURIComponent('2.72.3');
+        node.href = file + '?v=' + encodeURIComponent('2.72.4');
       } else {
-        node.src = file + '?v=' + encodeURIComponent('2.72.3');
+        node.src = file + '?v=' + encodeURIComponent('2.72.4');
       }
       document.head.appendChild(node);
     });
@@ -151,12 +151,12 @@
       const box=L.DomUtil.create('div','kt-services-control');box.hidden=true;st.serviceControls=box;
       const fields=document.createElement('fieldset'),legend=document.createElement('legend');legend.textContent=t("Service categories");fields.append(legend);
       for(const [key,meta] of Object.entries(KampTrailServices.categories)){
-        const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=key;input.checked=KampTrailServices.getCategories().includes(key);
+        const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.name='service-category';input.value=key;input.checked=KampTrailServices.getCategories().includes(key);
         input.onchange=()=>KampTrailServices.setCategories([...fields.querySelectorAll('input:checked')].map(n=>n.value));label.append(input,meta.label);fields.append(label);
       }
       const actions=document.createElement('div');actions.className='kt-services-actions';
       for(const [label,values] of [[t("All"),Object.keys(KampTrailServices.categories)],[t("Clear"),[]]]){const button=document.createElement('button');button.type='button';button.textContent=label;button.setAttribute('aria-label',t('{label} service categories',{label}));button.onclick=()=>KampTrailServices.setCategories(values);actions.append(button);}
-      const restricted=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.onchange=()=>{st.includeRestricted=check.checked;loadServices();};restricted.append(check,t("Include no/private access (restricted)"));
+      const restricted=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.name='include-restricted';check.onchange=()=>{st.includeRestricted=check.checked;loadServices();};restricted.append(check,t("Include no/private access (restricted)"));
       const status=document.createElement('p');status.className='kt-services-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');st.serviceStatus=status;
       const retry=document.createElement('button');retry.type='button';retry.textContent=t("Retry service areas");retry.onclick=()=>loadServices(true);
       const attribution=document.createElement('p');attribution.className='kt-fine';attribution.textContent=t("Service locations derived from OpenStreetMap contributors (ODbL).");
@@ -368,5 +368,5 @@
       st.overnight = null;
     }
   }
-  window.KampTrailLayers = {closableLegend, getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.72.3', init, openSpot, openFacility, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
+  window.KampTrailLayers = {closableLegend, getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.72.4', init, openSpot, openFacility, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
 })();
