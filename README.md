@@ -1,6 +1,6 @@
 # KampTrail
 
-KampTrail is a free public-beta campsite map and trip planner at https://kamptrail.com/. Chuck Price created it. Adirondack Mfg Corp owns and operates it. No account is required for the core camping tools or moderated contributions.
+KampTrail is a free public-beta campsite map and trip planner at https://kamptrail.com/. Chuck Price created it. Adirondack Manufacturing Corporation owns and operates it. No account is required for the core camping tools or moderated contributions.
 
 Service discovery shares category and access rules across the map, nearby results and route corridor. Dump, water-fill, LPG, shower, laundry, grocery and fuel data come from dated OpenStreetMap extracts for all 50 states; coverage within a state can be incomplete. Source dates and partial/offline coverage remain explicit. Overnight permission and RV access are separate, unverified facts.
 

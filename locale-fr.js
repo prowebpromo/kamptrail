@@ -514,7 +514,7 @@
   "Safety Disclaimer":"Avertissement de sécurité",
   "Privacy Policy":"Politique de confidentialité",
   "About & Privacy":"À propos et confidentialité",
-  "Owned and operated by Adirondack Mfg Corp":"Propriété et exploitation : Adirondack Mfg Corp",
+  "Owned and operated by Adirondack Manufacturing Corporation":"Propriété et exploitation : Adirondack Manufacturing Corporation",
   "I have read and agree to the Terms of Use and acknowledge the Safety Disclaimer.":"J’ai lu et j’accepte les Conditions d’utilisation et je reconnais l’Avertissement de sécurité.",
   "Continue":"Continuer",
   "Your acknowledgement could not be saved on this device. It applies only to this session.":"Votre acceptation n’a pas pu être enregistrée sur cet appareil. Elle ne s’applique qu’à cette session.",
