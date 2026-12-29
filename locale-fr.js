@@ -2,6 +2,8 @@
 (function (global) {
   'use strict';
   global.KampTrailI18nFr = {version:'2.72.0', messages:{
+  "Statewide overnight rules not reviewed. Check posted signs and the operator’s guidance.": "Règles de stationnement de nuit de l’État non vérifiées. Consultez les panneaux et le gestionnaire.",
+  "Facility page checked {date}: overnight parking {parking}; sleeping in a vehicle {sleeping}; camping {camping}.": "Page du site vérifiée le {date}. Stationnement de nuit : {parking}, dormir dans un véhicule : {sleeping}, camping : {camping}.",
   "Loading facility details\u2026": "Chargement des détails du site…",
   "No confirmed dump access. Check with the operator.": "Accès à la vidange non confirmé. Consultez le gestionnaire.",
   "Facility details unavailable. Check the source before traveling.": "Détails du site indisponibles. Consultez la source avant de partir.",

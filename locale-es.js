@@ -1,5 +1,7 @@
 /* Optional Spanish UI catalogue. */
 (function(global){'use strict';global.KampTrailI18nEs={version:'2.72.0',messages:{
+  "Statewide overnight rules not reviewed. Check posted signs and the operator’s guidance.": "No se revisaron las normas estatales para pasar la noche. Consulta las señales y al operador.",
+  "Facility page checked {date}: overnight parking {parking}; sleeping in a vehicle {sleeping}; camping {camping}.": "Página de la instalación revisada el {date}. Estacionamiento nocturno: {parking}, dormir en un vehículo: {sleeping}, acampar: {camping}.",
   "Loading facility details\u2026": "Cargando datos del lugar…",
   "No confirmed dump access. Check with the operator.": "Acceso al vaciado sin confirmar. Consulta al operador.",
   "Facility details unavailable. Check the source before traveling.": "Datos del lugar no disponibles. Consulta la fuente antes de viajar.",

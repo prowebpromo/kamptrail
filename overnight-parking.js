@@ -47,11 +47,12 @@
   function restRow({r, d}) {
     const rest = root.KampTrailRestAreas;
     const policy = rest.policyFor(r, d);
-    const verified = policy.sources.length > 0 && policy.rules.overnight_parking !== 'unknown';
+    const evidence = policy.locationOnly ? policy.sources.slice(policy.sources.length - policy.facility_sources) : policy.sources;
+    const verified = evidence.length > 0 && policy.rules.overnight_parking !== 'unknown';
     const interstates = interstateRoutes(r.location + ' ' + r.name);
     return {id: r.id, type: 'rest', states: [r.state], name: r.name, coordinates: r.coordinates,
-      status: verified ? 'official-policy' : 'unverified', checked: (policy.sources[0]?.retrieved_at || d.source.retrieved_at).slice(0, 10),
-      source: r.source_url, policySources: policy.sources, policy: rest.describe(r, d), interstates,
+      status: verified ? 'official-policy' : 'unverified', checked: (evidence[0]?.retrieved_at || d.source.retrieved_at).slice(0, 10),
+      source: r.source_url, policySources: evidence, policy: rest.describe(r, d), interstates,
       prohibitsOvernight: [policy.rules.overnight_parking, policy.rules.sleeping_in_vehicle].includes('prohibited'),
       snapshot: rest.feature(r, d)};
   }

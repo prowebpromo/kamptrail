@@ -47,7 +47,7 @@
     if(!bundle)return unknownPolicy();validatePolicies(bundle,now);const p=bundle.policies.find(p=>['state','operator','facility_kind'].every(k=>p.scope[k]===scope[k]));let result=unknownPolicy();
     const fresh=s=>s.every(s=>now-Date.parse(s.retrieved_at)<policyAge);
     if(p&&!fresh(p.sources))return result;
-    if(p)result={...result,policy_id:p.id,rules:JSON.parse(JSON.stringify(p.rules)),sources:p.sources.slice()};
+    if(p)result={...result,policy_id:p.id,locationOnly:/^Location source only/.test(p.interpretation||''),rules:JSON.parse(JSON.stringify(p.rules)),sources:p.sources.slice()};
     const e=(bundle.exceptions||[]).find(e=>e.facility_id===scope.facility_id&&['state','operator','facility_kind'].every(k=>e[k]===scope[k]));
     if(e){if(!fresh(e.sources))return unknownPolicy();result.sources.push(...e.sources);result.facility_sources=e.sources.length;result.rules.conditions=result.rules.conditions.concat(e.conditions||[]);for(const [field,value]of Object.entries(e.rules)){const old=result.rules[field];if((old==='prohibited'&&value==='allowed')||(field==='max_stay_hours'&&old!==null&&value>old)){result.rules[field]=field==='max_stay_hours'?null:'unknown';result.review_required.push(field);}else result.rules[field]=value;}}
     return result;
@@ -58,6 +58,14 @@
   function policyDescription(result){
     if(!result.sources.length)return t('State rest-area policy unavailable or older than 180 days. Overnight parking, sleeping and camping permission remain unknown.');
     const label=s=>s==='allowed'?t('Allowed'):s==='prohibited'?t('Prohibited'):t('Unknown');
+    if(result.locationOnly){
+      let message=t('Statewide overnight rules not reviewed. Check posted signs and the operator’s guidance.');
+      if(result.facility_sources){
+        const date=result.sources.slice(-result.facility_sources).map(s=>s.retrieved_at).sort()[0];
+        message+=' '+t('Facility page checked {date}: overnight parking {parking}; sleeping in a vehicle {sleeping}; camping {camping}.',{date,parking:label(result.rules.overnight_parking),sleeping:label(result.rules.sleeping_in_vehicle),camping:label(result.rules.camping)});
+      }
+      return [message,...result.rules.conditions].join(' ');
+    }
     const checked=result.sources.map(s=>s.retrieved_at).sort()[0];
     let value=t('State policy checked {date}: overnight parking {parking}; sleeping in a vehicle {sleeping}; camping {camping}.',{date:checked,parking:label(result.rules.overnight_parking),sleeping:label(result.rules.sleeping_in_vehicle),camping:label(result.rules.camping)});
     if(result.rules.max_stay_hours!==null)value+=' '+t('Maximum stay: {hours} hours.',{hours:result.rules.max_stay_hours});
@@ -105,7 +113,7 @@
       box.append(el('h2',r.name),el('p',describe(r,d)));
       if(d.region==='TX')box.append(link(t("TxDOT place source"),r.source_url),' · ',link(t("TxDOT duration source"),POLICY));
       else{box.append(link(t('{0} place source',{"0":t(REGIONS[d.region].publisher)}),r.source_url));if(d.source.url!==r.source_url)box.append(' · ',link(t('{0} location data',{"0":t(REGIONS[d.region].publisher)}),d.source.url));}
-      const policy=policyFor(r,d);if(policy.sources.length){const sources=el('p');sources.className='kt-rest-policy-sources';const state=policy.sources.length-policy.facility_sources;policy.sources.forEach((s,i)=>{if(i)sources.append(' · ');sources.append(link(i<state?t('State policy source {number}',{number:i+1}):t('Facility page checked {date}',{date:s.retrieved_at.slice(0,10)}),s.url));});box.append(sources);}
+      const policy=policyFor(r,d);if(policy.sources.length && (!policy.locationOnly || policy.facility_sources)){const sources=el('p');sources.className='kt-rest-policy-sources';const state=policy.sources.length-policy.facility_sources;policy.sources.forEach((s,i)=>{if(policy.locationOnly && i<state)return;if(sources.childNodes.length)sources.append(' · ');sources.append(link(i<state?t('State policy source {number}',{number:i+1}):t('Facility page checked {date}',{date:s.retrieved_at.slice(0,10)}),s.url));});box.append(sources);}
       const actions=el('div');actions.className='kt-popup-actions';
       actions.append(button(t("Save rest-area stop"),()=>{const f=feature(r,d);global.KampTrailTrip?.addStop(f.properties.id,f);}),button(t("Overnight permission"),()=>global.KampTrailPermissions?.open(place(r))));box.append(actions);return box;
     }
