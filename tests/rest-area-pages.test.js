@@ -144,6 +144,14 @@ test('a location list is dated by when it was read, and a proposed Michigan rule
     assert.ok(html.split('Location list source:')[1].split('</ul>')[0].includes('retrieved '+listed),code);
   }
   const mi=out.files.get('rest-areas/michigan.html');
-  assert.match(mi,/has proposed statewide rules/);assert.match(mi,/could not confirm that they are in effect/);
+  assert.match(mi,/has proposed statewide rules/);assert.match(mi,/filing and effective dates as pending/);assert.match(mi,/does not treat them as in effect/);
   assert.match(mi,/KampTrail has not reviewed/);
+});
+test('a list drawn from a filtered source says what it leaves out',()=>{
+  const source=fs.readFileSync('scripts/fetch_official_rest_areas.py','utf8');
+  assert.match(source,/STATUS = 'Open' AND SITE_NAME NOT LIKE '%Truck Parking%'/);
+  assert.match(out.files.get('rest-areas/indiana.html'),/leaves out temporarily closed sites, truck-only parking and Indiana Toll Road travel plazas/);
+  assert.match(out.files.get('rest-areas/michigan.html'),/covers sites MDOT marks as open/);
+  assert.match(out.files.get('rest-areas/nevada.html'),/marks as open to traffic/);
+  assert.doesNotMatch(out.files.get('rest-areas/iowa.html'),/It leaves out/);
 });

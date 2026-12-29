@@ -110,3 +110,10 @@ test('the Moab hub preview matches the five trail parking assignments',()=>{
   const html=require('../scripts/build-moab-pages.js').build().files.get('hikes/moab.html');
   assert.equal(html.split('https://kamptrail.com/media/moab-parking.png').length-1,3);
 });
+
+test('no hike page shows the UNKNOWN label outside its folded review record',()=>{
+  const all=new Map();
+  for(const f of ['zion','moab','gunnison'])for(const [k,v] of require(`../scripts/build-${f}-pages.js`).build().files)all.set(k,v);
+  assert.equal(all.size,18);
+  for(const [rel,html] of all)assert.doesNotMatch(html.replace(/<details[\s\S]*?<\/details>/g,''),/UNKNOWN/,rel);
+});

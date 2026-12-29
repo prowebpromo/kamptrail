@@ -122,3 +122,18 @@ test('titles and hub rows count separate places, keep every pin, and use a 100 m
     assert.ok(!/non-customers\./.test(html)||/or whether the site is open to non-customers\./.test(html),r.slug);
   }
 });
+
+test('unnamed pins share a row only when nothing sets them apart, and a landmark is a distance, not an owner',()=>{
+  const pin=(id,lat,extra={})=>({id,lat,lng:-100,name:'',review:null,beside:null,...extra});
+  const rows=svc.tableRows([pin('a',46),pin('b',46.0005),pin('c',46.01),pin('d',46.0001,{name:'Named'}),pin('e',46.0002,{access:'private'}),pin('f',46.0003,{review:{status:'open'}})]);
+  assert.deepEqual(rows.map(r=>r.map(s=>s.id).join('')),['ab','c','d','e','f']);
+  const nd=services.files.get('rv-dump-stations/north-dakota.html');
+  assert.match(nd,/Unnamed dump station, 38 pins<br><small>About \d+ ft from Black Tiger Bay Campground<\/small>/);
+  assert.match(nd,/does not mean the campground runs the dump station or lets visitors use it/);
+  const sites=JSON.parse(fs.readFileSync('data/campsites/search-index.json','utf8')).sites,names=new Set(sites.map(s=>sp.helpers.esc(s.name)));
+  let n=0;
+  for(const html of services.files.values())for(const [,feet,name] of html.matchAll(/<small>About ([\d,]+) ft from ([^<]+)<\/small>/g)){
+    assert.ok(Number(feet.replace(',',''))<=svc.LANDMARK_METERS*3.28084+50,name);assert.ok(names.has(name),name);n++;
+  }
+  assert.ok(n>300);
+});
