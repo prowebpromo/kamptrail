@@ -31,9 +31,13 @@ const INTERNAL = /is recorded as unknown, not prohibited|This policy adds no fac
 const INTERPRETATION = {
   'mdt-rest-area-20261030': 'MDT’s 12-hour limit applies. A separate state law exception to the camping ban has a 24-hour ceiling and does not grant a 24-hour stay. Sleeping in a vehicle is not stated.'
 };
-const CAMPING_LINE = {'wsdot-safety_rest_area-20261031r': 'Camping is restricted unless WSDOT authorizes it. The statute is quoted below.'};
-const HUB_CAMPING = {WA: 'Restricted unless WSDOT authorizes', NV: 'Limited to 18 hours in 2 weeks'};
-const HUB_OVERNIGHT = {NV: 'Limited to 18 hours in 2 weeks', WA: 'Limited to 8 hours in 24'};
+const CAMPING_LINE = {'wsdot-safety_rest_area-20261031r': 'Camping is restricted unless WSDOT authorizes it. The summary below covers RCW 47.38.020.'};
+// Link only to published directories. A neighboring state's rules never classify this state's records.
+const BORDERS = {
+  CA: ['NV'], NV: ['CA', 'ID'], ID: ['MT', 'NV', 'WA'], WA: ['ID'],
+  MT: ['ID', 'SD'], SD: ['IA', 'MT'], IA: ['SD'],
+  MI: ['IN', 'OH'], IN: ['MI', 'OH'], OH: ['IN', 'MI']
+};
 const dateOnly = iso => String(iso).slice(0, 10);
 
 function ruleSentence(label, value, operator) {
@@ -69,17 +73,20 @@ const fixNav = html => html.replace(' aria-current="page"', '');
 function summaryRule(policy, operator, hasEx) {
   if (notReviewed(policy)) return `KampTrail has not reviewed ${operator}’s ${hasEx ? 'statewide ' : ''}overnight rules.`;
   const r = policy.rules;
-  if (r.overnight_parking === 'allowed') return 'The sources explicitly allow overnight parking.';
+  if (r.overnight_parking === 'allowed') {
+    const limit = policy.id === 'mdt-rest-area-20261030' ? ' MDT limits each vehicle to one parking space and 12 hours.' : '';
+    return 'The sources explicitly allow overnight parking.' + limit;
+  }
   if (r.overnight_parking === 'prohibited') return 'The sources explicitly prohibit overnight parking.';
   if (r.camping === 'prohibited') return 'The sources prohibit camping and do not state whether overnight parking is allowed.';
   return 'The sources do not state whether overnight parking is allowed.';
 }
 
-function table(items, exceptions, caption) {
+function table(items, exceptions, caption, reviewed) {
   const body = items.map(s => {
     const ex = exceptions.get(s.id);
-    const rule = ex ? (ex.rules.overnight_parking === 'prohibited' ? 'Prohibited, per its own page' : ex.rules.overnight_parking === 'allowed' ? 'Allowed, per its own page' : 'Not stated') : 'Not stated for this facility';
-    const link = `/#spot=${s.lat.toFixed(5)},${s.lng.toFixed(5)}`;
+    const rule = ex ? (ex.rules.overnight_parking === 'prohibited' ? 'Prohibited, per its own page' : ex.rules.overnight_parking === 'allowed' ? 'Allowed, per its own page' : 'Not stated') : reviewed ? 'See rules above' : 'Not reviewed';
+    const link = `/#spot=${s.lat.toFixed(5)},${s.lng.toFixed(5)}&amp;facility=${encodeURIComponent('rest:' + s.id)}`;
     const link2 = ex && ex.sources && ex.sources[0] ? ex.sources[0].url : s.source_url;
     const official = link2 ? ` · <a href="${esc(link2)}" rel="noopener">Official page</a>` : '';
     return `<tr><th scope="row">${esc(s.name)}</th><td>${esc(s.location || 'n/a')}${s.milepost ? ` (milepost ${esc(s.milepost)})` : ''}</td><td>${esc(cityText(s.near))}</td><td>${esc(rule)}</td><td><a href="${link}">Open on map</a>${official}</td></tr>`;
@@ -91,34 +98,46 @@ ${body}
 </tbody></table></div>`;
 }
 
-function statePage(code, name, policy, records, listSource, exceptions, version, freeExists) {
+function statePage(code, name, policy, records, listSource, exceptions, version, freeExists, neighbors) {
   const slug = slugOf(name), url = `${SITE}/${DIR}/${slug}.html`;
   const operator = OPERATOR[policy.scope.operator] || policy.scope.operator.toUpperCase();
   const kind = KIND[policy.scope.facility_kind] || 'rest areas';
   const n = records.length;
   const listDate = longDate(listSource.retrieved_at), policyDate = longDate(policy.sources.map(s => s.retrieved_at).sort().at(-1));
+  const exCount = records.filter(r => exceptions.has(r.id)).length;
+  let heading = `${name} rest areas and overnight parking rules`;
   let title = `${name} rest areas: overnight parking rules, ${fmt(n)} locations | KampTrail`;
   if (title.length > 70) title = `${name} rest areas: overnight rules, ${fmt(n)} locations | KampTrail`;
-  const description = clip(`${fmt(n)} official ${name} ${kind} with map links, and what ${operator}’s own pages say about overnight parking. Compiled ${listDate}.`, 160);
+  let description = clip(`Map ${fmt(n)} ${name} ${kind}. ${summaryRule(policy, operator, exCount > 0)}`, 160);
+  if (notReviewed(policy)) {
+    heading = `${name} ${policy.scope.facility_kind === 'rest_area_or_welcome_center' ? kind : 'rest areas and map links'} (${fmt(n)} locations)`;
+    title = `${heading} | KampTrail`;
+    description = exCount
+      ? `Map ${fmt(n)} ${name} ${kind}. ${fmt(exCount)} have facility-specific overnight parking information. Statewide rules have not been reviewed.`
+      : `Map ${fmt(n)} ${name} ${kind} from ${operator}. KampTrail has not reviewed overnight parking rules. Check posted signs before staying.`;
+  } else if (policy.scope.facility_kind === 'turnpike_service_plaza') {
+    heading = `${name} Turnpike service plazas and overnight parking`;
+    title = `${heading} | KampTrail`;
+    description = `Map ${fmt(n)} ${name} Turnpike service plazas. These overnight parking rules apply only to the listed plazas, not all ${name} rest areas.`;
+  }
   const jsonld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'CollectionPage', name: title, url, description, dateModified: dateOnly(listSource.retrieved_at), inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'}, about: {'@type': 'State', name}},
     breadcrumb([['KampTrail', SITE + '/'], ['Rest areas by state', `${SITE}/${DIR}/`], [name, url]])
   ]};
   const exProhibited = records.filter(r => exceptions.has(r.id) && exceptions.get(r.id).rules.overnight_parking === 'prohibited').length;
   const interpretation = notReviewed(policy) ? '' : (INTERPRETATION[policy.id] || (INTERNAL.test(policy.interpretation) ? '' : policy.interpretation));
-  const rules = rulesList(policy, operator, exProhibited > 0).map(t => `<li>${esc(t)}</li>`).join('\n');
+  const rules = rulesList(policy, operator, exCount > 0).map(t => `<li>${esc(t)}</li>`).join('\n');
   const conditions = (notReviewed(policy) ? [] : (policy.rules.conditions || []).filter(t => !INTERNAL.test(t))).map(t => `<li>${esc(t)}</li>`).join('\n');
   const sources = policy.sources.map(s => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.url.replace(/^https?:\/\//, '').split('/')[0])}</a>, retrieved ${esc(longDate(s.retrieved_at))}</li>`).join('\n');
-  const exCount = records.filter(r => exceptions.has(r.id)).length;
   const exSummary = exProhibited ? ` ${fmt(exProhibited)} of ${fmt(n)} facilities have their own page listing overnight parking as prohibited.` : '';
   const exNote = exCount ? `<p>${fmt(exCount)} of these ${fmt(n)} facilities have their own ${esc(operator)} page with an overnight parking entry. The table shows it for each.</p>` : '';
   let html = head({title, description, canonical: url, version, jsonld});
   html += `<p class="resource-eyebrow"><a href="/${DIR}/">Rest areas by state</a></p>
-<h1>${esc(name)} rest areas and overnight parking rules</h1>
-<p class="kt-summary"><strong>KampTrail lists ${fmt(n)} official ${esc(name)} ${esc(kind)} from ${esc(operator)}. ${esc(summaryRule(policy, operator, exProhibited > 0))}${exSummary}</strong> Posted signs and officer directions override anything on this page.</p>
+<h1>${esc(heading)}</h1>
+<p class="kt-summary"><strong>KampTrail lists ${fmt(n)} official ${esc(name)} ${esc(kind)} from ${esc(operator)}. ${esc(summaryRule(policy, operator, exCount > 0))}${exSummary}</strong> Posted signs and officer directions override anything on this page.</p>
 <p class="kt-asof">Location list compiled ${esc(listDate)}. ${notReviewed(policy) ? '' : `Rules read from the sources below, retrieved ${esc(policyDate)}.`}</p>
-<nav aria-label="On this page" class="resource-jump"><a href="#rules">Overnight rules</a><a href="#list">Locations (${fmt(n)})</a><a href="#method">Method</a></nav>
-<h2 id="rules">${notReviewed(policy) ? 'Overnight rules' : 'What the sources say about overnight stays'}</h2>
+<nav aria-label="On this page" class="resource-jump"><a href="#rules">${notReviewed(policy) ? 'Review coverage' : 'Overnight rules'}</a><a href="#list">Locations (${fmt(n)})</a><a href="#method">Method</a></nav>
+<h2 id="rules">${notReviewed(policy) ? 'Overnight parking review coverage' : 'What the sources say about overnight stays'}</h2>
 <ul>
 ${rules}
 </ul>
@@ -127,14 +146,15 @@ ${conditions ? `<p>Conditions listed in the source record:</p>\n<ul>\n${conditio
 ${sources}
 </ul>
 <h2 id="list">${esc(name)} ${esc(kind)}</h2>
-${exNote}${table(records, exceptions, `${name} ${kind}, ${fmt(n)} locations`)}
+${exNote}${table(records, exceptions, `${name} ${kind}, ${fmt(n)} locations`, !notReviewed(policy))}
 <h2 id="method">How KampTrail compiled this page</h2>
-<p><strong>Method.</strong> KampTrail read ${esc(operator)}’s official location list on ${esc(listDate)} and kept each point with its source label, direction text and coordinates. ${notReviewed(policy) ? `KampTrail did not review ${esc(operator)}’s overnight rules for this page, so none are stated.` : `KampTrail read the rules from the sources listed above on ${esc(policyDate)}. A rule appears here only if a source states it. Where the sources are silent, this page says so and does not guess.`}</p>
+<p><strong>Method.</strong> KampTrail read ${esc(operator)}’s official location list on ${esc(listDate)} and kept each point with its source label, direction text and coordinates. ${notReviewed(policy) ? `KampTrail did not review statewide overnight rules. ${exCount ? 'Facility-specific entries apply only to the named locations.' : 'Overnight parking remains unverified.'}` : `KampTrail read the rules from the sources listed above on ${esc(policyDate)}. A rule appears here only if a source states it. Where the sources are silent, this page says so and does not guess.`}</p>
 <p><strong>Not verified.</strong> KampTrail has not checked current openings, closures, parking capacity, fees, or whether a posted sign differs from the web page. KampTrail did not visit these locations. A stay limit is not permission to sleep overnight.</p>
 <p>“Nearest city” is a straight-line distance to the closest city of 5,000 or more people, not a driving distance. City data: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p>
 <section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Plan the trip</h2>
 <p>Save stops on the <a href="/#explore">KampTrail map</a>, then send the route to Google Maps in legs or export GPX. See <a href="/plan.html">how to plan a trip</a>.</p>
 ${bobGuide(name)}
+${neighbors.length ? `<p>Crossing the state line? Check rest areas in ${neighbors.map(state => `<a href="/${DIR}/${slugOf(state)}.html">${esc(state)}</a>`).join(' · ')}.</p>` : ''}
 <p><a href="/${DIR}/">Rest areas by state</a>${freeExists ? ` · <a href="/free-camping/${slug}.html">Free camping in ${esc(name)}</a>` : ''}</p></section>
 ` + foot;
   return fixNav(html);
@@ -143,27 +163,28 @@ ${bobGuide(name)}
 function hubPage(rows, version, dateText) {
   const url = `${SITE}/${DIR}/`;
   const total = rows.reduce((n, r) => n + r.count, 0);
-  let title = `Rest areas by state: ${fmt(total)} official locations, overnight rules | KampTrail`;
-  if (title.length > 70) title = `Rest areas by state: ${fmt(total)} locations | KampTrail`;
-  const description = clip(`${fmt(total)} official rest-area locations in ${rows.length} states, with what each operator’s own pages say about overnight parking. Compiled ${dateText}.`, 160);
+  const title = `Rest areas by state: ${fmt(total)} locations | KampTrail`;
+  const description = clip(`${fmt(total)} official rest-area locations in ${rows.length} states, with overnight parking information where reviewed. Compiled ${dateText}.`, 160);
   const jsonld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'CollectionPage', name: title, url, description, dateModified: rows.map(r => r.retrieved).sort().at(-1), inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'},
-      mainEntity: {'@type': 'ItemList', numberOfItems: rows.length, itemListElement: rows.map((r, i) => ({'@type': 'ListItem', position: i + 1, name: `${r.name} rest areas`, url: r.url}))}},
+      mainEntity: {'@type': 'ItemList', numberOfItems: rows.length, itemListElement: rows.map((r, i) => ({'@type': 'ListItem', position: i + 1, name: r.operator === 'florida_turnpike' ? 'Florida Turnpike service plazas' : `${r.name} rest areas`, url: r.url}))}},
     breadcrumb([['KampTrail', SITE + '/'], ['Rest areas by state', url]])
   ]};
-  const word = (v, r, over) => over ? over : r.reviewed === false ? 'Not reviewed' : v === 'allowed' ? 'Allowed' : v === 'prohibited' ? 'Prohibited' : 'Not stated';
-  const body = rows.map(r => `<tr><th scope="row"><a href="/${DIR}/${r.slug}.html">${esc(r.name)}</a></th><td>${fmt(r.count)}</td><td>${esc(OPERATOR[r.operator] || r.operator.toUpperCase())}</td><td>${r.mixed ? esc(r.mixed) : word(r.overnight, r, HUB_OVERNIGHT[r.code])}</td><td>${word(r.camping, r, HUB_CAMPING[r.code])}</td></tr>`).join('\n');
+  const limits = rows.filter(r => ['NV', 'WA'].includes(r.code)).map(r => `<a href="/${DIR}/${r.slug}.html#rules">${esc(r.name)}</a>`);
+  const word = (v, r) => r.reviewed === false ? 'Not reviewed' : v === 'allowed' ? 'Allowed' : v === 'prohibited' ? 'Prohibited' : 'Not stated';
+  const body = rows.map(r => `<tr><th scope="row"><a href="/${DIR}/${r.slug}.html">${r.operator === 'florida_turnpike' ? 'Florida Turnpike service plazas' : esc(r.name)}</a></th><td>${fmt(r.count)}</td><td>${esc(OPERATOR[r.operator] || r.operator.toUpperCase())}</td><td>${r.mixed ? esc(r.mixed) : word(r.overnight, r)}</td><td>${r.policyId === 'wsdot-safety_rest_area-20261031r' ? 'Restricted unless WSDOT authorizes' : word(r.camping, r)}</td></tr>`).join('\n');
   return fixNav(head({title, description, canonical: url, version, jsonld}) + `<p class="resource-eyebrow">KampTrail public beta</p>
-<h1>Rest areas by state and their overnight parking rules</h1>
-<p class="kt-summary"><strong>KampTrail lists ${fmt(total)} official rest-area locations in ${rows.length} states, with what each operator’s own pages say about overnight parking.</strong> Where a source is silent the table says “Not stated”, and where KampTrail has not read the operator’s rules it says “Not reviewed”.</p>
+<h1>Rest areas by state and overnight parking information</h1>
+<p class="kt-summary"><strong>KampTrail lists ${fmt(total)} official rest-area locations in ${rows.length} states, with overnight parking information where reviewed.</strong> Where a source is silent the table says “Not stated”, and where KampTrail has not read the operator’s rules it says “Not reviewed”.</p>
 <p class="kt-asof">Location lists compiled ${esc(dateText)}.</p>
 <div class="kt-table-wrap"><table class="kt-listings"><caption>Rest areas by state</caption>
 <thead><tr><th scope="col">State</th><th scope="col">Locations</th><th scope="col">Operator</th><th scope="col">Overnight parking</th><th scope="col">Camping</th></tr></thead>
 <tbody>
 ${body}
 </tbody></table></div>
+<p>A time limit alone does not grant permission to park overnight or camp.${limits.length ? ` Check the limits and exceptions for ${limits.join(' and ')}.` : ''}</p>
 <h2 id="method">How KampTrail compiled this list</h2>
-<p><strong>Method.</strong> KampTrail read each state operator’s official location list and the operator’s pages on overnight stays. A rule appears only if the source states it. “Not stated” means the sources are silent. “Not reviewed” means KampTrail has not read them. Neither means allowed.</p>
+<p><strong>Method.</strong> KampTrail compiled official location lists for ${rows.length} states. The table identifies where we reviewed overnight rules and where we did not. A rule appears only if the source states it. “Not stated” means the sources are silent. “Not reviewed” means KampTrail has not read them. Neither means allowed.</p>
 <p><strong>Not verified.</strong> KampTrail has not checked current openings, closures, capacity or posted signs. KampTrail did not visit these locations. States without official location data are not listed.</p>
 <section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Related lists</h2>
 <p><a href="/free-camping/">Free camping by state</a> · <a href="/rv-dump-stations/">RV dump stations by state</a> · <a href="/#explore">KampTrail map</a></p></section>
@@ -182,6 +203,7 @@ function build(options = {}) {
   const policies = readJson('data/rest-areas/state-policies.json');
   const files = new Map(), rows = [];
   const byState = new Map(policies.policies.map(p => [p.scope.state, p]));
+  const published = new Set(index.regions.map(r => r.region).filter(code => STATES[code] && byState.has(code)));
   for (const region of index.regions) {
     const code = region.region, name = STATES[code], policy = byState.get(code);
     if (!name || !policy) continue;
@@ -192,8 +214,8 @@ function build(options = {}) {
     const cityKey = s => s.near ? s.near.name : '￿';
     records.sort((a, b) => cityKey(a).localeCompare(cityKey(b), 'en') || a.name.localeCompare(b.name, 'en') || a.lat - b.lat);
     const slug = slugOf(name);
-    files.set(`${DIR}/${slug}.html`, statePage(code, name, policy, records, data.source, exceptions, version, freeSlugs.has(slugOf(name))));
-    rows.push({kind: 'rest', code, name, slug, count: records.length, url: `${SITE}/${DIR}/${slug}.html`, operator: policy.scope.operator,
+    files.set(`${DIR}/${slug}.html`, statePage(code, name, policy, records, data.source, exceptions, version, freeSlugs.has(slug), (BORDERS[code] || []).filter(c => published.has(c)).map(c => STATES[c])));
+    rows.push({kind: 'rest', code, name, slug, count: records.length, url: `${SITE}/${DIR}/${slug}.html`, operator: policy.scope.operator, policyId: policy.id,
       overnight: policy.rules.overnight_parking, camping: policy.rules.camping, reviewed: !notReviewed(policy), mixed: exMixed(exceptions, records), retrieved: dateOnly(data.source.retrieved_at)});
   }
   rows.sort((a, b) => a.name.localeCompare(b.name, 'en'));

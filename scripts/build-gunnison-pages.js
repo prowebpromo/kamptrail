@@ -1,4 +1,5 @@
 'use strict';
+const {compareHikes} = require('./hike-comparisons.js');
 const {helpers:{SITE,head,foot,esc}}=require('./build-state-pages.js');
 const {catalog:c}=require('./gunnison-access.js');
 const {encode}=require('../plan-stay.js');
@@ -35,6 +36,8 @@ function build() {
       '<p><a href="/#'+hash+'" class="stay-link">Open in Plan a stay</a></p>'+
       '<p>'+esc(c.warning)+'</p><p>'+esc(c.reference)+'</p><p>Confirm fees and permits with NPS.</p>'+
       (h?[]:selected).map(x=>'<p><a href="/'+path(x)+'">'+esc(x.name)+'</a> · '+esc(x.distance.text)+' '+esc(x.guidance)+'</p>').join('')+
+      (h?compareHikes('Compare other Curecanti hikes',c.trails,h,path,
+        t=>[t.distance.text,t.guidance].filter(Boolean).join(' ')):'')+
       (h?'<p><a href="/hikes/gunnison.html">All Gunnison hikes</a></p>':'')+
       '<h2>Campgrounds</h2>'+c.records.map(x=>'<h3>'+esc(x.name)+'</h3><p>'+esc(x.description)+'</p>').join('')+
       '<h2>Sources</h2><ul class="sources">'+sources.map(([n,url])=>'<li><a href="'+esc(url)+'">'+esc(n)+'</a></li>').join('')+'</ul>'+foot);

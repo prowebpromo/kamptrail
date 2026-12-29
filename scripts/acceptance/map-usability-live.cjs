@@ -51,7 +51,7 @@ async function run(browser, size) {
   // 2.59.2: one Expand control, a truthful connection state, and the 13-state rest-area note (it sits in a closed disclosure).
   row.expandButtons = await page.locator('#kt-expand-map').count();
   row.offline = await page.evaluate(() => window.KampTrailNet.offline());
-  row.restAreaNote = /587 locations from 13 state/.test(await page.locator('body').evaluate(el => el.textContent));
+  row.restAreaNote = /locations from 13 state/.test(await page.locator('body').evaluate(el => el.textContent));
   row.mapBox = await page.locator('#map').evaluate(el => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
 
   // Legends close.

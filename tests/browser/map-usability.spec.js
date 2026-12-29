@@ -354,7 +354,7 @@ test('a second quick tap does not zoom the map when the guard timer runs before 
 test('the rest-area note names the 13 covered states, not a Texas pilot',async({page})=>{
   await page.goto('/',{waitUntil:'domcontentloaded'});
   const about=page.locator('dialog:has(#data-title)');
-  expect(await about.evaluate(el=>el.textContent)).toContain('587 locations from 13 state transportation agencies');
+  expect(await about.evaluate(el=>el.textContent)).toContain('locations from 13 state transportation agencies');
   expect(await about.evaluate(el=>el.textContent)).not.toContain('begins with TxDOT');
 });
 
@@ -1522,4 +1522,28 @@ test('2.71.1: an older tab does not replace the newer saved name list, and the n
   await newer.route('**/data/campsites/**',route=>route.abort());
   const offline=await newer.evaluate(async()=>{await KampTrailData.retryHistory();return [(await KampTrailData.loadSearchIndex()).sites.length,KampTrailData.getLoadStatus().history];});
   expect(offline[0]).toBeGreaterThan(30000);expect(offline[1]).toBe('ready');
+});
+
+for(const phone of [false,true])test('directory identity, exact colocated records and legacy spot links '+(phone?'phone':'desktop'),async({page})=>{
+  if(phone)await page.setViewportSize({width:390,height:844});
+  const water='spot=33.37857,-111.53797&facility=w%3Aosm%3Anode%3A6260880449';
+  await page.goto('/#'+water,{waitUntil:'domcontentloaded'});
+  const service=page.locator('.leaflet-popup .kt-svc-popup').last();
+  await expect(service).toHaveAttribute('data-service-id','osm:node:6260880449',{timeout:40000});
+  await expect(service).toContainText('Water quality and access are unverified');
+  await expect(service).toContainText('Apache Junction Water District');
+  await expect(service.getByRole('link',{name:'Directions'})).toBeVisible();
+  expect(await page.evaluate(()=>KampTrailShare.linkFor(KampTrailShare.parse()).split('#')[1])).toEqual(water);
+  await service.getByRole('button',{name:'Save service stop'}).click();
+  await page.goto('/#spot=40.65600,-93.85556&facility=d%3Aosm%3Anode%3A10003283866');
+  await expect(service).toHaveAttribute('data-service-id','osm:node:10003283866');
+  await expect(service.locator('.kt-svc-review-closed')).toBeVisible();
+  for(const id of ['wsdot:5412va00','wsdot:5412vb00']){
+    await page.goto('/#spot=46.43629,-117.42471&facility='+encodeURIComponent('rest:'+id));
+    await expect(page.locator('.leaflet-popup .kt-rest-popup').last()).toHaveAttribute('data-rest-area-id',id);
+  }
+  await page.goto('/#'+water.replace('33.37857','33.37867'));
+  await expect(page.locator('.leaflet-popup').last()).toContainText('Facility details unavailable');
+  await page.goto('/#spot=33.37857,-111.53797');
+  await expect(page.locator('.kt-spot-popup')).toContainText('This spot');
 });

@@ -161,9 +161,26 @@
     map.on('overlayadd overlayremove',e=>{if(e.layer===layer){if(!active()){++view;controller?.abort();}redraw();}});
     let timer;map.on('moveend',()=>{global.clearTimeout(timer);timer=global.setTimeout(()=>redraw(),180);});map.on('popupclose',()=>global.setTimeout(()=>{if(!map._popup?.isOpen?.())redraw();},0));
     const wentOffline=()=>{++view;controller?.abort();redraw();};global.addEventListener('offline',wentOffline);global.addEventListener('online',()=>redraw());global.addEventListener('kamptrail:connectivity',e=>e.detail?.offline?wentOffline():redraw());
+    // Resolve only the matching publisher's catalogue. A coordinate can serve two directions.
+    layer.directoryPopup = async (id, lat, lng) => {
+      const region=Object.keys(REGIONS).find(code=>REGIONS[code].id.test(id));
+      if(!region)return null;
+      const master=new AbortController();
+      const [d,policies]=await Promise.all([
+        readBounded('data/rest-areas/'+region+'.json',512*1024,master).then(raw=>validate(raw)),
+        readBounded('data/rest-areas/state-policies.json',64*1024,master).then(raw=>validatePolicies(raw)).catch(()=>null)
+      ]);
+      const r=d.records.find(row=>row.id===id);
+      if(!r || d.region!==region || +r.coordinates[1].toFixed(5)!==lat || +r.coordinates[0].toFixed(5)!==lng)return null;
+      d.state_policies=policies;
+      const box=popup(r,d);
+      const dir=link(t("Directions"),'https://www.google.com/maps/dir/?api=1&destination='+lat+','+lng);
+      box.querySelector('.kt-popup-actions').append(dir);
+      return box;
+    };
     layer.loadOvernightRecords = load;
     return layer;
   }
-  const api={version:'2.71.1',requestTimeoutMs:20000,REGIONS,validateIndex,validate,validatePolicies,resolvePolicy,policyFor,policyDescription,place,feature,describe,within,detail,init};
+  const api={version:'2.72.0',requestTimeoutMs:20000,REGIONS,validateIndex,validate,validatePolicies,resolvePolicy,policyFor,policyDescription,place,feature,describe,within,detail,init};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else global.KampTrailRestAreas=api;
 })(typeof window!=='undefined'?window:globalThis);

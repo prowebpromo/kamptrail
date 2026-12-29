@@ -93,6 +93,9 @@ function longDate(iso) {
   return d.toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'});
 }
 function head({title, description, canonical, version, jsonld}) {
+  for (const page of jsonld['@graph'] || [jsonld]) {
+    if (page.isPartOf?.['@type'] === 'WebSite' && page.isPartOf.url === SITE + '/') page.isPartOf['@id'] = SITE + '/#website';
+  }
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -204,7 +207,7 @@ ${table(groups.dispersedOther, `Dispersed areas in ${name} with no fee stated`)}
   html += AGENCY_RULES + methodBlock(name, dataDate, counts);
   html += `<section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Plan the trip</h2>
 <p>Save stops on the <a href="/#explore">KampTrail map</a>, then send the route to Google Maps in legs or export GPX. See <a href="/plan.html">how to plan a trip</a> or read the <a href="/guides.html">camping guides</a>.</p>
-${services.length ? '<p>Also in ' + esc(name) + ': ' + services.map(r => `<a href="${r.url}">${r.kind === 'dump' ? 'RV dump stations' : r.kind === 'rest' ? 'Rest areas and overnight rules' : 'RV water fill points'} (${fmt(r.count)})</a>`).join(' · ') + '</p>' : ''}
+${services.length ? '<p>Also in ' + esc(name) + ': ' + services.map(r => `<a href="${r.url}">${r.kind === 'dump' ? 'RV dump stations' : r.kind === 'rest' ? 'Rest area locations' : 'RV water fill points'} (${fmt(r.count)})</a>`).join(' · ') + '</p>' : ''}
 ${bobGuide(name)}
 <p><a href="/free-camping/">Free camping in other states</a></p></section>
 `;
@@ -267,6 +270,15 @@ function build(options = {}) {
     const name = STATES[code];
     rows.push({code, name, free: groups.free.length, dispersedFree: groups.free.filter(s => s.m.t === 'dispersed').length, conditional: groups.conditional.length, dispersedOther: groups.dispersedOther.length});
     out.set(`free-camping/${slugOf(name)}.html`, statePage(code, name, groups, {all: allSites.length, named: sites.length}, version, dataDate, isoDate, services.filter(r => r.code === code)));
+  }
+  // Published neighbors only. Keep fee classifications and state ownership separate.
+  const borders = 'AZ-CA AZ-NV AZ-UT AZ-NM AR-LA AR-MO AR-TN AR-OK AR-TX CA-OR CA-NV CO-WY CO-UT CO-NM CO-OK FL-GA GA-SC GA-NC GA-TN ID-WA ID-OR ID-MT ID-WY ID-UT ID-NV IA-MN IA-WI IA-IL IA-MO IA-SD IL-MO IL-WI LA-TX ME-NH MA-NH MA-NY MD-PA MD-VA MD-WV MI-OH MI-WI MN-ND MN-SD MN-WI MO-TN MO-OK MT-ND MT-SD MT-WY NC-SC NC-TN NC-VA ND-SD NM-OK NM-TX NV-OR NV-UT NY-PA OH-PA OH-WV OK-TX OR-WA PA-WV SD-WY TN-VA UT-WY VA-WV'.split(' ').map(pair => pair.split('-'));
+  for (const row of rows) {
+    const related = rows.filter(other => other !== row && borders.some(pair => pair.includes(row.code) && pair.includes(other.code)));
+    if (!related.length) continue;
+    const file = 'free-camping/' + slugOf(row.name) + '.html';
+    const links = related.map(other => '<a href="/free-camping/' + slugOf(other.name) + '.html">' + esc(other.name) + '</a>');
+    out.set(file, out.get(file).replace('<p><a href="/free-camping/">Free camping in other states', '<p>Compare free camping in neighboring states: ' + links.join(' · ') + '</p>\n<p><a href="/free-camping/">Free camping in other states'));
   }
   const totals = {free: rows.reduce((n, r) => n + r.free, 0)};
   out.set('free-camping/index.html', hubPage(rows, version, dataDate, isoDate, totals));

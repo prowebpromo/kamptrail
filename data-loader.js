@@ -148,7 +148,7 @@
   //    ahead of the clock is ignored, or a corrected clock would hold back every later save. A publication is as old as
   //    the latest request that returned its history, so a repeat visit makes the saved one newer.
   // 3. The saved metadata decides which history is in use: the copy stored under the hash it names, or withdrawn.json
-  //    when there is none (the only copy that versions before 2.71.1 kept). A new history waits in memory for its
+  //    when there is none (the only copy that versions before 2.72.0 kept). A new history waits in memory for its
   //    metadata, and replacePair saves the two so that a failure or an end of the visit at any step leaves one usable pair.
   // 4. A visitor who reads both history and metadata from the saved copies gets one pair (readSavedPair), also when another
   //    tab switches it meanwhile. A history from the network is never exchanged for a saved one: without metadata for it
@@ -250,7 +250,7 @@
     if(await belongsToSet(cache,target,data,load,url)&&load.current())await putCopy(cache,target.url,copy,load.asked);
   }
   // The history is under its own name first. Saving the metadata is the one step that switches the pair.
-  // withdrawn.json follows for versions before 2.71.1; until it does, the named copy is used.
+  // withdrawn.json follows for versions before 2.72.0; until it does, the named copy is used.
   async function replacePair(cache,target,copy,load,waiting){
     try{
       await stageHistory(cache,waiting);
@@ -1027,7 +1027,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.71.1',
+    version:'2.72.0',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){

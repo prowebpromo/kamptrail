@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  const VERSION = '2.71.1';
+  const VERSION = '2.72.0';
   const categories = Object.freeze({
     dump: {label: t("Dump station"), letter: 'D', color: '#6b3fa0'},
     water: {label: t("Water fill"), letter: 'W', color: '#1f6fb2'},
@@ -140,7 +140,8 @@
     if(tags.fee||tags.charge)parts.push(t("Fee reported: {0}", {"0":([tags.fee,tags.charge].filter(Boolean).join('; '))}));
     if(tags.shop)parts.push(t("Shop type: {0}", {"0":(tags.shop)}));
     if(tags.self_service)parts.push(t("Self service: {0}", {"0":(tags.self_service)}));
-    if(item.categories.includes('water'))parts.push(t("Drinking water: {0}", {"0":(tags.drinking_water==='yes'?t("tagged yes"):tags.drinking_water==='no'?t("tagged no (non-potable)"):t("not stated"))}));
+    if(item.categories.includes('water'))parts.push(t("Drinking water: {0}", {"0":(tags.drinking_water==='yes'?t("tagged yes"):tags.drinking_water==='no'?t("tagged no (non-potable)"):tags.drinking_water||t("not stated"))}));
+    if(item.categories.includes('water'))parts.push(t("Water quality and access are unverified. Check with the operator before drinking or cooking."));
     if(item.categories.includes('lpg'))parts.push(t("Cylinder refill not verified"));
     if(tags.opening_hours)parts.push(t("Hours reported: {0} (not live status)", {"0":(tags.opening_hours)}));
     if(tags.operator)parts.push(`Operator: ${tags.operator}`);

@@ -65,3 +65,36 @@ test('a stale or unreviewed ledger blocks publication without updating the evide
   delete hike.review;
   assert.throws(() => build(ledger), /verified without a review/);
 });
+
+test('each hike compares sibling guides without changing its selected trail or losing caveats', () => {
+  const descriptions = new Set();
+  for (const region of ['hike','moab','zion','gunnison']) {
+    const {files} = require('../scripts/build-' + region + '-pages.js').build();
+    const details = [...files].filter(([,html]) => decode(html.match(/href="\/(#stay=[^"]+)"/)[1]).hikes.length === 1);
+    assert.equal(details.length, 5);
+    for (const [rel, html] of details) {
+      const links = [...html.matchAll(/<a href="\/(hikes\/[^"]+)"/g)].map(m => m[1]).filter(p => details.some(([file]) => file === p));
+      assert.deepEqual(links.sort(), details.map(([p]) => p).filter(p => p !== rel).sort());
+      const graph = schema(html)['@graph'];
+      const trip = graph.find(node => node['@type'] === 'TouristTrip');
+      const desc = require('../scripts/build-state-pages.js').helpers.esc(trip.description);
+      descriptions.add(desc);
+      for (const attr of ['name="description"', 'property="og:description"', 'name="twitter:description"'])
+        assert.ok(html.includes('content="' + desc + '" ' + attr), rel + ' ' + attr);
+      if (region === 'moab') {
+        assert.ok(desc.startsWith(trip.itinerary.name));
+        assert.ok(html.includes(graph[0].mainEntity[0].acceptedAnswer.text));
+        assert.equal(graph.find(n => n['@type'] === 'WebPage').about.name, 'Arches National Park');
+      }
+    }
+    if (region === 'moab') {
+      const html = files.get('hikes/moab-double-arch.html');
+      assert.equal(html.match(/Same parking area/g).length, 2);
+      assert.match(html, /Separate distance UNKNOWN/);
+    }
+    if (region === 'zion') assert.match(files.get('hikes/zion-parus.html'), /Watchman Trail<\/a> · Watchman Trail closed pending repairs/);
+    if (region === 'hike') assert.match(files.get('hikes/moraine-trail.html'), /one way or round trip UNKNOWN/);
+    if (region === 'gunnison') assert.match(files.get('hikes/gunnison-neversink.html'), /map lists 1.0 mi/);
+  }
+  assert.equal(descriptions.size, 20);
+});
