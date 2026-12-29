@@ -49,8 +49,14 @@ const STATED_LIMIT = {
 };
 // What KampTrail looked for where no rule has been reviewed. These notes never state a rule as in force.
 const REVIEW_NOTE = {
-  MI: 'MDOT has proposed statewide rules for roadside facilities, including a 48-hour maximum stay. MDOT’s page still described them as proposed when KampTrail read it on December 29, 2026, and KampTrail could not confirm that they are in effect. Source: <a href="https://www.michigan.gov/mdot/travel/tourists/new-safety-rules-for-roadside-facilities" rel="noopener">MDOT, new safety rules for roadside facilities</a>.',
+  MI: 'MDOT has proposed statewide rules for roadside facilities, including a 48-hour maximum stay. On December 29, 2026 MDOT’s page still described them as proposed, and the state’s rulemaking record listed the filing and effective dates as pending. KampTrail does not treat them as in effect. Sources: <a href="https://www.michigan.gov/mdot/travel/tourists/new-safety-rules-for-roadside-facilities" rel="noopener">MDOT, new safety rules for roadside facilities</a> and <a href="https://ars.apps.lara.state.mi.us/Transaction/RFRTransaction?TransactionID=1603" rel="noopener">Michigan rulemaking record 2025-30 TP</a>.',
   IA: 'KampTrail read Iowa DOT’s rest area page on December 29, 2026. It gives no stay limit and no rule on overnight parking or camping. Source: <a href="https://iowadot.gov/modes-travel/roads-highways/maintenance/rest-areas" rel="noopener">Iowa DOT rest areas</a>.'
+};
+// What the location query leaves out (the `where` filters in scripts/fetch_official_rest_areas.py).
+const LIST_SCOPE = {
+  IN: 'The list covers sites INDOT marks as open. It leaves out temporarily closed sites, truck-only parking and Indiana Toll Road travel plazas.',
+  MI: 'The list covers sites MDOT marks as open. It leaves out sites with any other status.',
+  NV: 'The list covers sites Nevada DOT maintains and marks as open to traffic. It leaves out all others.'
 };
 // Link only to published directories. A neighboring state's rules never classify this state's records.
 const BORDERS = {
@@ -172,7 +178,7 @@ ${sources}
 <h2 id="list">${esc(name)} ${esc(kind)}</h2>
 ${exNote}${table(records, exceptions, `${name} ${kind}, ${fmt(n)} locations`, !notReviewed(policy))}
 <h2 id="method">How KampTrail compiled this page</h2>
-<p><strong>Method.</strong> KampTrail read ${esc(operator)}’s official location list on ${esc(listDate)} and kept each point with its source label, direction text and coordinates. ${notReviewed(policy) ? `KampTrail did not review statewide overnight rules. ${exCount ? 'Facility-specific entries apply only to the named locations.' : 'Overnight parking remains unverified.'}` : `KampTrail read the rules from the sources listed above on ${esc(policyDate)}. A rule appears here only if a source states it. Where the sources are silent, this page says so and does not guess.`}</p>
+<p><strong>Method.</strong> KampTrail read ${esc(operator)}’s official location list on ${esc(listDate)} and kept each point with its source label, direction text and coordinates. ${LIST_SCOPE[code] ? LIST_SCOPE[code] + ' ' : ''}${notReviewed(policy) ? `KampTrail did not review statewide overnight rules. ${exCount ? 'Facility-specific entries apply only to the named locations.' : 'Overnight parking remains unverified.'}` : `KampTrail read the rules from the sources listed above on ${esc(policyDate)}. A rule appears here only if a source states it. Where the sources are silent, this page says so and does not guess.`}</p>
 <p><strong>Not verified.</strong> KampTrail has not checked current openings, closures, parking capacity, fees, or whether a posted sign differs from the web page. KampTrail did not visit these locations. A stay limit is not permission to sleep overnight.</p>
 <p>“Nearest city” is a straight-line distance to the closest city of 5,000 or more people, not a driving distance. City data: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p>
 <section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Plan the trip</h2>
