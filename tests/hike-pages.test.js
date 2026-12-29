@@ -98,3 +98,15 @@ test('each hike compares sibling guides without changing its selected trail or l
   }
   assert.equal(descriptions.size, 20);
 });
+
+test('the Moab hub preview matches the five trail parking assignments',()=>{
+  const trails=require('../scripts/moab-access.js').catalog.trails;
+  assert.deepEqual(Object.fromEntries(trails.map(t=>[t.name,t.lot])),{
+    'Landscape Arch':'devils-garden-parking','Delicate Arch':'wolfe-ranch-parking',
+    'North and South Windows':'windows-parking','Double Arch':'windows-parking','Turret Arch':'windows-parking'
+  });
+  const png=require('node:fs').readFileSync('media/moab-parking.png');
+  assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630]);
+  const html=require('../scripts/build-moab-pages.js').build().files.get('hikes/moab.html');
+  assert.equal(html.split('https://kamptrail.com/media/moab-parking.png').length-1,3);
+});
