@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.71.0', messages:{
+  global.KampTrailI18nFr = {version:'2.71.1', messages:{
   "{state}, {miles} mi from {city}": "{state}, à {miles} mi de {city}",
   "{state}, {miles} mi from {city}, {cityState}": "{state}, à {miles} mi de {city}, {cityState}",
   "{miles} mi from {city}, {cityState}": "à {miles} mi de {city}, {cityState}",
@@ -312,6 +312,8 @@
   "This place now has a current listing": "Ce lieu a maintenant une fiche actuelle",
   "Listed now as: {name}": "Nom actuel : {name}",
   "Your saved stop, notes and dates stay on this older record.": "Votre étape enregistrée, vos notes et vos dates restent sur cette ancienne fiche.",
+  "Campsite details open where you can see them": "Les détails du camping s’ouvrent là où vous pouvez les voir",
+  "On a phone, choosing a campsite from search, the list, a saved stop or a shared link now brings the map into view, so its details no longer open below the screen. Search also reads a state typed with periods, for example: Albany, N.Y. “RV” with a state code finds the same campgrounds with or without the comma or periods. With KampTrail open in two tabs, an older tab no longer replaces the newer list saved for offline use.": "Sur un téléphone, choisir un camping dans la recherche, la liste, un arrêt enregistré ou un lien partagé amène maintenant la carte à l’écran : les détails ne s’ouvrent plus sous celui-ci. La recherche comprend aussi un État écrit avec des points, par exemple : Albany, N.Y. « RV » suivi du code d’un État trouve les mêmes campings avec ou sans la virgule ou les points. Avec KampTrail ouvert dans deux onglets, un ancien onglet ne remplace plus la liste plus récente enregistrée pour l’utilisation hors ligne.",
   "Retired listings can now point to the current one": "Les fiches retirées peuvent maintenant mener à la fiche actuelle",
   "When a campground’s map record is replaced, the old listing opens as a historical record. If the replacement has been reviewed, that record now has a button to the current listing. Saved stops, notes and dates are never changed. A similar name is not enough for a link, so most historical records have none.": "Quand la fiche d’un camping est remplacée sur la carte, l’ancienne s’ouvre comme fiche historique. Si le remplacement a été vérifié, cette fiche a maintenant un bouton vers la fiche actuelle. Les étapes enregistrées, les notes et les dates ne changent jamais. Un nom semblable ne suffit pas, donc la plupart des fiches historiques n’ont pas de bouton.",
   "Close historical listing": "Fermer la fiche historique",

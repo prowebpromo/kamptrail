@@ -63,11 +63,20 @@
   let history=null,historyTask=null,historyIds=new Map(),historyDigest=null,indexTask=null,catalogueGeneration=0;
   const historyDigests=new WeakMap();
   const historyUnavailable=(binding=false)=>Object.assign(new Error(t('Listing history is unavailable. Reconnect and retry before opening campsite records.')),{historyBinding:binding});
+  // withdrawals: the same history with the listings that a later confirmed one withdrew. The digest stays that of the file.
+  let historyFromSaved=false;
+  function useHistory(data,withdrawals,saved){
+    history=window.KampTrailListingHistory.validateHistory(withdrawals);historyDigest=historyDigests.get(data);historyFromSaved=saved;
+    historyIds=window.KampTrailListingHistory.historyMap(history);state.historyStatus='ready';return history;
+  }
   async function ensureHistory(){
     if(history)return history;
     if(!historyTask){const generation=catalogueGeneration;historyTask=(async()=>{
       state.historyStatus='loading';
-      try{const data=await fetchJSON('data/campsites/withdrawn.json');if(generation!==catalogueGeneration)throw historyUnavailable();history=window.KampTrailListingHistory.validateHistory(data);historyDigest=historyDigests.get(data);historyIds=window.KampTrailListingHistory.historyMap(history);state.historyStatus='ready';return history;}
+      try{const data=await fetchJSON('data/campsites/withdrawn.json');if(generation!==catalogueGeneration)throw historyUnavailable();
+        const saved=savedReads.has(data);if(!saved)confirmed={data,asked:askedAt.get(data)};
+        const withdrawals=saved?await withLaterWithdrawals(data):data;if(generation!==catalogueGeneration)throw historyUnavailable();
+        return useHistory(data,withdrawals,saved);}
       catch(error){if(generation===catalogueGeneration)state.historyStatus='unavailable';throw historyUnavailable();}
       finally{if(generation===catalogueGeneration){historyTask=null;notify();}}
     })();}
@@ -76,15 +85,16 @@
   const activeFeature=feature=>history?window.KampTrailListingHistory.filterActiveFeature(feature,history):null;
   function checkHistoryBinding(data){if(!historyDigest||data?.history_sha256!==historyDigest){state.historyMismatch=true;throw historyUnavailable(true);}}
   async function ensureAdmission(){await ensureHistory();if(!state.index)await loadIndex();checkHistoryBinding(state.index);state.historyStatus='ready';}
+  const textHash=async text=>[...new Uint8Array(await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(v=>v.toString(16).padStart(2,'0')).join('');
   async function decodeDataset(response,target,url){
     if(target?.kind==='geojson'){
-      const raw=await response.text(),hash=[...new Uint8Array(await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)))].map(v=>v.toString(16).padStart(2,'0')).join('');
+      const raw=await response.text(),hash=await textHash(raw);
       if(state.index?.source_sha256?.[url]!==hash)throw historyUnavailable(true);
       return JSON.parse(raw);
     }
     if(target?.kind!=='history')return response.json();
     const raw=await response.text(),data=JSON.parse(raw);window.KampTrailListingHistory.validateHistory(data);
-    historyDigests.set(data,[...new Uint8Array(await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)))].map(v=>v.toString(16).padStart(2,'0')).join(''));return data;
+    historyDigests.set(data,await textHash(raw));return data;
   }
   function getVisibleStates(map=state.map) {
     if(!map)return [];
@@ -123,33 +133,196 @@
   let loadOrder=0;
   function startLoad(){
     const generation=catalogueGeneration;let replaced=false;
-    const load={order:++loadOrder,generation,abort:null,
+    const load={order:++loadOrder,asked:0,generation,abort:null,
       current:()=>!replaced&&generation===catalogueGeneration,
       check(){if(!load.current())throw historyUnavailable();},
       replace(){replaced=true;load.abort?.();}};
     return load;
   }
-  // Saved copies are written one at a time per file, and never by an older request over a newer one.
-  const cacheWrites=new Map();
-  function saveResponse(target,copy,load){
+  // The saved copies are shared by every open tab. The catalogue files among them form one set: the listing history, the
+  // metadata (index.json) and name files made for that history, and the listing files whose hashes the metadata names.
+  // Only this loader writes that set. The service worker passes the loader's requests through.
+  // 1. A file is saved only when it belongs to the saved set. Belonging counts before age: a copy that does not belong
+  //    never keeps out one that does, whenever either was requested.
+  // 2. Between two copies that belong equally, the one requested later stays. The time is kept with the copy. A time
+  //    ahead of the clock is ignored, or a corrected clock would hold back every later save. A publication is as old as
+  //    the latest request that returned its history, so a repeat visit makes the saved one newer.
+  // 3. The saved metadata decides which history is in use: the copy stored under the hash it names, or withdrawn.json
+  //    when there is none (the only copy that versions before 2.71.1 kept). A new history waits in memory for its
+  //    metadata, and replacePair saves the two so that a failure or an end of the visit at any step leaves one usable pair.
+  // 4. A visitor who reads both history and metadata from the saved copies gets one pair (readSavedPair), also when another
+  //    tab switches it meanwhile. A history from the network is never exchanged for a saved one: without metadata for it
+  //    the listings stay unavailable.
+  // 5. A withdrawal that the site confirmed stays in force. A new history is saved under its own name as soon as it
+  //    arrives. While the older pair is used, listings that the later history withdrew are historical there too
+  //    (withLaterWithdrawals). This only removes listings. Nothing else of the later publication is shown.
+  const cacheWrites=new Map(),REQUESTED='X-KampTrail-Requested';
+  const IN_SET=['history','index','search','identityHosts','geojson'];
+  let pendingHistory=null,confirmed=null; // confirmed: the last history this tab received from the network. A reset keeps it.
+  const askedAt=new WeakMap();
+  const savedReads=new WeakSet(); // Data that came from the saved copies, not from the network.
+  const savedURL=name=>new URL('data/campsites/'+name,window.location.href).href;
+  async function acrossTabs(target,write){
+    const locks=globalThis.navigator?.locks;if(!locks?.request)return write();
+    // One turn for the whole set. Listing files only read the metadata, so they can share a turn with each other.
+    const name=target.name+(IN_SET.includes(target.kind)?'':':'+target.url),mode=target.kind==='geojson'?'shared':'exclusive';
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3000);
+    try{return await locks.request(name,{mode,signal:controller.signal},()=>{clearTimeout(timer);return write();});}finally{clearTimeout(timer);}
+  }
+  const isOlder=(saved,asked)=>{const at=Number(saved?.headers?.get(REQUESTED));return at>asked&&at<=Date.now();};
+  async function putCopy(cache,url,copy,asked){
+    if(!copy.headers)return cache.put(url,copy);
+    const headers=new Headers(copy.headers);headers.set(REQUESTED,String(asked));
+    return cache.put(url,new Response(copy.body,{status:copy.status,statusText:copy.statusText,headers}));
+  }
+  const readSaved=async copy=>{try{return copy?await copy.json():null;}catch{return null;}};
+  const HISTORY_COPY=/\/withdrawn\.([a-f0-9]{64})\.json$/;
+  async function savedHistory(cache){
+    const named=(await readSaved(await cache.match(savedURL('index.json'))))?.history_sha256;
+    return (named&&await cache.match(savedURL(`withdrawn.${named}.json`)))||cache.match(savedURL('withdrawn.json'));
+  }
+  const savedHistoryHash=async cache=>{const saved=await savedHistory(cache);return saved?textHash(await saved.text()):null;};
+  const requestTime=copy=>{const at=Number(copy?.headers?.get(REQUESTED));return at>0&&at<=Date.now()?at:0;};
+  // When the history in use was last requested. It can be saved twice, and either copy can have the later time.
+  async function historyTime(cache){
+    const used=await savedHistory(cache),other=await cache.match(savedURL('withdrawn.json'));if(!used)return 0;
+    const time=requestTime(used),otherTime=requestTime(other);
+    return otherTime>time&&await textHash(await other.text())===await textHash(await used.text())?otherTime:time;
+  }
+  const historyIsNewer=async(cache,asked)=>await historyTime(cache)>asked;
+  async function saveHistory(cache,target,copy,data,load){
+    if(await historyIsNewer(cache,load.asked))return;
+    const hash=historyDigests.get(data),index=await readSaved(await cache.match(savedURL('index.json')));
+    if(index?.history_sha256&&index.history_sha256!==hash){
+      pendingHistory={hash,copy,asked:load.asked,generation:load.generation};
+      await stageHistory(cache,pendingHistory);await dropUnusedHistories(cache);return;
+    }
+    pendingHistory=null;await renewHistory(cache,hash,copy,load.asked);
+  }
+  // Under its own name a history changes nothing about the pair in use, except that its withdrawals already count.
+  async function stageHistory(cache,waiting){
+    const url=savedURL(`withdrawn.${waiting.hash}.json`),there=await cache.match(url);
+    if(!there||requestTime(there)<waiting.asked)await putCopy(cache,url,waiting.copy.clone(),waiting.asked).catch(error=>{if(!there)throw error;});
+  }
+  // The history in use again: both copies take the new time, each on its own, so one failed write does not stop the
+  // other. A tab of an earlier version writes withdrawn.json without a time.
+  async function renewHistory(cache,hash,copy,asked){
+    const named=savedURL(`withdrawn.${hash}.json`),urls=[savedURL('withdrawn.json')];if(await cache.match(named))urls.push(named);
+    const done=await Promise.allSettled(urls.map(url=>putCopy(cache,url,copy.clone(),asked)));
+    await dropUnusedHistories(cache);const failed=done.find(result=>result.status==='rejected');if(failed)throw failed.reason;
+  }
+  // Named copies other than the history in use, latest first, that were requested after it.
+  async function laterHistories(cache,used){
+    const time=await historyTime(cache),later=[];
+    for(const {url} of await cache.keys()){
+      const hash=HISTORY_COPY.exec(url)?.[1];if(!hash||hash===used)continue;
+      const copy=await cache.match(url),at=requestTime(copy);if(copy&&(!at||at>time))later.push({url,copy,at});
+    }
+    return later.sort((a,b)=>b.at-a.at);
+  }
+  // Every id that either history reserves. A row whose ids are partly in the later history keeps the others.
+  function joinHistories(later,earlier){
+    const taken=new Set(later.listings.flatMap(row=>[row.id,...row.legacy_ids])),rest=[];
+    for(const row of earlier.listings){
+      const ids=[row.id,...row.legacy_ids].filter(id=>!taken.has(id));if(!ids.length)continue;
+      const own=items=>items.filter(item=>ids.includes(item.source_record_id));
+      rest.push({...row,id:ids[0],legacy_ids:ids.slice(1),source_dates:own(row.source_dates),source_urls:own(row.source_urls)});
+    }
+    return {...later,listings:[...later.listings,...rest]};
+  }
+  async function withLaterWithdrawals(data){
+    const used=historyDigests.get(data),target=datasetCacheTarget('data/campsites/withdrawn.json'),cache=await window.caches.open(target.name);
+    const time=await historyTime(cache),later=[];
+    if(confirmed&&historyDigests.get(confirmed.data)!==used&&confirmed.asked>time)later.push(confirmed.data);
+    const copies=(await laterHistories(cache,used)).map(item=>item.copy),plain=await cache.match(target.url);
+    // A tab of an earlier version can save a new history here before its metadata, and without a time.
+    if(plain&&(!requestTime(plain)||requestTime(plain)>time))copies.push(plain);
+    for(const copy of copies)try{later.push(await decodeDataset(copy,target));}catch{}
+    return later.filter(other=>historyDigests.get(other)!==used).reduceRight((all,other)=>joinHistories(other,all),data);
+  }
+  async function saveIndex(cache,target,copy,data,load,url){
+    const waiting=pendingHistory;
+    if(waiting?.hash===data.history_sha256&&waiting?.generation===catalogueGeneration&&!await historyIsNewer(cache,waiting.asked)){
+      if(await savedHistoryHash(cache)!==waiting.hash)return replacePair(cache,target,copy,load,waiting);
+      // Another tab saved this history meanwhile. Its metadata can be the later one, so the ordinary rules decide.
+      pendingHistory=null;await renewHistory(cache,waiting.hash,waiting.copy,waiting.asked);
+    }
+    if(await belongsToSet(cache,target,data,load,url)&&load.current())await putCopy(cache,target.url,copy,load.asked);
+  }
+  // The history is under its own name first. Saving the metadata is the one step that switches the pair.
+  // withdrawn.json follows for versions before 2.71.1; until it does, the named copy is used.
+  async function replacePair(cache,target,copy,load,waiting){
+    try{
+      await stageHistory(cache,waiting);
+      if(!load.current())return;
+      await putCopy(cache,target.url,copy,load.asked);
+      if(pendingHistory===waiting)pendingHistory=null;
+      // Without browser locks another tab can have removed the named copy meanwhile.
+      await stageHistory(cache,waiting);
+      await putCopy(cache,savedURL('withdrawn.json'),waiting.copy,waiting.asked);
+    }finally{await dropUnusedHistories(cache);}
+  }
+  // The saved metadata and its history, read again when another tab switches the pair between the two reads.
+  async function readSavedPair(){
+    const target=datasetCacheTarget('data/campsites/index.json'),cache=await window.caches.open(target.name);
+    for(let turn=0;turn<3;turn++){
+      const index=await readSaved(await cache.match(target.url)),copy=index&&await savedHistory(cache);
+      if(!copy||!validDataset(index,target))return null;
+      const data=await decodeDataset(copy,{kind:'history'});
+      if(historyDigests.get(data)===index.history_sha256)return {index,history:data};
+    }
+    return null;
+  }
+  // Removes named copies that are not in use, except the latest one requested after it (rule 5).
+  async function dropUnusedHistories(cache){
+    try{
+      const used=(await readSaved(await cache.match(savedURL('index.json'))))?.history_sha256;if(!used)return;
+      const keep=(await laterHistories(cache,used))[0]?.url;
+      for(const {url} of await cache.keys()){const hash=HISTORY_COPY.exec(url)?.[1];if(hash&&hash!==used&&url!==keep)await cache.delete(url);}
+    }catch{}
+  }
+  async function belongsToSet(cache,target,data,load,url){
+    const index=target.kind==='index'?null:await readSaved(await cache.match(savedURL('index.json')));
+    // decodeDataset has checked this file against the metadata in use, so that hash is the file's own.
+    if(target.kind==='geojson')return !index?.source_sha256||index.source_sha256[url]===state.index?.source_sha256?.[url];
+    const hash=await savedHistoryHash(cache),sources=index&&JSON.stringify(index.source_sha256);
+    // 0: made for another history. 1: made for the saved history. 2: also from the same listing files as the metadata.
+    const fit=file=>!file||(hash&&file.history_sha256!==hash)?0:target.kind==='search'&&sources&&JSON.stringify(file.source_sha256)===sources?2:1;
+    const own=fit(data),best=target.kind==='search'&&sources?2:1;if(!own)return false;
+    const saved=await cache.match(target.url),older=isOlder(saved,load.asked);if(!saved||(own===best&&!older))return true;
+    const other=fit(await readSaved(saved));return own===other?!older:own>other;
+  }
+  function saveResponse(target,copy,data,load,url){
     const last=cacheWrites.get(target.url)||{order:0,done:Promise.resolve()};
     const done=last.done.then(async()=>{
       const cache=await window.caches.open(target.name),entry=cacheWrites.get(target.url);
       if(!load.current()||load.order<entry.order)return;
-      entry.order=load.order;await cache.put(target.url,copy);
+      entry.order=load.order;
+      await acrossTabs(target,async()=>{
+        if(!load.current())return;
+        if(target.kind==='history')return saveHistory(cache,target,copy,data,load);
+        if(target.kind==='index')return saveIndex(cache,target,copy,data,load,url);
+        const wanted=IN_SET.includes(target.kind)?await belongsToSet(cache,target,data,load,url):!isOlder(await cache.match(target.url),load.asked);
+        if(wanted&&load.current())await putCopy(cache,target.url,copy,load.asked);
+      });
     }).catch(error=>console.warn('Offline data cache unavailable:',error.message));
     cacheWrites.set(target.url,Object.assign(last,{done}));
     return done;
   }
   async function fetchJSON(url,load=startLoad()) {
     const controller=new AbortController(), target=datasetCacheTarget(url);
-    const timer=setTimeout(()=>controller.abort(),12000);load.abort=()=>controller.abort();
+    // The time the file itself is requested. What the load waited for before that does not make it older.
+    load.asked=Date.now();
+    const controlled=!!globalThis.navigator?.serviceWorker?.controller;
+    // Behind the worker these files always fell back to the saved copy after 8 seconds.
+    const patience=controlled&&['index','identityHosts','geojson'].includes(target?.kind)?8000:12000;
+    const timer=setTimeout(()=>controller.abort(),patience);load.abort=()=>controller.abort();
     try {
       // Ask the worker to signal network loss even if navigator.onLine is still true.
       // Validation, exact-byte history binding and cache ownership stay here.
-      const pageOwned=['history','amenityEvidence','usfsSiteEvidence','search'].includes(target?.kind);
+      const pageOwned=[...IN_SET,'amenityEvidence','usfsSiteEvidence'].includes(target?.kind);
       const options={signal:controller.signal};
-      if(pageOwned && globalThis.navigator?.serviceWorker?.controller)
+      if(pageOwned && controlled)
         options.headers={'X-KampTrail-Fallback':'page'};
       const response=await fetch(url,options);load.check();
       if(pageOwned && response.status===204 && response.headers.get('X-KampTrail-Offline')==='1')
@@ -162,15 +335,19 @@
       if (target && !validDataset(data,target)) throw new Error('Invalid campsite data');
       // A name list for another listing history is refused here, so it is never saved.
       if(target?.kind==='search')checkHistoryBinding(data);
+      askedAt.set(data,load.asked);
       // Persist the original, validated response even before a service worker controls this visit.
-      if (target && copy) {await saveResponse(target,copy,load);load.check();}
+      if (target && copy) {await saveResponse(target,copy,data,load,url);load.check();}
       return data;
     } catch(error) {
       load.check();
       if (target && !(target.kind==='search' && error.historyBinding)) {
         try {
-          const cache=await window.caches.open(target.name), cached=await cache.match(target.url);
-          if (cached?.ok) { const data=await decodeDataset(cached,target,url);load.check();if(validDataset(data,target))return data; }
+          const cache=await window.caches.open(target.name), cached=await (target.kind==='history'?savedHistory(cache):cache.match(target.url));
+          if (cached?.ok) { const data=await decodeDataset(cached,target,url);load.check();
+            // A saved name file for another history counts as not saved. The history and metadata in use are fine.
+            const belongs=!['search','identityHosts'].includes(target.kind)||data?.history_sha256===historyDigest;
+            if(belongs&&validDataset(data,target)){savedReads.add(data);return data;} }
         } catch(cacheError) { console.warn('Saved data could not be read:',cacheError.message); }
       }
       load.check();
@@ -183,7 +360,7 @@
     if(typeof CustomEvent==='function')window.dispatchEvent(new CustomEvent('kamptrail:dataupdated',{detail}));
   }
   async function loadIndex() {
-    if(!indexTask){const generation=catalogueGeneration;indexTask=(async()=>{await ensureHistory();const data=await fetchJSON('data/campsites/index.json');if(generation!==catalogueGeneration)throw historyUnavailable();checkHistoryBinding(data);state.index=data;if(check.states)checkMetadata().then(()=>announceCheck());return data;})().catch(error=>{if(generation===catalogueGeneration)state.historyStatus='unavailable';throw historyUnavailable();}).finally(()=>{if(generation===catalogueGeneration)indexTask=null;});}
+    if(!indexTask){const generation=catalogueGeneration;indexTask=(async()=>{await ensureHistory();let data=await fetchJSON('data/campsites/index.json');if(generation!==catalogueGeneration)throw historyUnavailable();if(historyFromSaved&&savedReads.has(data)&&data.history_sha256!==historyDigest){const pair=await readSavedPair().catch(()=>null),withdrawals=pair&&await withLaterWithdrawals(pair.history);if(generation!==catalogueGeneration)throw historyUnavailable();if(pair){useHistory(pair.history,withdrawals,true);data=pair.index;savedReads.add(data);}}checkHistoryBinding(data);state.index=data;if(check.states)checkMetadata().then(()=>announceCheck());return data;})().catch(error=>{if(generation===catalogueGeneration)state.historyStatus='unavailable';throw historyUnavailable();}).finally(()=>{if(generation===catalogueGeneration)indexTask=null;});}
     return indexTask;
   }
   // 2.67.0: whether the state of a listing may be shown. One answer for the whole app, kept here because every path
@@ -463,6 +640,11 @@
       state.usfsDetails=data;
     }catch(err){console.warn('Forest Service site evidence unavailable; listings still load.',err.message);}
   }
+  let followedSwitch=false;
+  async function savedCopiesSwitched(){
+    const pair=await readSavedPair().catch(()=>null),key=index=>JSON.stringify([index?.history_sha256,index?.source_sha256]);
+    return !!pair&&key(pair.index)!==key(state.index);
+  }
   async function loadState(code,{retry=false}={}) {
     if(!STATE_BOUNDS[code])return;
     ensureIdentity(retry);
@@ -486,6 +668,12 @@
         updateMarkers(); // Terrain lookup must not delay otherwise usable campsite markers.
         await loadElevation(code,retry);
       }catch(error){
+        if(generation!==catalogueGeneration)return;
+        // Another tab switched the saved copies after this one read their metadata. With no listings shown yet, a
+        // page that runs from saved copies starts again once from the current ones.
+        if(!followedSwitch&&historyFromSaved&&savedReads.has(state.index)&&!error.historyBinding&&!state.loadedStates.size&&await savedCopiesSwitched()&&generation===catalogueGeneration&&!state.loadedStates.size){
+          followedSwitch=true;await api.retryHistory().catch(()=>{});return;
+        }
         if(generation!==catalogueGeneration)return;
         const message=error.name==='AbortError'?'Request timed out':error.message;
         state.failed.set(code,{error:message,at:Date.now()});
@@ -839,7 +1027,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.71.0',
+    version:'2.71.1',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
@@ -873,7 +1061,7 @@
       if(force){searchLoad?.replace();state.searchIndexPromise=null;resolvedRedirects.clear();}
       if(!state.searchIndexPromise){
         const load=searchLoad=startLoad();
-        state.searchIndexPromise=(async()=>{
+        state.searchIndexPromise=load.result=(async()=>{
           try{
             await ensureAdmission();load.check();
             const d=await fetchJSON('data/campsites/search-index.json',load);load.check();
@@ -885,8 +1073,9 @@
             return data;
           }catch(error){
             if(load.current()){state.searchIndexPromise=null;throw error;}
-            // A caller of a replaced request gets the list that replaced it. After a reset there is none to give.
-            if(searchLoad!==load&&searchLoad?.current()&&searchLoad.generation===load.generation){const now=state.searchIndexPromise||check.index?.data;if(now)return now;}
+            // A caller of a replaced request gets the answer of the request that replaced it, a failure included.
+            // After a reset there is none to give.
+            if(searchLoad!==load&&searchLoad?.current()&&searchLoad.generation===load.generation)return searchLoad.result;
             throw historyUnavailable();
           }
         })();
@@ -1003,6 +1192,13 @@
     loadStates:async codes=>{const result=await loadBatch(codes,true);if(detailVisible()&&window.KampTrailForecast?.active(api.getCurrentFilters()))await window.KampTrailForecast.ensureStates(codes);return result;},
     refresh:()=>detailVisible()?loadBatch(getVisibleStates(),true):Promise.resolve(api.getLoadStatus()),
     getStateTotals:stateTotals,
+    // Brings the whole map into view, or its top when it is taller than the screen. A popup opens low in the map, so a
+    // map that is only partly on screen can hide it. Every way of opening a listing passes through here.
+    showMap(){
+      const box=state.map?.getContainer?.();if(!box?.scrollIntoView)return;
+      const {top,bottom,height}=box.getBoundingClientRect();if(top>-1&&bottom<innerHeight+1)return;
+      box.scrollIntoView({block:height<=innerHeight?'nearest':'start',behavior:'instant'});state.config.onShowMap?.();
+    },
     // `current`, when given, is the caller's check that it still wants this campsite (2.66.3, WO-08 M11).
     // A superseded request resets no filters, moves nothing and opens no popup.
     focusCampsite(id,{preserveFilters=false,current=null}={}){
@@ -1013,7 +1209,7 @@
       if(!marker && !preserveFilters && typeof window.KampTrailFilters?.reset==='function') {window.KampTrailFilters.reset();marker=state.markers.get(site.properties.id);}
       if(!marker) {window.showToast?.(t("This campsite is hidden by your filters. Reset Filters to view it on the map."),'info',7000);return false;}
       const focusSeq=state.focusSeq=(state.focusSeq||0)+1;
-      state.map.closePopup();
+      state.map.closePopup();api.showMap();
       // Open the popup against final map coordinates; a concurrent zoom reset can undo its autopan.
       const [lon,lat]=site.geometry.coordinates;state.map.setView([lat,lon],14,{animate:false});syncMode();
       // Chunked cluster loading can lag behind a focus request, so wait until the marker is placed.

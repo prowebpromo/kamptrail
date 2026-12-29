@@ -25,6 +25,24 @@ test('a comma always marks the state, a full state name counts at the end, and a
   for(const text of ['fork or','camp in','south fork campground','wy','wyoming',', wy','south fork, zz','south fork,'])assert.equal(q(text),null,text);
 });
 
+test('2.71.1: a dotted state after a comma is the state, and nothing else is rewritten',()=>{
+  const all={...names,LA:'Louisiana',NV:'Nevada'},q=text=>DataQuality.stateQualifier(text,all,normalize),plain=text=>DataQuality.plainState(text,all);
+  for(const text of ['Albany, N.Y.','Albany, N.Y','Albany, N. Y.','Albany, n.y.','Albany,N.Y.','Albany, N Y','Albany, NY.'])assert.deepEqual(q(text),{name:'albany',state:'NY'},text);
+  assert.deepEqual(q('New Port Richey, N.Y.'),{name:'new port richey',state:'NY'});
+  assert.deepEqual(q('Mountain View, N.V.'),{name:'mountain view',state:'NV'});
+  assert.deepEqual(q('Morgantown, W.V.'),{name:'morgantown',state:'WV'});
+  assert.equal(plain('Washington, D.C.'),'Washington, DC');
+  // No comma, not a state, or no name before it: the text stays as typed.
+  for(const text of ['Albany N.Y.','Washington D.C.','D.C.','R.V.','R.V. LA','R.V., Louisiana',', N.Y.','Camp, Z.Z.','A.C. Nelsen Camping Area','Albany, N.','Albany, N.Y.C.','40.1, -105.2'])assert.equal(plain(text),text);
+});
+test('2.71.1: RV before a state code is read the same with dots, spaces or neither, with or without a comma',()=>{
+  const all={...names,LA:'Louisiana'},q=text=>DataQuality.stateQualifier(text,all,normalize),read=text=>{const hit=q(text);return hit&&[hit.name.replaceAll(' ',''),hit.state];};
+  for(const text of ['RV, LA','R.V., LA','R V, LA','RV LA','rv la','R.V. LA','R V LA','RV Louisiana','R.V. Louisiana','RV, L.A.'])assert.deepEqual(read(text),['rv','LA'],text);
+  assert.deepEqual(read('rv me'),['rv','ME']);
+  // Other two-word texts keep the rule: the last word may be part of a name.
+  for(const text of ['fork or','camp in','mt ok','la or','el me','rv','R.V.','rv park','rv zz'])assert.equal(q(text),null,text);
+});
+
 test('the nearest city is the least great-circle distance, from arithmetic every engine computes the same way',()=>{
   const places=[{name:'A',state:'WY',lat:44.8,lng:-106.96},{name:'B',state:'MT',lat:45.78,lng:-108.5},{name:'C',state:'WY',lat:44.35,lng:-106.7}];
   const near=DataQuality.nearestPlace(places,44.2784612,-106.9455333);
