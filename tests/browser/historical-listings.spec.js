@@ -101,6 +101,19 @@ test('a saved place outside the 50 states opens with the reason, and the saved s
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('kt_trip')))).toEqual([saved]);
 });
 
+test('a saved stop at an ended event camp opens the notice with the source end date, on the published catalogue',async({page})=>{
+ const id='osm:node:12109309470',stop={id,feature:{type:'Feature',geometry:{type:'Point',coordinates:[-119.2,40.78]},properties:{id,name:'Fire Camp, Station 3',type:'established',fee_status:'free'}},note:'My note',arrive:'2026-08-31',depart:'2026-09-06'};
+ await page.route(/^https:\/\//,r=>r.abort());
+ await page.addInitScript(s=>localStorage.setItem('kt_trip',JSON.stringify([s])),stop);
+ await page.goto('/?source=pwa#site='+id);const popup=page.locator('.kt-historical-listing');
+ await expect(popup).toContainText('Fire Camp, Station 3');await expect(popup).toContainText('The source lists this as a temporary place with an end date of 2026-09-07.');
+ await page.screenshot({path:test.info().outputPath('ended-event-camp.png')});
+ // The map holds Nevada's listings and none of them is in the event city.
+ const found=await page.evaluate(async()=>{await KampTrailData.loadStates(['NV']);const all=KampTrailData.getAllCampsites();return {all:all.length,city:all.filter(f=>Math.abs(f.geometry.coordinates[1]-40.783)<0.03&&Math.abs(f.geometry.coordinates[0]+119.21)<0.03).map(f=>f.properties.name)};});
+ expect(found.all).toBeGreaterThan(100);expect(found.city).toEqual([]);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('kt_trip')))).toEqual([stop]);
+});
+
 const link={version:1,replacements:[{old_id:'osm:node:99',new_id:'ridb:123',verified_by:'A reviewer',verified_at:'2026-12-27',source_note:'Same edit'}]};
 for(const width of [390,1280])test(`a reviewed replacement is offered as a link and the saved stop is untouched at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:844});await fixture(page);await page.route('**/data/campsites/replacements.json',r=>r.fulfill({json:link}));

@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-27T11:14:13.614Z",
-  "total_sites": 33582,
+  "total_sites": 33460,
   "states": [
     {
       "state": "AK",
@@ -132,7 +132,7 @@
     },
     {
       "state": "NV",
-      "count": 381
+      "count": 259
     },
     {
       "state": "NY",
@@ -205,7 +205,7 @@
   ],
   "source": "saved-merged-snapshots",
   "version": "3.0",
-  "history_sha256": "7945d78e68b4d1c24325e3385fe9181bcd2baa4f3292f6357490fe43b9bde662",
+  "history_sha256": "80b864af0f8e83ec458d8aae31242550ecbdbe90efcf758c6d9ea9865e366993",
   "source_sha256": {
     "data/campsites/AK_merged.geojson": "2d471f85470560a1b60a34b8551e520dcdd37d48f95a01a6719d29bc943fd49e",
     "data/campsites/agency/AK.geojson": "2d46378afb60167028c166ead670246b91be918dc1676b51cbe776d05dba3cf3",

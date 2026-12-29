@@ -104,12 +104,13 @@ test('listing details come from the listing\'s own record, and one place has one
   assert.equal(F.facts(null).manager,null);
   assert.equal(F.facts({stay_limit:'Day use only'}).dayUse,true);
 });
-test('a temporary event camp is never listed as a place to camp, and the page says how many were left off',()=>{
+test('a temporary event camp is never listed as a place to camp, and none is left in the catalogue to leave off',()=>{
   const F=require('../scripts/listing-facts.js'),records=F.loadRecords();
   let temporary=0;
   for(const [id,r] of records)if(F.isTemporary(r)){temporary++;for(const [rel,html] of built.files)assert.ok(!html.includes('#site='+encodeURIComponent(id)+'"'),rel+' '+id);}
   assert.ok(temporary>0);
-  assert.match(built.files.get('free-camping/nevada.html'),/104 /);
+  // 2.72.3 took them out of the catalogue, so the Nevada page has nothing left to leave out.
+  assert.doesNotMatch(built.files.get('free-camping/nevada.html'),/This page leaves out|Palinka Lounge|Vietnamese Iced Coffee/);
 });
 test('state rules carry an official source and the date it was read, only for the 17 states that were read',()=>{
   const {READ,RULES}=require('../scripts/state-camping-rules.js');
