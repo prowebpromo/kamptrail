@@ -36,3 +36,7 @@ Fixes from the outside quality rater audit of December 29, 2026 (items KT-FIX-01
 - `/free-camping/louisiana.html` returns 200 with its new title. `/rv-water-fill/arizona.html` returns 301 to the note at `/rv-water-fill/#arizona`.
 - `sitemap.xml` has a `lastmod` on every entry.
 - `/rv-water-fill/`, `/free-camping/new-hampshire.html`, `/rest-areas/florida.html` and `/hikes/zion.html` load on a phone and a desktop.
+
+## Live check, December 29, 2026
+
+`release.json` showed cdd34063, version 2.72.4 and cache kt-v150. The Louisiana page kept its address and showed its new title. The old Arizona water address, with and without a query string, reached the note at `/rv-water-fill/#arizona`. All 111 sitemap entries had a `lastmod`. The New Hampshire, Florida, Zion and Texas dump pages loaded with their changes and were indexable. Phone width was checked on a local build with the same shell digest (3fc40fcfd538), not on the live site.
