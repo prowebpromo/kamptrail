@@ -123,7 +123,7 @@
         "camping": "prohibited",
         "max_stay_hours": null,
         "conditions": [
-          "Duration remains qualified text: interstate facilities have a 10-consecutive-hour limit; other state-highway routes have 16 consecutive hours. No single statewide hour value.",
+          "The stay limit is 10 consecutive hours at interstate facilities and 16 consecutive hours on other state-highway routes. There is no single statewide limit.",
           "This policy adds no facility locations. Exact managing-agency and facility-class identity must be independently established before it can apply."
         ]
       },
@@ -253,7 +253,7 @@
       "interpretation": "Only the explicit activity facts are classified. Sleeping, current opening, capacity and every qualified duration remain unknown unless separately established."
     },
     {
-      "id": "caltrans-safety_roadside_rest_area-20261031",
+      "id": "caltrans-safety_roadside_rest_area-20261229",
       "scope": {
         "state": "CA",
         "operator": "caltrans",
@@ -262,22 +262,35 @@
       "rules": {
         "overnight_parking": "unknown",
         "sleeping_in_vehicle": "unknown",
-        "camping": "unknown",
+        "camping": "prohibited",
         "max_stay_hours": null,
-        "conditions": []
+        "conditions": [
+          "21 CCR 2205, as quoted in Chapter G of the Caltrans Maintenance Manual: no camping, no tents or other shelters, and no parking or remaining for more than 8 hours in any 24-hour period.",
+          "The regulation does not name overnight parking or sleeping in a vehicle. Caltrans describes rest areas as places to stop, stretch and take a nap.",
+          "An officer may move people or property, or require them to leave, for safety reasons under Streets and Highways Code 225.5."
+        ]
       },
       "sources": [
         {
+          "url": "https://dot.ca.gov/-/media/dot-media/programs/maintenance/documents/chapter-g-final-no-disclaimer-002-a11y.pdf",
+          "retrieved_url": "https://dot.ca.gov/-/media/dot-media/programs/maintenance/documents/chapter-g-final-no-disclaimer-002-a11y.pdf",
+          "retrieved_at": "2026-12-29T02:55:22Z",
+          "sha256": "b721e52d2381c86d31ebe7d125d54e5d092dd87dd03d83429485abcc730ebdad",
+          "bytes": 745633,
+          "http_last_modified": "Mon, 12 May 2025 21:24:57 GMT",
+          "source_updated_at": null
+        },
+        {
           "url": "https://dot.ca.gov/programs/design/lap-landscape-architecture-and-community-livability/lap-liv-h-safety-roadside-rest-areas",
           "retrieved_url": "https://dot.ca.gov/programs/design/lap-landscape-architecture-and-community-livability/lap-liv-h-safety-roadside-rest-areas",
-          "retrieved_at": "2026-10-31T16:28:54Z",
-          "sha256": "8fc33f8b7ccb7e0557d064cf928de578f4a77e2a53c1caa48a4c614fa2eb5731",
-          "bytes": 37810,
+          "retrieved_at": "2026-12-29T02:55:19Z",
+          "sha256": "977c3c2c35e3aaabf25dad9ec3a5e9b387387cb1b21d37db1ac9c545782a961e",
+          "bytes": 37700,
           "http_last_modified": null,
           "source_updated_at": null
         }
       ],
-      "interpretation": "Location source only. This Caltrans, Division of Maintenance page was captured as the publisher's rest-area reference. It was not reviewed as an overnight parking, sleeping, camping or stay-limit rule, so every permission stays unknown."
+      "interpretation": "California limits a stay to 8 hours in any 24-hour period and prohibits camping. The limit neither grants nor prohibits overnight parking or sleeping in a vehicle, so both stay unknown."
     },
     {
       "id": "iowa_dot-rest_area-20261031",
@@ -334,7 +347,7 @@
       "interpretation": "Location source only. This Indiana Department of Transportation page was captured as the publisher's rest-area reference. It was not reviewed as an overnight parking, sleeping, camping or stay-limit rule, so every permission stays unknown."
     },
     {
-      "id": "kdot-rest_area-20261031",
+      "id": "kdot-rest_area-20261229",
       "scope": {
         "state": "KS",
         "operator": "kdot",
@@ -343,11 +356,24 @@
       "rules": {
         "overnight_parking": "unknown",
         "sleeping_in_vehicle": "unknown",
-        "camping": "unknown",
-        "max_stay_hours": null,
-        "conditions": []
+        "camping": "allowed",
+        "max_stay_hours": 24,
+        "conditions": [
+          "K.A.R. 36-32-2: overnight camping is permitted for one night only, and parking for more than 24 hours is prohibited.",
+          "The regulation covers roadside facilities maintained by the Kansas Department of Transportation. This record does not cover Kansas Turnpike service areas.",
+          "Vehicles may not obstruct the facility. Trucks and equipment must use the parking areas marked for them."
+        ]
       },
       "sources": [
+        {
+          "url": "https://rules.ks.gov/browse/collections/0ae1e448-f5a1-4e09-9d6d-a488ac7c284a/policies/68fee32b-c213-4024-90e9-c710480314a7",
+          "retrieved_url": "https://rules.ks.gov/api/policy-library-public/collections/0ae1e448-f5a1-4e09-9d6d-a488ac7c284a/policies/68fee32b-c213-4024-90e9-c710480314a7/document/970a8b33-3b38-4f94-bb67-ed84e6ae2a40",
+          "retrieved_at": "2026-12-29T02:57:33Z",
+          "sha256": "20658290fa9857b90fb860fc3036f5cd0337e240869a1120a11e4374da7e8d2a",
+          "bytes": 4317,
+          "http_last_modified": null,
+          "source_updated_at": null
+        },
         {
           "url": "https://kanplan.ksdot.gov/arcgis_web_adaptor/rest/services/Facilities/Rest_Areas/MapServer/0",
           "retrieved_url": "https://kanplan.ksdot.gov/arcgis_web_adaptor/rest/services/Facilities/Rest_Areas/MapServer/0/query?where=1%3D1&outFields=%2A&outSR=4326&returnGeometry=true&orderByFields=OBJECTID&f=json",
@@ -358,7 +384,7 @@
           "source_updated_at": null
         }
       ],
-      "interpretation": "Location source only. The Kansas Department of Transportation rest-area layer is cited because its public page could not be retrieved automatically on 2026-10-31. No overnight parking, sleeping, camping or stay-limit rule was reviewed, so every permission stays unknown."
+      "interpretation": "K.A.R. 36-32-2 permits overnight camping for one night only and prohibits parking for more than 24 hours. It does not name overnight parking without camping or sleeping in a vehicle, so both stay unknown."
     },
     {
       "id": "mdot-rest_area_or_welcome_center-20261031",

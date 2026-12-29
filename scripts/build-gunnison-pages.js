@@ -2,6 +2,7 @@
 const {compareHikes} = require('./hike-comparisons.js');
 const {helpers:{SITE,head,foot,esc}}=require('./build-state-pages.js');
 const {catalog:c}=require('./gunnison-access.js');
+const {hikeCopy, sectionsHtml, campsHtml, recordHtml} = require('./hike-copy.js');
 const {encode}=require('../plan-stay.js');
 const version=require('../package.json').version;
 // Limit the additional tap area to the six Curecanti guides.
@@ -12,14 +13,16 @@ main .stay-link:focus-visible { outline-offset:4px }
 main .sources { display:flex; flex-wrap:wrap; gap:0 20px; padding:0; list-style:none }
 main .sources li { margin:0 }
 </style>`;
+const plain=s=>s.replace('Fifth-wheel parking eligibility UNKNOWN.','KampTrail has not confirmed whether fifth wheels may park there.');
 const path=h=>'hikes/gunnison'+(h?'-'+h.key:'')+'.html';
 function build() {
+  const copy=hikeCopy('gunnison',c);
   const files=new Map(), urls=[];
   for(const h of [null,...c.trails]){
     const canonical=SITE+'/'+path(h),name=h?h.name+' Trail at Curecanti':'Gunnison hikes for RV campers';
     const title=name+' | KampTrail';
     const question=h?'How far is the '+h.name+' Trail each way?':'Which Curecanti hikes are under two miles one way?';
-    const answer=h?h.name+' is '+h.distance.text+'. '+(h.guidance||'Check the NPS trail map and current conditions before leaving.'):
+    const answer=h?h.name+' is '+h.distance.text+'. '+(plain(h.guidance)||'Check the NPS trail map and current conditions before leaving.'):
       c.trails.filter(t=>parseFloat(t.distance.text)<2).map(t=>t.name+' ('+t.distance.text+')').join(', ')+'.';
     const selected=h?[h]:c.trails;
     const sources=[...c.sources,...c.records.map(x=>[x.name,x.url])];
@@ -34,12 +37,13 @@ function build() {
       '<h1>'+esc(name)+'</h1><h2>'+esc(question)+'</h2><p>'+esc(answer)+'</p>'+
       '<p>Last verified '+c.verified+' · Inventory reviewed '+c.inventoryReviewed+'</p>'+
       '<p><a href="/#'+hash+'" class="stay-link">Open in Plan a stay</a></p>'+
-      '<p>'+esc(c.warning)+'</p><p>'+esc(c.reference)+'</p><p>Confirm fees and permits with NPS.</p>'+
-      (h?[]:selected).map(x=>'<p><a href="/'+path(x)+'">'+esc(x.name)+'</a> · '+esc(x.distance.text)+' '+esc(x.guidance)+'</p>').join('')+
+      (h?'':'<h2>Trails</h2>')+
+      (h?[]:selected).map(x=>'<p><a href="/'+path(x)+'">'+esc(x.name)+'</a> · '+esc(x.distance.text)+(x.guidance?'. '+esc(plain(x.guidance)):'')+'</p>').join('')+
+      sectionsHtml(copy)+
       (h?compareHikes('Compare other Curecanti hikes',c.trails,h,path,
-        t=>[t.distance.text,t.guidance].filter(Boolean).join(' ')):'')+
-      (h?'<p><a href="/hikes/gunnison.html">All Gunnison hikes</a></p>':'')+
-      '<h2>Campgrounds</h2>'+c.records.map(x=>'<h3>'+esc(x.name)+'</h3><p>'+esc(x.description)+'</p>').join('')+
+        t=>[t.distance.text,plain(t.guidance)].filter(Boolean).join('. ')):'')+
+      (h?'<p><a href="/hikes/gunnison.html">All Gunnison hikes</a> <a href="/hikes/gunnison.html#campgrounds">Curecanti campgrounds for RVs</a></p>':campsHtml(copy,c)+'<p><a href="/hikes/">Hikes for RV campers in other regions</a></p>')+
+      recordHtml(c)+
       '<h2>Sources</h2><ul class="sources">'+sources.map(([n,url])=>'<li><a href="'+esc(url)+'">'+esc(n)+'</a></li>').join('')+'</ul>'+foot);
     urls.push(canonical);
   }

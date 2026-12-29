@@ -90,7 +90,7 @@ test('each hike compares sibling guides without changing its selected trail or l
     if (region === 'moab') {
       const html = files.get('hikes/moab-double-arch.html');
       assert.equal(html.match(/Same parking area/g).length, 2);
-      assert.match(html, /Separate distance UNKNOWN/);
+      assert.match(html, /Separate distance not confirmed/);
     }
     if (region === 'zion') assert.match(files.get('hikes/zion-parus.html'), /Watchman Trail<\/a> · Watchman Trail closed pending repairs/);
     if (region === 'hike') assert.match(files.get('hikes/moraine-trail.html'), /one way or round trip UNKNOWN/);

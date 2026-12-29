@@ -120,3 +120,30 @@ test('rest links preserve exact facility identities even for shared coordinates'
     }
   }
 });
+test('a stated limit leads the page and the description, and every number in it comes from the policy record',()=>{
+  const seen=[];
+  for(const r of out.rows){
+    const limit=ra.STATED_LIMIT[r.policyId];if(!limit)continue;
+    const p=byState.get(r.code).rules,record=JSON.stringify(p),html=out.files.get(`rest-areas/${r.slug}.html`);
+    assert.equal(/^Location source only/.test(byState.get(r.code).interpretation),false,r.code);
+    for(const n of (limit.short+' '+limit.text).match(/\d+/g))assert.match(record,new RegExp('\\b'+n+'\\b'),r.code+' '+n);
+    assert.ok(out.files.get('rest-areas/index.html').includes('<td>'+limit.short+'</td></tr>'),r.code);
+    if(!limit.text)continue;
+    const summary=html.match(/<p class="kt-summary">(.*?)<\/p>/)[1];
+    assert.ok(summary.startsWith('<strong>'+limit.text),r.code);
+    assert.equal(/not the same as permission to sleep overnight/.test(summary),p.camping!=='allowed',r.code);
+    assert.ok(html.match(/<meta content="([^"]*)" name="description"/)[1].startsWith(limit.text),r.code);
+    seen.push(r.code);
+  }
+  assert.deepEqual(seen.sort(),['CA','ID','KS','NV','TX','WA']);
+});
+test('a location list is dated by when it was read, and a proposed Michigan rule is never shown as in force',()=>{
+  for(const code of ['IA','IN','MI']){
+    const r=out.rows.find(x=>x.code===code),html=out.files.get(`rest-areas/${r.slug}.html`);
+    const listed=html.match(/Location list compiled ([A-Z][a-z]+ \d+, \d{4})/)[1];
+    assert.ok(html.split('Location list source:')[1].split('</ul>')[0].includes('retrieved '+listed),code);
+  }
+  const mi=out.files.get('rest-areas/michigan.html');
+  assert.match(mi,/has proposed statewide rules/);assert.match(mi,/could not confirm that they are in effect/);
+  assert.match(mi,/KampTrail has not reviewed/);
+});

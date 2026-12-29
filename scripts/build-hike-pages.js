@@ -74,7 +74,7 @@ function build(ledger = readJson('docs/hikes/ledger.json')) {
       return `<li><a href="${esc(url)}">${esc(label)}</a> (retrieved ${date})</li>`;
     }).join('');
     files.set(rel, intro({title:hike.name + ' parking and RV access | ' + area, description, canonical, jsonld}) +
-      `<p><a href="/hikes/">All ${esc(area)} hikes</a></p>
+      `<p><a href="/hikes/">Hikes for RV campers</a></p>
 <h1>${esc(hike.name)} parking and RV access</h1>
 <p>${esc(description)}</p>
 ${walks.map(w => `<p>${esc(w.text)}</p>`).join('')}
@@ -88,10 +88,21 @@ ${compareHikes('Compare other ' + area + ' hikes', trails, {id}, t => 'hikes/' +
 <p>${esc(distance)} · ${esc(lot.name)}</p><p>${esc(fee)}</p><p>Last verified ${verified}</p></article>`);
     urls.push(canonical);
   }
-  const title = area + ' hikes for RV campers', description = 'Compare hiking distances, trailhead fees and parking restrictions before choosing a base camp.';
+  // The other regions keep their own reviewed catalogs, guides and planner links.
+  const regions = [
+    ['/hikes/zion.html', 'Zion hikes for RV campers', 'Five trails, shuttle stops, RV size limits on the Zion-Mt. Carmel Highway and campground closure dates.'],
+    ['/hikes/moab.html', 'Moab hikes for RV campers', 'Five Arches trails, which lot to use and how many oversized spaces each lot has.'],
+    ['/hikes/gunnison.html', 'Gunnison hikes for RV campers', 'Five Curecanti trails with one-way distances, road limits and winter campground status.']
+  ];
+  const title = 'Hikes for RV campers: Tahoe, Zion, Moab, Gunnison | KampTrail', heading = 'Hikes for RV campers',
+    description = 'Trail distances, trailhead parking and RV limits for hikes near South Lake Tahoe, Zion, Moab and Gunnison. Compare them before choosing a base camp.';
   files.set('hikes/index.html', intro({title, description, canonical:urls[0],
-    jsonld:{'@context':'https://schema.org','@type':'CollectionPage',name:title,url:urls[0]}}) +
-    `<h1>${esc(title)}</h1><p>${esc(description)} UNKNOWN does not mean unrestricted.</p>
+    jsonld:{'@context':'https://schema.org','@type':'CollectionPage',name:title,description,url:urls[0]}}) +
+    `<h1>${esc(heading)}</h1><p>${esc(description)}</p>
+<h2 id="regions">Zion, Moab and Gunnison</h2>
+<ul>${regions.map(([href, name, text]) => `<li><a href="${href}">${esc(name)}</a>. ${esc(text)}</li>`).join('')}</ul>
+<h2 id="tahoe">${esc(area)}</h2>
+<p>UNKNOWN means KampTrail has not confirmed it. It does not mean unrestricted.</p>
 <div class="resource-grid">${rows.join('\n')}</div>${planner(Object.keys(paths))}` + foot);
   return {files, urls};
 }

@@ -108,3 +108,17 @@ test('cross-border service links are reciprocal and lead to published lists',()=
   }
   assert.ok(links>0);
 });
+
+test('titles and hub rows count separate places, keep every pin, and use a 100 meter rule',()=>{
+  const near={lat:46,lng:-100},same={lat:46.0005,lng:-100},far={lat:46.01,lng:-100};
+  assert.equal(svc.countPlaces([near,same,far]),2);
+  assert.equal(svc.countPlaces([near,far]),2);
+  assert.equal(svc.countPlaces([]),0);
+  for(const r of services.rows){
+    const html=services.files.get(`${svc.KINDS[r.kind].dir}/${r.slug}.html`),title=html.match(/<title>(.*?)<\/title>/)[1];
+    assert.ok(r.places<=r.count,r.slug);
+    assert.match(title,new RegExp(': '+r.places.toLocaleString('en-US')+' mapped'),r.slug);
+    assert.equal(html.includes('separate places. Pins within 100 meters'),r.places<r.count,r.slug);
+    assert.ok(!/non-customers\./.test(html)||/or whether the site is open to non-customers\./.test(html),r.slug);
+  }
+});

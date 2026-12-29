@@ -70,3 +70,20 @@ test('every state page in all four sets links once to its own Boondock or Bust o
   }
   assert.ok(n>=90,String(n));
 });
+
+test('a state with no confirmed free listing never promises free camping, and pages say compiled, not checked',()=>{
+  const empty=built.rows.filter(r=>r.free===0);
+  for(const r of empty){
+    const html=built.files.get(`free-camping/${sp.slugOf(r.name)}.html`);
+    assert.match(html,/<h1>Dispersed camping in /,r.name);
+    assert.doesNotMatch(html.match(/<title>([^<]*)</)[1],/free/i,r.name);
+    assert.doesNotMatch(html,/id="free"|href="#free"| 0 /,r.name);
+  }
+  for(const [rel,html] of built.files)assert.doesNotMatch(html.match(/<meta content="([^"]*)" name="description"/)[1],/Checked/,rel);
+});
+test('a listing whose own name suggests day use or a scout property carries a caution and keeps its status',()=>{
+  const row=(state,name)=>built.files.get(`free-camping/${state}.html`).split('<tr>').find(t=>t.includes('<th scope="row">'+name));
+  assert.match(row('illinois','Elaine Frank Apachi Day Camp'),/Overnight camping not confirmed/);
+  assert.match(row('washington','Camp Cowles Scout Ranch'),/Public access not confirmed/);
+  assert.doesNotMatch(row('montana','Cow Creek Campground And Picnic Area'),/not confirmed/);
+});

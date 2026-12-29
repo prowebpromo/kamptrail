@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const rest=require('../rest-areas.js'),frozen=require('./fixtures/rest-area-sources.json'),published=frozen.TX;
 const clone=()=>structuredClone(published);
-const policies=JSON.parse(fs.readFileSync('data/rest-areas/state-policies.json','utf8')),policyNow=Date.parse('2026-11-01T00:00:00Z');
+const policies=JSON.parse(fs.readFileSync('data/rest-areas/state-policies.json','utf8')),policyNow=Date.parse('2026-12-30T00:00:00Z');
 test('all 78 trusted TxDOT locations inherit one dated state policy without changing permission',()=>{
   const d=clone();d.state_policies=policies;assert.equal(new Set(d.records.map(r=>rest.policyFor(r,d,policyNow).policy_id)).size,1);
   for(const r of d.records){const p=rest.policyFor(r,d,policyNow);assert.equal(p.policy_id,'txdot-safety-rest-area-20261030');assert.equal(p.rules.overnight_parking,'unknown');assert.equal(p.rules.sleeping_in_vehicle,'unknown');assert.equal(p.rules.max_stay_hours,24);assert.equal(r.permission,'unknown');}
@@ -58,11 +58,19 @@ test('five additional exact policy scopes preserve unknown durations, sleeping a
   }
   for(const[state,operator]of [['NE','ndot'],['GA','gdot']])assert.equal(rest.resolvePolicy(policies,{state,operator,facility_kind:'safety_rest_area'},policyNow).policy_id,null);
 });
-test('five location-only scopes keep every permission unknown',()=>{
-  for(const[state,operator,facility_kind]of [['CA','caltrans','safety_roadside_rest_area'],['IA','iowa_dot','rest_area'],['IN','indot','rest_area_or_welcome_center'],['KS','kdot','rest_area'],['MI','mdot','rest_area_or_welcome_center']]){
+test('three location-only scopes keep every permission unknown',()=>{
+  for(const[state,operator,facility_kind]of [['IA','iowa_dot','rest_area'],['IN','indot','rest_area_or_welcome_center'],['MI','mdot','rest_area_or_welcome_center']]){
     const p=rest.resolvePolicy(policies,{state,operator,facility_kind},policyNow);
     assert.ok(p.policy_id);assert.deepEqual([p.rules.overnight_parking,p.rules.sleeping_in_vehicle,p.rules.camping],['unknown','unknown','unknown']);assert.equal(p.rules.max_stay_hours,null);assert.deepEqual(p.rules.conditions,[]);
   }
+});
+test('California and Kansas rules come from the state regulation and never turn a limit into overnight permission',()=>{
+  const ca=rest.resolvePolicy(policies,{state:'CA',operator:'caltrans',facility_kind:'safety_roadside_rest_area'},policyNow);
+  assert.deepEqual([ca.rules.overnight_parking,ca.rules.sleeping_in_vehicle,ca.rules.camping,ca.rules.max_stay_hours],['unknown','unknown','prohibited',null]);
+  assert.ok(ca.rules.conditions.some(c=>c.includes('21 CCR 2205')&&c.includes('8 hours in any 24-hour period')));
+  const ks=rest.resolvePolicy(policies,{state:'KS',operator:'kdot',facility_kind:'rest_area'},policyNow);
+  assert.deepEqual([ks.rules.overnight_parking,ks.rules.sleeping_in_vehicle,ks.rules.camping,ks.rules.max_stay_hours],['unknown','unknown','allowed',24]);
+  assert.ok(ks.rules.conditions.some(c=>c.includes('one night only')));
 });
 test('statute-backed WA, SD and NV rules keep exceptions and rolling limits as conditions',()=>{
   const wa=rest.resolvePolicy(policies,{state:'WA',operator:'wsdot',facility_kind:'safety_rest_area'},policyNow);
@@ -119,7 +127,7 @@ test('INDOT facility pages tighten overnight parking only at the 16 matched reco
 });
 
 test('a location list is not a checked statewide policy, even with a facility exception',()=>{
-  for(const region of ['CA','IA','KS','MI','IN']){
+  for(const region of ['IA','MI','IN']){
     const d={...require('../data/rest-areas/'+region+'.json'),region,state_policies:policies};
     for(const r of d.records){
       const p=rest.policyFor(r,d,policyNow),text=rest.policyDescription(p);
