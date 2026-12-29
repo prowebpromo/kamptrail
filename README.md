@@ -52,7 +52,7 @@ The build regenerates the national campsite-name index and creates `dist/kamptra
 
 ## Updates
 
-One reusable GitHub workflow refreshes source snapshots, rebuilds merged state files and national search, and serializes writes. Its weekly schedule is Sunday at 03:00 UTC. Failed/partial/empty source pulls preserve existing useful source files. RIDB uses repository secrets; no visitor needs an API key. See [source provenance](scripts/DATA_PROVENANCE.md).
+One reusable GitHub workflow refreshes source snapshots, rebuilds merged state files and national search, and serializes writes. Changes from main are staged for [owner review](docs/MAIN_REFRESH_REVIEW.md) before automatic publication on merge. Its weekly schedule is Sunday at 03:00 UTC. Failed/partial/empty source pulls preserve existing useful source files. RIDB uses repository secrets; no visitor needs an API key. See [source provenance](scripts/DATA_PROVENANCE.md).
 
 The service worker preserves saved data, refreshes source snapshots online, and automatically reloads once when replacing an older cached app. Bump its version for application changes.
 

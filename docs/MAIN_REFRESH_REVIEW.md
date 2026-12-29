@@ -1,18 +1,27 @@
-# Reviewed data refresh and main checks
+# Main branch refresh and release procedure
 
-This is a rollout proposal. Do not activate the merge rules until the rehearsal below passes. Keep the existing deletion and force-push rules separate. No bypass is needed.
+## Routine refresh
 
-## Proposed second ruleset
+The Sunday catalogue job, agency, elevation, services and national clearance jobs retain their source checks, schedules and locks. On main, a changed result creates one data commit on a branch named `refresh/review-<full commit SHA>`. The job summary provides a GitHub comparison link. An unchanged result creates no branch. Explicit runs on an existing non-main branch still update that selected branch if its tip has not moved.
 
-Target main only. Require a PR, conversation resolution and up-to-date GitHub Actions checks. Select the actual emitted check names for `regression` from test.yml and `Branch comes from a current copy` from check-branch-base.yml. Confirm them on the candidate PR before saving. Retain the owner's exact-head authorization and merge only the SHA reviewed. Do not configure mandatory self-approval or automatic merge.
+1. Wait for the entire source run to succeed, including downstream validation where applicable. Ignore links from failed or canceled runs. The owner opens the linked PR against main. Actions does not need permission to open or approve PRs.
+2. Check the source run, expected data paths, identity continuity, source dates and scope. Confirm the PR head matches the summary and the sole parent is still current main. If main moved or the candidate changed, rerun the source job. Do not use Update branch or reuse a previous approval.
+3. Wait for both GitHub Actions checks below on that PR. Obtain owner approval for the exact SHA and use the normal GitHub merge path. Do not use a workflow token to merge. The resulting main push starts the existing automatic Hostinger release. The two FCC completions retain their separate release path. No catalogue or clearance staging job triggers production.
+4. Verify the release record against the merged commit, the desktop and mobile application, existing saved stops, shared links and offline behavior. Keep the prior Hostinger deployment available. If an approved rollback is needed, redeploy the previous known-good Hostinger commit using the existing procedure. Never reset main.
 
-## Migration and rehearsal
+## Required check cutover
 
-1. Keep the scheduled triggers, source-validation jobs, job locks, continuity checks and failure artifacts. In an isolated rehearsal replace only the final pushes in fetch-campsite-data.yml (general, agency, elevation and services) and refresh-national-clearances.yml (clearances). Inventory other main writers before enforcement. Preserve the separate FCC data, preview and Hostinger branches.
-2. After a validated local data commit, run `bash scripts/stage-refresh-candidate.sh` in a checkout with full parent history. It checks one regular-file data commit against current origin/main. A no-change run must create no branch. Unexpected paths or stale ancestry must stop. Path checks supplement source-specific validation.
-3. In a rehearsal repository only, run the same command with `--publish-candidate`. Confirm the new review branch matches the tested SHA and main has not moved. Have a maintainer open the PR. This preserves the existing restriction on Actions creating and approving PRs. Do not enable unattended promotion. Agree on review ownership and timing before switching the schedule.
-4. Preserve the candidate SHA outputs for downstream verification. Require the PR suite on each new candidate. If main moves, rebuild against the new base, repeat source checks and obtain fresh approval. Do not reuse a previous pass. Rehearse no-op, success, stale base, unexpected file, failed validation and canceled runs for each writer.
-5. Gate refresh-triggered publication so staging a candidate cannot publish an old main as the new refresh. Retain the normal merged-main release path. Prove one package per approved change, no release for rejected candidates, and no duplicate publication. Preserve FCC adoption checks, release serialization and rollback.
-6. Confirm the candidate branch and expected checks in GitHub, review the workflow changes separately and verify an entire cycle before enabling the second ruleset. Observe the first scheduled cycle. If blocked, hold the candidate, retain evidence and obtain owner approval before any rollback. Never disable the independent history protections.
+Leave the independent history ruleset active. After owner approval and deployment of this change, rehearse a changed refresh on GitHub before activating the second ruleset. Ensure no old direct-write jobs are outstanding. Require a PR to main, resolved conversations, up-to-date branches and the following checks from GitHub Actions.
 
-The helper is dormant. It adds no workflow triggers, credentials or permissions. It does not change automated direct pushes until the reviewed migration is integrated.
+| Required context | Workflow | Expected result |
+| --- | --- | --- |
+| Branch comes from a current copy | check-branch-base.yml | Current repository ancestry and unchanged review head on its original base |
+| regression | test.yml | Checks, build, browser plan, all groups and browser verification succeeded |
+
+Select the names from a real PR run. Avoid similarly named post-merge jobs and conditional preview checks. Keep owner approval separate from required reviewer counts if the owner authors the PR. No bypass or automated merge is needed.
+
+Before activation, confirm the candidate PR runs both checks, a stale candidate is held, and rejected or canceled runs do not publish. Confirm one approved merge triggers one release with the matching SHA, the prior release remains recoverable, and the first scheduled cycle completes. Halt cutover if any evidence is missing. If reverting the workflow migration, suspend the new PR requirement before restoring direct writers under owner approval. Keep deletion and force-push protection active.
+
+## Offline verification
+
+Run `PYTHONPATH=scripts/tests python3 -m unittest scripts.tests.test_refresh_candidates scripts.tests.test_workflow_safety scripts.tests.test_national_clearances scripts.tests.test_hostinger_publish scripts.tests.test_fcc_packed_publication` from the repository root. Disposable repositories exercise the actual commit steps and PR ancestry check. Fixtures replace upstream downloads. They do not exercise hosted permissions, real provider responses, or a production deployment.

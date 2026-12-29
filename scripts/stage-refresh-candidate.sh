@@ -4,7 +4,20 @@
 set -euo pipefail
 case "$#" in
   0) publish=false ;;
-  1) [[ $1 == --publish-candidate ]] || exit 2
+  1) case "$1" in
+       --workflow)
+         [[ $GITHUB_REF_TYPE == branch && $GITHUB_REF == "refs/heads/$GITHUB_REF_NAME" ]] || exit 2
+         git check-ref-format "$GITHUB_REF"
+         if [[ $GITHUB_REF != refs/heads/main ]]; then
+           # Preserve manual work on an explicitly selected branch, never recreate a deleted ref.
+           [[ $(git ls-remote --exit-code origin "$GITHUB_REF" | cut -f1) == "$(git rev-parse HEAD^)" ]] || exit 1
+           git push origin "HEAD:$GITHUB_REF"
+           exit 0
+         fi
+         ;;
+       --publish-candidate) ;;
+       *) exit 2 ;;
+     esac
      publish=true ;;
   *) exit 2 ;;
 esac
@@ -50,4 +63,8 @@ if [[ $publish == true ]]; then
     exit 1
   }
   echo "Open a PR from $branch to main. Require all checks on the current candidate."
+  if [[ $1 == --workflow ]]; then
+    printf 'Review after the source run succeeds: [open a PR](%s/%s/compare/main...%s?expand=1) for `%s` on `%s`. Rebuild if main moves.\n' \
+      "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$branch" "$head" "$base" >> "$GITHUB_STEP_SUMMARY"
+  fi
 fi

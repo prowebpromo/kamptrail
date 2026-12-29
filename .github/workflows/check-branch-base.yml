@@ -18,6 +18,8 @@ jobs:
       - name: Check the commit list
         env:
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          PR_BRANCH: ${{ github.head_ref }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           MARKER: 7e23a6adc66986a77fd9d4ad33e5fbc0e84197ae6808d8aacdad1608eea4ec47
         run: |
@@ -25,6 +27,12 @@ jobs:
           git init -q --bare history.git
           # Commits only, without files.
           git -C history.git fetch -q --no-tags --filter=tree:0 "$REPO_URL" "$HEAD_SHA"
+          if [[ "$PR_BRANCH" == refresh/review-* ]]; then
+            [[ "$PR_BRANCH" == "refresh/review-$HEAD_SHA" && "$(git -C history.git rev-list --parents -1 FETCH_HEAD)" == "$HEAD_SHA $PR_BASE" ]] || {
+              echo '::error::Refresh candidate changed or base moved. Rerun the source refresh.'
+              exit 1
+            }
+          fi
           git -C history.git rev-list FETCH_HEAD > commits.txt
           python3 - <<'PY'
           import hashlib, os, sys

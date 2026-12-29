@@ -160,12 +160,4 @@ jobs:
             exit 0
           fi
           git commit -m 'Refresh national OSM clearance data'
-          # Only this workflow writes data/clearances. Unchanged tiles are not rewritten, so unchanged data stages nothing.
-          for attempt in 1 2 3 4 5; do
-            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit 0; fi
-            echo "Push rejected (attempt $attempt); rebasing on the latest branch"
-            git pull --rebase origin "$GITHUB_REF_NAME"
-            sleep $((attempt * 5))
-          done
-          echo 'Could not push the refreshed clearance data after 5 attempts' >&2
-          exit 1
+          bash scripts/stage-refresh-candidate.sh --workflow

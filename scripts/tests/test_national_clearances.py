@@ -598,6 +598,12 @@ class DeterminismTests(unittest.TestCase):
             work = tmp / 'work'
             git('clone', str(tmp / 'origin.git'), str(work), cwd=tmp)
             git('checkout', '-b', 'main', cwd=work)
+            env.update(GITHUB_REF_TYPE='branch', GITHUB_REF='refs/heads/main',
+                       GITHUB_SERVER_URL='https://github.com', GITHUB_REPOSITORY='example/test',
+                       GITHUB_STEP_SUMMARY=str(tmp / 'summary'))
+            (work / 'scripts').mkdir()
+            helper = SCRIPTS / 'stage-refresh-candidate.sh'
+            (work / 'scripts' / helper.name).write_bytes(helper.read_bytes())
             (work / 'README').write_text('x')
             git('add', '-A', cwd=work)
             git('commit', '-m', 'seed', cwd=work)
