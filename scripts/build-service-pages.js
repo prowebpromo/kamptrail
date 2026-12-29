@@ -33,10 +33,11 @@ const KINDS = {
   }
 };
 
-// A water list is for filling an RV tank. A stock or wildlife tank, water tagged as not for drinking and a private or
+// A water list is for filling an RV tank. A stock or wildlife tank, a wetland, water tagged as not for drinking and a private or
 // closed point are left out before anything is counted. The map still shows them with their own source tags.
-const {STOCK_TANK} = require('../services.js');
-const notFillable = s => STOCK_TANK.test(s.name) || s.drinking === 'no' || ['private', 'no'].includes(s.access);
+const {STOCK_TANK, WETLANDS} = require('../services.js');
+const WETLANDS_READ = '2026-12-29'; // the day the study's coordinates were read
+const notFillable = s => WETLANDS.has(s.id) || STOCK_TANK.test(s.name) || s.drinking === 'no' || ['private', 'no'].includes(s.access);
 // `freeSlugs` may map each camping page to its free count. A page with none is a dispersed camping page.
 // A one or two character name is a bay or lane number, such as “4F”, so the pin counts as unnamed.
 const campingLink = (freeSlugs, slug, name) => `<a href="/free-camping/${slug}.html">${freeSlugs.get?.(slug) === 0 ? 'Dispersed' : 'Free'} camping in ${esc(name)}</a>`;
@@ -275,7 +276,7 @@ function bareList(kind, bare) {
 
 // Water fill has few qualifying states, so one page holds every state list. A single-state page carried the same
 // warnings and method text four times. The old addresses redirect to the sections (hosting.htaccess).
-function waterPage(sections, dumpSlugs, freeSlugs, dates, version, left, arizona) {
+function waterPage(sections, dumpSlugs, freeSlugs, dates, version, left, arizona, maryland) {
   const kind = KINDS.water, url = `${SITE}/${kind.dir}/`, rows = sections.map(s => s.row);
   const total = rows.reduce((n, r) => n + r.count, 0), places = rows.reduce((n, r) => n + r.places, 0);
   const lo = dates[0], hi = dates.at(-1), dateText = lo === hi ? longDate(hi) : `${longDate(lo)} to ${longDate(hi)}`;
@@ -283,7 +284,7 @@ function waterPage(sections, dumpSlugs, freeSlugs, dates, version, left, arizona
   const title = `${kind.heading}: ${fmt(places)} mapped places in ${rows.length} states | KampTrail`;
   const description = clip(`${fmt(total)} OpenStreetMap water points in ${listed}, by nearest city with map links. Compiled ${dateText}. Water quality is not verified.`, 160);
   const jsonld = {'@context': 'https://schema.org', '@graph': [
-    {'@type': 'CollectionPage', name: title, url, description, dateModified: hi, inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'},
+    {'@type': 'CollectionPage', name: title, url, description, dateModified: hi > WETLANDS_READ ? hi : WETLANDS_READ, inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'},
       mainEntity: {'@type': 'ItemList', numberOfItems: rows.length, itemListElement: rows.map((r, i) => ({'@type': 'ListItem', position: i + 1, name: `${kind.heading} in ${r.name}`, url: r.url}))}},
     breadcrumb([['KampTrail', SITE + '/'], [kind.heading, url]])
   ]};
@@ -304,7 +305,9 @@ ${caution(kind)}<p class="kt-asof">Data as of ${esc(dateText)}. Each list is sor
 ${body}
 ${arizona === null ? '' : `<h2 id="arizona">Why there is no Arizona list</h2>
 <p>KampTrail used to list Arizona. Several of its named points turned out to be stock or wildlife tanks. Without them, too few points have a name in OpenStreetMap to make a useful list. The ${fmt(arizona)} points that remain are on the <a href="/#explore">map</a>.</p>
-`}<p>A state list requires at least ${MIN_ITEMS} pins, including ${MIN_NAMED} named in OpenStreetMap. This page leaves out ${fmt(left)} points: stock or wildlife tanks, water tagged as not for drinking, and private or closed points. Those and the water points in other states are on the <a href="/#explore">map</a> with their source tags.</p>
+`}${maryland === null ? '' : `<h2 id="maryland">Why there is no Maryland list</h2>
+<p>KampTrail used to list Maryland. Its ${fmt(WETLANDS.size)} named points appear to be natural wetlands, not water supplies. Four sit within 65 feet of wetlands listed in <a href="https://doi.org/10.3389/fenvs.2020.593942">a 2020 wetland study</a>, read ${esc(longDate(WETLANDS_READ))}. The rest have similar names and are nearby. None of the ${fmt(maryland)} points that remain has a name in OpenStreetMap. They are on the <a href="/#explore">map</a>.</p>
+`}<p>A state list requires at least ${MIN_ITEMS} pins, including ${MIN_NAMED} named in OpenStreetMap. This page leaves out ${fmt(left)} points: stock or wildlife tanks, likely wetlands, water tagged as not for drinking, and private or closed points. Those and the water points in other states are on the <a href="/#explore">map</a> with their source tags.</p>
 ${beforeYouGo(kind)}<h2 id="method">How KampTrail counts ${kind.plural}</h2>
 <p><strong>Method.</strong> KampTrail compiled this list from OpenStreetMap contributors through Geofabrik state extracts. KampTrail counted every item the source tags as a ${kind.singular}, except the points it leaves out as described above. Each item was assigned to a state by its coordinates against Census Bureau state boundaries.</p>
 <p><strong>Not verified.</strong> KampTrail has not independently verified ${notVerified(kind)}. Nobody from KampTrail visited each site. The map point may not be the entrance.</p>
@@ -410,7 +413,7 @@ function build(options = {}) {
     hubDates[kk].sort();
   }
   files.set(`${KINDS.dump.dir}/index.html`, hubPage(KINDS.dump, KINDS.water, rows.filter(r => r.kind === 'dump'), waterSections.length > 0, hubDates.dump, version));
-  if (waterSections.length) files.set(`${KINDS.water.dir}/index.html`, waterPage(waterSections, new Set([...qualifying.dump].map(c => slugOf(STATES[c]))), freeSlugs, hubDates.water, version, leftOut, qualifying.water.has('AZ') ? null : (per.water.AZ || []).length));
+  if (waterSections.length) files.set(`${KINDS.water.dir}/index.html`, waterPage(waterSections, new Set([...qualifying.dump].map(c => slugOf(STATES[c]))), freeSlugs, hubDates.water, version, leftOut, qualifying.water.has('AZ') ? null : (per.water.AZ || []).length, qualifying.water.has('MD') ? null : (per.water.MD || []).length));
   const dataDate = longDate(hubDates.dump.concat(hubDates.water).sort().at(-1));
   last = {files, rows, dataDate, dropped, ignored, skipped};
   return last;

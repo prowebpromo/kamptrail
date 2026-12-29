@@ -34,7 +34,7 @@ test('hub counts equal the sum of state page rows for each kind',()=>{
 });
 test('all water fill points sit on one page, in a section per state, and every pin is linked or counted as map only',()=>{
   assert.deepEqual([...services.files.keys()].filter(f=>f.startsWith('rv-water-fill/')),['rv-water-fill/index.html']);
-  const html=services.files.get('rv-water-fill/index.html'),rows=services.rows.filter(r=>r.kind==='water');assert.ok(rows.length>=3);
+  const html=services.files.get('rv-water-fill/index.html'),rows=services.rows.filter(r=>r.kind==='water');assert.ok(rows.length>=2);
   const pins=[...html.matchAll(/facility=([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(pins).size,pins.length);
   const bare=part=>Number(part.match(/<p>(\d+) more pins? ha(?:s|ve) no name, landmark or access note in the source, so/)?.[1]||0);
@@ -160,6 +160,11 @@ test('the water page lists no stock tank, undrinkable or private point, and reti
   const rules=fs.readFileSync('hosting.htaccess','utf8'),anchored=rules.match(/\^rv-water-fill\/\(([a-z|]+)\)/)[1].split('|');
   for(const slug of anchored)assert.ok(html.includes(`<h2 id="${slug}"`),slug);
   assert.match(html,/Why there is no Arizona list/);
+  // Ten Maryland pins are likely wetlands. Four match coordinates in a published wetland study.
+  assert.equal(svc.notFillable({name:'Dark Bay',id:'osm:node:5064224223'}),true);
+  assert.equal(svc.notFillable({name:'Dark Bay',id:'osm:node:1'}),false);
+  assert.match(html,/Why there is no Maryland list/);
+  assert.doesNotMatch(html,/Dogbone|Dark Bay|Dank Bay|Flux Natural/);
   assert.match(services.files.get('rv-dump-stations/louisiana.html'),/>Dispersed camping in Louisiana</);
 });
 // Mr Price decided on December 29, 2026 to keep the dump lists with no review yet in search.
@@ -172,4 +177,14 @@ test('a bay number is not a name, and a dump list with no review stays indexed a
     for(const m of html.matchAll(/<th scope="row">([^<]*)/g))assert.ok(m[1].trim().length>=3,r.slug+': '+m[1]);
   }
   assert.ok(none.includes('texas'));
+});
+test('the ten likely Maryland wetlands carry a caution on the map, in every language',()=>{
+  const {WETLANDS,describeSource}=require('../services.js'),dir='data/services/snapshots/'+JSON.parse(fs.readFileSync('data/services/index.json','utf8')).snapshot_id;
+  const text='The name and position suggest a natural wetland, not a water supply. RV use not confirmed.';
+  let seen=0;
+  for(const f of fs.readdirSync(dir).filter(f=>f.endsWith('.json')))for(const item of JSON.parse(fs.readFileSync(dir+'/'+f,'utf8')).items||[])if(item.categories.includes('water')){
+    assert.equal(describeSource(item).includes(text),WETLANDS.has(item.id),item.id);if(WETLANDS.has(item.id))seen++;
+  }
+  assert.equal(seen,WETLANDS.size);
+  for(const l of ['es','fr'])assert.ok(fs.readFileSync(`locale-${l}.js`,'utf8').includes(`"${text}": "`),l);
 });
