@@ -42,6 +42,18 @@ test('only reviewed dump records are read, placeholders are not evidence, and un
     finder('osm_2',0,0,{source:'WhimTrav'}),finder('osm_3',0,0,{status:'review'}),finder('osm_4',0,0,{services:['tank_fill']})),items);
   assert.deepEqual(records,{'osm:node:1':{match:'osm_id',finder_id:'wt-osm_1',status:'closed',access:'unknown',reviewed:'2026-12-26',name:'Reviewed park dump station',notes:'Checked with the park.',closure_type:'seasonal',closure_effective_date:'2026-11-01',source_url:'https://example.gov/park'}});
 });
+test('a record corrected in the finder\'s field editor counts as reviewed, and is dated by the day its page was read',()=>{
+  const items=[1,2,3,4,5,6].map(n=>station(n,[-111-n/10,40])),edited={source:'WhimTrav / osm',snapshot:'2026-12-02',notes:'The park lists a dump station. Read 2026-12-29.'};
+  const {records}=B.build(feed(
+    finder('osm_1',0,0,edited),
+    finder('osm_2',0,0,{...edited,source_url:'https://whimtrav.com/open-data'}),   // still the import's own link
+    finder('osm_3',0,0,{...edited,notes:'Read 2026-12-29. Call first.'}),          // the read date does not close the notes
+    finder('osm_4',0,0,{...edited,notes:'Read 2026-02-30x.'}),
+    finder('osm_5',0,0,{...edited,source:'Somebody else'}),
+    finder('osm_6',0,0,{notes:'County rules say campers only. Read 2026-12-29.'})),items);   // an editorial review corrected later
+  assert.deepEqual(Object.keys(records),['osm:node:1','osm:node:6']);
+  assert.equal(records['osm:node:1'].reviewed,'2026-12-29');assert.equal(records['osm:node:6'].reviewed,'2026-12-29');
+});
 test('a short feed or duplicate ids stop the build',()=>{
   assert.throws(()=>B.build({records:[]},[]),/Finder feed/);assert.throws(()=>B.build(feed(filler[0]),[]),/duplicate/);
 });

@@ -7,7 +7,10 @@
 //   ... --allow-shrink                                 accept a file with far fewer reviews, after a person has looked at why
 //
 // One way: the finder on boondockorbust.com owns these facts. Nothing is written back, and nothing is added to the map.
-// Only records a person reviewed are read. Unreviewed imports in the same feed are ignored.
+// Only reviewed records are read. Unreviewed imports in the same feed are ignored. A record counts as reviewed when either:
+//   its source is the editorial review label, or
+//   the finder's field editor corrected it. That editor keeps the import's source label and snapshot date, so the review shows
+//   as an operator link in place of the import's own, plus notes that end with the date the operator's page was read.
 //
 // A review attaches by identity, never by name or nearness:
 //   osm_id        the finder record carries the OSM element's own type and id
@@ -32,6 +35,10 @@ const clean = (value, max) => {
   return text;
 };
 const day = value => /^\d{4}-\d\d-\d\d$/.test(value || '') ? value : '';
+// "Read 2026-12-29." closes the notes of a review. The later of that date and the snapshot is when the facts were last read.
+const readDay = record => day(/\bRead (\d{4}-\d\d-\d\d)\.$/.exec(String(record.notes ?? '').trim())?.[1]);
+const IMPORT_HOST = /^https?:\/\/(?:[^/]+\.)?whimtrav\.com(?:[/?#]|$)/i;
+const isReviewed = record => record.source === EDITORIAL || (/^WhimTrav \//.test(record.source || '') && !!readDay(record) && /^https:\/\//.test(record.source_url || '') && !IMPORT_HOST.test(record.source_url));
 const point = (lng, lat) => `${Number(lng).toFixed(6)},${Number(lat).toFixed(6)}`;
 
 function osmIdentity(record) {
@@ -57,7 +64,7 @@ function besideClosed(records, stations) {
   return beside;
 }
 function review(record, match) {
-  const out = {match, finder_id: record.id, status: record.status, access: record.access, reviewed: day(record.snapshot)};
+  const out = {match, finder_id: record.id, status: record.status, access: record.access, reviewed: [day(record.snapshot), readDay(record)].sort().pop()};
   for (const [key, max] of [['name', 120], ['price', 240], ['hours', 480], ['notes', 900]]) { const v = clean(record[key], max); if (v && !(key === 'name' && /^dump station$/i.test(v))) out[key] = v; }
   if (record.status === 'closed') {
     if (record.closure_type) out.closure_type = record.closure_type;
@@ -71,7 +78,7 @@ function build(feed, items) {
   const stations = new Map(items.filter(i => i.categories.includes('dump')).map(i => [i.id, i]));
   const byPoint = new Map(), finderAt = new Map();
   for (const i of items) { const k = point(...i.coordinates); byPoint.set(k, [...(byPoint.get(k) || []), i.id]); }
-  const reviewed = feed.records.filter(r => r.source === EDITORIAL && Array.isArray(r.services) && r.services.includes('dump') && ['listed', 'closed'].includes(r.status));
+  const reviewed = feed.records.filter(r => isReviewed(r) && Array.isArray(r.services) && r.services.includes('dump') && ['listed', 'closed'].includes(r.status));
   // Uniqueness is judged against every finder dump or OpenStreetMap record, reviewed or not, whatever its source.
   for (const r of feed.records) if (Array.isArray(r.services) && (r.services.includes('dump') || r.original_source === 'osm') && Number.isFinite(r.lat) && Number.isFinite(r.lon)) { const k = point(r.lon, r.lat); finderAt.set(k, (finderAt.get(k) || 0) + 1); }
   const claims = new Map(), counts = {reviewed: reviewed.length, osm_id: 0, source_point: 0, not_served: 0, conflicting: 0};
@@ -122,5 +129,5 @@ async function main(argv) {
   fs.writeFileSync(file + '.tmp', raw); fs.renameSync(file + '.tmp', file);
   console.log(`dump reviews: ${next.count} stations, ${Buffer.byteLength(raw)} bytes`);
 }
-module.exports = {build, wrap, encode, osmIdentity, meters, EDITORIAL};
+module.exports = {build, wrap, encode, osmIdentity, isReviewed, meters, EDITORIAL};
 if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
