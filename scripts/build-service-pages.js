@@ -33,6 +33,13 @@ const KINDS = {
   }
 };
 
+// A water list is for filling an RV tank. A stock or wildlife tank, water tagged as not for drinking and a private or
+// closed point are left out before anything is counted. The map still shows them with their own source tags.
+const {STOCK_TANK} = require('../services.js');
+const notFillable = s => STOCK_TANK.test(s.name) || s.drinking === 'no' || ['private', 'no'].includes(s.access);
+// A one or two character name is a bay or lane number, such as “4F”, so the pin counts as unnamed.
+const usableName = name => { const text = String(name || '').trim(); return text.length < 3 ? '' : text; };
+
 const NOT_VERIFIED = {
   dump: 'open hours, fees, whether RVs fit, or whether the site is open to non-customers',
   water: 'open hours, fees, whether RVs fit, whether the site is open to non-customers, or whether the water is drinkable'
@@ -156,8 +163,7 @@ function table(kind, items, caption) {
   const body = tableRows(items).map(group => {
     const s = group[0], label = s.name || s.review?.name;
     const by = label ? null : group.map(landmark).filter(Boolean).sort((a, b) => a.feet - b.feet || a.name.localeCompare(b.name, 'en'))[0];
-    const name = (label ? esc(label) : kind.unnamed) + (group.length > 1 ? `, ${fmt(group.length)} pins` : '') + (by ? `<br><small>About ${fmt(by.feet)} ft from ${esc(by.name)}</small>` : '') +
-      (kind === KINDS.water && /^J?TUB\b/i.test(label || '') ? '<br><small>The name suggests a stock or wildlife tank. RV use not confirmed.</small>' : '');
+    const name = (label ? esc(label) : kind.unnamed) + (group.length > 1 ? `, ${fmt(group.length)} pins` : '') + (by ? `<br><small>About ${fmt(by.feet)} ft from ${esc(by.name)}</small>` : '');
     const link = linkOf(kind, s);
     const more = group.length > 1 ? `<br><small>Same place: ${group.slice(1).map((o, i) => `<a href="${linkOf(kind, o)}">pin ${i + 2}</a>`).join(' · ')}</small>` : '';
     return `<tr><th scope="row">${name}${restrictions(s)}</th><td>${esc(cityText(s.near))}</td><td>${s.lat.toFixed(4)}, ${s.lng.toFixed(4)}</td>${reviewed ? `<td>${esc(reviewText(s.review, s.beside))}</td>` : ''}<td><a href="${link}">Open on map</a>${more}${evidence(s.review)}</td></tr>`;
@@ -216,6 +222,7 @@ function clip(text, max) {
 function statePage(kind, other, name, items, src, otherExists, freeExists, version, crossBorder, restExists) {
   const slug = slugOf(name), url = `${SITE}/${kind.dir}/${slug}.html`;
   const n = items.length, places = countPlaces(items), unnamed = items.filter(s => !s.name && !s.review?.name).length;
+  const {told, bare} = split(items);
   const dateText = longDate(src.retrieved);
   const latestReview = items.map(s => s.review?.reviewed).filter(Boolean).sort().at(-1);
   const modified = latestReview > src.retrieved ? latestReview : src.retrieved;
@@ -226,14 +233,15 @@ function statePage(kind, other, name, items, src, otherExists, freeExists, versi
     {'@type': 'CollectionPage', name: title, url, description, dateModified: modified, inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'}, about: {'@type': 'State', name}},
     breadcrumb([['KampTrail', SITE + '/'], [kind.hubName, `${SITE}/${kind.dir}/`], [name, url]])
   ]};
-  let html = head({title, description, canonical: url, version, jsonld});
+  // A dump list with no reviewed station only repeats the source, so search engines are asked to skip it until one is reviewed.
+  let html = head({title, description, canonical: url, version, jsonld, noindex: kind === KINDS.dump && !latestReview});
   html += `<p class="resource-eyebrow"><a href="/${kind.dir}/">${esc(kind.hubName)}</a></p>
 <h1>${esc(kind.heading)} in ${esc(name)}</h1>
 <p class="kt-summary"><strong>KampTrail’s ${esc(name)} data lists ${places < n ? `${fmt(n)} map pins for ${kind.plural}, at about ${fmt(places)} separate places,` : `${fmt(n)} ${kind.plural}`} from OpenStreetMap, compiled ${esc(dateText)}.</strong> Confirm hours, fees and RV access with the operator.</p>
 ${caution(kind)}<p class="kt-asof">Data as of ${esc(dateText)}.${latestReview ? ` Latest dump station review: ${esc(longDate(latestReview))}.` : ''} Sorted by nearest city of 5,000 or more people.</p>
 <nav aria-label="On this page" class="resource-jump"><a href="#list">List (${fmt(n)})</a>${kind === KINDS.dump && items.some(s => s.review) ? '<a href="#reviews">Reviewed stations</a>' : ''}<a href="#before-you-go">Before you go</a><a href="#method">Method</a></nav>
 <h2 id="list">${esc(kind.heading)} in ${esc(name)}</h2>
-${pinNote(kind, n, places, unnamed)}${table(kind, items, `${kind.heading} in ${name}, ${fmt(n)} map pins`)}
+${pinNote(kind, n, places, unnamed)}${table(kind, told, `${kind.heading} in ${name}${bare.length ? ', stations with a name, a landmark, a review or a restriction' : ''}`)}${bareList(kind, bare)}
 ${kind === KINDS.dump ? reviewBlock(items) : ''}${beforeYouGo(kind)}${methodBlock(kind, name, src, n)}`;
   const links = [];
   if (otherExists) links.push(`<a href="/${other.dir}/${other === KINDS.water ? '#' + slug : slug + '.html'}">${esc(other.heading)} in ${esc(name)}</a>`);
@@ -249,6 +257,11 @@ ${crossBorder.length ? `<p>Looking near the state line? See ${kind.plural} in ${
   return fixNav(html);
 }
 
+// Split a list into the rows that say something and the pins with nothing but a position.
+function split(items) {
+  const isBare = group => isPlain(group[0]) && !group.some(landmark), groups = tableRows(items);
+  return {told: groups.filter(g => !isBare(g)).flat(), bare: groups.filter(isBare).flat()};
+}
 // Points the source gives no name, landmark or restriction for. A table row each would repeat the same words, so
 // they are map links grouped by nearest city. Every pin stays.
 function bareList(kind, bare) {
@@ -261,7 +274,7 @@ function bareList(kind, bare) {
 
 // Water fill has few qualifying states, so one page holds every state list. A single-state page carried the same
 // warnings and method text four times. The old addresses redirect to the sections (hosting.htaccess).
-function waterPage(sections, dumpSlugs, freeSlugs, dates, version) {
+function waterPage(sections, dumpSlugs, freeSlugs, dates, version, left) {
   const kind = KINDS.water, url = `${SITE}/${kind.dir}/`, rows = sections.map(s => s.row);
   const total = rows.reduce((n, r) => n + r.count, 0), places = rows.reduce((n, r) => n + r.places, 0);
   const lo = dates[0], hi = dates.at(-1), dateText = lo === hi ? longDate(hi) : `${longDate(lo)} to ${longDate(hi)}`;
@@ -275,13 +288,12 @@ function waterPage(sections, dumpSlugs, freeSlugs, dates, version) {
   ]};
   const body = sections.map(({row, items, src}) => {
     const unnamed = items.filter(s => !s.name).length, links = [];
-    const isBare = group => isPlain(group[0]) && !group.some(landmark), groups = tableRows(items);
-    const told = groups.filter(g => !isBare(g)).flat(), bare = groups.filter(isBare).flat();
+    const {told, bare} = split(items);
     if (dumpSlugs.has(row.slug)) links.push(`<a href="/${KINDS.dump.dir}/${row.slug}.html">${KINDS.dump.heading} in ${esc(row.name)}</a>`);
     if (freeSlugs.has(row.slug)) links.push(`<a href="/free-camping/${row.slug}.html">Free camping in ${esc(row.name)}</a>`);
     return `<h2 id="${row.slug}">${esc(kind.heading)} in ${esc(row.name)}</h2>
 ${pinNote(kind, row.count, row.places, unnamed)}<p>OpenStreetMap extract retrieved ${esc(longDate(src.retrieved))}.${links.length ? ' Also see ' + links.join(' · ') + '.' : ''}</p>
-${table(kind, told, `${kind.heading} in ${row.name}${bare.length ? ', points with a name, a landmark or a restriction' : ''}`)}${bareList(kind, bare)}`;
+${table(kind, told, `${kind.heading} in ${row.name}${bare.length ? ', points with a name, a landmark or a restriction' : ''}`)}${bare.length ? `\n<p>${fmt(bare.length)} more ${bare.length === 1 ? 'pin has' : 'pins have'} no name, landmark or access note in the source, so ${bare.length === 1 ? 'it is' : 'they are'} only on the <a href="/#explore">map</a>.</p>` : ''}`;
   }).join('\n');
   return fixNav(head({title, description, canonical: url, version, jsonld}) + `<p class="resource-eyebrow">KampTrail public beta</p>
 <h1>${esc(kind.heading)}</h1>
@@ -289,9 +301,9 @@ ${table(kind, told, `${kind.heading} in ${row.name}${bare.length ? ', points wit
 ${caution(kind)}<p class="kt-asof">Data as of ${esc(dateText)}. Each list is sorted by nearest city of 5,000 or more people.</p>
 <nav aria-label="On this page" class="resource-jump">${rows.map(r => `<a href="#${r.slug}">${esc(r.name)} (${fmt(r.count)})</a>`).join('')}<a href="#before-you-go">Before you go</a><a href="#method">Method</a></nav>
 ${body}
-<p>A state list requires at least ${MIN_ITEMS} pins, including ${MIN_NAMED} named in OpenStreetMap. Water points in other states are on the <a href="/#explore">map</a>.</p>
+<p>A state list requires at least ${MIN_ITEMS} pins, including ${MIN_NAMED} named in OpenStreetMap. This page leaves out ${fmt(left)} points: stock or wildlife tanks, water tagged as not for drinking, and private or closed points. Those and the water points in other states are on the <a href="/#explore">map</a> with their source tags.</p>
 ${beforeYouGo(kind)}<h2 id="method">How KampTrail counts ${kind.plural}</h2>
-<p><strong>Method.</strong> KampTrail compiled this list from OpenStreetMap contributors through Geofabrik state extracts. KampTrail counted every item the source tags as a ${kind.singular}. Each item was assigned to a state by its coordinates against Census Bureau state boundaries.</p>
+<p><strong>Method.</strong> KampTrail compiled this list from OpenStreetMap contributors through Geofabrik state extracts. KampTrail counted every item the source tags as a ${kind.singular}, except the points it leaves out as described above. Each item was assigned to a state by its coordinates against Census Bureau state boundaries.</p>
 <p><strong>Not verified.</strong> KampTrail has not independently verified ${notVerified(kind)}. Nobody from KampTrail visited each site. The map point may not be the entrance.</p>
 ${credits()}
 <section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Related lists</h2>
@@ -345,7 +357,7 @@ function build(options = {}) {
   const bounds = loadBoundaries();
   const per = {dump: {}, water: {}};
   const dropped = {dump: 0, water: 0};
-  let ignored = 0;
+  let ignored = 0, leftOut = 0;
   for (const [lng, lat, code, name, extra] of services.items) {
     const key = code === 'd' ? 'dump' : code === 'w' ? 'water' : null;
     if (!key) { ignored++; continue; }
@@ -353,8 +365,9 @@ function build(options = {}) {
     if (!st) { dropped[key]++; continue; }
     const id = extra?.t && extra.o ? `osm:${extra.t}:${extra.o}` : null;
     const dump = key === 'dump' && id;
-    (per[key][st] ||= []).push({lat, lng, id, access: extra?.a, drinking: extra?.dw, name: String(name || '').trim(),
-      review: dump ? reviews[id] || null : null, beside: dump ? besideOf(id) : null});
+    const item = {lat, lng, id, access: extra?.a, drinking: extra?.dw, name: usableName(name)};
+    if (key === 'water' && notFillable(item)) { leftOut++; continue; }
+    (per[key][st] ||= []).push({...item, review: dump ? reviews[id] || null : null, beside: dump ? besideOf(id) : null});
   }
   const stateCodes = Object.keys(STATES).sort((a, b) => STATES[a].localeCompare(STATES[b]));
   const qualifying = {dump: new Set(), water: new Set()}, skipped = {dump: [], water: []};
@@ -394,22 +407,10 @@ function build(options = {}) {
     hubDates[kk].sort();
   }
   files.set(`${KINDS.dump.dir}/index.html`, hubPage(KINDS.dump, KINDS.water, rows.filter(r => r.kind === 'dump'), waterSections.length > 0, hubDates.dump, version));
-  if (waterSections.length) files.set(`${KINDS.water.dir}/index.html`, waterPage(waterSections, new Set([...qualifying.dump].map(c => slugOf(STATES[c]))), freeSlugs, hubDates.water, version));
+  if (waterSections.length) files.set(`${KINDS.water.dir}/index.html`, waterPage(waterSections, new Set([...qualifying.dump].map(c => slugOf(STATES[c]))), freeSlugs, hubDates.water, version, leftOut));
   const dataDate = longDate(hubDates.dump.concat(hubDates.water).sort().at(-1));
   last = {files, rows, dataDate, dropped, ignored, skipped};
   return last;
-}
-
-function sitemapUrls(result) {
-  const r = result || last || build();
-  const urls = [];
-  for (const kk of ['dump', 'water']) {
-    const kind = KINDS[kk], kindRows = r.rows.filter(x => x.kind === kk);
-    if (!kindRows.length) continue;
-    urls.push(`${SITE}/${kind.dir}/`);
-    if (kk === 'dump') for (const row of kindRows) urls.push(row.url);
-  }
-  return urls;
 }
 
 if (require.main === module) {
@@ -427,4 +428,4 @@ if (require.main === module) {
   console.log(`skipped under ${MIN_ITEMS}: dump [${result.skipped.dump.join(' ')}], water [${result.skipped.water.join(' ')}]`);
   console.log(`data date: ${result.dataDate}`);
 }
-module.exports = {build, sitemapUrls, KINDS, MIN_ITEMS, countPlaces, tableRows, landmark, LANDMARK_METERS};
+module.exports = {build, notFillable, KINDS, MIN_ITEMS, countPlaces, tableRows, landmark, LANDMARK_METERS};

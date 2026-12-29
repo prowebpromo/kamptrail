@@ -14,7 +14,7 @@ const section = (html, key) => html.match(new RegExp('<section id="' + key + '">
 
 test('the Tahoe guide has a self-canonical, visible sourced answers and only reviewed parking points', () => {
   assert.deepEqual([...files.keys()].sort(), ['hikes/index.html', 'hikes/south-lake-tahoe.html']);
-  const xml = sitemap([], urls);
+  const xml = sitemap(files);
   for (const [rel, html] of files) {
     const url = 'https://kamptrail.com/' + rel.replace('index.html','');
     assert.ok(xml.includes('<loc>' + url + '</loc>'));
@@ -95,18 +95,18 @@ test('every trail has one section in one region guide, and the hub links to each
 });
 
 test('every retired trail and water page redirects to a section that exists, and no kept page redirects', () => {
-  const rules = [...require('node:fs').readFileSync('hosting.htaccess', 'utf8').matchAll(/^RewriteRule (\S+) (\/\S+) \[R=301,NE,QSD,L\]$/gm)]
+  const rules = [...require('node:fs').readFileSync('hosting.htaccess', 'utf8').matchAll(/^RewriteRule (\S+) (\/\S+) \[R=301,(?:NE,)?QSD,L\]$/gm)]
     .map(([, from, to]) => [new RegExp(from), to]);
-  assert.equal(rules.length, 3);
+  assert.equal(rules.length, 5);
   const go = path => { for (const [re, to] of rules) { const m = path.match(re); if (m) return to.replace(/\$(\d)/g, (_, n) => m[n]); } return null; };
-  const pages = new Map([...guides, ...files, ...require('../scripts/build-service-pages.js').build().files]);
+  const pages = new Map([...guides, ...files, ...require('../scripts/build-service-pages.js').build().files, ...require('../scripts/build-state-pages.js').build().files]);
   // The pages published in release 2.72.2 that this change retired.
   const old = [
     ...['parus', 'watchman', 'grotto', 'riverside', 'canyon-overlook'].map(k => 'hikes/zion-' + k),
     ...['landscape-arch', 'delicate-arch', 'windows', 'double-arch', 'turret-arch'].map(k => 'hikes/moab-' + k),
     ...['neversink', 'pine-creek', 'dillon-pinnacles', 'curecanti-creek', 'crystal-creek'].map(k => 'hikes/gunnison-' + k),
     ...['moraine-trail', 'cascade-falls', 'vikingsholm', 'lake-of-the-sky-trail', 'glen-alpine-to-grass-lake'].map(k => 'hikes/' + k),
-    ...['arizona', 'maryland', 'minnesota', 'tennessee'].map(k => 'rv-water-fill/' + k)
+    ...['arizona', 'maryland', 'minnesota', 'tennessee'].map(k => 'rv-water-fill/' + k), 'free-camping/louisiana'
   ].map(p => p + '.html');
   for (const path of old) {
     assert.ok(!pages.has(path), path);
@@ -114,7 +114,9 @@ test('every retired trail and water page redirects to a section that exists, and
     assert.ok(to, path);
     const [page, anchor] = to.slice(1).split('#'), html = pages.get(page.endsWith('/') ? page + 'index.html' : page);
     assert.ok(html, to);
-    assert.ok(html.includes(' id="' + anchor + '"'), to);
+    // Arizona and Louisiana have no section left, so they land on the hub.
+    if (/arizona|louisiana/.test(path)) assert.equal(anchor, undefined, to);
+    else assert.ok(html.includes(' id="' + anchor + '"'), to);
   }
   for (const path of [...pages.keys(), 'hikes/', 'rv-water-fill/', 'free-camping/arizona.html', 'rest-areas/tennessee.html']) assert.equal(go(path), null, path);
 });
@@ -133,4 +135,17 @@ test('the Moab hub preview matches the five trail parking assignments',()=>{
 
 test('no hike page shows the UNKNOWN label outside its folded review record',()=>{
   for(const [rel,html] of guides)assert.doesNotMatch(html.replace(/<details[\s\S]*?<\/details>/g,''),/UNKNOWN/,rel);
+});
+
+test('each region guide has its own share image and at least three pages that link to it',()=>{
+  const fs=require('node:fs'),sp=require('../scripts/build-state-pages.js');
+  const images={'south-lake-tahoe':'south-lake-tahoe-parking',zion:'zion-shuttle-stops',moab:'moab-parking',gunnison:'gunnison-hikes'};
+  const sources=[...sp.build().files,...require('../scripts/build-rest-area-pages.js').build().files,...files,['plan.html',fs.readFileSync('plan.html','utf8')],['guides.html',fs.readFileSync('scripts/build-release.js','utf8')]];
+  for(const [key,image] of Object.entries(images)){
+    const png=fs.readFileSync(`media/${image}.png`);assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630]);
+    assert.ok(guides.get(`hikes/${key}.html`).includes(`content="https://kamptrail.com/media/${image}.png" property="og:image"`),key);
+    assert.ok(fs.readFileSync('scripts/build-release.js','utf8').includes(`'media/${image}.png'`),key);
+    const linking=sources.filter(([rel,html])=>rel!==`hikes/${key}.html`&&new RegExp(`href="/?hikes/${key}\\.html`).test(html)).map(([rel])=>rel);
+    assert.ok(linking.length>=3,key+': '+linking);
+  }
 });

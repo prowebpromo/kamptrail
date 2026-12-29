@@ -5,6 +5,8 @@ const index=JSON.parse(fs.readFileSync('data/campsites/search-index.json','utf8'
 const byId=new Map(index.sites.map(s=>[s.id,s]));
 const pageFiles=[...built.files.keys()];
 const generated=new Set(pageFiles.map(f=>'/'+f).concat(['/free-camping/']));
+// tests/hike-pages.test.js checks that these are built.
+const hikeGuides=new Set(['south-lake-tahoe','zion','moab','gunnison'].map(k=>`/hikes/${k}.html`));
 const ld=html=>JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1].replace(/\\u003c/g,'<'));
 
 test('every state page has one h1, matching canonical, valid structured data and a summary block first',()=>{
@@ -21,22 +23,31 @@ test('every state page has one h1, matching canonical, valid structured data and
   }
 });
 test('free listings come only from the published index with the status their record carries',()=>{
-  const seen=new Set();let free=0;
+  const {facts,loadRecords}=require('../scripts/listing-facts.js'),records=loadRecords();
+  const seen=new Set();let free=0,setAside=0;
   for(const [rel,html] of built.files){
     if(rel.endsWith('index.html'))continue;
     for(const section of html.split('<table').slice(1)){
       const label=section.match(/<caption>([^<]*)/)[1];
-      for(const m of section.matchAll(/<a href="\/#site=([^"]+)">Open on map<\/a>/g)){
+      for(const m of section.matchAll(/<a href="\/#site=([^"]+)">(?:Open on map|pin \d+)<\/a>/g)){
         const id=decodeURIComponent(m[1]),site=byId.get(id);assert.ok(site,id);
         assert.ok(!seen.has(id),'listing on two state pages: '+id);seen.add(id);
         assert.ok((site.name.match(/[A-Za-zÀ-ɏ]/g)||[]).length>=3,'unusable name published: '+site.name);
         if(/^Free camping/.test(label)){assert.equal(site.m.f,'free',id);free++;}
         else if(/^Conditional/.test(label))assert.equal(site.m.f,'conditional',id);
+        else if(/^Day use and group camps/.test(label)){assert.ok(facts(records.get(id)).dayUse||site.m.h||/scout (?:ranch|reservation)/i.test(site.name),id);setAside++;}
         else {assert.equal(site.m.t,'dispersed',id);assert.equal(site.m.f,'unknown',id);}
       }
     }
   }
-  assert.equal(free,built.totals?.free??free);
+  assert.equal(free,built.totals.free);
+  assert.ok(setAside>=8,String(setAside));
+  // Each state row counts exactly the listings its own page links.
+  for(const r of built.rows){
+    const html=built.files.get(`free-camping/${sp.slugOf(r.name)}.html`).split('id="not-counted"')[0];
+    const aside=(built.files.get(`free-camping/${sp.slugOf(r.name)}.html`).match(/#site=/g)||[]).length-(html.match(/#site=/g)||[]).length;
+    assert.ok(aside>=0);assert.equal((html.match(/#site=/g)||[]).length,r.free+r.conditional+r.dispersedOther,r.name);
+  }
 });
 test('hub counts equal the sum of state rows and every listed state has a page',()=>{
   const hub=built.files.get('free-camping/index.html');
@@ -46,10 +57,15 @@ test('hub counts equal the sum of state rows and every listed state has a page',
 });
 test('internal links resolve to a repo file or a generated page, and the sitemap lists every generated page',()=>{
   for(const [rel,html] of built.files)for(const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)){
-    const dest=m[1];if(generated.has(dest)||dest==='/')continue;
+    const dest=m[1];if(generated.has(dest)||dest==='/'||hikeGuides.has(dest))continue;
     assert.ok(fs.existsSync(path.join('.',dest)),rel+': '+dest);
   }
-  const map=sp.sitemap(built.rows);
+  const map=sp.sitemap(built.files);
+  assert.equal((map.match(/<url>/g)||[]).length,(map.match(/<\/loc><lastmod>20\d\d-\d\d-\d\d<\/lastmod><\/url>/g)||[]).length);
+  assert.doesNotMatch(map,/louisiana/);
+  assert.match(fs.readFileSync('hosting.htaccess','utf8'),/\^free-camping\/louisiana\\\.html\$ \/free-camping\/ \[R=301,QSD,L\]/);
+  assert.throws(()=>sp.sitemap(new Map([['x.html','<html></html>']])),/No dateModified/);
+  assert.doesNotMatch(sp.sitemap(new Map([['x.html','<meta name="robots" content="noindex, follow"/>']])),/x\.html/);
   for(const f of pageFiles){const url='https://kamptrail.com/'+(f.endsWith('index.html')?f.replace('index.html',''):f);assert.ok(map.includes(`<loc>${url}</loc>`),url);}
   for(const f of ['','how-to.html','guides.html','tools.html','updates.html','safety.html','privacy.html','terms.html','plan.html','about.html'])assert.ok(map.includes(`<loc>https://kamptrail.com/${f}</loc>`),f);
 });
@@ -71,15 +87,40 @@ test('every state page in all four sets links once to its own Boondock or Bust o
   assert.ok(n>=90,String(n));
 });
 
-test('a state with no confirmed free listing never promises free camping, and pages say compiled, not checked',()=>{
-  const empty=built.rows.filter(r=>r.free===0);
-  for(const r of empty){
-    const html=built.files.get(`free-camping/${sp.slugOf(r.name)}.html`);
-    assert.match(html,/<h1>Dispersed camping in /,r.name);
-    assert.doesNotMatch(html.match(/<title>([^<]*)</)[1],/free/i,r.name);
-    assert.doesNotMatch(html,/id="free"|href="#free"| 0 /,r.name);
+test('every published state has a free listing, and pages say compiled, not checked',()=>{
+  for(const r of built.rows)assert.ok(r.free>0,r.name);
+  assert.ok(!built.files.has('free-camping/louisiana.html'));
+  for(const [rel,html] of built.files){
+    assert.doesNotMatch(html.match(/<meta content="([^"]*)" name="description"/)[1],/Checked/,rel);
+    assert.doesNotMatch(html,/href="\/free-camping\/louisiana\.html"/,rel);
   }
-  for(const [rel,html] of built.files)assert.doesNotMatch(html.match(/<meta content="([^"]*)" name="description"/)[1],/Checked/,rel);
+});
+test('points of one area share a row, far apart or different records do not, and no two rows look the same',()=>{
+  const at=(id,lat,name='Bear Creek',extra={})=>({id,name,lat,lng:-110,m:{t:'dispersed'},facts:{notes:[],manager:null},...extra});
+  const rows=sp.areaRows([at('a',40),at('b',40.05),at('c',41),at('d',40.01,'Other'),at('e',40.01,'Bear Creek',{facts:{notes:['RVs: no'],manager:null}})]);
+  assert.deepEqual(rows.map(r=>r.map(s=>s.id).join('')),['ab','c','d','e']);
+  for(const [rel,html] of built.files)for(const section of html.split('<table').slice(1)){
+    const heads=[...section.matchAll(/<th scope="row">([^]*?)<\/th>/g)].map(m=>m[1].replace(/<br><small>\d+ listings here\.[^]*?<\/small>/,'').toLowerCase());
+    assert.equal(new Set(heads).size,heads.length,rel+' '+heads.filter((h,i)=>heads.indexOf(h)!==i)[0]);
+  }
+});
+test('a hike-in note comes from the listing itself, and New Hampshire says most sites are not for vehicles',()=>{
+  const {facts}=require('../scripts/listing-facts.js');
+  assert.equal(facts({name:'Three Ponds Shelter',description:'Located on the Three Ponds Trail.'}).onFoot,true);
+  assert.equal(facts({name:'Deer Creek',backcountry:'yes'}).onFoot,true);
+  assert.equal(facts({name:'Trailhead Campground',description:'Paved loop.'}).onFoot,false);
+  assert.equal(facts({name:'Lake Shelter',description:'Sleeps six.'}).onFoot,false);
+  assert.match(built.files.get('free-camping/new-hampshire.html'),/More than half are backcountry or hike-in sites, not places for an RV or a car/);
+});
+test('a page date is never older than the rules it shows, and the name line does not claim a personal check',()=>{
+  const {RULES}=require('../scripts/state-camping-rules.js');
+  for(const r of built.rows){
+    const html=built.files.get(`free-camping/${sp.slugOf(r.name)}.html`);
+    for(const rule of RULES[r.code]||[])assert.ok(sp.modifiedOf(html)>=rule.read,r.name);
+    assert.match(html,/Compiled by KampTrail, created by <a href="\/about\.html">Chuck Price<\/a>\./);
+    const page=ld(html)['@graph'][0];
+    assert.equal(page.publisher.name,'Adirondack Manufacturing Corporation');assert.equal(page.author['@id'],page.publisher['@id']);
+  }
 });
 test('a listing whose own name suggests day use or a scout property carries a caution and keeps its status',()=>{
   const row=(state,name)=>built.files.get(`free-camping/${state}.html`).split('<tr>').find(t=>t.includes('<th scope="row">'+name));
@@ -112,13 +153,15 @@ test('a temporary event camp is never listed as a place to camp, and none is lef
   // 2.72.3 took them out of the catalogue, so the Nevada page has nothing left to leave out.
   assert.doesNotMatch(built.files.get('free-camping/nevada.html'),/This page leaves out|Palinka Lounge|Vietnamese Iced Coffee/);
 });
-test('state rules carry an official source and the date it was read, only for the 17 states that were read',()=>{
+test('state rules carry an official source and the date it was read, for the 38 states that were read',()=>{
   const {READ,RULES}=require('../scripts/state-camping-rules.js');
   assert.match(READ,/^2026-\d\d-\d\d$/);
-  assert.equal(Object.keys(RULES).length,17);
-  // nmstatelands.org is the New Mexico State Land Office's own site.
-  for(const [state,rows] of Object.entries(RULES))for(const row of rows)
-    assert.match(new URL(row.url).hostname,/\.gov$|\.state\.fl\.us$|^www\.nmstatelands\.org$/,state);
+  assert.equal(Object.keys(RULES).length,38);
+  // The named hosts are the agencies' and the land operator's own sites that do not use a .gov address.
+  for(const [state,rows] of Object.entries(RULES))for(const row of rows){
+    assert.match(row.read,/^2026-(?:09|1[012])-\d\d$/,state);
+    assert.match(new URL(row.url).hostname,/\.gov$|\.state\.fl\.us$|\.state\.mn\.us$|^www\.nmstatelands\.org$|^www\.agfc\.com$|^northmainewoods\.org$|^www\.wildlifedepartment\.com$/,state);
+  }
 });
 test('the release names the column in every table cell so a stacked phone row still reads, and keeps the text',()=>{
   const {phoneTables}=require('../scripts/phone-tables.js'),strip=h=>h.replace(/<style>[^]*?<\/style>\n/,'').replace(/ data-label="[^"]*"/g,'');

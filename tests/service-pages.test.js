@@ -32,15 +32,15 @@ test('hub counts equal the sum of state page rows for each kind',()=>{
     const hub=services.files.get(`${svc.KINDS[kind].dir}/index.html`);assert.ok(hub.includes(tableRows.toLocaleString('en-US')),kind);
   }
 });
-test('all water fill points sit on one page, in a section per state, and no pin is dropped or repeated',()=>{
+test('all water fill points sit on one page, in a section per state, and every pin is linked or counted as map only',()=>{
   assert.deepEqual([...services.files.keys()].filter(f=>f.startsWith('rv-water-fill/')),['rv-water-fill/index.html']);
   const html=services.files.get('rv-water-fill/index.html'),rows=services.rows.filter(r=>r.kind==='water');assert.ok(rows.length>=3);
   const pins=[...html.matchAll(/facility=([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(pins).size,pins.length);
-  assert.equal(pins.length,rows.reduce((n,r)=>n+r.count,0));
+  const bare=part=>Number(part.match(/<p>(\d+) more pins? ha(?:s|ve) no name, landmark or access note in the source, so/)?.[1]||0);
   for(const r of rows){
     const section=html.split('<h2 ').find(part=>part.startsWith('id="'+r.slug+'"'));assert.ok(section,r.slug);
-    assert.equal((section.match(/\/#spot=/g)||[]).length,r.count,r.slug);
+    assert.equal((section.match(/\/#spot=/g)||[]).length+bare(section),r.count,r.slug);
   }
 });
 test('every spot link carries valid coordinates inside the lower 48, Alaska or Hawaii range',()=>{
@@ -50,9 +50,9 @@ test('state free-camping pages link to the service pages that exist for the same
   const html=withLinks.files.get('free-camping/colorado.html');
   assert.match(html,/RV dump stations \(\d+\)/);
 });
-test('sitemap includes every service page',()=>{
-  const map=sp.sitemap(withLinks.rows,svc.sitemapUrls(services));
-  for(const [rel] of services.files){const url='https://kamptrail.com/'+(rel.endsWith('index.html')?rel.replace('index.html',''):rel);assert.ok(map.includes(`<loc>${url}</loc>`),url);}
+test('sitemap includes every indexable service page',()=>{
+  const map=sp.sitemap(new Map([...withLinks.files,...services.files]));
+  for(const [rel,html] of services.files){if(html.includes('content="noindex'))continue;const url='https://kamptrail.com/'+(rel.endsWith('index.html')?rel.replace('index.html',''):rel);assert.ok(map.includes(`<loc>${url}</loc>`),url);}
 });
 
 test('service state pages link to the free-camping page for the same state',()=>{
@@ -147,4 +147,27 @@ test('unnamed pins share a row only when nothing sets them apart, and a landmark
     assert.ok(Number(feet.replace(',',''))<=svc.LANDMARK_METERS*3.28084+50,name);assert.ok(names.has(name),name);n++;
   }
   assert.ok(n>300);
+});
+
+test('the water page lists no stock tank, undrinkable or private point, and retired sections redirect',()=>{
+  assert.equal(svc.notFillable({name:'Tub 66'}),true);assert.equal(svc.notFillable({name:'JTUB 078'}),true);
+  assert.equal(svc.notFillable({name:'City Water Tank Fill Station'}),false);
+  assert.equal(svc.notFillable({name:'',drinking:'no'}),true);assert.equal(svc.notFillable({name:'',access:'private'}),true);
+  assert.equal(svc.notFillable({name:'',access:'customers'}),false);
+  const html=services.files.get('rv-water-fill/index.html');
+  assert.doesNotMatch(html,/\bJ?TUB\b|Not for drinking<|Access: private/i);
+  assert.match(html,/This page leaves out \d+ points/);
+  const rules=fs.readFileSync('hosting.htaccess','utf8'),anchored=rules.match(/\^rv-water-fill\/\(([a-z|]+)\)/)[1].split('|');
+  assert.deepEqual(anchored,services.rows.filter(r=>r.kind==='water').map(r=>r.slug));
+});
+test('a bay number is not a name, and a dump list with no review is noindex, follow',()=>{
+  const reviewed=new Set(Object.keys(require('../data/services/dump-reviews.json').records));
+  let hidden=[];
+  for(const r of services.rows.filter(r=>r.kind==='dump')){
+    const html=services.files.get(`rv-dump-stations/${r.slug}.html`),has=/<details><summary>Review details/.test(html);
+    assert.equal(html.includes('<meta name="robots" content="noindex, follow"/>'),!has,r.slug);
+    if(!has)hidden.push(r.slug);
+    for(const m of html.matchAll(/<th scope="row">([^<]*)/g))assert.ok(m[1].trim().length>=3,r.slug+': '+m[1]);
+  }
+  assert.ok(reviewed.size>0);assert.deepEqual(hidden,['kansas','oklahoma','pennsylvania','texas']);
 });

@@ -116,7 +116,7 @@ test('Zion passenger estimates never use the trailer, a centroid or an unreviewe
 
 test('Zion guide has dated schema, a canonical sitemap URL and exact planner choices for the region and each trail',()=>{
   const {files,urls}=require('../scripts/build-zion-pages.js').build();
-  const xml=require('../scripts/build-state-pages.js').sitemap([],urls);
+  const xml=require('../scripts/build-state-pages.js').sitemap(files);
   assert.equal(files.size,1);
   const {catalog}=require('../scripts/zion-access.js');
   for(const [path,html] of files){
@@ -140,7 +140,7 @@ test('Zion guide has dated schema, a canonical sitemap URL and exact planner cho
 
 test('Moab guide has dated schema, a canonical sitemap URL and exact planner choices for the region and each trail',()=>{
   const {files,urls}=require('../scripts/build-moab-pages.js').build();
-  const xml=require('../scripts/build-state-pages.js').sitemap([],urls);
+  const xml=require('../scripts/build-state-pages.js').sitemap(files);
   assert.equal(files.size,1);
   const {catalog}=require('../scripts/moab-access.js');
   for(const [path,html] of files){
@@ -166,7 +166,7 @@ test('Moab guide has dated schema, a canonical sitemap URL and exact planner cho
 
 test('Gunnison guide has dated schema, a canonical sitemap URL and exact planner choices for the region and each trail',()=>{
   const {files,urls}=require('../scripts/build-gunnison-pages.js').build();
-  const xml=require('../scripts/build-state-pages.js').sitemap([],urls);
+  const xml=require('../scripts/build-state-pages.js').sitemap(files);
   assert.equal(files.size,1);
   const {catalog}=require('../scripts/gunnison-access.js');
   for(const [path,html] of files){

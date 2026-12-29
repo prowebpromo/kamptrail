@@ -305,10 +305,10 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     if(stop.note||stop.arrive||stop.depart)wrap.open=false;
     const sum=document.createElement('summary');sum.textContent=stop.note||stop.arrive||stop.depart?t("Notes and dates"):t("Add notes and dates");
     const dates=document.createElement('div');dates.className='kt-stop-dates';
-    const field=(label,key)=>{const l=document.createElement('label');l.textContent=label;const i=document.createElement('input');i.type='date';i.value=stop[key]||'';i.onchange=()=>{stop[key]=isDate(i.value)?i.value:'';save();renderSummary();};l.append(i);return l;};
+    const field=(label,key)=>{const l=document.createElement('label');l.textContent=label;const i=document.createElement('input');i.type='date';i.name='stop-'+key;i.value=stop[key]||'';i.onchange=()=>{stop[key]=isDate(i.value)?i.value:'';save();renderSummary();};l.append(i);return l;};
     dates.append(field(t("Arrive"),'arrive'),field(t("Leave"),'depart'));
     const noteLabel=document.createElement('label');noteLabel.textContent=t("Notes (cell signal, road, site number)");
-    const note=document.createElement('textarea');note.rows=3;note.maxLength=1000;note.value=stop.note||'';
+    const note=document.createElement('textarea');note.name='stop-note';note.rows=3;note.maxLength=1000;note.value=stop.note||'';
     note.onchange=()=>{stop.note=cleanText(note.value,1000);save();};
     noteLabel.append(note);
     wrap.append(sum,dates,noteLabel);
@@ -506,7 +506,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
       <div id="kt-trip-tools">
         <div class="kt-trip-row"><button type="button" class="btn" id="kt-trip-directions">${t("Directions for the whole trip")}</button><button type="button" class="btn" id="kt-trip-drive">${t("Calculate road route")}</button></div>
         <p class="kt-route-credit" id="kt-trip-drive-credit" hidden>Routes and drive times: car routing by <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener noreferrer">OSRM (FOSSGIS)</a>, map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">fix the map</a>. Not checked for RV height, weight, or length.</p>
-        <label class="kt-route-toggle"><input type="checkbox" id="kt-trip-route"> ${t("Show road route on map")}</label>
+        <label class="kt-route-toggle"><input type="checkbox" id="kt-trip-route" name="kt-trip-route"> ${t("Show road route on map")}</label>
         <p id="kt-trip-route-status" class="kt-route-credit" role="status"></p>
         <div class="kt-trip-row"><button type="button" class="btn" id="kt-trip-view-route" disabled>${t("View road route")}</button><button type="button" class="btn" id="kt-trip-discover" disabled>${t("Find campsites along route")}</button><button type="button" class="btn" id="kt-trip-terrain" disabled>${t("Terrain elevation")}</button><button type="button" class="btn" id="kt-trip-clearance" disabled>${t("Clearance candidates along route")}</button></div>
         <p class="kt-route-credit">${t("Calculating sends stop coordinates to FOSSGIS, which records requests in its server logs. Successful routes are saved on this device when browser storage is available.")}</p>
@@ -516,10 +516,10 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
       <div class="kt-saved-footer">
         <button type="button" class="btn" id="kt-trip-export">${t("Export GPX")}</button>
         <button type="button" class="btn" id="kt-trip-import">${t("Import GPX")}</button>
-        <input type="file" id="kt-trip-file" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
+        <input type="file" id="kt-trip-file" name="kt-trip-file" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
         <button type="button" class="btn" id="kt-trip-backup-json-export">${t("Export JSON backup")}</button>
         <button type="button" class="btn" id="kt-trip-backup-json-import">${t("Import JSON backup")}</button>
-        <input type="file" id="kt-trip-backup-json-file" accept=".json,application/json" hidden>
+        <input type="file" id="kt-trip-backup-json-file" name="kt-trip-backup-json-file" accept=".json,application/json" hidden>
         <button type="button" class="btn" id="kt-trip-clear">${t("Clear saved stops")}</button>
       </div>`;
     const style=document.createElement('style');style.textContent=`
@@ -588,7 +588,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     if(codes.length)Promise.resolve(window.KampTrailData?.loadStates?.(codes)).then(()=>{if(captureMissingSnapshots())save();render();drawRoute();}).catch(()=>{});
   }
   window.KampTrailTrip={
-    version:'2.72.3',
+    version:'2.72.4',
     getRevision(){return syncRevision();},
     init(map) {
       if(st.el)return;

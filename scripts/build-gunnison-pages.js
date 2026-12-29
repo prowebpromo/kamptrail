@@ -28,7 +28,7 @@ function build() {
     {'@type':'TouristTrip',name,dateModified:c.verified,url:canonical,description:answer,itinerary:{'@type':'Place',name:'Curecanti National Recreation Area'}},
     trailList(canonical,trails)
   ]};
-  const html=head({title,description:answer,canonical,version,jsonld}).replace(' aria-current="page"','').replace('</head>',styles+'</head>')+
+  const html=head({title,description:answer,canonical,version,jsonld,image:SITE+'/media/gunnison-hikes.png'}).replace(' aria-current="page"','').replace('</head>',styles+'</head>')+
     '<h1>'+esc(name)+'</h1><h2>'+esc(question)+'</h2><p>'+esc(answer)+'</p>'+
     '<p>Last verified '+c.verified+' · Inventory reviewed '+c.inventoryReviewed+'</p>'+
     '<p><a href="/#'+encode({region:'gunnison',hikes:c.trails.map(x=>x.id)})+'" class="stay-link">Open in Plan a stay</a></p>'+

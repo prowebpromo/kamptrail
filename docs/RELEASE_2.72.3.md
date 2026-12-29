@@ -37,3 +37,7 @@ All 122 ids are in `withdrawn.json` and still resolve. A saved stop or shared li
 
 - An archived id does not come back by itself. If OpenStreetMap editors reuse the same element for a later event, it stays archived.
 - A new event camp with no end date is not recognized.
+
+## Live check, December 29, 2026
+
+`release.json` showed 77a5effc, version 2.72.3 and cache kt-v149. The live catalogue had 33,460 listings, the Nevada page showed 59 free, and a retired camp link showed its end date. Phone width and the search index were checked on a local build with the same shell digest, not on the live site.

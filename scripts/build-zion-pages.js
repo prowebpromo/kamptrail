@@ -22,7 +22,7 @@ function build() {
     {'@type':'TouristTrip',name,url:canonical,description,itinerary:{'@type':'Place',name:'Zion National Park'}},
     trailList(canonical,trails)
   ]};
-  const html=head({title,description,canonical,version,jsonld}).replace(' aria-current="page"','')+
+  const html=head({title,description,canonical,version,jsonld,image:SITE+'/media/zion-shuttle-stops.png'}).replace(' aria-current="page"','')+
     '<h1>'+esc(name)+'</h1><h2>'+esc(question)+'</h2><p>'+esc(answer)+'</p>'+
     '<p>Last verified '+c.verified+' · Inventory reviewed '+c.inventoryReviewed+'</p>'+
     '<p><a href="/#'+encode({region:'zion',hikes:c.trails.map(x=>x.id)})+'">Open in Plan a stay</a></p>'+

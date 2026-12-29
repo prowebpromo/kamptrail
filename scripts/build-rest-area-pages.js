@@ -49,9 +49,27 @@ const STATED_LIMIT = {
 };
 // What KampTrail looked for where no rule has been reviewed. These notes never state a rule as in force.
 const REVIEW_NOTE = {
-  MI: 'MDOT has proposed statewide rules for roadside facilities, including a 48-hour maximum stay. On December 29, 2026 MDOT’s page still described them as proposed, and the state’s rulemaking record listed the filing and effective dates as pending. KampTrail does not treat them as in effect. Sources: <a href="https://www.michigan.gov/mdot/travel/tourists/new-safety-rules-for-roadside-facilities" rel="noopener">MDOT, new safety rules for roadside facilities</a> and <a href="https://ars.apps.lara.state.mi.us/Transaction/RFRTransaction?TransactionID=1603" rel="noopener">Michigan rulemaking record 2025-30 TP</a>.',
+  MI: 'MDOT has proposed statewide rules for roadside facilities, including a 48-hour maximum stay. On December 29, 2026 MDOT’s page still described them as proposed, and the state’s rulemaking record listed the filing and effective dates as pending. KampTrail does not treat them as in effect. Sources: <a href="https://www.michigan.gov/mdot/travel/tourists/new-safety-rules-for-roadside-facilities" rel="noopener">MDOT, new safety rules for roadside facilities</a> and <a href="https://ars.apps.lara.state.mi.us/Transaction/RFRTransaction?TransactionID=1603" rel="noopener">Michigan rulemaking record 2025-30 TP</a>. The state’s own impact statement for the proposal says there are no existing rules: <a href="https://council.legislature.mi.gov/JCAR/File?path=/JCARFiles/2025+Documents+Received/Regulatory+Impact+Statements/RISForm_2025-30_TP.pdf" rel="noopener">regulatory impact statement 2025-30 TP</a>, read December 29, 2026.',
   IA: 'KampTrail read Iowa DOT’s rest area page on December 29, 2026. It gives no stay limit and no rule on overnight parking or camping. Source: <a href="https://iowadot.gov/modes-travel/roads-highways/maintenance/rest-areas" rel="noopener">Iowa DOT rest areas</a>.'
 };
+// The day each note above was last checked against its sources.
+const NOTE_READ = {MI: '2026-12-29', IA: '2026-12-29', FL: '2026-12-29'};
+// Florida's list covers Turnpike plazas only. State highway rest areas follow a different rule, so they get their own
+// section. FDOT publishes those locations in an app and not as a list KampTrail can compile.
+const STATE_SECTION = {
+  FL: `<h2 id="interstate">Florida interstate rest areas follow a different rule</h2>
+<p>The plazas on this page are on Florida’s Turnpike. Rest areas on interstates and other state highways are run by the Florida Department of Transportation (FDOT).</p>
+<ul>
+<li><strong>Three-hour limit.</strong> Rule 14-28.002 prohibits parking for more than three hours. FDOT says commercial drivers under hours-of-service rules may stay up to ten hours.</li>
+<li><strong>No camping.</strong> The same rule says camping is prohibited.</li>
+<li><strong>No RV hookups or dump stations.</strong> FDOT says its rest areas have neither.</li>
+</ul>
+<p>Sources: <a href="https://www.fdot.gov/docs/default-source/maintenance/cont/ra/Chapter1428002.pdf" rel="noopener">Florida Administrative Code 14-28.002</a>, read December 29, 2026, and <a href="https://www.fdot.gov/maintenance/restareaqa.shtm" rel="noopener">FDOT rest area questions and answers</a>, read December 28, 2026. KampTrail does not list these locations. Find them on <a href="https://www.fdot.gov/maintenance/rest-area-app/rest-facilities-list" rel="noopener">FDOT’s rest area list</a>.</p>
+`
+};
+const LINKS = {CA: '<p>Heading to Lake Tahoe? See <a href="/hikes/south-lake-tahoe.html">South Lake Tahoe trailhead parking and RV limits</a>.</p>\n'};
+// The newest of the location list, the rule sources, a facility's own page and the note above.
+const modifiedOf = (code, policy, listSource, exceptions) => [listSource.retrieved_at, ...policy.sources.map(s => s.retrieved_at), ...[...exceptions.values()].flatMap(e => (e.sources || []).map(s => s.retrieved_at)), NOTE_READ[code]].filter(Boolean).map(dateOnly).sort().at(-1);
 // What the location query leaves out (the `where` filters in scripts/fetch_official_rest_areas.py).
 const LIST_SCOPE = {
   IN: 'The list covers sites INDOT marks as open. It leaves out temporarily closed sites, truck-only parking and Indiana Toll Road travel plazas.',
@@ -150,7 +168,7 @@ function statePage(code, name, policy, records, listSource, exceptions, version,
     description = `Map ${fmt(n)} ${name} Turnpike service plazas. These overnight parking rules apply only to the listed plazas, not all ${name} rest areas.`;
   }
   const jsonld = {'@context': 'https://schema.org', '@graph': [
-    {'@type': 'CollectionPage', name: title, url, description, dateModified: dateOnly(listSource.retrieved_at), inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'}, about: {'@type': 'State', name}},
+    {'@type': 'CollectionPage', name: title, url, description, dateModified: modifiedOf(code, policy, listSource, exceptions), inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'}, about: {'@type': 'State', name}},
     breadcrumb([['KampTrail', SITE + '/'], ['Rest areas by state', `${SITE}/${DIR}/`], [name, url]])
   ]};
   const exProhibited = records.filter(r => exceptions.has(r.id) && exceptions.get(r.id).rules.overnight_parking === 'prohibited').length;
@@ -166,7 +184,7 @@ function statePage(code, name, policy, records, listSource, exceptions, version,
 <h1>${esc(heading)}</h1>
 <p class="kt-summary"><strong>${limited ? `${esc(limited)} KampTrail lists ${fmt(n)} official ${esc(kind)} from ${esc(operator)}.` : `KampTrail lists ${fmt(n)} official ${esc(name)} ${esc(kind)} from ${esc(operator)}. ${esc(summaryRule(policy, operator, exCount > 0))}`}${exSummary}</strong>${limited && policy.rules.camping !== 'allowed' ? ' A stay limit is not the same as permission to sleep overnight.' : ''} Posted signs and officer directions override anything on this page.</p>
 <p class="kt-asof">Location list compiled ${esc(listDate)}. ${notReviewed(policy) ? '' : `Rules read from the sources below, retrieved ${esc(policyDate)}.`}</p>
-<nav aria-label="On this page" class="resource-jump"><a href="#rules">${notReviewed(policy) ? 'Review coverage' : 'Overnight rules'}</a><a href="#list">Locations (${fmt(n)})</a><a href="#method">Method</a></nav>
+<nav aria-label="On this page" class="resource-jump"><a href="#rules">${notReviewed(policy) ? 'Review coverage' : 'Overnight rules'}</a>${STATE_SECTION[code] ? '<a href="#interstate">Interstate rest areas</a>' : ''}<a href="#list">Locations (${fmt(n)})</a><a href="#method">Method</a></nav>
 <h2 id="rules">${notReviewed(policy) ? 'Overnight parking review coverage' : 'What the sources say about overnight stays'}</h2>
 <ul>
 ${rules}
@@ -175,7 +193,7 @@ ${notReviewed(policy) && REVIEW_NOTE[code] ? `<p>${REVIEW_NOTE[code]}</p>\n` : '
 <ul>
 ${sources}
 </ul>
-<h2 id="list">${esc(name)} ${esc(kind)}</h2>
+${STATE_SECTION[code] || ''}<h2 id="list">${esc(name)} ${esc(kind)}</h2>
 ${exNote}${table(records, exceptions, `${name} ${kind}, ${fmt(n)} locations`, !notReviewed(policy))}
 <h2 id="method">How KampTrail compiled this page</h2>
 <p><strong>Method.</strong> KampTrail read ${esc(operator)}’s official location list on ${esc(listDate)} and kept each point with its source label, direction text and coordinates. ${LIST_SCOPE[code] ? LIST_SCOPE[code] + ' ' : ''}${notReviewed(policy) ? `KampTrail did not review statewide overnight rules. ${exCount ? 'Facility-specific entries apply only to the named locations.' : 'Overnight parking remains unverified.'}` : `KampTrail read the rules from the sources listed above on ${esc(policyDate)}. A rule appears here only if a source states it. Where the sources are silent, this page says so and does not guess.`}</p>
@@ -184,7 +202,7 @@ ${exNote}${table(records, exceptions, `${name} ${kind}, ${fmt(n)} locations`, !n
 <section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Plan the trip</h2>
 <p>Save stops on the <a href="/#explore">KampTrail map</a>, then send the route to Google Maps in legs or export GPX. See <a href="/plan.html">how to plan a trip</a>.</p>
 ${bobGuide(name)}
-${neighbors.length ? `<p>Crossing the state line? Check rest areas in ${neighbors.map(state => `<a href="/${DIR}/${slugOf(state)}.html">${esc(state)}</a>`).join(' · ')}.</p>` : ''}
+${LINKS[code] || ''}${neighbors.length ? `<p>Crossing the state line? Check rest areas in ${neighbors.map(state => `<a href="/${DIR}/${slugOf(state)}.html">${esc(state)}</a>`).join(' · ')}.</p>` : ''}
 <p><a href="/${DIR}/">Rest areas by state</a>${freeExists ? ` · <a href="/free-camping/${slug}.html">Free camping in ${esc(name)}</a>` : ''}</p></section>
 ` + foot;
   return fixNav(html);
@@ -196,7 +214,7 @@ function hubPage(rows, version, dateText) {
   const title = `Rest areas by state: ${fmt(total)} locations | KampTrail`;
   const description = clip(`${fmt(total)} official rest-area locations in ${rows.length} states, with stay limits and overnight parking rules where reviewed. Compiled ${dateText}.`, 160);
   const jsonld = {'@context': 'https://schema.org', '@graph': [
-    {'@type': 'CollectionPage', name: title, url, description, dateModified: rows.map(r => r.retrieved).sort().at(-1), inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'},
+    {'@type': 'CollectionPage', name: title, url, description, dateModified: rows.map(r => r.modified).sort().at(-1), inLanguage: 'en-US', isPartOf: {'@type': 'WebSite', name: 'KampTrail', url: SITE + '/'},
       mainEntity: {'@type': 'ItemList', numberOfItems: rows.length, itemListElement: rows.map((r, i) => ({'@type': 'ListItem', position: i + 1, name: r.operator === 'florida_turnpike' ? 'Florida Turnpike service plazas' : `${r.name} rest areas`, url: r.url}))}},
     breadcrumb([['KampTrail', SITE + '/'], ['Rest areas by state', url]])
   ]};
@@ -246,18 +264,13 @@ function build(options = {}) {
     const slug = slugOf(name);
     files.set(`${DIR}/${slug}.html`, statePage(code, name, policy, records, data.source, exceptions, version, freeSlugs.has(slug), (BORDERS[code] || []).filter(c => published.has(c)).map(c => STATES[c])));
     rows.push({kind: 'rest', code, name, slug, count: records.length, url: `${SITE}/${DIR}/${slug}.html`, operator: policy.scope.operator, policyId: policy.id,
-      overnight: policy.rules.overnight_parking, camping: policy.rules.camping, reviewed: !notReviewed(policy), mixed: exMixed(exceptions, records), retrieved: dateOnly(data.source.retrieved_at)});
+      overnight: policy.rules.overnight_parking, camping: policy.rules.camping, reviewed: !notReviewed(policy), mixed: exMixed(exceptions, records), modified: modifiedOf(code, policy, data.source, exceptions), retrieved: dateOnly(data.source.retrieved_at)});
   }
   rows.sort((a, b) => a.name.localeCompare(b.name, 'en'));
   const dates = rows.map(r => r.retrieved).sort();
   const dateText = dates[0] === dates.at(-1) ? longDate(dates[0]) : `${longDate(dates[0])} to ${longDate(dates.at(-1))}`;
   files.set(`${DIR}/index.html`, hubPage(rows, version, dateText));
   return {files, rows};
-}
-
-function sitemapUrls(result) {
-  const r = result || build();
-  return [`${SITE}/${DIR}/`, ...r.rows.map(x => x.url)];
 }
 
 if (require.main === module) {
@@ -268,4 +281,4 @@ if (require.main === module) {
   console.log(`rest-area pages: ${r.rows.length} states, ${r.rows.reduce((n, x) => n + x.count, 0)} locations`);
 }
 
-module.exports = {build, sitemapUrls, DIR, STATED_LIMIT};
+module.exports = {build, DIR, STATED_LIMIT};

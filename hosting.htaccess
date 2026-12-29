@@ -5,7 +5,9 @@ RewriteRule (^|/)\.(?!well-known/) - [F,L]
 # Single-trail hike guides and water-fill state lists now live as sections of one page each.
 RewriteRule ^hikes/(zion|moab|gunnison)-([a-z-]+)\.html$ /hikes/$1.html#$2 [R=301,NE,QSD,L]
 RewriteRule ^hikes/(moraine-trail|cascade-falls|vikingsholm|lake-of-the-sky-trail|glen-alpine-to-grass-lake)\.html$ /hikes/south-lake-tahoe.html#$1 [R=301,NE,QSD,L]
-RewriteRule ^rv-water-fill/(arizona|maryland|minnesota|tennessee)\.html$ /rv-water-fill/#$1 [R=301,NE,QSD,L]
+RewriteRule ^rv-water-fill/(maryland|minnesota|tennessee)\.html$ /rv-water-fill/#$1 [R=301,NE,QSD,L]
+RewriteRule ^rv-water-fill/arizona\.html$ /rv-water-fill/ [R=301,QSD,L]
+RewriteRule ^free-camping/louisiana\.html$ /free-camping/ [R=301,QSD,L]
 </IfModule>
 <IfModule mod_headers.c>
 Header always set Strict-Transport-Security "max-age=86400"

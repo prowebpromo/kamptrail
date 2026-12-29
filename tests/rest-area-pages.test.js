@@ -60,7 +60,7 @@ test('pages state what is not verified and make no opening or capacity claims',(
 test('free-camping link appears only where that state page exists, and the sitemap lists every page',()=>{
   assert.ok(out.files.get('rest-areas/texas.html').includes('/free-camping/texas.html'));
   assert.ok(!out.files.get('rest-areas/indiana.html').includes('/free-camping/indiana.html'));
-  const map=sp.sitemap([],ra.sitemapUrls(out));
+  const map=sp.sitemap(out.files);
   for(const [rel] of out.files){const url='https://kamptrail.com/'+(rel.endsWith('index.html')?rel.replace('index.html',''):rel);assert.ok(map.includes(`<loc>${url}</loc>`),url);}
 });
 test('homepage carries valid WebSite and Organization structured data with one shared id',()=>{
@@ -154,4 +154,18 @@ test('a list drawn from a filtered source says what it leaves out',()=>{
   assert.match(out.files.get('rest-areas/michigan.html'),/covers sites MDOT marks as open/);
   assert.match(out.files.get('rest-areas/nevada.html'),/marks as open to traffic/);
   assert.doesNotMatch(out.files.get('rest-areas/iowa.html'),/It leaves out/);
+});
+
+test('Florida separates interstate rest areas from Turnpike plazas and cites the state rule',()=>{
+  const html=out.files.get('rest-areas/florida.html');
+  assert.match(html,/id="interstate"/);assert.match(html,/prohibits parking for more than three hours/);
+  assert.match(html,/www\.fdot\.gov\/docs\/default-source\/maintenance\/cont\/ra\/Chapter1428002\.pdf/);
+  for(const [rel,h] of out.files)if(!rel.endsWith('florida.html'))assert.doesNotMatch(h,/id="interstate"/,rel);
+});
+test('a rest-area page is dated no earlier than its newest source',()=>{
+  const {policies}=require('../data/rest-areas/state-policies.json');
+  for(const r of out.rows){
+    const newest=policies.find(p=>p.scope.state===r.code).sources.map(s=>s.retrieved_at.slice(0,10)).sort().at(-1);
+    assert.ok(sp.modifiedOf(out.files.get(`rest-areas/${r.slug}.html`))>=newest,r.name);
+  }
 });
