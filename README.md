@@ -1,8 +1,8 @@
-# KampTrail 2.17.0
+# KampTrail
 
-KampTrail is a free campsite map and trip planner at https://kamptrail.com/. No account is required for the core camping tools or moderated contributions.
+KampTrail is a free public-beta campsite map and trip planner at https://kamptrail.com/. Chuck Price created it. Adirondack Mfg Corp owns and operates it. No account is required for the core camping tools or moderated contributions.
 
-Service discovery shares category and access rules across the map, nearby results and route corridor. Expanded showers, laundry, groceries and fuel coverage begins with a complete dated Utah extract; other regions retain older dump, water-fill and LPG data. Source dates and partial/offline coverage remain explicit. Overnight permission and RV access are separate, unverified facts.
+Service discovery shares category and access rules across the map, nearby results and route corridor. Dump, water-fill, LPG, shower, laundry, grocery and fuel data come from dated OpenStreetMap extracts for all 50 states; coverage within a state can be incomplete. Source dates and partial/offline coverage remain explicit. Overnight permission and RV access are separate, unverified facts.
 
 ## Features
 
@@ -24,7 +24,7 @@ The catalogue combines Recreation.gov, USFS, BLM and OpenStreetMap source record
 
 ## Remaining work
 
-The FCC mobile coverage layer starts with New York and Rhode Island. In Map layers, select AT&T, T-Mobile or Verizon and choose the published area. The map displays provider-modeled outdoor 4G LTE at 5 Mbps down and 1 Mbps up. Coverage outside a published area is unknown. See the [source files, refresh and qualification evidence](docs/FCC_COVERAGE_ACCESS.md). Enforced RV-restriction routing, wider service/permission evidence and community/media depth remain separate packages. Accounts/social messaging, cross-device synchronization, notifications, native navigation and full video uploads are not implemented. Versioned features in this source tree are not evidence of deployment; release and live-verification gates remain in [the active parity queue](docs/replica/parity-queue.md). Existing historical parity scores do not establish current full-product parity.
+The FCC mobile coverage layer covers the 48 contiguous states. In Map layers, select AT&T, T-Mobile or Verizon. The map displays provider-modeled outdoor 4G LTE at 5 Mbps down and 1 Mbps up. Coverage outside a published area is unknown. See the [source files, refresh and qualification evidence](docs/FCC_COVERAGE_ACCESS.md). Enforced RV-restriction routing, wider service/permission evidence and community/media depth remain separate packages. Accounts/social messaging, cross-device synchronization, notifications, native navigation and full video uploads are not implemented. Versioned features in this source tree are not evidence of deployment; release and live-verification gates remain in [the active parity queue](docs/replica/parity-queue.md). Existing historical parity scores do not establish current full-product parity.
 
 The [rig and route-terrain contract](docs/RIG_TERRAIN_CONTRACT_2.17.md) describes local profile data, explicit coordinate disclosure, bounded sampling, private server caches and offline limits.
 

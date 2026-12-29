@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.72.0', messages:{
+  global.KampTrailI18nFr = {version:'2.72.1', messages:{
   "Statewide overnight rules not reviewed. Check posted signs and the operator’s guidance.": "Règles de stationnement de nuit de l’État non vérifiées. Consultez les panneaux et le gestionnaire.",
   "Facility page checked {date}: overnight parking {parking}; sleeping in a vehicle {sleeping}; camping {camping}.": "Page du site vérifiée le {date}. Stationnement de nuit : {parking}, dormir dans un véhicule : {sleeping}, camping : {camping}.",
   "Loading facility details\u2026": "Chargement des détails du site…",
@@ -459,7 +459,7 @@
   "Chuck and Cindy Price · Boondock or Bust": "Chuck et Cindy Price · Boondock or Bust",
   "THE CAMPER BEHIND KAMPTRAIL": "LE CAMPEUR DERRIÈRE KAMPTRAIL",
   "Built by Chuck from Boondock or Bust": "Créé par Chuck de Boondock or Bust",
-  "I’m Chuck Price, a lifelong camper and the creator of Boondock or Bust. Cindy and I travel in a 2018 Hymer Aktiv Class B after years with a Class C Gulfstream.": "Je suis Chuck Price, campeur de longue date et créateur de Boondock or Bust. Cindy et moi voyageons dans un Hymer Aktiv de classe B de 2018 après des années en Gulfstream de classe C.",
+  "I’m Chuck Price, a lifelong camper and the creator of Boondock or Bust. Cindy and I travel in a 2018 Hymer Aktiv Class B after years with a Class C Gulfstream.": "Je suis Chuck Price, campeur depuis toujours et créateur de Boondock or Bust. Cindy et moi voyageons dans un Hymer Aktiv de classe B de 2018 après des années en Gulfstream de classe C.",
   "I’m building KampTrail to bring campsite information, public-land context, and trip planning together. Start with a place you know and tell me what would make it more useful for your trips.": "Je crée KampTrail pour réunir les informations sur les lieux de camping, le contexte des terres publiques et la planification de voyages. Commencez par un endroit que vous connaissez et dites-moi ce qui le rendrait plus utile pour vos voyages.",
   "Meet Chuck and Cindy on Boondock or Bust": "Découvrez Chuck et Cindy sur Boondock or Bust",
   "Chuck and Cindy Price of Boondock or Bust": "Chuck et Cindy Price de Boondock or Bust",
