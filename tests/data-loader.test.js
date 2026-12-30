@@ -616,6 +616,8 @@ function visitors({worker,locked,earlier}){
  const seed=async publication=>{await start(publication.fetcher);if(earlier)await asEarlierVersion(set);};
  return {...set,set,open,start,look,seed,down,cold:async()=>look(await start(down))};
 }
+// The name list is saved last, so a visit that is cut short leaves it refused. It never names a listing that is withdrawn.
+const agrees=(found,kinds,why)=>{assert.ok(kinds.includes(found.listing),why+': '+JSON.stringify(found));const [shown,names]={active:[1,[1]],historical:[0,[0]],missing:[0,[0,1]],refused:[0,[]]}[found.listing];assert.equal(found.shown,shown,why);assert.ok([...names,'refused'].includes(found.names),why+': '+JSON.stringify(found));};
 const ACTIVE={history:'ready',listing:'active',shown:1,names:1},RETIRED={history:'ready',listing:'historical',shown:0,names:0};
 // Only these files arrive. After stop() nothing does.
 const only=(publication,...files)=>{const fetcher=async url=>{if(!files.some(file=>url.endsWith(file)))throw new TypeError('Failed to fetch');return publication.fetcher(url);};fetcher.stop=()=>{files=[];};return fetcher;};
@@ -623,7 +625,7 @@ for(const condition of conditions){
  test('a withdrawal confirmed by the network stays in force when its metadata fails ('+condition.name+')',async()=>{
   const v=visitors(condition),before=v.publish('Before',0),after=v.publish('After',1,{withdrawn:true});await v.seed(before);assert.deepEqual(await v.cold(),ACTIVE);
   const network=only(after,'withdrawn.json'),h=await v.start(network),found=await v.look(h);
-  assert.equal(found.history,'unavailable','the network history is not exchanged for a saved one');assert.equal(found.listing,'historical');assert.equal(found.shown,0);
+  assert.deepEqual(found,{history:'unavailable',listing:'historical',shown:0,names:'refused'},'the network history is not exchanged for a saved one');
   // The earlier pair is still there for an offline visit, without the listing that was withdrawn.
   assert.equal((await v.saved()).index,before.hash);assert.deepEqual(await v.cold(),RETIRED);
   await assert.rejects(h.api.retryHistory(),'the same answer is refused again');network.stop();await h.api.retryHistory();assert.deepEqual(await v.look(h),RETIRED,'also after a reset without a network');
@@ -634,7 +636,7 @@ for(const condition of conditions){
  test('a withdrawal stays in force when storage is full for its history ('+condition.name+')',async()=>{
   const v=visitors(condition),before=v.publish('Before',0),after=v.publish('After',1,{withdrawn:true});await v.seed(before);
   const store=faultyStore(v.set,(step,apply)=>step.kind==='put'?full():apply()),network=only(after,'withdrawn.json'),h=await v.start(network,store.caches);
-  assert.equal((await v.look(h)).listing,'historical');network.stop();await h.api.retryHistory();assert.deepEqual(await v.look(h),RETIRED,'the tab that received it still knows it');
+  assert.deepEqual(await v.look(h),{history:'unavailable',listing:'historical',shown:0,names:'refused'});network.stop();await h.api.retryHistory();assert.deepEqual(await v.look(h),RETIRED,'the tab that received it still knows it');
   assert.equal((await v.saved()).index,before.hash);assert.equal((await v.cold()).history,'ready');
  });
  test('a saved history with metadata of another publication from the network is refused ('+condition.name+')',async()=>{
@@ -682,8 +684,8 @@ test('a tab that lost its network keeps the newer publication it loaded, and doe
  const v=visitors(conditions[0]),before=v.publish('Before',0),after=v.publish('After',1,{withdrawn:true});await v.seed(before);
  // The new publication loads, but its metadata cannot be saved, and the network ends before the listings.
  const store=faultyStore(v.set,(step,apply)=>step.kind==='put'&&step.file==='index.json'?full():apply()),h=await v.start(only(after,'withdrawn.json','campsites/index.json'),store.caches);
- assert.equal((await v.look(h)).listing,'historical');assert.equal(h.api.getAllCampsites().length,0);assert.equal(h.api.getHistoricalById('ridb:123').name,'Current Campground');
- const cold=await v.cold();assert.equal(cold.listing,'historical');assert.equal(cold.shown,0);
+ assert.deepEqual(await v.look(h),{...RETIRED,names:'refused'});assert.equal(h.api.getHistoricalById('ridb:123').name,'Current Campground');
+ assert.deepEqual(await v.cold(),RETIRED);
 });
 test('a history that a tab of 2.71.0 saved without its metadata still withdraws its listings',async()=>{
  const v=visitors(conditions[0]),before=v.publish('Before',0),middle=v.publish('Middle',0),after=v.publish('After',1,{withdrawn:true});await v.seed(before);await v.start(middle.fetcher);
@@ -691,7 +693,7 @@ test('a history that a tab of 2.71.0 saved without its metadata still withdraws 
 });
 test('visits that lose their network at any file, resets and offline readers in random order never show a withdrawn listing',async()=>{
  let seed=Number(process.env.KT_SEED)||3;const random=n=>{seed=(seed*48271)%2147483647;return seed%n;},pause=async n=>{for(let i=random(n);i>0;i--)await new Promise(r=>setImmediate(r));};
- let unusable=0;const failing=Number(process.env.KT_FAIL)||0; // One in this many writes fails. Then only the tab itself has to know.
+ const setups=conditions.map(()=>({tried:0,unusable:0,complete:0}));const failing=Number(process.env.KT_FAIL)||0; // One in this many writes fails. Then only the tab itself has to know.
  const rounds=Number(process.env.KT_ROUNDS)||40;
  for(let round=0;round<rounds;round++){
   const v=visitors(conditions[round%conditions.length]),why='round '+round+', '+conditions[round%conditions.length].name;
@@ -712,21 +714,28 @@ test('visits that lose their network at any file, resets and offline readers in 
    people.push((async()=>{
     await h.api.init(h.map);await h.api.loadSearchIndex().catch(()=>{});if(random(2)){if(random(2))on=false;await h.api.retryHistory().catch(()=>{});}
     // A tab may know a later history than its own last one, from the saved copies. It never knows less.
-    if(mine.page?.withdrawn&&newest.at===mine.at){const found=await v.look(h);assert.notEqual(found.listing,'active',why+', tab '+i);assert.equal(found.shown,0,why+', tab '+i);}
+    if(mine.page?.withdrawn&&newest.at===mine.at){const found=await v.look(h);assert.notEqual(found.listing,'active',why+', tab '+i);assert.equal(found.shown,0,why+', tab '+i);assert.ok([0,'refused'].includes(found.names),why+', tab '+i);}
    })());
   }
-  await Promise.all(people);await settled();const cold=await v.cold();
+  await Promise.all(people);await settled();const cold=await v.cold(),{locked}=conditions[round%conditions.length],setup=setups[round%conditions.length];
+  const crossed=cold.history!=='ready'||cold.listing==='missing';setup.tried++;if(crossed)setup.unusable++;else if(cold.names!=='refused')setup.complete++;
   // Without browser locks, tabs that save at the same moment can cross (see the limits in docs/RELEASE_2.71.1.md). The
-  // copies are then refused offline and nothing is shown, until the next visit with a network saves a whole set again.
-  if(cold.history!=='ready'){
-   assert.ok(!conditions[round%conditions.length].locked,why);unusable++;
-   assert.deepEqual([cold.listing,cold.shown,cold.names],['refused',0,'refused'],why);
-  }else if(!failing)assert.equal(cold.listing,newest.page.withdrawn?'historical':cold.listing,why);
+  // copies are then refused offline and nothing is shown, until the next visit with a network saves a whole set again. A
+  // withdrawal that is already known can still be reported.
+  // When only the listing file crossed, a current listing is missing and its name is still found. A failed write can do that too.
+  assert.ok(!crossed||!locked||failing&&cold.history==='ready',why+': '+JSON.stringify(cold));
+  const earlier=pages.some(page=>page.withdrawn)?['historical']:[];
+  agrees(cold,cold.history!=='ready'?['refused',...earlier]:newest.page.withdrawn&&!failing?['historical']:['active','refused','missing',...earlier],why);
   const end=await v.look(await v.start(pages[live].fetcher));assert.deepEqual(end,pages[live].withdrawn?RETIRED:ACTIVE,why);assert.deepEqual(await v.cold(),end,why);
  }
- // Rare without failed writes: under 1 round in 100 without locks when tried. Many more is a fault, not the limit.
- if(!failing)assert.ok(unusable<=rounds/8,unusable+' of '+rounds+' rounds were not usable offline');
- else console.log('without locks and with failed writes, not usable offline until the next visit: '+unusable);
+ // Rare: under 1 round in 100 without locks when tried. Many more is a fault, not the limit. So is one setup that fails
+ // again and again, or that never has everything offline. Failed writes add some, so they get one more.
+ const unusable=setups.reduce((sum,setup)=>sum+setup.unusable,0);
+ assert.ok(unusable<=rounds/8,unusable+' of '+rounds+' rounds were not usable offline');
+ for(const [i,{tried,unusable,complete}] of setups.entries()){
+  assert.ok(unusable<=Math.max(failing?3:2,tried/8),conditions[i].name+': '+unusable+' of '+tried+' rounds were not usable offline');
+  assert.ok(complete>0||tried<5,conditions[i].name+': no round had everything offline');
+ }
 });
 test('settleVerification waits for metadata that is still on its way',async()=>{
  const f=verificationFixture(),held=gate();
