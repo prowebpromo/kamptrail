@@ -28,7 +28,9 @@ A similar name or a short distance is never enough. This shows that the mapper m
 If a replacement later retires, its link disappears and the weekly refresh is not stopped. To link again, a reviewer changes the row to the newest listing.
 
 ## Reviews
-Camper reviews are stored under the old id and do not move. The live site had no published reviews on December 27, 2026, so there is nothing to show from a prior listing yet. That choice stays open in #298.
+Camper reviews are stored under the old id and do not move. The live site had no published reviews on December 27, 2026, so there is nothing to show from a prior listing yet.
+
+Decision recorded December 30, 2026 for #298. Keep each review and its photos on the listing ID where the camper submitted them. A verified replacement link helps visitors find the current listing. It does not transfer reviews, ratings or photos. The regression test in `tests/community.test.js` checks that the original author can still edit the review, that it stays readable on the retired ID and that it does not appear on the replacement.
 
 ## Limits
 - The link needs the replacement list and the current listing. If either cannot load, the record shows no button.

@@ -338,6 +338,26 @@
     if (read && ends < read) return 'temporary_place_ended';
     return ['tents', 'caravans', 'cabins'].every(k => String(raw[k]).toLowerCase() === 'no') ? 'temporary_place_no_camping' : null;
   }
+  // BLM recreation areas that are not places to camp (2.74.1, issue #297, owner decision 2026-12-30). BLM's camping layer
+  // holds scenic roads and day-use areas too. A byway stays only when BLM's own text says camping is along the road
+  // itself, reviewed by id and name. A new or renamed byway is left out until it is reviewed.
+  const BLM_BYWAY = /\bback\s*country\s+byway\b/i;
+  const BLM_BYWAY_CAMPING = new Map([
+    ['blm-area:624', 'Big Sheep Creek Back Country Byway'], ['blm-area:15183', 'Bradshaw Trail Back Country Byway'],
+    ['blm-area:16856', 'Black Hills Back Country Byway'], ['blm-area:10390884', 'Parker Dam Road Back Country Byway'],
+    ['blm-area:621', 'Route 66 Oatman Road Back Country Byway']
+  ]);
+  // BLM's description prohibits camping here, though its stay limit field is blank.
+  const BLM_NO_CAMPING = new Map([['blm-area:15155', 'South Fork Walla Walla River ACEC']]);
+  const BLM_DAY_USE = /^day[ -]use(?: only)?\.?$/i;
+  const scenicRoad = (raw, name) => /^blm-area:/.test(String(raw?.id || '')) && BLM_BYWAY.test(name);
+  function notCampingArea(raw, name) {
+    const id = String(raw?.id || '');
+    if (!/^blm-area:/.test(id)) return null;
+    if (BLM_DAY_USE.test(String(raw.stay_limit || '').trim())) return 'blm_day_use_only';
+    if (BLM_NO_CAMPING.get(id) === name) return 'blm_camping_prohibited';
+    return scenicRoad(raw, name) && BLM_BYWAY_CAMPING.get(id) !== name ? 'blm_scenic_road' : null;
+  }
   function classifyCampingRecord(raw, name, {osm = false, ridb = false, overnightSites = 0} = {}) {
     const access = String(raw.access || '').trim().toLowerCase();
     const accessInfo = {
@@ -364,9 +384,10 @@
     const ridbOvernight = ridb && raw.facility_id != null && ['established', 'dispersed', 'backcountry'].includes(ownType) && Number.isInteger(overnightSites) && overnightSites > 0;
     const accommodation = (ridbOvernight || (agencyCamping && raw.facility_id != null && overnightSites > 0)) && !campingName && !campingIntro && !/\bscreen\s+cabins?\b/i.test(name) && ACCOMMODATION_NAME.test(name) ? name.match(ACCOMMODATION_NAME)[0].toLowerCase() : null;
     let exclusion_reason = null;
-    const temporary = temporaryPlace(raw, name);
+    const temporary = temporaryPlace(raw, name), notCamping = notCampingArea(raw, name);
     if (['private', 'no', 'military'].includes(access)) exclusion_reason = `access_${access}`;
     else if (temporary) exclusion_reason = temporary;
+    else if (notCamping) exclusion_reason = notCamping;
     else if (/^(yes|true|1)$/i.test(String(raw.disused || raw.abandoned || '')) || raw['disused:tourism'] || raw['abandoned:tourism'] || String(raw.camping).toLowerCase() === 'no' || /\b(?:camping (?:is )?(?:not (?:allowed|permitted)|prohibited)|no overnight camping)\b/i.test(intro)) exclusion_reason = 'camping_not_operating_or_prohibited';
     // An explicit campsite tag is stronger evidence than a facility's ambiguous name.
     // Do not infer public access from private ownership, a business name, or a fee.
@@ -587,6 +608,9 @@
     // State loading normalizes merged records again. A retained source tag cannot
     // resolve an existing disagreement with another source.
     if (p.fee_conflict) {p.fee_status = 'unknown'; p.cost = null; p.fee_text = null;}
+    // BLM's fee wording for a byway is about driving the road, not camping. It stays in the fee evidence records only.
+    if (scenicRoad(raw, name)) {p.scenic_road = true; p.fee_status = 'unknown'; p.cost = null; p.fee_text = null;}
+    else delete p.scenic_road;
     // The Campground default needs the record's own campsite tag (osm is now own-tag only, see raw above).
     p.type = ['established', 'dispersed', 'parking', 'backcountry', 'other', 'lodging'].includes(raw.type) ? raw.type : (osm ? 'established' : 'other');
     if (ridb && !osm && p.camping_classification === 'unverified_camping_record') p.type = 'other';
@@ -1795,6 +1819,6 @@
     }
     return null;
   }
-  global.DataQuality={groupCamp,lastDay,temporaryPlace,nearestPlace,fixedTrig,validSiteStates,siteStateResolver,plainState,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.74.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={groupCamp,notCampingArea,lastDay,temporaryPlace,nearestPlace,fixedTrig,validSiteStates,siteStateResolver,plainState,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.74.1',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);
