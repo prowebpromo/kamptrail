@@ -895,8 +895,11 @@
 
   // Never use an absorbed listing's id or website to infer a booking window.
   function reservationPanel(p){
-    const id=/^ridb:([1-9][0-9]*)$/.exec(p.id||'')?.[1];
-    if(!id||p.source_url!=='https://www.recreation.gov/camping/campgrounds/'+id)return '';
+    const way=/^osm:way:([0-9]+)$/.exec(p.id||'')?.[1];
+    const mapped=way&&p.source_url==='https://www.openstreetmap.org/way/'+way&&({'1107154596':'232487','171124802':'232490'})[way];
+    const id=mapped||/^ridb:([1-9][0-9]*)$/.exec(p.id||'')?.[1];
+    const bookingURL='https://www.recreation.gov/camping/campgrounds/'+id;
+    if(!id||(!mapped&&p.source_url!==bookingURL))return '';
     const rules={
       '232487':['TN','Elkmont Campground'],
       '232445':['UT','Watchman Campground'],
@@ -904,9 +907,10 @@
     };
     const rule=rules[id];
     const known=rule&&p.state===rule[0]&&String(p.name).trim().toLowerCase()===rule[1].toLowerCase();
+    if(mapped&&!known)return '';
     const note=known?'Standard campsites can open up to six months ahead. Confirm the exact release time, dates and exceptions.':'Open the official listing and check Seasons & Fees for the booking window. Some sites have different rules or cannot be reserved.';
     return '<section class="kt-booking" lang="en"><strong>Reservation planning</strong><p>'+note+' Availability is not checked here.</p>'+
-      '<p><a class="kt-book-link" href="'+esc(p.source_url)+'" target="_blank" rel="noopener noreferrer">Check dates on Recreation.gov</a></p>'+
+      '<p><a class="kt-book-link" href="'+esc(bookingURL)+'" target="_blank" rel="noopener noreferrer">Check dates on Recreation.gov</a></p>'+
       '<p><a class="kt-book-link" href="https://boondockorbust.com/campground-reservation-calculator/#booking-'+(known?id:'custom')+'" target="_blank" rel="noopener noreferrer">Plan a release date and countdown</a></p></section>';
   }
 

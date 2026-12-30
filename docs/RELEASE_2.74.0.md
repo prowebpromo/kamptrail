@@ -1,6 +1,6 @@
 # 2.74.0 campground reservation planning
 
-Only exact RIDB ids with their own matching Recreation.gov facility URL receive the booking links. Suppress for closed, restricted and location-review cases. No stored identifiers, site data, profiles or trip formats change. Consent-gated kt_booking_open contains no listing id or dates.
+Require matching RIDB id and Recreation.gov facility URL, or one of two reviewed OSM ways with exact source, name and state (Elkmont 1107154596, Mather 171124802). Suppress for closed, restricted and location-review cases. No stored identifiers, site data, profiles or trip formats change. Consent-gated kt_booking_open contains no listing id or dates.
 
 Six-month planning estimates for standard campsites only, checked December 30, 2026. Use the facility page for actual timing, inventory and season exceptions.
 
