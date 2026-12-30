@@ -14,7 +14,8 @@ async function openSite(page,context){
  await page.addInitScript(()=>localStorage.setItem('kt_last_position',JSON.stringify({lat:39.33,lng:-108.7,zoom:11})));
  await page.goto(harness.base+'/',{waitUntil:'domcontentloaded'});
  await page.evaluate(()=>window.KampTrailMapLoader?.start());await page.waitForFunction(()=>window.KampTrailData?.getLoadStatus().totalSites>0&&!KampTrailData.getLoadStatus().loading);
- const id=await page.evaluate(()=>{const p=KampTrailData.getVisibleCampsites()[0].properties;KampTrailData.focusCampsite(p.id);return String(KampTrailData.publishedId?.(p.id)??p.id);});
+ // Capture both IDs before focusing. Popup auto-pan can change the first visible site on phones.
+ const id=await page.evaluate(()=>{const p=KampTrailData.getVisibleCampsites()[0].properties;KampTrailData.focusCampsite(p.id);return {raw:p.id,site:String(KampTrailData.publishedId?.(p.id)??p.id)};});
  await expect(async()=>{if(!await page.getByRole('dialog',{name:'Reviews and photos'}).isVisible())await page.locator('.leaflet-popup').getByRole('button',{name:'Reviews and photos',exact:true}).click({timeout:3000});await expect(page.getByRole('dialog',{name:'Reviews and photos'})).toBeVisible({timeout:3000});}).toPass({timeout:30000});
  return id;
 }
@@ -49,7 +50,7 @@ async function reopen(page){await page.locator('#kt-community').getByRole('butto
 for(const viewport of [{name:'desktop',width:1440,height:1000},{name:'mobile',width:390,height:844}]){
  test(`${viewport.name}: new dimensions submit, moderate and publish an average only at 3 ratings`,async({page,context})=>{
   await page.setViewportSize({width:viewport.width,height:viewport.height});harness.sql(`$p->exec("DELETE FROM community_observations");$p->exec("DELETE FROM community_reviews");`);harness.resetQuota();
-  const site=await openSite(page,context);
+  const {site}=await openSite(page,context);
   const ids=[];
   ids.push(await submit(page,{crowds:2,fullness:5,visited:'2026-07-10',expectSeasons:['summer','spring','fall']}));
   // The stay began in late February: the visitor rates the season before the visit date.
@@ -84,7 +85,7 @@ for(const viewport of [{name:'desktop',width:1440,height:1000},{name:'mobile',wi
 for(const viewport of [{name:'desktop',width:1440,height:1000},{name:'mobile',width:390,height:844}]){
  test(`${viewport.name}: mixed dated and undated reviews load in the dialog and in camper filters`,async({page,context})=>{
   await page.setViewportSize({width:viewport.width,height:viewport.height});harness.sql(`$p->exec("DELETE FROM community_observations");$p->exec("DELETE FROM community_reviews");`);harness.resetQuota();
-  const site=await openSite(page,context);const raw=await page.evaluate(()=>KampTrailData.getVisibleCampsites()[0].properties.id);
+  const {site,raw}=await openSite(page,context);
   // Published fixtures written straight to the isolated database: two dated visits and one legacy undated visit.
   harness.sql(`$q=$p->prepare("INSERT INTO community_reviews(owner_hash,campsite_id,campsite_name,display_name,rating,body,visited_on,rig,status,created_at,updated_at) VALUES(?,?,'Mixed fixture',?,4,?,?,'','published','2026-07-02','2026-07-02')");$o=$p->prepare('INSERT INTO community_observations(review_id,details) VALUES(?,?)');
    foreach([['dated-a','Dated camper A','2026-07-01','{"noise":"quiet","scores":{"crowds":3}}'],['dated-b','Dated camper B','2026-07-20','{"noise":"quiet","scores":{"crowds":2}}'],['undated','Undated camper','','{"noise":"noisy","scores":{"crowds":5},"season":"summer"}']] as $r){$q->execute([hash('sha256',$r[0]),${JSON.stringify(site)},$r[1],'Disposable mixed-date staging fixture body.',$r[2]]);$o->execute([$p->lastInsertId(),$r[3]]);}$p->exec('UPDATE community_discovery_state SET revision=revision+1 WHERE id=1');`);
@@ -95,6 +96,9 @@ for(const viewport of [{name:'desktop',width:1440,height:1000},{name:'mobile',wi
   await expect(dialog).toContainText('Visited visit date not reported');await expect(dialog).toContainText('Visited 2026-07-20');await expect(dialog).toContainText('Visited 2026-07-01');
   expect(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
   await dialog.getByRole('button',{name:'Close',exact:true}).first().click();
+  // Test the filter with the reviewed marker inside the viewport, independent of popup height.
+  await page.evaluate(id=>{const [lng,lat]=KampTrailData.getCampsiteById(id).geometry.coordinates;map.closePopup();map.stop();map.setView([lat,lng],14,{animate:false});},raw);
+  await expect.poll(()=>page.evaluate(id=>KampTrailData.getVisibleCampsites().some(s=>s.properties.id===id),raw)).toBe(true);
   // Load the real discovery page through the filters. A rejected page would show the refresh error instead.
   await page.getByRole('button',{name:'Open filters',exact:true}).click();const panel=page.getByRole('dialog',{name:'Filters',exact:true});
   await panel.getByLabel('Observation age',{exact:true}).selectOption('0');await panel.getByLabel('Reported noise',{exact:true}).selectOption('noisy');
