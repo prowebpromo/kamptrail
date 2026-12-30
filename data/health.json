@@ -2,10 +2,10 @@
  "version": 1,
  "stale_after_days": 45,
  "run": {
-  "started": "2026-12-27T11:03:56.083Z",
+  "started": "2026-12-30T15:47:45.329Z",
   "counts": {
-   "fresh": 117,
-   "failed": 2
+   "fresh": 18,
+   "failed": 3
   }
  },
  "sources": {
@@ -162,8 +162,8 @@
      "outcome": "fresh"
     },
     "NY": {
-     "last_attempt": "2026-12-27T11:10:15.131Z",
-     "last_success": "2026-12-27T11:10:15.131Z",
+     "last_attempt": "2026-12-30T15:47:46.946Z",
+     "last_success": "2026-12-30T15:47:46.946Z",
      "outcome": "fresh"
     },
     "NC": {
@@ -264,7 +264,7 @@
    },
    "label": "Recreation.gov campgrounds",
    "oldest_success": "2026-11-22T10:51:01.052Z",
-   "newest_success": "2026-12-27T11:14:06.024Z",
+   "newest_success": "2026-12-30T15:47:46.946Z",
    "never_succeeded": 0,
    "last_outcomes": {
     "fresh": 48,
@@ -429,9 +429,9 @@
      "outcome": "fresh"
     },
     "NY": {
-     "last_attempt": "2026-12-27T11:10:16.736Z",
+     "last_attempt": "2026-12-30T15:49:18.684Z",
      "last_success": "2026-12-27T11:10:16.736Z",
-     "outcome": "fresh"
+     "outcome": "failed"
     },
     "NC": {
      "last_attempt": "2026-12-27T11:10:32.244Z",
@@ -529,20 +529,21 @@
    "newest_success": "2026-12-27T11:14:07.211Z",
    "never_succeeded": 0,
    "last_outcomes": {
-    "fresh": 50
+    "fresh": 49,
+    "failed": 1
    }
   },
   "usfs": {
    "scopes": {
     "US": {
-     "last_attempt": "2026-12-27T11:14:38.720Z",
-     "last_success": "2026-12-27T11:14:38.720Z",
+     "last_attempt": "2026-12-30T15:50:13.073Z",
+     "last_success": "2026-12-30T15:50:13.073Z",
      "outcome": "fresh"
     }
    },
    "label": "Forest Service recreation sites",
-   "oldest_success": "2026-12-27T11:14:38.720Z",
-   "newest_success": "2026-12-27T11:14:38.720Z",
+   "oldest_success": "2026-12-30T15:50:13.073Z",
+   "newest_success": "2026-12-30T15:50:13.073Z",
    "never_succeeded": 0,
    "last_outcomes": {
     "fresh": 1
@@ -551,14 +552,14 @@
   "blm": {
    "scopes": {
     "US": {
-     "last_attempt": "2026-12-27T11:14:41.437Z",
-     "last_success": "2026-12-27T11:14:41.437Z",
+     "last_attempt": "2026-12-30T15:50:15.574Z",
+     "last_success": "2026-12-30T15:50:15.574Z",
      "outcome": "fresh"
     }
    },
    "label": "BLM recreation sites",
-   "oldest_success": "2026-12-27T11:14:41.437Z",
-   "newest_success": "2026-12-27T11:14:41.437Z",
+   "oldest_success": "2026-12-30T15:50:15.574Z",
+   "newest_success": "2026-12-30T15:50:15.574Z",
    "never_succeeded": 0,
    "last_outcomes": {
     "fresh": 1
@@ -567,14 +568,14 @@
   "ridb_sites": {
    "scopes": {
     "US": {
-     "last_attempt": "2026-12-27T11:15:22.013Z",
-     "last_success": "2026-12-27T11:15:22.013Z",
+     "last_attempt": "2026-12-30T15:50:54.191Z",
+     "last_success": "2026-12-30T15:50:54.191Z",
      "outcome": "fresh"
     }
    },
    "label": "Recreation.gov site details",
-   "oldest_success": "2026-12-27T11:15:22.013Z",
-   "newest_success": "2026-12-27T11:15:22.013Z",
+   "oldest_success": "2026-12-30T15:50:54.191Z",
+   "newest_success": "2026-12-30T15:50:54.191Z",
    "never_succeeded": 0,
    "last_outcomes": {
     "fresh": 1
@@ -1014,90 +1015,91 @@
   "rest_areas": {
    "scopes": {
     "TX": {
-     "last_attempt": "2026-12-27T11:16:19.751Z",
-     "last_success": "2026-12-27T11:16:19.751Z",
+     "last_attempt": "2026-12-30T15:51:45.476Z",
+     "last_success": "2026-12-30T15:51:45.476Z",
      "outcome": "fresh"
     },
     "FL": {
-     "last_attempt": "2026-12-27T11:16:25.738Z",
-     "last_success": "2026-12-27T11:16:25.738Z",
+     "last_attempt": "2026-12-30T15:51:50.462Z",
+     "last_success": "2026-12-30T15:51:50.462Z",
      "outcome": "fresh"
     },
     "ID": {
-     "last_attempt": "2026-12-27T11:16:32.136Z",
-     "last_success": "2026-12-27T11:16:32.136Z",
+     "last_attempt": "2026-12-30T15:51:55.817Z",
+     "last_success": "2026-12-30T15:51:55.817Z",
      "outcome": "fresh"
     },
     "MT": {
-     "last_attempt": "2026-12-27T11:16:45.022Z",
-     "last_success": "2026-12-27T11:16:45.022Z",
+     "last_attempt": "2026-12-30T15:52:06.870Z",
+     "last_success": "2026-12-30T15:52:06.870Z",
      "outcome": "fresh"
     },
     "OH": {
-     "last_attempt": "2026-12-27T11:16:57.986Z",
-     "last_success": "2026-12-27T11:16:57.986Z",
+     "last_attempt": "2026-12-30T15:53:42.681Z",
+     "last_success": "2026-12-30T15:53:42.681Z",
      "outcome": "fresh"
     },
     "CA": {
-     "last_attempt": "2026-12-27T11:16:22.830Z",
-     "last_success": "2026-12-27T11:16:22.830Z",
+     "last_attempt": "2026-12-30T15:51:48.051Z",
+     "last_success": "2026-12-30T15:51:48.051Z",
      "outcome": "fresh"
     },
     "IA": {
-     "last_attempt": "2026-12-27T11:16:28.815Z",
-     "last_success": "2026-12-27T11:16:28.815Z",
+     "last_attempt": "2026-12-30T15:51:53.185Z",
+     "last_success": "2026-12-30T15:51:53.185Z",
      "outcome": "fresh"
     },
     "IN": {
-     "last_attempt": "2026-12-27T11:16:35.232Z",
-     "last_success": "2026-12-27T11:16:35.232Z",
+     "last_attempt": "2026-12-30T15:51:58.601Z",
+     "last_success": "2026-12-30T15:51:58.601Z",
      "outcome": "fresh"
     },
     "KS": {
-     "last_attempt": "2026-12-27T11:16:38.445Z",
-     "last_success": "2026-12-27T11:16:38.445Z",
+     "last_attempt": "2026-12-30T15:52:01.501Z",
+     "last_success": "2026-12-30T15:52:01.501Z",
      "outcome": "fresh"
     },
     "MI": {
-     "last_attempt": "2026-12-27T11:16:41.557Z",
-     "last_success": "2026-12-27T11:16:41.557Z",
+     "last_attempt": "2026-12-30T15:52:04.336Z",
+     "last_success": "2026-12-30T15:52:04.336Z",
      "outcome": "fresh"
     },
     "NV": {
-     "last_attempt": "2026-12-27T11:16:54.494Z",
+     "last_attempt": "2026-12-30T15:53:39.112Z",
      "last_success": "2026-12-27T11:16:54.494Z",
-     "outcome": "fresh"
+     "outcome": "failed"
     },
     "SD": {
-     "last_attempt": "2026-12-27T11:17:01.387Z",
-     "last_success": "2026-12-27T11:17:01.387Z",
+     "last_attempt": "2026-12-30T15:53:45.322Z",
+     "last_success": "2026-12-30T15:53:45.322Z",
      "outcome": "fresh"
     },
     "WA": {
-     "last_attempt": "2026-12-27T11:17:04.568Z",
-     "last_success": "2026-12-27T11:17:04.568Z",
+     "last_attempt": "2026-12-30T15:53:47.599Z",
+     "last_success": "2026-12-30T15:53:47.599Z",
      "outcome": "fresh"
     }
    },
    "label": "Official state rest-area locations",
-   "oldest_success": "2026-12-27T11:16:19.751Z",
-   "newest_success": "2026-12-27T11:17:04.568Z",
+   "oldest_success": "2026-12-27T11:16:54.494Z",
+   "newest_success": "2026-12-30T15:53:47.599Z",
    "never_succeeded": 0,
    "last_outcomes": {
-    "fresh": 13
+    "fresh": 12,
+    "failed": 1
    }
   },
   "usfs_sites": {
    "scopes": {
     "US": {
-     "last_attempt": "2026-12-27T11:15:24.738Z",
-     "last_success": "2026-12-27T11:15:24.738Z",
+     "last_attempt": "2026-12-30T15:50:58.534Z",
+     "last_success": "2026-12-30T15:50:58.534Z",
      "outcome": "fresh"
     }
    },
    "label": "Forest Service site water and restroom statements",
-   "oldest_success": "2026-12-27T11:15:24.738Z",
-   "newest_success": "2026-12-27T11:15:24.738Z",
+   "oldest_success": "2026-12-30T15:50:58.534Z",
+   "newest_success": "2026-12-30T15:50:58.534Z",
    "never_succeeded": 0,
    "last_outcomes": {
     "fresh": 1
@@ -1106,14 +1108,14 @@
   "blm_sites": {
    "scopes": {
     "US": {
-     "last_attempt": "2026-12-27T11:14:42.729Z",
-     "last_success": "2026-12-27T11:14:42.729Z",
+     "last_attempt": "2026-12-30T15:50:16.906Z",
+     "last_success": "2026-12-30T15:50:16.906Z",
      "outcome": "fresh"
     }
    },
    "label": "BLM primitive campsites",
-   "oldest_success": "2026-12-27T11:14:42.729Z",
-   "newest_success": "2026-12-27T11:14:42.729Z",
+   "oldest_success": "2026-12-30T15:50:16.906Z",
+   "newest_success": "2026-12-30T15:50:16.906Z",
    "never_succeeded": 0,
    "last_outcomes": {
     "fresh": 1
@@ -1122,9 +1124,9 @@
   "dump_reviews": {
    "scopes": {
     "US": {
-     "last_attempt": "2026-12-27T11:16:16.040Z",
+     "last_attempt": "2026-12-30T15:51:41.749Z",
      "last_success": "2026-12-27T11:16:16.040Z",
-     "outcome": "fresh"
+     "outcome": "failed"
     }
    },
    "label": "Reviewed dump stations (Boondock or Bust)",
@@ -1132,11 +1134,11 @@
    "newest_success": "2026-12-27T11:16:16.040Z",
    "never_succeeded": 0,
    "last_outcomes": {
-    "fresh": 1
+    "failed": 1
    }
   }
  },
- "generated": "2026-12-27T11:17:04.569Z",
+ "generated": "2026-12-30T15:53:47.599Z",
  "services_run": {
   "started": "2026-11-29T14:32:02.288Z",
   "counts": {
