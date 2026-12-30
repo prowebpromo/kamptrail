@@ -46,7 +46,7 @@ test('hub counts equal the sum of state page rows for each kind',()=>{
   for(const kind of ['dump']){
     const rows=services.rows.filter(r=>r.kind===kind);assert.ok(rows.length>=3,kind);
     let tableRows=0;
-    for(const r of rows){const html=services.files.get(`${svc.KINDS[kind].dir}/${r.slug}.html`);assert.ok(html,r.slug);const n=(html.match(/\/#spot=/g)||[]).length;assert.equal(n,r.count,r.slug);tableRows+=n;assert.ok(r.count>=svc.MIN_ITEMS,r.slug);}
+    for(const r of rows){const html=services.files.get(`${svc.KINDS[kind].dir}/${r.slug}.html`);assert.ok(html,r.slug);const n=(html.match(/<a href="\/#spot=/g)||[]).length;assert.equal(n,r.count,r.slug);tableRows+=n;assert.ok(r.count>=svc.MIN_ITEMS,r.slug);}
     const hub=services.files.get(`${svc.KINDS[kind].dir}/index.html`);assert.ok(hub.includes(tableRows.toLocaleString('en-US')),kind);
   }
 });
@@ -58,7 +58,7 @@ test('all water fill points sit on one page, in a section per state, and every p
   const bare=part=>Number(part.match(/<p>([\d,]+) more pins? ha(?:s|ve) no name, landmark or access note in the source, so/)?.[1].replace(",","")||0);
   for(const r of rows){
     const section=html.split('<h2 ').find(part=>part.startsWith('id="'+r.slug+'"'));assert.ok(section,r.slug);
-    assert.equal((section.match(/\/#spot=/g)||[]).length+bare(section),r.count,r.slug);
+    assert.equal((section.match(/<a href="\/#spot=/g)||[]).length+bare(section),r.count,r.slug);
   }
 });
 test('every spot link carries valid coordinates inside the lower 48, Alaska or Hawaii range',()=>{
