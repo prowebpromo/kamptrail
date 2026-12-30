@@ -856,6 +856,12 @@
   function arrivalNote(p) {
     const a=nyArrivals.get(p.id);
     if(!a || p.name!==a.name || p.state!=='NY')return '';
+    return '<section class="kt-arrival" lang="en"><strong>Arrival directions</strong><p aria-live="polite">'+
+      esc(arrivalText(a))+'</p><a href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">Operator directions</a>'+
+      '<div class="kt-fine">Checked Dec 29, 2026 online. Confirm current access and follow posted signs.</div></section>';
+  }
+
+  function arrivalText(a){
     const F=window.KampTrailFilters;
     const rig=F?.rigCriteria?.()||{};
     const notes=[a.approach];
@@ -871,10 +877,20 @@
       notes.push('Ask the operator where to unhitch and whether the full combination can enter.');
     else if(['motorhome','camper_van','truck_camper'].includes(rig.type))
       notes.push('If towing a vehicle, confirm where to disconnect it before entering the loop.');
-    return '<section class="kt-arrival" lang="en"><strong>Arrival directions</strong><p>'+
-      notes.map(esc).join(' ')+'</p><a href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">Operator directions</a>'+
-      '<div class="kt-fine">Checked Dec 29, 2026 online. Confirm current access and follow posted signs.</div></section>';
+    return notes.join(' ');
   }
+
+  // Refresh only notes that passed the identity and access checks at render time.
+  function refreshArrivalNotes(){
+    for(const note of document.querySelectorAll?.('.kt-site-popup[data-kt-place-id] .kt-arrival > p')||[]){
+      const a=nyArrivals.get(note.closest('[data-kt-place-id]')?.dataset.ktPlaceId);
+      if(!a)continue;
+      const text=arrivalText(a);
+      if(note.textContent!==text)note.textContent=text;
+    }
+  }
+  window.addEventListener?.('kamptrail:filterschanged',refreshArrivalNotes);
+  window.addEventListener?.('kamptrail:rigprofilechanged',refreshArrivalNotes);
 
   function popup(site) {
     const p=site.properties,[lng,lat]=site.geometry.coordinates;
@@ -1071,7 +1087,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.73.0',
+    version:'2.73.1',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
