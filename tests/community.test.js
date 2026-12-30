@@ -315,3 +315,19 @@ test('reviews keyed to a legacy id attach to the same listing and keep their sto
   assert.ok((await e.get('/api/community-discovery.php')).sites[alias],'discovery reports it under its stored id; the client maps aliases');
  }finally{e.close();}
 });
+
+// #298: OpenStreetMap editors can redraw a campground under a new id. A review written under the old id stays there.
+test('a review under a retired listing id stays readable and editable there, and never moves to the replacement',{skip:!capable},async()=>{
+ // Any reviewed pair will do. A refresh can add or retire listings, never remove a reviewed row.
+ const {old_id:retired,new_id:current}=JSON.parse(fs.readFileSync('data/campsites/replacements.json','utf8')).replacements[0];
+ const e=await env('',18979);try{
+  const res=await e.post({...good,campsite_id:retired,campsite_name:'Retired campground'},[{}]);assert.equal(res.status,201);const {id,token}=await res.json();
+  await e.admin({do:'community_review',review_id:id,status:'published'});
+  const old=await e.get('/api/community.php?site='+encodeURIComponent(retired));assert.equal(old.count,1);assert.equal(old.reviews[0].id,id);
+  assert.equal((await e.get('/api/community.php?site='+encodeURIComponent(current))).count,0,'the replacement does not show it');
+  assert.equal((await e.post({...good,action:'edit',campsite_id:current,campsite_name:'Current campground'},[],token)).status,422,'an edit cannot move it');
+  assert.ok((await e.post({...good,action:'edit',campsite_id:retired,campsite_name:'Retired campground',body:'An edited firsthand observation about this older campsite record.'},[],token)).ok,'its author can still edit it');
+  const mine=await(await fetch(e.base+'/api/community.php',{headers:{Authorization:'Bearer '+token}})).json();
+  assert.equal(mine.review.campsite_id,retired);assert.match(mine.review.body,/^An edited firsthand/);
+ }finally{e.close();}
+});

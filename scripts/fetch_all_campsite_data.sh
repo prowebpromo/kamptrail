@@ -49,7 +49,6 @@ fi
 
 # Process each state
 TOTAL_STATES=0
-SUCCESS_COUNT=0
 
 for state in $STATES; do
     TOTAL_STATES=$((TOTAL_STATES + 1))
@@ -60,7 +59,7 @@ for state in $STATES; do
     echo ""
 
     # 1. Fetch Recreation.gov data
-    echo -e "${GREEN}[1/3]${NC} Fetching Recreation.gov data..."
+    echo -e "${GREEN}[1/2]${NC} Fetching Recreation.gov data..."
     if node scripts/scrape_recreation_gov.js --state="$state" --limit=50; then
         echo -e "  ${GREEN}✓${NC} Recreation.gov data fetched"
     else
@@ -70,7 +69,7 @@ for state in $STATES; do
     echo ""
 
     # 2. Fetch Campendium data
-    echo -e "${GREEN}[2/3]${NC} Fetching Campendium reviews and ratings..."
+    echo -e "${GREEN}[2/2]${NC} Fetching Campendium reviews and ratings..."
     if node scripts/scrape_campendium.js --state="$state" --limit=30; then
         echo -e "  ${GREEN}✓${NC} Campendium data fetched"
     else
@@ -78,20 +77,6 @@ for state in $STATES; do
     fi
 
     echo ""
-
-    # 3. Merge datasets
-    echo -e "${GREEN}[3/3]${NC} Merging data sources..."
-    if node scripts/merge_campsite_data.js --state="$state"; then
-        echo -e "  ${GREEN}✓${NC} Data merged successfully"
-
-        # Leave raw source data separate from the merged output
-        if [ -f "data/campsites/${state}_merged.geojson" ]; then
-            echo -e "  ${GREEN}✓${NC} Updated merged data: data/campsites/${state}_merged.geojson"
-            SUCCESS_COUNT=$((SUCCESS_COUNT + 1))
-        fi
-    else
-        echo -e "  ${YELLOW}⚠${NC} Merge failed"
-    fi
 
     # Rate limiting between states
     if [ "$TOTAL_STATES" -gt 1 ]; then
@@ -101,12 +86,18 @@ for state in $STATES; do
     fi
 done
 
+# Rebuild every state file. A state file can hold records from a neighbour's source file, so one state is never merged alone.
+echo ""
+echo -e "${GREEN}Merging all states...${NC}"
+node scripts/merge_all_states.js
+node scripts/assign-campsite-states.js
+
 echo ""
 echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo -e "${GREEN}✅ COMPLETE!${NC}"
 echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo ""
-echo -e "  States processed: ${SUCCESS_COUNT}/${TOTAL_STATES}"
+echo -e "  States processed: ${TOTAL_STATES}"
 echo -e "  Data location: ${BLUE}data/campsites/${NC}"
 echo ""
 echo -e "${YELLOW}Next steps:${NC}"

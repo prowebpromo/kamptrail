@@ -33052,6 +33052,48 @@
         ],
         "state": "NY"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.96785247,
+          42.02867559
+        ]
+      },
+      "properties": {
+        "id": "ridb:248325",
+        "schema_version": 3,
+        "name": "Onoville Marina Park",
+        "type": "other",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "NY",
+        "source": "recreation.gov",
+        "facility_id": "248325",
+        "description": "This recreation area is part of <a href=\"http://www.recreation.gov/recreationalAreaDetails.do?contractCode=NRSO&recAreaId=397&agencyCode=130\" rel=\"nofollow\">Allegheny Reservoir</a>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/248325",
+        "source_retrieved_at": "2026-12-27T11:11:34Z",
+        "source_ids": [
+          "ridb:248325"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
     }
   ],
   "duplicatesRemoved": 133,
