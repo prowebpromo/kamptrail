@@ -892,6 +892,28 @@
   window.addEventListener?.('kamptrail:filterschanged',refreshArrivalNotes);
   window.addEventListener?.('kamptrail:rigprofilechanged',refreshArrivalNotes);
 
+
+  // Never use an absorbed listing's id or website to infer a booking window.
+  function reservationPanel(p){
+    const way=/^osm:way:([0-9]+)$/.exec(p.id||'')?.[1];
+    const mapped=way&&p.source_url==='https://www.openstreetmap.org/way/'+way&&({'1107154596':'232487','171124802':'232490'})[way];
+    const id=mapped||/^ridb:([1-9][0-9]*)$/.exec(p.id||'')?.[1];
+    const bookingURL='https://www.recreation.gov/camping/campgrounds/'+id;
+    if(!id||(!mapped&&p.source_url!==bookingURL))return '';
+    const rules={
+      '232487':['TN','Elkmont Campground'],
+      '232445':['UT','Watchman Campground'],
+      '232490':['AZ','Mather Campground']
+    };
+    const rule=rules[id];
+    const known=rule&&p.state===rule[0]&&String(p.name).trim().toLowerCase()===rule[1].toLowerCase();
+    if(mapped&&!known)return '';
+    const note=known?'Standard campsites can open up to six months ahead. Confirm the exact release time, dates and exceptions.':'Open the official listing and check Seasons & Fees for the booking window. Some sites have different rules or cannot be reserved.';
+    return '<section class="kt-booking" lang="en"><strong>Reservation planning</strong><p>'+note+' Availability is not checked here.</p>'+
+      '<p><a class="kt-book-link" href="'+esc(bookingURL)+'" target="_blank" rel="noopener noreferrer">Check dates on Recreation.gov</a></p>'+
+      '<p><a class="kt-book-link" href="https://boondockorbust.com/campground-reservation-calculator/#booking-'+(known?id:'custom')+'" target="_blank" rel="noopener noreferrer">Plan a release date and countdown</a></p></section>';
+  }
+
   function popup(site) {
     const p=site.properties,[lng,lat]=site.geometry.coordinates;
     const status=typeof p.open_status==='string'?p.open_status.trim().toLowerCase():'';
@@ -916,6 +938,7 @@
       ${p.record_override?.state_applied?`<div class="kt-fine"><a href="${esc(safeUrl(p.record_override.source_url))}" target="_blank" rel="noopener noreferrer">${t('State correction source')}</a> · ${esc(p.record_override.checked_at)}</div>`:''}
       ${closure?`<div class="kt-closure-notice"><strong>${ownClosure?.current_record_supports_notice===false?t("Earlier agency notice:"):t("Agency reports:")} ${esc(closure)}.</strong> ${ownClosure?.current_record_supports_notice===false?t("Current status is unverified. Confirm reopening with the operator."):t("Confirm reopening with the operator.")}${ownClosure?.notice_date?t(" Notice dated {0}.", {"0":(esc(ownClosure.notice_date))}):''}${p.season?t(" Season reported: {0}.", {"0":(esc(p.season))}):''}</div>`:''}
       ${closure || access || routing.kind==='location_under_review' ? '' : arrivalNote(p)}
+      ${closure || access || routing.kind==='location_under_review' ? '' : reservationPanel(p)}
       <div><strong>${t("Cost:")}</strong> ${esc(costText(p))}${p.fee_evidence?` <span class="kt-muted">(${esc(p.fee_evidence)})</span>`:''}</div>
       ${p.fee_text?`<div class="kt-fee-evidence"><span class="kt-muted">${esc(p.fee_source||t("Source"))}${p.fee_checked?t(", imported {0}", {"0":(esc(p.fee_checked))}):''}:</span> “${esc(p.fee_text.length>220?p.fee_text.slice(0,217)+'…':p.fee_text)}”</div>`:''}
       ${p.fee_status==='free'||p.fee_status==='conditional'?`<div class="kt-fine">${t("This is the camping fee only. Entrance fees, passes, permits, or reservation charges may still apply.")}</div>`:''}
@@ -1087,7 +1110,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.73.2',
+    version:'2.74.0',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
@@ -1342,6 +1365,7 @@
     for(const box of document.querySelectorAll('[data-kt-nearby-services]'))api.renderNearbyServices(box,box._serviceLat,box._serviceLng);
   });
   document.addEventListener('click',event=>{
+    if(event.target?.closest?.('a.kt-book-link'))window.KampTrailBeta?.bookingOpen?.();
     const action=event.target.closest('[data-kt-action]');
     if(action){
       const id=action.dataset.siteid,kind=action.dataset.ktAction;
