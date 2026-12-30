@@ -1420,7 +1420,9 @@ test('2.67.0: a saved stop keeps a heart on the map at every zoom, after reload,
   // The heart sits beside the listing's own marker and does not cover its center.
   await page.evaluate(()=>document.querySelector('#map .leaflet-popup-close-button')?.click());
   // Closing the popup puts the marker back and moves it into place, so wait for the settled position.
-  const covered=()=>page.evaluate(name=>{const dot=[...document.querySelectorAll('#map .custom-marker')].find(node=>node.title===name);if(!dot)return 'no marker';const box=dot.getBoundingClientRect(),top=document.elementFromPoint(box.left+box.width/2,box.top+box.height/2);return top?.closest('.custom-marker')===dot?'clear':'covered by '+(top?.className||top?.tagName);},shared().name);
+  // Playwright can scroll the page to click Save stop while the map is still panning. Then the marker is below the screen, where nothing can be measured.
+  const covered=()=>page.evaluate(name=>{document.querySelector('#map').scrollIntoView({block:'nearest',behavior:'instant'});const dot=[...document.querySelectorAll('#map .custom-marker')].find(node=>node.title===name);if(!dot)return 'no marker';const box=dot.getBoundingClientRect(),top=document.elementFromPoint(box.left+box.width/2,box.top+box.height/2);return top?.closest('.custom-marker')===dot?'clear':'covered by '+(top?.className||top?.tagName);},shared().name);
+  await expect(popup).toHaveCount(0);
   await expect.poll(covered).toBe('clear');
   // Zoomed far out, where listings are grouped, the heart is still there.
   await page.locator('#map .leaflet-control-zoom-out').click();await page.locator('#map .leaflet-control-zoom-out').click();await page.locator('#map .leaflet-control-zoom-out').click();
