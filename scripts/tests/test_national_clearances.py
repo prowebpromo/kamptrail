@@ -1,4 +1,5 @@
 import contextlib
+import email.message
 import importlib.util
 import io
 import json
@@ -11,6 +12,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import urllib.error
+import urllib.request
+import urllib.response
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
@@ -794,6 +797,106 @@ class DownloadTests(unittest.TestCase):
             self.run_download([self.Response(b'abc', 'https://evil.example/dc.osm.pbf')])
         receipt, _, _ = self.run_download([self.Response(b'abc', national.DC_URL.replace('latest', '261028'))])
         self.assertTrue(receipt['resolved_url'].endswith('district-of-columbia-261028.osm.pbf'))
+
+    def through_urllib(self, locations, code=307, region='DC'):
+        """The real opener, redirect handling and retry loop with only the network replaced.
+
+        locations holds one Location per first request of an attempt, or None for the file itself. Returns every
+        address requested, the waits between attempts, the receipt and the error.
+        """
+        asked, sleeps, queue = [], [], list(locations)
+        start = national.region_url(region)
+        def answer(handler, request):
+            asked.append(request.full_url)
+            headers = email.message.Message()
+            location = queue.pop(0) if request.full_url == start and queue else None
+            body = b'' if location is not None else b'pbf'
+            headers['Content-Length'] = str(len(body))
+            if location is not None:
+                headers['Location'] = location
+            response = urllib.response.addinfourl(io.BytesIO(body), headers, request.full_url, 200 if location is None else code)
+            response.msg = 'canned'
+            return response
+        receipt = error = None
+        with tempfile.TemporaryDirectory() as tmp, patch.object(urllib.request.HTTPSHandler, 'https_open', answer), \
+             patch.object(urllib.request.HTTPHandler, 'http_open', answer):
+            try:
+                receipt = national.download(region, Path(tmp) / 'x.osm.pbf', sleep=sleeps.append)
+            except Exception as exc:  # Every type is asserted by the caller.
+                error = exc
+            self.assertEqual([p.name for p in Path(tmp).iterdir()], ['x.osm.pbf'] if receipt else [])
+        return asked, sleeps, receipt, error
+
+    REDIRECTED = (('DC', 'district-of-columbia'), ('VA', 'virginia'))
+
+    def test_redirects_to_the_right_file_are_followed_in_both_layouts(self):
+        for region, slug in self.REDIRECTED:
+            start = national.region_url(region)
+            path = f'/north-america/us/{slug}/{slug}-latest.osm.pbf'
+            base = 'https://download.geofabrik.de' + path
+            for code in (301, 302, 303, 307, 308):
+                for sent, want in ((base, base), (base.replace('latest', '261225'), base.replace('latest', '261225')),
+                                   (start.replace('latest', '261225'), start.replace('latest', '261225')), (path, base),
+                                   ('//download.geofabrik.de' + path, base), (f'{slug}/{slug}-latest.osm.pbf', base)):
+                    with self.subTest(region=region, code=code, sent=sent):
+                        asked, sleeps, receipt, error = self.through_urllib([sent], code, region)
+                        self.assertIsNone(error)
+                        self.assertEqual((asked, sleeps, receipt['resolved_url'], receipt['attempts']), ([start, want], [], want, 1))
+
+    def test_a_query_string_is_never_followed_and_is_asked_again_within_the_limits(self):
+        for region, slug in self.REDIRECTED:
+            start = national.region_url(region)
+            base = f'https://download.geofabrik.de/north-america/us/{slug}/{slug}-latest.osm.pbf'
+            for code in (301, 302, 303, 307, 308):
+                for sent, named in ((base + '?', '(empty)'), (base.removeprefix('https://download.geofabrik.de') + '?', '(empty)'), (base + '?token=s3cret&t=1', 't, token'),
+                                    (base + '?s3cret', '(unnamed)'), (base.replace('latest', '261225') + '?t=s3cret', 't')):
+                    with self.subTest(region=region, code=code, sent=sent):
+                        asked, sleeps, receipt, error = self.through_urllib([sent] * 9, code, region)
+                        self.assertEqual(asked, [start] * 3, 'three attempts, and the redirect is never requested')
+                        self.assertEqual(len(sleeps), 2)
+                        self.assertGreaterEqual(sleeps[0], 15)
+                        self.assertGreaterEqual(sleeps[1], 60)
+                        self.assertIs(type(error), ValueError)
+                        self.assertIn('failed after 3 attempts', str(error))
+                        self.assertTrue(str(error).endswith('parameters: ' + named), error)
+                        self.assertNotIn('s3cret', str(error))
+            asked, sleeps, receipt, error = self.through_urllib([base + '?t=1', base], region=region)
+            self.assertIsNone(error)
+            self.assertEqual((asked, len(sleeps), receipt['attempts'], receipt['resolved_url']), ([start, start, base], 1, 2, base))
+
+    def test_wrong_addresses_are_refused_as_sent_and_never_retried(self):
+        for region, slug in self.REDIRECTED:
+            start = national.region_url(region)
+            base = f'https://download.geofabrik.de/north-america/us/{slug}/{slug}-latest.osm.pbf'
+            for code in (301, 302, 303, 307, 308):
+                for sent in (base + '?t=1#', base + '?#', base + '#', base + '#s3cret', base + '?t=1#s3cret', base + ';', base + ';?', base + '\t', ' ' + base, base + '%3F',
+                             base.replace(f'/{slug}/', f'/{slug[:3]}\t{slug[3:]}/'), base.replace('/us/', '/us/utah/../'), base.replace(slug, 'utah'), base.replace(slug, 'utah') + '?',
+                             base.replace(f'/{slug}/', '/utah/'), base.replace(f'/{slug}/', f'/{slug}/{slug}/'), base.replace('latest', '261340'), base.replace('latest', '681231'),
+                             base.replace('https:', 'http:'), base.replace('https:', 'http:') + '?', base.replace('download.', 'other.') + '?t=1', base.replace('https://', 'https://user@'),
+                             base.replace('.de/', '.de:443/'), base.replace(f'/{slug}/', f'\\{slug}/'), base + '\xe9', 'file:///etc/passwd', ''):
+                    with self.subTest(region=region, code=code, sent=sent):
+                        asked, sleeps, receipt, error = self.through_urllib([sent] * 9, code, region)
+                        self.assertEqual((asked, sleeps), ([start], []), 'one request, no retry, and the redirect is never requested')
+                        self.assertIs(type(error), ValueError)
+                        self.assertNotIn('s3cret', str(error))
+                        self.assertTrue(str(error).isprintable())
+
+    def test_a_redirect_without_an_address_stays_an_http_error(self):
+        class Bare(urllib.request.HTTPSHandler):
+            def https_open(self, request):
+                response = urllib.response.addinfourl(io.BytesIO(b''), email.message.Message(), request.full_url, 307)
+                response.msg = 'canned'
+                return response
+        with self.assertRaises(urllib.error.HTTPError) as caught:
+            urllib.request.build_opener(national._Redirects('DC'), Bare).open(national.DC_URL)
+        caught.exception.close()
+
+    def test_the_build_log_line_says_why_a_state_failed(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(national, 'build_state', return_value={
+                'state': 'DC', 'status': 'kept_prior', 'failure': {'reason': 'build_failed'}, 'detail': 'why'}), \
+             contextlib.redirect_stdout(io.StringIO()) as out:
+            national.main(['build', '--state', 'DC', '--stage', tmp + '/stage', '--scratch', tmp + '/pbf'])
+        self.assertEqual(json.loads(out.getvalue())['detail'], 'why')
 
     def test_truncated_body_is_retried_and_registry_covers_51_regions(self):
         response = self.Response(b'abcdef', national.DC_URL)

@@ -223,6 +223,12 @@ Compare `git count-objects -vH` (size-pack) before and after a monthly commit, a
 
 OSM does not say which road a route drives. This dataset does not decide that. To support later matching each candidate keeps name and ref, highway class, tunnel, bridge, covered and layer, restriction_on, and full geometry. Not recorded: which way passes under a bridge, parent ways of a node, and travel direction beyond the raw directional tags.
 
+## Download redirects
+
+- A redirect is checked exactly as Geofabrik sends it, before Python cleans the address. Only the file for the requested region passes, in the flat or the per-region folder layout. DC follows the same rule as the states.
+- A query string on the right file is never followed. The builder asks again within its three attempts, and the log names the query parameters, never their values.
+- Any other address is refused at once and the region keeps its previous data. The build step's log line gives the reason.
+
 ## Limits
 
 - OSM tagging is uneven. Counts are not comparable between states.

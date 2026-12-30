@@ -1,4 +1,4 @@
-// 2.73.3: a BLM scenic road that stays listed says its pin is not a campsite, and a removed one opens a notice.
+// 2.74.1: a BLM scenic road that stays listed says its pin is not a campsite, and a removed one opens a notice.
 const {test,expect}=require('@playwright/test');const AxeBuilder=require('@axe-core/playwright').default;const fs=require('node:fs');
 test.use({serviceWorkers:'block'});
 const read=file=>JSON.parse(fs.readFileSync('data/campsites/'+file,'utf8'));

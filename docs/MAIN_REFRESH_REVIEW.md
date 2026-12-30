@@ -9,6 +9,10 @@ The Sunday catalogue job, agency, elevation, services and national clearance job
 3. Wait for both GitHub Actions checks below on that PR. Obtain owner approval for the exact SHA and use the normal GitHub merge path. Do not use a workflow token to merge. The resulting main push starts the existing automatic Hostinger release. The two FCC completions retain their separate release path. No catalogue or clearance staging job triggers production.
 4. Verify the release record against the merged commit, the desktop and mobile application, existing saved stops, shared links and offline behavior. Keep the prior Hostinger deployment available. If an approved rollback is needed, redeploy the previous known-good Hostinger commit using the existing procedure. Never reset main.
 
+## One-state refreshes
+
+A refresh of one state fetches only that state, then rebuilds all 50 state files from the saved sources. A listing is filed in the state that holds it, and its record can sit in a neighbor's source file. Rebuilding one state alone dropped such records: Onoville Marina Park (ridb:248325) left the New York file on December 30, 2026, because only the Pennsylvania source holds it. On that day's data 177 records in 32 states depended on a neighbor. `scripts/assign-campsite-states.js` now stops, with every file unchanged, if a saved source record inside a state is in no state file.
+
 ## Required check cutover
 
 Leave the independent history ruleset active. After owner approval and deployment of this change, rehearse a changed refresh on GitHub before activating the second ruleset. Ensure no old direct-write jobs are outstanding. Require a PR to main, resolved conversations, up-to-date branches and the following checks from GitHub Actions.

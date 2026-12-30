@@ -7,11 +7,14 @@
 // One exception: the app withholds a campsite that shares a file with an unclassified record at the same place. A record
 // that would be withheld in its own state's file, but is visible from the file it came from, stays in that file.
 // Its state label and its place in the counts still come from the boundary.
+// Run it after scripts/merge_all_states.js. A state file filled only from its own sources lacks the records a
+// neighbour's source holds for it, so a missing record stops this step with every file unchanged.
 // Left out records are logged with their id, name and point. No listing id is changed. No network.
 const fs = require('node:fs');
 const path = require('node:path');
 const DataQuality = require('../data-quality.js');
 const {loadBoundaries, stateOf} = require('./build-site-states.js');
+const {CampsiteMerger} = require('./merge_campsite_data.js');
 
 const root = path.resolve(__dirname, '..');
 const LOG = 'data/sources/outside-50-states.json';
@@ -102,13 +105,40 @@ function shownFrom(directory) {
     {state, ...(siteDetails ? {siteDetails} : {}), ...(amenityDetails ? {amenityDetails} : {})}).map(feature => feature.properties.id));
 }
 
+// Records in the saved source files, inside a state, that no state file holds as itself or as a merged member.
+// sources and collections: [{state, features}]
+function unfiled(sources, collections, bounds) {
+  const merger = new CampsiteMerger(), held = new Set(), missing = new Map();
+  for (const {features} of collections) for (const {properties: p} of features) for (const id of [p.id, ...(p.source_ids || [])]) held.add(id);
+  for (const {state, features} of sources) for (const feature of features) {
+    if (!merger.validFeature(feature)) continue;
+    const id = merger.stableId(feature), [lng, lat] = feature.geometry.coordinates;
+    if (held.has(id) || missing.has(id)) continue;
+    const home = stateOf({states: [state], lng, lat}, bounds);
+    if (home) missing.set(id, {id, source: state, state: home});
+  }
+  return [...missing.values()];
+}
+
+// The same saved files the merge reads: Recreation.gov (or its older "(1)" copy) and OpenStreetMap.
+function savedSources(directory, states) {
+  const read = file => fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).features || [] : [], osm = path.join(directory, '../opencampingmap');
+  return states.flatMap(state => {
+    const own = read(path.join(directory, `${state}.geojson`));
+    return [{state, features: own.length ? own : read(path.join(directory, `${state}(1).geojson`))}, {state, features: read(path.join(osm, `${state}.geojson`))}];
+  });
+}
+
 function run(directory = path.join(root, 'data/campsites'), logFile = path.join(root, LOG), today) {
   const names = files(directory);
   if (names.length !== 50) throw new Error(`Expected 50 saved state files; found ${names.length}. Nothing written.`);
   const saved = new Map(names.map(name => [name.slice(0, 2), JSON.parse(fs.readFileSync(path.join(directory, name), 'utf8'))]));
   for (const [state, data] of saved) if (data?.type !== 'FeatureCollection' || !Array.isArray(data.features)) throw new Error(`Invalid state file: ${state}`);
+  const bounds = loadBoundaries(), collections = [...saved].map(([state, data]) => ({state, features: data.features}));
+  const missing = unfiled(savedSources(directory, [...saved.keys()]), collections, bounds);
+  if (missing.length) throw new Error(`${missing.length} saved source records are in no state file, for example ${missing.slice(0, 5).map(row => `${row.id} (${row.source} source, in ${row.state})`).join(', ')}. Run scripts/merge_all_states.js first. Nothing written.`);
   const previous = fs.existsSync(logFile) ? JSON.parse(fs.readFileSync(logFile, 'utf8')) : undefined;
-  const result = assign([...saved].map(([state, data]) => ({state, features: data.features})), loadBoundaries(), previous, today, shownFrom(directory));
+  const result = assign(collections, bounds, previous, today, shownFrom(directory));
   const empty = result.collections.filter(row => !row.features.length).map(row => row.state);
   if (empty.length) throw new Error(`No records left for ${empty.join(', ')}; nothing written`);
   const writes = result.collections.map(({state, features}) => [path.join(directory, `${state}_merged.geojson`), JSON.stringify({...saved.get(state), features}, null, 2)]);
@@ -124,4 +154,4 @@ if (require.main === module) {
     console.log(`State files: ${records.toLocaleString('en-US')} records, ${changes.reduced.toLocaleString('en-US')} were in more than one file, ${changes.moved.length} moved to their own state, ${changes.held.length} held in a neighbour's file, ${changes.outside.length.toLocaleString('en-US')} outside the 50 states left out.`);
   } catch (error) { console.error('State assignment failed: ' + error.message); process.exitCode = 1; }
 }
-module.exports = {assign, run, shownFrom, bestCopy, validateLog, LOG};
+module.exports = {assign, run, unfiled, shownFrom, bestCopy, validateLog, LOG};

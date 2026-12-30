@@ -8,7 +8,7 @@
   const MODES=new Set(['map','overnight-parking','rest-areas','dump-stations','free-camping','blm']);
   const KINDS=new Set(['campsite','service_or_rest_area','other_stop']);
   const SOURCES=new Set(['boondockorbust','pwa','other']);
-  const APP_EVENTS=new Set(['kt_measurement_started','kt_landing','kt_open_in_kamptrail','kt_search_performed','kt_marker_viewed','kt_stop_saved','kt_return_session','kt_install_opened','kt_pwa_installed','kt_tester_opened','kt_feedback_submitted']);
+  const APP_EVENTS=new Set(['kt_measurement_started','kt_landing','kt_open_in_kamptrail','kt_search_performed','kt_marker_viewed','kt_booking_open','kt_stop_saved','kt_return_session','kt_install_opened','kt_pwa_installed','kt_tester_opened','kt_feedback_submitted']);
   const CTA_EVENTS=new Set(['kt_launch_viewed','kt_launch_clicked','kt_measurement_started']);
   const ARTICLES=new Map([
     ['/resources/walmart-overnight-rv-parking-policy-by-state-2026/','overnight-parking'],
@@ -175,5 +175,5 @@
       gtag('event',event,{...safe,send_to:measurementId});
     };
   }
-  return Object.freeze({version:'2.73.3',createAdapter,createGa4Transport,pageContext,pageViewContext,safeReferrer});
+  return Object.freeze({version:'2.74.1',createAdapter,createGa4Transport,pageContext,pageViewContext,safeReferrer});
 });

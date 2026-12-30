@@ -44,7 +44,7 @@ function listingRow(feature, quality = DataQuality, states = []) {
   const access=quality.accessRestriction?quality.accessRestriction(p):null;if(access)m.x=access.kinds;
   // h: a Scout, church, YMCA, 4-H or retreat camp whose public access is not confirmed (2.70.0).
   if(p.group_camp)m.h=p.group_camp.kind;
-  // b: a BLM scenic road with camping along it. The pin is not a campsite (2.73.3).
+  // b: a BLM scenic road with camping along it. The pin is not a campsite (2.74.1).
   if(p.scenic_road)m.b=1;
   const elevation=quality.elevationInfo(feature);if(elevation)m.e=elevation;
   return {id:p.id,legacy_ids:(p.legacy_ids||[]).filter(id=>id!==p.id),name:p.name,states,lat,lng,m};
