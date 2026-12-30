@@ -445,7 +445,9 @@ class WorkflowSafetyTests(unittest.TestCase):
 
     def test_owner_merges_and_does_not_copy_merged_over_source(self):
         text = OWNER.read_text()
-        self.assertIn('node scripts/merge_campsite_data.js --state="$state"', text)
+        # Every state file is rebuilt, never one alone: a neighbour's source can hold some of its records.
+        self.assertEqual(text.count('node scripts/merge_all_states.js'), 1)
+        self.assertNotIn('merge_campsite_data.js --state', text)
         self.assertNotRegex(text, r'\bcp\s+[^\n]*_merged\.geojson')
         self.assertIn('from fetch_recreation_gov_data import US_STATES', text)
 

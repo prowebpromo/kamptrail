@@ -149,11 +149,13 @@ jobs:
                 failures=$((failures + 1))
               fi
             fi
-            node scripts/merge_campsite_data.js --state="$state"
             sleep 5
           done
+          # Rebuild all 50 state files, also when one state was refreshed. A state file can hold a record from a
+          # neighbour's source file, and rebuilding it from its own sources alone would drop that record.
+          node scripts/merge_all_states.js
           echo "Source refresh failures: $failures. Failed sources retained their saved data." >> "$GITHUB_STEP_SUMMARY"
-          echo 'Merged snapshots rebuilt for the requested states. No merged output copied over raw sources.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Requested sources refreshed. All 50 merged snapshots rebuilt from the saved sources. No merged output copied over raw sources.' >> "$GITHUB_STEP_SUMMARY"
       - name: File each record once, in its own state
         # Download boxes overlap neighbouring states, Canada and Mexico. Census boundaries decide the state.
         # Any fault stops here with every file unchanged, before the index is built.

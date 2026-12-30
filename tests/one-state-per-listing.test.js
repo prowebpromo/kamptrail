@@ -1,7 +1,8 @@
 'use strict';
 // 2.69.0: each campsite is filed and counted once, in the state whose Census boundary holds it.
-const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const {assign,validateLog,bestCopy}=require('../scripts/assign-campsite-states.js');
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),vm=require('node:vm');
+const {assign,run,unfiled,validateLog,bestCopy}=require('../scripts/assign-campsite-states.js');
+const {CampsiteMerger,mergeState}=require('../scripts/merge_all_states.js');
 const {loadBoundaries,stateOf}=require('../scripts/build-site-states.js');
 const {buildHistory}=require('../scripts/build-listing-history.js');
 const H=require('../listing-history.js');
@@ -66,8 +67,38 @@ test('the app loads a state wherever its boundary is in view, so no border listi
     for(const p of polys)assert.ok(p.box[0]>=b.w&&p.box[1]>=b.s&&p.box[2]<=b.e&&p.box[3]<=b.n,state+' box is smaller than its boundary');}
   assert.ok(!/agencyCounts/.test(code),'agency listings are already in the state counts');
 });
-test('the weekly refresh files records by state before it builds the index',()=>{
+test('a refresh rebuilds every state file, then files records by state, then builds the index',()=>{
   const yml=fs.readFileSync(path.join(root,'.github/workflows/fetch-campsite-data.yml'),'utf8');
-  const a=yml.indexOf('node scripts/merge_campsite_data.js --state'),b=yml.indexOf('node scripts/assign-campsite-states.js'),c=yml.indexOf('Rebuild index from all saved merged snapshots');
-  assert.ok(a>0&&a<b&&b<c);
+  const loop=yml.indexOf('for state in $STATE_INPUT; do'),done=yml.indexOf('\n          done\n',loop),a=yml.indexOf('node scripts/merge_all_states.js'),b=yml.indexOf('node scripts/assign-campsite-states.js'),c=yml.indexOf('Rebuild index from all saved merged snapshots');
+  assert.ok(loop>0&&loop<done&&done<a&&a<b&&b<c);assert.ok(!yml.includes('merge_campsite_data.js --state'),'one state is never merged alone');
+});
+// Onoville Marina Park stands in New York, but only the Pennsylvania source holds it. A New York refresh dropped it.
+function checkout(t){
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'kt-states-')),campsites=path.join(dir,'campsites'),osmDir=path.join(dir,'opencampingmap');
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));fs.mkdirSync(campsites);fs.mkdirSync(osmDir);
+  const save=(file,features)=>fs.writeFileSync(file,JSON.stringify({type:'FeatureCollection',features}));
+  const ridb=(facility_id,name,coordinates)=>({type:'Feature',geometry:{type:'Point',coordinates},properties:{id:'ridb:'+facility_id,facility_id:String(facility_id),name,schema_version:3,source:'recreation.gov',source_retrieved_at:'2026-12-27T10:00:00Z'}});
+  const states=Object.keys(BOUNDS),inside=state=>{for(const p of BOUNDS[state])for(let i=1;i<40;i++)for(let j=1;j<40;j++){const lng=p.box[0]+(p.box[2]-p.box[0])*i/40,lat=p.box[1]+(p.box[3]-p.box[1])*j/40;if(stateOf({states:[state],lng,lat},BOUNDS)===state)return [lng,lat];}throw Error('no point in '+state);};
+  states.forEach((state,i)=>save(path.join(campsites,state+'.geojson'),[ridb(1000+i,'Camp '+state,inside(state)),...(state==='PA'?[ridb(248325,'Onoville Marina Park',[-78.96785247,42.02867559])]:[])]));
+  const log=path.join(dir,'outside.json'),quiet=async fn=>{const write=console.log;console.log=()=>{};try{return await fn();}finally{console.log=write;}};
+  const merge=list=>quiet(async()=>{const merger=new CampsiteMerger();for(const state of list)await mergeState(state,merger,{campsitesDir:campsites,osmDir});});
+  const bytes=()=>states.map(state=>fs.readFileSync(path.join(campsites,state+'_merged.geojson'),'utf8')).join('\n');
+  const holders=id=>states.filter(state=>JSON.parse(fs.readFileSync(path.join(campsites,state+'_merged.geojson'),'utf8')).features.some(f=>f.properties.id===id));
+  return {states,merge,bytes,holders,assignAll:()=>run(campsites,log,DAY),log};
+}
+test('a refresh of one state keeps the records only a neighbour\'s source holds',async t=>{
+  const c=checkout(t);await c.merge(c.states);c.assignAll();const before=c.bytes();
+  assert.equal(c.states.length,50);assert.deepEqual(c.holders('ridb:248325'),['NY']);
+  c.assignAll();assert.equal(c.bytes(),before,'filing again changes nothing');
+  await c.merge(c.states);c.assignAll();assert.deepEqual(c.holders('ridb:248325'),['NY']);assert.equal(c.bytes(),before);
+});
+test('state files with a dropped record stop the step, name it and change nothing',async t=>{
+  const c=checkout(t);await c.merge(c.states);c.assignAll();
+  await c.merge(['NY']);const partial=c.bytes(),log=fs.readFileSync(c.log,'utf8');assert.deepEqual(c.holders('ridb:248325'),[]);
+  assert.throws(c.assignAll,/1 saved source records are in no state file, for example ridb:248325 \(PA source, in NY\)\. Run scripts\/merge_all_states\.js first\. Nothing written/);
+  assert.equal(c.bytes(),partial);assert.equal(fs.readFileSync(c.log,'utf8'),log);
+});
+test('a merged member counts as held, and a record outside the 50 states is not reported',()=>{
+  const source=[{state:'NY',features:[rec('osm:node:1',[-75,43]),rec('osm:node:2',[-75.5,45.4]),rec('osm:node:3',[-75.1,43])]}];
+  assert.deepEqual(unfiled(source,[{state:'NY',features:[rec('ridb:9',[-75,43],{source_ids:['ridb:9','osm:node:1']})]}],BOUNDS),[{id:'osm:node:3',source:'NY',state:'NY'}]);
 });
