@@ -76,7 +76,7 @@ def categories(tags):
     return [category for category in CATEGORIES if category in found]
 
 
-def refuse_query_redirect(region, url):
+def refuse_query_redirect(region, url, validate=validate_resolved_url):
     """The right file with a query string added: never followed, but tried again later on a fresh runner.
 
     On December 27, 2026 one such answer for Virginia ended the whole national refresh. What the query means is
@@ -86,7 +86,7 @@ def refuse_query_redirect(region, url):
     if not mark or '#' in url:
         return
     try:
-        validate_resolved_url(region, base)  # Exact text match: no userinfo, port, encoding or backslash passes.
+        validate(region, base)  # Exact text match: no userinfo, port, encoding or backslash passes.
     except ValueError:
         return  # A wrong address stays a permanent refusal.
     names = sorted({re.sub(r'[^A-Za-z0-9_.-]', '?', part.partition('=')[0])[:40] if '=' in part else '(unnamed)' for part in query.split('&')})[:8] if query else ['(empty)']
@@ -94,6 +94,8 @@ def refuse_query_redirect(region, url):
 
 
 class FixedRedirect(urllib.request.HTTPRedirectHandler):
+    validate = staticmethod(validate_resolved_url)  # The clearance builder replaces this to add DC.
+
     def __init__(self, region=None):
         super().__init__()
         self.region = region
@@ -103,11 +105,11 @@ class FixedRedirect(urllib.request.HTTPRedirectHandler):
         region = self.region or next((key for key, url in URLS.items() if req is not None and req.full_url == url), None)
         if region is None or req is None:
             raise ValueError('PBF redirect outside fixed same-state public extract')
-        validate_resolved_url(region, req.full_url)
+        self.validate(region, req.full_url)
         if '#' in target or not target.isascii() or not target.partition('?')[0].isprintable():
             raise ValueError('PBF redirect outside fixed same-state public extract: fragment or unprintable character')
-        refuse_query_redirect(region, target)
-        validate_resolved_url(region, target)
+        refuse_query_redirect(region, target, self.validate)
+        self.validate(region, target)
 
     def http_error_302(self, req, fp, code, msg, headers):
         """Judge the address exactly as the server sent it.

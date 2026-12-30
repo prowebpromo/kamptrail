@@ -35,7 +35,7 @@ import urllib.request
 from build_agency_states import ROOT, STATES, valid_point
 from build_clearances import KEYS as PILOT_KEYS, CONTEXT as PILOT_CONTEXT, LIFECYCLE, select_geometry
 from clearance_parse import assess, height_use, object_tag, STATUSES_CANDIDATE
-from import_services import timestamp, bounded_text, utc_now
+from import_services import FixedRedirect, StartupTransportFailure, timestamp, bounded_text, utc_now
 from services_regions import URLS, validate_resolved_url
 
 SCHEMA = 'kamptrail-clearances-3'
@@ -108,12 +108,19 @@ def validate_resolved(region, url):
     """Only the requested canonical extract, or its dated same-region variant."""
     if region != 'DC':
         return validate_resolved_url(region, url)
-    if url == DC_URL:
+    # DC is not in the 50-state registry. It takes the same two layouts as the states: Geofabrik moved each PBF
+    # into its own region directory in November 2026, and older receipts still use the flat one.
+    directory, filename = DC_URL.rsplit('/', 1)
+    slug = filename.removesuffix('-latest.osm.pbf')
+    match = re.fullmatch(re.escape(directory) + f'/(?:{slug}/)?{slug}-(latest|[0-9]{{6}})\\.osm\\.pbf', url)
+    if not match:
+        raise ValueError(f'PBF redirect outside fixed same-region public extract: {url.partition("?")[0][:200]}')
+    if match[1] == 'latest':
         return None
-    prefix = DC_URL.removesuffix('latest.osm.pbf')
-    if not url.startswith(prefix) or not re.fullmatch('[0-9]{6}\\.osm\\.pbf', url[len(prefix):]):
-        raise ValueError('PBF redirect outside fixed same-region public extract')
-    day = dt.datetime.strptime(url[len(prefix):len(prefix) + 6], '%y%m%d').date()
+    try:
+        day = dt.datetime.strptime(match[1], '%y%m%d').date()
+    except ValueError as exc:
+        raise ValueError('Invalid dated extract redirect') from exc
     if day > dt.datetime.now(dt.timezone.utc).date():
         raise ValueError('Future dated extract redirect')
     return day
@@ -214,17 +221,9 @@ def classify_element(kind, oid, version, edited_at, tags, geometry, boundaries, 
 
 # ---------------------------------------------------------------- download
 
-class _Redirects(urllib.request.HTTPRedirectHandler):
-    def __init__(self, region):
-        super().__init__()
-        self.region, self.count = region, 0
-
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        validate_resolved(self.region, newurl)
-        self.count += 1
-        if self.count > 3:
-            raise ValueError('Excessive PBF redirects')
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
+class _Redirects(FixedRedirect):
+    """The services importer's redirect rules: each address is judged as the server sent it. This one also knows DC."""
+    validate = staticmethod(validate_resolved)
 
 
 def _retry_wait(error, delay):
@@ -280,7 +279,8 @@ def download(region, destination, *, opener=None, sleep=time.sleep, now=utc_now,
                 if exc.code not in RETRY_CODES:
                     raise
                 last = exc
-            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            except (urllib.error.URLError, TimeoutError, OSError, StartupTransportFailure) as exc:
+                # StartupTransportFailure here is a query string added to the right file: never followed, asked again.
                 last = exc
             if attempt < len(delays):
                 wait = _retry_wait(last, delays[attempt])
@@ -1049,7 +1049,7 @@ def main(argv=None):
             p.error('--pbf needs --receipt and exactly one --state')
         for region in regions:
             status = build_state(region, directory=args.dir, stage=args.stage, scratch=args.scratch, pause=args.pause, pbf=args.pbf, receipt=args.receipt)
-            print(json.dumps({k: status.get(k) for k in ('state', 'status', 'candidates', 'excluded', 'bytes', 'failure') if status.get(k) is not None}))
+            print(json.dumps({k: status.get(k) for k in ('state', 'status', 'candidates', 'excluded', 'bytes', 'failure', 'detail') if status.get(k) is not None}))
     elif args.command == 'publish':
         index, updated, failed, written = publish(args.stage, args.dir, regions_from(args.expect) if args.expect else ())
         print(json.dumps({'updated_states': [s['state'] for s in updated], 'failed': [f['state'] for f in failed], 'totals': index['totals'],
