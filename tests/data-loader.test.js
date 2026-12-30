@@ -692,7 +692,8 @@ test('a history that a tab of 2.71.0 saved without its metadata still withdraws 
 test('visits that lose their network at any file, resets and offline readers in random order never show a withdrawn listing',async()=>{
  let seed=Number(process.env.KT_SEED)||3;const random=n=>{seed=(seed*48271)%2147483647;return seed%n;},pause=async n=>{for(let i=random(n);i>0;i--)await new Promise(r=>setImmediate(r));};
  let unusable=0;const failing=Number(process.env.KT_FAIL)||0; // One in this many writes fails. Then only the tab itself has to know.
- for(let round=0;round<(Number(process.env.KT_ROUNDS)||40);round++){
+ const rounds=Number(process.env.KT_ROUNDS)||40;
+ for(let round=0;round<rounds;round++){
   const v=visitors(conditions[round%conditions.length]),why='round '+round+', '+conditions[round%conditions.length].name;
   const pages=[0,1,2,3].map(i=>({withdrawn:i>0&&random(2)===1,...v.publish('History '+i+' '+round,i,{withdrawn:false})}));
   for(const [i,page] of pages.entries())if(page.withdrawn)Object.assign(page,v.publish('History '+i+' '+round,i,{withdrawn:true}));
@@ -715,12 +716,17 @@ test('visits that lose their network at any file, resets and offline readers in 
    })());
   }
   await Promise.all(people);await settled();const cold=await v.cold();
-  // Failed writes and several tabs without browser locks at the same moment are not covered (see the limits).
-  if(failing&&!conditions[round%conditions.length].locked){if(cold.history!=='ready')unusable++;}else assert.equal(cold.history,'ready',why);
-  if(!failing)assert.equal(cold.listing,newest.page.withdrawn?'historical':cold.listing,why);
+  // Without browser locks, tabs that save at the same moment can cross (see the limits in docs/RELEASE_2.71.1.md). The
+  // copies are then refused offline and nothing is shown, until the next visit with a network saves a whole set again.
+  if(cold.history!=='ready'){
+   assert.ok(!conditions[round%conditions.length].locked,why);unusable++;
+   assert.deepEqual([cold.listing,cold.shown,cold.names],['refused',0,'refused'],why);
+  }else if(!failing)assert.equal(cold.listing,newest.page.withdrawn?'historical':cold.listing,why);
   const end=await v.look(await v.start(pages[live].fetcher));assert.deepEqual(end,pages[live].withdrawn?RETIRED:ACTIVE,why);assert.deepEqual(await v.cold(),end,why);
  }
- if(failing)console.log('without locks and with failed writes, not usable offline until the next visit: '+unusable);
+ // Rare without failed writes: under 1 round in 100 without locks when tried. Many more is a fault, not the limit.
+ if(!failing)assert.ok(unusable<=rounds/8,unusable+' of '+rounds+' rounds were not usable offline');
+ else console.log('without locks and with failed writes, not usable offline until the next visit: '+unusable);
 });
 test('settleVerification waits for metadata that is still on its way',async()=>{
  const f=verificationFixture(),held=gate();
