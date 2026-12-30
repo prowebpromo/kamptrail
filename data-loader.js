@@ -833,6 +833,49 @@
       return `<div class="kt-member-notice" data-kt-member="${esc(n.source_record_id)}"><strong>${n.retrieved_at?t("A separate {0} record for this campground, imported {1}, says:", {"0":who,"1":esc(n.retrieved_at)}):t("A separate {0} record for this campground says:", {"0":who})}</strong> ${parts.join('; ')}. ${t("This is that record’s wording on the import date. It does not set the status shown for this listing and may be out of date. Confirm with the operator.")}${url?` <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t("Open that record’s page")}</a>`:''}</div>`;
     }).join('');
   }
+  // Operator directions belong to the retained listing only. Do not match nearby sites,
+  // aliases or merged members. No geometry, routing actions or suitability changes.
+  const nyArrivals = new Map([
+    ['osm:relation:8428259', {
+      name:'Lake George Battleground Campground',
+      url:'https://dec.ny.gov/places/lake-george-battleground-campground',
+      approach:'NYS DEC recommends I-87 Exit 21. Follow Route 9N north about 1 mile to the entrance on the right. Check your reservation for 2224 State Route 9.'
+    }],
+    ['osm:way:429545489', {
+      name:'Hearthstone Point Campground',
+      url:'https://dec.ny.gov/places/hearthstone-point-campground-and-day-use-area',
+      approach:'NYS DEC recommends I-87 Exit 22. Follow Route 9N north about 2 miles to the entrance on the right at 3298 Lake Shore Drive.'
+    }],
+    ['osm:way:1144361693', {
+      name:'Lake Placid / Whiteface Mtn. KOA Holiday',
+      url:'https://koa.com/campgrounds/lake-placid/',
+      approach:'From the south, KOA recommends I-87 Exit 30. From the north, use Exit 34. Check your reservation before choosing an entrance in Wilmington. Mountainside is at 5591 NY-86 and Riverside RV sites are at 5636 NY-86.',
+      maxSiteFt:45
+    }]
+  ]);
+  function arrivalNote(p) {
+    const a=nyArrivals.get(p.id);
+    if(!a || p.name!==a.name || p.state!=='NY')return '';
+    const F=window.KampTrailFilters;
+    const rig=F?.rigCriteria?.()||{};
+    const notes=[a.approach];
+    if(a.maxSiteFt)notes.push('KOA lists a 45 ft maximum for RV sites. This is a site limit, not a road clearance.');
+    if(rig.lengthFt>0){
+      const label=F.rigLengthText?.(rig.lengthFt)||rig.lengthFt+' ft';
+      notes.push((rig.source==='profile'?'My rig':'Filters')+' · campsite fit length: '+label+'.');
+      if(a.maxSiteFt && Math.round(rig.lengthFt*304.8)>a.maxSiteFt*304.8)
+        notes.push('Your requested length exceeds the published maximum. Contact KOA before booking.');
+      else notes.push('Check that length against the individual site and confirm space to turn at the entrance.');
+    }else notes.push('Check the length of the individual site and the entrance turn before booking.');
+    if(['trailer','fifth_wheel','pop_up'].includes(rig.type))
+      notes.push('Ask the operator where to unhitch and whether the full combination can enter.');
+    else if(['motorhome','camper_van','truck_camper'].includes(rig.type))
+      notes.push('If towing a vehicle, confirm where to disconnect it before entering the loop.');
+    return '<section class="kt-arrival" lang="en"><strong>Arrival directions</strong><p>'+
+      notes.map(esc).join(' ')+'</p><a href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">Operator directions</a>'+
+      '<div class="kt-fine">Checked Dec 29, 2026 online. Confirm current access and follow posted signs.</div></section>';
+  }
+
   function popup(site) {
     const p=site.properties,[lng,lat]=site.geometry.coordinates;
     const status=typeof p.open_status==='string'?p.open_status.trim().toLowerCase():'';
@@ -856,6 +899,7 @@
       ${p.record_override?.note?'<p class="kt-record-scope">'+esc(t(p.record_override.note))+'</p>':''}
       ${p.record_override?.state_applied?`<div class="kt-fine"><a href="${esc(safeUrl(p.record_override.source_url))}" target="_blank" rel="noopener noreferrer">${t('State correction source')}</a> · ${esc(p.record_override.checked_at)}</div>`:''}
       ${closure?`<div class="kt-closure-notice"><strong>${ownClosure?.current_record_supports_notice===false?t("Earlier agency notice:"):t("Agency reports:")} ${esc(closure)}.</strong> ${ownClosure?.current_record_supports_notice===false?t("Current status is unverified. Confirm reopening with the operator."):t("Confirm reopening with the operator.")}${ownClosure?.notice_date?t(" Notice dated {0}.", {"0":(esc(ownClosure.notice_date))}):''}${p.season?t(" Season reported: {0}.", {"0":(esc(p.season))}):''}</div>`:''}
+      ${closure || access || routing.kind==='location_under_review' ? '' : arrivalNote(p)}
       <div><strong>${t("Cost:")}</strong> ${esc(costText(p))}${p.fee_evidence?` <span class="kt-muted">(${esc(p.fee_evidence)})</span>`:''}</div>
       ${p.fee_text?`<div class="kt-fee-evidence"><span class="kt-muted">${esc(p.fee_source||t("Source"))}${p.fee_checked?t(", imported {0}", {"0":(esc(p.fee_checked))}):''}:</span> “${esc(p.fee_text.length>220?p.fee_text.slice(0,217)+'…':p.fee_text)}”</div>`:''}
       ${p.fee_status==='free'||p.fee_status==='conditional'?`<div class="kt-fine">${t("This is the camping fee only. Entrance fees, passes, permits, or reservation charges may still apply.")}</div>`:''}
@@ -1027,7 +1071,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.72.6',
+    version:'2.73.0',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
