@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-30T18:15:36.801Z",
-  "total_sites": 33458,
+  "total_sites": 33432,
   "states": [
     {
       "state": "AK",
@@ -20,11 +20,11 @@
     },
     {
       "state": "CA",
-      "count": 3801
+      "count": 3798
     },
     {
       "state": "CO",
-      "count": 1729
+      "count": 1726
     },
     {
       "state": "CT",
@@ -52,7 +52,7 @@
     },
     {
       "state": "ID",
-      "count": 1523
+      "count": 1522
     },
     {
       "state": "IL",
@@ -104,7 +104,7 @@
     },
     {
       "state": "MT",
-      "count": 844
+      "count": 842
     },
     {
       "state": "NC",
@@ -128,11 +128,11 @@
     },
     {
       "state": "NM",
-      "count": 778
+      "count": 777
     },
     {
       "state": "NV",
-      "count": 259
+      "count": 258
     },
     {
       "state": "NY",
@@ -148,7 +148,7 @@
     },
     {
       "state": "OR",
-      "count": 2667
+      "count": 2658
     },
     {
       "state": "PA",
@@ -176,7 +176,7 @@
     },
     {
       "state": "UT",
-      "count": 1541
+      "count": 1537
     },
     {
       "state": "VA",
@@ -200,12 +200,12 @@
     },
     {
       "state": "WY",
-      "count": 803
+      "count": 801
     }
   ],
   "source": "saved-merged-snapshots",
   "version": "3.0",
-  "history_sha256": "13df81d42a1363284a03fe01cb04db1f6121e659ec41dc80e1cfbc4f78640367",
+  "history_sha256": "3dc39def4419de4ec2d7caf411621848f0917f51371e5a116be1e5eda62a64a5",
   "source_sha256": {
     "data/campsites/AK_merged.geojson": "2d471f85470560a1b60a34b8551e520dcdd37d48f95a01a6719d29bc943fd49e",
     "data/campsites/agency/AK.geojson": "f5e364a887fac61b6ae7952a1c04a4d3cfc068b7968ffe8e1151a19c7d5f28d0",

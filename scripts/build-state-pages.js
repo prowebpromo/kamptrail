@@ -162,7 +162,7 @@ const detailsOf = s => [amenityText(s.m), ...s.facts.notes].filter(Boolean);
 function areaRows(rows) {
   const out = [], byKey = new Map();
   for (const s of rows) {
-    const key = JSON.stringify([s.name.toLowerCase(), s.m.t, Boolean(s.m.h), s.facts.manager?.name || '', detailsOf(s)]);
+    const key = JSON.stringify([s.name.toLowerCase(), s.m.t, Boolean(s.m.h), Boolean(s.m.b), s.facts.manager?.name || '', detailsOf(s)]);
     const group = (byKey.get(key) || []).find(g => haversineMiles(g[0].lat, g[0].lng, s.lat, s.lng) <= SAME_AREA_MILES);
     if (group) { group.push(s); continue; }
     const row = [s];
@@ -184,7 +184,7 @@ function table(rows, caption) {
   const body = groups.map(group => {
     const s = group[0], more = group.slice(1);
     const label = esc(s.name) + (more.length ? `<br><small>${fmt(group.length)} listings here. Also map ${more.map((o, i) => mapLink(o, 'pin ' + (i + 2))).join(' · ')}</small>` : names.get(s.name.toLowerCase()) > 1 ? `<br><small>At ${s.lat.toFixed(5)}, ${s.lng.toFixed(5)}</small>` : '');
-    return `<tr><th scope="row">${label}${s.m.h ? '<br><small>Scout or group camp. Public access not confirmed.</small>' : nameCaution(s.name)}</th><td>${esc(TYPE[s.m.t] || 'Other')}</td><td>${esc(nearText(s))}</td><td>${esc(s.facts.manager?.name || 'Not stated')}</td><td>${detailsOf(s).map(esc).join('<br>') || 'None listed'}</td><td>${esc(elevationRange(group))}</td><td>${mapLink(s, 'Open on map')}</td></tr>`;
+    return `<tr><th scope="row">${label}${s.m.h ? '<br><small>Scout or group camp. Public access not confirmed.</small>' : s.m.b ? '<br><small>Scenic road. The pin marks the road, not a campsite.</small>' : nameCaution(s.name)}</th><td>${esc(TYPE[s.m.t] || 'Other')}</td><td>${esc(nearText(s))}</td><td>${esc(s.facts.manager?.name || 'Not stated')}</td><td>${detailsOf(s).map(esc).join('<br>') || 'None listed'}</td><td>${esc(elevationRange(group))}</td><td>${mapLink(s, 'Open on map')}</td></tr>`;
   }).join('\n');
   return `<div class="kt-table-wrap"><table class="kt-listings"><caption>${esc(caption)}</caption>
 <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Nearest city of 5,000+</th><th scope="col">Managed by</th><th scope="col">Details in the source record</th><th scope="col">Elevation</th><th scope="col">Map</th></tr></thead>

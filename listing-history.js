@@ -77,7 +77,7 @@
     return data;
   }
   function serializeHistory(data) { return JSON.stringify(validateHistory(data)) + '\n'; }
-  const api = {version:'2.73.2', validateHistory, historyMap, reservedIds, filterActiveFeature, historicalFeature, validateReplacements, serializeHistory};
+  const api = {version:'2.73.3', validateHistory, historyMap, reservedIds, filterActiveFeature, historicalFeature, validateReplacements, serializeHistory};
   global.KampTrailListingHistory = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

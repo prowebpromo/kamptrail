@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.73.2', messages:{
+  global.KampTrailI18nFr = {version:'2.73.3', messages:{
   "Statewide overnight rules not reviewed. Check posted signs and the operator’s guidance.": "Règles de stationnement de nuit de l’État non vérifiées. Consultez les panneaux et le gestionnaire.",
   "Facility page checked {date}: overnight parking {parking}; sleeping in a vehicle {sleeping}; camping {camping}.": "Page du site vérifiée le {date}. Stationnement de nuit : {parking}, dormir dans un véhicule : {sleeping}, camping : {camping}.",
   "Loading facility details\u2026": "Chargement des détails du site…",
@@ -30,6 +30,8 @@
   "Another dump station about {feet} ft away was marked permanently closed. Boondock or Bust review, {date}.": "Une autre station de vidange à environ {feet} pieds a été signalée comme définitivement fermée. Vérification de Boondock or Bust, {date}.",
   "Another dump station about {feet} ft away was marked not available. Boondock or Bust review, {date}.": "Une autre station de vidange à environ {feet} pieds a été signalée comme non disponible. Vérification de Boondock or Bust, {date}.",
   "Scout or group camp. Public access not confirmed.": "Camp scout ou de groupe. Accès public non confirmé.",
+  "Scenic road. The pin marks the road, not a campsite.": "Route panoramique. Le repère indique la route, pas un camping.",
+  "BLM says you can camp in places along this road. Ask the BLM field office where, and what it costs.": "Selon le BLM, il est possible de camper à certains endroits le long de cette route. Demandez au bureau local du BLM où et à quel prix.",
   "This comes from the camp’s name, operator or tags in OpenStreetMap. Ask the operator before you plan a stay.": "Cette mention vient du nom, de l’exploitant ou des attributs du camp dans OpenStreetMap. Contactez l’exploitant avant de prévoir un séjour.",
   "Scout and group camps now carry an access warning": "Les camps scouts et de groupes portent maintenant un avertissement d’accès",
   "Camps that belong to Scout groups, churches, YMCAs, 4-H clubs and retreat centers now say that public access is not confirmed. They stay on the map, because some take the public. The note comes from the camp’s own name, operator or tags in OpenStreetMap. Camps marked private were already left out.": "Les camps des groupes scouts, des églises, des YMCA, des clubs 4-H et des centres de retraite indiquent maintenant que l’accès public n’est pas confirmé. Ils restent sur la carte, car certains accueillent le public. La mention vient du nom, de l’exploitant ou des attributs du camp dans OpenStreetMap. Les camps marqués comme privés n’étaient déjà pas affichés.",
