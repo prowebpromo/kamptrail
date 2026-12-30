@@ -323,5 +323,5 @@
       catch (error) {if (generation === state.generation) {feedback.textContent = error.message; send.disabled = false;}}
     };
   }
-  window.KampTrailPermissions = {version: '2.73.1', open, mine, answerSection};
+  window.KampTrailPermissions = {version: '2.73.2', open, mine, answerSection};
 })();
