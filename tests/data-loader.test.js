@@ -1181,3 +1181,21 @@ test('fixed BLM access cases: each wording gets its kind, its attributed text an
   assert.deepEqual(DQ.routingAction({access_kinds:['river']},38.5,-107).kind,'map_point');
   assert.deepEqual(DQ.routingAction({access_kinds:['four_wheel_drive']},38.5,-107).kind,'directions_four_wheel_drive');
 });
+
+test('Adirondack arrival notes use exact identities and current fit criteria without editing records',()=>{
+  let rig={};
+  const {api}=harness(async()=>response({}),{KampTrailFilters:{rigCriteria:()=>rig}});
+  const show=(id,name,extra={})=>api.popupHTML(feature({id,name,state:'NY',type:'established',fee_status:'unknown',...extra}));
+  const ko=['osm:way:1144361693','Lake Placid / Whiteface Mtn. KOA Holiday'];
+  assert.match(show('osm:relation:8428259','Lake George Battleground Campground'),/Exit 21/);
+  assert.match(show('osm:way:429545489','Hearthstone Point Campground'),/Exit 22/);
+  assert.match(show(...ko),/Exit 30.*Exit 34.*5591.*5636.*45 ft/);
+  assert.doesNotMatch(show(...ko),/exceeds|My rig ·/);
+  rig={type:'trailer',lengthFt:46,source:'profile'};
+  assert.match(show(...ko),/My rig · campsite fit length: 46 ft.*exceeds.*unhitch/);
+  rig={type:'motorhome',lengthFt:45,source:'filters'};
+  assert.match(show(...ko),/Filters · campsite fit length: 45 ft.*disconnect/);
+  assert.doesNotMatch(show(...ko),/exceeds/);
+  for(const extra of [{state:'VT'},{id:'osm:way:33',legacy_ids:[ko[0]]},{name:'Other'},{open_status:'closed'}])
+    assert.doesNotMatch(show(...ko,extra),/kt-arrival/);
+});
