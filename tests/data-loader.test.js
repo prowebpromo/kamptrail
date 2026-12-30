@@ -1237,3 +1237,12 @@ test('open KOA arrival note follows filter changes, clearing filters and rig edi
   handlers['kamptrail:rigprofilechanged']();
   assert.doesNotMatch(note.textContent,/exceeds|My rig|Filters/);
 });
+
+test('booking links require the facility record itself and window rules require exact matches',()=>{
+ const {api}=harness(async()=>response({}));
+ const show=(extra={})=>api.popupHTML(feature({id:'ridb:232487',source_url:'https://www.recreation.gov/camping/campgrounds/232487',name:'ELKMONT CAMPGROUND',state:'TN',type:'established',fee_status:'unknown',...extra}));
+ assert.match(show(),/six months ahead[\s\S]*#booking-232487/);
+ assert.match(show({state:'AZ'}),/#booking-custom/);
+ assert.doesNotMatch(show({name:'Elkmont Group Camp'}),/six months ahead/);
+ for(const extra of [{id:'osm:way:1',legacy_ids:['ridb:232487']},{source_url:'https://www.recreation.gov/camping/campgrounds/232436'},{open_status:'closed'}])assert.doesNotMatch(show(extra),/kt-booking/);
+});
