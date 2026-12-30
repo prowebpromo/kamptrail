@@ -169,14 +169,20 @@ test('the water page lists no stock tank, undrinkable or private point, and reti
 });
 // Mr Price decided on December 29, 2026 to keep the dump lists with no review yet in search.
 test('a bay number is not a name, and a dump list with no review stays indexed and shows no review section',()=>{
-  const none=[];
   for(const r of services.rows.filter(r=>r.kind==='dump')){
     const html=services.files.get(`rv-dump-stations/${r.slug}.html`);
     assert.ok(html.includes('<meta name="robots" content="max-image-preview:large"/>'),r.slug);
-    if(!/<details><summary>Review details/.test(html)){none.push(r.slug);assert.doesNotMatch(html,/id="reviews"/,r.slug);}
+    if(!/<details><summary>Review details/.test(html)){assert.doesNotMatch(html,/id="reviews"/,r.slug);}
     for(const m of html.matchAll(/<th scope="row">([^<]*)/g))assert.ok(m[1].trim().length>=3,r.slug+': '+m[1]);
   }
-  assert.ok(none.includes('texas'));
+  // Review coverage changes on refresh. Exercise the empty case even when all states have reviews.
+  const source=require('../data/services/dump-reviews.json');
+  const empty=svc.build({freeSlugs,reviews:{...source,count:0,records:{},beside:{}}});
+  for(const r of services.rows.filter(r=>r.kind==='dump')){
+    const html=empty.files.get(`rv-dump-stations/${r.slug}.html`);
+    assert.ok(html.includes('<meta name="robots" content="max-image-preview:large"/>'),r.slug);
+    assert.doesNotMatch(html,/id="reviews"|href="#reviews"|<summary>Review details|Latest dump station review:/,r.slug);
+  }
 });
 test('the ten likely Maryland wetlands carry a caution on the map, in every language',()=>{
   const {WETLANDS,describeSource}=require('../services.js'),dir='data/services/snapshots/'+JSON.parse(fs.readFileSync('data/services/index.json','utf8')).snapshot_id;
