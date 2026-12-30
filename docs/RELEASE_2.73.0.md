@@ -10,4 +10,10 @@ Operator pages reviewed online December 29, 2026. No road test.
 
 No exact record in the current NY snapshot for Lake George Camping Village. Do not attach its length-dependent exits to another campground. Refresh directions against operator pages before the next camping season and remove disputed notes pending confirmation.
 
-Acceptance pending deployment. Verify release SHA, desktop and mobile popup links, profile and filter behavior at 45 and 46 feet, an unrelated site, saved stops and shared links.
+## Live acceptance, December 29, 2026
+
+PR #321 head ceb5490f394e0a67bf91a866215db7ea6861e38c passed CI after a browser rerun. Hostinger run 52657531035 passed all four browser groups and regression. Live release.json matched 2ca41d563d3bdebf559945373e4e44caf0ee06b0, kt-v153, shell 757b45ee0bf1.
+
+Chrome Incognito at 1920 × 897 and 390 × 844 opened all three shared links with the correct operator links. Adirondack Park had no directions panel. The returning 2.72.6 session retained one saved KOA stop, 58 ft travel length and 46 ft site length. GA4 Realtime showed kt_marker_viewed in KampTrail Beta Funnel. This event measures marker views, not directions clicks.
+
+Partial pass. Opening KOA at 46 ft warned and opening at 45 ft did not. An already-open popup kept the previous fit text after a filter change until reopened. Reproduce by entering 45 ft with undocumented lengths included, opening KOA, then clearing the length with a saved 46 ft rig. Verify the warning returns without closing the popup. The operator note does not populate the structured length filter.

@@ -1214,3 +1214,26 @@ test('Adirondack arrival notes use exact identities and current fit criteria wit
   for(const extra of [{state:'VT'},{id:'osm:way:33',legacy_ids:[ko[0]]},{name:'Other'},{open_status:'closed'}])
     assert.doesNotMatch(show(...ko,extra),/kt-arrival/);
 });
+
+test('open KOA arrival note follows filter changes, clearing filters and rig edits',()=>{
+  const handlers={},note={closest:()=>({dataset:{ktPlaceId:'osm:way:1144361693'}})};
+  let rig={source:'profile',lengthFt:46};
+  const {context}=harness(async()=>response({}),{
+    KampTrailFilters:{rigCriteria:()=>rig},
+    addEventListener:(key,fn)=>{handlers[key]=fn;}
+  });
+  context.document.querySelectorAll=selector=>selector==='.kt-site-popup[data-kt-place-id] .kt-arrival > p'?[note]:[];
+  const change=()=>handlers['kamptrail:filterschanged']();
+  change();
+  assert.match(note.textContent,/My rig .*46 ft.*exceeds/);
+  rig={source:'filters',lengthFt:45};
+  change();
+  assert.match(note.textContent,/Filters .*45 ft/);
+  assert.doesNotMatch(note.textContent,/exceeds/);
+  rig={source:'profile',lengthFt:46};
+  change();
+  assert.match(note.textContent,/My rig .*46 ft.*exceeds/);
+  rig={};
+  handlers['kamptrail:rigprofilechanged']();
+  assert.doesNotMatch(note.textContent,/exceeds|My rig|Filters/);
+});
