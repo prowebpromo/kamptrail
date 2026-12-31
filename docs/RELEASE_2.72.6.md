@@ -26,3 +26,9 @@ On December 29, 2026 reviews for Kansas, Oklahoma, Pennsylvania and Texas were e
 - `release.json` shows the merge commit.
 - After the next refresh, `dump-reviews.json` has a feed revision of 179 or higher, and the Kansas, Oklahoma, Pennsylvania and Texas dump station pages show reviewed stations.
 - The Le Sueur County entry reads campground users only.
+
+## Live check
+
+December 30, 2026, after the refresh in PR #330: Kansas showed 13 reviewed stations, Oklahoma 12, Pennsylvania 34 and Texas 26. The Le Sueur County entry read campground users only.
+
+December 31, 2026, after PR #339: the live `dump-reviews.json` held 875 reviews at feed revision 209. The Kansas page showed 33 of 68 stations reviewed and Texas 27 of 173.

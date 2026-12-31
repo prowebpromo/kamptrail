@@ -29,3 +29,7 @@ The count fix shipped in 2.69.0. Checked on the live site on December 30, 2026: 
 - Two reviewed roads name campgrounds not found in the catalogue by name: Graves Springs (South Bighorn/Red Wall) and Deadwood (Big Sheep Creek, which stays).
 - Koosharem Reservoir stays. BLM says its facilities are day use only and lists camping as an activity. That does not settle it.
 - Wilderness, river and trail areas in the same layer also have a pin that is not a campsite. They are not changed.
+
+## Live check, December 31, 2026
+
+The live site served a177a009, version 2.74.2 and cache kt-v158. Checked in desktop Chrome, in page frames 390 and 1280 pixels wide. No physical phone was used. Big Sheep Creek (blm-area:624) showed the scenic road notice. The removed byway blm-area:16739 opened the historical notice and no campsite popup. The other 4 kept roads and 25 removed listings were not opened live.

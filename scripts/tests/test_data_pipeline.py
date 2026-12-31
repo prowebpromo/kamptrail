@@ -7,6 +7,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from data_integrity import save_geojson, valid_coordinates
+import fetch_recreation_gov_data
 from fetch_recreation_gov_data import RIDBFetcher, previous_published_facilities
 from fetch_osm_data import osm_to_geojson
 from fetch_osm_poi import osm_element_to_geojson
@@ -110,6 +111,26 @@ class PipelineTests(unittest.TestCase):
         with patch('fetch_recreation_gov_data.requests.get', side_effect=[page([1, 2], 3), page([3], 3)]) as get, patch('fetch_recreation_gov_data.time.sleep'):
             self.assertEqual([r['FacilityID'] for r in fetcher.fetch_facilities_by_state('NY', 2)], [1, 2, 3])
             self.assertEqual([call.kwargs['params']['sort'] for call in get.call_args_list], ['ID', 'ID'])
+
+    def test_a_reported_zero_is_accepted_only_where_no_file_was_ever_saved(self):
+        def run(answer, saved=()):
+            response = Mock()
+            response.json.return_value = answer
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                for name in ('DE_merged.geojson', *saved):
+                    (root / name).write_text('{"type": "FeatureCollection", "features": []}')
+                argv = ['fetch', '--api-key', 'not-a-key', '--state', 'DE', '--output-dir', tmp]
+                with patch('fetch_recreation_gov_data.requests.get', return_value=response), patch.object(sys, 'argv', argv):
+                    fetch_recreation_gov_data.main()
+                self.assertFalse((root / 'DE.geojson').exists())
+        zero = {'METADATA': {'RESULTS': {'TOTAL_COUNT': 0}}, 'RECDATA': []}
+        run(zero)
+        for saved in ('DE.geojson', 'DE(1).geojson'):
+            with self.assertRaisesRegex(RuntimeError, 'Empty RIDB list'):
+                run(zero, [saved])
+        with self.assertRaisesRegex(RuntimeError, 'Empty RIDB list'):
+            run({'RECDATA': []})  # An empty list with no total is not an answer.
 
     def test_omitted_published_facility_requires_exact_current_camping_and_own_location(self):
         fetcher = RIDBFetcher('not-a-key')

@@ -7,11 +7,29 @@ on:
       - 'overnight-parking.js'
       - 'data/overnight/stops.json'
       - 'scripts/acceptance/verify-overnight-guides.js'
+      - 'scripts/bob-fetch.js'
       - '.github/workflows/check-overnight-guides.yml'
 permissions:
   contents: read
 jobs:
   live-guides:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      refused: ${{ steps.check.outputs.refused }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - id: check
+        run: |
+          if node scripts/acceptance/verify-overnight-guides.js; then exit 0; else status=$?; fi
+          # 75 means the host refused this runner after every retry. Any other failure stops here.
+          [[ "$status" -eq 75 ]] || exit "$status"
+          echo 'refused=true' >> "$GITHUB_OUTPUT"
+          echo '::warning title=Guide check refused::boondockorbust.com refused this runner. Checking once more on a new runner.'
+  # GitHub gives this job another machine. If the host refuses that one too, the check fails.
+  live-guides-new-runner:
+    needs: live-guides
+    if: ${{ needs.live-guides.outputs.refused == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

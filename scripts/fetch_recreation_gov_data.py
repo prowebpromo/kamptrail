@@ -44,12 +44,14 @@ class RIDBFetcher:
         self.api_key = api_key
         self.headers = {'apikey': api_key}
         self.rate_limit_delay = 1.2  # 50 requests/min = 1.2s between requests
+        self.confirmed_empty = False
 
     def fetch_facilities_by_state(self, state_code: str, limit: int = 50) -> List[Dict]:
         """Fetch camping facilities for a given state."""
         facilities = []
         seen = set()
         expected = None
+        self.confirmed_empty = False
         offset = 0
 
         print(f"Fetching facilities for {state_code}...")
@@ -98,6 +100,8 @@ class RIDBFetcher:
                 # Do not publish a partial state when a later page fails.
                 raise RuntimeError(f"Incomplete RIDB fetch for {state_code}") from e
 
+        # True only when Recreation.gov itself reports a total of zero. A list with no total stays unexplained.
+        self.confirmed_empty = expected == 0 and not facilities
         return facilities
 
     def fetch_exact_facility(self, facility_id):
@@ -270,6 +274,12 @@ def main():
         facilities = fetcher.fetch_facilities_by_state(state_code, limit=args.limit)
 
         if not facilities:
+            # Delaware and Rhode Island have no Recreation.gov campgrounds and never had a saved file. Zero is their
+            # correct answer. Where a file is saved, zero is still a fault and the saved records stay.
+            saved = [output_dir / f'{state_code}{suffix}.geojson' for suffix in ('', '(1)')]
+            if fetcher.confirmed_empty and not any(path.exists() for path in saved):
+                print(f'  Recreation.gov reports no camping facilities in {state_code}, and none were saved before')
+                continue
             raise RuntimeError(f'Empty RIDB list for {state_code}; saved source retained')
 
         # Convert to GeoJSON

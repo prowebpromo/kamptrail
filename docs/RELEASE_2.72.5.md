@@ -18,3 +18,9 @@ The ids are in `WETLANDS` in `services.js`. The source record is wrong in OpenSt
 - `release.json` shows the merge commit.
 - `/rv-water-fill/maryland.html` reaches the note at `/rv-water-fill/#maryland`.
 - The page counts two states and names none of the ten points.
+
+## Live check
+
+December 29, 2026: `release.json` showed b62cccbc. The water page listed two states and the old Maryland address reached the note. Phone width was checked on a local build with the same shell digest (e070bc62eb68), not on the live site.
+
+Read again December 31, 2026: the page counts two states (Minnesota and Tennessee), explains why Maryland has no list and names none of the ten points.

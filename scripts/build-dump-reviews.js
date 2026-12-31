@@ -16,10 +16,11 @@
 //   osm_id        the finder record carries the OSM element's own type and id
 //   source_point  both records come from OpenStreetMap, the element is a node, the points are equal to six decimals,
 //                and nothing else in the finder's dump records or KampTrail's served stations sits on that point
-// Everything else is left out and counted. A failed fetch, a bad feed or a sharp drop raises before anything is written.
+// Everything else is left out and counted. A refused fetch is tried again. A failed fetch, a bad feed or a sharp drop raises before anything is written.
 const fs = require('node:fs');
 const path = require('node:path');
 const Services = require('../services.js');
+const {withRetries} = require('./bob-fetch.js');
 const root = path.resolve(__dirname, '..');
 const FEED = 'https://boondockorbust.com/wp-json/bobwf/v2/locations';
 const FINDER = 'https://boondockorbust.com/rv-water-dump-station-finder/';
@@ -110,8 +111,9 @@ function wrap(feed, records, retrieved, beside = {}) {
 }
 const encode = data => { const {records, ...head} = data; return JSON.stringify(head).slice(0, -1) + ',"records":{\n' + Object.entries(records).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}}\n'; };
 
-async function fetchFeed() {
-  const r = await fetch(FEED, {redirect: 'error', headers: {accept: 'application/json', 'user-agent': 'KampTrail-data-refresh (+https://kamptrail.com/)'}, signal: AbortSignal.timeout(90000)});
+async function fetchFeed(options) {
+  // A new time limit for each try.
+  const r = await withRetries(() => fetch(FEED, {redirect: 'error', headers: {accept: 'application/json', 'user-agent': 'KampTrail-data-refresh (+https://kamptrail.com/)'}, signal: AbortSignal.timeout(90000)}), options);
   invariant(r.ok && /json/.test(r.headers.get('content-type') || ''), `Finder feed unavailable: HTTP ${r.status}`);
   const text = await r.text(); invariant(Buffer.byteLength(text) <= MAX_FEED, 'Finder feed over its size limit');
   return JSON.parse(text);
@@ -129,5 +131,5 @@ async function main(argv) {
   fs.writeFileSync(file + '.tmp', raw); fs.renameSync(file + '.tmp', file);
   console.log(`dump reviews: ${next.count} stations, ${Buffer.byteLength(raw)} bytes`);
 }
-module.exports = {build, wrap, encode, osmIdentity, isReviewed, meters, EDITORIAL};
+module.exports = {fetchFeed, build, wrap, encode, osmIdentity, isReviewed, meters, EDITORIAL};
 if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
