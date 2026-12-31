@@ -788,6 +788,22 @@ class DownloadTests(unittest.TestCase):
             self.run_download([self.http(503)] * 3)
         self.assertIn('3 attempts', str(caught.exception))
 
+    def test_the_error_counts_only_the_attempts_that_were_made(self):
+        for budget, waits, said in ((10, 0, 'failed after 1 attempt, no time left for another: '), (60, 1, 'failed after 2 attempts, no time left for another: '),
+                                    (1000, 2, 'failed after 3 attempts: ')):
+            clock, asked, sleeps = [0.0], [], []
+            def opener(request, timeout):
+                asked.append(request)
+                raise self.http(503)
+            def sleep(seconds):
+                sleeps.append(seconds)
+                clock[0] += seconds
+            with self.subTest(budget=budget), tempfile.TemporaryDirectory() as tmp, patch.object(national.time, 'monotonic', lambda: clock[0]):
+                with self.assertRaises(ValueError) as caught:
+                    national.download('DC', Path(tmp) / 'x.osm.pbf', opener=opener, sleep=sleep, seconds=budget)
+                self.assertEqual((len(asked), len(sleeps)), (waits + 1, waits))
+                self.assertIn(said, str(caught.exception))
+
     def test_client_errors_are_not_retried(self):
         with self.assertRaises(urllib.error.HTTPError):
             self.run_download([self.http(404), self.Response(b'abc', national.DC_URL)])
