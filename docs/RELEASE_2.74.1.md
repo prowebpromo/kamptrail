@@ -1,6 +1,6 @@
 # 2.74.1 • BLM scenic roads and day-use areas
 
-Issues #297 and #299. Cache kt-v157. Decision under delegated authority, December 30, 2026: "Keep 5 roads, remove 20", with the six day-use or no-camping areas removed as well.
+Issues #297 and #299. Cache kt-v157. Owner decision, December 30, 2026: "Keep 5 roads, remove 20", with the six day-use or no-camping areas removed as well.
 
 ## The problem
 BLM's camping layer holds more than places to camp. The site published all of it as campsites.
@@ -17,8 +17,8 @@ Each decision, with BLM's wording and the page it came from, is in `docs/audit/2
 ## The rule
 `notCampingArea` in `data-quality.js`. It reads BLM recreation area records only.
 - A stay limit that is only "Day use" or "Day use only" removes the area.
-- A name with "Back Country Byway" is removed, unless its id and name are on the reviewed list. A new or renamed byway stays out until someone reviews it, so a weekly refresh cannot bring one back.
-- South Fork Walla Walla River ACEC is named exactly. Its stay limit is blank and its description prohibits camping.
+- A name with "Back Country Byway" is removed, unless its id is on the reviewed list. A new byway stays out until someone reviews it, so a weekly refresh cannot bring one back. Until 2.74.3 the list matched id and name together, see `RELEASE_2.74.3.md`.
+- South Fork Walla Walla River ACEC is listed by id. Its stay limit is blank and its description prohibits camping.
 - "Scenic Drive RV Park" and "Zion Scenic Byway Dispersed Camping" are OpenStreetMap campsites. Tests cover both.
 
 ## State counts (#299)
