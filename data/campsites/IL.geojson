@@ -36,7 +36,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233433",
         "source_retrieved_at": "2026-12-27T11:06:57Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-12-22"
+        "LastUpdatedDate": "2026-12-22",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -74,7 +75,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233463",
         "source_retrieved_at": "2026-12-27T11:06:57Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-12-22"
+        "LastUpdatedDate": "2026-12-22",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -112,7 +114,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233465",
         "source_retrieved_at": "2026-12-27T11:06:57Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-05-15"
+        "LastUpdatedDate": "2026-05-15",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -226,7 +229,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233483",
         "source_retrieved_at": "2026-12-27T11:06:57Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-12-22"
+        "LastUpdatedDate": "2026-12-22",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -302,7 +306,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233496",
         "source_retrieved_at": "2026-12-27T11:06:57Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-05-15"
+        "LastUpdatedDate": "2026-05-15",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -378,7 +383,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233539",
         "source_retrieved_at": "2026-12-27T11:06:57Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-05-15"
+        "LastUpdatedDate": "2026-05-15",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -416,7 +422,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233541",
         "source_retrieved_at": "2026-12-27T11:06:57Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-05-15"
+        "LastUpdatedDate": "2026-05-15",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -454,7 +461,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233567",
         "source_retrieved_at": "2026-12-27T11:06:57Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-05-15"
+        "LastUpdatedDate": "2026-05-15",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -492,7 +500,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233651",
         "source_retrieved_at": "2026-12-27T11:06:57Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-08-03"
+        "LastUpdatedDate": "2026-08-03",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -530,7 +539,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233753",
         "source_retrieved_at": "2026-12-27T11:06:57Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-09-17"
+        "LastUpdatedDate": "2026-09-17",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -568,7 +578,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233780",
         "source_retrieved_at": "2026-12-27T11:06:57Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-12-08"
+        "LastUpdatedDate": "2026-12-08",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -720,7 +731,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233786",
         "source_retrieved_at": "2026-12-27T11:06:57Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-12-08"
+        "LastUpdatedDate": "2026-12-08",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -1063,6 +1075,397 @@
         "source_retrieved_at": "2026-12-27T11:06:57Z",
         "FacilityTypeDescription": "Facility",
         "LastUpdatedDate": "2026-12-16"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.403333,
+          42.285833
+        ]
+      },
+      "properties": {
+        "id": "ridb:233427",
+        "schema_version": 3,
+        "name": "BLANDING LANDING",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IL",
+        "source": "recreation.gov",
+        "facility_id": "233427",
+        "description": "<h2>Overview</h2>\nBlanding Landing is situated in a lush river valley on the east bank of the great Mississippi, just 13 miles from Galena, Illinois. \n  \nRich deposits of minerals line the landscape. In the early 19th century, miners from around the globe flocked to the area in search of wealth from minerals. This was the nation's first mineral rush, predating California's legendary Gold Rush.<h2>Recreation</h2>\nThe Mississippi River draws crowds of anglers each year. The most popular species is the channel catfish. Bluegill, walleye, crappie and northern pike also live in these waters. Other activities include boating, picnicking and hunting.<h2>Facilities</h2>\nAll campsites are on grass and most have electric hookups. A playground and showers are also available. Hardwood trees allow for natural shade in the area.<h2>Natural Features</h2>\nThe campround is off the beaten path offering a quiet camping getaway.  Nestled along the backwaters of the Mississippi River, this area is a well known birders paradise plus access to miles of great fishing.\n  \nThousands of years ago, Ice Age Glaciers divided and detoured around the northwest corner of Illinois. In their wake, clusters of rugged hills remain. Today, the winding country roads are perfect for leisurely drives.\n<h2>Nearby Attractions</h2>\nThe town of Galena is 13 miles north, and attracts tourists for its quaint atmosphere, unique shops and historic buildings. Eighty-five percent of the buildings in the town are listed in the National Register of Historic Places.\n<h2>Contact Info</h2>\nFor facility specific information, please call (563) 582-0881.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233427",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.9425,
+          38.035278
+        ]
+      },
+      "properties": {
+        "id": "ridb:233475",
+        "schema_version": 3,
+        "name": "DALE MILLER YOUTH",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IL",
+        "source": "recreation.gov",
+        "facility_id": "233475",
+        "description": "<h2>Overview</h2>\n<p>Dale Miller Youth is located on the south-eastern shore of Rend Lake\u2014 the perfect place to enjoy a wide variety of activities, events, and nature at its best. Rend Lake is made up of 20,633 acres of water and 19,523 acres of land. Whether you're looking for high adventure, a peaceful retreat, or something in between, you'll find it here in the heart of Southern Illinois.</p><h2>Recreation</h2>\n<p>Within the area, visitors can access the Rend Lake Bike Trail\u2014over 20 miles of paved pathways that guide riders through scenic woodlands and across views of Rend Lake and the Big Muddy River. The area offers abundant opportunities for boating, hiking, fishing, hunting, swimming, and general outdoor exploration. Additional recreation features around Rend Lake include an archery complex with a 3D trail and elevated shooting platform, a dog park with a swimming feature, and two public swimming beaches (including the pet-friendly North Marcum Beach).</p><h2>Facilities</h2>\n<p>Dale Miller Youth Campground has five cabins with open floorplans to accomodate air mattresses or other sleeping equipment. There are also nine (9) RV campsites and several tent sites available, bringing the total capacity to 200 guests. A large enclosed picnic shelter with electricity, tables, a fireplace and grill is provided, along with a private beach, playground, baseball field, basketball court, and tennis court.</p>\n<h2>Natural Features</h2>\n<p>The fields, forests, and waters of Rend Lake provide a natural haven for wildlife and an outdoor wonderland for you. Woodland areas are made up of hickory, oak, and beautiful maples providing habitat to white-tail deer, turkeys, racoons, and many more native species. The shorelines are an excellent viewing area for waterfowl, shorebirds, and bank fishing the known crappie population.</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233475",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-12-30",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.39,
+          41.569722
+        ]
+      },
+      "properties": {
+        "id": "ridb:233498",
+        "schema_version": 3,
+        "name": "FISHERMANS CORNER",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IL",
+        "source": "recreation.gov",
+        "facility_id": "233498",
+        "description": "<h2>Overview</h2>\nWith impressive views of the mighty Mississippi River, Fishermans Corner provides convenient RV and tent camping facilities for outdoor enthusiasts. The lush river landscape provides plenty of shade, and activities from water sports to hiking to wildlife viewing. Eagle watching is particularly popular during the winter months at Fishermans Corner.<h2>Recreation</h2>\nAlthough there is no river access from within the campground, the Fishermans Corner Day Use facility is a short walk away and offers numerous fishing areas as well as a canoe ramp. Visitors can also catch a weekly educational program at the amphitheater located within the campground.\n<br/><br/>\nThe Central Trail section of the famous Mississippi River Trail passes directly in front of the campground, offering visitors miles of walking and biking trails along the river bank. The expansive Elton E. Fawks Bald Eagle Refuge and Nature Preserve and the Illiniwek Forest Preserve are also located just minutes away.<h2>Facilities</h2>\nOf the 51 reservable campsites, 46 campsites have electric hookups and 5 campsites do not have electric hookups and are for tents only. <br/>\nFisherman's Corner provides the comforts of modern camping, including drinking water, a shower house, electric hook-ups, flush toilets, while still providing visitors with an authentic outdoor experience.<h2>Natural Features</h2>\nFishermans Corner offers an excellent view of a small aquatic marsh near Locks and Dam 14, which is home to an array of wildlife species. On any given morning visitors may see turtles sunning on rocks near the river bed or countless bird species hunting the shallow waters for food. \n<br/><br/>\nThe scenery during camping season never disappoints, whether it's the vivid greenery during the spring or the breathtaking medley of colors during the fall.\n<h2>Contact Info</h2>\nFor local information, please call (563) 232-9096 or call (815) 259-3628 for general information.\n<h2>Nearby Attractions</h2>\nThe John Deere Pavilion, an interactive museum spanning almost 200 years of the famous American agricultural company's history is located a convenient 20-minutes away by car. For a more exotic experience, the Botanical Center located in Rock Island, features an array of colorful plant species located in both indoor and outdoor gardens.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233498",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-08-03",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.930278,
+          38.078611
+        ]
+      },
+      "properties": {
+        "id": "ridb:233504",
+        "schema_version": 3,
+        "name": "GUN CREEK",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IL",
+        "source": "recreation.gov",
+        "facility_id": "233504",
+        "description": "<h2>Overview</h2>\n<p>Gun Creek Campground is located on the eastern shore of Rend Lake\u2014 the perfect place to enjoy a wide variety of activities, events, and nature at its best. Rend Lake is made up of 20,633 acres of water and 19,523 acres of land. Whether you're looking for high adventure, a peaceful retreat, or something in between, you'll find it here in the heart of Southern Illinois.</p><h2>Recreation</h2>\n<p>Gun Creek Campground is conveniently located near the Gun Creek Day Use Area, which includes a boat ramp and a reservable picnic shelter. The area offers abundant opportunities for boating, hiking, fishing, hunting, swimming, and general outdoor exploration. Additional recreation features around Rend Lake include the Rend Lake Bike Trail, an archery complex with a 3D trail and elevated shooting platform, a dog park with a swimming feature, and two public swimming beaches (including the pet-friendly North Marcum Beach).</p><h2>Facilities</h2>\n<p>Gun Creek Campground offers 98 reservable campsites equipped with electric hookups, a picnic table, and a firepit. The campground offers a dump station, hot showers, flush toilets, and drinking water to provide a comfortable camping experience for guests. A playground is also conveniently located within the Nighthawk and Eagle camping loops. </p><h2>Natural Features</h2>\n<p>The fields, forests and waters of Rend Lake provide a natural haven for wildlife and an outdoor wonderland for you. Woodland areas are made up of hickory, oak, and beautiful maples providing habitat to white-tail deer, turkeys, racoons, and many more native species. The shorelines are an excellent viewing area for waterfowl, shorebirds, and bank fishing our known crappie population.</p>\n<h2>Nearby Attractions</h2>\n<p>Rend Lake Golf Complex, which includes a 27-hole golf course, restaurant, and lodge.</p><p>Rend Lake Shooting Complex</p><p>Rend Lake Archery Complex</p><p>Rend Lake Mountain Bike Trail</p><p>Wayne Fitzgerrell State Park</p><p>North Marcum Day Use (Beach and Boat Ramp)</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233504",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-12-30",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.005556,
+          38.071111
+        ]
+      },
+      "properties": {
+        "id": "ridb:233559",
+        "schema_version": 3,
+        "name": "NORTH SANDUSKY CAMPGROUND",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IL",
+        "source": "recreation.gov",
+        "facility_id": "233559",
+        "description": "<h2>Overview</h2>\n<p>North Sandusky Campground is located on the western shore of Rend Lake near the Sandusky cove\u2014 the perfect place to enjoy a wide variety of activities, events, and nature at its best. Rend Lake is made up of 20,633 acres of water and 19,523 acres of land. Whether you're looking for high adventure, a peaceful retreat, or something in between, you'll find it here in the heart of Southern Illinois.</p><h2>Recreation</h2>\n<p>North Sandusky Campground is conveniently located near the North Sandusky Day Use Area, which includes a boat ramp, two reservable picnic shelters, and a disc golf course. Within the campground, visitors can access the Rend Lake Bike Trail\u2014over 20 miles of paved pathways that guide riders through scenic woodlands and across views of Rend Lake and the Big Muddy River. The area offers abundant opportunities for boating, hiking, fishing, hunting, swimming, and general outdoor exploration. Additional recreation features around Rend Lake include an archery complex with a 3D trail and elevated shooting platform, a dog park with a swimming feature, and two public swimming beaches (including the pet-friendly North Marcum Beach).</p><h2>Facilities</h2>\n<p>North Sandusky Campground offers 95 reservable campsites equipped with electric hookups, a picnic table, and a firepit. The campground offers a dump station, hot showers, flush toilets, and drinking water to provide a comfortable camping experience for guests. Playgrounds are also conveniently located at the campground entrance and within the White Oak camping loop.</p><h2>Natural Features</h2>\n<p>The fields, forests and waters of Rend Lake provide a natural haven for wildlife and an outdoor wonderland for you. Woodland areas are made up of hickory, oak, and beautiful maples providing habitat to white-tail deer, turkeys, racoons, and many more native species. The shorelines are an excellent viewing area for waterfowl, shorebirds, and bank fishing our known crappie population.</p>\n<h2>Nearby Attractions</h2>\n<p>North Sandusky Disc Golf Course</p><p>Rend Lake Bike Trail</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233559",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-12-30",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.940156,
+          38.033844
+        ]
+      },
+      "properties": {
+        "id": "ridb:233611",
+        "schema_version": 3,
+        "name": "SOUTH MARCUM CAMPGROUND",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IL",
+        "source": "recreation.gov",
+        "facility_id": "233611",
+        "description": "<h2>Overview</h2>\n<p>South Marcum Campground is located on the south-eastern shore of Rend Lake\u2014 the perfect place to enjoy a wide variety of activities, events, and nature at its best. Rend Lake is made up of 20,633 acres of water and 19,523 acres of land. Whether you're looking for high adventure, a peaceful retreat, or something in between, you'll find it here in the heart of Southern Illinois.</p><h2>Recreation</h2>\n<p>South Marcum Campground is conveniently located near the South Marcum Day Use Area, which includes a boat ramp and a reservable picnic shelter. Within the campground, visitors can access the Rend Lake Bike Trail\u2014over 20 miles of paved pathways that guide riders through scenic woodlands and across views of Rend Lake and the Big Muddy River. The area offers abundant opportunities for boating, hiking, fishing, hunting, swimming, and general outdoor exploration. Additional recreation features around Rend Lake include an archery complex with a 3D trail and elevated shooting platform, a dog park with a swimming feature, and two public swimming beaches (including the pet-friendly North Marcum Beach).</p><h2>Facilities</h2>\n<p>South Marcum Campground offers 158 reservable campsites each equipped with a picnic table and a firepit. Electric hookups are provided at all sites, excluding tent sites. The campground offers a dump station, hot showers, flush toilets, and drinking water to provide a comfortable camping experience for guests. A playground is also conveniently located within the Whispering Pines camping loop near the shower house.</p><h2>Natural Features</h2>\n<p>The fields, forests, and waters of Rend Lake provide a natural haven for wildlife and an outdoor wonderland for you. Woodland areas are made up of hickory, oak, and beautiful maples providing habitat to white-tail deer, turkeys, racoons, and many more native species. The shorelines are an excellent viewing area for waterfowl, shorebirds, and bank fishing the known crappie population.</p>\n<h2>Nearby Attractions</h2>\n<p>Rend Lake Spillway Recreation Area</p><p>Rend Lake Project Office/ Visitor Center</p><p>Rend Lake Bike Trail</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233611",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-12-30",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.004276,
+          38.032404
+        ]
+      },
+      "properties": {
+        "id": "ridb:233613",
+        "schema_version": 3,
+        "name": "SOUTH SANDUSKY CAMPGROUND",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IL",
+        "source": "recreation.gov",
+        "facility_id": "233613",
+        "description": "<h2>Overview</h2>\n<p>South Sandusky Campground is located on the western shore of Rend Lake near the Sandusky cove\u2014 the perfect place to enjoy a wide variety of activities, events, and nature at its best. Rend Lake is made up of 20,633 acres of water and 19,523 acres of land. Whether you're looking for high adventure, a peaceful retreat, or something in between, you'll find it here in the heart of Southern Illinois.</p><h2>Recreation</h2>\n<p>Within the campground, visitors can access the Rend Lake Bike Trail\u2014over 20 miles of paved pathways that guide riders through scenic woodlands and across views of Rend Lake and the Big Muddy River. The area offers abundant opportunities for boating, hiking, fishing, hunting, swimming, and general outdoor exploration. Additional recreation features around Rend Lake include an archery complex with a 3D trail and elevated shooting platform, a dog park with a swimming feature, and two public swimming beaches (including the pet-friendly North Marcum Beach).</p><h2>Facilities</h2>\n<p>South Sandusky Campground offers 124 reservable campsites each equipped with a picnic table and a firepit. Electric hookups are provided at all sites, excluding tent sites. The campground offers a dump station, hot showers, flush toilets, and drinking water to provide a comfortable camping experience for guests. Playgrounds are also conveniently located within the Redbud, Pine Tree, and Sycamore camping loops.</p><h2>Natural Features</h2>\n<p>The fields, forests, and waters of Rend Lake provide a natural haven for wildlife and an outdoor wonderland for you. Woodland areas are made up of hickory, oak, and beautiful maples providing habitat to white-tail deer, turkeys, racoons, and many more native species. The shorelines are an excellent viewing area for waterfowl, shorebirds, and bank fishing the known crappie population.</p>\n<h2>Nearby Attractions</h2>\n<p>South Sandusky Beach </p><p>Rend Lake Project Office/ Visitor Center </p><p>Blackberry Nature Trail</p><p>Rend Lake Dog Park</p><p>Rend Lake Marina </p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233613",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-12-30",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.004078,
+          38.040977
+        ]
+      },
+      "properties": {
+        "id": "ridb:233914",
+        "schema_version": 3,
+        "name": "SHAGBARK GROUP AREA",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IL",
+        "source": "recreation.gov",
+        "facility_id": "233914",
+        "description": "<h2>Overview</h2>\n<p>Shagbark Group Camp is located on the western shore of Rend Lake near the Sandusky cove\u2014 the perfect place to enjoy a wide variety of activities, events, and nature at its best. Rend Lake is made up of 20,633 acres of water and 19,523 acres of land. Whether you're looking for high adventure, a peaceful retreat, or something in between, you'll find it here in the heart of Southern Illinois.</p><h2>Recreation</h2>\n<p>Within the area, visitors can access the Rend Lake Bike Trail\u2014over 20 miles of paved pathways that guide riders through scenic woodlands and across views of Rend Lake and the Big Muddy River. The area offers abundant opportunities for boating, hiking, fishing, hunting, swimming, and general outdoor exploration. Additional recreation features around Rend Lake include an archery complex with a 3D trail and elevated shooting platform, a dog park with a swimming feature, and two public swimming beaches (including the pet-friendly North Marcum Beach).</p><h2>Facilities</h2>\n<p>Shagbark Group Area Campground can accommodate up to 200 campers. The campground consists of electric hookups, flush toilets, and drinking water, in order to create a comfortable camping experience. A dump station and shower house are conveniently located nearby at the North Sandusky Campground entrance and the North Sandusky Maple loop. </p><h2>Natural Features</h2>\n<p>The fields, forests, and waters of Rend Lake provide a natural haven for wildlife and an outdoor wonderland for you. Woodland areas are made up of hickory, oak, and beautiful maples providing habitat to white-tail deer, turkeys, racoons, and many more native species. The shorelines are an excellent viewing area for waterfowl, shorebirds, and bank fishing the known crappie population.</p>\n<h2>Nearby Attractions</h2>\n<p>North Sandusky Day Use Area</p><p>North Sandusky Disc Golf</p><p>Rend Lake Bike Trail</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233914",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-12-30",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.738213,
+          39.452899
+        ]
+      },
+      "properties": {
+        "id": "ridb:10049271",
+        "schema_version": 3,
+        "name": "Lone Point Group Camp",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown",
+          "position": "One campsite at this campground. Recreation.gov gives no point for the campground itself."
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IL",
+        "source": "recreation.gov",
+        "facility_id": "10049271",
+        "description": "<h2>Overview</h2>\n<p>Lone Point Group Camp is a secluded group camp that sits on the western shore of Lake Shelbyville in the heart of central Illinois.\u00a0</p>\n\n\n\n<p>This facility has 10 full-hookup 30 AMP sites that can accommodate large and small groups. The lake and surrounding land offer outdoor activities for people of all ages, including fishing, swimming, picnicking and simply relaxing.</p>\n<h2>Recreation</h2>\n<p>Lake Shelbyville offers a multitude of fishing opportunities for catfish, crappie, largemouth bass, muskie, walleye, white bass and bluegill. Visitors have access to a multi-lane boat ramp and courtesy dock at the adjacent Lone Point Day Use Area.\u00a0</p>\n\n\n\n<p>For those without a boat, several ponds with farmed fish are available around the lake.\u00a0</p>\n\n\n\n<p>Hunting areas located within a short drive offer numerous game species, including quail, rabbit, pheasant, deer, dove, turkey, waterfowl and woodcock.\u00a0</p>\n\n\n\n<p>Hikers can explore the lake shore using a number of trails, including the 11-mile Chief Illini backpacking trail, which begins nearby and runs along the edge of the lake.</p>\n<h2>Facilities</h2>\n<p>Lone point Group Camp  consists of 10 full-hookup 30 AMP sites which can accommodate a total of 10 RVs and 30 tents, or 40 tents alone. The group area also provides a picnic shelter, group firepit, and swings.</p>\n\n\n\n<p>The facility provides amenities like flush toilets, showers, a playground, dump station and boat ramp.</p>\n<h2>Natural Features</h2>\n<p>The Lone Point Group Camp area is heavily forested with plenty of shade. Oak and hickory are the lake region's dominant tree species. Foliage turns a variety of red, orange, purple and yellow each fall, while prairie flowers dot the landscape in spring and summer.\u00a0</p>\n\n\n\n<p>Numerous species of songbirds, shorebirds, waterfowl and raptors inhabit the lake area, as do mammals such as cottontail rabbit, white-tail deer, gray and fox squirrel, muskrat and mink.</p>\n\n<h2>Nearby Attractions</h2>\n<p>Wolf Creek State Park, Woods Lake Waterfowl Refuge and Okaw Bluff Wetlands Complex are popular locations for wildlife watching, birding and hunting near Lake Shelbyville.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10049271",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -91.053715,
+          41.347496
+        ]
+      },
+      "properties": {
+        "id": "ridb:10113966",
+        "schema_version": 3,
+        "name": "Blanchard Island Recreation Area",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "There are no additional fees to camp at or utilize this park. The \"Scan & Pay\" way to pay for your campsite is easy to use. However, once payment is made on-site; know that we do not offer refunds or modifications.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IL",
+        "source": "recreation.gov",
+        "facility_id": "10113966",
+        "description": "<h2>Overview</h2>\n<p>The Mississippi River Project\u2019s Muscatine Ranger Station has gone to a new way to pay for First-Come First-Serve campsites at the Blanchard Island Recreation Area.  This new way is called \"Scan & Pay\".  Blanchard Island\u2019s open fee dates are May 15th through October 15th. Visitors are required to physically arrive at the campground to purchase and claim a site using the QR Code and Recreation.gov mobile APP.  (Cash will no longer be accepted for payment.  Credit Card Only.)\u00a0\u00a0\u00a0</p>\n<h2>Recreation</h2>\n<p>Fisherman have good luck fishing for catfish from Blanchard Island.  If you have a boat, you can launch it from here and find the best catfish holes.  In the Fall, hunters enjoy camping and hunting deer from here, as well as the Island; if they bring their boat.</p>\n\n<p>Others just enjoy the serenity of the park and the natural views of the river and bottom lands.  Wildife viewing is a popular activity here.  Bald Eagles, ducks, Pileated Woodpeckers, deer, and the occasional muskrat or otter may be seen.\u00a0\u00a0</p>\n<h2>Facilities</h2>\n<p>This \"off the beaten\" path Class B campground is a fisherman' and hunter's and camper's paradise.  The park has a boat ramp, concrete vault toilets, 15 campsites-each with a picnic table and fire ring, as well as a beautiful and quiet view of Blanchard Chute on the Mississippi River.\u00a0\u00a0</p>\n\n<p>There are a number of water hydrants throughout the park that provide potable water.  A dump station is also available for camper's use.\u00a0\u00a0</p>\n\n<h2>Natural Features</h2>\n<p>Blanchard Island Recreation Area is a great place to view wildlife due to it's serene backcountry feel. It sits along the backwaters of the Mississippi River. You'll have to travel about 2 miles on a gravel road to get here, but it's well worth it.  You'll want to bring the bug spray though to be safe!</p>\n<h2>Charges &amp; Cancellations</h2>\n<p>As in the past, no refunds will be given if you must leave the campground early.\u00a0\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10113966",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     }
   ]

@@ -74,7 +74,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233286",
         "source_retrieved_at": "2026-12-27T11:10:39Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -112,7 +113,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233419",
         "source_retrieved_at": "2026-12-27T11:10:39Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -150,7 +152,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233550",
         "source_retrieved_at": "2026-12-27T11:10:39Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -188,7 +191,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233813",
         "source_retrieved_at": "2026-12-27T11:10:39Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -1063,6 +1067,201 @@
         "source_retrieved_at": "2026-12-27T11:10:39Z",
         "FacilityTypeDescription": "Facility",
         "LastUpdatedDate": "2026-02-25"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.426111,
+          47.482222
+        ]
+      },
+      "properties": {
+        "id": "ridb:233490",
+        "schema_version": 3,
+        "name": "Downstream Campground (ND)",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Camping reservations can be made at Recreation.gov or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "ND",
+        "source": "recreation.gov",
+        "facility_id": "233490",
+        "description": "<h2>Overview</h2>\n<p>The <strong>Downstream Campground</strong> is located on the East bank of the Missouri River below the Garrison Dam, which forms Lake Sakakawea. The area offers a wide variety of recreational activities, including boating, fishing, hiking, mountain biking, sailing, scuba diving, bird watching, and hunting. In the winter time the area offers a cross country ski trails and bow hunting opportunities.\u00a0\u00a0</p>\n<p>For more information, please visit the Garrision Dam & Lake Sakakawea website <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Garrison/\" rel=\"nofollow\">here</a> .\u00a0</p>\n<h2>Recreation</h2>\n<p>The Missouri River and Lake Sakakawea offers excellent boating, fishing, and hunting opportunities. <br>  <br>Several state record fish have been caught down below the Garrison Dam on the Missouri River Tailrace and in Lake Sakakawea.  Anglers fish for walleye, sauger, northern pike, bass, bluegill, crappie, cutthroat trout, rainbow trout, brown trout, white bass, large mouth and small mouth bass. Chinook salmon can be also found in the lake, the only body of water in the state with this species. The best catfishing around is found directly below Garrison Dam on the Missouri River.<br>  <br>Younger visitors love the three playgrounds in the campground, while the volleyball courts and horseshoe pits are enjoyed by campers of all ages.   There is an amphiteater located in the campground which offers events for families with kids.  Saturday nights usually show a outdoor movie and offer games or ranger staff to provide a interpretive program.  The nearby trout fishing pond has a fishing pier for easy access along miles of hiking and biking trails leading to the National Fish Hatchery for hours of family filled fun!<br>  <br>The Riverdale State Wildlife Management Area is also located directly across the campground and offers great hunting opportunities, its 2,250 wooded acres are open to hunting for deer, pheasants, sharp-tail grouse, cottontail rabbits, and tree squirrels during open seasons.</p>\n<h2>Facilities</h2>\nThe campground consists of three loops with 98 electrical sites with either a 50/30/20 amp or 30/20 amp service and one loop for primitive camping with 16 primitive campsites; all sites have picnic tables and grills. \n  \nSeveral amenities include flush and vault toilets, showers, drinking water, a fill and dump station, paved roads, paved sites, playground equipment, volleyball, and horseshoe pits.<h2>Natural Features</h2>\nThe campground is located in a beautiful nautral cottonwood forest and is situated along the Missouri River with open grassy areas.  Walk along the sand dunes along the Missouri River or the miles of walking trails leading to the National Fish Hatchery and trout fishing pond.\n<h2>Contact Info</h2>\nFor facility specific information, please call (701) 654-7411.\n<h2>Nearby Attractions</h2>\n<ul>\n<li><a href=\"https://www.fws.gov/mountain-prairie/fisheries/garrisonDam.php\" rel=\"nofollow\"><strong>Garrison Dam National Fish Hatchery</strong></a>  is minutes from the campground and is open to the public. A visitor center, complete with five 400-gallon aquariums, provides great opportunities to view the fish of North Dakota in their environment.\u00a0\u00a0</li>\n<li>The <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Garrison/\" rel=\"nofollow\"><strong>Garrison Dam Power Plant</strong></a>  offers tours during the months of June, July and the first part of August on Thursdays, Fridays, and Saturdays at 2pm.</li>\n<li><a href=\"https://www.parkrec.nd.gov/lake-sakakawea-state-park\" rel=\"nofollow\"><strong>Lake Sakakawea State Park</strong></a>\u00a0</li>\n<li><a href=\"https://www.fws.gov/refuge/audubon/\" rel=\"nofollow\"><strong>Audubon National Wildlife Refuge</strong></a><strong> </strong></li>\n</ul>\n<h2>Charges &amp; Cancellations</h2>\n<p>Reservation changes and cancellations can be made on Recreation.gov or by calling 1-877-444-6777.\u00a0\u00a0</p>\n\n<p>For more information on rules and policies regarding reservation cancellations and changes, please visit: <a href=\"https://www.recreation.gov/rules-reservation-policies\" rel=\"nofollow\">https://www.recreation.gov/rules-reservation-policies</a> .\u00a0\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233490",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.543333,
+          46.520556
+        ]
+      },
+      "properties": {
+        "id": "ridb:234676",
+        "schema_version": 3,
+        "name": "HAZELTON RECREATION AREA",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Camping reservations can be made at Recreation.gov or by calling 1-877-444-6777. Payment in full will be charged to your credit card upon completion of the reservation. A $10 non-refundable on-line reservation fee may be charged for some facilities.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "ND",
+        "source": "recreation.gov",
+        "facility_id": "234676",
+        "description": "<h2>Overview</h2>\n<p><strong>Hazelton Recreation Area</strong> is located on the east bank of the Missouri River on Lake Oahe just south of Bismarck, North Dakota. The lake is formed by the Oahe Dam in South Dakota, which was built during the Flood Control Act of 1944, commonly called the Pick-Sloan Plan. The lake and dam are named for the Oahe Indian Mission established in 1874 among the Lakota Sioux Indians. <br><br>Over 50 recreation areas are scattered around Lake Oahe, where camping, fishing, boating and hunting are popular activities. For more information, please visit the Oahe Dam & Lake <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Oahe/\" rel=\"nofollow\">website</a> .</p>\n<h2>Recreation</h2>\nVisitors enjoy coming to Lake Oahe for its great boating, water skiing, swimming and fishing opportunities. Many species of fish inhabit the lake, including walleye, northern pike and yellow perch.<br/>\n<br/>\nMany acres of land around the lake are open to public hunting. A wide variety of small and large game animals inhabit the area, including deer, pronghorn, grouse, dove, pheasant, partridge, squirrel, rabbit and waterfowl.<h2>Facilities</h2>\nThe campground offers 18 primitive sites and 12 sites with 50-amp electrical hookups. Picnic tables and campfire rings are provided. <br/>\n<br/>\nAmenities include vault toilets and a playground. A boat ramp is located on-site and has a large paved parking lot, adjacent picnic tables, a fish cleaning station and additional vault toilets.<h2>Natural Features</h2>\n<p>Lake Oahe extends from Oahe Dam near Pierre, South Dakota to Bismarck, North Dakota and is 231 miles long. Its 2,250 miles of shoreline are made up of mixed grass prairie dotted with trees that grow down to the shore in occasional steep draws.</p>\n\n<h2>Nearby Attractions</h2>\n<ul>\n<li><a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Oahe/\" rel=\"nofollow\">Lake Oahe</a>\u00a0</li>\n</ul>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (701) 255-0015.<h2>Charges &amp; Cancellations</h2>\n<p>A $10 service fee will apply if you change or cancel your reservation.\u00a0\u00a0</p>\n\n<p>Reservation changes and cancellations can be made on Recreation.gov or by calling 1-877-444-6777.\u00a0\u00a0</p>\n\n<p>For more information on rules and policies regarding reservation cancellations and changes, please visit: <a href=\"https://www.recreation.gov/rules-reservation-policies\" rel=\"nofollow\">https://www.recreation.gov/rules-reservation-policies</a>.\u00a0\u00a0\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/234676",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-11-13",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.533333,
+          46.249722
+        ]
+      },
+      "properties": {
+        "id": "ridb:234677",
+        "schema_version": 3,
+        "name": "BEAVER CREEK RECREATION AREA",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Camping reservations can be made at Recreation.gov or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "ND",
+        "source": "recreation.gov",
+        "facility_id": "234677",
+        "description": "<h2>Overview</h2>\n<p><strong>Beaver Creek Recreation Area</strong> is located on the north side of Beaver Bay on <strong>Lake Oahe</strong>, 16 miles west of Linton, ND off Highway 1804. The lake and dam are named for the Oahe Indian Mission established in 1874 among the Lakota Sioux Native Americans.  <br> <br>Over 50 recreation areas are scattered around Lake Oahe, where camping, fishing, boating and hunting are popular activities. For more information, visit the <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Oahe/\" rel=\"nofollow\">Lake Oahe Project Website</a>.\u00a0\u00a0</p>\n<h2>Recreation</h2>\n<p>Visitors enjoy coming to Lake Oahe for its great boating, water skiing, swimming and fishing opportunities. Many species of fish inhabit the lake, including walleye, northern pike and yellow perch. Many acres of land around the lake are open to public hunting. A wide variety of small and large game animals inhabits the area, including deer, pronghorn, grouse, dove, pheasant, partridge, squirrel, rabbit and waterfowl.</p>\n<h2>Facilities</h2>\n<p>Beaver Creek offers a picnic shelter and 61 reservable campsites, 45 of which have 30-amp electric hookups.\u00a0</p>\n\n<p>The group day-use picnic shelter has electric hookups as well.  <br> <br>Amenities include seasonal flush toilets, vault toilets and drinking water (peak season). A three-lane boat ramp and two docks are on-site with another single lane ramp and dock on the southeast side of the bay.\u00a0\u00a0</p>\n\n<p>There is a fish cleaning station with water (peak season) and electricity near the boat ramp as well.  Younger campers love the park's playgrounds and nature trail.</p>\n<h2>Natural Features</h2>\n<p><strong>Lake Oahe</strong>, the fourth largest reservoir by overall water volume in the United States and an area of 370,000 surface acres extends from Pierre, South Dakota to Bismarck, North Dakota and is 231 miles long. Located in the Missouri River Valley, Lake Oahe's 2,250 miles of shoreline are made up of mixed grass prairie dotted with trees that grow down to the shore in occasional steep draws.</p>\n\n<h2>Nearby Attractions</h2>\n<ul>\n<li><a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Oahe/\" rel=\"nofollow\">Lake Oahe</a>\u00a0</li>\n</ul>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (701) 255-0015.<h2>Charges &amp; Cancellations</h2>\n<p>Reservation changes and cancellations can be made on Recreation.gov or by calling 1-877-444-6777.\u00a0\u00a0</p>\n\n<p>For more information on rules and policies regarding reservation cancellations and changes, please visit: <a href=\"https://www.recreation.gov/rules-reservation-policies\" rel=\"nofollow\">https://www.recreation.gov/rules-reservation-policies</a>.\u00a0\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/234677",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-11-13",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.309989,
+          47.546025
+        ]
+      },
+      "properties": {
+        "id": "ridb:251948",
+        "schema_version": 3,
+        "name": "WOLF CREEK CAMPGROUND (ND)",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Camping reservations at this location must be made at Recreation.gov or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "ND",
+        "source": "recreation.gov",
+        "facility_id": "251948",
+        "description": "<h2>Overview</h2>\n<p>The <strong>Wolf Creek Campground</strong> is located along the southern shore of beautiful Lake Sakakawea.  The recreation area offers a wide variety of recreational activities, including boating, fishing, hiking, mountain biking, sailing, scuba diving, bird watching, and hunting. In the winter the area offers great ice fishing access opportunites.</p>\n\n<p>For more information about Lake Sakakawea, please visit the Garrison Project website <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Garrison/\" rel=\"nofollow\">here</a> .\u00a0</p>\n<h2>Recreation</h2>\n<p>Lake Sakakawea offers excellent boating, swimming, fishing and hunting opportunities.  Several state record fish have been caught in Lake Sakakawea.  Anglers fish for walleye, Sauger, northern pike, muskie, small and large mouth bass, bluegill and crappie.  Chinook salmon can be also found in the lake, the only body of water in the state with this species and is very popular place to camp as a result.  The best catfishing is found directly below Garrison Dam just 6 miles away.  <br><br>Younger visitors love the playground in the campground.  While the volleyball courts, horseshoe pits are enjoyed by campers of all ages. There are showers available in our Downstream Campground just 5 miles down the road as well as amphitheater programs in the evenings on Saturdays.  <br><br>The Wolf Creek Wildlife Management Area is located east and west of the campground and offers great hunting opportunities, its full of grass and wooded areas are open to the public for deer, pheasant, sharp-tail grouse, cottontail rabbits, and tree squirrels during open season.</p>\n<h2>Facilities</h2>\n The campground consists of 67 primitive campsites, each with a picnic table and grill.   Amenities include brand new vault toilets, fish cleaning station, a fill and dump station, boat ramp. <h2>Natural Features</h2>\n The campground is situated in a nice open grassy area with lake views from most of the campsites with the sites being right on the water.\n<h2>Nearby Attractions</h2>\n<p>Garrison Dam National Fish Hatchery is minutes from the campground and is open to the public.  It has a visitor center complete with five 400-gallon aquariums, provides great opportunities to view the fish of North Dakota in their environment. <br><br>The Garrison Dam Power Plant offers walking tours during the months of June, July, and first part of August on Thursday, Friday, and Saturday at 2pm. <br><br>The Audubon National Wildlife Refuge Visitor Center is located about 8 miles away on the south shore of Lake Audubon off Hwy. 83.  The visitor center offers a variety of guided tours and environmental education programs.</p>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (701) 654-7411.<h2>Charges &amp; Cancellations</h2>\n<p>Reservation changes and cancellations can be made on Recreation.gov or by calling 1-877-444-6777.\u00a0\u00a0</p>\n<p>For more information on rules and policies regarding reservation cancellations and changes, please visit: <a href=\"https://www.recreation.gov/rules-reservation-policies\" rel=\"nofollow\">https://www.recreation.gov/rules-reservation-policies</a>.\u00a0\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/251948",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.261956,
+          47.618225
+        ]
+      },
+      "properties": {
+        "id": "ridb:251950",
+        "schema_version": 3,
+        "name": "EAST TOTTEN TRAIL CAMPGROUND (ND)",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Camping reservations can be made at Recreation.gov or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "ND",
+        "source": "recreation.gov",
+        "facility_id": "251950",
+        "description": "<h2>Overview</h2>\n<p><strong>East Totten Trail Campground </strong>is located on the west banks of Lake Audubon.  This is the only campground on the entire lake! This campground and day use area offers a wide variety of recreation activities, including boating, fishing, swimming, hiking, mountain biking, scuba diving, wildlife viewing, and bird watching.  In the winter time the area offers excellent access for ice fishing and other outdoor recreational opportunites.</p>\n\n<p>For more information, please visit the Lake Sakakawea / Garrison Project website <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Garrison/\" rel=\"nofollow\">here</a>.\u00a0</p>\n<h2>Recreation</h2>\n<p>Lake Audubon offers excellent boating, swimming, and fishing opportunities.  Anglers fish for walleye, sauger, northern pike, muskie, white bass, small and large mouth bass, bluegill, crappie.  Chinook salmon can be found in the neighboring lake of Lake Sakakawea only a stone's throw away across the hwy from Lake Audubon.  The area offers a wide variety of outdoor recreational opportunities.  The campground is next to the Audubon Wildlife Management Area and offers hunting opportunities.</p>\n\n<p>Audubon Lake, a sister lake to Lake Sakakawea, was also formed with the construction of the Garrison Dam near Riverdale, N.D. The two lakes are separated by an embankment, which carries US Highway 83. Audubon Lake makes up most of the U.S. Fish and Wildlife Service's Audubon National Wildlife Refuge. The refuge and Audubon National Wildlife Complex are named in honor of John James Audubon, a naturalist and wildlife painter during the 19th century. Audubon spent the summer of 1843 collecting bird specimens and painting pictures of northern plains wildlife in the area.</p>\n<h2>Facilities</h2>\n The campground consists of 30 campsites with electric hookups and developed concrete or gravel pads and 10 primitive campsites, each with a fire ring/grill.  \n Amenities include new vault toilets, fish cleaning station, boat ramp, shoreline access area, fill and dump station, and paved roadways in the area.<h2>Natural Features</h2>\n<p>The campground is situated in a nice grassy area with some trees with the beautiful lake view from almost every campsite.\u00a0</p>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (701) 654-7411.\n<h2>Nearby Attractions</h2>\n<ul>\n<li>The <a href=\"https://www.fws.gov/refuge/audubon/\" rel=\"nofollow\">Audubon National Wildlife Refuge</a>  Visitor Center is located just 3 miles away on the south shore of Lake Audubon off Hwy. 83 The visitor center offers a variety of guided tours and environmental education programs.</li>\n<li>The <a href=\"https://www.fws.gov/mountain-prairie/fisheries/garrisonDam.php\" rel=\"nofollow\">Garrison Dam National Fish Hatchery</a>  is just a few minutes from the Campground near Riverdale, ND and is open to the public.  It has a Visitor Center, complete with five 400-gallon aquariums, provides great opportunities to view the fish of North Dakota in their environment.</li>\n<li>The <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Garrison/\" rel=\"nofollow\">Garrison Dam Power Plant </a> does offer walking tours during the months of June, July, and the first part of August on Thursdays, Fridays, and Saturdays at 2pm.</li>\n</ul>\n<h2>Charges &amp; Cancellations</h2>\n<p>Reservation changes and cancellations can be made on Recreation.gov or by calling 1-877-444-6777.\u00a0\u00a0</p>\n\n<p>For more information on rules and policies regarding reservation cancellations and changes, please visit: <a href=\"https://www.recreation.gov/rules-reservation-policies\" rel=\"nofollow\">https://www.recreation.gov/rules-reservation-policies</a>.\u00a0\u00a0\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/251950",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
       }
     }
   ]

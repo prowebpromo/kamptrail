@@ -874,6 +874,162 @@
         "FacilityTypeDescription": "Facility",
         "LastUpdatedDate": "2026-02-25"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.4825,
+          42.858611
+        ]
+      },
+      "properties": {
+        "id": "ridb:233467",
+        "schema_version": 3,
+        "name": "COTTONWOOD (NE)",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Camping reservations can be made at Recreation.gov or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "SD",
+        "source": "recreation.gov",
+        "facility_id": "233467",
+        "description": "<h2>Overview</h2>\n<p><strong>Cottonwood Recreation Area</strong> is located just downstream of Gavins Point Dam and Lewis & Clark Lake along the western shore of Lake Yankton. The numerous outdoor recreational opportunities attract more than 2 million visitors annually to the Lewis & Clark Lake area, making it one of the most popular recreation destinations in the Upper Great Plains.\u00a0Lewis & Clark Lake is 31,400-acres in size with more than 90 miles of shoreline is impounded by Gavins Point Dam, which was authorized by the Flood Control Act of 1944, commonly called the Pick-Sloan Plan.\u00a0\u00a0</p>\n<p>For more information about Lewis and Clark Lake, please visit the Gavins Point Project <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Gavins-Point/\" rel=\"nofollow\">website</a> .\u00a0</p>\n<h2>Recreation</h2>\n<p><strong>Cottonwood Recreation Area </strong>is conveniently located between Lewis and Clark Lake and Lake Yankton. Lewis and Clark Lake is known for great boating, sailing, swimming and other water-based recreation activities. Lake Yankton is popular with families as a popular fishing spot along with the excellent kayaking, canoeing and paddling opportunities. Numerous paved, multi-use trails connect the area with the additional numerous recreation areas located along Lewis and Clark Lake, Lake Yankton and the Missouri River.\u00a0Lewis and Clark Lake attracts more than 2 million visitors each year to its shores. Recreation opportunities around the lake include camping, fishing, hunting, hiking, boating, sailing, swimming, bird-watching, and photography.\u00a0</p>\n<p>For the biking and hiking enthusiasts, three trails are available in the area. They include a paved trail that runs from Yankton to the Gavins Point area, a multi-use trail in the Gavins Point area and the Calumet Bluff hiking trail located near the visitor center. Wintertime activities include ice fishing, cross-country skiing, snowmobiling and sledding.\u00a0</p>\n<p>Developed public parks and recreation areas surround the lake above and below Gavins Point Dam. Camping facilities provided by the Corps and the States of South Dakota and Nebraska include marinas, boat ramps, trails, campsites with electricity, modern restrooms, playground equipment and trailer dump stations.</p>\n<h2>Facilities</h2>\n<p>All 77 campsites have electric hookups, and all sites are reservable. Two modern shower houses with flush toilets are available for campers. A playground, horseshoe pits and picnic shelter are available within the campground and the adjacent Day-Use Area has a large reservable picnic shelter, picnic area, accessible fishing dock, disc golf course and a boat ramp for access to Lake Yankton. Nearby Training Dike Day-Use Area has a popular swimming beach on Lake Yankton along with access to the Missouri River downstream of Gavins Point Dam. A RV dump station is located just north of Cottonwood Campground off of Toe Road.\u00a0</p>\n<h2>Natural Features</h2>\n<p><strong>Cottonwood Recreation Area</strong> is located in the in the lush golden chalkstone-lined Missouri River Valley. Many visitors to the lake area prefer to stay at Cottonwood because of the calmer, quieter waters of Lake Yankton, a much smaller lake of approximately 250-acres in size - versus the much larger Lewis and Clark Lake upstream of the dam.\u00a0Lake Yankton provides excellent habitat for a variety of waterfowl and other bird species. The area abounds with wildlife including Whitetail Deer, turkeys, and other game species. Bald Eagles and other birds of prey are spotted by visitors regularly due to the great fishing opportunities available year-round.\u00a0</p>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (402) 667-2546.\n<h2>Nearby Attractions</h2>\n<ul><li><p>The <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Gavins-Point/\" rel=\"nofollow\">Lewis and Clark Visitor Center</a>: Contains exhibits on the Missouri River and area history including the Lewis and Clark Expedition with stunning views of Lewis and Clark Lake along with the Missouri River.  Please contact the Lewis and Clark Visitor Center at (402) 667-2546 for more information.</p></li><li><p>The <a href=\"https://www.fws.gov/mountain-prairie/fisheries/gavinsPoint.php\" rel=\"nofollow\">Gavins Point National Fish Hatchery and Aquarium</a>\u00a0</p></li><li><p>Visit nearby <a href=\"https://www.visityanktonsd.com/\" rel=\"nofollow\">Yankton, South Dakota</a> - the historic capitol of the Dakota Territory.</p></li><li><p>Located both upstream and downstream of Lewis and Clark Lake, visit the <a href=\"https://www.nps.gov/mnrr/index.htm\" rel=\"nofollow\">Missouri National Recreational River</a> .</p></li></ul><h2>Charges &amp; Cancellations</h2>\n<p>Reservation changes and cancellations can be made on Recreation.gov or by calling 1-877-444-6777.\u00a0\u00a0</p>\n\n<p>For more information on rules and policies regarding reservation cancellations and changes, please visit: <a href=\"https://www.recreation.gov/rules-reservation-policies\" rel=\"nofollow\">https://www.recreation.gov/rules-reservation-policies</a>.\u00a0\u00a0\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233467",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.439444,
+          44.040833
+        ]
+      },
+      "properties": {
+        "id": "ridb:255134",
+        "schema_version": 3,
+        "name": "LEFT TAILRACE",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Camping reservations can be made at Recreation.gov or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "SD",
+        "source": "recreation.gov",
+        "facility_id": "255134",
+        "description": "<h2>Overview</h2>\n<p><strong>Left Tailrace Campgound </strong>at the U.S. Army Corps of Engineers - Big Bend Project, sits on the shore of Lake Francis Case on the Missouri River below Big Bend Dam.  Just upstream of Left Tailrace, Lake Sharpe, a popular recreation destination in the Great Plains,was created by the completion of Big Bend Dam in 1966.<br><br>Today, approximately 80,000 acres of public lands and water provide a variety of benefits to the public including flood control, recreation, conservation of our natural resources, fish and wildlife habitat, irrigation, and hydropower production.<br><br>It is possible to view many types of wildlife on the Missouri River at Lake Sharpe. Tribal bison herds can be seen grazing the lake area's grasslands north of the towns of Fort Thompson and Lower Brule. The shoreline areas of the lake also offer excellent waterfowl, upland game birds and big game hunting opportunities. Big game animals include whitetail and mule deer, elk, bison, coyotes and wild turkeys. Waterfowl and upland game birds include ducks, geese, pheasants, prairie chickens, and grouse. Hunting regulations are established and enforced by the State of South Dakota, and the Lower Brule and Crow Creek Tribes.</p>\n\n<p>For more information, visit the Big Bend Project <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Big-Bend/\" rel=\"nofollow\">website</a> .<br></p>\n<h2>Recreation</h2>\nLake Sharpe provides many opportunities for outdoor recreation. Recreation areas vary from primitive to highly developed areas like the Left Tailrace area located below the dam. Facilities at the Left Tailrace include campsites with electrical hookups, comfort stations with showers, a dump station, boat ramp, fish cleaning station, courtesy dock, picnic shelters, tables, grills, drinking water, disc golf, etc.<br/>\nFishing is the main attraction to the area, with walleye being the primary sport fish, although sauger, smallmouth bass, white bass, channel catfish and northern pike also provide great fishing action.<br/><h2>Facilities</h2>\nLeft Tailrace Campground offers 81 electrical hookups and 12 non-electrical tent sites. Electrical sites have a 30 and 50 amp pedastal, paved pull-thru and back-in sites. Left Tailrace Campground also offers men's and women's comfort stations with showers and toilet stalls. Each site has a picnic table and most with shelter covering, fire ring and shade nearby. Tents sites have fire rings and picinic tables. The area  also offers large day use areas with shelters and grills, play grounds and a nine-hole disc golf range.<h2>Natural Features</h2>\nLeft Tailrace Campground is located in central South Dakota, three miles from the town of Fort Thompson, 20 miles from Chamberlain and 65 miles from Pierre, which is the state capitol. <br/>\nLake Sharpe was the last of the Missouri River reservoirs completed and follows a serpentine course of 80 miles between Big Bend Dam and Pierre, SD. <br/>\n<h2>Contact Info</h2>\nFor facility specific information, please call (605) 245-2255.\n<h2>Nearby Attractions</h2>\n\n<h2>Charges &amp; Cancellations</h2>\n<p>Reservation changes and cancellations can be made on Recreation.gov or by calling 1-877-444-6777.\u00a0\u00a0\u00a0</p>\n<p>For more information on rules and policies regarding reservation cancellations and changes, please visit: <a href=\"https://www.recreation.gov/rules-reservation-policies\" rel=\"nofollow\">https://www.recreation.gov/rules-reservation-policies</a>.\u00a0\u00a0\u00a0\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/255134",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.4917,
+          43.461656
+        ]
+      },
+      "properties": {
+        "id": "ridb:10001419",
+        "schema_version": 3,
+        "name": "Cold Brook Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Camping reservations can be made at Recreation.gov or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "SD",
+        "source": "recreation.gov",
+        "facility_id": "10001419",
+        "description": "<h2>Overview</h2>\n<p>Located less than 1 mile north of Hot Springs, South Dakota sits one of the area's most perferred campgrounds. At the south end of Cold Brook Campground sits Cold Brook Lake, a popular destination for those looking to take a swim at the beach, snorkel in the crystal clear water or wet a line while trying to catch a variety of fish species. At the north end of the campground sits a wildlife area with a two-track trail that is good for a morning stroll or a short bike ride with the possibility of seeing wildlife.</p>\n<h2>Recreation</h2>\n<p>Cold Brook Lake is about 33 acres in size and it provides a quiet opportunity to wet a line and possibly catch a large mouth bass, northern pike, catfish, carp, rainbow trout, or various pan fish. Canoes, kayaks, paddleboards, or any other small non-gas motorized boat can commonly be seen on the lake. As the summer heats up, the beach tends to be a popular hangout for both locals and tourists. The non-motorized two-track path in the wildlife area is a great spot for a short hike or letting pets enjoy being off a leash. Other popular outdoor recreational opportunities include picnicking, playing at the playground, wildlife viewing, photography, and archery hunting. Archery hunting is permitted in designated areas only and both hunting and fishing regulations are established and enforced by the State of South Dakota.</p>\n<h2>Facilities</h2>\n<p>Cold Brook Campgrounds features 12 primitive campsites with no water or electric hook-ups. Potable water is available in the main part of the campground across from the camp host. The camp host is available to greet visitors and help with any questions they may have. Sites 12 and 13 are right on the lake while the rest of the sites are a short drive or walk to the lake. In the recreation area there is a boat ramp, beach, picnic shelters, vault toilets, archery range, fire rings, grills and a playground. The use of gas motors on the lake is strictly prohibited.</p>\n<h2>Natural Features</h2>\n<p>Located in the Southern Black Hills of South Dakota, construction of Cold Brook Dam began in 1949 and was completed in 1953, under the Flood Control Act of 1941. Although the dam was originally built for flood control, it has created a park with approximately 450 acres of public lands and water that provides a variety of benefits to both the public and wildlife. Once here you will see how the rugged hills, crystal clear water and evergreen trees create a picturesque site.</p>\n\n<h2>Contact Info</h2>\nThis location is staffed. Please call (605) 745-5476 to speak with local staff.\n<h2>Nearby Attractions</h2>\n<p>Popular nearby attractions include:</p>\n<ul>\n<li><a href=\"https://www.fs.usda.gov/blackhills\" rel=\"nofollow\">Black Hills National Forest</a>\u00a0\u00a0</li>\n<li><a href=\"https://www.nps.gov/wica/index.htm\" rel=\"nofollow\">Wind Cave National Park</a>\u00a0\u00a0</li>\n<li><a href=\"https://www.mammothsite.org/\" rel=\"nofollow\">The Mammoth Site</a>\u00a0\u00a0</li>\n<li><a href=\"http://www.evansplunge.com/\" rel=\"nofollow\">Evans Plunge</a>\u00a0</li>\n<li><a href=\"https://www.nps.gov/jeca/index.htm\" rel=\"nofollow\">Jewel Cave National Monument</a>\u00a0</li>\n</ul>\n<h2>Charges &amp; Cancellations</h2>\n<p>Reservation changes and cancellations can be made on Recreation.gov or by calling 1-877-444-6777.\u00a0\u00a0</p>\n\n<p>For more information on rules and policies regarding reservation cancellations and changes, please visit: <a href=\"https://www.recreation.gov/rules-reservation-policies\" rel=\"nofollow\">https://www.recreation.gov/rules-reservation-policies</a>.\u00a0\u00a0\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10001419",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.572564,
+          43.439306
+        ]
+      },
+      "properties": {
+        "id": "ridb:10001432",
+        "schema_version": 3,
+        "name": "Cottonwood Springs Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Camping reservations can be made at Recreation.gov or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "SD",
+        "source": "recreation.gov",
+        "facility_id": "10001432",
+        "description": "<h2>Overview</h2>\n<p>Located just 5 miles west of Hot Springs, SD is a hidden gem of a campground. Cottonwood Springs Campground is a quiet, peaceful campground tucked away in the southern part of the Black Hills of South Dakota. It offers beautiful scenic views within a short walk of each campsite.</p>\n<h2>Recreation</h2>\n<p>While Cottonwood Springs Lake is a small lake, it provides a quiet opportunity to wet a line and possibly catch a large mouth bass, rainbow trout, or various pan fish. Canoes, kayaks, paddleboards, or any other small non-gas motorized boat can commonly be seen on the lake. The non-motorized gravel path in the wildlife area is a great spot for a short hike or for letting pets enjoy being off a leash. Other popular outdoor recreational opportunities include picnicking, playing at the playground, wildlife viewing, photography, and archery hunting. Archery hunting is permitted in designated areas only and both hunting and fishing regulations are established and enforced by the State of South Dakota.</p>\n<h2>Facilities</h2>\n<p>Cottonwood Springs Campground features 17 primitive  campsites with no water or electric hook-ups. Amenities like potable water, flush toilets, and a playground are provided to help increase camping experience. A camp host is also on site to greet visitors and help with any questions they may have. Access to Cottonwood Springs Lake is only a mile drive from the campground. The boat ramp at the lake is steep, limiting the size of the boat being able to be put in and no gas motors are permitted. Picnic shelters, grills, potable water, flush toilets, and a playground are also located near the lake.</p>\n<h2>Natural Features</h2>\n<p>Located in the Southern Black Hills of South Dakota, construction of Cottonwood Springs Dam began in 1968 and was completed in 1969. Cottonwood Springs Dam began construction in 1968 and was completed in 1969. Although the dam was originally built for flood control, it has created a park with approximately 600 acres of public lands and water that provides a variety of benefits to both the public and wildlife. Once here you will see how the rugged hills and evergreen trees create a picturesque site.</p>\n\n<h2>Nearby Attractions</h2>\n<p>Popular nearby attractions include:</p>\n<ul>\n<li><a href=\"https://www.nps.gov/wica/index.htm\" rel=\"nofollow\">Wind Cave National Park</a>\u00a0</li>\n<li><a href=\"https://www.fs.usda.gov/blackhills\" rel=\"nofollow\">Black Hills National Forest</a>\u00a0</li>\n<li><a href=\"https://www.mammothsite.org/\" rel=\"nofollow\">The Mammoth Site</a>\u00a0</li>\n<li><a href=\"http://www.evansplunge.com/\" rel=\"nofollow\">Evans Plunge</a>\u00a0</li>\n<li><a href=\"https://www.fs.usda.gov/recarea/nebraska/recarea/?recid=30329\" rel=\"nofollow\">Buffalo Gap National Grassland</a>\u00a0</li>\n<li><a href=\"https://www.nps.gov/jeca/index.htm\" rel=\"nofollow\">Jewel Cave National Monument</a>\u00a0</li>\n<li><a href=\"https://www.nps.gov/badl/index.htm\" rel=\"nofollow\">Badlands National Park </a>\u00a0</li>\n<li><a href=\"https://gfp.sd.gov/parks/detail/custer-state-park/\" rel=\"nofollow\">Custer State Park</a>\u00a0</li>\n<li><a href=\"https://crazyhorsememorial.org/\" rel=\"nofollow\">Crazy Horse Memorial </a>\u00a0</li>\n<li><a href=\"https://www.nps.gov/moru/index.htm\" rel=\"nofollow\">Mount Rushmore National Memorial</a>\u00a0</li>\n</ul>\n\n<h2>Contact Info</h2>\nThis location is staffed. Please call (605) 745-5476 to speak with local staff.<h2>Charges &amp; Cancellations</h2>\n<p>Reservation changes and cancellations can be made on Recreation.gov or by calling 1-877-444-6777.\u00a0\u00a0</p>\n<p>For more information on rules and policies regarding reservation cancellations and changes, please visit: <a href=\"https://www.recreation.gov/rules-reservation-policies\" rel=\"nofollow\">https://www.recreation.gov/rules-reservation-policies</a>.\u00a0\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10001432",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
+      }
     }
   ]
 }

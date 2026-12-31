@@ -22,6 +22,12 @@ test('entry filters never promote unknown fees or borrowed publisher evidence',(
  const rows=[f({fee_status:'free',source:'Bureau of Land Management'}),f({fee_status:'unknown',source:'OSM',sources:['Bureau of Land Management']}),f({fee_status:'conditional',source:'OSM'})];
  assert.equal(dq.applyFilters(rows,{cost:'free'}).length,1);assert.equal(dq.applyFilters(rows,{catalogueSource:'blm'}).length,1);assert.equal(dq.applyFilters(rows,{entryLayer:'dump-stations'}).length,0);assert.equal(dq.applyFilters(rows,{type:'parking'}).length,3);
 });
+test('the Army Corps view shows only listings that Recreation.gov itself lists for the Corps',()=>{
+ const f=(id,p)=>({type:'Feature',geometry:{type:'Point',coordinates:[-97.36,31.88]},properties:{id,type:'established',...p}});
+ const agency='US Army Corps of Engineers';
+ const rows=[f('ridb:233716',{managing_agency:agency,facility_id:'233716',source:'recreation.gov'}),f('osm:way:1',{operator:agency,name:'COE Park'}),f('osm:way:2',{managing_agency:agency}),f('ridb:2',{managing_agency:'USDA Forest Service'}),f('ridb:3',{})];
+ assert.deepEqual(dq.applyFilters(rows,{catalogueSource:'corps'}).map(x=>x.properties.id),['ridb:233716']);
+});
 test('published and legacy campsite links and coordinate spot links take priority over entry modes',()=>{
  for(const hash of ['#site=osm%3Away%3A1548179559','#site=usfs%3A5981','#site=old-id&emin=100','#spot=44,-115&emax=2000'])assert.equal(hasSharedTarget(hash),true,hash);
  for(const hash of ['', '#explore','#site=','#site=%xx','#spot=91,-115','#spot=44,-181'])assert.equal(hasSharedTarget(hash),false,hash);

@@ -36,7 +36,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233412",
         "source_retrieved_at": "2026-12-27T11:07:12Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -74,7 +75,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233432",
         "source_retrieved_at": "2026-12-27T11:07:12Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -112,7 +114,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233435",
         "source_retrieved_at": "2026-12-27T11:07:12Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -150,7 +153,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233438",
         "source_retrieved_at": "2026-12-27T11:07:12Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -188,7 +192,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233455",
         "source_retrieved_at": "2026-12-27T11:07:12Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -226,7 +231,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233522",
         "source_retrieved_at": "2026-12-27T11:07:12Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -264,7 +270,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233593",
         "source_retrieved_at": "2026-12-27T11:07:12Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -302,7 +309,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233594",
         "source_retrieved_at": "2026-12-27T11:07:12Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -340,7 +348,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233618",
         "source_retrieved_at": "2026-12-27T11:07:12Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -378,7 +387,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233642",
         "source_retrieved_at": "2026-12-27T11:07:12Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -416,7 +426,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233671",
         "source_retrieved_at": "2026-12-27T11:07:12Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -1176,7 +1187,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/272084",
         "source_retrieved_at": "2026-12-27T11:07:12Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -1214,7 +1226,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/272091",
         "source_retrieved_at": "2026-12-27T11:07:12Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -1252,7 +1265,360 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/272094",
         "source_retrieved_at": "2026-12-27T11:07:12Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-07-26"
+        "LastUpdatedDate": "2026-07-26",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -91.526064,
+          41.724381
+        ]
+      },
+      "properties": {
+        "id": "ridb:156340",
+        "schema_version": 3,
+        "name": "TAILWATER EAST CAMPGROUND",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IA",
+        "source": "recreation.gov",
+        "facility_id": "156340",
+        "description": "<h2>Overview</h2>\nThe Tailwater East Campground is located within the Dam Complex at the Coralville Lake Project. The Coralville Lake Project is a multiple use project providing primary benefits in flood control and low flow augmentation, and secondary benefits in recreation, fish and wildlife management and forest management. Coralville Lake provides many recreational opportunities, including boating, camping, hiking, mountain biking, lake and river fishing, swimming, water skiing, picnicking and hunting.<h2>Recreation</h2>\nVisitors enjoy Coralville Lake for camping, boating, fishing, swimming and water activities. Anglers will find large and smallmouth bass, crappie, walleye and catfish. Several trails are within the Dam Complex, including Squire Point, Woodpecker Trail, Tailwater Riverwalk and barrier-free Veterans Trail. The Devonian Fossil Gorge is just below the dam, offering a unique opportunity to explore a 375-million-year old sea floor and discover fossil remains of sea life that once inhabited this tropical marine environment. Twenty discovery points can be found throughout the site along with a cell phone audio tour.   \nThe Turkey Creek Disc Golf Course is located in the Dam Complex and offers nine partially wooden and open holes.<h2>Facilities</h2>\nThe Tailwater East Campground is located on the east bank of the Iowa River below the Coralville Lake Dam. The campground offers 28 campsites to include full hook-up campsites, standard electric campsites, and non-electric walk-to tent campsites.  Amenities include a modern restroom and shower facility, fish cleaning station, and a boat ramp for accessing the Iowa River. The campground fee booth is located in the West Overlook Campground.<h2>Natural Features</h2>\nCoralville Lake is located in the Iowa River Valley, just north of Iowa City. The Tailwater East Campground lies among a heavily wooded forest of mixed hardwood species on the east side of the dam. Wildlife is abundant throughout the project. Whitetail deer, turkeys, pheasants, waterfowl, song birds and other species roam the lands around the lake.\n<h2>Nearby Attractions</h2>\nIowa City/Coralville offers the Veterans Affairs Medical Center, University of Iowa campus, hospital and clinics, numerous restaurants and shops as well as Coral Ridge Mall. Cedar Rapids has wonderful cultural, historic and ethnic attractions such as The National Czech & Slovak Museum & Library and is the home of the Kernels Professional Baseball Club. West Branch boasts the Herbert Hoover National Historic Site and Presidential Library/Museum. At Amana Colonies visit seven quaint villages with outstanding restaurants, wineries, historic sites and specialty shops. Kalona is known as the \"Quilt Capital of Iowa\" and is home to an Old Order Amish and Mennonite Community.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/156340",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.025,
+          41.364167
+        ]
+      },
+      "properties": {
+        "id": "ridb:233413",
+        "schema_version": 3,
+        "name": "WHITEBREAST CAMP",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IA",
+        "source": "recreation.gov",
+        "facility_id": "233413",
+        "description": "<h2>Overview</h2>\n<p>Whitebreast Camp is located on Lake Red Rock, Iowa's largest lake. It is just 10 minutes from Pella, known for its Dutch heritage, and 15 minutes from Knoxville, the Sprint car capital of the world. Visitors enjoy boating, fishing, hiking, biking and viewing wildlife.</p><p>For more information regarding the Army Corps of Engineers and the Lake Red Rock Project, click here: <a href=\"https://www.mvr.usace.army.mil/lakeredrock/\" rel=\"nofollow\">Lake Red Rock Website</a>\u00a0</p><h2>Recreation</h2>\nLake Red Rock offers excellent boating, water skiing and swimming opportunities. Miles of water trails for kayakers and canoeists are designated along the shoreline. \n  \nAnglers will find crappie, walleye, largemouth and striped bass, channel and flathead catfish, northern pike and bluegill. \n \nSeveral miles of trails for hiking and biking are in the area. The 15 mile paved Volksweg Trail stretches west from Pella to the Des Moines River and to the Cordova Recreation Area<h2>Facilities</h2>\n<p>This large campground offers 132 campsites and two group sites, all with either 30 or 50-amp electric hookups. Amenities include flush and pit toilets, showers, drinking water, a dump station and boat ramp.  <br> <br>Younger campers love the park's playgrounds, and the Whitebreast Beach is nearby.<br> <br>Two day use picnic shelters are also located within the Whitebreast Camp area. The Whitebreast Point shelter is a conventional open shelter and the Miner's Retreat shelter is a small enclosed shelter.</p>\n<h2>Natural Features</h2>\nLake Red Rock is situated on the Des Moines River. Hardwood forests cover the lake shore at Whitebreast, offering shade and scenic views.  \n \nWildlife is abundant around the lake. A wide variety of waterfowl, including the American White Pelican, migrates through the area in spring and fall. Bald eagles can be observed from November through March. White-tailed deer, turkeys and other small animals are commonly viewed around the lake.\n<h2>Nearby Attractions</h2>\nDes Moines, Iowa's capital, is an hour away, with numerous shopping and dining opportunities, museums and the Blank Park Zoo.\n<h2>Contact Info</h2>\nFor local information, please call (641) 842-2969 or call (641) 828-7522 for general information.<h2>Charges &amp; Cancellations</h2>\nA $10.00 service fee will apply if you change or cancel your reservation. The $10.00 service fee will be deducted from the refund amount. Cancel or change reservations through recreation.gov or by calling 1-877-444-6777. Late cancellations are subject to additional fees.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233413",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.809444,
+          41.466389
+        ]
+      },
+      "properties": {
+        "id": "ridb:233459",
+        "schema_version": 3,
+        "name": "CLARKS FERRY",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IA",
+        "source": "recreation.gov",
+        "facility_id": "233459",
+        "description": "<h2>Overview</h2>\nClarks Ferry is a outdoor lovers delight, with fantastic bird watching and lots of shore fishing opportunities with our new accessible fishing dock!  The park has plenty of trees to lounge under while taking in the spectacular views of the mighty Mississippi River. <h2>Recreation</h2>\nTake the kids to one of the two playgrounds, play a game of horseshoes, volleyball, or go boating. The Mississippi River draws crowds of anglers for channel catfish, bluegill, walleye, crappie and northern pike.<h2>Facilities</h2>\nPicnic tables, campfire rings, and 50-amp electric hookups are provided at every campsite. A boat ramp, dump station, and picnic shelter are also onsite.<h2>Natural Features</h2>\nThe park is surrounded by large mature trees along the Iowa side of the Upper Mississippi River. The Upper Mississippi is the section of the river that starts in the headwaters of Lake Itasca, Minnesota and flows 1,250 miles to Cairo, Illinois, where it joins with the Ohio River.\n<h2>Nearby Attractions</h2>\nClarks Ferry is near the Shady Creek Recreation Area and the Wildcat Den State Park.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233459",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-09-28",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.973611,
+          41.365
+        ]
+      },
+      "properties": {
+        "id": "ridb:233516",
+        "schema_version": 3,
+        "name": "HOWELL STATION",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IA",
+        "source": "recreation.gov",
+        "facility_id": "233516",
+        "description": "<h2>Overview</h2>\n<p>Howell Station Campground sits just below the Red Rock Dam and Lake on the north side of the Des Moines River. Lake Red Rock is Iowa's largest lake, located just 10 minutes from Pella, known for its Dutch heritage, and 15 minutes from Knoxville, the Sprint car capital of the world. Visitors enjoy boating, fishing, hiking, biking and viewing wildlife.</p><p>For more information regarding the Army Corps of Engineers and the Lake Red Rock Project, click here: <a href=\"https://www.mvr.usace.army.mil/lakeredrock/\" rel=\"nofollow\">Lake Red Rock Website</a></p><h2>Recreation</h2>\nLake Red Rock offers excellent boating, water skiing and swimming opportunities. Miles of water trails for kayakers and canoeists are designated along the shoreline. \n  \nAnglers will find crappie, largemouth and striped bass, walleye, channel and flathead catfish, northern pike and bluegill. \n \nSeveral miles of trails for hiking and biking are in the area. The 15 mile paved Volksweg Trail stretches west from Pella to the Des Moines River and to the Cordova Recreation Area.<h2>Facilities</h2>\n<p>Howell Station offers 143 campsites with 50-amp electric hookups. Amenities include flush and pit toilets, showers, drinking water and two dump stations.  <br> Younger campers love the park's playgrounds, while anglers enjoy the great river fishing access.</p>\n<h2>Natural Features</h2>\nHardwood forests cover the riverbanks at Howell Station, offering shade and scenic views.  \n \nWildlife is abundant around the lake. A wide variety of waterfowl, including the American White Pelican, migrate through the area in spring and fall. Bald eagles can be observed from November through March. White-tailed deer, turkeys and other small animals are commonly viewed around the lake. \n<h2>Contact Info</h2>\nFor local information, please call (641) 620-1802 or call (641) 828-7522 for general information.\n<h2>Nearby Attractions</h2>\nDes Moines, Iowa's capital, is an hour away, with numerous shopping and dining opportunities, museums and the Blank Park Zoo.<h2>Charges &amp; Cancellations</h2>\nA $10.00 service fee will apply if you change or cancel your reservation. The $10.00 service fee will be deducted from the refund amount.\nCancel or change reservations through recreation.gov or by calling 1-877-444-6777. Late cancellations are subject to additional fees. ",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233516",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.969722,
+          41.380278
+        ]
+      },
+      "properties": {
+        "id": "ridb:233565",
+        "schema_version": 3,
+        "name": "NORTH OVERLOOK CAMP",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IA",
+        "source": "recreation.gov",
+        "facility_id": "233565",
+        "description": "<h2>Overview</h2>\n<p>North Overlook Campground is located on Lake Red Rock, Iowa's largest lake. It is just 10 minutes from Pella, known for its Dutch heritage, and 15 minutes from Knoxville, the Sprint car capital of the world. Visitors enjoy boating, fishing, hiking, biking and viewing wildlife.</p><p>For more information regarding the Army Corps of Engineers and the Lake Red Rock Project, click here: <a href=\"https://www.mvr.usace.army.mil/lakeredrock/\" rel=\"nofollow\">Lake Red Rock Website</a>\u00a0</p><h2>Recreation</h2>\nLake Red Rock offers excellent boating, water skiing and swimming opportunities. Miles of water trails for kayakers and canoeists are designated along the shoreline. \n  \nAnglers will find crappie, largemouth and striped bass, walleye, channel and flathead catfish, northern pike and bluegill. \n \nSeveral miles of trails for hiking and biking are in the area. The 15 mile paved Volksweg Trail stretches west from Pella to the Des Moines River and to the Cordova Recreation Area<h2>Facilities</h2>\n<p>North Overlook offers 46 shady campsites with 50-amp electric hookups, along with 6 primitive tent sites without electricity.  Amenities include flush toilets, showers, drinking water and a dump station.  <br> <br>Younger campers love the park's playground, and the North Overlook Beach is located within 1/4 mile from the campground.</p>\n<h2>Natural Features</h2>\nLake Red Rock is situated on the Des Moines River. Hardwood forests cover the lake shore at North Overlook, offering shade and scenic views.  \n \nWildlife is abundant around the lake. A wide variety of waterfowl, including the American White Pelican, migrates through the area in spring and fall. Bald eagles can be observed from November through March. White-tailed deer, turkeys and other small animals are commonly viewed around the lake. \n<h2>Contact Info</h2>\nFor local information, please call (641) 628-1701 or call (641) 828-7522 for general information.\n<h2>Nearby Attractions</h2>\nDes Moines, Iowa's capital, is an hour away, with numerous shopping and dining opportunities, museums and the Blank Park Zoo. <h2>Charges &amp; Cancellations</h2>\nA $10.00 service fee will apply if you change or cancel your reservation. The $10.00 service fee will be deducted from the refund amount. Cancel or change reservations through recreation.gov or by calling 1-877-444-6777. Late cancellations are subject to additional fees.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233565",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-07-24",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.877222,
+          41.4475
+        ]
+      },
+      "properties": {
+        "id": "ridb:233624",
+        "schema_version": 3,
+        "name": "SHADY CREEK",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IA",
+        "source": "recreation.gov",
+        "facility_id": "233624",
+        "description": "<h2>Overview</h2>\nShady Creek Campground is a 22-acre park where campers enjoy getaways on the banks of the Mississippi River. A nature trail, shore fishing and fantastic bird watching are offered at Shady Creek.<h2>Recreation</h2>\nThe Mississippi River draws many anglers annually. The most popular fish species is the channel catfish; bluegill, walleye and northern pike are also found in the river.<br />\n<br />Picnicking and playing horseshoes is a popular activity in the park.<h2>Facilities</h2>\nThe park's campsites contain 50-amp electric hookups, campfire rings and picnic tables. Flush toilets and showers are provided. A boat ramp and playground are on-site.<h2>Natural Features</h2>\nThe park has spectacular views of the Mississippi River. Many trees throughout the campground provide great places to lounge in the shade.<br />\n<br />\nThe Upper Mississippi River begins at the headwaters of Lake Itasca, Minnesota and flows 1,250 miles to Cairo, Illinois where it joins the Ohio River.\n<h2>Nearby Attractions</h2>\nWildcat Den State Park is just north of Shady Creek, offering hiking trails and the historic Pine Creek Grist Mill built in 1848.<br />\n<br />\nThe Mark Twain National Wildlife Refuge is a 40-minute drive downstream. Trails and observation decks are open to the public. Hunting and fishing are allowed in many area of the refuge.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233624",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-09-28",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.994367,
+          41.4
+        ]
+      },
+      "properties": {
+        "id": "ridb:233663",
+        "schema_version": 3,
+        "name": "WALLASHUCK",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IA",
+        "source": "recreation.gov",
+        "facility_id": "233663",
+        "description": "<h2>Overview</h2>\n<p>Wallashuck Campground is located on Lake Red Rock, Iowa\u2019s largest lake. It is just 10 minutes from Pella, known for its Dutch heritage, and 15 minutes from Knoxville, the Sprint car capital of the world. Visitors enjoy boating, fishing, hiking, biking and viewing wildlife.</p><p>For more information regarding the Army Corps of Engineers and the Lake Red Rock Project, click here: <a href=\"https://www.mvr.usace.army.mil/lakeredrock/\" rel=\"nofollow\">Lake Red Rock Website</a>\u00a0</p><h2>Recreation</h2>\nLake Red Rock offers excellent boating, water skiing and swimming opportunities. Miles of water trails for kayakers and canoeists are designated along the shoreline. \n  \nAnglers will find crappie, largemouth and striped bass,walleye, channel and flathead catfish, northern pike and bluegill. \n \nSeveral miles of trails for hiking and biking are in the area. The 15 mile paved Volksweg Trail stretches west from Pella to the Des Moines River and to the Cordova Recreation Area.<h2>Facilities</h2>\nWallashuck offers 83 campsites with electric hookups. Amenities include flush and pit toilets, showers, drinking water and a dump station. A playground is also provided.<h2>Natural Features</h2>\nLake Red Rock is situated on the Des Moines River. Hardwood forests cover the lake shore at Wallashuck, offering shade and scenic views.  \n \nWildlife is abundant around the lake. A wide variety of waterfowl, including the American White Pelican, migrates through the area in spring and fall. Bald eagles can be observed from November through March. White-tailed deer , turkeys and other small animals are commonly viewed around the lake.\n<h2>Contact Info</h2>\nFor local information, please call (641) 628-1397 or call (641) 828-7522 for general information.\n<h2>Nearby Attractions</h2>\nDes Moines, Iowa's capital, is an hour away, with numerous shopping and dining opportunities, museums and the Blank Park Zoo.<h2>Charges &amp; Cancellations</h2>\nA $10.00 service fee will apply if you change or cancel your reservation. The $10.00 service fee will be deducted from the refund amound. Cancel or change reservations through recreation.gov or by calling 1-877-444-6777. Late cancellations are subject to additional fees. ",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233663",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.972829,
+          41.36062
+        ]
+      },
+      "properties": {
+        "id": "ridb:10038827",
+        "schema_version": 3,
+        "name": "Ivans",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown",
+          "position": "One campsite at this campground. Recreation.gov gives no point for the campground itself."
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IA",
+        "source": "recreation.gov",
+        "facility_id": "10038827",
+        "description": "<h2>Overview</h2>\n<p>Ivans sits just below the Red Rock Dam and Lake on the south side of the Des Moines River, across the river from Howell Station Campground. Lake Red Rock is Iowa's largest lake, located just 10 minutes from Pella, known for its Dutch heritage and 15 minutes from Knoxville, the Sprint car capital of the world. Visitors enjoy boating, fishing, hiking, biking and viewing wildlife. For more information regarding the Army Corps of Engineers and the Lake Red Rock Project, click here: <a href=\"https://www.mvr.usace.army.mil/lakeredrock/\" rel=\"nofollow\">Lake Red Rock Website</a></p><h2>Recreation</h2>\n<p>Lake Red Rock offers excellent boating, water skiing, wakeboarding and swimming opportunities. Miles of water trails for kayakers and canoeists are designated along the shoreline. Anglers will find crappie, walleye, largemouth and striped bass, channel and flathead catfish, northern pike and bluegill. Several miles of trails for hiking and biking are in the area. The 15 mile paved Volksweg Trail stretches west from Pella to the Des Moines River and the the Corova Recreation Area.</p>\n<h2>Facilities</h2>\n<p>Ivans offers 21 campsites with 50-amp electric hookups. Amenities include flush toilets, showers and drinking water. Anglers enjoy the great river fishing access.</p>\n<h2>Natural Features</h2>\n<p>Hardwood forests cover the riverbanks at Ivans, offering shade and scenic views. Wildlife is abundant around the lake. A wide variety of waterfowl, including the American White Pelican, migrates through the area in the spring and fall. Bald eagles can be observed from November through March. White-tailed deer, turkeys and other small animals are commonly viewed around the lake.\u00a0</p>\n\n<h2>Nearby Attractions</h2>\n<p>Des Moines, Iowa's capital, is an hour away, with numerous shopping and dining opportunities, museums and the Blank Park Zoo.</p>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (641) 828-7522.<h2>Charges &amp; Cancellations</h2>\n<p>A $10.00 service fee will apply if you change or cancel your reservation. The $10.00 service fee will be deducted from the refund amount. Cancel or change reservations through recreation.gov or by calling 1-877-444-6777. Late cancellations are subject to additional fees.\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10038827",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.18422,
+          41.93513
+        ]
+      },
+      "properties": {
+        "id": "ridb:10172129",
+        "schema_version": 3,
+        "name": "Bulger's Hollow Recreation Area",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "The \"Scan & Pay\" way to pay for your campsite is easy to use. However, once payment is made on-site; know that we do not offer refunds or modifications.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IA",
+        "source": "recreation.gov",
+        "facility_id": "10172129",
+        "description": "<h2>Overview</h2>\n<p>Bulger's Hollow Recreation Area is a hidden gem located on the Mississippi River. Whether you like camping, fishing, boating, or just taking in nature, Bulger's Hollow Recreation Area is the perfect place.</p>\n<h2>Recreation</h2>\n<p>If you are looking for a few nights of good old fashioned camping, then Bulger\u2019s Hollow Recreation Area is your stop. With 23 non-reservable campsites, 17 RV sites and 9 tent camping sites, this park is small in size but offers one of the best views of the Mississippi. This campground offers primitive amenities, such as drinking water, vault toilets, and a dump station. As a reminder, campers have a 14-day camping limit, within a 30-day period. The camping area is open from May 15-October 15. The boat ramp and day use areas are open year-round. Camping is not the only attraction to the area. Bulger\u2019s Hollow also offers a boat ramp, playground equipment and picnic sites for a great way to spend an afternoon with the family.\u00a0</p>\n\n<p>Fishing Opportunities: Bulger\u2019s Hollow offers a gravel boat launch for access to Pool 13 of the Mississippi River. A popular launching site for local fishermen, you can easily find a honey hole for an afternoon of fishing. Directly in front of the campground is a field of lily pads that are ideal for fishing. You can also take a short trip up or down river to a find a calm backwater slough for hours of casting.\u00a0</p>\n<h2>Facilities</h2>\n<p>Bulger's Hollow Recreation Area offers 23 non-reservable campsites, 14 RV sites and 9 tent camping sites, primitive amenities, such as drinking water, vault toilets, and a dump station. Other facilities in the park include a boat ramp, playground, and picnic shelter.</p>\n<h2>Natural Features</h2>\n<p>Bulger's Hollow Recreation Area is a great place to view wildlife, boat, fish, and camp. It sits along the Mississippi River, 7.5 miles North of Clinton, IA off Highway 67. You'll have to travel about 1 mile on a gravel road to get here, but it's well worth it.\u00a0</p>\n\n<h2>Nearby Attractions</h2>\n<ul>\n<li>Lock and Dam 13, Fulton, IL</li>\n<li>Eagle Point Park, Clinton, IA</li>\n<li>The Sawmill Museum, Clinton, IA</li>\n<li>Wide River Winery, Clinton, IA</li>\n<li>City of Clinton Showboat</li>\n<li>Clinton Lumberkings Baseball, Clinton, IA</li>\n<li>Bickelhaupt Arboretum, Clinton, IA</li>\n<li>Felix Adler Children's Discovery Center, Clinton, IA</li>\n<li>Windmill Culture Center, Fulton, IL</li>\n<li>Heritage Canyon, Fulton, IL</li>\n</ul>\n<h2>Charges &amp; Cancellations</h2>\n<p>As in the past, no refunds will be given if you must leave the campground early.\u00a0\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10172129",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-08-11",
+        "managing_agency": "US Army Corps of Engineers"
       }
     }
   ]

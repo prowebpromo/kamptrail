@@ -74,7 +74,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233523",
         "source_retrieved_at": "2026-12-27T11:11:34Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -112,7 +113,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233573",
         "source_retrieved_at": "2026-12-27T11:11:34Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -150,7 +152,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233626",
         "source_retrieved_at": "2026-12-27T11:11:34Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-12-18"
+        "LastUpdatedDate": "2026-12-18",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -188,7 +191,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233627",
         "source_retrieved_at": "2026-12-27T11:11:34Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-09-02"
+        "LastUpdatedDate": "2026-09-02",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -226,7 +230,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233644",
         "source_retrieved_at": "2026-12-27T11:11:34Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-10-04"
+        "LastUpdatedDate": "2026-10-04",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -264,7 +269,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233652",
         "source_retrieved_at": "2026-12-27T11:11:34Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -302,7 +308,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233679",
         "source_retrieved_at": "2026-12-27T11:11:34Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -872,7 +879,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/251946",
         "source_retrieved_at": "2026-12-27T11:11:34Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-03-19"
+        "LastUpdatedDate": "2026-03-19",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -1024,7 +1032,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/251959",
         "source_retrieved_at": "2026-12-27T11:11:34Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-03-19"
+        "LastUpdatedDate": "2026-03-19",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -1100,7 +1109,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/251963",
         "source_retrieved_at": "2026-12-27T11:11:34Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-08-29"
+        "LastUpdatedDate": "2026-08-29",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -1518,7 +1528,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/272174",
         "source_retrieved_at": "2026-12-27T11:11:34Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -1595,6 +1606,84 @@
         "source_retrieved_at": "2026-12-27T11:11:34Z",
         "FacilityTypeDescription": "Campground",
         "LastUpdatedDate": "2026-02-25"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.514222,
+          40.713592
+        ]
+      },
+      "properties": {
+        "id": "ridb:255204",
+        "schema_version": 3,
+        "name": "Crooked Creek Lake",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "PA",
+        "source": "recreation.gov",
+        "facility_id": "255204",
+        "description": "<h2>Overview</h2>\nAuthorized by the Flood Control Acts of 1936 and 1938, Crooked Creek Lake is one of 16 flood control projects in the Pittsburgh District. An important link in a system of flood control projects, Crooked Creek provides flood protection for the lower Allegheny and Ohio rivers. The construction cost of over $4 million appears small when compared to the giant saving which have resulted. Since its completion in 1940, the project has prevented flood damages estimated to be in excess of $548 million.<br/>\nCrooked creek also stores water and releases it downstream during dry periods to improve water quality and quantity for domestic and industrial use, navigation, recreation, aesthetics and aquatic life.<br/><h2>Recreation</h2>\n<p>The lake and its miles of scenic shoreline provide unlimited opportunities for water-based recreation. A boat launch with ample trailer parking is available for boating and waterskiing enthusiasts. Swimmers and sunbathers will especially appreciate the lake's sandy, peninsula beach.<br><br>The great variety and abundance of fish found in the lake have lured many fishermen to its waters. Crooked Creek Lake has yielded many fine catches of bass, muskie, sunfish and crappie.<br><br>Picnicking is well liked at Crooked Creek. There are several picnic areas maintained by the Corps that are provided with tables and charcoal grills. There are six picnic shelters with picnic tables and grills, along with a 46 site family campground</p>\n\n<p>Crooked Creek Lake also offers a 9 hole disc golf course located at the Justice Pavilion.</p>\n<h2>Facilities</h2>\n<p>Independence Pavilion is located on the beach road and offers a ball field, and horseshoe pits. Across the parking lot is a flush restroom. Heritage Pavilion is located on Overlook Rd and offers a beautiful view of the dam and control tower. Horseshoe pits and a ball field are in close vicinity. A flush restroom is within walking distance of the pavilion. Justice Pavilion is located behind the park office and offers a private area with a small pond, and access to the disc golf course. A vault toilet is within a short walking distance.</p>\n<h2>Natural Features</h2>\nNestled among the rolling hills of western Pennsylvania, Crooked Creek Lake is an ideal setting for year round outdoor activities. Located only 30 miles northeast of Pittsburgh, the U.S. Army Corps of Engineers invites you to discover the scenic beauty of the lake and surrounding countryside at the Crooked Creek project.\n<h2>Nearby Attractions</h2>\n<p>The long distance hiker will enjoy the 141-mile Baker Trail which crosses Crooked Creek Lake on its course through western Pennsylvania.  The Crooked Creek Outdoor Discovery Center is operated by the Armstrong Center for Community Learning. It is used by groups and agencies interested in environmental stewardship and offers a variety of educational programs. To learn more, please visit:  www.armstrongcenter.org/environmental-learning-center/ .\u00a0</p>\n<p>Approximately two miles away from the park, Crooked Creek Horse Park, operated by the Fort Armstrong Horsemen's Association, offers horse staging facilities, stalls, and miles of horseback riding trails.</p>\n<h2>Charges &amp; Cancellations</h2>\n\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/255204",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.59919,
+          41.560353
+        ]
+      },
+      "properties": {
+        "id": "ridb:10122722",
+        "schema_version": 3,
+        "name": "East Branch Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "PA",
+        "source": "recreation.gov",
+        "facility_id": "10122722",
+        "description": "<h2>Overview</h2>\n<p>East Branch Campground is located at East Branch Lake in Northeastern Elk County.  East Branch Lake offers an excellent freshwater fishery as well as other recreational opportunities from hiking, boating, and picnicking.  Campers have access to shopping, restaurants, and other natural resource attractions nearby.\u00a0\u00a0</p>\n<h2>Recreation</h2>\n<p>East Branch is known for being a high-quality fishery.  The predominate fish species at East Branch are small and large mouth bass, lake trout, musky, walleye, and a variety of panfish.  The outflow area below the dam is known for its year-round cool to cold waters and is managed as a delayed harvest trout fishing area.  The outflow area is a popular destination for canoers and kayakers alike.  For a tranquil experience visit our overlook and picnic area located across from the campground.\u00a0</p>\n<h2>Facilities</h2>\n<p>There is one camping loop at East Branch Lake with four cabins available.  The camping loop has a restroom with showers.  Campsites and cabins have fire rings, picnic tables, and a lantern hanger.  All four cabins have electric and most of the camp sites offer electric hookup unless otherwise stated.\u00a0  Be cautious of overhead power lines in ingress and egress camp roadway.</p>\n<h2>Natural Features</h2>\n<p>East Branch Lake is in Northeastern Elk County, Pennsylvania.  The lakeshore is lined with Aspen saplings that provide excellent cover for fish.  East Branch is known for its clear and exceptional water quality.   East Branch is located in High Plateau Section of Pennsylvania.\u00a0</p>\n\n<h2>Nearby Attractions</h2>\n<p>Campers and visitors can visit Elk State Park, Bendigo State Park, or the Allegheny National Forest. The nearby cities of St. Marys and Kane offer a good variety of restaurants, microbreweries, wineries, shopping, and other activities.\u00a0\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10122722",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
       }
     }
   ]

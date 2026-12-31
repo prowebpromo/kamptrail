@@ -1024,7 +1024,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233421",
         "source_retrieved_at": "2026-12-27T11:10:30Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-04-18"
+        "LastUpdatedDate": "2026-04-18",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -1062,7 +1063,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233665",
         "source_retrieved_at": "2026-12-27T11:10:30Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-04-18"
+        "LastUpdatedDate": "2026-04-18",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -1404,7 +1406,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/234253",
         "source_retrieved_at": "2026-12-27T11:10:30Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-04-18"
+        "LastUpdatedDate": "2026-04-18",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {

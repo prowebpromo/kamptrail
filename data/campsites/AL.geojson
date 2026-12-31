@@ -74,7 +74,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/232529",
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-10-20"
+        "LastUpdatedDate": "2026-10-20",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -112,7 +113,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/232548",
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -150,7 +152,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/232568",
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -188,7 +191,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/232571",
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -226,7 +230,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/232582",
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-10-10"
+        "LastUpdatedDate": "2026-10-10",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -264,7 +269,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/232590",
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-08-11"
+        "LastUpdatedDate": "2026-08-11",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -302,7 +308,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/232593",
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -340,7 +347,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/232595",
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-10-20"
+        "LastUpdatedDate": "2026-10-20",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -378,7 +386,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/232669",
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -416,7 +425,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/232679",
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -454,7 +464,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/232701",
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-08-11"
+        "LastUpdatedDate": "2026-08-11",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -492,7 +503,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/232707",
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -530,7 +542,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/232741",
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-11-25"
+        "LastUpdatedDate": "2026-11-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -568,7 +581,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233946",
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-04-13"
+        "LastUpdatedDate": "2026-04-13",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -949,6 +963,242 @@
         "source_retrieved_at": "2026-12-27T11:03:56Z",
         "FacilityTypeDescription": "Facility",
         "LastUpdatedDate": "2026-02-25"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -85.222222,
+          32.970833
+        ]
+      },
+      "properties": {
+        "id": "ridb:232513",
+        "schema_version": 3,
+        "name": "AMITY",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "West Point Lake campgrounds will accept payment by credit card, debit card or prepaid credit card only. No other form of payment will be accepted. This practice streamlines financial transactions, provides quicker processing of refunds and enhances gatehouse operations.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "AL",
+        "source": "recreation.gov",
+        "facility_id": "232513",
+        "description": "<h2>Overview</h2>\nAmity Campground is a waterfront facility on the western shore of West Point Lake, which spans parts of Alabama and Georgia. \n<br/><br/>\nThis man-made lake has 525 miles of shoreline that provide excellent opportunities for fishing, camping, boating and other recreational activities.<h2>Recreation</h2>\nWhether sailing or power boating, West Point Lake is a boater's paradise. There are boat ramps in 34 public recreation areas around the lake, including Amity, as well as two privately owned full-service marinas.\n  \nFishing is one of the most popular activities on the lake. A dozen creeks and more than 40 square miles of lake provide plenty of good fishing spots for the thousands of anglers who fish here regularly. The lake abounds with bass, catfish, crappie and bream. \n  \nBank fishing is excellent at many locations, including public fishing piers at Hardley Creek, Rocky Point and McGee Bridge parks.\n  \nSeveral trails wind along the lake and through the landscape, including the Lakeside Trail, which is perfect for mountain biking.\n  \nA wildlife management area of nearly 10,000 acres, located at the upper end of the lake, provides habitat for many types of wildlife.<h2>Facilities</h2>\nAmity Campground offers 75 reservable campsites, most of which have electric and water hookups; there are also a few tent-only, non-electric sites. \n  \nBasketball and tennis courts and a playground provide additional recreation opportunities for guests.<h2>Natural Features</h2>\nSurrounded by rolling fields and deep forests that display outstanding fall foliage, West Point Lake extends 35 miles along the Chattahoochee River on the Alabama-Georgia state line. The campground is forested and sits on the shore overlooking the 25,900-acre lake.\n<h2>Nearby Attractions</h2>\nThe lake offers 21 day-use parks. While many people visit the lake to boat and camp, the parks offer a variety of other recreation facilities including tennis courts, ball fields, basketball courts, fishing piers with fish attractors, hiking trails and picnic shelters for individuals or large groups.<h2>Charges &amp; Cancellations</h2>\n Changes and Cancellations:\nA $10.00 service fee will apply if you change or cancel your reservation. Late cancellations are subject to additional fees. For full details see R1S Reservation Policy ",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/232513",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.869444,
+          32.515556
+        ]
+      },
+      "properties": {
+        "id": "ridb:232569",
+        "schema_version": 3,
+        "name": "FOSCUE CREEK",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "AL",
+        "source": "recreation.gov",
+        "facility_id": "232569",
+        "description": "<h2>Overview</h2>\nFoscue Creek Campground is nestled on the forested lake shore of Demopolis Lake, the largest lake on the Black Warrior-Tombigbee Waterway. \n<br/><br/>\nDemopolis Lake offers 10,000 acres of water to explore. The region is excellent for hunting, and game is plentiful. \n<br/><br/>\nFoscue Creek Campground offers a peaceful retreat for families, anglers, boaters and those who want to get away any time of year.<h2>Recreation</h2>\nFishing and hunting are the most popular activities in the area. Whether fishing by boat or along the bank of the park, anglers can fish for bass, crappie, bream, catfish and other species.\n<br/><br/>\nDay-use visitors and campers alike can enjoy a boat ramp and hiking trail at the campground. Foscue Creek Nature Trail takes walkers and joggers along the shoreline and provides benches for wildlife viewing and trail markers for tree identification.<h2>Facilities</h2>\nThis facility has both a day-use area and a campground. There are four shelters for group picnics of between 25 to 80 people. \n<br/><br/>\nThe 54 campsites feature picnic tables, lantern holders and campfire rings with grill. Campsites are spacious, private and located near or close to the water.<h2>Natural Features</h2>\nThe campground lies south of the confluence of the Black Warrior and Tombigbee Rivers. The Black Belt region of Alabama is a diverse area of dense conifer stands and rolling meadows that feature colorful wildflower displays. Wood ducks, bald eagles, blue birds and many other species of wildlife inhabit the lake area.\n<br/><br/>\nBlack Warrior-Tombigbee Waterway consists of six lakes with a total length of 457 miles and 39,800 surface acres of water.\n<h2>Contact Info</h2>\nFor facility specific information, please call (334) 402-1608.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/232569",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-08-11",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.811206,
+          32.807808
+        ]
+      },
+      "properties": {
+        "id": "ridb:234478",
+        "schema_version": 3,
+        "name": "JENNINGS FERRY",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "AL",
+        "source": "recreation.gov",
+        "facility_id": "234478",
+        "description": "<h2>Overview</h2>\nJennings Ferry Campground is situated between the Black Warrior River and Clear Creek on the Black Warrior-Tombigbee Waterway in Alabama. With a boat ramp and gently sloping shoreline, this facility offers a quiet and convenient getaway for fishing.<h2>Recreation</h2>\nFishing is the most popular activity on the waterway. Whether fishing by boat or along the shore of the park, anglers can fish for bass, crappie, bream, catfish and other species. \n<br/><br/>\nVisitors can also enjoy walking along a half-mile nature trail that runs through the woods following the water's edge.<h2>Facilities</h2>\n<p>Jennings Ferry has 52 campsites with 50-amp electrical and water hookups and picnic areas.<br><br><br><br>Campsites are spacious, private and located near or close to the water. A shower and restroom building, as well as a playground and a boat ramp with security lighting that are provided for camper convenience.</p>\n<h2>Natural Features</h2>\nThe campground is surrounded by the scenic woodlands of the Tombigbee River. Deer, squirrel, wild turkey, migratory birds and blue birds live among the calm waters and hardwood forests of the area.\n<br/><br/>\nTemerature range from the 80s to 90s from April to September, and annual rainfall averages about 60 inches. The facility is located 100 feet above sea level.\n<h2>Contact Info</h2>\nFor facility specific information, please call (334) 402-1606.<h2>Charges &amp; Cancellations</h2>\n<p>USACE Reserves the right to modify/cancel reservations due to site closures.\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/234478",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-09-09",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.115396,
+          32.164383
+        ]
+      },
+      "properties": {
+        "id": "ridb:10187111",
+        "schema_version": 3,
+        "name": "Elm Bluff Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "AL",
+        "source": "recreation.gov",
+        "facility_id": "10187111",
+        "description": "<h2>Overview</h2>\n<p>Elm Bluff Campround is very rustic.  Water is available but no power.  It is located on a beautiful stretch of the Alabama River. Cell service is limited. Please make reservations in advance.\u00a0\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10187111",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.26542,
+          33.08333
+        ]
+      },
+      "properties": {
+        "id": "ridb:10380234",
+        "schema_version": 3,
+        "name": "Cochrane Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown",
+          "position": "One campsite at this campground. Recreation.gov gives no point for the campground itself."
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "AL",
+        "source": "recreation.gov",
+        "facility_id": "10380234",
+        "description": "<h2>Overview</h2>\n<p>Cochrane Campground on Gainesville Lake of the Tennessee Tombigbee Waterway offers a unique recreational experience for outdoor enthusiasts.</p><h2>Recreation</h2>\n<p>Boating, fishing, and hunting may be done from Cochrane Campground.  Tennessee-Tombigbee Waterway Hunting Permit and information can be found on <a href=\"https://Recreation.gov\" rel=\"nofollow\">Recreation.gov</a> searching for Tennessee Tombigbee Waterway Hunting Permit.</p><h2>Facilities</h2>\n<p>The 60 \"Class A\" campsites provide concrete pads, picnic tables, grills, lantern posts, fire rings, electrical and water connections, and plenty of shade.</p>\n<h2>Nearby Attractions</h2>\n<p>Nearby Aliceville, Alabama has amenities such as grocery and hardware stores, restaurants, and pharmacies.  Aliceville also has the Aliceville Museum and Cultural Arts Center.</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10380234",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-17",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.18295,
+          32.87245
+        ]
+      },
+      "properties": {
+        "id": "ridb:10380295",
+        "schema_version": 3,
+        "name": "Sumter Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown",
+          "position": "One campsite at this campground. Recreation.gov gives no point for the campground itself."
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "AL",
+        "source": "recreation.gov",
+        "facility_id": "10380295",
+        "description": "<h2>Overview</h2>\n<p>Sumter Campground is located on Gainesville Lake of the Tennessee-Tombigbee Waterway.</p><h2>Recreation</h2>\n<p>Sumter Campground is nestled in a cove off the main channel of the Tennessee-Tombigbee Waterway with fishing and hunting in the area.</p><h2>Facilities</h2>\n<p>Sumter Campground has a pavilion, individual picnic sites, and 6 campsites.</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10380295",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-17",
+        "managing_agency": "US Army Corps of Engineers"
       }
     }
   ]

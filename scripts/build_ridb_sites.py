@@ -4,7 +4,7 @@
 Input: the public RIDB full export (no API key needed):
   https://ridb.recreation.gov/downloads/RIDBFullExport_V1_CSV.zip
 Output: data/campsites/ridb-sites.json, keyed by RIDB facility ID, for campgrounds
-already in the KampTrail catalogue.
+already in the KampTrail catalogue and the Army Corps list (data/sources/ridb-corps.json).
 
 Per facility:
   t  overnight campsites listed
@@ -442,9 +442,13 @@ def main(argv=None):
     parser.add_argument('--restrictions', default=str(ROOT / 'data' / 'campsites' / 'facility-restrictions.json'))
     parser.add_argument('--audit', default=str(ROOT / 'data' / 'sources' / 'ridb-site-audit.json'))
     parser.add_argument('--lengths', default=str(ROOT / 'data' / 'sources' / 'ridb-site-lengths.json'))
+    parser.add_argument('--corps', default=str(ROOT / 'data' / 'sources' / 'ridb-corps.json'))
     parser.add_argument('--notices', default=str(ROOT / 'data' / 'sources' / 'ridb-facility-notices.json'))
     args = parser.parse_args(argv)
-    wanted = catalogue_facilities(args.index)
+    # Army Corps campgrounds are wanted before they reach the catalogue. A campground whose name and first sentence
+    # do not mention camping is only published on its own overnight campsites, and those are counted here.
+    from build_ridb_corps import load as load_corps
+    wanted = catalogue_facilities(args.index) | set(load_corps(args.corps).get('facilities', {}))
     read = lambda path: json.loads(Path(path).read_text()) if path and Path(path).exists() else None
     status, restrictions = read(args.status), read(args.restrictions)
     conflicts = []
@@ -478,7 +482,7 @@ def main(argv=None):
         write_conflicts(audit.parent / 'ridb-length-conflicts.csv', conflicts)
     with_len = sum(1 for f in facilities.values() if f['L'])
     fees = {k: sum(1 for f in facilities.values() if f.get('f') == k) for k in ('free', 'conditional', 'paid')}
-    print(f'ridb-sites.json: {len(facilities)} of {len(wanted)} catalogue campgrounds, {with_len} with a reported RV length, fee text evidence {fees}')
+    print(f'ridb-sites.json: {len(facilities)} of {len(wanted)} wanted campgrounds, {with_len} with a reported RV length, fee text evidence {fees}')
     return 0
 
 

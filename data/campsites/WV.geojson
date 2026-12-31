@@ -378,7 +378,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233422",
         "source_retrieved_at": "2026-12-27T11:13:40Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -416,7 +417,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233443",
         "source_retrieved_at": "2026-12-27T11:13:40Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-11-10"
+        "LastUpdatedDate": "2026-11-10",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -454,7 +456,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233493",
         "source_retrieved_at": "2026-12-27T11:13:40Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -492,7 +495,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233604",
         "source_retrieved_at": "2026-12-27T11:13:40Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-05-29"
+        "LastUpdatedDate": "2026-05-29",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -530,7 +534,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233678",
         "source_retrieved_at": "2026-12-27T11:13:40Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-11-20"
+        "LastUpdatedDate": "2026-11-20",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -2241,6 +2246,162 @@
         "source_retrieved_at": "2026-12-27T11:13:40Z",
         "FacilityTypeDescription": "Campground",
         "LastUpdatedDate": "2026-02-25"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.677456,
+          38.668069
+        ]
+      },
+      "properties": {
+        "id": "ridb:10086085",
+        "schema_version": 3,
+        "name": "Bee Run Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WV",
+        "source": "recreation.gov",
+        "facility_id": "10086085",
+        "description": "<h2>Overview</h2>\n<p>Bee Run Campground is a small, but beautiful little campground located in central WV. The campground is three miles off Interstate 79 (Flatwoods exit). The campground features twelve primitive campsites suitable for RV's, Travel Trailer's and tents. The campground is surrounded by the Elk River Wildlife Management that has several hiking, biking trails  to explorer. Also, the Sutton Lake Marina and Ship Store is located nearby, along with a picnic area, swimming beach and boat launch ramp.</p>\n<h2>Recreation</h2>\n<p>Sutton Lake offers opportunnities for motorized boating, and water sking. Fishing is available on lake, most anglers fish for large-mouth and small-mouth bass, and crappie. Guest can swim at the swimming beach located inside the day use area. Vistors can hike the Jeremiah Carpenter trail that leads them to the Sutton Dam North Abutment with wonder views of the dam.</p>\n<h2>Facilities</h2>\n<p>Each campsite has a fire ring, lantern post and picnic table. The campground has a volunteer host, vault toilets and security lighting</p>\n<h2>Natural Features</h2>\n<p>The campsites are located at the top of the hill and does not offer a lake view, but each campsite has a wonderful view of the WV hills and wildlife. The lake is in hiking distance for the avid hiker, but there is also plenty of parking for those who want to drive in at the day use area swimming beach and marina.</p>\n\n<h2>Nearby Attractions</h2>\n<p>Bee Run Campground is located in central WV and is surrounded by breath taking secenic views and full of history. The historical town of Sutton, WV has cobble-stone streets and local shops to explorer. The Bulltown Historic Area and the Flatwoods Outlet Mall are nearby.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10086085",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.567129,
+          38.614778
+        ]
+      },
+      "properties": {
+        "id": "ridb:10122583",
+        "schema_version": 3,
+        "name": "Bakers Run Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Credit/Debit Card Only",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WV",
+        "source": "recreation.gov",
+        "facility_id": "10122583",
+        "description": "<h2>Overview</h2>\n<p>Bakers Run Campground is one of the best kept secrets in West Virginia.  The campground rests among shady forests and flowing tributaries of the Elk River, which has the highest species diversity and richness of any river in the entire state.  This makes the fishing excellent for bass, crappie, catfish,  bluegill, and walleye.  Bakers Run is surrounded by the Elk River Wildlife Management Area,  campers will hear turkeys gobble and see whitetail deer along with other wildlife as a part of their experience. Choose from 77 sites.  There are eight full hook-up campsites, 26 electric campsites, and 44  primitive campsites.\u00a0</p>\n<h2>Recreation</h2>\n<p>Sutton Lake has three other developed recreational areas, including the Sutton Dam and Downstream that includes tail water fishing access, picnic shelters, a playground, trail access, and a pollinator garden.  Gerald R. Freeman Campground, located about three miles North on the Holly River has 158 sites, many of which may be reserved on recreation.gov.  The Bee Run Recreation Area offers a primitive campground, boat launch, marina, swimming beach, picnic shelters, and a playground.\u00a0\u00a0</p>\n<h2>Facilities</h2>\n<p>Along with the lake, recreation  opportunities  include  a      playground with swings, horseshoe pits, bean bag toss,       volleyball area, and basketball court.  There is a shower house and restroom inside the campground</p>\n<h2>Natural Features</h2>\n<p>Along with the lake, recreation  opportunities  include  a playground with swings, horseshoe pits, bean bag toss, volleyball area, and basketball court.  There is a shower house and restroom inside the campground.  Fishermen are likely to be found casting lines from lawn chairs strewn off of the Tunnel Road fishing access. Bakers Run is surrounded by a wildlife management area, making it likely for campers to hear turkeys gobble and see whitetail deer along with other wildlife as a part of their experience.\u00a0</p>\n\n<h2>Nearby Attractions</h2>\n<p>Bakers Run Campground is nestled deep in the West Virginia mountains, and within driving range to the Monongahela National Forest. The Elk River is a majestic river, flowing past Bakers Run Campground where kayaking, fishingand other water ativities. The historical town of Sutton has plenty of history on the Cobblestone streets, where the \"Weston and Gualey Bridge Turnpike\" passes through the town of Sutton. The Weston and Gualey Bridge Turnpike was a major highway back during the American Civil War timeframe that connected Weston, WV to Gualey Bridge, WV. Flatwood Outlet Mall is a nearby attraction in the area, where you can find groceries, supplies and take out and dine-in food.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10122583",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.611331,
+          38.841225
+        ]
+      },
+      "properties": {
+        "id": "ridb:10234906",
+        "schema_version": 3,
+        "name": "Riffle Run Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WV",
+        "source": "recreation.gov",
+        "facility_id": "10234906",
+        "description": "<h2>Overview</h2>\n<p>Riffle Run Campground is in the heart of scenic Central West Virginia area near the Little Kanawha River and boasts 54 full hook-up sites and 6 primitive sites. This campground offers wooded and serene campsites without compromising any of the modern amenities such as a shower house and laundry facility.\u00a0</p>\n<h2>Recreation</h2>\n<p>Relax in the peaceful and quiet campground, take a hike on the over 100 miles of trails, visit the numerous playgrounds, or take a bike ride. The marina also offers boat/jet ski rentals and food specials that will please everyone in the family.</p>\n<h2>Facilities</h2>\n<p>The campground offers 60 campsites, 54 are full hook-up with 50 amp electric service, water, and sewer and the other 6 have no hook-ups. Playgrounds and a bathroom that houses a shower facility and laundry facility are located within the campground. A boat ramp is availble just before the entrance to the campground and the marina is conveniently located near the boat ramp.</p>\n<h2>Natural Features</h2>\n<p>The campground is located at Burnsville Lake that is on the Little Kanawha River. The hilly, forested region lies at the foothills of the Allegheny Mountains, just west of the Allegheny Plateau.\u00a0The geographic features of this area make the trail system and recreation areas one of a kind with breathtaking views in a family-friendly environment.</p>\n\n<h2>Nearby Attractions</h2>\n<p>Near Riffle Run Campground is the marina that offers boat and jet ski rentals as well as seaonal tours, the Riffle Run Left Fork Day Use Area, the Little Kanawha River Trail system, Burnsville City Park, and the Burnsville Veterans Memorial. In the town of Burnsville there are two convenience stores and a Dollar General as well as the Kreamy Korner Ice Cream Shop.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10234906",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.720025,
+          37.586477
+        ]
+      },
+      "properties": {
+        "id": "ridb:10235835",
+        "schema_version": 3,
+        "name": "Guyandotte Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WV",
+        "source": "recreation.gov",
+        "facility_id": "10235835",
+        "description": "<h2>Overview</h2>\n<p>Guyandotte is along the upper branch of the lake and offers electric to full hookup sites. Cam[ground has two loops, playgrounds, restroom, showers and shoreline fishing opporttunities.\u00a0</p>\n<h2>Recreation</h2>\n<p>Guyandotte camground resides on RD Bailey Lake which offers great fishing, boating, trail hiking and superior hunting opportunities.\u00a0</p>\n<h2>Facilities</h2>\n<p>The campgroiund offers developed showerhouses and  playgrounds.\u00a0</p>\n\n<h2>Nearby Attractions</h2>\n<p>Big Branch Shelter</p>\n<p>Visitor Center Shelter</p>\n<p>Guyandotte Point Shelter</p>\n<p>RD Bailey Lake\u00a0</p>\n<p>RD Bailey Lake Visitor Center</p>\n<p>Hatfield & Maccoy ATV Trails\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10235835",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
       }
     }
   ]

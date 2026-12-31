@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generation": "5452df7ead988469",
+ "generation": "16768b2b220a7ab5",
  "rows": [
   {
    "facility_id": "14545",
@@ -55,6 +55,60 @@
    "role": "nonvisitor",
    "reason": "name",
    "rv_equipment": false
+  },
+  {
+   "facility_id": "156340",
+   "campsite_id": "667571",
+   "name": "E01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "156340",
+   "campsite_id": "667572",
+   "name": "E02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "156340",
+   "campsite_id": "667573",
+   "name": "E03",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "156340",
+   "campsite_id": "667574",
+   "name": "E04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "156340",
+   "campsite_id": "667575",
+   "name": "E05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "156340",
+   "campsite_id": "667625",
+   "name": "E11",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
   },
   {
    "facility_id": "202063",
@@ -21774,6 +21828,69 @@
    "rv_equipment": false
   },
   {
+   "facility_id": "232512",
+   "campsite_id": "288363",
+   "name": "XXX",
+   "type": "MANAGEMENT",
+   "role": "nonvisitor",
+   "reason": "name",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232512",
+   "campsite_id": "69130",
+   "name": "XXX4",
+   "type": "MANAGEMENT",
+   "role": "nonvisitor",
+   "reason": "name",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232512",
+   "campsite_id": "69550",
+   "name": "XXX2",
+   "type": "MANAGEMENT",
+   "role": "nonvisitor",
+   "reason": "name",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232512",
+   "campsite_id": "69589",
+   "name": "XXX5",
+   "type": "MANAGEMENT",
+   "role": "nonvisitor",
+   "reason": "name",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232512",
+   "campsite_id": "69685",
+   "name": "XXX1",
+   "type": "MANAGEMENT",
+   "role": "nonvisitor",
+   "reason": "name",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232512",
+   "campsite_id": "69780",
+   "name": "XXX6",
+   "type": "MANAGEMENT",
+   "role": "nonvisitor",
+   "reason": "name",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232512",
+   "campsite_id": "69783",
+   "name": "XXX3",
+   "type": "MANAGEMENT",
+   "role": "nonvisitor",
+   "reason": "name",
+   "rv_equipment": false
+  },
+  {
    "facility_id": "232515",
    "campsite_id": "43939",
    "name": "36",
@@ -21945,12 +22062,534 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "232543",
+   "campsite_id": "47498",
+   "name": "16",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232545",
+   "campsite_id": "52319",
+   "name": "59",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232545",
+   "campsite_id": "52805",
+   "name": "05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232546",
+   "campsite_id": "9844",
+   "name": "47",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232546",
+   "campsite_id": "9859",
+   "name": "21",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "21718",
+   "name": "B04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "21730",
+   "name": "E10",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "21731",
+   "name": "E19",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29053",
+   "name": "B07",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29059",
+   "name": "E14",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29060",
+   "name": "E01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29238",
+   "name": "B03",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29270",
+   "name": "E06",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29275",
+   "name": "E18",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29278",
+   "name": "E07",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29291",
+   "name": "E23",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29308",
+   "name": "E09A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29348",
+   "name": "E16",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29352",
+   "name": "E09",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29356",
+   "name": "E22",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29465",
+   "name": "E21",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29467",
+   "name": "E03A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29482",
+   "name": "E12A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29490",
+   "name": "E04A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29496",
+   "name": "E05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29539",
+   "name": "E20",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29608",
+   "name": "E08",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29624",
+   "name": "E11",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29636",
+   "name": "C07A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29700",
+   "name": "E15A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29721",
+   "name": "E12",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29727",
+   "name": "E07A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29754",
+   "name": "E04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29767",
+   "name": "E02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29770",
+   "name": "E13",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29816",
+   "name": "E01A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29823",
+   "name": "E16A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29848",
+   "name": "E17",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29880",
+   "name": "E11A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29902",
+   "name": "E24",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29922",
+   "name": "E14A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29923",
+   "name": "E15",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29932",
+   "name": "C18A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29941",
+   "name": "B01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232549",
+   "campsite_id": "29989",
+   "name": "E03",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "232552",
    "campsite_id": "11846",
    "name": "01",
    "type": "MANAGEMENT",
    "role": "unknown",
    "reason": "status Not Available",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232553",
+   "campsite_id": "69362",
+   "name": "G04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232553",
+   "campsite_id": "69449",
+   "name": "G10",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232553",
+   "campsite_id": "70062",
+   "name": "E21",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232553",
+   "campsite_id": "70116",
+   "name": "G11",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232553",
+   "campsite_id": "70132",
+   "name": "G12",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232553",
+   "campsite_id": "70280",
+   "name": "G01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232553",
+   "campsite_id": "70435",
+   "name": "G07",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232553",
+   "campsite_id": "70436",
+   "name": "G05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232553",
+   "campsite_id": "70493",
+   "name": "G08",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232553",
+   "campsite_id": "70552",
+   "name": "G03",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232553",
+   "campsite_id": "70638",
+   "name": "G02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232553",
+   "campsite_id": "70671",
+   "name": "G06",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232553",
+   "campsite_id": "70856",
+   "name": "G09",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -21972,12 +22611,336 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "232564",
+   "campsite_id": "73613",
+   "name": "39",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232564",
+   "campsite_id": "73659",
+   "name": "40",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232564",
+   "campsite_id": "73672",
+   "name": "38",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "232566",
    "campsite_id": "11627",
    "name": "C01",
    "type": "MANAGEMENT",
    "role": "nonvisitor",
    "reason": "status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "70252",
+   "name": "L18",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "70420",
+   "name": "L04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "70503",
+   "name": "I20",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "70527",
+   "name": "I21",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "70650",
+   "name": "I11",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "70667",
+   "name": "S07",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "70744",
+   "name": "I08",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "70761",
+   "name": "I23",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "70843",
+   "name": "S05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "70904",
+   "name": "I07",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71078",
+   "name": "S03",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71080",
+   "name": "I12",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71086",
+   "name": "I09",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71092",
+   "name": "I06",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71141",
+   "name": "S09",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71180",
+   "name": "S04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71190",
+   "name": "S10",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71255",
+   "name": "S01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71257",
+   "name": "I19",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71320",
+   "name": "I10",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71331",
+   "name": "S06",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71437",
+   "name": "I22",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71512",
+   "name": "S02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71532",
+   "name": "I17",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71545",
+   "name": "I15",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71611",
+   "name": "I14",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71795",
+   "name": "S08",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71845",
+   "name": "I13",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71900",
+   "name": "L15",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232567",
+   "campsite_id": "71934",
+   "name": "I05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232570",
+   "campsite_id": "19798",
+   "name": "09",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232570",
+   "campsite_id": "19802",
+   "name": "Host2",
+   "type": "MANAGEMENT",
+   "role": "nonvisitor",
+   "reason": "name",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232570",
+   "campsite_id": "19807",
+   "name": "Host1",
+   "type": "MANAGEMENT",
+   "role": "nonvisitor",
+   "reason": "name",
    "rv_equipment": true
   },
   {
@@ -22062,6 +23025,177 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "232575",
+   "campsite_id": "11879",
+   "name": "52",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11880",
+   "name": "57",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11881",
+   "name": "10",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11889",
+   "name": "C",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11892",
+   "name": "51",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11900",
+   "name": "15A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11901",
+   "name": "16",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11902",
+   "name": "A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11906",
+   "name": "54",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11907",
+   "name": "17",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11908",
+   "name": "D",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11915",
+   "name": "B",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11916",
+   "name": "55",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11922",
+   "name": "F",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11923",
+   "name": "53",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11924",
+   "name": "56",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11925",
+   "name": "G",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11927",
+   "name": "15",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232575",
+   "campsite_id": "11934",
+   "name": "E",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
    "facility_id": "232580",
    "campsite_id": "19848",
    "name": "B60",
@@ -22104,6 +23238,42 @@
    "type": "MANAGEMENT",
    "role": "unknown",
    "reason": "status Not Available",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232583",
+   "campsite_id": "38120",
+   "name": "31",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232583",
+   "campsite_id": "38198",
+   "name": "29",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232583",
+   "campsite_id": "38396",
+   "name": "E08",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232583",
+   "campsite_id": "38772",
+   "name": "28",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -22251,6 +23421,24 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "232589",
+   "campsite_id": "71835",
+   "name": "050",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232589",
+   "campsite_id": "72060",
+   "name": "099",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "232590",
    "campsite_id": "41282",
    "name": "01",
@@ -22386,6 +23574,384 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "232597",
+   "campsite_id": "25013",
+   "name": "C02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25051",
+   "name": "D48",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25059",
+   "name": "B02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25180",
+   "name": "C04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25200",
+   "name": "B07A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25247",
+   "name": "C03",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25263",
+   "name": "C01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25350",
+   "name": "B03A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25378",
+   "name": "B04A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25454",
+   "name": "C06",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25615",
+   "name": "B01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25672",
+   "name": "D43",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25789",
+   "name": "B05A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25832",
+   "name": "C05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25927",
+   "name": "B01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25940",
+   "name": "B02A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "25986",
+   "name": "B09A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232597",
+   "campsite_id": "26175",
+   "name": "B06A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232598",
+   "campsite_id": "23741",
+   "name": "35",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232598",
+   "campsite_id": "24023",
+   "name": "12",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232598",
+   "campsite_id": "24032",
+   "name": "33",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232598",
+   "campsite_id": "24113",
+   "name": "01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232598",
+   "campsite_id": "24382",
+   "name": "32",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232598",
+   "campsite_id": "24403",
+   "name": "06",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232598",
+   "campsite_id": "24916",
+   "name": "34",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232600",
+   "campsite_id": "49476",
+   "name": "004",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232600",
+   "campsite_id": "49793",
+   "name": "040",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232600",
+   "campsite_id": "50643",
+   "name": "094",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232600",
+   "campsite_id": "50699",
+   "name": "062",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232600",
+   "campsite_id": "50762",
+   "name": "071",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232602",
+   "campsite_id": "288506",
+   "name": "XXX",
+   "type": "MANAGEMENT",
+   "role": "nonvisitor",
+   "reason": "name",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232602",
+   "campsite_id": "59441",
+   "name": "48",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232602",
+   "campsite_id": "59760",
+   "name": "30",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232602",
+   "campsite_id": "60024",
+   "name": "35",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232602",
+   "campsite_id": "60138",
+   "name": "36",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232602",
+   "campsite_id": "60167",
+   "name": "33",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232602",
+   "campsite_id": "60233",
+   "name": "37",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232602",
+   "campsite_id": "60392",
+   "name": "32",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232602",
+   "campsite_id": "60447",
+   "name": "34",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232602",
+   "campsite_id": "60534",
+   "name": "38",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232602",
+   "campsite_id": "60599",
+   "name": "31",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232602",
+   "campsite_id": "60965",
+   "name": "39",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
    "facility_id": "232604",
    "campsite_id": "33241",
    "name": "GA1",
@@ -22411,6 +23977,141 @@
    "role": "nonvisitor",
    "reason": "status",
    "rv_equipment": true
+  },
+  {
+   "facility_id": "232605",
+   "campsite_id": "46074",
+   "name": "B05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232605",
+   "campsite_id": "46115",
+   "name": "B04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232605",
+   "campsite_id": "46179",
+   "name": "A14",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232605",
+   "campsite_id": "46293",
+   "name": "A08A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232605",
+   "campsite_id": "46409",
+   "name": "A30",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232605",
+   "campsite_id": "46535",
+   "name": "A02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232605",
+   "campsite_id": "46656",
+   "name": "A13A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232605",
+   "campsite_id": "46669",
+   "name": "A19",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232605",
+   "campsite_id": "46776",
+   "name": "A06",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232605",
+   "campsite_id": "46868",
+   "name": "B03",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232605",
+   "campsite_id": "46896",
+   "name": "B02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232605",
+   "campsite_id": "46953",
+   "name": "A09A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232605",
+   "campsite_id": "46983",
+   "name": "A04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232605",
+   "campsite_id": "46998",
+   "name": "A10A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232606",
+   "campsite_id": "56165",
+   "name": "090",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
   },
   {
    "facility_id": "232608",
@@ -22446,6 +24147,24 @@
    "type": "MANAGEMENT",
    "role": "nonvisitor",
    "reason": "status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232612",
+   "campsite_id": "49842",
+   "name": "066",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232613",
+   "campsite_id": "55390",
+   "name": "A01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -22638,6 +24357,69 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "232622",
+   "campsite_id": "69391",
+   "name": "073",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232622",
+   "campsite_id": "69411",
+   "name": "013",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232622",
+   "campsite_id": "69593",
+   "name": "023",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232623",
+   "campsite_id": "50163",
+   "name": "110",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232623",
+   "campsite_id": "50302",
+   "name": "097",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232623",
+   "campsite_id": "50977",
+   "name": "013",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232626",
+   "campsite_id": "53836",
+   "name": "31",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "232627",
    "campsite_id": "27484",
    "name": "01",
@@ -22692,6 +24474,51 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "232636",
+   "campsite_id": "36184",
+   "name": "02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232636",
+   "campsite_id": "36249",
+   "name": "07",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232636",
+   "campsite_id": "36739",
+   "name": "01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232641",
+   "campsite_id": "31437",
+   "name": "16",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232642",
+   "campsite_id": "74899",
+   "name": "047",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "232645",
    "campsite_id": "37016",
    "name": "022",
@@ -22719,12 +24546,354 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "232646",
+   "campsite_id": "10738",
+   "name": "13",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232649",
+   "campsite_id": "17392",
+   "name": "A04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232649",
+   "campsite_id": "17393",
+   "name": "A08",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232651",
+   "campsite_id": "13340",
+   "name": "11",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232654",
+   "campsite_id": "20576",
+   "name": "111",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232654",
+   "campsite_id": "20606",
+   "name": "114",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232654",
+   "campsite_id": "20609",
+   "name": "132",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232654",
+   "campsite_id": "20615",
+   "name": "027",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232654",
+   "campsite_id": "20632",
+   "name": "071",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232654",
+   "campsite_id": "20659",
+   "name": "028",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232654",
+   "campsite_id": "20671",
+   "name": "121",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232654",
+   "campsite_id": "20681",
+   "name": "106",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232654",
+   "campsite_id": "20682",
+   "name": "026",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "28021",
+   "name": "B05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "28072",
+   "name": "C03",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "28108",
+   "name": "B07",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "28143",
+   "name": "B16",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "28208",
+   "name": "B02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "28308",
+   "name": "C04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "28386",
+   "name": "C05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "28557",
+   "name": "B08",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "28695",
+   "name": "B10",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "28830",
+   "name": "B03",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "28836",
+   "name": "B06",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "28909",
+   "name": "F04A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "29154",
+   "name": "B12",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "29168",
+   "name": "B09",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "29397",
+   "name": "B01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "29524",
+   "name": "B15",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "29554",
+   "name": "B04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "29621",
+   "name": "B14",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "29648",
+   "name": "B13",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "29740",
+   "name": "C01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "29861",
+   "name": "C02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232659",
+   "campsite_id": "29916",
+   "name": "B11",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "232665",
    "campsite_id": "19097",
    "name": "60",
    "type": "MANAGEMENT",
    "role": "nonvisitor",
    "reason": "status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232668",
+   "campsite_id": "72024",
+   "name": "01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232668",
+   "campsite_id": "72070",
+   "name": "92",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232668",
+   "campsite_id": "72147",
+   "name": "20",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -22755,6 +24924,87 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "232670",
+   "campsite_id": "50034",
+   "name": "B01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232670",
+   "campsite_id": "50454",
+   "name": "PA1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232670",
+   "campsite_id": "50738",
+   "name": "GA1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232671",
+   "campsite_id": "37262",
+   "name": "13",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232671",
+   "campsite_id": "37299",
+   "name": "18",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232671",
+   "campsite_id": "37369",
+   "name": "17",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232671",
+   "campsite_id": "37571",
+   "name": "16",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232671",
+   "campsite_id": "37750",
+   "name": "14",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232671",
+   "campsite_id": "37939",
+   "name": "12",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "232673",
    "campsite_id": "26645",
    "name": "002",
@@ -22782,6 +25032,15 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "232682",
+   "campsite_id": "23610",
+   "name": "27",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "232684",
    "campsite_id": "55555",
    "name": "31",
@@ -22797,6 +25056,213 @@
    "type": "MANAGEMENT",
    "role": "nonvisitor",
    "reason": "status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232685",
+   "campsite_id": "33033",
+   "name": "55",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232685",
+   "campsite_id": "33768",
+   "name": "56",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232687",
+   "campsite_id": "14012",
+   "name": "001",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232687",
+   "campsite_id": "14029",
+   "name": "002",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232687",
+   "campsite_id": "14068",
+   "name": "023",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232690",
+   "campsite_id": "55550",
+   "name": "006",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232691",
+   "campsite_id": "37451",
+   "name": "R07",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232691",
+   "campsite_id": "37455",
+   "name": "R08",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232691",
+   "campsite_id": "37507",
+   "name": "A45",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232691",
+   "campsite_id": "37525",
+   "name": "R09",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232691",
+   "campsite_id": "37634",
+   "name": "A03",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232691",
+   "campsite_id": "37804",
+   "name": "R10",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232694",
+   "campsite_id": "52228",
+   "name": "086",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232694",
+   "campsite_id": "52558",
+   "name": "087",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232695",
+   "campsite_id": "73064",
+   "name": "162",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232695",
+   "campsite_id": "73138",
+   "name": "182",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232695",
+   "campsite_id": "73161",
+   "name": "092",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232695",
+   "campsite_id": "73355",
+   "name": "077",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232695",
+   "campsite_id": "73429",
+   "name": "095",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232695",
+   "campsite_id": "73618",
+   "name": "048",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232695",
+   "campsite_id": "73658",
+   "name": "093",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232695",
+   "campsite_id": "73754",
+   "name": "096",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232695",
+   "campsite_id": "73774",
+   "name": "094",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -22854,12 +25320,363 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "232698",
+   "campsite_id": "38665",
+   "name": "84",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232699",
+   "campsite_id": "72781",
+   "name": "75",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232699",
+   "campsite_id": "72903",
+   "name": "43",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232699",
+   "campsite_id": "72914",
+   "name": "07",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "232702",
    "campsite_id": "28804",
    "name": "16",
    "type": "MANAGEMENT",
    "role": "nonvisitor",
    "reason": "status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46029",
+   "name": "H05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46171",
+   "name": "H01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46248",
+   "name": "H03",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46361",
+   "name": "I05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46369",
+   "name": "D06A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46563",
+   "name": "I16",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46567",
+   "name": "I04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46569",
+   "name": "I13",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46596",
+   "name": "I12",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46602",
+   "name": "H04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46728",
+   "name": "I07",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46812",
+   "name": "I08",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46837",
+   "name": "G03",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46914",
+   "name": "I03",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46936",
+   "name": "I10",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "46980",
+   "name": "D03A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47010",
+   "name": "D05A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47045",
+   "name": "I01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47081",
+   "name": "H02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47092",
+   "name": "G02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47118",
+   "name": "E08",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47174",
+   "name": "E07",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47239",
+   "name": "G05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47364",
+   "name": "I02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47366",
+   "name": "I09",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47463",
+   "name": "I14",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47475",
+   "name": "F04A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47553",
+   "name": "I15",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47599",
+   "name": "F03A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47630",
+   "name": "D01A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47738",
+   "name": "D08A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47744",
+   "name": "I06",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47766",
+   "name": "G04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47858",
+   "name": "I17",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232703",
+   "campsite_id": "47939",
+   "name": "I11",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -22872,12 +25689,282 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "232709",
+   "campsite_id": "10010",
+   "name": "39",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232709",
+   "campsite_id": "10013",
+   "name": "019",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232709",
+   "campsite_id": "10016",
+   "name": "25",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232709",
+   "campsite_id": "10018",
+   "name": "41",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232709",
+   "campsite_id": "10021",
+   "name": "018",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232709",
+   "campsite_id": "10022",
+   "name": "24",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232709",
+   "campsite_id": "10024",
+   "name": "42",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232709",
+   "campsite_id": "9984",
+   "name": "27",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232709",
+   "campsite_id": "9989",
+   "name": "020",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232709",
+   "campsite_id": "9990",
+   "name": "021",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232709",
+   "campsite_id": "9991",
+   "name": "28",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232710",
+   "campsite_id": "26232",
+   "name": "B27",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232710",
+   "campsite_id": "26395",
+   "name": "A01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232710",
+   "campsite_id": "26609",
+   "name": "B25",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232713",
+   "campsite_id": "41084",
+   "name": "A04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232713",
+   "campsite_id": "41145",
+   "name": "B15A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232713",
+   "campsite_id": "41269",
+   "name": "B03A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232713",
+   "campsite_id": "41453",
+   "name": "D15",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232713",
+   "campsite_id": "41715",
+   "name": "A07",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232713",
+   "campsite_id": "41742",
+   "name": "D16",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232714",
+   "campsite_id": "27804",
+   "name": "14",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "232715",
    "campsite_id": "31285",
    "name": "150",
    "type": "MANAGEMENT",
    "role": "nonvisitor",
    "reason": "status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232720",
+   "campsite_id": "37355",
+   "name": "A09",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232720",
+   "campsite_id": "37502",
+   "name": "A08",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232720",
+   "campsite_id": "37612",
+   "name": "A04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232720",
+   "campsite_id": "37806",
+   "name": "A05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232720",
+   "campsite_id": "37867",
+   "name": "A06",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232720",
+   "campsite_id": "38132",
+   "name": "B18",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232720",
+   "campsite_id": "38216",
+   "name": "B17",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232720",
+   "campsite_id": "38381",
+   "name": "A07",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232721",
+   "campsite_id": "23011",
+   "name": "D05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -22917,6 +26004,42 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "232726",
+   "campsite_id": "38842",
+   "name": "16",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232728",
+   "campsite_id": "36361",
+   "name": "13",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232728",
+   "campsite_id": "36769",
+   "name": "Host1",
+   "type": "MANAGEMENT",
+   "role": "nonvisitor",
+   "reason": "name",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232728",
+   "campsite_id": "36910",
+   "name": "17",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "232730",
    "campsite_id": "35436",
    "name": "06",
@@ -22953,6 +26076,186 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "232737",
+   "campsite_id": "56078",
+   "name": "76",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "56144",
+   "name": "79",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "56158",
+   "name": "30",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "56181",
+   "name": "84",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "56188",
+   "name": "GS",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "56264",
+   "name": "80",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "56284",
+   "name": "73",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "56370",
+   "name": "15",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "56527",
+   "name": "77",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "56539",
+   "name": "78",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "56754",
+   "name": "83",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "56781",
+   "name": "81",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "56828",
+   "name": "75",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "56846",
+   "name": "85",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "56974",
+   "name": "82",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "57352",
+   "name": "74",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232737",
+   "campsite_id": "57381",
+   "name": "72",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232740",
+   "campsite_id": "38130",
+   "name": "22",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232740",
+   "campsite_id": "38139",
+   "name": "27",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "232740",
+   "campsite_id": "38362",
+   "name": "26-H",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "232741",
    "campsite_id": "23654",
    "name": "101",
@@ -22977,6 +26280,78 @@
    "type": "MANAGEMENT",
    "role": "unknown",
    "reason": "status Not Available",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232747",
+   "campsite_id": "75122",
+   "name": "04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232747",
+   "campsite_id": "75274",
+   "name": "42",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232749",
+   "campsite_id": "39800",
+   "name": "043",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232751",
+   "campsite_id": "56245",
+   "name": "031",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232752",
+   "campsite_id": "60277",
+   "name": "054",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232752",
+   "campsite_id": "60342",
+   "name": "065",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232752",
+   "campsite_id": "60435",
+   "name": "038",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "232752",
+   "campsite_id": "60843",
+   "name": "003",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -25149,6 +28524,51 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "233098",
+   "campsite_id": "13439",
+   "name": "E06",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233098",
+   "campsite_id": "13457",
+   "name": "E05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233098",
+   "campsite_id": "13478",
+   "name": "C09",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233098",
+   "campsite_id": "13482",
+   "name": "E15",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233098",
+   "campsite_id": "13522",
+   "name": "E21",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233119",
    "campsite_id": "10001363",
    "name": "Site# 01",
@@ -25743,6 +29163,60 @@
    "rv_equipment": false
   },
   {
+   "facility_id": "233413",
+   "campsite_id": "332535",
+   "name": "114-25",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233413",
+   "campsite_id": "332536",
+   "name": "126-32",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233413",
+   "campsite_id": "49045",
+   "name": "008",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233413",
+   "campsite_id": "49446",
+   "name": "083",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233413",
+   "campsite_id": "49705",
+   "name": "084",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233413",
+   "campsite_id": "55418",
+   "name": "113",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233414",
    "campsite_id": "12103",
    "name": "57",
@@ -25887,6 +29361,1194 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "233426",
+   "campsite_id": "74100",
+   "name": "A49",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233426",
+   "campsite_id": "74463",
+   "name": "A47",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233426",
+   "campsite_id": "74486",
+   "name": "A48",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233431",
+   "campsite_id": "38571",
+   "name": "LG06",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233434",
+   "campsite_id": "32269",
+   "name": "26",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233434",
+   "campsite_id": "32374",
+   "name": "27",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233434",
+   "campsite_id": "32594",
+   "name": "49",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233434",
+   "campsite_id": "32750",
+   "name": "01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233434",
+   "campsite_id": "33592",
+   "name": "25",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24015",
+   "name": "B033",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24019",
+   "name": "B147",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24025",
+   "name": "B096",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24028",
+   "name": "B143",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24036",
+   "name": "TATA",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24043",
+   "name": "B050",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24046",
+   "name": "B015",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24052",
+   "name": "B103",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24065",
+   "name": "B153",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24067",
+   "name": "B018",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24074",
+   "name": "B160",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24081",
+   "name": "B102",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24098",
+   "name": "B023",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24103",
+   "name": "B034",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24132",
+   "name": "B109",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24137",
+   "name": "B150",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24138",
+   "name": "B094",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24144",
+   "name": "B152",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24150",
+   "name": "B008",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24151",
+   "name": "B145",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24162",
+   "name": "B030",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24165",
+   "name": "B104",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24173",
+   "name": "B108",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24209",
+   "name": "B122",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24224",
+   "name": "B124",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24231",
+   "name": "B140",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24235",
+   "name": "B120",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24241",
+   "name": "B149",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24244",
+   "name": "B138",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24256",
+   "name": "B148",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24261",
+   "name": "B134",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24265",
+   "name": "B151",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24273",
+   "name": "B107",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24275",
+   "name": "B164",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24281",
+   "name": "B110",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24302",
+   "name": "B024",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24303",
+   "name": "B035",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24310",
+   "name": "B116",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24330",
+   "name": "B114",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24332",
+   "name": "B136",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24336",
+   "name": "B049",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24345",
+   "name": "B031",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24356",
+   "name": "B020",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24395",
+   "name": "Little Bear",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24400",
+   "name": "B009",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24413",
+   "name": "B111",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24414",
+   "name": "B099",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24415",
+   "name": "B105",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24420",
+   "name": "B127",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24426",
+   "name": "B039",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24433",
+   "name": "B007",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24445",
+   "name": "B118",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24446",
+   "name": "B004",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24473",
+   "name": "B026",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24476",
+   "name": "B159",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24502",
+   "name": "B016",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24503",
+   "name": "B037",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24505",
+   "name": "B133",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24507",
+   "name": "B028",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24517",
+   "name": "B097",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24535",
+   "name": "B130",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24536",
+   "name": "B045",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24538",
+   "name": "B144",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24550",
+   "name": "B036",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24551",
+   "name": "B128",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24554",
+   "name": "B098",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24566",
+   "name": "B123",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24569",
+   "name": "B101",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24574",
+   "name": "B025",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24580",
+   "name": "B100",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24584",
+   "name": "B156",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24590",
+   "name": "B157",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24594",
+   "name": "B146",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24598",
+   "name": "B003",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24615",
+   "name": "B012",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24658",
+   "name": "B126",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24660",
+   "name": "B131",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24674",
+   "name": "B048",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24680",
+   "name": "B106",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24682",
+   "name": "B121",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24688",
+   "name": "B001",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24697",
+   "name": "B029",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24716",
+   "name": "B022",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24737",
+   "name": "B132",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24738",
+   "name": "B013",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24749",
+   "name": "B051",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24754",
+   "name": "B142",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24763",
+   "name": "B139",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24764",
+   "name": "B158",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24772",
+   "name": "DEER CAMP",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24778",
+   "name": "B032",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24779",
+   "name": "B163",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24783",
+   "name": "B010",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24784",
+   "name": "B113",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24805",
+   "name": "B046",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24823",
+   "name": "B041",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24832",
+   "name": "B115",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24833",
+   "name": "B141",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24838",
+   "name": "B014",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24840",
+   "name": "B005",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24844",
+   "name": "B135",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24845",
+   "name": "B006",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24852",
+   "name": "B038",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24856",
+   "name": "B042",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24859",
+   "name": "B011",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24876",
+   "name": "B017",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24877",
+   "name": "B027",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24887",
+   "name": "B019",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24896",
+   "name": "B137",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24905",
+   "name": "B161",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24910",
+   "name": "B162",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24913",
+   "name": "B155",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24918",
+   "name": "B129",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24924",
+   "name": "B044",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24927",
+   "name": "B095",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24933",
+   "name": "B154",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24940",
+   "name": "B125",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24950",
+   "name": "B043",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24961",
+   "name": "B040",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24975",
+   "name": "B119",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24980",
+   "name": "B117",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24986",
+   "name": "B002",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233437",
+   "campsite_id": "24990",
+   "name": "B021",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233441",
    "campsite_id": "49007",
    "name": "A053",
@@ -25911,6 +30573,33 @@
    "type": "MANAGEMENT",
    "role": "unknown",
    "reason": "status Not Available",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233449",
+   "campsite_id": "60970",
+   "name": "S-1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233459",
+   "campsite_id": "39392",
+   "name": "24",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233459",
+   "campsite_id": "39678",
+   "name": "43",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -26373,6 +31062,15 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "233467",
+   "campsite_id": "37570",
+   "name": "73",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233468",
    "campsite_id": "28614",
    "name": "GA2",
@@ -26436,12 +31134,435 @@
    "rv_equipment": false
   },
   {
+   "facility_id": "233473",
+   "campsite_id": "51165",
+   "name": "68",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233473",
+   "campsite_id": "51176",
+   "name": "D-4",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233473",
+   "campsite_id": "51394",
+   "name": "66",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233473",
+   "campsite_id": "51419",
+   "name": "73",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233473",
+   "campsite_id": "51546",
+   "name": "67",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233473",
+   "campsite_id": "51577",
+   "name": "74",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233473",
+   "campsite_id": "51578",
+   "name": "D-2",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233473",
+   "campsite_id": "51791",
+   "name": "D-1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233473",
+   "campsite_id": "51942",
+   "name": "D-3",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233474",
+   "campsite_id": "15788",
+   "name": "(delete)B014",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233474",
+   "campsite_id": "15790",
+   "name": "(delete)B004",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233474",
+   "campsite_id": "15809",
+   "name": "(delete)B012",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233474",
+   "campsite_id": "15838",
+   "name": "delete",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233474",
+   "campsite_id": "15861",
+   "name": "(delete)B011",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233483",
    "campsite_id": "27678",
    "name": "001",
    "type": "MANAGEMENT",
    "role": "unknown",
    "reason": "status Open",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233485",
+   "campsite_id": "72190",
+   "name": "079",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233485",
+   "campsite_id": "72446",
+   "name": "080",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233485",
+   "campsite_id": "72472",
+   "name": "081",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233485",
+   "campsite_id": "72701",
+   "name": "082",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233485",
+   "campsite_id": "72912",
+   "name": "T10",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233485",
+   "campsite_id": "72928",
+   "name": "084",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233485",
+   "campsite_id": "72988",
+   "name": "083",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233485",
+   "campsite_id": "72990",
+   "name": "078",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233485",
+   "campsite_id": "73000",
+   "name": "077",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "29044",
+   "name": "63",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "29598",
+   "name": "35",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "94887",
+   "name": "B-1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "94888",
+   "name": "B-6",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "94889",
+   "name": "B-3",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "94890",
+   "name": "B-5",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "94891",
+   "name": "A-1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "94892",
+   "name": "B-4",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "94893",
+   "name": "B-2",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "94894",
+   "name": "A-5",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "94895",
+   "name": "A-4",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "94896",
+   "name": "A-6",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "94897",
+   "name": "A-2",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "94898",
+   "name": "A-3",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233486",
+   "campsite_id": "94899",
+   "name": "B-7",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233488",
+   "campsite_id": "10075",
+   "name": "A024 - Vol.",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233488",
+   "campsite_id": "10102",
+   "name": "A021 - Vol.",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233489",
+   "campsite_id": "33088",
+   "name": "37",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233489",
+   "campsite_id": "33776",
+   "name": "36",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233489",
+   "campsite_id": "97057",
+   "name": "West End Shelter 3 - Overnight Use",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233489",
+   "campsite_id": "97058",
+   "name": "West End Shelter 2 - Overnight Use",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233490",
+   "campsite_id": "23545",
+   "name": "064",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233490",
+   "campsite_id": "23553",
+   "name": "003",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233490",
+   "campsite_id": "23596",
+   "name": "043",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -26580,6 +31701,132 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "233496",
+   "campsite_id": "22290",
+   "name": "022",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233496",
+   "campsite_id": "22323",
+   "name": "049",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233496",
+   "campsite_id": "22324",
+   "name": "010",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233496",
+   "campsite_id": "22699",
+   "name": "092",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233496",
+   "campsite_id": "22719",
+   "name": "137",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233496",
+   "campsite_id": "22744",
+   "name": "113",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233503",
+   "campsite_id": "9047",
+   "name": "01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233506",
+   "campsite_id": "53207",
+   "name": "80",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233508",
+   "campsite_id": "10187937",
+   "name": "33",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233509",
+   "campsite_id": "42919",
+   "name": "009",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233509",
+   "campsite_id": "43172",
+   "name": "030",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233509",
+   "campsite_id": "43246",
+   "name": "023",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233509",
+   "campsite_id": "43625",
+   "name": "008",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233510",
+   "campsite_id": "9349",
+   "name": "HOST",
+   "type": "MANAGEMENT",
+   "role": "nonvisitor",
+   "reason": "name",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233511",
    "campsite_id": "58110",
    "name": "N32",
@@ -26613,6 +31860,132 @@
    "type": "MANAGEMENT",
    "role": "nonvisitor",
    "reason": "status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233513",
+   "campsite_id": "35966",
+   "name": "CGA00",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233516",
+   "campsite_id": "22455",
+   "name": "038",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233516",
+   "campsite_id": "22456",
+   "name": "048",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233516",
+   "campsite_id": "22838",
+   "name": "137",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233516",
+   "campsite_id": "22842",
+   "name": "084",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233516",
+   "campsite_id": "22862",
+   "name": "058",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233516",
+   "campsite_id": "22896",
+   "name": "022",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233516",
+   "campsite_id": "22902",
+   "name": "050",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233516",
+   "campsite_id": "22916",
+   "name": "020",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233517",
+   "campsite_id": "312715",
+   "name": "T-20",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233517",
+   "campsite_id": "51185",
+   "name": "016",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233517",
+   "campsite_id": "51437",
+   "name": "A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233517",
+   "campsite_id": "51459",
+   "name": "014",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233517",
+   "campsite_id": "51571",
+   "name": "B",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -26949,6 +32322,15 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "233521",
+   "campsite_id": "39999",
+   "name": "01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233523",
    "campsite_id": "15873",
    "name": "064",
@@ -26974,6 +32356,60 @@
    "role": "unknown",
    "reason": "status Not Available",
    "rv_equipment": true
+  },
+  {
+   "facility_id": "233526",
+   "campsite_id": "10049965",
+   "name": "01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233526",
+   "campsite_id": "10049966",
+   "name": "02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233526",
+   "campsite_id": "36090",
+   "name": "34",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233526",
+   "campsite_id": "36179",
+   "name": "33",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233526",
+   "campsite_id": "36398",
+   "name": "36",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233526",
+   "campsite_id": "36662",
+   "name": "64",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
   },
   {
    "facility_id": "233529",
@@ -27135,6 +32571,87 @@
    "type": "MANAGEMENT",
    "role": "nonvisitor",
    "reason": "status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233532",
+   "campsite_id": "39064",
+   "name": "100",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233532",
+   "campsite_id": "39299",
+   "name": "082",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233532",
+   "campsite_id": "39568",
+   "name": "021",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233532",
+   "campsite_id": "39758",
+   "name": "099",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233532",
+   "campsite_id": "40063",
+   "name": "103",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233532",
+   "campsite_id": "40234",
+   "name": "029",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233532",
+   "campsite_id": "40301",
+   "name": "079",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233532",
+   "campsite_id": "40510",
+   "name": "028",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233536",
+   "campsite_id": "20878",
+   "name": "02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -27381,6 +32898,33 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "233542",
+   "campsite_id": "57084",
+   "name": "019",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233542",
+   "campsite_id": "57156",
+   "name": "123",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233543",
+   "campsite_id": "10864",
+   "name": "17",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233547",
    "campsite_id": "50022",
    "name": "055",
@@ -27405,6 +32949,78 @@
    "type": "MANAGEMENT",
    "role": "unknown",
    "reason": "status Not Available",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233551",
+   "campsite_id": "71058",
+   "name": "GC-2",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233551",
+   "campsite_id": "71450",
+   "name": "00C",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233551",
+   "campsite_id": "71909",
+   "name": "00D",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233551",
+   "campsite_id": "71920",
+   "name": "103",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233551",
+   "campsite_id": "71978",
+   "name": "001",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233551",
+   "campsite_id": "72636",
+   "name": "00A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233551",
+   "campsite_id": "72785",
+   "name": "GC-1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233551",
+   "campsite_id": "72984",
+   "name": "104",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -27489,6 +33105,717 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "233555",
+   "campsite_id": "12283",
+   "name": "SHEL",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233556",
+   "campsite_id": "13061",
+   "name": "B025 - Vol",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233556",
+   "campsite_id": "13099",
+   "name": "B026 - Vol.",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233556",
+   "campsite_id": "13143",
+   "name": "B024- Vol.",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233557",
+   "campsite_id": "17658",
+   "name": "GRP6",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233557",
+   "campsite_id": "17669",
+   "name": "GRP5",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233557",
+   "campsite_id": "17670",
+   "name": "GRP3",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233557",
+   "campsite_id": "17676",
+   "name": "GRP2",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233557",
+   "campsite_id": "17677",
+   "name": "GRP4",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40078",
+   "name": "075",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40091",
+   "name": "063",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40104",
+   "name": "066",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40126",
+   "name": "065",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40149",
+   "name": "076",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40184",
+   "name": "062",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40275",
+   "name": "068",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40287",
+   "name": "073",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40325",
+   "name": "064",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40357",
+   "name": "070",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40360",
+   "name": "060",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40407",
+   "name": "072",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40414",
+   "name": "069",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40419",
+   "name": "067",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40431",
+   "name": "074",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40538",
+   "name": "058",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40723",
+   "name": "061",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40741",
+   "name": "059",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40774",
+   "name": "071",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40812",
+   "name": "057",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233559",
+   "campsite_id": "40846",
+   "name": "056",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23878",
+   "name": "083",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23879",
+   "name": "085",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23880",
+   "name": "112",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23881",
+   "name": "114",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23882",
+   "name": "122",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23883",
+   "name": "124",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23884",
+   "name": "126",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23894",
+   "name": "117",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23896",
+   "name": "106",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23897",
+   "name": "121",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23898",
+   "name": "129",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23901",
+   "name": "044",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23905",
+   "name": "109",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23906",
+   "name": "116",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23907",
+   "name": "002",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23917",
+   "name": "104",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23918",
+   "name": "107",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23919",
+   "name": "110",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23923",
+   "name": "041",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23931",
+   "name": "108",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23932",
+   "name": "115",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23934",
+   "name": "127",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23938",
+   "name": "081",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23939",
+   "name": "082",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23946",
+   "name": "042",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23947",
+   "name": "043",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23962",
+   "name": "111",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23963",
+   "name": "123",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23964",
+   "name": "128",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23975",
+   "name": "086",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23978",
+   "name": "118",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23981",
+   "name": "113",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23982",
+   "name": "120",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233562",
+   "campsite_id": "23983",
+   "name": "125",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233563",
+   "campsite_id": "35174",
+   "name": "055",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233563",
+   "campsite_id": "36365",
+   "name": "141",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233563",
+   "campsite_id": "36389",
+   "name": "131B",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233563",
+   "campsite_id": "36417",
+   "name": "033",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233563",
+   "campsite_id": "36443",
+   "name": "060",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233563",
+   "campsite_id": "36558",
+   "name": "140",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233563",
+   "campsite_id": "36731",
+   "name": "139",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233563",
+   "campsite_id": "37439",
+   "name": "035",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233563",
+   "campsite_id": "37592",
+   "name": "034",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233563",
+   "campsite_id": "37965",
+   "name": "036",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233563",
+   "campsite_id": "37975",
+   "name": "037",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233565",
+   "campsite_id": "46315",
+   "name": "21",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233565",
+   "campsite_id": "46536",
+   "name": "19",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233565",
+   "campsite_id": "46927",
+   "name": "20",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233566",
+   "campsite_id": "56288",
+   "name": "A11",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233567",
    "campsite_id": "21674",
    "name": "55",
@@ -27540,6 +33867,15 @@
    "type": "MANAGEMENT",
    "role": "unknown",
    "reason": "status Not Available",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233568",
+   "campsite_id": "75574",
+   "name": "OB24",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -27615,6 +33951,24 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "233575",
+   "campsite_id": "71165",
+   "name": "009",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233575",
+   "campsite_id": "71855",
+   "name": "008",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233579",
    "campsite_id": "35044",
    "name": "B29",
@@ -27630,6 +33984,24 @@
    "type": "MANAGEMENT",
    "role": "unknown",
    "reason": "status Not Available",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233584",
+   "campsite_id": "24061",
+   "name": "M01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233585",
+   "campsite_id": "39227",
+   "name": "02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -27975,6 +34347,15 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "233606",
+   "campsite_id": "25749",
+   "name": "063",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233609",
    "campsite_id": "40040",
    "name": "B43",
@@ -28047,6 +34428,33 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "233610",
+   "campsite_id": "42445",
+   "name": "032",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233610",
+   "campsite_id": "42729",
+   "name": "001",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233613",
+   "campsite_id": "50952",
+   "name": "156",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233616",
    "campsite_id": "94885",
    "name": "018",
@@ -28062,6 +34470,60 @@
    "type": "MANAGEMENT",
    "role": "nonvisitor",
    "reason": "status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233618",
+   "campsite_id": "17823",
+   "name": "020",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233618",
+   "campsite_id": "17857",
+   "name": "021",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233623",
+   "campsite_id": "22803",
+   "name": "013",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233624",
+   "campsite_id": "74537",
+   "name": "032",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233624",
+   "campsite_id": "74623",
+   "name": "008",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233628",
+   "campsite_id": "74502",
+   "name": "18",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -28098,6 +34560,15 @@
    "type": "MANAGEMENT",
    "role": "unknown",
    "reason": "status Not Available",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233633",
+   "campsite_id": "51764",
+   "name": "42",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -28191,6 +34662,105 @@
    "rv_equipment": false
   },
   {
+   "facility_id": "233643",
+   "campsite_id": "72150",
+   "name": "086",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233643",
+   "campsite_id": "72215",
+   "name": "GS7",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233643",
+   "campsite_id": "72318",
+   "name": "GS1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233643",
+   "campsite_id": "72334",
+   "name": "084",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233643",
+   "campsite_id": "72336",
+   "name": "GS4",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233643",
+   "campsite_id": "72482",
+   "name": "085",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233643",
+   "campsite_id": "72574",
+   "name": "GS2",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233643",
+   "campsite_id": "72598",
+   "name": "GS8",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233643",
+   "campsite_id": "72656",
+   "name": "GS5",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233643",
+   "campsite_id": "72682",
+   "name": "GS3",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233643",
+   "campsite_id": "72974",
+   "name": "GS6",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233647",
    "campsite_id": "53581",
    "name": "084",
@@ -28206,6 +34776,51 @@
    "type": "MANAGEMENT",
    "role": "unknown",
    "reason": "status Not Available",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233651",
+   "campsite_id": "75245",
+   "name": "032",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233651",
+   "campsite_id": "75697",
+   "name": "030",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233651",
+   "campsite_id": "75730",
+   "name": "033",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233651",
+   "campsite_id": "75805",
+   "name": "029",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233651",
+   "campsite_id": "75994",
+   "name": "031",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -28236,6 +34851,51 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "233653",
+   "campsite_id": "29523",
+   "name": "56",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233653",
+   "campsite_id": "29781",
+   "name": "67",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233655",
+   "campsite_id": "23227",
+   "name": "Walk in-101",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233655",
+   "campsite_id": "23250",
+   "name": "092",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233655",
+   "campsite_id": "23309",
+   "name": "006",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233659",
    "campsite_id": "11406",
    "name": "D06",
@@ -28254,6 +34914,42 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "233663",
+   "campsite_id": "42240",
+   "name": "51",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233663",
+   "campsite_id": "42363",
+   "name": "60C",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233663",
+   "campsite_id": "42703",
+   "name": "32",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233663",
+   "campsite_id": "42731",
+   "name": "31",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233669",
    "campsite_id": "47600",
    "name": "14",
@@ -28261,6 +34957,366 @@
    "role": "unknown",
    "reason": "status Not Available",
    "rv_equipment": true
+  },
+  {
+   "facility_id": "233670",
+   "campsite_id": "36117",
+   "name": "B038 - Vol.",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233670",
+   "campsite_id": "36853",
+   "name": "B036",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233670",
+   "campsite_id": "36894",
+   "name": "A026 -Vol.",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18282",
+   "name": "54",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18384",
+   "name": "62",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18385",
+   "name": "67",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18388",
+   "name": "84",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18389",
+   "name": "07",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18391",
+   "name": "20",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18392",
+   "name": "38",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18393",
+   "name": "46",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18396",
+   "name": "16",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18401",
+   "name": "66",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18403",
+   "name": "83",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18404",
+   "name": "85",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18405",
+   "name": "08",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18409",
+   "name": "33",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18410",
+   "name": "53",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18412",
+   "name": "58",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18413",
+   "name": "59",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18414",
+   "name": "61",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18697",
+   "name": "48",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18789",
+   "name": "50",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18791",
+   "name": "03",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18794",
+   "name": "05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18798",
+   "name": "45",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18800",
+   "name": "55",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18801",
+   "name": "63",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18808",
+   "name": "44",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18809",
+   "name": "47",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18810",
+   "name": "56",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18816",
+   "name": "86",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18818",
+   "name": "06",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18819",
+   "name": "11",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18821",
+   "name": "21",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18825",
+   "name": "35",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18826",
+   "name": "49",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18827",
+   "name": "52",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18828",
+   "name": "64",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233672",
+   "campsite_id": "18829",
+   "name": "65",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
   },
   {
    "facility_id": "233678",
@@ -28332,6 +35388,195 @@
    "type": "MANAGEMENT",
    "role": "nonvisitor",
    "reason": "status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233688",
+   "campsite_id": "50069",
+   "name": "051",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233688",
+   "campsite_id": "50070",
+   "name": "111",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233688",
+   "campsite_id": "50097",
+   "name": "108",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233688",
+   "campsite_id": "50160",
+   "name": "046",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233688",
+   "campsite_id": "50180",
+   "name": "092",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233688",
+   "campsite_id": "50387",
+   "name": "025",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233688",
+   "campsite_id": "50576",
+   "name": "109",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233688",
+   "campsite_id": "50817",
+   "name": "110",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "233688",
+   "campsite_id": "50974",
+   "name": "043",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233689",
+   "campsite_id": "29595",
+   "name": "47",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233689",
+   "campsite_id": "29772",
+   "name": "49",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233689",
+   "campsite_id": "29913",
+   "name": "45",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233690",
+   "campsite_id": "29045",
+   "name": "071",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233690",
+   "campsite_id": "29055",
+   "name": "009",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233690",
+   "campsite_id": "29155",
+   "name": "045",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233690",
+   "campsite_id": "29407",
+   "name": "007",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233690",
+   "campsite_id": "29513",
+   "name": "043",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233690",
+   "campsite_id": "29658",
+   "name": "083",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233690",
+   "campsite_id": "29732",
+   "name": "036",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233690",
+   "campsite_id": "29777",
+   "name": "011",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233690",
+   "campsite_id": "29802",
+   "name": "044",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -28488,6 +35733,24 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "233697",
+   "campsite_id": "94328",
+   "name": "VOL01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233697",
+   "campsite_id": "94329",
+   "name": "VOL02",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "233699",
    "campsite_id": "30202",
    "name": "725-A",
@@ -28584,6 +35847,168 @@
    "type": "MANAGEMENT",
    "role": "unknown",
    "reason": "status Not Available",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "10199472",
+   "name": "001",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "10199473",
+   "name": "061",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "10199474",
+   "name": "002",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "31047",
+   "name": "230",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "31257",
+   "name": "235",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "31324",
+   "name": "239",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "31412",
+   "name": "171",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "31516",
+   "name": "234",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "31597",
+   "name": "228",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "31639",
+   "name": "276",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "31857",
+   "name": "170",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "32001",
+   "name": "232",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "32047",
+   "name": "060",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "32228",
+   "name": "237",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "32614",
+   "name": "273",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "32720",
+   "name": "183",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "32827",
+   "name": "169",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "233700",
+   "campsite_id": "32838",
+   "name": "185",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -32358,6 +39783,105 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "234181",
+   "campsite_id": "59075",
+   "name": "6",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "234181",
+   "campsite_id": "59435",
+   "name": "8",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "234181",
+   "campsite_id": "59559",
+   "name": "2",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "234181",
+   "campsite_id": "60061",
+   "name": "15",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "234181",
+   "campsite_id": "60300",
+   "name": "28",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "234181",
+   "campsite_id": "60407",
+   "name": "5",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "234181",
+   "campsite_id": "60572",
+   "name": "12",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "234181",
+   "campsite_id": "60688",
+   "name": "58",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "234181",
+   "campsite_id": "60798",
+   "name": "14",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "234181",
+   "campsite_id": "60799",
+   "name": "13",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "234181",
+   "campsite_id": "60889",
+   "name": "7",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "234190",
    "campsite_id": "10196516",
    "name": "Single S&P",
@@ -32382,6 +39906,24 @@
    "type": "MANAGEMENT",
    "role": "nonvisitor",
    "reason": "name",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "234199",
+   "campsite_id": "48704",
+   "name": "009",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "234199",
+   "campsite_id": "48813",
+   "name": "003",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -32607,6 +40149,24 @@
    "type": "MANAGEMENT",
    "role": "nonvisitor",
    "reason": "status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "234478",
+   "campsite_id": "25138",
+   "name": "052",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "234478",
+   "campsite_id": "25884",
+   "name": "049",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -32916,6 +40476,105 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "234628",
+   "campsite_id": "76176",
+   "name": "8A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "234628",
+   "campsite_id": "76277",
+   "name": "4",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "234628",
+   "campsite_id": "76326",
+   "name": "8B",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "234628",
+   "campsite_id": "76356",
+   "name": "7B",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "234628",
+   "campsite_id": "76368",
+   "name": "2",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "234628",
+   "campsite_id": "76390",
+   "name": "8C",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "234628",
+   "campsite_id": "76464",
+   "name": "3",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "234628",
+   "campsite_id": "76485",
+   "name": "1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "234628",
+   "campsite_id": "76526",
+   "name": "7A",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "234628",
+   "campsite_id": "76594",
+   "name": "5",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "234628",
+   "campsite_id": "76888",
+   "name": "6",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
    "facility_id": "234643",
    "campsite_id": "92424",
    "name": "10-mgmt",
@@ -33139,6 +40798,15 @@
    "role": "nonvisitor",
    "reason": "status",
    "rv_equipment": false
+  },
+  {
+   "facility_id": "234726",
+   "campsite_id": "89255",
+   "name": "01",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
   },
   {
    "facility_id": "234728",
@@ -34086,6 +41754,105 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "251946",
+   "campsite_id": "100737",
+   "name": "CAMPHOST",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "251949",
+   "campsite_id": "99844",
+   "name": "022",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "251954",
+   "campsite_id": "100374",
+   "name": "014",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "251954",
+   "campsite_id": "10252721",
+   "name": "Tent 1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "251954",
+   "campsite_id": "10252723",
+   "name": "Tent 2",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "251954",
+   "campsite_id": "10252724",
+   "name": "Tent 3",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "251954",
+   "campsite_id": "10252725",
+   "name": "Tent 6",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "251954",
+   "campsite_id": "10252726",
+   "name": "Tent 5",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "251954",
+   "campsite_id": "10252727",
+   "name": "Tent 7",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "251954",
+   "campsite_id": "10252728",
+   "name": "Tent 8",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "251954",
+   "campsite_id": "10252729",
+   "name": "Tent 4",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
    "facility_id": "253730",
    "campsite_id": "6461282",
    "name": "A",
@@ -34191,6 +41958,24 @@
    "type": "MANAGEMENT",
    "role": "unknown",
    "reason": "status Not Reservable",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "255134",
+   "campsite_id": "101288",
+   "name": "40",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "255134",
+   "campsite_id": "101294",
+   "name": "39",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": true
   },
   {
@@ -34713,6 +42498,24 @@
    "type": "MANAGEMENT",
    "role": "nonvisitor",
    "reason": "status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "272174",
+   "campsite_id": "103084",
+   "name": "001",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "272174",
+   "campsite_id": "103092",
+   "name": "002",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": false
   },
   {
@@ -35832,6 +43635,24 @@
    "rv_equipment": false
   },
   {
+   "facility_id": "10001419",
+   "campsite_id": "9999999",
+   "name": "9",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10001432",
+   "campsite_id": "10001435",
+   "name": "3",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "10003362",
    "campsite_id": "10003373",
    "name": "011",
@@ -35895,6 +43716,33 @@
    "rv_equipment": false
   },
   {
+   "facility_id": "10035048",
+   "campsite_id": "10035062",
+   "name": "14",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10035281",
+   "campsite_id": "10035285",
+   "name": "04",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10038827",
+   "campsite_id": "10038828",
+   "name": "1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "10040591",
    "campsite_id": "10040605",
    "name": "14",
@@ -35920,6 +43768,258 @@
    "role": "nonvisitor",
    "reason": "name",
    "rv_equipment": false
+  },
+  {
+   "facility_id": "10041510",
+   "campsite_id": "10041525",
+   "name": "22",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10041510",
+   "campsite_id": "10041541",
+   "name": "38",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10041510",
+   "campsite_id": "10041543",
+   "name": "40",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10041510",
+   "campsite_id": "10160679",
+   "name": "96",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10041510",
+   "campsite_id": "10160680",
+   "name": "95",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10046288",
+   "campsite_id": "10046298",
+   "name": "10 HOST SITE",
+   "type": "MANAGEMENT",
+   "role": "nonvisitor",
+   "reason": "name",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10049272",
+   "campsite_id": "10049745",
+   "name": "29",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10049272",
+   "campsite_id": "10049756",
+   "name": "40",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10049272",
+   "campsite_id": "10049777",
+   "name": "61",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10049272",
+   "campsite_id": "10049780",
+   "name": "64",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10049272",
+   "campsite_id": "10049797",
+   "name": "81",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10049272",
+   "campsite_id": "10049799",
+   "name": "83",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10050235",
+   "campsite_id": "10050236",
+   "name": "Site 1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10050273",
+   "campsite_id": "10050282",
+   "name": "9",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10050273",
+   "campsite_id": "10050288",
+   "name": "OLD Overflow 2",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10050273",
+   "campsite_id": "10050289",
+   "name": "OLD Overflow 1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10050273",
+   "campsite_id": "10050297",
+   "name": "Connected Electric 1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10050273",
+   "campsite_id": "10050298",
+   "name": "Connected Electric 2",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10050273",
+   "campsite_id": "10050339",
+   "name": "Overflow 1 1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10050273",
+   "campsite_id": "10050340",
+   "name": "Overflow 1 2",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10050273",
+   "campsite_id": "10050341",
+   "name": "Overflow 1 3",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10050273",
+   "campsite_id": "10050342",
+   "name": "Overflow 1 4",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10050273",
+   "campsite_id": "10050343",
+   "name": "Overflow 1 5",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10050273",
+   "campsite_id": "10050344",
+   "name": "Overflow 1 6",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10050273",
+   "campsite_id": "10050345",
+   "name": "Overflow 1 7",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10050273",
+   "campsite_id": "10050346",
+   "name": "Overflow 1 8",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10053759",
+   "campsite_id": "10053760",
+   "name": "Hurricane Landing 1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10053793",
+   "campsite_id": "10053818",
+   "name": "B09",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
   },
   {
    "facility_id": "10060251",
@@ -36165,6 +44265,51 @@
    "rv_equipment": true
   },
   {
+   "facility_id": "10064530",
+   "campsite_id": "10064542",
+   "name": "19",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10064579",
+   "campsite_id": "10064588",
+   "name": "9",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10067302",
+   "campsite_id": "10067315",
+   "name": "13",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10067302",
+   "campsite_id": "10067316",
+   "name": "14",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10075409",
+   "campsite_id": "10075426",
+   "name": "19",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
    "facility_id": "10086109",
    "campsite_id": "10086116",
    "name": "7",
@@ -36180,6 +44325,69 @@
    "type": "MANAGEMENT",
    "role": "unknown",
    "reason": "status Not Available",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10122583",
+   "campsite_id": "10122637",
+   "name": "54",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10122583",
+   "campsite_id": "10122638",
+   "name": "55",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10122722",
+   "campsite_id": "10122727",
+   "name": "GA1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10122722",
+   "campsite_id": "10122728",
+   "name": "GA2",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10124956",
+   "campsite_id": "10124957",
+   "name": "A1",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10124956",
+   "campsite_id": "10124989",
+   "name": "B9",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": true
+  },
+  {
+   "facility_id": "10130532",
+   "campsite_id": "10130537",
+   "name": "05",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
    "rv_equipment": false
   },
   {
@@ -36210,6 +44418,60 @@
    "rv_equipment": false
   },
   {
+   "facility_id": "10235835",
+   "campsite_id": "10235862",
+   "name": "029",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10235835",
+   "campsite_id": "10235863",
+   "name": "030",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10235835",
+   "campsite_id": "10235864",
+   "name": "031",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10235835",
+   "campsite_id": "10235885",
+   "name": "052",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10235835",
+   "campsite_id": "10235887",
+   "name": "054",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10235835",
+   "campsite_id": "10235911",
+   "name": "078",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
    "facility_id": "10276314",
    "campsite_id": "10276315",
    "name": "Camp Host",
@@ -36226,11 +44488,83 @@
    "role": "unknown",
    "reason": "status Not Available",
    "rv_equipment": false
+  },
+  {
+   "facility_id": "10380234",
+   "campsite_id": "10380245",
+   "name": "Site 11",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10380234",
+   "campsite_id": "10380246",
+   "name": "Site 12",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10380234",
+   "campsite_id": "10380259",
+   "name": "Site 25",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10380234",
+   "campsite_id": "10380261",
+   "name": "Site 27",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10380234",
+   "campsite_id": "10380262",
+   "name": "Site 28",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10380234",
+   "campsite_id": "10380270",
+   "name": "Site 36",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10380234",
+   "campsite_id": "10380293",
+   "name": "Site 59",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
+  },
+  {
+   "facility_id": "10380234",
+   "campsite_id": "10380294",
+   "name": "Site 60",
+   "type": "MANAGEMENT",
+   "role": "unknown",
+   "reason": "no status",
+   "rv_equipment": false
   }
  ],
  "counts": {
-  "nonvisitor": 2266,
-  "unknown": 1759,
+  "nonvisitor": 2279,
+  "unknown": 2672,
   "length_conflicts": 3825
  },
  "length_conflicts_file": "ridb-length-conflicts.csv"

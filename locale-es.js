@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.74.3',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.75.0',messages:{
   "Other record saved": "Otro registro guardado",
   "Two records describe this campground. Check the other record for its own fees and reviews.": "Dos registros describen este camping. Consulta el otro para ver sus tarifas y reseñas.",
   "This area and the campground share a pin. The pin does not identify a dispersed campsite.": "Esta área y el camping comparten un marcador. El marcador no indica un lugar de acampada dispersa.",
@@ -381,6 +381,9 @@
   "Rest areas": "Áreas de descanso",
   "Free camping": "Acampada gratuita",
   "BLM land": "Terrenos del BLM",
+  "Army Corps": "Cuerpo de Ingenieros",
+  "Army Corps campgrounds": "Campings del Cuerpo de Ingenieros del Ejército",
+  "Only campgrounds that Recreation.gov lists for the US Army Corps of Engineers are shown. Choose a state, then use Filters for rig length and hookups. The list is incomplete. Confirm dates and fees on Recreation.gov.": "Solo se muestran los campings que Recreation.gov asigna al Cuerpo de Ingenieros del Ejército de EE. UU. Elige un estado y usa Filtros para la longitud del vehículo y las conexiones. La lista está incompleta. Confirma fechas y tarifas en Recreation.gov.",
   "How it works": "Cómo funciona",
   "Recently viewed": "Vistos recientemente",
   "Recently viewed places": "Lugares vistos recientemente",

@@ -340,7 +340,7 @@
   }
   // BLM recreation areas that are not places to camp (2.74.1, issue #297, owner decision 2026-12-30). BLM's camping layer
   // holds scenic roads and day-use areas too. A byway stays only when BLM's own text says camping is along the road
-  // itself. The review follows BLM's record id, so a renamed road keeps its warning and unknown fee (2.74.3, Codex
+  // itself. The review follows BLM's record id, so a renamed road keeps its warning and unknown fee (2.75.0, Codex
   // review 2026-12-31). A byway that is not on the reviewed list is left out until it is reviewed.
   const BLM_BYWAY = /\bback[\s\p{Pd}]*country[\s\p{Pd}]+by[\s\p{Pd}]*way\b/iu;
   const BLM_BYWAY_CAMPING = new Set([
@@ -1648,6 +1648,7 @@
       const p=site.properties;
       // Entry intent selects only the retained record's own publisher. Member evidence never promotes a match.
       if (filters.catalogueSource === 'blm' && p.source !== 'Bureau of Land Management') continue;
+      if (filters.catalogueSource === 'corps' && !(p.managing_agency === 'US Army Corps of Engineers' && String(p.id).startsWith('ridb:'))) continue;
       if(forecastActive&&(!forecast||!forecast.matches(site,filters,forecastNow)))continue;
       if(elevation.active){const e=elevationInfo(site);if(!elevation.valid||!e||(elevation.min!==null&&e.m<elevation.min)||(elevation.max!==null&&e.m>elevation.max))continue;}
       if (filters.cost && filters.cost !== 'all' && p.fee_status !== filters.cost) continue;
@@ -1823,7 +1824,7 @@
     }
     return null;
   }
-  // Reviewed shared pins (docs/audit/2.74.3-shared-pins.md). Presentation only.
+  // Reviewed shared pins (docs/audit/2.75.0-shared-pins.md). Presentation only.
   // A source update that changes either name or point disables grouping for that pair.
   const sharedPins = [
     {group: 4, together: false, note: "This area and the campground share a pin. The pin does not identify a dispersed campsite.", records: [["ridb:261713", "Penitente Canyon Campground", -106.28002, 37.84181], ["blm-area:1697", "Penitente Canyon", -106.28002, 37.84181]]},
@@ -1868,6 +1869,6 @@
     }
     return hidden.size?rows.filter(row=>{const item=get(row);return !hidden.has((item.properties||item).id);}):rows;
   }
-  global.DataQuality={savedPinMate,displayPins,reviewedPin,groupCamp,notCampingArea,lastDay,temporaryPlace,nearestPlace,fixedTrig,validSiteStates,siteStateResolver,plainState,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.74.3',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={savedPinMate,displayPins,reviewedPin,groupCamp,notCampingArea,lastDay,temporaryPlace,nearestPlace,fixedTrig,validSiteStates,siteStateResolver,plainState,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.75.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

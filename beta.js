@@ -1,13 +1,14 @@
 /* BoB entry states and device-local engagement. No analytics network client. */
 (function(root){
   'use strict';
-  const VERSION='2.74.3';
+  const VERSION='2.75.0';
   const MODES=Object.freeze({
     'overnight-parking':{label:'Overnight parking',note:'Inspect a stop’s source and call ahead before you travel.'},
     'rest-areas':{label:'Official rest areas',note:'Official rest-area layer is on. Coverage is incomplete. A location or stay limit does not establish overnight permission.'},
     'dump-stations':{label:'Dump stations',note:'Dump-station layer is on. Tap a D marker for its source. Coverage, access, hours and fees need confirmation.'},
     'free-camping':{label:'Reported free camping',note:'Only listings reporting free are shown. Unknown fees and conditional offers are excluded. Confirm current fees and access.'},
-    blm:{label:'BLM places and public land',note:'BLM source listings and public-land boundaries. A management area is not a verified campsite. Confirm camping rules with BLM.'}
+    blm:{label:'BLM places and public land',note:'BLM source listings and public-land boundaries. A management area is not a verified campsite. Confirm camping rules with BLM.'},
+    'army-corps':{label:'Army Corps campgrounds',note:'Only campgrounds that Recreation.gov lists for the US Army Corps of Engineers are shown. Choose a state, then use Filters for rig length and hookups. The list is incomplete. Confirm dates and fees on Recreation.gov.'}
   });
   function parse(search){const p=new URLSearchParams(search),mode=p.get('mode');return {mode:Object.hasOwn(MODES,mode)?mode:null,near:p.get('near')==='1',state:/^[A-Z]{2}$/.test(p.get('state')||'')?p.get('state'):null};}
   function eligible(s){return {install:s.searches>=3||s.saves>=1||s.visits>=3,tester:s.searches>=1&&s.views>=2&&s.saves>=1};}
@@ -26,7 +27,7 @@
     if(p.type==='service'||p.rest_area_source_id)return 'service_or_rest_area';
     return ['established','dispersed','parking','backcountry','other'].includes(p.type)&&(!p.camping_classification||p.camping_classification==='campsite')?'campsite':'other_stop';
   }
-  function matchesEntry(mode,f={}){return mode==='free-camping'?f.cost==='free':mode==='overnight-parking'?f.type==='parking':mode==='blm'?f.catalogueSource==='blm':['rest-areas','dump-stations'].includes(mode)?f.entryLayer===mode:false;}
+  function matchesEntry(mode,f={}){return mode==='free-camping'?f.cost==='free':mode==='overnight-parking'?f.type==='parking':mode==='blm'?f.catalogueSource==='blm':mode==='army-corps'?f.catalogueSource==='corps':['rest-areas','dump-stations'].includes(mode)?f.entryLayer===mode:false;}
   if(typeof module==='object'&&module.exports)module.exports={parse,eligible,articlePath,hasSharedTarget,savedPlaceKind,MODES};
   if(!root?.document)return;
   const t=(k,p)=>root.KampTrailI18n?.t(k,p)??k;

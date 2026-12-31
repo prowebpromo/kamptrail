@@ -4616,6 +4616,7 @@
         "description": "<h2>Overview</h2>\nLePage Park is located at the confluence of the John Day and Columbia Rivers just five miles from Rufus, Oregon, and the John Day Dam. Popular activities include river fishing, swimming, water skiing and boating.<h2>Recreation</h2>\nVisitors enjoy boating, water sports and swimming in the river. Anglers fish for smallmouth bass, catfish, and abundant sunfish. A boat ramp is located at the campground for convenient river access.<h2>Facilities</h2>\nThe campground offers 22 sites with electric hookups and 20 primitive walk-to tent sites. Amenities include flush and pit toilets, showers, drinking water, a dump station and boat ramp.<h2>Natural Features</h2>\nThe park is situated in a river basin with a high desert climate. Mature shade trees line the edges of this open grassy park on the banks of the John Day River. Wildlife is abundant in the area, such as mule deer, waterfowl, and birds of prey.\n<h2>Contact Info</h2>\nBetween 04/15/2024 and 10/15/2024 this location is staffed. Please call (541) 739-2713 to speak with local staff. From 10/16/2024 to 10/31/2030 this location is unstaffed. Please call (541) 739-1135 for general information.",
         "source_url": "https://www.recreation.gov/camping/campgrounds/233536",
         "source_retrieved_at": "2026-12-27T11:11:21Z",
+        "managing_agency": "US Army Corps of Engineers",
         "source_ids": [
           "ridb:233536"
         ],
@@ -14772,6 +14773,135 @@
             "source_updated_at": null,
             "source_url": "https://www.openstreetmap.org/way/555565221"
           }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.055135,
+          43.701049
+        ]
+      },
+      "properties": {
+        "id": "ridb:233585",
+        "schema_version": 3,
+        "name": "PINE MEADOWS CAMPGROUND",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "We do not take reservations at the campground booth. All reservations must be made prior to arrival through Recreation.gov or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "OR",
+        "source": "recreation.gov",
+        "facility_id": "233585",
+        "description": "<h2>Overview</h2>\nPine Meadows Campground is located on Cottage Grove Lake in Oregon's southern Willamette Valley.  <h2>Recreation</h2>\nCottage Grove Lake and its shoreline, set in the gently rolling hills of the Willamette Valley, are used for numerous outdoor activities both on land and on water. There are boat ramps at Lakeside Park and Wilson Creek Park nearby, giving visitors easy access to the lake for boating and fishing.\n  \nFamilies can use the swim beach or picnic along the shore. The lake is also a designated stop along the Big River Loop of the Willamette Valley Birding Trail, a self-guided driving tour that includes 138 birding hotspots. <h2>Facilities</h2>\n<p>The campground has nearly 100 sites that each offer fire rings and picnic tables, several of which are on the lake shore. Sites 1-92 are standard sites within the main campground at Pine Meadows. Other amenities include flush toilets, showers, a dump station, children's play area and a swim area. Sites A - O are primitive sites with limited amenities on a loop adjacent to Pine Meadows Campground.<br><br><br><br></p>\n<h2>Natural Features</h2>\nLocated in the low foothills of the Calapooya Mountains, Pine Meadows is surrounded by a diverse mixture of marshland, coniferous forests, and grasslands. \n  \nThe area is managed to provide habitat for a wide variety of wildlife species, including waterfowl, black-tailed deer, upland game birds, songbirds, bald eagles, osprey, and many other species. \n  \nVisitors can see rare birds like the purple martin, the willow flycatcher, and the yellow-breasted chat in the lake area. Osprey and purple martins nest in nearby structures.<h2>Charges &amp; Cancellations</h2>\n<p>Reservation changes or cancellations can be made through Recreation.gov or by calling 1-877-444-6777.    </p>\n<p> </p>\n<p><strong>Cancelling/Changing a Reservation</strong></p>\n<p> A $10.00 service fee will apply if you change or cancel your reservation. The $10.00 service fee will be deducted from the refund amount.  Depending on when you cancel in relation to your arrival day, it may be considered a late cancellation (see below).      </p>\n<p> </p>\n<p><strong>Late Cancellations</strong></p>\n<p><strong>Individual Campsites:</strong> A customer who cancels a reservation the day before or on the day of arrival will pay a $10.00 service fee AND forfeit the first night's use fee (not to exceed the total paid for the original reservation). Cancellations for a one-night reservation will forfeit the entire amount paid and will not be subject to an additional service fee.</p>\n<p><strong>Group Facility:</strong> Customers who cancel a group overnight facility reservation less than 14 days before the arrival date will pay a $10.00 service fee AND forfeit the first night's use fee.</p>\n<p> </p>\n<p><strong>No-Shows</strong></p>\n<p>A no-show customer is one who does not arrive at a campground and does not cancel the reservation by check-out time on the day after the scheduled arrival date.  Staff will hold a campsite until 2pm on the day following the scheduled arrival date.  No-shows are assessed $20.00 service fee and forfeit the first night’s recreation fee for a campsite.      </p>\n<p> </p>\n<p><strong>Early Departures</strong></p>\n<p>If a customer departs prior to the scheduled check-out date, they may be eligible for a partial refund. Please notify staff at the facility if you depart early to allow others to use the site. Customers may notify the call center to request a refund of remaining unused nights. If a customer requests a refund for an early departure after the facility check-out time has passed, the customer will not be refunded for that night and is eligible for a refund on any additional nights that will not be used.      </p>\n<p> </p>\n<p><strong>Refunds</strong></p>\n<p>Customers may submit a refund request through their Recreation.gov profile within 7 days of the end date of their reservation. Customers may also initiate a refund request through the call center at any time after their reservation has ended. </p>\n<p><strong>Debit or Credit Card Purchases:</strong> Refunds for debit or credit card payments will be issued as a credit to the original card used to pay.                                               </p>\n<p><strong>Check or Cash Purchases:</strong> Recreation.gov will mail a Treasury check for refunds of cash, check, or money order payments to the address associated with the reservation. You may update the address at the time you request the refund. It may take up to 6-8 weeks for the Treasury check to arrive. Please make sure your address is up to date in your customer profile.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233585",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "managing_agency": "US Army Corps of Engineers",
+        "source_ids": [
+          "ridb:233585"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.967133,
+          43.787461
+        ]
+      },
+      "properties": {
+        "id": "ridb:233623",
+        "schema_version": 3,
+        "name": "SCHWARZ PARK",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "We do not take reservations at the campground booth. All reservations must be made prior to arrival through Recreation.gov or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "OR",
+        "source": "recreation.gov",
+        "facility_id": "233623",
+        "description": "<h2>Overview</h2>\nSchwarz Campground is located below Dorena Lake in Oregon's Southern Willamette Valley. The campground is approximately five miles from the city of Cottage Grove. \n<br /><br />\nA variety of recreational opportunities are available, including fishing, boating, swimming and hiking. A number of historic covered bridges can also be found in the area.<h2>Recreation</h2>\nDorena Lake is a great location for boating, water skiing, fishing and swimming. Nearby Baker Bay County Park offers a boat ramp and marina.<br />\n<br />\nThe Row River Trail stretches 14 miles from downtown Cottage Grove, past the Dorena Dam and along the entire north side of the lake. This popular path is open tor hiking, biking and horseback riding.<br />\n<br />\nThe Cottage Grove Scenic Byway Tour meanders past seven historic covered bridges in the area. The bridges were built in the 1920s and 30s, and some are still in use today.<h2>Facilities</h2>\nSchwarz Park offers several single and double-family campsites and six group sites. Flush toilets, drinking water, showers and a dump station are provided. Younger campers love the park's big playground.<h2>Natural Features</h2>\nDorena Lake is situated in the low foothills of the Calapooya Mountains. The campground is surrounded by a diverse mix of marshland, coniferous forests and grasslands.<br />\n<br />\nThe weather is generally mild during the recreation season with temperatures ranging from the low 50s to the upper 90s. Chances of precipitation are high from May through mid-June.<h2>Charges &amp; Cancellations</h2>\n<p>Reservation changes or cancellations can be made through Recreation.gov or by calling 1-877-444-6777.    </p>\n<p> </p>\n<p><strong>Cancelling/Changing a Reservation</strong></p>\n<p> A $10.00 service fee will apply if you change or cancel your reservation. The $10.00 service fee will be deducted from the refund amount.  Depending on when you cancel in relation to your arrival day, it may be considered a late cancellation (see below).      </p>\n<p> </p>\n<p><strong>Late Cancellations</strong></p>\n<p><strong>Individual Campsites:</strong> A customer who cancels a reservation the day before or on the day of arrival will pay a $10.00 service fee AND forfeit the first night's use fee (not to exceed the total paid for the original reservation). Cancellations for a one-night reservation will forfeit the entire amount paid and will not be subject to an additional service fee.</p>\n<p><strong>Group Facility:</strong> Customers who cancel a group overnight facility reservation less than 14 days before the arrival date will pay a $10.00 service fee AND forfeit the first night's use fee.</p>\n<p> </p>\n<p><strong>No-Shows</strong></p>\n<p>A no-show customer is one who does not arrive at a campground and does not cancel the reservation by check-out time on the day after the scheduled arrival date.  Staff will hold a campsite until 2pm on the day following the scheduled arrival date.  No-shows are assessed $20.00 service fee and forfeit the first night’s recreation fee for a campsite.      </p>\n<p> </p>\n<p><strong>Early Departures</strong></p>\n<p>If a customer departs prior to the scheduled check-out date, they may be eligible for a partial refund. Please notify staff at the facility if you depart early to allow others to use the site. Customers may notify the call center to request a refund of remaining unused nights. If a customer requests a refund for an early departure after the facility check-out time has passed, the customer will not be refunded for that night and is eligible for a refund on any additional nights that will not be used.      </p>\n<p> </p>\n<p><strong>Refunds</strong></p>\n<p>Customers may submit a refund request through their Recreation.gov profile within 7 days of the end date of their reservation. Customers may also initiate a refund request through the call center at any time after their reservation has ended. </p>\n<p><strong>Debit or Credit Card Purchases: </strong>Refunds for debit or credit card payments will be issued as a credit to the original card used to pay.                                               </p>\n<p><strong>Check or Cash Purchases:</strong> Recreation.gov will mail a Treasury check for refunds of cash, check, or money order payments to the address associated with the reservation. You may update the address at the time you request the refund. It may take up to 6-8 weeks for the Treasury check to arrive. Please make sure your address is up to date in your customer profile.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233623",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "managing_agency": "US Army Corps of Engineers",
+        "source_ids": [
+          "ridb:233623"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.672502,
+          43.876014
+        ]
+      },
+      "properties": {
+        "id": "ridb:10132176",
+        "schema_version": 3,
+        "name": "Ivan Oakes Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Starting in May 2022, we will not take payment or reservations at the campground. All reservations must be made prior to arrival through Recreation.gov or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "OR",
+        "source": "recreation.gov",
+        "facility_id": "10132176",
+        "description": "<h2>Overview</h2>\n<p>Ivan Oakes Campground is located on Lookout Point Lake in Oregon's Willamette Valley.  </p>\n<h2>Recreation</h2>\n<p>Ivan Oakes Campground is located on the northern shore of Lookout Point Lake in the Calapooya Mountains.  The Eugene-to-Pacific Crest Trail (EPCT), a 108 mile long recreation trail that connects the city of Eugene to the Cascade mountain range, runs along the campground providing easy access for hikers.  The reservoir is a popular fishing spot with chinook salmon, walleye, rainbow trout, largemouth bass, and crappie. </p>\n<h2>Facilities</h2>\n<p>Ivan Oakes is a semi-primitive campground that offers 24 single family campsites. Campsites have picnic tables and fire rings.  Vault toilets and potable water are available.  Signal Point boat ramp is located less than one mile west of the campground and is usable at low water levels.</p>\n<h2>Natural Features</h2>\n<p>Located in the Calapooya Mountains, Ivan Oakes is surrounded by woodland.  With close proximity to the Willamette National Forest, the area is home to lots of wildlife.  The weather is generally mild during the recreation season with temperatures ranging from the low 50s to the upper 90s. Chances of precipitation are high from May through mid-June.  </p>\n<h2>Charges &amp; Cancellations</h2>\n<p>Reservation changes or cancellations can be made through Recreation.gov or by calling 1-877-444-6777.    </p>\n<p> </p>\n<p><strong>Cancelling/Changing a Reservation</strong></p>\n<p> A $10.00 service fee will apply if you change or cancel your reservation. The $10.00 service fee will be deducted from the refund amount.  Depending on when you cancel in relation to your arrival day, it may be considered a late cancellation (see below).      </p>\n<p> </p>\n<p><strong>Late Cancellations</strong></p>\n<p><strong>Individual Campsites:</strong> A customer who cancels a reservation the day before or on the day of arrival will pay a $10.00 service fee AND forfeit the first night's use fee (not to exceed the total paid for the original reservation). Cancellations for a one-night reservation will forfeit the entire amount paid and will not be subject to an additional service fee.</p>\n<p><strong>Group Facility: </strong>Customers who cancel a group overnight facility reservation less than 14 days before the arrival date will pay a $10.00 service fee AND forfeit the first night's use fee.</p>\n<p> </p>\n<p><strong>No-Shows</strong></p>\n<p>A no-show customer is one who does not arrive at a campground and does not cancel the reservation by check-out time on the day after the scheduled arrival date.  Staff will hold a campsite until 2pm on the day following the scheduled arrival date.  No-shows are assessed $20.00 service fee and forfeit the first night’s recreation fee for a campsite.      </p>\n<p> </p>\n<p><strong>Early Departures</strong></p>\n<p>If a customer departs prior to the scheduled check-out date, they may be eligible for a partial refund. Please notify staff at the facility if you depart early to allow others to use the site. Customers may notify the call center to request a refund of remaining unused nights. If a customer requests a refund for an early departure after the facility check-out time has passed, the customer will not be refunded for that night and is eligible for a refund on any additional nights that will not be used.      </p>\n<p> </p>\n<p><strong>Refunds</strong></p>\n<p>Customers may submit a refund request through their Recreation.gov profile within 7 days of the end date of their reservation. Customers may also initiate a refund request through the call center at any time after their reservation has ended. </p>\n<p><strong>Debit or Credit Card Purchases:</strong> Refunds for debit or credit card payments will be issued as a credit to the original card used to pay.                                               </p>\n<p><strong>Check or Cash Purchases:</strong> Recreation.gov will mail a Treasury check for refunds of cash, check, or money order payments to the address associated with the reservation. You may update the address at the time you request the refund. It may take up to 6-8 weeks for the Treasury check to arrive. Please make sure your address is up to date in your customer profile.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10132176",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "managing_agency": "US Army Corps of Engineers",
+        "source_ids": [
+          "ridb:10132176"
+        ],
+        "sources": [
+          "recreation.gov"
         ]
       }
     },

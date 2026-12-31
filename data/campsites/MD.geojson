@@ -342,6 +342,45 @@
         "FacilityTypeDescription": "Campground",
         "LastUpdatedDate": "2026-09-29"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.385056,
+          39.715472
+        ]
+      },
+      "properties": {
+        "id": "ridb:159090",
+        "schema_version": 3,
+        "name": "MILL RUN RECREATION AREA",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "MD",
+        "source": "recreation.gov",
+        "facility_id": "159090",
+        "description": "<h2>Overview</h2>\nThe Mill Run Camping Area is located on Youghiogheny River Lake in the heart of the Laurel Highlands. The lake spans the Mason-Dixon Line between Pennsylvania and Maryland. Clean waters, forested mountains and steep-sided valleys provide an unsurpassed setting for recreational opportunities.<h2>Recreation</h2>\nCamping, fishing, boating, water skiing, hiking, biking, picnicking and sightseeing are the area's most popular activities. Boaters consider Youghiogheny River Lake, with its 16-mile length and channels up to one-half mile wide, the best powerboating and water skiing lake in southwestern Pennsylvania.<h2>Facilities</h2>\n<p>The campground contains 30 sites that are all self-contained. Flush toilets, drinking water and a dump station are available. There is also a beach, boat launch and children's play area located in the campground.</p>\n<h2>Natural Features</h2>\nThe country surrounding the lake is made up of narrow valleys and high rounded hills with steep slopes. Much of the land is covered with northern hardwoods including beech, sugar maple, white ash, yellow poplar and basswood. A variety of wildlife makes its home around Youghiogheny River Lake, including deer, turkey, grouse, rabbit and squirrel.\n<h2>Nearby Attractions</h2>\nSome of Pennsylvania and Maryland's finest state parks surround Youghiogheny Lake. Ohiopyle State Park is known for some of the best whitewater in the East and is often the location of national kayaking competitions.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/159090",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
+      }
     }
   ]
 }
