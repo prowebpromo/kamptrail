@@ -28,6 +28,10 @@ Scheduled run `52950806425` uploaded `current-a.json` at 10:51:22 UTC and stoppe
 
 GitHub starts only part of the scheduled runs. Between December 14 and December 31, 58 gaps between successful runs had a median of 6.3 hours, and 57 were longer than 3 hours. A forecast expires at most three hours after its NOAA files change, about two hours after publication, so visitors had no forecast for most of that time. The schedule now has four slots an hour instead of one. How many of them GitHub starts is not known yet. Compare the gaps in the run history after a few days. If they stay longer than about two hours, the workflow needs a trigger from outside GitHub's scheduler.
 
+### December 31 server error while removing old files
+
+Run `53000778694` published its forecast at 16:39 UTC. The site served it at 16:41 UTC. The run then failed with `github_service_unavailable` while it was deleting expired files. A GitHub server error, network failure or rate limit during that removal no longer fails the run. The publisher stops removing files, prints a line in the log and leaves the rest for the next run. It does not repeat the failed deletion. Any other error still stops the run, and the size and generation limits still apply.
+
 ### November 22 release-pointer rate limits
 
 The November 21 01:29 and 17:29 UTC and November 22 11:17 UTC scheduled NOAA producer jobs succeeded. Their publishers stopped with `rate_limited`. The November 22 publisher uploaded a new pointer before public verification stopped. Inspect publication metadata alongside the workflow conclusion to distinguish an upload from confirmed public availability.

@@ -585,6 +585,43 @@ class PublicationTests(unittest.TestCase):
         deletions = [item[1] for item in self.api.log if item[0] == 'DELETE']
         self.assertTrue(deletions[-1].endswith('-manifest.json'))
 
+    def test_github_outage_during_cleanup_keeps_the_publication_and_the_next_run_finishes(self):
+        for reason in p.CLEANUP_LATER:
+            with self.subTest(reason=reason):
+                api = FakeGitHub()
+                api.seed(fixture(NOW-21600, 'd' * 24), pointers=())
+                api.seed(fixture(NOW-3600, 'b' * 24))
+                delete, calls = api.delete, []
+
+                def flaky(asset_id):
+                    name = next(name for name, entry in api.entries.items() if entry['id'] == asset_id)
+                    if name in p.POINTERS:
+                        return delete(asset_id)
+                    calls.append(name)
+                    if len(calls) % 4 == 0:
+                        raise p.PublishError(reason)
+                    delete(asset_id)
+                api.delete = flaky
+                m, raw, files = fixture()
+                result = p.publish(api, m, raw, files, NOW, COMMIT)
+                self.assertEqual((result['status'], result['deleted_assets']), ('published', 6))
+                self.assertEqual(api.bodies[result['pointer']], raw)
+                # One failed attempt per sweep, before and after the pointer change.
+                self.assertEqual(len(calls), 8)
+                self.assertIn('forecast-v1-' + 'd' * 24 + '-manifest.json', api.entries)
+                api.delete = delete
+                self.assertEqual(p.publish(api, m, raw, files, NOW, COMMIT)['deleted_assets'], 45)
+                self.assertNotIn('d' * 24, p.generation_groups(api.entries))
+
+    def test_other_cleanup_errors_still_stop_the_run(self):
+        self.api.seed(fixture(NOW-21600, 'd' * 24), pointers=())
+
+        def refuse(asset_id):
+            raise p.PublishError('github_api_failed')
+        self.api.delete = refuse
+        with self.assertRaisesRegex(p.PublishError, 'github_api_failed'):
+            self.publish()
+
     def test_bootstrap_completes_draft_before_publication(self):
         self.api = FakeGitHub()
         self.api.release = None
