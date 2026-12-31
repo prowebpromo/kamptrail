@@ -218,7 +218,8 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     if(typeof document==='undefined')return;
     for(const node of document.querySelectorAll('.leaflet-popup [data-kt-action="trip"][data-siteid]')){
       const site=window.KampTrailData?.getCampsiteById?.(node.dataset.siteid),saved=valid(site)&&st.stops.some(stop=>sameListing(stop,site));
-      node.textContent=saved?t("Saved"):t("Save stop");node.classList.toggle('kt-saved-stop',saved);
+      const other=valid(site)&&window.DataQuality?.savedPinMate?.(site,st.stops);
+      node.textContent=saved?t("Saved"):other?t("Other record saved"):t("Save stop");node.classList.toggle('kt-saved-stop',saved);
       if(saved)node.setAttribute('aria-label',t("Saved. Open saved stops"));else node.removeAttribute('aria-label');
     }
   }
@@ -588,7 +589,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     if(codes.length)Promise.resolve(window.KampTrailData?.loadStates?.(codes)).then(()=>{if(captureMissingSnapshots())save();render();drawRoute();}).catch(()=>{});
   }
   window.KampTrailTrip={
-    version:'2.74.1',
+    version:'2.74.2',
     getRevision(){return syncRevision();},
     init(map) {
       if(st.el)return;
@@ -621,11 +622,12 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
       window.KampTrailData?.ensureDestinations?.();
       window.addEventListener('kamptrail:dataupdated',()=>{if(window.KampTrailData?.getLoadStatus?.().history==='ready')for(const[id,result]of listingResolutions)if(result.kind==='unavailable')listingResolutions.delete(id);const before=st.topologyKey;if(captureMissingSnapshots())save();syncRevision();render();if(st.topologyKey!==before)drawRoute();recoverLegacyStops();});
     },
+    otherRecordSaved(site){return !!window.DataQuality?.savedPinMate?.(site,st.stops);},
     addStop(id,snapshot) {
       const site=Array.isArray(snapshot?.properties?.overnight_states) ? snapshot : window.KampTrailData?.getCampsiteById(id) || snapshot;
       if(!valid(site)){notify(t("That campsite has not loaded yet. Try again after its listing loads."));return;}
       const key=savedId(site);
-      if(st.stops.some(stop=>sameListing(stop,site))){open();return;}
+      if(st.stops.some(stop=>sameListing(stop,site))||window.DataQuality?.savedPinMate?.(site,st.stops)){open();return;}
       st.stops.push({id:key,feature:clone(site),note:'',arrive:'',depart:''});const persisted=save();render();drawRoute();open();if(persisted)window.KampTrailBeta?.saveStop(site);
     },
     // Whether a listing is already a saved stop, under any id it was published as.
