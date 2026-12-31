@@ -249,7 +249,7 @@ function methodBlock(state, dataDate, counts) {
   return `<h2 id="how-we-count">How KampTrail counts free campsites</h2>
 <p><strong>Method.</strong> KampTrail sorted ${fmt(counts.all)} ${esc(state)} listings, published ${esc(dataDate)}, by the fee status in each listing’s own record. Fee wording from a different map element never classifies a listing, and no fee statement never counts as free. <a href="/free-camping/#how-we-count">Read the full method</a>.</p>
 ${counts.temporary ? `<p>This page leaves out ${fmt(counts.temporary)} ${counts.temporary === 1 ? 'record that carries' : 'records that carry'} an end date in OpenStreetMap, such as temporary event camps.</p>
-` : ''}<p>Nobody from KampTrail visited each site. Distances to a city are straight lines. City data: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0. Campsite data includes OpenStreetMap contributors (ODbL).</p>
+` : ''}<p>Nobody from KampTrail visited the sites. Distances to a city are straight lines. City data: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0. Campsite data includes OpenStreetMap contributors (ODbL).</p>
 `;
 }
 
@@ -333,7 +333,7 @@ ${body}
 <p>A state has a page when it has at least ${MIN_LISTINGS} qualifying listings. ${rows.filter(r => !r.free).map(r => `${esc(r.name)} has no listing confirmed as free, so its page covers dispersed areas where the fee is not stated. `).join('')}Listings in other states are still on the <a href="/#explore">map</a>. Day use sites and scout or group camps are not counted.</p>
 ${rulesBlock('', [], new Set(['BLM', 'Forest Service']))}
 <h2 id="how-we-count">How KampTrail counts free campsites</h2>
-<p><strong>Method.</strong> KampTrail compiled these records from Recreation.gov facility data, Forest Service and BLM recreation data, and OpenStreetMap, then published the combined list on ${esc(dataDate)}. Each listing was assigned to one state by its coordinates against Census Bureau state boundaries, then sorted by the fee status its own record carries: free, conditional, or not stated. A record with no fee statement is never counted as free. A record that carries an end date in OpenStreetMap, such as a temporary event camp, is left off these pages. Records whose names have fewer than three letters, such as “#1”, stay on the map only. The managing agency, stay limit, season and RV details come from each listing’s own record. Nobody from KampTrail visited each site.</p>
+<p><strong>Method.</strong> KampTrail compiled these records from Recreation.gov facility data, Forest Service and BLM recreation data, and OpenStreetMap, then published the combined list on ${esc(dataDate)}. Each listing was assigned to one state by its coordinates against Census Bureau state boundaries, then sorted by the fee status its own record carries: free, conditional, or not stated. A record with no fee statement is never counted as free. A record that carries an end date in OpenStreetMap, such as a temporary event camp, is left off these pages. Records whose names have fewer than three letters, such as “#1”, stay on the map only. The managing agency, stay limit, season and RV details come from each listing’s own record. Nobody from KampTrail visited the sites.</p>
 ` + foot;
 }
 
