@@ -925,6 +925,11 @@
     // set for every published listing, so the inherited website below is never reached. tests/rig-ownership.test.js pins this.
     const sourceURL=safeUrl(p.source_url || p.website || p.url);
     const siteId=esc(p.id);
+    const pin=DataQuality.reviewedPin(site);
+    const otherId=pin?.together&&pin.records.find(([id])=>id!==p.id)?.[0];
+    const other=otherId&&api.getCampsiteById(otherId);
+    const switchRecord=other&&DataQuality.reviewedPin(other)===pin&&(state.displayAlternatives?.has(otherId)||state.displayAlternatives?.has(p.id))
+      ? '<button type="button" class="kt-linkbtn" data-kt-action="other-record" data-siteid="'+esc(otherId)+'">'+esc(t('View other record'))+'</button>' : '';
     const layout=popupLayout();
     const routing=DataQuality.routingAction(p,lat,lng),access=routing.access;
     return `<div class="kt-site-popup" data-kt-place-id="${siteId}" tabindex="0" role="region" aria-label="${esc(t('Campsite details'))}" style="min-width:${Math.min(220,layout.width)}px;max-width:${layout.width}px;max-height:${layout.height}px;color:#263443">
@@ -933,6 +938,7 @@
       ${window.KampTrailMoab?.listing(p)?'<p class="kt-stay-warn">'+esc(window.KampTrailMoab.caution(p))+'</p>':''}
       ${window.KampTrailGunnison?.listing(p)?'<p class="kt-stay-warn">'+esc(window.KampTrailGunnison.caution(p))+'</p>':''}
       ${access?`<div class="kt-access-restriction"><strong>${esc(t("Access, in BLM’s words:"))}</strong> “${esc(access.text)}” <span class="kt-muted">(${esc(t("Bureau of Land Management"))}${access.retrieved_at?t(", imported {0}", {"0":(esc(access.retrieved_at))}):''})</span><br>${esc(routing.kind==='map_point'?t("BLM describes arrival by river or on foot, so no driving directions are offered. The map link shows the point only. Confirm access with the BLM field office."):t("BLM names four-wheel drive for this site. Directions do not check the road or your vehicle. Confirm access with the BLM field office."))}</div>`:''}
+      ${pin?'<div class="kt-fine kt-shared-pin">'+esc(t(pin.note))+' '+switchRecord+'</div>':''}
       ${p.group_camp?`<div class="kt-group-camp"><strong>${esc(t("Scout or group camp. Public access not confirmed."))}</strong> ${esc(t("This comes from the camp’s name, operator or tags in OpenStreetMap. Ask the operator before you plan a stay."))}</div>`:''}
       ${p.scenic_road?`<div class="kt-scenic-road"><strong>${esc(t("Scenic road. The pin marks the road, not a campsite."))}</strong> ${esc(t("BLM says you can camp in places along this road. Ask the BLM field office where, and what it costs."))}</div>`:''}
       ${p.record_override?.note?'<p class="kt-record-scope">'+esc(t(p.record_override.note))+'</p>':''}
@@ -949,7 +955,7 @@
       ${p.restrictions?`<div><strong>${t("Restrictions:")}</strong> ${esc(p.restrictions.length>180?p.restrictions.slice(0,177)+'…':p.restrictions)}</div>`:''}
       ${p.stay_limit?`<div><strong>${t("Stay limit:")}</strong> ${esc(p.stay_limit)}</div>`:''}
       ${p.reservable?`<div class="kt-fine">${String(p.id).startsWith('blm-site:')?t("BLM lists this site as reservable. Its record does not name where to book. Ask the BLM field office. Reservation charges may apply. That alone does not show the camping fee."):t("Reservable on Recreation.gov. Reservation charges may apply. That alone does not show the camping fee.")}</div>`:''}
-      <div><strong>${t("Type:")}</strong> ${esc(p.record_override?.scope==='management_area'?t('Management area'):uiLabel('type',p.type))}</div>
+      <div><strong>${t("Type:")}</strong> ${esc(pin&&p.id.startsWith('blm-area:')?t('Recreation area'):p.record_override?.scope==='management_area'?t('Management area'):uiLabel('type',p.type))}</div>
       ${p.type==='lodging'&&p.kt_accommodation==='cabins'&&p.ridb_overnight_sites>1?'<p class="kt-fine kt-multi-cabin">'+esc(t("This one listing covers {0} cabins in the facility’s Recreation.gov record. The map point does not locate a particular cabin.", {"0":String(p.ridb_overnight_sites)}))+'</p>':''}
       ${p.camping_evidence==='owner_review_evidence_changed'?'<p class="kt-fine kt-review-changed">'+esc(t("This listing’s own record changed after its type was reviewed. It shows as Other until it is reviewed again."))+'</p>':p.camping_evidence==='proposed_withdrawal_pending_review'?'<p class="kt-fine kt-pending-withdrawal">'+esc(t("This location is under review for removal from campsite search. Its own record does not establish camping. It stays listed until the review is decided."))+'</p>':p.camping_classification==='published_pending_review'?'<p class="kt-fine">'+esc(p.type_evidence?.kind==='owner_reviewed_own_record'&&p.type!=='other'?t("This listing remains under review. Its own source record still supports the camping type shown."):t("This previously listed location is under review. Its record does not establish the camping type at this point."))+'</p>':''}
       ${p.type_evidence?.kind==='held_published_label'?'<p class="kt-fine kt-held-label">'+esc(t("The type shown is the label published before this review. Its camping type is unverified."))+'</p>':''}
@@ -995,7 +1001,8 @@
   }
   function updateMarkers() {
     if(!state.map||!state.clusterGroup)return;
-    const filtered=DataQuality.applyFilters(state.allCampsites,api.getCurrentFilters());
+    state.displayAlternatives=new Map();
+    const filtered=DataQuality.displayPins(DataQuality.applyFilters(state.allCampsites,api.getCurrentFilters()),x=>x,state.displayAlternatives);
     const activeIds=new Set(filtered.map(f=>f.properties.id));
     for(const [id,marker] of state.markers){if(!activeIds.has(id)){state.clusterGroup.removeLayer(marker);state.markers.delete(id);}}
     const additions=[];
@@ -1111,7 +1118,7 @@
     notify();return Promise.resolve(api.getLoadStatus());
   }
   const api=window.KampTrailData={
-    version:'2.74.1',
+    version:'2.74.2',
     DETAIL_ZOOM,
     _overviewMoved:()=>(state.overview?.items||[]).filter(i=>i.dx||i.dy).map(i=>({code:i.code,dx:i.dx,dy:i.dy,leader:!!i.line&&state.overview.hasLayer(i.line)})),
     async init(map,config={}){
@@ -1262,7 +1269,7 @@
     getStateBounds:()=>STATE_BOUNDS,
     getVisibleCampsites(filters=api.getCurrentFilters()){
       if(state.map&&!detailVisible())return [];
-      const list=DataQuality.applyFilters(state.allCampsites,filters);
+      const list=DataQuality.displayPins(DataQuality.applyFilters(state.allCampsites,filters));
       if(!state.map)return list;
       const b=state.map.getBounds();return list.filter(f=>{const [lon,lat]=f.geometry.coordinates;return b.contains([lat,lon])||b.contains([lat,lon+360])||b.contains([lat,lon-360]);});
     },
@@ -1289,8 +1296,8 @@
       const wanted=()=>typeof current!=='function'||current()===true;
       if(!wanted())return false;
       const site=api.getCampsiteById(id);if(!site)return false;
-      let marker=state.markers.get(site.properties.id);
-      if(!marker && !preserveFilters && typeof window.KampTrailFilters?.reset==='function') {window.KampTrailFilters.reset();marker=state.markers.get(site.properties.id);}
+      let marker=state.markers.get(state.displayAlternatives?.get(site.properties.id)||site.properties.id);
+      if(!marker && !preserveFilters && typeof window.KampTrailFilters?.reset==='function') {window.KampTrailFilters.reset();marker=state.markers.get(state.displayAlternatives?.get(site.properties.id)||site.properties.id);}
       if(!marker) {window.showToast?.(t("This campsite is hidden by your filters. Reset Filters to view it on the map."),'info',7000);return false;}
       const focusSeq=state.focusSeq=(state.focusSeq||0)+1;
       state.map.closePopup();api.showMap();
@@ -1370,6 +1377,7 @@
     const action=event.target.closest('[data-kt-action]');
     if(action){
       const id=action.dataset.siteid,kind=action.dataset.ktAction;
+      if(kind==='other-record'){api.focusCampsite(id,{preserveFilters:true});return;}
       if(kind==='trip'){api.addToTrip(id);return;}
       if(kind==='apply-rig'){window.KampTrailFilters?.applyMyRig?.();return;}
       const site=api.getCampsiteById(id);if(!site)return;

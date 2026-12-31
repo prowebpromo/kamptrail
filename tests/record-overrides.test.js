@@ -25,3 +25,27 @@ test('override validation rejects fee, access and identity mutations; generated 
   const c={};vm.runInNewContext(builder.render(data),c);assert.deepEqual(JSON.parse(JSON.stringify(c.KampTrailRecordOverrides)),data);
   assert.equal(fs.readFileSync('record-overrides.js','utf8'),builder.render(data));
 });
+
+test('reviewed shared pins stay bound to the original IDs, names and coordinates',()=>{
+  const sites=JSON.parse(fs.readFileSync('data/campsites/search-index.json')).sites;
+  const pins=sites.filter(q.reviewedPin);
+  assert.equal(pins.length,21,'A reviewed record changed. Recheck the shared pin before publishing.');
+  const ids=rows=>q.displayPins(rows).map(s=>s.id).sort();
+  const shown=ids(pins);
+  assert.equal(shown.length,14);
+  assert.deepEqual(ids([...pins].reverse()),shown);
+  const features=pins.map(r=>point(r.id,r.name,[r.lng,r.lat]));
+  assert.deepEqual(q.displayPins(features).map(s=>s.properties.id).sort(),shown);
+  for(const row of pins){
+    assert.deepEqual(ids([row]),[row.id]);
+    for(const changed of [{name:'Other'},{lng:row.lng+0.0001},{id:'ridb:999'}]){
+      assert.equal(q.reviewedPin({...row,...changed}),null);
+      assert.equal(ids(pins.map(p=>p===row?{...p,...changed}:p)).length,q.reviewedPin(row).together?15:14);
+    }
+  }
+  assert.equal(shown.filter(id=>id.startsWith('blm-site:')).length,3);
+  for(const [i,feature] of features.entries()){
+    const mate=features.find(f=>f!==feature&&q.reviewedPin(f)===q.reviewedPin(feature));
+    assert.equal(q.savedPinMate(feature,[{id:mate.properties.id,feature:mate}]),q.reviewedPin(pins[i]).together);
+  }
+});

@@ -16,3 +16,11 @@ test('route candidates retain closures through compact reconstruction without a 
   assert.deepEqual(Array.from(found,m=>m.feature.properties.open_status),['closed','temporarily closed',null]);
   assert.ok(found.every(m=>m.feature.properties.fee_status==='free'));
 });
+
+test('a trip endpoint excludes its reviewed second record from route suggestions',()=>{
+ const sites=require('../data/campsites/search-index.json').sites.filter(s=>['ridb:2046','ridb:10000330'].includes(s.id));
+ const {lat,lng}=sites[0],line={...route,geometry:{type:'LineString',coordinates:[[lng,lat],[lng+.2,lat],[lng+.3,lat]]}};
+ for(const s of sites)assert.equal(R.find(sites,line,5,{},[s.id]).length,0);
+ const moved=[sites[0],{...sites[1],lng:lng+.01}];
+ assert.equal(R.find(moved,line,5,{},[sites[0].id]).length,1);
+});
