@@ -23,11 +23,26 @@ test('the five reviewed roads stay, with the fee unknown and the road wording ke
     assert.equal(p.fee_evidence_records[0].text, 'No fees.');
     const row = listingRow(first, DQ, ['OR']); assert.equal(row.m.b, 1); assert.equal(row.m.f, 'unknown');
   }
-  assert.equal(published('blm-area:624', 'Another Back Country Byway'), null, 'the review covers this id and name together');
+});
+// Codex review of PR 332, 2026-12-31: a rename to "Scenic Byway" brought back the free fee and dropped the warning.
+test('a reviewed road keeps its warning and unknown fee whatever BLM calls it', () => {
+  for (const [id, reviewed] of REVIEWED) for (const name of [reviewed.replace('Back Country', 'Scenic'), reviewed.replace('Back Country', 'Back-Country'), reviewed.replace('Back Country', 'Backcountry'),
+    reviewed.replace(' Back Country Byway', ''), 'Another Back Country Byway']) {
+    const first = published(id, name, FREE), again = DQ.normalizeFeature(first);
+    for (const {properties: p} of [first, again]) {
+      assert.equal(p.name, name); assert.equal(p.scenic_road, true, `${id} ${name}`); assert.equal(p.fee_status, 'unknown', name); assert.equal(p.cost, null); assert.equal(p.fee_text, null);
+    }
+    const row = listingRow(first, DQ, ['OR']); assert.equal(row.m.b, 1); assert.equal(row.m.f, 'unknown');
+  }
+});
+test('hyphens and dashes in the name do not let an unreviewed byway in', () => {
+  for (const name of ['Some Back-Country Byway', 'Some Back Country By-Way', 'Some Backcountry-Byway', 'Some Back\u2011Country Byway', 'Some Back \u2013 Country Byway'])
+    assert.equal(published('blm-area:999', name, FREE), null, name);
+  for (const id of ['blm-area:6240', 'blm-site:624', 'blm-area:62']) assert.equal('scenic_road' in published(id, 'Big Sheep Creek', FREE).properties, false, 'only the exact record id is reviewed: ' + id);
 });
 test('a BLM area whose stay limit is day use, or whose description prohibits camping, is not published', () => {
   for (const stay_limit of ['Day Use', 'Day Use ', 'Day Use Only', 'Day use only.']) assert.equal(published('blm-area:5', 'Some Area', {stay_limit}), null, stay_limit);
-  assert.equal(published('blm-area:15155', 'South Fork Walla Walla River ACEC'), null);
+  for (const name of ['South Fork Walla Walla River ACEC', 'South Fork Walla Walla River']) assert.equal(published('blm-area:15155', name), null, name);
   assert.ok(published('blm-area:5', 'Lakeview', {stay_limit: '14 days in non day-use locations.'}), 'a limit that only mentions day use is not day use');
   assert.equal(published('blm-area:624', REVIEWED[0][1], {stay_limit: 'Day Use'}), null, 'day use outranks the road review');
 });
