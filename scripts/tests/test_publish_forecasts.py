@@ -412,6 +412,21 @@ class PublicationTests(unittest.TestCase):
                 self.assertEqual(api.bodies['current-b.json'], self.old[1])
                 self.assertEqual(api.log.count(('UPLOAD', 'current-a.json')), 1)
 
+    def test_rate_limited_upload_is_confirmed_when_its_filename_updates_late(self):
+        original = self.api.asset_bytes
+
+        def asset_bytes(asset, limit, *, draft=False):
+            if asset.get('name') == 'current-a.json' and self.api.bodies[asset['name']] == self.new[1]:
+                raise p.PublishError('rate_limited')
+            return original(asset, limit, draft=draft)
+        self.api.asset_bytes = asset_bytes
+        self.delayed_pointer(count=5)
+        result = self.publish()
+        self.assertEqual((result['status'], result['pointer_url_status']), ('published', 'current'))
+        self.assertEqual(result['pointer_verification'], 'public_filename_and_asset_digest')
+        self.assertEqual(self.api.delays, [2, 4, 8, 30, 60])
+        self.assertEqual(self.api.log.count(('UPLOAD', 'current-a.json')), 1)
+
     def test_final_asset_identity_change_fails_after_public_byte_verification(self):
         original = self.api.assets
         def assets(release_id):

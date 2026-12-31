@@ -32,6 +32,10 @@ GitHub starts only part of the scheduled runs. Between December 14 and December 
 
 Run `53000778694` published its forecast at 16:39 UTC. The site served it at 16:41 UTC. The run then failed with `github_service_unavailable` while it was deleting expired files. A GitHub server error, network failure or rate limit during that removal no longer fails the run. The publisher stops removing files, prints a line in the log and leaves the rest for the next run. It does not repeat the failed deletion. Any other error still stops the run, and the size and generation limits still apply.
 
+### Rate limits while confirming a new pointer
+
+Run `53016011078` uploaded its new pointer at 18:24:15 UTC on December 31 and stopped 14 seconds later with `rate_limited`. The runner's anonymous GitHub quota was used up, so only the public filename could confirm the upload, and it still returned the previous forecast after waits of 2, 4 and 8 seconds. The same file was public when checked ten minutes later. Runs on December 13, 20, 21 and 27 stopped with the same code after a similar time. In this case the publisher now also waits 30, 60 and 90 seconds. It repeats no upload or deletion. The digest and exact bytes must still match, and expiry still stops it.
+
 ### November 22 release-pointer rate limits
 
 The November 21 01:29 and 17:29 UTC and November 22 11:17 UTC scheduled NOAA producer jobs succeeded. Their publishers stopped with `rate_limited`. The November 22 publisher uploaded a new pointer before public verification stopped. Inspect publication metadata alongside the workflow conclusion to distinguish an upload from confirmed public availability.

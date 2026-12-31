@@ -48,6 +48,7 @@ MAX_AGE = 10800
 REFRESH_BEFORE = 4500
 # A replaced pointer can stay missing from public downloads after the short retries.
 POINTER_WAITS = (30, 60)
+UNCONFIRMED_WAITS = (30, 60, 90)
 CLEANUP_LATER = ('github_service_unavailable', 'github_transport_failed', 'github_rate_limited', 'rate_limited')
 SNAPSHOT = re.compile(r'^[a-f0-9]{24}$')
 HASH = re.compile(r'^[a-f0-9]{64}$')
@@ -603,15 +604,18 @@ def confirm_pointer(api, asset, raw, previous, now):
     validate_manifest(raw, max(now, api.clock()))
     # Older bytes are acceptable only when independently verified by public ID.
     # Never repeat a mutation to resolve a stale filename.
-    for attempt in range(4):
+    # When a rate limit blocks the ID read, only this filename can confirm the
+    # upload, so allow it more time than an already confirmed one.
+    waits = (2, 4, 8) if proof == 'public_asset_id' else (2, 4, 8, *UNCONFIRMED_WAITS)
+    for wait in (*waits, None):
         validate_manifest(raw, max(now, api.clock()))
         observed = settled(api, lambda: api.public(asset['name'], MAX_MANIFEST), raw, now)
         validate_manifest(raw, max(now, api.clock()))
         if observed == raw:
             return 'current', proof
         require(previous is not None and observed == previous, 'pointer_unexpected_bytes')
-        if attempt < 3:
-            api.sleep(2 ** (attempt + 1))
+        if wait is not None:
+            api.sleep(wait)
     require(proof == 'public_asset_id', 'rate_limited')
     return 'previous', proof
 
