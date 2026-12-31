@@ -28,14 +28,6 @@ Scheduled run `52950806425` uploaded `current-a.json` at 10:51:22 UTC and stoppe
 
 GitHub starts only part of the scheduled runs. Between December 14 and December 31, 58 gaps between successful runs had a median of 6.3 hours, and 57 were longer than 3 hours. A forecast expires at most three hours after its NOAA files change, about two hours after publication, so visitors had no forecast for most of that time. The schedule now has four slots an hour instead of one. How many of them GitHub starts is not known yet. Compare the gaps in the run history after a few days. If they stay longer than about two hours, the workflow needs a trigger from outside GitHub's scheduler.
 
-### Each publication starts the next one
-
-GitHub's schedule leaves gaps that are longer than a forecast lasts. After every publication attempt, `publish-forecasts.yml` starts `start-next-forecast.yml`. That workflow waits 60 minutes and then starts the next publication. A failed publication also starts the wait. A schedule slot that stops early does not. A newer publication restarts the wait, so only one chain exists. The schedule stays on and restarts the chain if it breaks. Both steps use the run's own token with `actions: write`. No stored secret is needed.
-
-The wait is a timer on the `forecast-refresh` environment in the repository settings: Settings, Environments, `forecast-refresh`, Wait timer, 60 minutes. Waiting uses no runner. If the timer is missing, the workflow fails and does not start a publication, so the chain cannot run nonstop.
-
-To stop the chain, open Actions, choose Start next forecast, and disable the workflow. A wait that is already running can start one more publication. Cancel that run to prevent it. To start the chain again, enable the workflow and run Publish forecast data by hand.
-
 ### November 22 release-pointer rate limits
 
 The November 21 01:29 and 17:29 UTC and November 22 11:17 UTC scheduled NOAA producer jobs succeeded. Their publishers stopped with `rate_limited`. The November 22 publisher uploaded a new pointer before public verification stopped. Inspect publication metadata alongside the workflow conclusion to distinguish an upload from confirmed public availability.
@@ -49,6 +41,14 @@ python3 scripts/publish_forecasts.py --input /path/to/forecast-output
 ```
 
 The `--publish` switch additionally requires trusted GitHub Actions context and its workflow token. It must not be used from a local developer environment to bypass workflow authorization.
+
+### Each publication starts the next one
+
+GitHub's schedule leaves gaps that are longer than a forecast lasts. After every publication attempt, `publish-forecasts.yml` starts `start-next-forecast.yml`. That workflow waits 60 minutes and then starts the next publication. A failed publication also starts the wait. A schedule slot that stops early does not. A newer publication restarts the wait, so only one chain exists. The schedule stays on and restarts the chain if it breaks. Both steps use the run's own token with `actions: write`. No stored secret is needed.
+
+The wait is a timer on the `forecast-refresh` environment in the repository settings: Settings, Environments, `forecast-refresh`, Wait timer, 60 minutes. Waiting uses no runner. If the timer is missing, the workflow fails and does not start a publication, so the chain cannot run nonstop.
+
+To stop the chain, open Actions, choose Start next forecast, and disable the workflow. A wait that is already running can start one more publication. Cancel that run to prevent it. To start the chain again, enable the workflow and run Publish forecast data by hand.
 
 ## PHP reader and private cache
 
