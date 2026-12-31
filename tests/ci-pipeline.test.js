@@ -104,3 +104,14 @@ test('the regional mobile workflows run for any PR touching the area or the shar
   assert.throws(() => checkPreview({...release, preview: false}, {env: {EXPECTED_PR: '301'}, version: '2.66.3'}), /not a preview record/);
   for (const bad of [undefined, '', '0', '01', '3a', '-1', ' 301']) assert.throws(() => expectedPr({EXPECTED_PR: bad}), /EXPECTED_PR/);
 });
+
+// PR 332's release, 2026-12-30: browser group 2 failed, passed when re-run, and verification still read the failed
+// attempt's file, because both attempts had uploaded a result under one name and the older one was downloaded.
+test('a re-run job replaces the files its earlier attempt uploaded', () => {
+  for (const name of ['test.yml', 'publish-hostinger.yml']) {
+    const yml = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', name), 'utf8');
+    const uploads = yml.split(/(?=^ {6}- )/m).filter(step => step.includes('actions/upload-artifact@'));
+    assert.ok(uploads.length > 0, name);
+    for (const step of uploads) assert.match(step, /^ {10}overwrite: true$/m, `${name}: ${step.match(/name: (.+)/)[1]}`);
+  }
+});
