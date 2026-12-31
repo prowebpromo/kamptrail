@@ -44,6 +44,8 @@ test('a camper reports a fee correction without an account and can check its sta
 test('a new campsite can be proposed from a long-press spot',async({page,context})=>{
   const sent=await setup(page,context);
   await page.evaluate(()=>KampTrailLayers.openSpot(L.latLng(39.4,-108.8)));
+  // The popup moves when the land lookup answers. A press during that move misses the button.
+  await expect(page.locator('.kt-spot-land')).not.toContainText('Checking land manager');
   await page.locator('.kt-spot-popup').getByRole('button',{name:'Suggest a campsite here'}).click();
   const d=page.getByRole('dialog',{name:'Suggest a campsite'});
   await d.getByLabel('Campsite name').fill('Rabbit Valley pullout');
@@ -56,6 +58,8 @@ test('a new campsite can be proposed from a long-press spot',async({page,context
 test('when the reports service is unavailable the form says so and offers a fallback',async({page,context})=>{
   await setup(page,context,{api:'missing'});
   await page.evaluate(()=>KampTrailLayers.openSpot(L.latLng(39.4,-108.8)));
+  // The popup moves when the land lookup answers. A press during that move misses the button.
+  await expect(page.locator('.kt-spot-land')).not.toContainText('Checking land manager');
   await page.locator('.kt-spot-popup').getByRole('button',{name:'Suggest a campsite here'}).click();
   const d=page.getByRole('dialog',{name:'Suggest a campsite'});
   await d.getByLabel('Campsite name').fill('Test site');

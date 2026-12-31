@@ -48,6 +48,8 @@ MAX_AGE = 10800
 REFRESH_BEFORE = 4500
 # A replaced pointer can stay missing from public downloads after the short retries.
 POINTER_WAITS = (30, 60)
+UNCONFIRMED_WAITS = (30, 60, 90)
+CLEANUP_LATER = ('github_service_unavailable', 'github_transport_failed', 'github_rate_limited', 'rate_limited')
 SNAPSHOT = re.compile(r'^[a-f0-9]{24}$')
 HASH = re.compile(r'^[a-f0-9]{64}$')
 ASSET = re.compile(r'^forecast-v1-([a-f0-9]{24})-([A-Z]{2}\.json\.gz|manifest\.json)$')
@@ -522,25 +524,34 @@ def cleanup(api, assets, pointers, now, *, preserve=()):
     protected = {item[0]['snapshot_id'] for item in pointers.values()} | set(preserve)
     groups = generation_groups(assets)
     removed = []
-    for sid, entries in groups.items():
-        if sid in protected:
-            continue
-        manifest_name = f'forecast-v1-{sid}-manifest.json'
-        if manifest_name in assets and assets[manifest_name].get('state') == 'uploaded':
-            raw = api.public(manifest_name, MAX_MANIFEST)
-            manifest = validate_manifest(raw, now, allow_expired=True)
-            require(manifest['snapshot_id'] == sid, 'generation_conflict')
-            delete_after = timestamp(manifest['expires_at']) + GRACE_SECONDS
-        else:
-            # Interrupted uploads without a manifest cannot establish source expiry.
-            # Every valid generation expires by generated_at+3h; upload time is later.
-            delete_after = max(timestamp(entry.get('created_at')) for entry in entries) + MAX_AGE + GRACE_SECONDS
-        if now <= delete_after:
-            continue
-        # Delete manifest last, so interruption retains authoritative expiry.
-        for entry in sorted(entries, key=lambda item: item['name'].endswith('-manifest.json')):
-            api.delete(entry['id'])
-            removed.append(entry['name'])
+    try:
+        for sid, entries in groups.items():
+            if sid in protected:
+                continue
+            manifest_name = f'forecast-v1-{sid}-manifest.json'
+            if manifest_name in assets and assets[manifest_name].get('state') == 'uploaded':
+                raw = api.public(manifest_name, MAX_MANIFEST)
+                manifest = validate_manifest(raw, now, allow_expired=True)
+                require(manifest['snapshot_id'] == sid, 'generation_conflict')
+                delete_after = timestamp(manifest['expires_at']) + GRACE_SECONDS
+            else:
+                # Interrupted uploads without a manifest cannot establish source expiry.
+                # Every valid generation expires by generated_at+3h; upload time is later.
+                delete_after = max(timestamp(entry.get('created_at')) for entry in entries) + MAX_AGE + GRACE_SECONDS
+            if now <= delete_after:
+                continue
+            # Delete manifest last, so interruption retains authoritative expiry.
+            for entry in sorted(entries, key=lambda item: item['name'].endswith('-manifest.json')):
+                api.delete(entry['id'])
+                removed.append(entry['name'])
+    except PublishError as error:
+        # Expired files are unused. A GitHub outage while removing them must not
+        # fail a forecast that is, or can still be, published. Never repeat the
+        # deletion here. The next run lists the assets again and removes the rest,
+        # and the generation, byte and asset quotas still bound what may remain.
+        if str(error) not in CLEANUP_LATER:
+            raise
+        print(f'Removal of expired forecast files stopped: {error}. The next run continues it.', file=sys.stderr)
     for name in removed:
         assets.pop(name, None)
     return len(removed)
@@ -593,15 +604,18 @@ def confirm_pointer(api, asset, raw, previous, now):
     validate_manifest(raw, max(now, api.clock()))
     # Older bytes are acceptable only when independently verified by public ID.
     # Never repeat a mutation to resolve a stale filename.
-    for attempt in range(4):
+    # When a rate limit blocks the ID read, only this filename can confirm the
+    # upload, so allow it more time than an already confirmed one.
+    waits = (2, 4, 8) if proof == 'public_asset_id' else (2, 4, 8, *UNCONFIRMED_WAITS)
+    for wait in (*waits, None):
         validate_manifest(raw, max(now, api.clock()))
         observed = settled(api, lambda: api.public(asset['name'], MAX_MANIFEST), raw, now)
         validate_manifest(raw, max(now, api.clock()))
         if observed == raw:
             return 'current', proof
         require(previous is not None and observed == previous, 'pointer_unexpected_bytes')
-        if attempt < 3:
-            api.sleep(2 ** (attempt + 1))
+        if wait is not None:
+            api.sleep(wait)
     require(proof == 'public_asset_id', 'rate_limited')
     return 'previous', proof
 
