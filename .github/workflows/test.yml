@@ -83,6 +83,7 @@ jobs:
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: browser-plan
+          overwrite: true
           path: |
             browser-list.json
             browser-plan.json
@@ -134,12 +135,14 @@ jobs:
         if: always()
         with:
           name: browser-results-${{ matrix.group }}
+          overwrite: true
           path: browser-results
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7.0.2
         if: failure()
         with:
           name: browser-test-report-${{ matrix.group }}
+          overwrite: true
           path: |
             playwright-report
             test-results
@@ -173,6 +176,7 @@ jobs:
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: browser-durations
+          overwrite: true
           path: browser-durations.json
 
   # The test build, as before. Runs beside the tests.
@@ -193,6 +197,7 @@ jobs:
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: kamptrail-static
+          overwrite: true
           path: dist/kamptrail
 
   # The single result that branch protection and callers read. Passes only if every part passed.

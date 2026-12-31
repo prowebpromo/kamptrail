@@ -964,10 +964,16 @@ const verified=page=>page.evaluate(()=>KampTrailSearchState.verified());
 const labelsOf=page=>siteChoices(page).allInnerTexts();
 const claimed=/ · Campsite · [A-Z]{2}, /;
 // Results of the real matching rules on the committed data, worked out here without the app's search code.
+// Two RIDB records at the reviewed Crowley Lake pin give one choice if both match.
+// Compute independently of displayPins. The separate OSM record must still count.
+function countedChoices(rows){
+  const ids=new Set(rows.map(s=>s.id));
+  return ids.has('ridb:14901')&&ids.has('ridb:10007462')?rows.filter(s=>s.id!=='ridb:10007462'):rows;
+}
 function inState(name,state){
   const DataQuality=require('../../data-quality.js'),index=dataFile('campsites/search-index.json').sites,resolve=DataQuality.siteStateResolver(stateFile,dataFile('places-us.json').places);
   const key=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  return index.filter(s=>name.length<3?key(s.name).split(' ').includes(name):key(s.name).includes(name)).filter(s=>resolve(s.id,s.lat,s.lng).state===state);
+  return countedChoices(index.filter(s=>name.length<3?key(s.name).split(' ').includes(name):key(s.name).includes(name)).filter(s=>resolve(s.id,s.lat,s.lng).state===state));
 }
 const missing=page=>page.route('**/data/campsites/site-states.json',route=>route.fulfill({status:404,body:''}));
 const wrongCatalogue=page=>page.route('**/data/campsites/site-states.json',route=>route.fulfill({json:{...stateFile,catalogue:'0'.repeat(64)}}));
@@ -1148,7 +1154,7 @@ test('2.67.0: a count sent before the catalogue metadata arrives is the count in
 test('2.67.0: matches on screen are found again when a mismatched catalogue is replaced by the right one',async({page})=>{
   // Three campgrounds in California's file are placed in Nevada, so the count from California's file and the confirmed
   // count differ: the page must show the first with a warning, and the second only after the state file is trusted.
-  const listed=placed().filter(s=>s.states.includes('CA')&&s.key.includes('campground')),away=listed.filter(s=>s.state==='CA').slice(0,3).map(s=>s.id);
+  const listed=countedChoices(placed().filter(s=>s.states.includes('CA')&&s.key.includes('campground'))),away=listed.filter(s=>s.state==='CA'&&s.id!=='ridb:14901').slice(0,3).map(s=>s.id);
   const confirmed=inState('campground','CA').length-away.length;
   expect(away).toHaveLength(3);expect(confirmed).toBeGreaterThan(8);expect(listed.length).not.toBe(confirmed);
   await placeIn(page,['NV',away],[acrossBorder().state,[acrossBorder().id]]);
