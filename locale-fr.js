@@ -1,7 +1,14 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.74.1', messages:{
+  global.KampTrailI18nFr = {version:'2.74.2', messages:{
+  "Other record saved": "Autre fiche enregistrée",
+  "Two records describe this campground. Check the other record for its own fees and reviews.": "Deux fiches décrivent ce camping. Consultez l’autre pour ses tarifs et avis.",
+  "This area and the campground share a pin. The pin does not identify a dispersed campsite.": "Ce secteur et le camping partagent un repère. Il ne désigne pas un emplacement de camping dispersé.",
+  "Three BLM records share this pin. The number of campsites is unverified.": "Trois fiches du BLM partagent ce repère. Le nombre d’emplacements reste à confirmer.",
+  "Day use and overnight camping are separate. Check the fee for your activity.": "L’accès de jour et le camping de nuit sont distincts. Vérifiez le tarif de votre activité.",
+  "View other record": "Voir l’autre fiche",
+  "Recreation area": "Aire de loisirs",
   "Statewide overnight rules not reviewed. Check posted signs and the operator’s guidance.": "Règles de stationnement de nuit de l’État non vérifiées. Consultez les panneaux et le gestionnaire.",
   "Facility page checked {date}: overnight parking {parking}; sleeping in a vehicle {sleeping}; camping {camping}.": "Page du site vérifiée le {date}. Stationnement de nuit : {parking}, dormir dans un véhicule : {sleeping}, camping : {camping}.",
   "Loading facility details\u2026": "Chargement des détails du site…",

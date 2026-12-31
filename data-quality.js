@@ -1819,6 +1819,51 @@
     }
     return null;
   }
-  global.DataQuality={groupCamp,notCampingArea,lastDay,temporaryPlace,nearestPlace,fixedTrig,validSiteStates,siteStateResolver,plainState,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.74.1',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  // Reviewed shared pins (docs/audit/2.74.2-shared-pins.md). Presentation only.
+  // A source update that changes either name or point disables grouping for that pair.
+  const sharedPins = [
+    {group: 4, together: false, note: "This area and the campground share a pin. The pin does not identify a dispersed campsite.", records: [["ridb:261713", "Penitente Canyon Campground", -106.28002, 37.84181], ["blm-area:1697", "Penitente Canyon", -106.28002, 37.84181]]},
+    {group: 10, together: true, note: "This area and the campground share a pin. The pin does not identify a dispersed campsite.", records: [["ridb:10000167", "Tail Race Campground", -110.0609, 42.0244], ["blm-area:14717", "Tailrace Camp Area", -110.0609, 42.0244]]},
+    {group: 12, together: false, note: "Three BLM records share this pin. The number of campsites is unverified.", records: [["blm-site:5fa25416-e492-455a-ba1f-80ed716f677c", "BLACK BLUFF RAPIDS", -110.475376, 47.910732], ["blm-site:dbfc0320-99a4-46ea-ab3d-49b63a0dff0e", "BLACK BLUFF RAPIDS", -110.475376, 47.910732], ["blm-site:f98c112c-badb-4c3d-9c55-2bc03823613f", "BLACK BLUFF RAPIDS", -110.475376, 47.910732]]},
+    {group: 15, together: true, note: "Two records describe this campground. Check the other record for its own fees and reviews.", records: [["ridb:235138", "LITTLE RESERVOIR CAMPGROUND", -112.489831, 38.26139], ["osm:node:2344691927", "Little Reservoir Rec Site", -112.489831, 38.26139]]},
+    {group: 16, together: false, note: "Day use and overnight camping are separate. Check the fee for your activity.", records: [["ridb:10041410", "Painted Rock Petroglyph Campground", -113.04543, 33.02437], ["ridb:202059", "Painted Rock Petroglyph Site and Campground", -113.04543, 33.02437]]},
+    {group: 17, together: true, note: "This area and the campground share a pin. The pin does not identify a dispersed campsite.", records: [["ridb:10000305", "Burro Creek Campground", -113.45188, 34.53605], ["blm-area:591", "Burro Creek Recreation Site", -113.45188, 34.53605]]},
+    {group: 18, together: true, note: "This area and the campground share a pin. The pin does not identify a dispersed campsite.", records: [["ridb:10086109", "Virgin River Canyon Recreation Area", -113.79346, 36.951117], ["blm-area:587", "Virgin River Canyon Recreation Area (P)", -113.79346, 36.951117]]},
+    {group: 19, together: true, note: "Two records describe this campground. Check the other record for its own fees and reviews.", records: [["ridb:10000330", "Wild Cow Springs Campground", -113.86918, 35.0613], ["ridb:2046", "Wild Cow Springs Campground", -113.86918, 35.0613]]},
+    {group: 30, together: true, note: "Two records describe this campground. Check the other record for its own fees and reviews.", records: [["ridb:14901", "Crowley Lake Campground", -118.768, 37.569], ["ridb:10007462", "Crowley Lake Campground", -118.768, 37.569]]},
+    {group: 53, together: true, note: "Two records describe this campground. Check the other record for its own fees and reviews.", records: [["ridb:274261", "Cripple Creek Campground", -146.647849, 65.27618], ["ridb:10325233", "Cripple Creek Campground", -146.647849, 65.27618]]},
+  ];
+  const pinById = new Map();
+  for(const pin of sharedPins)for(const record of pin.records)pinById.set(record[0],{pin,record});
+  function reviewedPin(row){
+    const p=row?.properties||row, match=pinById.get(p?.id);
+    if(!match||p.name!==match.record[1])return null;
+    const [lng,lat]=row.geometry?.coordinates||[row.lng,row.lat];
+    if(!Number.isFinite(lng)||!Number.isFinite(lat)||+lng.toFixed(6)!==match.record[2]||+lat.toFixed(6)!==match.record[3])return null;
+    return match.pin;
+  }
+  function savedPinMate(site,stops){
+    const pin=reviewedPin(site);
+    return !!pin?.together&&stops.some(stop=>stop.id!==site.properties.id&&reviewedPin(stop.feature)===pin);
+  }
+  // Run after filters. If only one record matches or has loaded, it stays visible.
+  function displayPins(rows, get=x=>x, alternatives=null){
+    const found=new Set();
+    for(const row of rows){
+      const item=get(row), pin=reviewedPin(item);
+      if(pin?.together)found.add((item.properties||item).id);
+    }
+    if(found.size<2)return rows;
+    const hidden=new Set();
+    for(const pin of sharedPins){
+      const [[primary],[other]]=pin.records;
+      if(pin.together&&found.has(primary)&&found.has(other)){
+        hidden.add(other);
+        alternatives?.set(other,primary);
+      }
+    }
+    return hidden.size?rows.filter(row=>{const item=get(row);return !hidden.has((item.properties||item).id);}):rows;
+  }
+  global.DataQuality={savedPinMate,displayPins,reviewedPin,groupCamp,notCampingArea,lastDay,temporaryPlace,nearestPlace,fixedTrig,validSiteStates,siteStateResolver,plainState,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.74.2',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -35,7 +35,12 @@
       if(!feature.properties.site_classes)feature.properties.site_evidence_legacy=true;}
     return feature;}
   function indexRow(row){const m=row.m||{};return{type:'Feature',geometry:{type:'Point',coordinates:[row.lng,row.lat]},properties:{forecastStates:Array.isArray(row.states)?row.states:[],elevation:m.e||null,id:row.id,legacy_ids:Array.isArray(row.legacy_ids)?row.legacy_ids:[],name:row.name,fee_status:m.f||'unknown',type:m.t||'unknown',amenities:Array.isArray(m.a)?m.a:[],amenity_filter:{g:Array.isArray(m.a)?m.a:[],s:Array.isArray(m.s)?m.s:[]},rig_friendly:Array.isArray(m.r)?m.r:[],road_difficulty:m.d||null,open_status:typeof m.o==='string'?m.o.trim().toLowerCase():null,rating:Number.isFinite(m.q)?m.q:null,...(Array.isArray(m.g)&&m.g.length&&!m.c?{site_evidence_legacy:true}:{}),access_kinds:Array.isArray(m.x)?m.x:[],...(typeof m.h==='string'?{group_camp:{kind:m.h,public_access:'unconfirmed'}}:{}),...(m.b===1?{scenic_road:true}:{})}};}
-  function find(sites,route,radius,filters={},exclude=[],table=global.KampTrailData?.getSiteDetails?.()){const near=corridor(route,radius),skip=new Set(exclude),out=[];for(const row of sites){if(skip.has(row.id)||!Number.isFinite(row.lng)||!Number.isFinite(row.lat))continue;const hit=near([row.lng,row.lat]);if(!hit)continue;const feature=indexFeature(row,table);out.push({row,feature,...hit});}const accepted=global.DataQuality?new Set(DataQuality.applyFilters(out.map(x=>x.feature),filters)):null;return out.filter(x=>!accepted||accepted.has(x.feature)).sort((a,b)=>a.leg-b.leg||a.progress-b.progress||a.distance-b.distance||a.row.name.localeCompare(b.row.name));}
+  function find(sites,route,radius,filters={},exclude=[],table=global.KampTrailData?.getSiteDetails?.()){const near=corridor(route,radius),skip=new Set(exclude),out=[];
+    if(skip.size&&global.DataQuality?.reviewedPin){
+      const saved=new Set(sites.filter(row=>skip.has(row.id)).map(row=>DataQuality.reviewedPin(row)).filter(pin=>pin?.together));
+      if(saved.size)for(const row of sites)if(saved.has(DataQuality.reviewedPin(row)))skip.add(row.id);
+    }
+    for(const row of sites){if(skip.has(row.id)||!Number.isFinite(row.lng)||!Number.isFinite(row.lat))continue;const hit=near([row.lng,row.lat]);if(!hit)continue;const feature=indexFeature(row,table);out.push({row,feature,...hit});}const accepted=global.DataQuality?new Set(DataQuality.applyFilters(out.map(x=>x.feature),filters)):null;return out.filter(x=>!accepted||accepted.has(x.feature)).sort((a,b)=>a.leg-b.leg||a.progress-b.progress||a.distance-b.distance||a.row.name.localeCompare(b.row.name));}
   const cacheName=()=>`kamptrail:${new URL('./',location.href).href}:routes-v1:${provider().id}`;
   const key=points=>points.map(p=>p.map(v=>+v.toFixed(5)).join(',')).join(';');
   const cacheURL=points=>new URL('__saved_road_route__?points='+encodeURIComponent(key(points)),new URL('./',location.href)).href;
@@ -171,7 +176,7 @@
         if(!stillCurrent()||run!==searchRun)return;
         evidence.textContent=[evidence.textContent,forecast.statusText()].filter(Boolean).join(' ');
       }
-      rows=find(index.sites,route,+radius.value,use.checked?filters:{},sites.map(s=>s.properties.id));const term=terms.value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();if(term)rows=rows.filter(x=>x.row.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(term));if(sort.value==='distance')rows.sort((a,b)=>a.distance-b.distance||a.progress-b.progress);
+      rows=find(index.sites,route,+radius.value,use.checked?filters:{},sites.map(s=>s.properties.id));const term=terms.value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();if(term)rows=rows.filter(x=>x.row.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(term));rows=global.DataQuality.displayPins(rows,x=>x.row);if(sort.value==='distance')rows.sort((a,b)=>a.distance-b.distance||a.progress-b.progress);
       status.textContent=rows.length?t("{0} matching campsites within {1} miles of the road route.", {"0":(rows.length.toLocaleString((typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.locale())),"1":(radius.value)}):t("No catalogue campsites match this corridor and these filters. Unknown fees or rig lengths do not count as verified matches.");if(use.checked&&DataQuality.elevationRange(filters).active){const unknown=find(index.sites,route,+radius.value,{...filters,elevationMin:null,elevationMax:null},sites.map(s=>s.properties.id)).filter(x=>!DataQuality.elevationInfo(x.feature)&&(!term||x.row.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(term))).length;status.textContent+=t(" {0} listings matching other filters in this corridor have unknown elevation and are excluded.", {"0":(unknown)});}if(weatherActive){const unknown=weatherCandidates.filter(x=>!forecast.get(x.feature,filters.forecastHours)&&(!term||x.row.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(term))).length;status.textContent+=t(" {0} listings matching other filters in this corridor have unknown or incomplete current forecasts and are excluded.", {"0":(unknown)});if(!forecast.status().loading)status.append(button(t("Retry forecast samples"),async()=>{await forecast.ensureStates(weatherCandidates.flatMap(x=>x.row.states||[]),{force:true});search();}));}renderMore();
     }
     function renderMore(){if(withdrawn)return;for(const match of rows.slice(shown,shown+PAGE)){
@@ -188,6 +193,7 @@
       actions.append(button(t("Overnight permission"),()=>global.KampTrailPermissions?.open({kind:'campsite',id:row.id,name:p.name,coordinates:[row.lng,row.lat]})));
       // No car route is requested through a campsite its own record describes as reached by river or on foot.
       if(p.group_camp)card.append(el('p',t("Scout or group camp. Public access not confirmed."),'kt-fine kt-group-camp'));
+      const pin=global.DataQuality.reviewedPin(feature);if(pin)card.append(el('p',t(pin.note),'kt-fine kt-shared-pin'));
       if(p.scenic_road)card.append(el('p',t("Scenic road. The pin marks the road, not a campsite."),'kt-fine kt-scenic-road'));
       const reachable=DataQuality.drivable(p,[row.lng,row.lat]),access=DataQuality.accessRestriction(p);
       if(access)card.append(el('p',reachable?t("BLM names four-wheel drive for this site. Open the listing for BLM’s wording."):t("BLM describes arrival by river or on foot. No driving detour is offered. Open the listing for BLM’s wording."),'kt-fine kt-access-restriction'));
@@ -281,5 +287,5 @@
     for(const r of results){const f=(destinations||[]).find(x=>x?.properties?.id===r.id);const d=f&&global.DataQuality.destination(f.properties,f.geometry?.coordinates);if(d&&!d.routable)Object.assign(r,{status:'withheld',state:d.state,reason:d.reason,duration:null,distance:null});delete r._d;}
     return{id:calcId,direction,results,provider:provider(),settings};
   }
-  global.KampTrailRoutes={version:'2.74.1',driveTimes,driveSettings,provider,calculate,open,validRoute,indexFeature,find,serviceOrder,corridor,simplify,segmentDistance,miles,key,MAX_STOPS};
+  global.KampTrailRoutes={version:'2.74.2',driveTimes,driveSettings,provider,calculate,open,validRoute,indexFeature,find,serviceOrder,corridor,simplify,segmentDistance,miles,key,MAX_STOPS};
 })(typeof window!=='undefined'?window:globalThis);
