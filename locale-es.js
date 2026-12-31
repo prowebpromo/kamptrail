@@ -1,5 +1,5 @@
 /* Optional Spanish UI catalogue. */
-(function(global){'use strict';global.KampTrailI18nEs={version:'2.74.2',messages:{
+(function(global){'use strict';global.KampTrailI18nEs={version:'2.74.3',messages:{
   "Other record saved": "Otro registro guardado",
   "Two records describe this campground. Check the other record for its own fees and reviews.": "Dos registros describen este camping. Consulta el otro para ver sus tarifas y reseñas.",
   "This area and the campground share a pin. The pin does not identify a dispersed campsite.": "Esta área y el camping comparten un marcador. El marcador no indica un lugar de acampada dispersa.",
