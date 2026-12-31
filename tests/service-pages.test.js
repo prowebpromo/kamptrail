@@ -55,7 +55,7 @@ test('all water fill points sit on one page, in a section per state, and every p
   const html=services.files.get('rv-water-fill/index.html'),rows=services.rows.filter(r=>r.kind==='water');assert.ok(rows.length>0);
   const pins=[...html.matchAll(/facility=([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(pins).size,pins.length);
-  const bare=part=>Number(part.match(/<p>([\d,]+) more pins? ha(?:s|ve) no name, landmark or access note in the source, so/)?.[1].replace(",","")||0);
+  const bare=part=>Number(part.match(/<p>([\d,]+) more pins? ha(?:s|ve) no useful name, landmark or access note in the source, so/)?.[1].replace(",","")||0);
   for(const r of rows){
     const section=html.split('<h2 ').find(part=>part.startsWith('id="'+r.slug+'"'));assert.ok(section,r.slug);
     assert.equal((section.match(/<a href="\/#spot=/g)||[]).length+bare(section),r.count,r.slug);
@@ -255,4 +255,16 @@ test('the ten likely Maryland wetlands carry a caution on the map, in every lang
     assert.equal(describeSource(item).includes(text),WETLANDS.has(item.id),item.id);
   }
   for(const l of ['es','fr'])assert.ok(fs.readFileSync(`locale-${l}.js`,'utf8').includes(`"${text}": "`),l);
+});
+
+test('a pin the source names only “Water” or “Dump Station” counts as unnamed, and no page says a site was visited',()=>{
+  const built=svc.build();
+  for(const [rel,html] of built.files){
+    assert.doesNotMatch(html,/<th scope="row">(?:Water|Drinking Water|Potable Water|Dump Station|RV Dump(?: Station)?|Sanidump)</i,rel);
+    assert.doesNotMatch(html,/visited each site/,rel);
+    assert.match(html,/Nobody from KampTrail visited the sites/,rel);
+  }
+  for(const name of ['Mine Lick Creek','Water source (river)','Radium Hot Spring','Triathlon turn point','Water and shower stop for bikes'])assert.equal(svc.notFillable({name}),true,name);
+  for(const name of ['Spring Lake Campground','River Run RV Park','Porter Sesnon Water Filling Station'])assert.equal(svc.notFillable({name}),false,name);
+  assert.match(built.files.get('rv-water-fill/index.html'),/or only a general one such as “Water”/);
 });

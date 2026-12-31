@@ -37,11 +37,17 @@ const KINDS = {
 // closed point are left out before anything is counted. The map still shows them with their own source tags.
 const {STOCK_TANK, WETLANDS} = require('../services.js');
 const WETLANDS_READ = '2026-12-29'; // the day the study's coordinates were read
-const notFillable = s => WETLANDS.has(s.id) || STOCK_TANK.test(s.name) || s.drinking === 'no' || ['private', 'no'].includes(s.access);
+// A name that says creek, river or spring, or a race or bike stop, is not evidence of a tap an RV can reach. Two Michigan
+// pins carry the names of ice climbs at Pictured Rocks. All stay on the map with their source tags.
+const NATURAL = /\b(?:creek|river|spring)\)?$/i, EVENT = /\b(?:triathlon|for bikes)\b/i;
+const ICE_CLIMBS = new Set(['osm:node:8356528518', 'osm:node:8356528717']);
+const notFillable = s => WETLANDS.has(s.id) || ICE_CLIMBS.has(s.id) || NATURAL.test(s.name) || EVENT.test(s.name) || STOCK_TANK.test(s.name) || s.drinking === 'no' || ['private', 'no'].includes(s.access);
 // `freeSlugs` may map each camping page to its free count. A page with none is a dispersed camping page.
 // A one or two character name is a bay or lane number, such as “4F”, so the pin counts as unnamed.
 const campingLink = (freeSlugs, slug, name) => `<a href="/free-camping/${slug}.html">${freeSlugs.get?.(slug) === 0 ? 'Dispersed' : 'Free'} camping in ${esc(name)}</a>`;
 const usableName = name => { const text = String(name || '').trim(); return text.length < 3 ? '' : text; };
+// “Water” or “Dump Station” is a name in the source and tells you nothing about where you are, so the row shows a landmark instead.
+const GENERIC = /^(?:(?:potable|drinking) water|water|(?:rv )?(?:sanitary )?(?:dump|sanitary)(?: station)?|sanidump)$/i;
 
 const NOT_VERIFIED = {
   dump: 'open hours, fees, whether RVs fit, or whether the site is open to non-customers',
@@ -106,7 +112,7 @@ function tableRows(items) {
 function pinNote(kind, n, places, unnamed) {
   const notes = [];
   if (places < n) notes.push(`These ${fmt(n)} map pins mark about ${fmt(places)} separate places. Pins within 100 meters of each other count as one place here, because OpenStreetMap often has several pins at one campground or plaza. Unnamed pins at one place share a row, and each keeps its own map link.`);
-  if (unnamed) notes.push(`${fmt(unnamed)} of the ${fmt(n)} pins ${unnamed === 1 ? 'has' : 'have'} no name in the source. Where a campground in KampTrail’s data is within ${fmt(Math.round(LANDMARK_METERS * 3.28084 / 10) * 10)} feet, the row names it as a landmark. That does not mean the campground runs the ${kind.singular} or lets visitors use it.`);
+  if (unnamed) notes.push(`${fmt(unnamed)} of the ${fmt(n)} pins ${unnamed === 1 ? 'has' : 'have'} no name in the source, or only a general one such as “${kind === KINDS.water ? 'Water' : 'Dump Station'}”. Where a campground in KampTrail’s data is within ${fmt(Math.round(LANDMARK_METERS * 3.28084 / 10) * 10)} feet, the row names it as a landmark. That does not mean the campground runs the ${kind.singular} or lets visitors use it.`);
   return notes.length ? `<p>${notes.join(' ')}</p>\n` : '';
 }
 
@@ -188,7 +194,7 @@ function methodBlock(kind, place, src, count) {
     : `an extract retrieved ${esc(longDate(src.retrieved))}`;
   return `<h2 id="method">How KampTrail counts ${kind.plural}</h2>
 <p><strong>Method.</strong> KampTrail compiled this list from OpenStreetMap contributors through a Geofabrik extract of ${esc(place)}, using ${dateText}. KampTrail counted every item the source tags as a ${kind.singular}. That gave ${fmt(count)} map pins in ${esc(place)}. Each item was assigned to a state by its coordinates against Census Bureau state boundaries.</p>
-<p><strong>Not verified.</strong> KampTrail has not independently verified ${notVerified(kind)}. Nobody from KampTrail visited each site. The map point may not be the entrance.</p>
+<p><strong>Not verified.</strong> KampTrail has not independently verified ${notVerified(kind)}. Nobody from KampTrail visited the sites. The map point may not be the entrance.</p>
 ${credits()}
 `;
 }
@@ -270,7 +276,7 @@ function bareList(kind, bare) {
   if (!bare.length) return '';
   const cities = new Map();
   for (const s of bare) { const c = s.near ? `${s.near.name}, ${s.near.state}` : 'No city nearby'; if (!cities.has(c)) cities.set(c, []); cities.get(c).push(s); }
-  return `\n<p>${fmt(bare.length)} more ${bare.length === 1 ? 'pin has' : 'pins have'} no name, landmark or access note in the source. Check each on the map before you count on it.</p>
+  return `\n<p>${fmt(bare.length)} more ${bare.length === 1 ? 'pin has' : 'pins have'} no useful name, landmark or access note in the source. Check each on the map before you count on it.</p>
 <ul>${[...cities].map(([city, list]) => `<li>${esc(city)}: ${list.map(s => `<a href="${linkOf(kind, s)}">${s.lat.toFixed(4)}, ${s.lng.toFixed(4)}</a>`).join(' · ')}</li>`).join('')}</ul>`;
 }
 
@@ -295,7 +301,7 @@ function waterPage(sections, dumpSlugs, freeSlugs, dates, version, left, arizona
     if (freeSlugs.has(row.slug)) links.push(campingLink(freeSlugs, row.slug, row.name));
     return `<h2 id="${row.slug}">${esc(kind.heading)} in ${esc(row.name)}</h2>
 ${pinNote(kind, row.count, row.places, unnamed)}<p>OpenStreetMap extract retrieved ${esc(longDate(src.retrieved))}.${links.length ? ' Also see ' + links.join(' · ') + '.' : ''}</p>
-${table(kind, told, `${kind.heading} in ${row.name}${bare.length ? ', points with a name, a landmark or a restriction' : ''}`)}${bare.length ? `\n<p>${fmt(bare.length)} more ${bare.length === 1 ? 'pin has' : 'pins have'} no name, landmark or access note in the source, so ${bare.length === 1 ? 'it is' : 'they are'} only on the <a href="/#explore">map</a>.</p>` : ''}`;
+${table(kind, told, `${kind.heading} in ${row.name}${bare.length ? ', points with a name, a landmark or a restriction' : ''}`)}${bare.length ? `\n<p>${fmt(bare.length)} more ${bare.length === 1 ? 'pin has' : 'pins have'} no useful name, landmark or access note in the source, so ${bare.length === 1 ? 'it is' : 'they are'} only on the <a href="/#explore">map</a>.</p>` : ''}`;
   }).join('\n');
   return fixNav(head({title, description, canonical: url, version, jsonld}) + `<p class="resource-eyebrow">KampTrail public beta</p>
 <h1>${esc(kind.heading)}</h1>
@@ -304,13 +310,13 @@ ${caution(kind)}<p class="kt-asof">Data as of ${esc(dateText)}. Each list is sor
 <nav aria-label="On this page" class="resource-jump">${rows.map(r => `<a href="#${r.slug}">${esc(r.name)} (${fmt(r.count)})</a>`).join('')}<a href="#before-you-go">Before you go</a><a href="#method">Method</a></nav>
 ${body}
 ${arizona === null ? '' : `<h2 id="arizona">Why there is no Arizona list</h2>
-<p>KampTrail used to list Arizona. Several of its named points turned out to be stock or wildlife tanks. Without them, too few points have a name in OpenStreetMap to make a useful list. The ${fmt(arizona)} points that remain are on the <a href="/#explore">map</a>.</p>
+<p>KampTrail used to list Arizona. Several of its named points turned out to be stock or wildlife tanks. Without them, too few points have a name or a campground landmark to make a useful list. The ${fmt(arizona)} points that remain are on the <a href="/#explore">map</a>.</p>
 `}${maryland === null ? '' : `<h2 id="maryland">Why there is no Maryland list</h2>
 <p>KampTrail used to list Maryland. Its ${fmt(WETLANDS.size)} named points appear to be natural wetlands, not water supplies. Four sit within 65 feet of wetlands listed in <a href="https://doi.org/10.3389/fenvs.2020.593942">a 2020 wetland study</a>, read ${esc(longDate(WETLANDS_READ))}. The rest have similar names and are nearby. None of the ${fmt(maryland)} points that remain has a name in OpenStreetMap. They are on the <a href="/#explore">map</a>.</p>
-`}<p>A state list requires at least ${MIN_ITEMS} pins, including ${MIN_NAMED} named in OpenStreetMap. This page leaves out ${fmt(left)} points: stock or wildlife tanks, likely wetlands, water tagged as not for drinking, and private or closed points. Those and the water points in other states are on the <a href="/#explore">map</a> with their source tags.</p>
+`}<p>A state list requires at least ${MIN_ITEMS} pins and ${MIN_NAMED} different places with a name in OpenStreetMap or a campground landmark. This page leaves out ${fmt(left)} points: stock or wildlife tanks, likely wetlands, points named for a creek, river, spring, ice climb or race stop, water tagged as not for drinking, and private or closed points. Those and the water points in other states are on the <a href="/#explore">map</a> with their source tags.</p>
 ${beforeYouGo(kind)}<h2 id="method">How KampTrail counts ${kind.plural}</h2>
 <p><strong>Method.</strong> KampTrail compiled this list from OpenStreetMap contributors through Geofabrik state extracts. KampTrail counted every item the source tags as a ${kind.singular}, except the points it leaves out as described above. Each item was assigned to a state by its coordinates against Census Bureau state boundaries.</p>
-<p><strong>Not verified.</strong> KampTrail has not independently verified ${notVerified(kind)}. Nobody from KampTrail visited each site. The map point may not be the entrance.</p>
+<p><strong>Not verified.</strong> KampTrail has not independently verified ${notVerified(kind)}. Nobody from KampTrail visited the sites. The map point may not be the entrance.</p>
 ${credits()}
 <section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Related lists</h2>
 <p><a href="/${KINDS.dump.dir}/">${esc(KINDS.dump.hubName)}</a> · <a href="/free-camping/">Free camping by state</a> · <a href="/#explore">KampTrail map</a></p></section>
@@ -343,7 +349,7 @@ ${body}
 <p>Pins within 100 meters of each other count as one place, because OpenStreetMap often has several pins at one campground or plaza. A state list requires at least ${MIN_ITEMS} pins, including ${MIN_NAMED} named in OpenStreetMap. Explore other locations on the <a href="/#explore">map</a>.</p>
 ${beforeYouGo(kind)}<h2 id="method">How KampTrail counts ${kind.plural}</h2>
 <p><strong>Method.</strong> KampTrail compiled this list from OpenStreetMap contributors through Geofabrik state extracts retrieved ${esc(dateText)}. KampTrail counted every item the source tags as a ${kind.singular}. Each item was assigned to a state by its coordinates against Census Bureau state boundaries.</p>
-<p><strong>Not verified.</strong> KampTrail has not independently verified ${notVerified(kind)}. Nobody from KampTrail visited each site.</p>
+<p><strong>Not verified.</strong> KampTrail has not independently verified ${notVerified(kind)}. Nobody from KampTrail visited the sites.</p>
 ${credits()}
 <section aria-labelledby="next-steps" class="resource-note"><h2 id="next-steps">Related lists</h2>
 <p>${otherHubExists ? `<a href="/${other.dir}/">${esc(other.hubName)}</a> · ` : ''}<a href="/free-camping/">Free camping by state</a> · <a href="/#explore">KampTrail map</a></p></section>
@@ -372,13 +378,17 @@ function build(options = {}) {
     const id = extra?.t && extra.o ? `osm:${extra.t}:${extra.o}` : null;
     const dump = key === 'dump' && id;
     const item = {lat, lng, id, access: extra?.a, drinking: extra?.dw, name: usableName(name)};
+    if (GENERIC.test(item.name)) item.name = '';
     if (key === 'water' && notFillable(item)) { leftOut++; continue; }
     (per[key][st] ||= []).push({...item, review: dump ? reviews[id] || null : null, beside: dump ? besideOf(id) : null});
   }
   const stateCodes = Object.keys(STATES).sort((a, b) => STATES[a].localeCompare(STATES[b]));
   const qualifying = {dump: new Set(), water: new Set()}, skipped = {dump: [], water: []};
   for (const k of Object.keys(per)) for (const c of stateCodes) {
-    const n = (per[k][c] || []).length, named = (per[k][c] || []).filter(x => x.name).length;
+    // Water points rarely carry a name, so a state counts the different places a reader can recognize: a name, or the
+    // campground a pin sits beside. Dump stations count names alone.
+    const pins = per[k][c] || [], n = pins.length;
+    const named = k === 'dump' ? pins.filter(x => x.name).length : new Set(pins.map(x => x.name || landmark(x)?.name).filter(Boolean)).size;
     if (n >= MIN_ITEMS && named >= MIN_NAMED) qualifying[k].add(c); else if (n > 0) skipped[k].push(`${c}:${n}`);
   }
   const files = new Map(), rows = [], hubDates = {dump: [], water: []}, waterSections = [];

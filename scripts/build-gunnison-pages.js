@@ -16,8 +16,9 @@ const plain=s=>s.replace('Fifth-wheel parking eligibility UNKNOWN.','KampTrail h
 // One guide for all five trails. The single-trail addresses redirect to its sections (hosting.htaccess).
 function build() {
   const copy=hikeCopy('gunnison',c), canonical=SITE+'/hikes/gunnison.html', name='Gunnison hikes for RV campers', title=name+' | KampTrail';
-  const question='Which Curecanti hikes are under two miles one way?';
-  const answer=c.trails.filter(t=>parseFloat(t.distance.text)<2).map(t=>t.name+' ('+t.distance.text+')').join(', ')+'.';
+  const question='How long are the Curecanti hikes, and what limits an RV nearby?';
+  const miles=c.trails.map(t=>parseFloat(t.distance.text)).sort((a,b)=>a-b);
+  const answer='The five trails run '+miles[0].toFixed(1)+' to '+miles.at(-1).toFixed(1)+' miles one way. NPS bars vehicles over 22 ft, trailers included, on East Portal Road. Fifth-wheel fit is not confirmed.';
   const trails=c.trails.map(t=>({...t,url:t.url||c.sources.find(([n])=>n==='Hikes')[1],hash:encode({region:'gunnison',hikes:[t.id]}),
     text:['Distance: '+t.distance.text,plain(t.guidance||'')||'Check the NPS trail map and current conditions before leaving.']}));
   const sources=[...c.sources,...c.records.map(x=>[x.name,x.url])];

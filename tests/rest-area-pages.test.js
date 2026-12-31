@@ -24,7 +24,9 @@ test('each page has one h1, a canonical, valid structured data, as-of line and a
 test('rule wording matches the policy record, never upgrades an unknown rule, and says not reviewed where the record says so',()=>{
   for(const r of out.rows){
     const html=out.files.get(`rest-areas/${r.slug}.html`),pol=byState.get(r.code),p=pol.rules,nr=/^Location source only/.test(pol.interpretation);
-    assert.equal(html.includes('KampTrail has not reviewed'),nr,r.code);
+    assert.equal(html.includes('KampTrail has not reviewed'),nr&&!ra.FINDING[r.code],r.code);
+    // Silence and a proposed rule are never shown as permission.
+    if(ra.FINDING[r.code]){assert.ok(nr,r.code);assert.doesNotMatch(html,/explicitly allow|See rules above|Not reviewed/,r.code);assert.ok(html.includes('What the sources say about overnight stays'),r.code);}
     assert.equal(html.includes('The sources explicitly allow overnight parking.'),!nr&&p.overnight_parking==='allowed',r.code);
     assert.equal(html.includes('The sources explicitly prohibit overnight parking.'),!nr&&p.overnight_parking==='prohibited',r.code);
     assert.equal(html.includes('The sources do not state whether overnight parking is allowed.'),!nr&&p.overnight_parking==='unknown',r.code);
@@ -84,19 +86,18 @@ test('unreviewed rules never become a title promise or a claim of source silence
       assert.ok(html.includes(`content="${page.name}" ${tag==='og'?'property':'name'}="${tag}:title"`),r.code);
       assert.ok(html.includes(`content="${page.description}" ${tag==='og'?'property':'name'}="${tag}:description"`),r.code);
     }
-    if(r.reviewed)continue;
-    assert.doesNotMatch(page.name,/overnight/i);
-    assert.doesNotMatch(html.match(/<h1>(.*?)<\/h1>/)[1],/overnight/i);
-    assert.match(page.description,/not (?:been )?reviewed/i);
+    if(!/^Location source only/.test(byState.get(r.code).interpretation))continue;
+    assert.doesNotMatch(page.name+html.match(/<h1>(.*?)<\/h1>/)[1],/rules/i,'a title may not promise rules no source states');
+    assert.match(page.description,{IA:/no stay limit and no overnight rule/,IN:/“No” at 16 of them/,MI:/proposed, not in effect/}[r.code]);
     const records=JSON.parse(fs.readFileSync(`data/rest-areas/${r.code}.json`)).records;
     const unreviewed=records.filter(x=>!policies.exceptions.some(e=>e.facility_id===x.id));
-    assert.equal((html.match(/<td>Not reviewed<\/td>/g)||[]).length,unreviewed.length,r.code);
+    assert.equal((html.match(/<td>Not stated<\/td>/g)||[]).length,unreviewed.length,r.code);
     assert.doesNotMatch(html,/Not stated for this facility/);
   }
 });
 test('hub separates permission from time limits and keeps operator-specific jurisdictions',()=>{
   const hub=out.files.get('rest-areas/index.html');
-  assert.match(hub,/where we reviewed overnight rules and where we did not/);
+  assert.match(hub,/“Not stated” means the sources are silent\. It does not mean allowed/);assert.doesNotMatch(hub,/Not reviewed/);
   assert.match(hub,/NDOT<\/td><td>Not stated<\/td><td>Not stated/);
   assert.match(hub,/WSDOT<\/td><td>Not stated<\/td><td>Restricted unless WSDOT authorizes/);
   assert.match(hub,/time limit alone does not grant permission/);
@@ -145,7 +146,7 @@ test('a location list is dated by when it was read, and a proposed Michigan rule
   }
   const mi=out.files.get('rest-areas/michigan.html');
   assert.match(mi,/has proposed statewide rules/);assert.match(mi,/filing and effective dates as pending/);assert.match(mi,/does not treat them as in effect/);
-  assert.match(mi,/KampTrail has not reviewed/);
+  assert.match(mi,/there are no existing rules/);assert.match(mi,/not permission/);assert.match(mi.match(/<p class="kt-summary">(.*?)<\/p>/)[1],/not in effect/);
 });
 test('a list drawn from a filtered source says what it leaves out',()=>{
   const source=fs.readFileSync('scripts/fetch_official_rest_areas.py','utf8');

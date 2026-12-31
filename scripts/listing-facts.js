@@ -32,6 +32,7 @@ function manager(record) {
   }
   if (/national parks? service|^NPS$|national park$|(?:glen canyon|delaware water gap|chickasaw) (?:national recreation area|NRA)/i.test(raw))
     return {group: NPS, name: /^(?:u\.?s\.? |united states )?national parks? service$|^NPS$/i.test(raw) ? NPS : raw.replace(/^National Park Service - /, '').replace(/ \(National Park Service\)$/, '')};
+  if (/^iowa dnr$/i.test(raw)) return {group: 'other', name: 'Iowa DNR'};
   return {group: 'other', name: raw};
 }
 
