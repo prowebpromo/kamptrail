@@ -84,7 +84,7 @@ function checkout(t){
   const merge=list=>quiet(async()=>{const merger=new CampsiteMerger();for(const state of list)await mergeState(state,merger,{campsitesDir:campsites,osmDir});});
   const bytes=()=>states.map(state=>fs.readFileSync(path.join(campsites,state+'_merged.geojson'),'utf8')).join('\n');
   const holders=id=>states.filter(state=>JSON.parse(fs.readFileSync(path.join(campsites,state+'_merged.geojson'),'utf8')).features.some(f=>f.properties.id===id));
-  return {states,merge,bytes,holders,assignAll:()=>run(campsites,log,DAY),log};
+  return {states,campsites,osmDir,save,merge,bytes,holders,assignAll:()=>run(campsites,log,DAY),log};
 }
 test('a refresh of one state keeps the records only a neighbour\'s source holds',async t=>{
   const c=checkout(t);await c.merge(c.states);c.assignAll();const before=c.bytes();
@@ -97,6 +97,58 @@ test('state files with a dropped record stop the step, name it and change nothin
   await c.merge(['NY']);const partial=c.bytes(),log=fs.readFileSync(c.log,'utf8');assert.deepEqual(c.holders('ridb:248325'),[]);
   assert.throws(c.assignAll,/1 saved source records are in no state file, for example ridb:248325 \(PA source, in NY\)\. Run scripts\/merge_all_states\.js first\. Nothing written/);
   assert.equal(c.bytes(),partial);assert.equal(fs.readFileSync(c.log,'utf8'),log);
+});
+// Codex review of PR 334: the check ran before filing, and filing keeps one copy of a record. What only another copy
+// had absorbed was lost after the check had passed.
+const member=(id,fields)=>({source_record_id:id,source:'OpenStreetMap contributors',fields});
+const TWO=[-89.2068005,37.5974242];
+test('source records merged into different copies of one record are all kept, as evidence only',()=>{
+  const host=(id,fields,more={})=>rec('ridb:9',TWO,{type:'established',source:'recreation.gov',sources:['recreation.gov','openstreetmap'],source_ids:['ridb:9',id],member_evidence:[member(id,fields)],...more});
+  const out=assign(files({IL:[host('osm:node:51',{tourism:'camp_site',fee:'yes'})],KY:[host('osm:node:52',{tourism:'caravan_site',fee:'no'},{type:'rv_park',tourism:'caravan_site',fee_status:'free',cost:0,data_conflicts:['member_fee_disagreement'],access_hold:{value:'private',source_record_id:'osm:node:52'}})]}),BOUNDS,undefined,DAY);
+  assert.deepEqual(where(out),{IL:['ridb:9']});const p=out.collections.find(c=>c.state==='IL').features[0].properties;
+  assert.deepEqual(p.source_ids,['ridb:9','osm:node:51','osm:node:52']);assert.deepEqual(p.member_evidence.map(row=>row.source_record_id),['osm:node:51','osm:node:52']);
+  assert.deepEqual(out.changes.attached,[{id:'osm:node:52',host:'ridb:9'}]);
+  assert.equal(p.type,'established');for(const field of ['tourism','fee_status','cost'])assert.ok(!(field in p),field+' stays with the member');
+  assert.deepEqual(p.data_conflicts,['member_fee_disagreement']);assert.deepEqual(p.access_hold,{value:'private',source_record_id:'osm:node:52'},'a private member still holds the listing back');
+  assert.deepEqual(assign(out.collections,BOUNDS,out.log,DAY).collections,out.collections,'a second run changes nothing');
+});
+test('a fuller copy at an older point still gives its members to the newest copy',()=>{
+  const older=rec('x',TWO,{source_ids:['x','osm:node:51']}),newer=rec('x',[TWO[0]+0.0001,TWO[1]],{source_retrieved_at:'2026-12-28T10:00:00Z'});
+  const [f]=assign(files({IL:[older],KY:[newer]}),BOUNDS,undefined,DAY).collections.find(c=>c.state==='IL').features;
+  assert.equal(f.geometry.coordinates[0],TWO[0]+0.0001);assert.deepEqual(f.properties.source_ids,['x','osm:node:51']);
+});
+test('a member that another record holds is not attached twice',()=>{
+  const out=assign(files({IL:[rec('x',TWO),rec('osm:node:51',[-89.5,39.8])],KY:[rec('x',TWO,{source_retrieved_at:'2026-12-20T10:00:00Z',source_ids:['x']}),rec('y',[-85,37.5],{source_ids:['y','osm:node:52']})],MO:[rec('x',[TWO[0]+0.0001,TWO[1]],{source_retrieved_at:'2026-12-20T10:00:00Z',source_ids:['x','osm:node:51','osm:node:52']})]}),BOUNDS,undefined,DAY);
+  assert.deepEqual(out.collections.find(c=>c.state==='IL').features.find(f=>f.properties.id==='x').properties.source_ids,['x']);assert.deepEqual(out.changes.attached,[]);
+});
+test('a source record inside a state, merged into one across the border, is filed on its own',()=>{
+  const inside=[-72.5,45.008],across=[-72.5,45.0085],raw={type:'Feature',geometry:{type:'Point',coordinates:inside},properties:{id:'osm:node:7',osm_id:7,osm_type:'node',name:'Border Camp',tourism:'camp_site',source:'openstreetmap'}};
+  assert.equal(stateOf({states:['VT'],lng:inside[0],lat:inside[1]},BOUNDS),'VT');assert.equal(stateOf({states:['VT'],lng:across[0],lat:across[1]},BOUNDS),'');
+  const input=files({VT:[rec('ridb:5',across,{source_ids:['ridb:5','osm:node:7']})],IL:filler}),sources=[{state:'VT',features:[raw]}];
+  const out=assign(input,BOUNDS,undefined,DAY,null,sources);
+  assert.deepEqual(where(out).VT,['osm:node:7']);assert.deepEqual(out.log.listings.map(row=>row.id),['ridb:5']);assert.deepEqual(out.changes.alone,[{id:'osm:node:7',state:'VT'}]);
+  const p=out.collections.find(c=>c.state==='VT').features[0].properties;assert.equal(p.state,'VT');assert.equal(p.tourism,'camp_site');assert.deepEqual(p.source_ids,['osm:node:7']);assert.deepEqual(p.sources,['openstreetmap']);
+  assert.deepEqual(assign(out.collections,BOUNDS,out.log,DAY,null,sources).collections,out.collections);
+});
+test('on 50 files, two copies that absorbed different members lose neither, and a second run changes no byte',async t=>{
+  const c=checkout(t),point=[-78.96785247,42.02867559];
+  const osm=(osm_id,coordinates)=>({type:'Feature',geometry:{type:'Point',coordinates},properties:{id:'osm:node:'+osm_id,osm_id,osm_type:'node',name:'Onoville Marina Park',tourism:'camp_site',source:'openstreetmap'}});
+  const hold=JSON.parse(fs.readFileSync(path.join(c.campsites,'PA.geojson'),'utf8')).features.at(-1);
+  const ny=JSON.parse(fs.readFileSync(path.join(c.campsites,'NY.geojson'),'utf8')).features;c.save(path.join(c.campsites,'NY.geojson'),[...ny,hold]);
+  c.save(path.join(c.osmDir,'NY.geojson'),[osm(51,point)]);c.save(path.join(c.osmDir,'PA.geojson'),[osm(52,[point[0]+0.0001,point[1]])]);
+  await c.merge(c.states);c.assignAll();const once=c.bytes();
+  const p=JSON.parse(fs.readFileSync(path.join(c.campsites,'NY_merged.geojson'),'utf8')).features.find(f=>f.properties.id==='ridb:248325').properties;
+  assert.deepEqual([...p.source_ids].sort(),['osm:node:51','osm:node:52','ridb:248325']);assert.deepEqual(c.holders('ridb:248325'),['NY']);
+  c.assignAll();assert.equal(c.bytes(),once);
+});
+test('if filing would still drop a source record, nothing is written',async t=>{
+  const c=checkout(t);await c.merge(c.states);const before=c.bytes();
+  // Stands in for any future fault in filing: the final state files are missing one record.
+  const real=Array.prototype.sort;t.after(()=>{Array.prototype.sort=real;});
+  Array.prototype.sort=function(...args){const out=real.apply(this,args);const i=out.findIndex?.(f=>f?.properties?.id==='ridb:248325'&&f.properties.state==='NY');if(i>=0)out.splice(i,1);return out;};
+  let error;try{c.assignAll();}catch(e){error=e;}finally{Array.prototype.sort=real;}
+  assert.match(error?.message||'',/1 saved source records would be dropped by filing, for example ridb:248325 \(PA source, in NY\)\. Nothing written\./);
+  assert.equal(c.bytes(),before);assert.ok(!fs.existsSync(c.log));
 });
 test('a merged member counts as held, and a record outside the 50 states is not reported',()=>{
   const source=[{state:'NY',features:[rec('osm:node:1',[-75,43]),rec('osm:node:2',[-75.5,45.4]),rec('osm:node:3',[-75.1,43])]}];
