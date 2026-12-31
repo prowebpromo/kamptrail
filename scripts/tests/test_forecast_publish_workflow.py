@@ -40,6 +40,18 @@ class ForecastWorkflowTests(unittest.TestCase):
         self.assertEqual(write_steps[0]['env'], {'GITHUB_TOKEN': '${{ github.token }}'})
         self.assertNotIn('secrets.', self.text)
 
+    def test_extra_slots_stop_early_and_never_publish_without_a_new_package(self):
+        jobs = self.workflow['jobs']
+        steps = jobs['produce']['steps']
+        gate = next(i for i, step in enumerate(steps) if step.get('id') == 'need')
+        self.assertIn('--check-due', steps[gate]['run'])
+        # The check compares the live forecast with the catalogue that was just built.
+        self.assertIn('build-search-index.js', steps[gate - 1]['run'])
+        self.assertEqual(len(steps[gate + 1:]), 4)
+        for step in steps[gate + 1:]:
+            self.assertEqual(step['if'], "steps.need.outputs.due == 'true'")
+        self.assertTrue(jobs['publish']['if'].startswith("needs.produce.outputs.artifact_id != '' && "))
+
     def test_actions_are_pinned_and_artifacts_are_same_run_only(self):
         jobs = self.workflow['jobs']
         upload = next(step for step in jobs['produce']['steps'] if step.get('uses', '').startswith('actions/upload-artifact@'))

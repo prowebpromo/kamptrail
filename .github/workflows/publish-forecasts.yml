@@ -2,7 +2,9 @@ name: Publish forecast data
 
 on:
   schedule:
-    - cron: '17 * * * *'
+    # GitHub starts only some scheduled runs, often hours apart, and a forecast lasts about two hours.
+    # Extra slots give it more chances. A slot that finds enough time left on the live forecast stops early.
+    - cron: '2,17,32,47 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -31,7 +33,16 @@ jobs:
           node-version: '22'
       - name: Build the exact coordinate catalogue
         run: node scripts/build-search-index.js
+      - name: Check whether the live forecast needs replacing
+        id: need
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = workflow_dispatch ]; then result=due=true; else result=$(python3 scripts/publish_forecasts.py --check-due); fi
+          echo "$result" | tee -a "$GITHUB_OUTPUT"
       - name: Install reviewed native decoder environment
+        if: steps.need.outputs.due == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -42,6 +53,7 @@ jobs:
           export MAMBA_ROOT_PREFIX="$RUNNER_TEMP/forecast-mamba"
           "$RUNNER_TEMP/micromamba/bin/micromamba" create --yes --prefix "$RUNNER_TEMP/forecast-env" --file environment/forecast-linux-64.lock
       - name: Verify native decoder and publication safeguards
+        if: steps.need.outputs.due == 'true'
         shell: bash
         env:
           OPENBLAS_NUM_THREADS: '1'
@@ -51,6 +63,7 @@ jobs:
           "$RUNNER_TEMP/micromamba/bin/micromamba" run --prefix "$RUNNER_TEMP/forecast-env" python -m unittest discover -s scripts/tests -p 'test_fetch_forecasts.py'
           python3 -m unittest discover -s scripts/tests -p 'test_publish_forecasts.py'
       - name: Decode and validate NOAA temperature snapshots
+        if: steps.need.outputs.due == 'true'
         shell: bash
         env:
           OPENBLAS_NUM_THREADS: '1'
@@ -61,6 +74,7 @@ jobs:
           python3 scripts/publish_forecasts.py --input "$RUNNER_TEMP/forecast-output"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: forecast_package
+        if: steps.need.outputs.due == 'true'
         with:
           name: forecast-publication-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/forecast-output
@@ -70,7 +84,7 @@ jobs:
 
   publish:
     needs: produce
-    if: github.repository == 'prowebpromo/kamptrail' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    if: needs.produce.outputs.artifact_id != '' && github.repository == 'prowebpromo/kamptrail' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
