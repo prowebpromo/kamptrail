@@ -286,7 +286,9 @@ jobs:
           if node scripts/build-dump-reviews.js; then
             node scripts/record_health.js record dump_reviews US fresh
           else
-            echo 'Dump station review refresh failed; saved reviews kept.' >> "$GITHUB_STEP_SUMMARY"
+            kept=$(node -p "const d=require('./data/services/dump-reviews.json');d.count+' saved reviews from finder revision '+d.source.feed_revision+', read '+d.retrieved_at.slice(0,10)")
+            echo "::warning title=Dump station reviews not refreshed::This run kept $kept. Newer finder edits are missing. Rerun before review if they are expected."
+            echo "**Dump station reviews were not refreshed.** This run kept $kept. Newer finder edits are missing." >> "$GITHUB_STEP_SUMMARY"
             node scripts/record_health.js record dump_reviews US failed
           fi
       - name: Refresh the official TxDOT rest-area pilot

@@ -5,6 +5,7 @@ import gzip
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -35,6 +36,33 @@ class WorkflowSafetyTests(unittest.TestCase):
         self.assertEqual(len(states), 4)
         for job in states:
             self.assertGreaterEqual(job['timeout-minutes'] * 60 - RECEIPT_SECONDS, 15 * 60)
+
+    def test_a_kept_dump_review_file_is_announced_and_a_refused_guide_check_moves_to_a_new_runner(self):
+        steps = yaml.safe_load(OWNER.read_text())['jobs']['fetch-data']['steps']
+        run = next(step['run'] for step in steps if 'build-dump-reviews.js' in step.get('run', ''))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'bin').mkdir()
+            (root / 'data/services').mkdir(parents=True)
+            (root / 'data/services/dump-reviews.json').write_text(json.dumps({'count': 875, 'source': {'feed_revision': 209}, 'retrieved_at': '2026-12-31T00:51:37Z'}))
+            real = shutil.which('node')
+            fake = root / 'bin/node'
+            fake.write_text(f'#!/bin/bash\ncase "$1" in scripts/build-dump-reviews.js) exit 1;; scripts/*) exit 0;; esac\nexec {real} "$@"\n')
+            fake.chmod(0o755)
+            env = {**os.environ, 'PATH': f"{root / 'bin'}:{os.environ['PATH']}", 'GITHUB_STEP_SUMMARY': str(root / 'summary')}
+            result = subprocess.run(['bash', '-c', run], cwd=root, env=env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('::warning title=Dump station reviews not refreshed::This run kept 875 saved reviews from finder revision 209, read 2026-12-31.', result.stdout)
+            self.assertIn('were not refreshed.** This run kept 875 saved reviews', (root / 'summary').read_text())
+        jobs = yaml.safe_load((WORKFLOWS / 'check-overnight-guides.yml').read_text())['jobs']
+        first = jobs['live-guides']['steps'][-1]['run']
+        for code, expected in ((0, (0, '')), (75, (0, 'refused=true\n')), (1, (1, ''))):
+            with self.subTest(code=code), tempfile.TemporaryDirectory() as tmp:
+                output = Path(tmp) / 'output'
+                output.write_text('')
+                done = subprocess.run(['bash', '-ec', f'node() {{ return {code}; }}\n{first}'], env={**os.environ, 'GITHUB_OUTPUT': str(output)}, capture_output=True, text=True)
+                self.assertEqual((done.returncode, output.read_text()), expected)
+        self.assertEqual(jobs['live-guides-new-runner']['if'], "${{ needs.live-guides.outputs.refused == 'true' }}")
 
     def test_every_refresh_that_moves_listings_rebuilds_the_withheld_pins_before_verifying(self):
         jobs = yaml.safe_load(OWNER.read_text())['jobs']
