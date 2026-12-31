@@ -240,6 +240,18 @@ class CampsiteMerger {
     return p;
   }
 
+  // A source record as it enters the merge, with its stable id.
+  prepare(original) {
+    const feature = { ...original, geometry: { ...original.geometry }, properties: this.sanitizeProperties(original.properties) };
+    if (feature.properties.legacy_inferred) feature.properties.schema_version = 3;
+    feature.properties.source_ids = [...new Set([
+      ...(Array.isArray(feature.properties.source_ids) ? feature.properties.source_ids : []),
+      feature.properties.id
+    ].filter(Boolean))];
+    feature.properties.id = this.stableId(feature);
+    return feature;
+  }
+
   mergeProperties(primary, secondary) {
     primary = this.sanitizeProperties(primary);
     secondary = this.sanitizeProperties(secondary);
@@ -333,13 +345,7 @@ class CampsiteMerger {
 
     for (const original of allFeatures) {
       if (!this.validFeature(original)) { invalidRemoved++; continue; }
-      const feature = { ...original, geometry: { ...original.geometry }, properties: this.sanitizeProperties(original.properties) };
-      if (feature.properties.legacy_inferred) feature.properties.schema_version = 3;
-      feature.properties.source_ids = [...new Set([
-        ...(Array.isArray(feature.properties.source_ids) ? feature.properties.source_ids : []),
-        feature.properties.id
-      ].filter(Boolean))];
-      feature.properties.id = this.stableId(feature);
+      const feature = this.prepare(original);
       // Check if this feature is a duplicate of any existing unique feature
       let isDuplicate = false;
 
