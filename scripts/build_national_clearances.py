@@ -287,7 +287,9 @@ def download(region, destination, *, opener=None, sleep=time.sleep, now=utc_now,
                 if time.monotonic() + wait >= deadline:
                     break
                 sleep(wait)
-        raise ValueError(f'PBF download failed after {len(delays) + 1} attempts: {last}')
+        tried = attempt + 1  # Fewer than the limit when the next wait would pass the deadline.
+        early = ', no time left for another' if tried <= len(delays) else ''
+        raise ValueError(f'PBF download failed after {tried} attempt{"s" if tried > 1 else ""}{early}: {last}')
     finally:
         partial.unlink(missing_ok=True)
 
