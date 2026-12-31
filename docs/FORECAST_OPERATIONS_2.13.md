@@ -50,6 +50,14 @@ python3 scripts/publish_forecasts.py --input /path/to/forecast-output
 
 The `--publish` switch additionally requires trusted GitHub Actions context and its workflow token. It must not be used from a local developer environment to bypass workflow authorization.
 
+### Each publication starts the next one
+
+GitHub's schedule leaves gaps that are longer than a forecast lasts. After every publication attempt, `publish-forecasts.yml` starts `start-next-forecast.yml`. That workflow waits 60 minutes and then starts the next publication. A failed publication also starts the wait. A schedule slot that stops early does not. A newer publication restarts the wait, so only one chain exists. The schedule stays on and restarts the chain if it breaks. Both steps use the run's own token with `actions: write`. No stored secret is needed.
+
+The wait is a timer on the `forecast-refresh` environment in the repository settings: Settings, Environments, `forecast-refresh`, Wait timer, 60 minutes. Waiting uses no runner. If the timer is missing, the workflow fails and does not start a publication, so the chain cannot run nonstop.
+
+To stop the chain, open Actions, choose Start next forecast, and disable the workflow. A wait that is already running can start one more publication. Cancel that run to prevent it. To start the chain again, enable the workflow and run Publish forecast data by hand.
+
 ## PHP reader and private cache
 
 The application endpoint is `api/forecast.php`. Its cache path is the domain's `private/kamptrail-weather` directory, a sibling of `public_html`, never inside the application release tree. If the web root is `/domains/kamptrail.com/public_html`, the path is `/domains/kamptrail.com/private/kamptrail-weather`. The PHP process needs permission to create/read/write that directory. Directories require owner-only permissions (`0700`); cache/lock files are written with `0600`. No moderator, database, service token or other private configuration is used by forecast requests.
