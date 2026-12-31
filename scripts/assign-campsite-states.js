@@ -9,6 +9,9 @@
 // Its state label and its place in the counts still come from the boundary.
 // Run it after scripts/merge_all_states.js. A state file filled only from its own sources lacks the records a
 // neighbour's source holds for it, so a missing record stops this step with every file unchanged.
+// Filing keeps one copy of each record. Source records merged only into a copy that is not kept are attached to the kept
+// one. Source records merged into a record outside the 50 states, but inside a state themselves, are filed on their own.
+// The result is checked again before anything is written.
 // Left out records are logged with their id, name and point. No listing id is changed. No network.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -41,9 +44,50 @@ function bestCopy(copies, state) {
   return [...copies].sort((a, b) => members(b) - members(a) || (b.state === state) - (a.state === state) || text(taken(b), taken(a)) || text(a.state, b.state))[0];
 }
 
+// The kept copy of a record names every source record that any copy of it was merged with, unless another record holds it.
+function attachMembers(copies, out) {
+  const held = new Set(), at = new Map(), attached = [];
+  for (const [state, features] of out) features.forEach((feature, i) => {
+    at.set(feature.properties.id, {state, i});
+    for (const id of [feature.properties.id, ...(feature.properties.source_ids || [])]) held.add(id);
+  });
+  for (const [host, list] of copies) {
+    if (list.length < 2 || !at.has(host)) continue;
+    const {state, i} = at.get(host);
+    for (const {feature: {properties: other}} of list) {
+      const added = (other.source_ids || []).filter(id => !held.has(id));
+      if (!added.length) continue;
+      const features = out.get(state), p = features[i].properties, union = key => [...new Set([...(p[key] || []), ...(other[key] || [])])];
+      const evidence = (other.member_evidence || []).filter(row => added.includes(row.source_record_id));
+      features[i] = {...features[i], properties: {...p, source_ids: [...(p.source_ids || [host]), ...added], sources: union('sources'), data_conflicts: union('data_conflicts'),
+        ...(evidence.length ? {member_evidence: [...(p.member_evidence || []), ...evidence]} : {}),
+        // A member's private or closed access keeps holding the listing back, as it does in the merge.
+        ...(!p.access && !p.access_hold && added.includes(other.access_hold?.source_record_id) ? {access_hold: other.access_hold} : {})}};
+      for (const id of added) { held.add(id); attached.push({id, host}); }
+    }
+  }
+  return attached;
+}
+
+// A source record inside a state that is still in no file was merged into a record outside the 50 states. It is filed as itself.
+function fileAlone(sources, out, bounds) {
+  const merger = new CampsiteMerger(), missing = new Map(unfiled(sources, [...out].map(([state, features]) => ({state, features})), bounds).map(row => [row.id, row])), alone = [];
+  for (const {state: from, features} of missing.size ? sources : []) for (const original of features) {
+    if (!merger.validFeature(original)) continue;
+    const row = missing.get(merger.stableId(original));
+    if (!row || row.source !== from || !out.has(row.state)) continue;
+    missing.delete(row.id);
+    const feature = merger.prepare(original), p = feature.properties, source = p.source || (p.facility_id != null ? 'recreation.gov' : 'openstreetmap');
+    out.get(row.state).push({...feature, properties: {...p, source, sources: p.sources || [source], state: row.state}});
+    alone.push({id: row.id, state: row.state});
+  }
+  return alone;
+}
+
 // collections: [{state, features}]. Returns the same states, each holding only its own records.
 // admits(state, features) gives the ids the app would show from that file. Without it nothing is held back.
-function assign(collections, bounds, previousLog = {version: 1, listings: []}, today = new Date().toISOString().slice(0, 10), admits = null) {
+// sources: the saved source records, to file one whose merged record stands outside the 50 states.
+function assign(collections, bounds, previousLog = {version: 1, listings: []}, today = new Date().toISOString().slice(0, 10), admits = null, sources = []) {
   validateLog(previousLog);
   const copies = new Map(), out = new Map(collections.map(row => [row.state, []])), log = new Map(previousLog.listings.map(row => [row.id, row]));
   for (const {state, features} of collections) for (const feature of features) {
@@ -52,7 +96,7 @@ function assign(collections, bounds, previousLog = {version: 1, listings: []}, t
     if (!copies.has(id)) copies.set(id, []);
     copies.get(id).push({state, feature});
   }
-  const changes = {single: 0, reduced: 0, moved: [], held: [], outside: []}, elsewhere = new Map();
+  const changes = {single: 0, reduced: 0, moved: [], held: [], outside: [], attached: [], alone: []}, elsewhere = new Map();
   for (const [id, list] of copies) {
     const from = [...new Set(list.map(copy => copy.state))].sort();
     const at = copy => { const [lng, lat] = copy.feature.geometry.coordinates; return stateOf({states: from, lng, lat}, bounds); };
@@ -90,6 +134,8 @@ function assign(collections, bounds, previousLog = {version: 1, listings: []}, t
       out.get(file).push({...feature, properties: {...feature.properties, state}});
     }
   }
+  changes.attached = attachMembers(copies, out);
+  changes.alone = fileAlone(sources, out, bounds);
   // Records keep their place in a file they were already in. A record new to a file goes to its end.
   const places = new Map(collections.map(({state, features}) => [state, new Map(features.map((feature, i) => [feature.properties.id, i]))]));
   const order = (state, feature) => places.get(state).get(feature.properties.id) ?? Infinity;
@@ -135,10 +181,15 @@ function run(directory = path.join(root, 'data/campsites'), logFile = path.join(
   const saved = new Map(names.map(name => [name.slice(0, 2), JSON.parse(fs.readFileSync(path.join(directory, name), 'utf8'))]));
   for (const [state, data] of saved) if (data?.type !== 'FeatureCollection' || !Array.isArray(data.features)) throw new Error(`Invalid state file: ${state}`);
   const bounds = loadBoundaries(), collections = [...saved].map(([state, data]) => ({state, features: data.features}));
-  const missing = unfiled(savedSources(directory, [...saved.keys()]), collections, bounds);
-  if (missing.length) throw new Error(`${missing.length} saved source records are in no state file, for example ${missing.slice(0, 5).map(row => `${row.id} (${row.source} source, in ${row.state})`).join(', ')}. Run scripts/merge_all_states.js first. Nothing written.`);
+  const sources = savedSources(directory, [...saved.keys()]);
+  const complete = (rows, problem, advice = '') => {
+    const missing = unfiled(sources, rows, bounds);
+    if (missing.length) throw new Error(`${missing.length} saved source records ${problem}, for example ${missing.slice(0, 5).map(row => `${row.id} (${row.source} source, in ${row.state})`).join(', ')}.${advice} Nothing written.`);
+  };
+  complete(collections, 'are in no state file', ' Run scripts/merge_all_states.js first.');
   const previous = fs.existsSync(logFile) ? JSON.parse(fs.readFileSync(logFile, 'utf8')) : undefined;
-  const result = assign(collections, bounds, previous, today, shownFrom(directory));
+  const result = assign(collections, bounds, previous, today, shownFrom(directory), sources);
+  complete(result.collections, 'would be dropped by filing');
   const empty = result.collections.filter(row => !row.features.length).map(row => row.state);
   if (empty.length) throw new Error(`No records left for ${empty.join(', ')}; nothing written`);
   const writes = result.collections.map(({state, features}) => [path.join(directory, `${state}_merged.geojson`), JSON.stringify({...saved.get(state), features}, null, 2)]);
@@ -151,7 +202,7 @@ function run(directory = path.join(root, 'data/campsites'), logFile = path.join(
 if (require.main === module) {
   try {
     const {changes, records} = run();
-    console.log(`State files: ${records.toLocaleString('en-US')} records, ${changes.reduced.toLocaleString('en-US')} were in more than one file, ${changes.moved.length} moved to their own state, ${changes.held.length} held in a neighbour's file, ${changes.outside.length.toLocaleString('en-US')} outside the 50 states left out.`);
+    console.log(`State files: ${records.toLocaleString('en-US')} records, ${changes.reduced.toLocaleString('en-US')} were in more than one file, ${changes.moved.length} moved to their own state, ${changes.held.length} held in a neighbour's file, ${changes.outside.length.toLocaleString('en-US')} outside the 50 states left out, ${changes.attached.length} source records attached from another copy, ${changes.alone.length} filed on their own.`);
   } catch (error) { console.error('State assignment failed: ' + error.message); process.exitCode = 1; }
 }
 module.exports = {assign, run, unfiled, shownFrom, bestCopy, validateLog, LOG};
