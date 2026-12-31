@@ -150169,34 +150169,9 @@
         ]
       },
       "properties": {
-        "addr:city": "Earp",
-        "addr:postcode": "92242",
-        "addr:state": "CA",
-        "addr:street": "Parker Dam Road",
-        "cabins": "no",
-        "camp_site": "standard",
-        "dog": "leashed",
-        "motor_vehicle": "yes",
-        "name": "CROSSROADS CAMPGROUND",
-        "nudism": "no",
-        "opening_hours": "24/7",
-        "operator": "Bureau of Land Management",
-        "payment:cash": "yes",
-        "payment:coins": "yes",
-        "payment:credit_cards": "no",
-        "payment:debit_cards": "no",
-        "reservation": "no",
-        "website": "https://www.blm.gov/visit/crossroads-campground",
-        "wheelchair": "limited",
         "id": "ridb:274288",
-        "source": "recreation.gov",
         "schema_version": 3,
-        "source_url": "https://www.recreation.gov/camping/campgrounds/274288",
-        "source_retrieved_at": "2026-12-27T11:04:24Z",
-        "source_ids": [
-          "ridb:274288",
-          "osm:way:1285834354"
-        ],
+        "name": "CROSSROADS CAMPGROUND",
         "type": "established",
         "cost": null,
         "fee_status": "unknown",
@@ -150213,47 +150188,16 @@
         "rig_friendly": [],
         "road_difficulty": null,
         "state": "CA",
+        "source": "recreation.gov",
         "facility_id": "274288",
         "description": "<h2>Overview</h2>\nCrossroads Campground is located on the riverfront of the beautiful Lower Colorado River. This campground is popular with winter visitors looking to enjoy the warm winter temperatures and relax on the riverfront. This campground has great access to fishing, boating and off-roading.<h2>Recreation</h2>\nThe Lower Colorado River offers excellent boating, fishing, canoeing and swimming opportunities. The campground provides river front views and a beach.<br/><br/>\nJust follow the Parker Dam Road Scenic Backcountry Byway to various recreation sites along the river. The Rock House Visitor Center and Boat Launch are within a mile of the campground, and offers information and a free boat launch open year-round.<br/><br/>\n\nOther popular activities in the Parker Strip Recreation Area include hiking, biking, rock hounding and off-road vehicle travel.<h2>Facilities</h2>\nThis small campground contains individual campsites and one accessible campsite. All of the sites are dry camping (no water) and provide a picnic table and grill. <br/><br/>\n\nOne vault toilet is available. There is a Campground Host available to answer questions.<h2>Natural Features</h2>\nThe campground is situated on the shoreline of the Lower Colorado River. The river runs through a backdrop of steep rocky terrain, and wind shaped sand dunes. The area is teeming with wildlife, especially fish, migratory birds and small mammals.\n<h2>Nearby Attractions</h2>\nThe Copper Basin Dunes and Crossroads Off- Highway Vehicle Open Areas offer miles of off-road adventures. Rock hounders enjoy hiking and driving through the area to search for unique rocks. <br/><br/>\n\nRock House Visitor Center has a free boat launch and a visitor center stocked with brochures and information about the area.",
-        "sources": [
-          "recreation.gov",
-          "openstreetmap"
+        "source_url": "https://www.recreation.gov/camping/campgrounds/274288",
+        "source_retrieved_at": "2026-12-27T11:04:24Z",
+        "source_ids": [
+          "ridb:274288"
         ],
-        "data_conflicts": [],
-        "member_evidence": [
-          {
-            "source_record_id": "osm:way:1285834354",
-            "source": "OpenStreetMap contributors",
-            "fields": {
-              "access": "yes",
-              "bbq": "yes",
-              "bin": "yes",
-              "capacity:pitches": "26",
-              "caravans": "yes",
-              "charge": "5 USD/night; 2.50 USD/night w/senior pass",
-              "check_date": "2026-12-18",
-              "check_date:payment:credit_cards": "2026-12-18",
-              "check_date:payment:debit_cards": "2026-12-18",
-              "check_date:toilets:wheelchair": "2026-12-18",
-              "drinking_water": "no",
-              "fee": "yes",
-              "internet_access": "no",
-              "motorhome": "yes",
-              "openfire": "no",
-              "picnic_table": "yes",
-              "power_supply": "no",
-              "sanitary_dump_station": "no",
-              "shower": "no",
-              "static_caravans": "no",
-              "tents": "yes",
-              "toilets": "yes",
-              "toilets:wheelchair": "yes",
-              "tourism": "camp_site"
-            },
-            "retrieved_at": "2026-12-27T11:04:26Z",
-            "source_updated_at": null,
-            "source_url": "https://www.openstreetmap.org/way/1285834354"
-          }
+        "sources": [
+          "recreation.gov"
         ]
       }
     },
