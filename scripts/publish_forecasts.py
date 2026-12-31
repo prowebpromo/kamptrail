@@ -43,6 +43,11 @@ MAX_ASSETS = (MAX_GENERATIONS + 1) * 51 + 2
 MAX_REMOTE_BYTES = (MAX_GENERATIONS + 1) * 100 * MIB
 GRACE_SECONDS = 1800
 MAX_AGE = 10800
+# Replace a live forecast once it has this long left. Below the usual two hours of a new one, so retried
+# schedule slots do not fill the generation quota.
+REFRESH_BEFORE = 4500
+# A replaced pointer can stay missing from public downloads after the short retries.
+POINTER_WAITS = (30, 60)
 SNAPSHOT = re.compile(r'^[a-f0-9]{24}$')
 HASH = re.compile(r'^[a-f0-9]{64}$')
 ASSET = re.compile(r'^forecast-v1-([a-f0-9]{24})-([A-Z]{2}\.json\.gz|manifest\.json)$')
@@ -557,11 +562,25 @@ def ensure_asset(api, release_id, assets, name, raw, *, allow_starter=False, dra
     return result
 
 
+def settled(api, read, raw, now):
+    """Repeat only a read that found nothing yet. Other failures and wrong bytes stop at once."""
+    for wait in (*POINTER_WAITS, None):
+        try:
+            return read()
+        except PublishError as error:
+            if wait is None or str(error) != 'public_asset_unavailable_404':
+                raise
+        validate_manifest(raw, max(now, api.clock()))
+        print(f'Replaced forecast pointer is not public yet. Reading it again in {wait} seconds.', file=sys.stderr)
+        api.sleep(wait)
+        validate_manifest(raw, max(now, api.clock()))
+
+
 def confirm_pointer(api, asset, raw, previous, now):
     validate_manifest(raw, max(now, api.clock()))
     proof = 'public_asset_id'
     try:
-        observed_id = api.asset_bytes(asset, MAX_MANIFEST)
+        observed_id = settled(api, lambda: api.asset_bytes(asset, MAX_MANIFEST), raw, now)
     except PublishError as error:
         # A public REST rate limit can outlast the weather's useful lifetime.
         # In that case require both GitHub's digest for this uploaded ID and
@@ -576,7 +595,7 @@ def confirm_pointer(api, asset, raw, previous, now):
     # Never repeat a mutation to resolve a stale filename.
     for attempt in range(4):
         validate_manifest(raw, max(now, api.clock()))
-        observed = api.public(asset['name'], MAX_MANIFEST)
+        observed = settled(api, lambda: api.public(asset['name'], MAX_MANIFEST), raw, now)
         validate_manifest(raw, max(now, api.clock()))
         if observed == raw:
             return 'current', proof
@@ -683,14 +702,37 @@ def publish(api, manifest, raw, files, now, source_sha):
             'pointer_url_status': url_status}
 
 
+def publication_due(api, catalogue_index, now):
+    """Report whether visitors need a new forecast soon. Any doubt means yes; publishing checks everything again."""
+    try:
+        index = decode_json(read_file(Path(catalogue_index), 4096), 4096)
+        for name in POINTERS:
+            try:
+                manifest = validate_manifest(api.public(name, MAX_MANIFEST), now)
+            except PublishError:
+                continue
+            if manifest['catalogue_sha256'] == index.get('sha256') and timestamp(manifest['expires_at']) > now + REFRESH_BEFORE:
+                return False
+    except PublishError:
+        pass
+    return True
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--input', type=Path, required=True)
+    parser.add_argument('--input', type=Path)
+    parser.add_argument('--check-due', action='store_true', help='only report due=true or due=false for the live forecast')
     parser.add_argument('--catalogue-index', type=Path, default=Path('data/campsites/coordinate-index.json'))
     parser.add_argument('--publish', action='store_true')
     args = parser.parse_args(argv)
+    if args.check_due == bool(args.input) or args.check_due and args.publish:
+        parser.error('use either --input, optionally with --publish, or --check-due alone')
     try:
         now = time.time()
+        if args.check_due:
+            # Public downloads never carry this value.
+            print('due=' + str(publication_due(GitHub('unused'), args.catalogue_index, now)).lower())
+            return 0
         manifest, raw, files = load_package(args.input, args.catalogue_index, now)
         if not args.publish:
             print(json.dumps({'status': 'validated', 'snapshot_id': manifest['snapshot_id'], 'states': len(files), 'bytes': sum(map(len, files.values()))}))

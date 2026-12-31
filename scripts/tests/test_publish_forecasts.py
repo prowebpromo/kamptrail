@@ -436,6 +436,71 @@ class PublicationTests(unittest.TestCase):
             self.publish()
         self.assertEqual(self.api.bodies['current-b.json'], self.old[1])
 
+    def missing_pointer(self, count, *, by):
+        # The replaced slot is uploaded, but public downloads still answer 404 after their short retries.
+        original, reads = getattr(self.api, by), []
+        def read(target, limit, **options):
+            name = target if by == 'public' else target.get('name')
+            if name == 'current-a.json' and self.api.bodies.get(name) == self.new[1]:
+                reads.append(name)
+                if len(reads) <= count:
+                    raise p.PublishError('public_asset_unavailable_404')
+            return original(target, limit, **options)
+        setattr(self.api, by, read)
+        return reads
+
+    def test_replaced_pointer_that_is_not_public_yet_is_read_again_without_more_mutations(self):
+        for by in ('public', 'asset_bytes'):
+            for count, delays in ((1, [30]), (2, [30, 60])):
+                with self.subTest(by=by, count=count):
+                    self.setUp()
+                    self.missing_pointer(count, by=by)
+                    self.assertEqual(self.publish()['status'], 'published')
+                    self.assertEqual(self.api.delays, delays)
+                    self.assertEqual(self.api.log.count(('UPLOAD', 'current-a.json')), 1)
+                    self.assertEqual(self.api.bodies['current-b.json'], self.old[1])
+
+    def test_replaced_pointer_that_stays_missing_or_expires_while_waiting_still_fails(self):
+        for by in ('public', 'asset_bytes'):
+            with self.subTest(by=by):
+                self.setUp()
+                reads = self.missing_pointer(100, by=by)
+                with self.assertRaisesRegex(p.PublishError, 'public_asset_unavailable_404'):
+                    self.publish()
+                self.assertEqual(len(reads), 3)
+                self.assertEqual(self.api.delays, [30, 60])
+                self.assertEqual(self.api.bodies['current-b.json'], self.old[1])
+        self.setUp()
+        reads = self.missing_pointer(100, by='public')
+        self.api.sleep = lambda delay: setattr(self.api, 'now', NOW + 7201)
+        with self.assertRaisesRegex(p.PublishError, 'stale_forecast'):
+            self.publish()
+        self.assertEqual(len(reads), 1)
+
+    def test_a_new_publication_is_due_unless_a_live_pointer_has_enough_time_left(self):
+        with tempfile.TemporaryDirectory() as directory:
+            index = Path(directory) / 'coordinate-index.json'
+            def catalogue(sha):
+                index.write_bytes(p.encode_json({'version': 1, 'sha256': sha, 'count': 1}))
+            expires = p.timestamp(self.old[0]['expires_at'])
+            catalogue(self.old[0]['catalogue_sha256'])
+            self.assertFalse(p.publication_due(self.api, index, expires - p.REFRESH_BEFORE - 1))
+            self.assertTrue(p.publication_due(self.api, index, expires - p.REFRESH_BEFORE))
+            self.assertTrue(p.publication_due(self.api, index, expires + 1))
+            # One missing slot does not hide the other. Without any slot, a forecast is due.
+            now = expires - p.REFRESH_BEFORE - 1
+            self.api.bodies.pop('current-a.json')
+            self.assertFalse(p.publication_due(self.api, index, now))
+            self.api.bodies.pop('current-b.json')
+            self.assertTrue(p.publication_due(self.api, index, now))
+            # A forecast for other campsite coordinates is not served, however new it is.
+            self.setUp()
+            catalogue('0' * 64)
+            self.assertTrue(p.publication_due(self.api, index, now))
+            index.unlink()
+            self.assertTrue(p.publication_due(self.api, index, now))
+        self.assertEqual(self.api.log, [])
+
     def test_unexpected_pointer_bytes_do_not_receive_a_visibility_retry(self):
         reads = self.delayed_pointer(count=100, body=b'unexpected')
         with self.assertRaisesRegex(p.PublishError, 'pointer_unexpected_bytes'):
