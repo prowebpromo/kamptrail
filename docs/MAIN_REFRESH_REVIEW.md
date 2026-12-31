@@ -15,7 +15,7 @@ If boondockorbust.com refuses the review feed after every retry, the catalogue j
 
 ## One-state refreshes
 
-A refresh of one state fetches only that state, then rebuilds all 50 state files from the saved sources. A listing is filed in the state that holds it, and its record can sit in a neighbor's source file. Rebuilding one state alone dropped such records: Onoville Marina Park (ridb:248325) left the New York file on December 30, 2026, because only the Pennsylvania source holds it. On that day's data 177 records in 32 states depended on a neighbor. `scripts/assign-campsite-states.js` now stops, with every file unchanged, if a saved source record inside a state is in no state file.
+A refresh of one state fetches only that state, then rebuilds all 50 state files from the saved sources. A listing is filed in the state that holds it, and its record can sit in a neighbor's source file. Rebuilding one state alone dropped such records: Onoville Marina Park (ridb:248325) left the New York file on December 30, 2026, because only the Pennsylvania source holds it. On that day's data 177 records in 32 states depended on a neighbor. `scripts/assign-campsite-states.js` now stops, with every file unchanged, if a saved source record inside a state is in no state file. It keeps every source record merged into any copy of a listing, files a record on its own when its merged listing stands outside the 50 states, and checks the finished files against the saved sources before writing them.
 
 ## Required check cutover
 
