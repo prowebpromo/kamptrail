@@ -23,6 +23,15 @@ test('the confirmed-fee choice keeps only places a published source supports',as
  const facts=await page.locator('.kt-finder-facts').allTextContents();expect(facts.length).toBeGreaterThan(0);expect(facts.every(x=>x.startsWith('Free, per a source read'))).toBe(true);
  expect(await page.locator('.kt-finder-list a').count()).toBe(facts.length);
 });
+for(const viewport of [{width:1440,height:1000},{width:390,height:844}])for(const [name,latitude,longitude] of [['Cedar Pass',43.74484,-101.9475932],['Potwisha',36.5151951,-118.8004582]])test(name+' is not offered as a free dump station from its own location '+viewport.width,async({page})=>{
+ await page.setViewportSize(viewport);
+ await page.addInitScript(at=>{Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition(ok){ok({coords:{...at,accuracy:20}});}}});},{latitude,longitude});
+ await open(page,'/?mode=free-dump-stations');await page.getByRole('button',{name:'Use my location',exact:true}).first().click();
+ await expect(page.locator('.kt-finder')).toContainText('closest to your location');
+ await expect(page.locator('.kt-finder-list li')).toHaveCount(10);await expect(page.locator('.kt-finder-list')).not.toContainText(name);
+ await page.getByLabel('Only fees confirmed on a published source').check();
+ await expect(page.locator('.kt-finder-list li')).toHaveCount(4);await expect(page.locator('.kt-finder-list')).not.toContainText(name);
+});
 test('location sorts the list only after the visitor asks, and a failed load can be retried',async({page})=>{
  await page.addInitScript(()=>{window.asked=0;Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition(ok){window.asked++;ok({coords:{latitude:44.08,longitude:-103.23,accuracy:20}});}}});});
  let fail=true;await page.route('**/data/services/finders.json*',r=>fail?r.abort():r.continue());

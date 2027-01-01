@@ -22,18 +22,18 @@ const access=item=>{const v=String(item.tags.access||'').trim().toLowerCase();re
 function freeDump(item,review){
   if(!item.categories.includes('dump'))return null;
   if(review){
-    if(['campers_only','restricted'].includes(review.access)||review.status==='closed'&&review.closure_type!=='seasonal')return null;
-    // A reviewed price decides the question, whatever the map tag says.
-    if(review.price)return FREE.test(review.price)&&!CONDITION.test(review.price)?{basis:'review',access:review.access==='public'?'public':'not_stated'}:null;
-    // The operator's page was read and does not say that a visitor may use it. A map tag is not enough to send one there.
-    if(review.access!=='public'||/\$/.test(review.notes||''))return null;
+    // The operator's own page must show that a visitor may use it. Neither a free price nor a map tag can stand in for that.
+    if(review.access!=='public'||review.status==='closed'&&review.closure_type!=='seasonal')return null;
+    // A reviewed price decides the fee, whatever the map tag says.
+    if(review.price)return FREE.test(review.price)&&!CONDITION.test(review.price)?{basis:'review',access:'public'}:null;
+    if(/\$/.test(review.notes||''))return null;
   }
   const t=item.tags,own=access(item);
   // On a campground record "fee=no" describes the campground, so only a dump station's own record counts.
   if(t.fee!=='no'||t.amenity!=='sanitary_dump_station'||t.tourism||!own)return null;
   if(t.charge&&!/^(?:0|free|no)$/i.test(t.charge)||t['access:conditional']||['customers','no'].includes(t.sanitary_dump_station))return null;
   if(BOATS.test(item.name)||BOATS.test(t.operator||''))return null;
-  return {basis:'osm',access:review?.access==='public'?'public':own};
+  return {basis:'osm',access:review?'public':own};
 }
 // amenity=water_point is the tag for filling an RV tank. waterway=water_point is for boats, and drinking fountains,
 // bottle refills and a dump station's rinse tap are not in this category at all.
