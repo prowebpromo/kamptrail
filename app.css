@@ -682,3 +682,7 @@ body.kt-map-guard #map{pointer-events:none}
   #kt-field-sheet p{margin:2pt 0}
   #kt-field-sheet a{display:block;color:black;text-decoration:underline;font-size:8pt}
 }
+.kt-finder-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.kt-finder-controls label{display:flex;align-items:center;gap:6px;min-height:44px}
+.kt-finder-list{display:grid;gap:10px;max-height:min(46vh,420px);margin:0 0 8px;padding:0 0 0 24px;overflow:auto}.kt-finder-list li{padding:0 0 10px;border-bottom:1px solid #cfdccd}
+.kt-finder-list .btn{display:block;max-width:100%;min-height:44px;white-space:normal;text-align:left;overflow-wrap:anywhere}.kt-finder-place,.kt-finder-facts{display:block;margin-top:4px;line-height:1.45;overflow-wrap:anywhere}.kt-finder-place{font-weight:650}.kt-finder-list a{display:inline-block;padding:6px 0;color:#14533a}
+.kt-finder-controls{margin:8px 0}
