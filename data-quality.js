@@ -352,10 +352,24 @@
   ]);
   // BLM's description prohibits camping here, though its stay limit field is blank: South Fork Walla Walla River ACEC.
   const BLM_NO_CAMPING = new Set(['blm-area:15155']);
+  // Forest Service records filed under camping whose own text says the site is for day use or bars overnight stays (2.76.1).
+  // Reviewed by record id. Most "no camping" wording in this feed is about one trail or parking lot, so text alone decides nothing.
+  const USFS_NO_CAMPING = new Set([
+    'usfs:5780', // Harrington Fork Picnic Area, ID
+    'usfs:5990', // Big Hole, ID
+    'usfs:11303', // Elam Creek Picnic Area, CA
+    'usfs:12130', // Bowery Creek Group Rec Site, UT
+    'usfs:44713', // Scott Reservoir, AZ
+    'usfs:55000', // Kinnikinick Lake Picnic Area, AZ
+    'usfs:65312', // Galena Creek Visitor Center, NV
+    'usfs:66083', // Triangle Pond, MT
+    'usfs:84207' // Wolf Junction (GTT Stop 7), MO
+  ]);
   const BLM_DAY_USE = /^day[ -]use(?: only)?\.?$/i;
   const blmAreaId = raw => {const id = String(raw?.id || ''); return /^blm-area:/.test(id) ? id : null;};
   const scenicRoad = (raw, name) => {const id = blmAreaId(raw); return !!id && (BLM_BYWAY_CAMPING.has(id) || BLM_BYWAY.test(name));};
   function notCampingArea(raw, name) {
+    if (USFS_NO_CAMPING.has(String(raw?.id || ''))) return 'usfs_day_use_only';
     const id = blmAreaId(raw);
     if (!id) return null;
     if (BLM_DAY_USE.test(String(raw.stay_limit || '').trim())) return 'blm_day_use_only';
@@ -1869,6 +1883,6 @@
     }
     return hidden.size?rows.filter(row=>{const item=get(row);return !hidden.has((item.properties||item).id);}):rows;
   }
-  global.DataQuality={savedPinMate,displayPins,reviewedPin,groupCamp,notCampingArea,lastDay,temporaryPlace,nearestPlace,fixedTrig,validSiteStates,siteStateResolver,plainState,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.76.0',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
+  global.DataQuality={savedPinMate,displayPins,reviewedPin,groupCamp,notCampingArea,lastDay,temporaryPlace,nearestPlace,fixedTrig,validSiteStates,siteStateResolver,plainState,stateQualifier,IDENTITY_EARTH_RADIUS_M,IDENTITY_AUTOMATIC_MAX_METERS,identityMeters,withinMeters,overLimitText,filterBuckets,typeNamed,setDestinationLedger,destinationGeneration,destination,routeEligibility,mergeDeclared,declaredFaults,accessRestriction,drivable,routingAction,lengthFeetLabel,RIG_TYPES,rigCriteria,suitability,suitabilityIncluded,suitabilityText,suitabilityAlternatives,siteSummary,rigTypeLabel,setSiteEvidenceGeneration,validSiteClasses,USFS_CAMPGROUND_TYPES,RIDB_AMENITY_URL,USFS_SITE_URL,ridbFacilityIds,validRIDBAmenities,attachRIDBAmenities,validUSFSSiteAmenities,attachUSFSSiteAmenities,ELEVATION_SOURCE,coordinateKey,validElevationManifest,validElevationState,elevationInfo,attachElevation,elevationRange,elevationToMetres,elevationFromMetres,elevationText,version:'2.76.1',FILTER_AMENITIES,OSM_AMENITY_TAG,OSM_RIG_TAG,RIG_CATEGORIES,rigEvidence,rigFilterSet,rigMatches,rigLine,attachRigCheck,amenityEvidence,amenityFilterSets,amenityMatches,amenityFilterReason,campsiteRigActive,mergeFeeEvidence,publicationCandidates,withheldMembers,validIdentityHosts,identityOptions,summarizeHealth,attachSiteDetails,normalizeFeature,cleanAndDedupeGeoJSON,applyFilters,getLatLng,classifyCampingRecord};
   if(typeof module !== 'undefined' && module.exports)module.exports=global.DataQuality;
 })(typeof window !== 'undefined' ? window : globalThis);
