@@ -5304,6 +5304,49 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -105.434265,
+          41.233515
+        ]
+      },
+      "properties": {
+        "id": "ridb:231845",
+        "schema_version": 3,
+        "name": "Hidden Valley Group Site",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WY",
+        "source": "recreation.gov",
+        "facility_id": "231845",
+        "description": "<h2>Overview</h2>\n<p>Hidden Valley Group Site offers a large open space surrounded by scenic forest. Ideal for groups of up to 200 people to gather amidst a beautiful outdoor setting. This is a great facility for family reunions, weddings, birthday parties, youth group outings, graduation celebrations, or large outdoor events and can be used as an overnight campground as well.</p><h2>Recreation</h2>\n<p>Both camping and picnicing are possible at this group site. Nearby at the Tie City and Summit Trailheads exists an extensive bike trail system.</p>\n<h2>Facilities</h2>\n<p>The picnic site can accommodate up to 200 guests and 50 vehicles at a time. Vault toilets, picnic tables, and grills are provided.</p><p>Handpump water may be available in this campground from May to September. These dates may vary due to weather, well and/or pump maintenance, and water testing requirements. As such, we encourage you to bring your own water or call ahead.</p><h2>Natural Features</h2>\n<p>This group site lies just east of Laramie, Wyoming, at an elevation of 8,600 feet.<br><br>The Medicine Bow-Routt National Forests and Thunder Basin National Grassland encompass nearly 3 million acres from central and northeastern Wyoming to north-central Colorado.<br><br>Lodgepole pine, aspen, fir, spruce, and shrubs dominate the landscape of the national forests. The Grassland boasts numerous species of grasses and wildflowers that add color to the landscape during warmer months.<br><br>Black bear, bobcat, coyote, elk, mule deer, and moose are just some of the many animals that inhabit these rich and diverse lands.</p>\n\n<h2>Nearby Attractions</h2>\n<p>Many more outdoor opportunities exist in the surrounding national forests and grasslands, including hiking, biking, camping, horseback and off-road vehicle riding, fishing, hunting, sightseeing, and winter sports.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/231845",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "managing_agency": "USDA Forest Service",
+        "source_ids": [
+          "ridb:231845"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -108.2625833,
           44.9630229
         ]

@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_ridb_corps as corps  # noqa: E402
 import build_ridb_sites  # noqa: E402
-from fetch_recreation_gov_data import add_corps  # noqa: E402
+from fetch_recreation_gov_data import add_listed  # noqa: E402
 
 AGENCY = corps.AGENCY
 
@@ -94,8 +94,8 @@ class RIDBCorpsTests(unittest.TestCase):
             return {'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [-97, 31]}, 'properties': {'id': f'ridb:{fid}', 'facility_id': str(fid), **extra}}
         collection = {'type': 'FeatureCollection', 'features': [saved(1), saved(7, managing_agency=AGENCY)]}
         data = self.build()
-        self.assertEqual(add_corps(collection, 'TX', data), 1)
-        self.assertEqual(add_corps(collection, 'TX', data), 0)
+        self.assertEqual(add_listed(collection, 'TX', data), 1)
+        self.assertEqual(add_listed(collection, 'TX', data), 0)
         rows = {f['properties']['id']: f['properties'] for f in collection['features']}
         self.assertEqual(list(rows), ['ridb:1', 'ridb:7', 'ridb:2'])
         self.assertEqual([p.get('managing_agency') for p in rows.values()], [AGENCY, None, AGENCY])
@@ -103,8 +103,8 @@ class RIDBCorpsTests(unittest.TestCase):
         # No fee is stated, so none is claimed.
         self.assertEqual((rows['ridb:2']['fee_status'], rows['ridb:2']['cost']), ('unknown', None))
         other = {'type': 'FeatureCollection', 'features': []}
-        self.assertEqual(add_corps(other, 'OK', data), 0)
-        self.assertEqual(add_corps(other, 'TX', {}), 0)
+        self.assertEqual(add_listed(other, 'OK', data), 0)
+        self.assertEqual(add_listed(other, 'TX', {}), 0)
         self.assertEqual(other['features'], [])
 
     def test_site_details_cover_a_listed_campground_before_it_is_published(self):
@@ -113,7 +113,7 @@ class RIDBCorpsTests(unittest.TestCase):
         d = self.dir
         (d / 'index.json').write_text(json.dumps({'sites': [{'id': 'ridb:1'}]}))
         (d / 'corps.json').write_text(json.dumps(self.build()))
-        args = [str(d), '--index', str(d / 'index.json'), '--out', str(d / 'sites.json'), '--audit', '', '--corps', str(d / 'corps.json')]
+        args = [str(d), '--index', str(d / 'index.json'), '--out', str(d / 'sites.json'), '--audit', '', '--corps', str(d / 'corps.json'), '--agencies', str(d / 'none.json')]
         for name in ('status', 'restrictions', 'lengths', 'notices'):
             args += [f'--{name}', '']
         with redirect_stdout(io.StringIO()):

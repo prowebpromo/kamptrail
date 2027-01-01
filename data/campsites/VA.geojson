@@ -2596,6 +2596,45 @@
         "LastUpdatedDate": "2026-03-11",
         "managing_agency": "US Army Corps of Engineers"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.336415,
+          36.806412
+        ]
+      },
+      "properties": {
+        "id": "ridb:10323805",
+        "schema_version": 3,
+        "name": "Rock Castle Gorge Backcountry Camping",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Rock Castle Gorge Backcountry Campground reservations are available on a 6-month rolling basis prior to planned start dates. The backcountry camping permit fee is $15 per night per site. Do not print your permit until you have confirmed you will be completing your backcountry trip. Once the permit has been printed you can not cancel or modify the reservation. Changes/Modifications Changes may be made prior to the day the reservation begins. If a customer wants to switch dates that are entirely outside of the original reservation dates, there is a $10 change fee. There is no change fee if a customer extends or shortens a reservation, as long as the change includes dates from the original reservation. If a reservation is made that includes dates beyond the maximum booking window, that reservation cannot be changed until 18 days have passed from the original booking date. Cancellations Customers may cancel their reservation prior to day of arrival both on-line and through the call center. A $10 cancellation fee will be withheld from any refund due back the customer. Depending on when you cancel in relation to your arrival day, it may be considered a late cancellation (see below). Late Cancellations or Cancellations within the Cut-off Window A customer who cancels a reservation the day before or on the day of arrival will have a $10.00 cancellation fee withheld from their refund AND will forfeit the first night's use fee (not to exceed the total paid for the original reservation). Cancellations for a one-night reservation will forfeit the entire amount paid and will not be subject to an additional service fee.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "VA",
+        "source": "recreation.gov",
+        "facility_id": "10323805",
+        "description": "<h2>Overview</h2>\n<p>Rock Castle Gorge Backcountry Campground is a primitive camp located along the Rock Castle Gorge Trail in the Rocky Knob Recreational Area which is part of the Blue Ridge Parkway.</p>\n<p>The Rock Castle Gorge Backcountry Campsites can be reached from various points ranging in distance from 1/2 mile to 8 miles.\u00a0\u00a0</p>\n<p>The complete Rock Castle Gorge Trail is a 10.8 mile loop, there are several other loop trails that connect to it. Rock Castle Creek, Little Rock Castle Creek and many other streams and creeks meander along the trail and run right by the campground. Fishing requires a Virginia Fishing License, and the State of Virginia laws and regulations apply.\u00a0</p>\n<p>The year-round campground has eight campsites. Each has a fire ring/pad and food storage lockers. A Portable Toilet is available.\u00a0</p>\n<p>Plan to pack in your water for safety.\u00a0</p>\n<p>Summers are hot (70 to 88 Degrees) and humid as Rock Castle Creek is adjacent to the campground. Winter temperatures (Daytime 30 to 50 Degrees) can easily drop below freezing at night.\u00a0\u00a0</p>\n<h2>Recreation</h2>\n<p>Hiking, sightseeing, majestic Blue Ridge Parkway views and simple relaxation are all in store in the Rocky Knob Recreational Area.</p>\n<h2>Facilities</h2>\n<p>Campfire rings and food storage lockers are at each campsite. A portable toilet is available for campers. There is plenty of shade, Rock Castle Creek runs adjacent to the campground.</p>\n<h2>Natural Features</h2>\n<p>Venture into one of the Parkway\u2019s more rugged areas at Rocky Knob. Hike through forests, explore mountain ridges, or enjoy spring wildflowers and rhododendrons. Rock Castle Creek, Little Rock Castle Creek and many other streams and creeks abound. Bare Rocks and other geological outcrops and long distance views from the upper elevations of the Rock Castle Gorge Trail are sure to please. Plenty of wildlife including black bears.</p>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (828) 276-2300.\n<h2>Nearby Attractions</h2>\n<p>Floyd, VA is less than 8 miles away, known for eclectic shops, mountain music venues and great places to eat along with grocery stores, variety stores and pharmacies.<a href=\"https://visitfloydva.com/\" rel=\"nofollow\">Visit Floyd Virginia</a>\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10323805",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-12-04",
+        "managing_agency": "National Park Service"
+      }
     }
   ]
 }

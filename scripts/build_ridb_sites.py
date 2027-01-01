@@ -4,7 +4,8 @@
 Input: the public RIDB full export (no API key needed):
   https://ridb.recreation.gov/downloads/RIDBFullExport_V1_CSV.zip
 Output: data/campsites/ridb-sites.json, keyed by RIDB facility ID, for campgrounds
-already in the KampTrail catalogue and the Army Corps list (data/sources/ridb-corps.json).
+already in the KampTrail catalogue, the Army Corps list (data/sources/ridb-corps.json) and the other agencies' list
+(data/sources/ridb-agencies.json).
 
 Per facility:
   t  overnight campsites listed
@@ -443,12 +444,15 @@ def main(argv=None):
     parser.add_argument('--audit', default=str(ROOT / 'data' / 'sources' / 'ridb-site-audit.json'))
     parser.add_argument('--lengths', default=str(ROOT / 'data' / 'sources' / 'ridb-site-lengths.json'))
     parser.add_argument('--corps', default=str(ROOT / 'data' / 'sources' / 'ridb-corps.json'))
+    parser.add_argument('--agencies', default=str(ROOT / 'data' / 'sources' / 'ridb-agencies.json'))
     parser.add_argument('--notices', default=str(ROOT / 'data' / 'sources' / 'ridb-facility-notices.json'))
     args = parser.parse_args(argv)
-    # Army Corps campgrounds are wanted before they reach the catalogue. A campground whose name and first sentence
+    # Listed campgrounds are wanted before they reach the catalogue. A campground whose name and first sentence
     # do not mention camping is only published on its own overnight campsites, and those are counted here.
     from build_ridb_corps import load as load_corps
-    wanted = catalogue_facilities(args.index) | set(load_corps(args.corps).get('facilities', {}))
+    from build_ridb_agencies import load as load_agencies
+    wanted = (catalogue_facilities(args.index) | set(load_corps(args.corps).get('facilities', {}))
+              | set(load_agencies(args.agencies).get('facilities', {})))
     read = lambda path: json.loads(Path(path).read_text()) if path and Path(path).exists() else None
     status, restrictions = read(args.status), read(args.restrictions)
     conflicts = []

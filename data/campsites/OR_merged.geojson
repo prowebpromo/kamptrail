@@ -14910,6 +14910,49 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -122.04703,
+          44.28055
+        ]
+      },
+      "properties": {
+        "id": "ridb:10165706",
+        "schema_version": 3,
+        "name": "Trail Bridge",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "OR",
+        "source": "recreation.gov",
+        "facility_id": "10165706",
+        "description": "<h2>Overview</h2>\n<p>Trail Bridge is a fully reservable campground after May 15th, 2026. First come, first serve is available only on sites that are not previously reserved and only one night at a time. This campground has 26 walk-in/tent only sites, 7 RV sites, and 1 group camp area that has 4 sites. There is a boat ramp with minimal parking. Campground has 4 vault bathrooms and 1 flush toilet bathroom. Potable water spigots throughout campground. No hook-ups. </p><p>Day Use Fee are and Extra Vehicle Fee area.</p><p>Campfires allowed until and unless otherwise posted. Fire bans are common during the summer months. Please plan accordingly.</p><p>Scan and Pay might be offered at this campground; It is recommended that you pay by cash or check for FCFS campsites. There are no refunds, modifications, cancellations, or other fee changes allowed with FCFS payments. This system is the same as putting cash into a fee tube and cannot be refunded. Please download the <a href=\"http://Rec.Gov\" rel=\"nofollow\">Rec.Gov</a> app prior to arriving at the campground as there may be no cellular service or very limited service at the campground. If no Scan & Pay option is available you must pay via cash or check.</p><p>Camp ground has 26 Walk In-Tent Only sites, 7 Pull-Thru RV Nonelectric sites, and 1 Group Area that has 4 Pull-Thru sites.</p><p>Water is available throughout camp ground via spigots. ADA parking is available. Vault & Flush toilets available.</p><h2>Recreation</h2>\n<p>Boating, fishing, camping, hiking, sightseeing, mountain biking, etc.</p><h2>Facilities</h2>\n<p>Walk in tent sites, pull through RV sites, boat ramp, group camping area, flush restrooms, vault restrooms, day use area, potable water available.</p><h2>Natural Features</h2>\n<p>Reservoir, Blue Pool/Tamolich Falls nearby</p>\n<h2>Nearby Attractions</h2>\n<p>Blue Pool/Tamolich Falls, Clear Lake, Fish Lake, Sahalie Falls, Koosah Falls, McKenzie River Trail</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10165706",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "managing_agency": "USDA Forest Service",
+        "source_ids": [
+          "ridb:10165706"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -122.86748,
           42.803563
         ]

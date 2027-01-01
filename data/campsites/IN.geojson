@@ -456,6 +456,84 @@
         "FacilityTypeDescription": "Campground",
         "LastUpdatedDate": "2026-02-25"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.947814,
+          41.701817
+        ]
+      },
+      "properties": {
+        "id": "ridb:10177495",
+        "schema_version": 3,
+        "name": "Central Avenue Walk-in Sites",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "$25 per night camping fee (this is an expanded amenity fee which is separate from the entrnace fee). A valid entrance pass or receipt is requried for all visitors. You may pay upon arrival or purchase in advance. Indiana Dunes honors Federal interagency passes (annual, senior, access, 4th grade, Golden Age, etc.). For more information, visit the Indiana Dunes Fees & Passes page.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IN",
+        "source": "recreation.gov",
+        "facility_id": "10177495",
+        "description": "<h2>Overview</h2>\n<p>Indiana Dunes National Park hugs 15 miles (24 km) of the southern shore of Lake Michigan and has much to offer. Whether you enjoy scouting for rare species of birds or flying kites on the sandy beach, the national park's 16,000 acres will continually enchant you. Hikers will enjoy 50 miles (80 km) of trails over rugged dunes, mysterious wetlands, sunny prairies, meandering rivers and peaceful forests.</p><h2>Recreation</h2>\n<p>There is no one-size-fits-all trip to the dunes. Each season offers new and different ways to enjoy Indiana Dunes National Park. Spring splashes the river banks of the Heron Rookery with an abundance of colorful wildflowers in this birder's paradise. Lake Michigan summer sunsets paint the skies with vibrant rays that offer a picture-perfect picnic setting. In the fall, Maple trees burst with warm red and golden hues crafting a spectacular backdrop for a hike by the Chellberg Farm and winter brings a scenic canvas of virgin white snow begging for a cross-country skiing adventure in the Glenwood Dunes.\u00a0</p>\n<p>As the seasons change, so do the recreational opportunities, park facility operating hours and closures and safety concerns.  Here is a list of some of the activities that occur in the National Park: Beach-going & Swimming, Biking, Bird Watching, Camping, Fishing & Boating, Hiking, Geocaching, Historical Sites, Horseback Riding, Interpretive Programs, Picnic, Winter Activities and Guided Tours.  Check the <a href=\"https://www.nps.gov/indu/planyourvisit/calendar.htm\" rel=\"nofollow\">Calendar</a>  page on our website for our list of Ranger-led programs.</p>\n<h2>Facilities</h2>\n<p>The Central Beach Walk-In Sites has 5 sites that will require a walk to get to your campsite.  There is a vault toilet by the Central Beach Parking Lot.  There is no drinkable water in the area so you must bring your own water.  There is a Picnic table and a fire pit at each site.</p>\n<h2>Natural Features</h2>\n<p>Indiana Dunes National Park is a treasure of diverse natural resources located within an urban setting. The national park features communities that have both scientific and historic significance to the field of ecology. In addition, four National Natural Landmarks (including <a href=\"https://www.nps.gov/indu/planyourvisit/pb16.htm\" rel=\"nofollow\">Pinhook Bog</a> and <a href=\"https://www.nps.gov/indu/planyourvisit/cb16.htm\" rel=\"nofollow\">Cowles Bog</a> ) and one National Historical Landmark (the <a href=\"https://www.nps.gov/indu/learn/historyculture/bailly_homestead.htm\" rel=\"nofollow\">Bailly Homestead</a>)  are located within its boundaries.\u00a0\u00a0</p>\n<p>The park is comprised of over 15,000 acres (6070 ha) of dunes, oak savannas, swamps, bogs, marshes, prairies, rivers, and forests. It contains 15 miles (24 km) of Lake Michigan shoreline spanning the distance from Gary to Michigan City. Lake Michigan is part of the largest complex of freshwater lakes in the world. The national park's beaches are the park's most significant recreational resource.\u00a0</p>\n<p>For more information on our natural features visit the <a href=\"https://www.nps.gov/indu/learn/nature/index.htm\" rel=\"nofollow\">Nature and Science</a>  page on the park website.</p>\n\n<h2>Nearby Attractions</h2>\n<p>Central Avenue Beach on Lake Michigan is located nearby, less than 5,000 feet (1524 m) from the campground.</p>\n<p>Several other national park beaches are within easy driving distance.</p>\n<p>A gas station / convenience store is located 1.5 miles (2.4 km) southwest of the campground on U.S. Highway 12.</p>\n<p>The Beverly Shores South Shore Railroad station with passenger service to Chicago and South Bend is located on Broadway Avenue.</p>\n<p><a href=\"https://www.indianadunes.com/\" rel=\"nofollow\">Indiana Dunes Tourism</a>  and <a href=\"https://michigancitylaporte.com/\" rel=\"nofollow\">LaPorte County Convention and Visitors Bureau</a>  have lists of other activities in the area.</p>\n<h2>Charges &amp; Cancellations</h2>\n<p>A $10.00 service fee will apply if you modify your reservation or change your stay dates. Cancelling your reservation prior to 11:59 pm Eastern Time two nights before your stay will incur a $10 cancellation fee. Late cancellations (camping reservations cancelled the day before or day of arrival) incur a $10 cancellation fee plus a forfeiture of the first night's use fee.\u00a0</p>\n<p>For more information please review Recreation.gov's <a href=\"https://www.recreation.gov/rules-reservation-policies\" rel=\"nofollow\">Rules and Reservations Policies.</a>\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10177495",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "National Park Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.0017,
+          41.6825
+        ]
+      },
+      "properties": {
+        "id": "ridb:10177496",
+        "schema_version": 3,
+        "name": "Dunbar Group Site",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "The group camping fee is $100 per night. There is no discount for senior or access pass holders on group sites. A valid entrance pass or receipt is require for all visitors. You may pay upon arrival or purchase in advance. Indiana Dunes honors Federal interagency passes (annual, senior, access, 4th grade, Golden Age, etc.). For more information, visit the Indiana Dunes Fees & Passes page.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "IN",
+        "source": "recreation.gov",
+        "facility_id": "10177496",
+        "description": "<h2>Overview</h2>\n<p>Indiana Dunes National Park hugs 15 miles (24 km) of the southern shore of Lake Michigan and has much to offer. Whether you enjoy scouting for rare species of birds or flying kites on the sandy beach, the national park's 15,000 acres (6070 ha) will continually enchant you. Hikers will enjoy 50 miles (80 km) of trails over rugged dunes, mysterious wetlands, sunny prairies, meandering rivers and peaceful forests.</p>\n<h2>Recreation</h2>\n<p>There is no one-size-fits-all trip to the dunes. Each season offers new and different ways to enjoy Indiana Dunes National Park. Spring splashes the river banks of the Heron Rookery with an abundance of colorful wildflowers in this birder's paradise. Lake Michigan summer sunsets paint the skies with vibrant rays that offer a picture-perfect picnic setting. In the fall, Maple trees burst with warm red and golden hues crafting a spectacular backdrop for a hike by the Chellberg Farm and winter brings a scenic canvas of virgin white snow begging for a cross-country skiing adventure in the Glenwood Dunes.\u00a0</p>\n<p>As the seasons change, so do the recreational opportunities, park facility operating hours and closures and safety concerns. Here is a list of some of the activities that occur in the National Park: Beach-going & Swimming, Biking, Bird Watching, Camping, Fishing & Boating, Hiking, Geocaching, Historical Sites, Horseback Riding, Interpretive Programs, Picnic, Winter Activities and Guided Tours. Check the <a href=\"https://www.nps.gov/indu/planyourvisit/calendar.htm\" rel=\"nofollow\">Calendar </a> page on our website for our list of Ranger-led programs.</p>\n<h2>Facilities</h2>\n<ul>\n<li>Tent Only Nonelectric</li>\n</ul>\n<h2>Natural Features</h2>\n<p>Indiana Dunes National Park is a treasure of diverse natural resources located within an urban setting. The national park features communities that have both scientific and historic significance to the field of ecology. In addition, four National Natural Landmarks (including <a href=\"https://www.nps.gov/indu/planyourvisit/pb16.htm\" rel=\"nofollow\">Pinhook Bog</a>  and <a href=\"https://www.nps.gov/indu/planyourvisit/cb16.htm\" rel=\"nofollow\">Cowles Bog</a> ) and one National Historical Landmark (the <a href=\"https://www.nps.gov/indu/learn/historyculture/bailly_homestead.htm\" rel=\"nofollow\">Bailly Homestead</a>) are located within its boundaries.\u00a0\u00a0</p>\n<p>The park is comprised of over 15,000 acres (6070 ha) of dunes, oak savannas, swamps, bogs, marshes, prairies, rivers, and forests. It contains 15 miles (24 km) of Lake Michigan shoreline spanning the distance from Gary to Michigan City. Lake Michigan is part of the largest complex of freshwater lakes in the world. The national park's beaches are the park's most significant recreational resource.\u00a0</p>\n<p>For more information on our natural features visit the <a href=\"https://www.nps.gov/indu/learn/nature/index.htm\" rel=\"nofollow\">Nature and Science</a>  page on the park website.</p>\n\n<h2>Nearby Attractions</h2>\n<p>Dunbar Beach, situated along the shoreline of Lake Michigan, is approximately 0.2 miles (.32 km) from the group camp site.\u00a0</p>\n<p>Several other national park beaches are within easy driving distance.\u00a0</p>\n<p>Do NOT park in the Town of Beverly Shores' beach parking lot, which is located just to the east of the Lake View lot. You will get ticketed. The town strictly enforces parking laws.</p>\n<p>A gas station / convenience store is located \u00bc mile north of the campground at the intersection of U.S. Highway 12 and Broadway Avenue.\u00a0</p>\n<p>The Beverly Shores South Shore Railroad station with passenger service to Chicago and South Bend is located on Broadway Avenue, \u00bc mile (.4 km) north of the campground.\u00a0</p>\n<p><a href=\"https://www.indianadunes.com/\" rel=\"nofollow\">Indiana Dunes Tourism</a>  and <a href=\"https://michigancitylaporte.com/\" rel=\"nofollow\">LaPorte County Convention and Visitors Bureau</a>  have lists of other activities in the area.</p>\n<h2>Charges &amp; Cancellations</h2>\n<p>Customers who cancel a group site reservation less than 14 days before the arrival date will pay a $10.00 service fee AND forfeit the first night's use fee.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10177496",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "National Park Service"
+      }
     }
   ]
 }

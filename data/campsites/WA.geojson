@@ -7110,6 +7110,241 @@
         "FacilityTypeDescription": "Campground",
         "LastUpdatedDate": "2026-02-25"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.311903,
+          48.286383
+        ]
+      },
+      "properties": {
+        "id": "ridb:234067",
+        "schema_version": 3,
+        "name": "GIFFORD GROUP SITE",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "GIFFORD GROUP SITE 1-25 people: $65/night 26-50 People: $90/night Dump/Fill Station one time fee of $10 for campers with a reservation or $5 with Senior/Access pass. This is intended for visitors recreating at Lake Roosevelt NRA and not for residential use. Pay online prior to use at pay.gov/public/form/start/1575878640 Weekly Boat Launch Fee $10/seven consecutive days. Paid online at https://www.pay.gov/public/form/entry/101/656441199/ Annual Boat Launch Fee $60/year available by vendor only.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WA",
+        "source": "recreation.gov",
+        "facility_id": "234067",
+        "description": "<h2>Overview</h2>\nGifford Group Site is along the shoreline of Lake Roosevelt, adjacent to the main Gifford Campground. It offers spectacular views of the lake from every vantage point. The facility is composed of one group site that can accommodate a group of up to 50 people at a time.\n<br/><br/>\nLake Roosevelt is a 130-mile lake on the Columbia River created by the Grand Coulee Dam. Named after President Franklin D. Roosevelt, it is part of the Lake Roosevelt National Recreation Area, managed by the National Park Service.<h2>Recreation</h2>\nThis site is popular for hunting groups seeking out the many deer and turkey in the area (hunting is allowed in certain areas of the park). There is no designated swimming area, but shallow water and a beachfront, make for ideal swimming conditions. The boat launch provides year-round access to the lake. Boating, fishing, swimming and water skiing are activities that can easily take place from the campground. Campers might also enjoy relaxing and taking in the beautiful view or attending educational ranger programs.<h2>Facilities</h2>\n<p>Gifford Group Site can be reserved March through November. Great for families, hunters and other large gatherings, there are picnic tables, drinking water, boat launch and fire pits within the facility. Other than a small convenience store in the town of Daisy, there is not a lot of shopping nearby, so campers are advised to bring their own goods.</p>\n<h2>Natural Features</h2>\nGifford sits in a thick Ponderosa pine forest that provide plenty of shade. The lake area is abundant with wildlife, including moose, elk, deer and bald eagles. Dozens of species of fish inhabit the lake such as walleye, bass, rainbow trout, salmon and sturgeon; however, fishing for sturgeon is now allowed During a limited season .\n  \nMuch of the water in the lake originates from glaciers and snowmelt in the cold, steep Canadian Rockies, even though temperatures are pleasant for swimming during summer months.\n<h2>Contact Info</h2>\nThis location is unstaffed. To speak with our main office for general information, please call: (509) 754-7889.\n<h2>Nearby Attractions</h2>\nThe Gifford Ferry is a free ferry offered by the Colville Confederated Tribes that can take passengers across the river. It runs daily and departs every 15 minutes.<h2>Charges &amp; Cancellations</h2>\n<p>Changes and cancellations must be made through recreation.gov.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/234067",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-07-10",
+        "managing_agency": "National Park Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.59075,
+          48.505397
+        ]
+      },
+      "properties": {
+        "id": "ridb:10364846",
+        "schema_version": 3,
+        "name": "Beth Lake Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WA",
+        "source": "recreation.gov",
+        "facility_id": "10364846",
+        "description": "<h2>Overview</h2>\n<p>Beth Lake Campground, located in Washington's Colville National Forest.</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10364846",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-05-27",
+        "managing_agency": "USDA Forest Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.31709,
+          48.511861
+        ]
+      },
+      "properties": {
+        "id": "ridb:10364954",
+        "schema_version": 3,
+        "name": "Lost Lake Campground (WA)",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WA",
+        "source": "recreation.gov",
+        "facility_id": "10364954",
+        "description": "<h2>Overview</h2>\n<p>Lost Lake Campground, located in Washington's Colville National Forest</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10364954",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-07-23",
+        "managing_agency": "USDA Forest Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.504662,
+          48.394558
+        ]
+      },
+      "properties": {
+        "id": "ridb:10365011",
+        "schema_version": 3,
+        "name": "Salmon Meadows Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WA",
+        "source": "recreation.gov",
+        "facility_id": "10365011",
+        "description": "<h2>Overview</h2>\n<p>Salmon Meadows Campground, located in Washington's Colville National Forest.</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10365011",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-05-27",
+        "managing_agency": "USDA Forest Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.418545,
+          48.356829
+        ]
+      },
+      "properties": {
+        "id": "ridb:10365026",
+        "schema_version": 3,
+        "name": "Sugarloaf Campground (WA)",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WA",
+        "source": "recreation.gov",
+        "facility_id": "10365026",
+        "description": "<h2>Overview</h2>\n<p>Sugarloaf Campground, located in Washington's Colville National Forest.</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10365026",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-05-27",
+        "managing_agency": "USDA Forest Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.087144,
+          47.745413
+        ]
+      },
+      "properties": {
+        "id": "ridb:10406480",
+        "schema_version": 3,
+        "name": "Stevens Pass Mountain Resort RV Lot",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown",
+          "position": "One campsite at this campground. Recreation.gov gives no point for the campground itself."
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WA",
+        "source": "recreation.gov",
+        "facility_id": "10406480",
+        "description": "<h2>Overview</h2>\n<p>RV overnight parking at Stevens Pass is available year round (closed on Tuesdays in winter). It offers a unique experience for our guests who want to spend the night, or the weekend, in the comfort of their own RV. Complete with 30-amp electric hook ups, access to resort amenities, and adventures for the entire family, booking an RV site is the perfect mountain getaway.\u00a0</p><h2>Recreation</h2>\n<p>Stevens Pass is a resort with a humble attitude and humbling terrain. In the winter, 52 trails, 3 terrain parks, 13 lifts, and an average of 460 inches of snow provide a skiing and riding experience for everyone. In the summer, 14 mountain bike trails, 3 hiking trails (plus the PCT), and a mountain disc golf course provide fun for the whole family.</p><h2>Facilities</h2>\n<p>The Stevens Pass RV Lot is located adjacent to the Stevens Pass Mountain Resort. It offers unpaved parking stalls complete with 30amp electric hookups, access to portable restrooms, trash service, and all day lodge amenities. During operational seasons, guests can enjoy skiing, snowboarding, mountain biking, hiking, disc golf, and food and beverage offerings. Stevens Pass is just a short drive from Skykomish and Leavenworth, providing even more fun for the whole family.</p><h2>Natural Features</h2>\n<p>The base area of Stevens Pass sits at approximately 4000ft, within the Mt. Baker-Snoqualmie and Okanagan-Wenatchee National Forests, making it the perfect gateway for your next adventure. The area is home to towering pines, vibrant wildflowers, and multiple alpine lakes.</p>\n<h2>Nearby Attractions</h2>\n<p>Get the most out of your summer or winter Stevens Pass getaway by experiencing the charming Bavarian village of Leavenworth, with activities, events, dining, and lodging to have the ultimate winter getaway in the Cascades.\u00a0</p><p>Nestled at the base of the Cascades, the charming town of Leavenworth offers a little something for everyone. For the adventurous, the area provides a cornucopia of outdoor activities. If you'd like to keep things more low-key, downtown offers a myriad of shops, restaurants, and fun for the whole family.\u00a0</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10406480",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-12-05",
+        "managing_agency": "USDA Forest Service"
+      }
     }
   ]
 }

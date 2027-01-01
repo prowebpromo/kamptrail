@@ -13443,6 +13443,92 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -110.312689,
+          45.295327
+        ]
+      },
+      "properties": {
+        "id": "ridb:233929",
+        "schema_version": 3,
+        "name": "PINE CREEK CAMPGROUND",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "The first two vehicles are included in the reservation fee and a $8.00/night fee for each additional vehicle will be collected at the campground.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "MT",
+        "source": "recreation.gov",
+        "facility_id": "233929",
+        "description": "<h2>Overview</h2>\nPine Creek Campground is located approximately 13 miles south of Livingston, and a few miles east of the Yellowstone River and Highway 89, in Montana. Visitors enjoy the area for its hiking and fishing opportunities in a beautiful natural setting.<h2>Recreation</h2>\nPine Creek offers anglers the opportunity to fish for whitefish, rainbow and brown trout. An accessible fishing dock is located within the campground.<br/>\n<br/>\nCreekside Trail is an accessible nature trail that meanders along Pine Creek for a half-mile in the campground.<br/>\n<br/>\nThe Pine Creek Trailhead offers hiking and horseback riding. Pine Creek Trail climbs five miles up to Pine Creek Lake, a beautiful 32-acre alpine lake. A mile up the trail from the campground, hikers are awarded beautiful views of Pine Creek Falls.<h2>Facilities</h2>\n<p>The campground offers several single-family campsites, as well as an <strong>OVERNIGHT GROUP CAMPING AREA (SITE 26) </strong>and<strong> GROUP PICNIC AREA (SITE 28)</strong> <strong>is available for DAY-USE ONLY</strong>. Tables and campfire rings are provided, as are vault toilets, drinking water and trash collection.</p>\n<h2>Natural Features</h2>\nPine Creek is situated in the foothills of the Absaroka Mountains in the heart of beautiful Paradise Valley. A forest of mature Douglas fir and spruce trees covers the campground.\n<h2>Contact Info</h2>\nFor facility specific information, please call (661) 702-1420.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233929",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "managing_agency": "USDA Forest Service",
+        "source_ids": [
+          "ridb:233929"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -112.305736,
+          46.560908
+        ]
+      },
+      "properties": {
+        "id": "ridb:10171272",
+        "schema_version": 3,
+        "name": "Quigley Group Use",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "There is a $50/night fee for the group site.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "MT",
+        "source": "recreation.gov",
+        "facility_id": "10171272",
+        "description": "<h2>Overview</h2>\n<p>Quigley Group Use Site sits in forested mountain terrain on the top of MacDonald Pass about 15 miles west of Helena, Montana. Quigley is on public land managed by the Helena Ranger District of the Helena-Lewis and Clark National Forest and is adjacent to the Continental Divide National Scenic (CDNST) trail. Located right on the Continental Divide at 6,300 feet elevation, there are spectacular views of surrounding country encompassing meadows, timbered slopes, and mountains. The site is available for rental from June 1 to October 15 each year and closed at all other times.</p>\n<h2>Recreation</h2>\n<p>Quigley Group Use offers outdoor enthusiasts the opportunity to hike, bike and enjoy a long list of outdoor recreational activities on and around the Continental Divide Trail system. Hunting, photography, and exploration are all great recreational activities in this area. There is an extensive road system 10 miles to the west (Little Blackfoot) and five miles to the east (Rimini and Priest Pass) where many people use trucks or ride off-highway vehicles in the summer and fall to see the general area and old mining relics. The area to the south and north is sparsely roaded and offers a non-motorized, more remote experience.</p>\n<h2>Facilities</h2>\n<p>Quigley Group Use Site is an undeveloped camping area able to accommodate approximately 40 people. There is limited trailer parking and trailers should not exceed 20 feet in length. Space is available for 10-12 four-person tents. There are no camper hook ups and water is not available. There is one vault toilet on-site. Large groups staying for a longer period often choose to have portable toilet(s) delivered at the start of thier stay and pickup up before the end of their stay, at their own expense.</p>\n<h2>Natural Features</h2>\n<p>At an elevation of 6,300 feet, beneath a canopy of lodgepole pine and Douglas fir trees, this Group Site is an ideal setting for larger families or groups seeking relaxation and recreation. Nearby rugged ridges, meadows, forests and grasslands provide wildlife diverse ecosystems. Grizzly bear, deer, elk, gray wolf, moose, black bear, mountain lion, all call the area home.</p>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (406) 449-5201.\n<h2>Nearby Attractions</h2>\n<p>The Continental Divide National Scenic Trail (CDNST) mile 616 is just a few hundred feet from the group use site, and the CDNST runs due north and south from there. The City of Helena is about 15 miles away via US Highway 12. Note, the area is near a fee campground and a trailhead, and both are well used by the general public all summer long. The area is not remote, and users can expect to encounter other people recreating.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10171272",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "managing_agency": "USDA Forest Service",
+        "source_ids": [
+          "ridb:10171272"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -110.071234,
           46.6733374
         ]

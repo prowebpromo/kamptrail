@@ -1,0 +1,288 @@
+{
+ "version": 1,
+ "note": "Recreation.gov campgrounds the state list leaves out, each read one at a time. No listing for the place was found by name within 12 km or by position nearby, and Recreation.gov still showed the campground on the review date. docs/audit/2027-01-01-agency-campgrounds-held.csv lists the records that stay out.",
+ "reviewed_on": "2027-01-01",
+ "reviewed_by": "Claude",
+ "add": {
+  "121040": {
+   "name": "THUNDERBIRD GROUP CAMPGROUND",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -118.456926,
+    35.815216
+   ]
+  },
+  "231845": {
+   "name": "Hidden Valley Group Site",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -105.434265,
+    41.233515
+   ]
+  },
+  "232501": {
+   "name": "SAN MIGUEL ISLAND",
+   "agency": "National Park Service",
+   "coordinates": [
+    -120.349089,
+    34.040603
+   ]
+  },
+  "233929": {
+   "name": "PINE CREEK CAMPGROUND",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -110.312689,
+    45.295327
+   ]
+  },
+  "234067": {
+   "name": "GIFFORD GROUP SITE",
+   "agency": "National Park Service",
+   "coordinates": [
+    -118.311903,
+    48.286383
+   ]
+  },
+  "234554": {
+   "name": "COULTER GROUP CAMPGROUND",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -118.017778,
+    34.322778
+   ]
+  },
+  "251615": {
+   "name": "BRIDAL VEIL GROUP AREA AND PICNIC GROUND",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -120.4825,
+    38.766389
+   ]
+  },
+  "10124953": {
+   "name": "Wolverton Stock Campsites",
+   "agency": "National Park Service",
+   "coordinates": [
+    -118.749373,
+    36.590397
+   ]
+  },
+  "10158703": {
+   "name": "Cypress Creek Landing",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -89.0041,
+    30.9682
+   ]
+  },
+  "10158783": {
+   "name": "Marathon Lake",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -89.359167,
+    32.199167
+   ]
+  },
+  "10158847": {
+   "name": "Shockaloe Trail Bc 1",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -89.5625,
+    32.367222
+   ]
+  },
+  "10158857": {
+   "name": "Sorghum Hollow",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -93.47138,
+    35.2603
+   ]
+  },
+  "10158877": {
+   "name": "Stuart Lake",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -92.446097,
+    31.5079
+   ]
+  },
+  "10158892": {
+   "name": "Townsend",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -94.3138,
+    31.3523
+   ]
+  },
+  "10158897": {
+   "name": "Valentine Lake Recreation Area",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -92.680225,
+    31.242777
+   ]
+  },
+  "10165706": {
+   "name": "Trail Bridge",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -122.04703,
+    44.28055
+   ]
+  },
+  "10171272": {
+   "name": "Quigley Group Use",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -112.305736,
+    46.560908
+   ]
+  },
+  "10177495": {
+   "name": "Central Avenue Walk-in Sites",
+   "agency": "National Park Service",
+   "coordinates": [
+    -86.947814,
+    41.701817
+   ]
+  },
+  "10177496": {
+   "name": "Dunbar Group Site",
+   "agency": "National Park Service",
+   "coordinates": [
+    -87.0017,
+    41.6825
+   ]
+  },
+  "10190967": {
+   "name": "Santa Cruz Island Prisoners Harbor",
+   "agency": "National Park Service",
+   "coordinates": [
+    -119.682114,
+    34.017344
+   ]
+  },
+  "10191100": {
+   "name": "STEER BASIN CAMPGROUND",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -114.2594,
+    42.2797
+   ]
+  },
+  "10214622": {
+   "name": "Pink Jeep Campground",
+   "agency": "National Park Service",
+   "coordinates": [
+    -81.0812,
+    25.9708
+   ]
+  },
+  "10300372": {
+   "name": "Spencer Glacier Whistle Stop Group Campground",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -149.042872,
+    60.698803
+   ]
+  },
+  "10305353": {
+   "name": "Badgers Den at Camp Richardson Resort",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -120.040814,
+    38.934443
+   ]
+  },
+  "10305438": {
+   "name": "Eagles Nest at Camp Richardson Resort",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -120.040814,
+    38.934443
+   ]
+  },
+  "10305470": {
+   "name": "RV Village Campground at Camp Richardson Resort",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -120.040814,
+    38.934443
+   ]
+  },
+  "10323805": {
+   "name": "Rock Castle Gorge Backcountry Camping",
+   "agency": "National Park Service",
+   "coordinates": [
+    -80.336415,
+    36.806412
+   ]
+  },
+  "10328150": {
+   "name": "El Capitan Campground",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -133.321005,
+    56.162489
+   ]
+  },
+  "10344874": {
+   "name": "Log Yard Campground",
+   "agency": "National Park Service",
+   "coordinates": [
+    -91.126697,
+    37.112896
+   ]
+  },
+  "10364846": {
+   "name": "Beth Lake Campground",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -118.59075,
+    48.505397
+   ]
+  },
+  "10364954": {
+   "name": "Lost Lake Campground (WA)",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -119.31709,
+    48.511861
+   ]
+  },
+  "10365011": {
+   "name": "Salmon Meadows Campground",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -119.504662,
+    48.394558
+   ]
+  },
+  "10365026": {
+   "name": "Sugarloaf Campground (WA)",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -119.418545,
+    48.356829
+   ]
+  },
+  "10386715": {
+   "name": "Cedar Grove Stock Campsite",
+   "agency": "National Park Service",
+   "coordinates": [
+    -118.662635,
+    36.792111
+   ]
+  },
+  "10406480": {
+   "name": "Stevens Pass Mountain Resort RV Lot",
+   "agency": "USDA Forest Service",
+   "coordinates": [
+    -121.087144,
+    47.745413
+   ]
+  }
+ }
+}

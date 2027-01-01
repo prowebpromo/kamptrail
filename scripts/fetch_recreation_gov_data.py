@@ -15,6 +15,7 @@ import time
 import re
 import html
 from data_integrity import valid_coordinates, save_geojson
+from build_ridb_agencies import load as load_agencies
 from build_ridb_corps import load as load_corps
 from build_ridb_sites import catalogue_facilities
 from fetch_ridb_facility_evidence import make_get
@@ -218,30 +219,35 @@ class RIDBFetcher:
         }
 
 
-def add_corps(collection, state_code, corps):
-    """Mark this state's Army Corps campgrounds and add the ones the state list left out (scripts/build_ridb_corps.py)."""
-    rows = corps.get('facilities', {})
-    if not rows:
+def add_listed(collection, state_code, *lists):
+    """Add this state's campgrounds that the state list left out, and mark each listed one with its agency.
+
+    lists: the saved Army Corps list (build_ridb_corps.py) and the other agencies' list (build_ridb_agencies.py)."""
+    lists = [saved for saved in lists if saved.get('facilities')]
+    if not lists:
         return 0
-    present = {}
+    present, count = {}, 0
     for feature in collection['features']:
-        # A campground that has left the Corps list loses the mark.
+        # A campground that has left its list loses the mark.
         feature['properties'].pop('managing_agency', None)
         present[str(feature['properties'].get('facility_id'))] = feature
-    missing = [{**row, 'FacilityLongitude': row['coordinates'][0], 'FacilityLatitude': row['coordinates'][1]}
-               for fid, row in rows.items() if row['state'] == state_code and fid not in present]
-    added = RIDBFetcher(None).convert_to_geojson(missing, state_code, corps['retrieved_at'])['features']
-    if len(added) != len(missing):
-        raise ValueError(f'Army Corps list has unusable rows for {state_code}; saved source retained')
-    for feature in added:
-        row = rows[feature['properties']['facility_id']]
-        if row['position_from'] == 'campsite':
-            feature['properties']['field_provenance']['position'] = 'One campsite at this campground. Recreation.gov gives no point for the campground itself.'
-        collection['features'].append(feature)
-        present[row['FacilityID']] = feature
-    for fid in rows.keys() & present.keys():
-        present[fid]['properties']['managing_agency'] = corps['agency']
-    return len(added)
+    for saved in lists:
+        rows = saved['facilities']
+        missing = [{**row, 'FacilityLongitude': row['coordinates'][0], 'FacilityLatitude': row['coordinates'][1]}
+                   for fid, row in rows.items() if row['state'] == state_code and fid not in present]
+        added = RIDBFetcher(None).convert_to_geojson(missing, state_code, saved['retrieved_at'])['features']
+        if len(added) != len(missing):
+            raise ValueError(f'Campground list has unusable rows for {state_code}; saved source retained')
+        for feature in added:
+            row = rows[feature['properties']['facility_id']]
+            if row['position_from'] == 'campsite':
+                feature['properties']['field_provenance']['position'] = 'One campsite at this campground. Recreation.gov gives no point for the campground itself.'
+            collection['features'].append(feature)
+            present[row['FacilityID']] = feature
+        for fid in rows.keys() & present.keys():
+            present[fid]['properties']['managing_agency'] = rows[fid].get('agency') or saved['agency']
+        count += len(added)
+    return count
 
 
 def previous_published_facilities(output_dir, state_code):
@@ -266,7 +272,7 @@ def previous_published_facilities(output_dir, state_code):
 def main():
     parser = argparse.ArgumentParser(description='Fetch Recreation.gov campsite data')
     parser.add_argument('--api-key', help='RIDB API key (get from ridb.recreation.gov)')
-    parser.add_argument('--corps-only', action='store_true', help='Apply the saved Army Corps list to the saved state files. No network, no key.')
+    parser.add_argument('--saved-lists-only', action='store_true', help='Apply the saved Army Corps and agency lists to the saved state files. No network, no key.')
     parser.add_argument('--state', help='Specific state code (e.g., CA, CO). If omitted, fetches all states.')
     parser.add_argument('--limit', type=int, default=50, help='API page size, 1–50 (all pages are fetched)')
     parser.add_argument('--output-dir', default='data/campsites', help='Output directory')
@@ -281,13 +287,13 @@ def main():
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    corps = load_corps()
-    if args.corps_only:
+    saved_lists = [load_corps(), load_agencies()]
+    if args.saved_lists_only:
         for state_code in [args.state.upper()] if args.state else sorted(US_STATES):
             path = output_dir / f'{state_code}.geojson'
             if path.exists():
                 collection = json.loads(path.read_text(encoding='utf-8'))
-                print(f'{state_code}: {add_corps(collection, state_code, corps)} Army Corps campgrounds added')
+                print(f'{state_code}: {add_listed(collection, state_code, *saved_lists)} campgrounds added')
                 save_geojson(path, collection)
         return
     if not args.api_key:
@@ -324,9 +330,9 @@ def main():
         # Convert to GeoJSON
         geojson = fetcher.convert_to_geojson(facilities, state_code)
         # Before the published check, so a campground the list never returns needs no lookup of its own.
-        corps_added = add_corps(geojson, state_code, corps)
-        if corps_added:
-            print(f'  Added {corps_added} Army Corps campgrounds missing from the state list')
+        listed = add_listed(geojson, state_code, *saved_lists)
+        if listed:
+            print(f'  Added {listed} campgrounds missing from the state list')
         recovered = fetcher.reconcile_published(geojson, previous_published_facilities(output_dir, state_code), state_code)
         site_count = len(geojson['features'])
         if site_count == 0:
