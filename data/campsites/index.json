@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-31T00:49:41.443Z",
-  "total_sites": 33761,
+  "total_sites": 33752,
   "states": [
     {
       "state": "AK",
@@ -16,11 +16,11 @@
     },
     {
       "state": "AZ",
-      "count": 1092
+      "count": 1090
     },
     {
       "state": "CA",
-      "count": 3814
+      "count": 3813
     },
     {
       "state": "CO",
@@ -52,7 +52,7 @@
     },
     {
       "state": "ID",
-      "count": 1524
+      "count": 1522
     },
     {
       "state": "IL",
@@ -96,7 +96,7 @@
     },
     {
       "state": "MO",
-      "count": 539
+      "count": 538
     },
     {
       "state": "MS",
@@ -104,7 +104,7 @@
     },
     {
       "state": "MT",
-      "count": 846
+      "count": 845
     },
     {
       "state": "NC",
@@ -132,7 +132,7 @@
     },
     {
       "state": "NV",
-      "count": 258
+      "count": 257
     },
     {
       "state": "NY",
@@ -176,7 +176,7 @@
     },
     {
       "state": "UT",
-      "count": 1537
+      "count": 1536
     },
     {
       "state": "VA",
@@ -205,7 +205,7 @@
   ],
   "source": "saved-merged-snapshots",
   "version": "3.0",
-  "history_sha256": "3dc39def4419de4ec2d7caf411621848f0917f51371e5a116be1e5eda62a64a5",
+  "history_sha256": "d9e5a8978abd8659cfc6cdb242f4c4a5e7bbb194e076c901c01e6d67b27d0a3d",
   "source_sha256": {
     "data/campsites/AK_merged.geojson": "2d471f85470560a1b60a34b8551e520dcdd37d48f95a01a6719d29bc943fd49e",
     "data/campsites/agency/AK.geojson": "becb517bda0b883c85ac182c1f4af5c3605bcc9109563266dbd4c1d02071c551",
@@ -292,7 +292,7 @@
     "data/campsites/VT_merged.geojson": "b25201da389f6507725a9016806d0e28ea35ab958d26973c535c10c9e29a0594",
     "data/campsites/agency/VT.geojson": "b7c6e7a61e34ed2455d6d4f1f1a386df731315b426a2397f9f3bab0978dd5e6e",
     "data/campsites/WA_merged.geojson": "446c9519269ada624a3ce8ba700daf03c9b9304924ed66856aa11d1c47a75465",
-    "data/campsites/agency/WA.geojson": "4421cc377445839114954c143e0103f0fc46bab85f5acc267bb75f6792b35208",
+    "data/campsites/agency/WA.geojson": "dda09fc87e392d7dc953b25f0e4c67771e8f692bd2c334cb1c2b36cf6400b48b",
     "data/campsites/WI_merged.geojson": "b6a86a5038f635ca6dfab7f36d1d284f2812637d870441b19c58a45cfb1f48f4",
     "data/campsites/agency/WI.geojson": "accccae7a8d539a86b9c6ab9f69ef6b39012b8a42f55f1e882199ec7f9a8bab3",
     "data/campsites/WV_merged.geojson": "5dcb4d041e506f64c74b6c80c6eaa94ab8d946f1058e23e09ec76453e5db2c78",
