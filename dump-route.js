@@ -19,7 +19,6 @@ function nextStop(s,date,direction){
 }
 if(typeof document==='undefined' && typeof module!=='undefined'){module.exports={stations,blocked,nextStop};return;}
 if(document.getElementById('dump-route-dialog'))return;
-const bob=!!document.querySelector('.bw-hero')||location.hostname.endsWith('boondockorbust.com');
 const el=(tag,parent,text,css)=>{
   const n=document.createElement(tag);
   if(text)n.textContent=text;
@@ -29,8 +28,7 @@ const el=(tag,parent,text,css)=>{
 };
 function record(action){
   try{
-    if(!bob)window.KampTrailBeta?.dumpAction?.(action);
-    else if(typeof window.gtag==='function')window.gtag('event','rv_dump_'+action,{tool:'dump_route'});
+    window.KampTrailBeta?.dumpAction?.(action);
   }catch(_){}
 }
 const panel=el('dialog',document.body,'','box-sizing:border-box;width:min(650px,94vw);max-height:86vh;overflow:auto;margin:auto;border:1px solid #64796b;border-radius:14px;padding:0;color:#18362e;background:white;font:16px/1.45 system-ui;text-align:left;box-shadow:0 8px 44px #0005');
@@ -104,10 +102,7 @@ function launch(parent){
   btn.onclick=()=>{draw();panel.showModal();panel.scrollTop=0;record('open');};
   parent(btn);
 }
-if(bob){
-  const hero=document.querySelector('.bw-hero')||document.querySelector('article h1');
-  if(hero)launch(btn=>hero.after(btn));
-}else{
+{
   const results=document.getElementById('result-list');
   if(results&&['dump-stations','free-dump-stations','rest-areas'].includes(new URLSearchParams(location.search).get('mode')))launch(btn=>results.before(btn));
   window.addEventListener('kamptrail:dumpcontrol',e=>{if(e.detail instanceof HTMLElement)launch(btn=>e.detail.append(btn));});
