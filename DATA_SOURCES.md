@@ -45,6 +45,7 @@ The code's MIT license does not replace these data or third-party software licen
 | Forest Service camping records and fee wording | USFS EDW Recreation Opportunities (apps.fs.usda.gov), updated nightly by USFS | `data/sources/usfs.json`, split into `data/campsites/agency/` |
 | BLM camping areas and facilities with fee wording | BLM National Recreation Sites and Facilities (gis.blm.gov), layers 2 and 8 | `data/sources/blm.json` |
 | RV site lengths, hookups, stay limits, some fees | Recreation.gov RIDB full export (no key) | `data/campsites/ridb-sites.json` |
+| Army Corps of Engineers campgrounds | Recreation.gov RIDB full export (no key) | `data/sources/ridb-corps.json`, built by `scripts/build_ridb_corps.py`. Fills campgrounds the RIDB state list leaves out. Credit: Recreation.gov, US Army Corps of Engineers |
 | Fee classification | `scripts/fee_text.py` | free, conditional, paid, unknown. Wording is kept as evidence |
 | Drive times | FOSSGIS OSRM car router (routing.openstreetmap.de) | On demand, one request per click. Attribution shown. Not RV aware |
 | Offline maps | USGS Topo tiles saved by the visitor | Public domain. OSM standard tiles are never bulk saved |

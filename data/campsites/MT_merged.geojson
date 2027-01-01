@@ -13271,6 +13271,178 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -106.428098,
+          48.006718
+        ]
+      },
+      "properties": {
+        "id": "ridb:233489",
+        "schema_version": 3,
+        "name": "Downstream (MT)",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Camping reservations can be made at Recreation.gov or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "MT",
+        "source": "recreation.gov",
+        "facility_id": "233489",
+        "description": "<h2>Overview</h2>\n<p><strong>Downstream Campground </strong>is located just below Fort Peck Dam on the Missouri River in northeastern Montana. Recreation enthusiasts and sportsmen enjoy the beauty of Fort Peck Lake's 1,500 miles of shoreline. A variety of high quality outdoor activities are available, including camping, boating, fishing, hunting, sightseeing and wildlife viewing. </p>\n<p><strong>Fort Peck Dam</strong>, which impounds Fort Peck Lake is the first dam built in the upper Missouri River Basin. The area surrounding Fort Peck was first charted by Lewis and Clark in 1804, and the pristine natural condition of the river and surrounding area awed the renowned explorers. When President Franklin D. Roosevelt authorized the Fort Peck project in 1933, thousands of people from all over the country migrated to Montana during the midst of the Great Depression in hopes of earning a living. Today, Fort Peck Lake is a sportsman's paradise with excellent fishing, wildlife viewing and other countless outdoor recreation opportunities.  </p>\n<p>For more information, visit the <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Fort-Peck/\" rel=\"nofollow\">Fort Peck Project Website</a>  or call 406-526-3411.</p>\n<h2>Recreation</h2>\n<p>The vast size of Fort Peck Lake and its remoteness from major population centers provide a variety of high quality outdoor experiences. Popular recreation activities include camping, boating, fishing, hunting, sight-seeing, picnicking, biking, hiking, photography, watching wildlife and just relaxing.  </p><p><strong>Fort Peck Lake:</strong> Fifteen hundred miles of pristine shoreline serve as a haven for those wishing to get away from the stresses of modern life. There are 27 recreation areas located around the reservoir. The areas near and around the dam offer paved roads, electricity, showers and playgrounds while facilities around the rest of the lake are more primitive with gravel roads, picnic tables and vault toilets. Access roads to many of the remote areas may be impassable in inclement weather.  </p><p><strong>Fishing:</strong> Fort Peck Lake enjoys nationwide recognition as a hot spot for walleye fishing. Fort Peck Lake provides excellent boating and fishing opportunities. The lake also offers excellent fishing for sauger, smallmouth bass, lake trout, chinook salmon and northern pike. The introduction of cisco as a forage fish in 1983 proved successful and has increased both the size and number of game fish.   </p><p><strong>Wildlife Viewing/Hunting:</strong> The Fort Peck Lake Area and the <a href=\"https://www.fws.gov/refuge/charles_m_russell/\" rel=\"nofollow\">Charles M. Russell Wildlife Refuge</a> provide superb hunting of deer, elk, big horn sheep, and prong horn. The Missouri River Breaks are known for producing large elk and other game animals. <strong>Trails: </strong>Three miles of paved nature trails wind along the Missouri River and through the surrounding wooded area. This trail area is a popular birding and wildlife viewing area.</p><p><strong>Disc Golf Course:</strong> A disc golf course \"The Fortress\" was installed in summer of 2021. Discs are available to check out at the gate house. </p><p><strong>Interpretive Center & Museum: </strong>The Fort Peck Dam Interpretive Center and Museum offers displays of wildlife dioramas, aquariums, dinosaur fossils and dam construction history. Open Saturdays 9am to 4pm through September 2025.</p><h2>Facilities</h2>\n<p>Downstream Campground offers 86 family campsites, 71 of which have electrical hookups; 16 sites are tent-only. One large group campsite is available with electrical hookups. <br>The campground offers flush and vault toilets, showers, playgrounds, cornhole boards, a basketball court and horseshoe pits. A dump station is available on-site. </p>\n<h2>Natural Features</h2>\nA shady grove of cottonwoods covers the grassy campground, making Downstream a pleasant place during the heat of the summer. In autumn, the leaves turn a beautiful golden yellow. Three fishing ponds, including scenic Winter Harbor, dot the landscape below the dam.\n<h2>Nearby Attractions</h2>\n<ul>\n<li><a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Fort-Peck/\" rel=\"nofollow\"><strong>Fort Peck Lake</strong></a> is a Montana  treasure for its vast size and outdoor recreation opportunities. Six recreation areas within a few miles of the dam provide access for water sports, fishing and hunting.  </li>\n<li>The<strong> Fort Peck Interpretive Center and Museum</strong>, is located just downstream of Fort Peck Dam. For more information, call 406-526-3493. </li>\n<li>The <strong>Leo B. Coleman Wildlife Pasture</strong>, located just outside the Town of Fort Peck and Downstream Campground is home to Fort Peck's Bison Herd and provides an excellent wildlife viewing auto route. </li>\n<li> The <a href=\"https://www.fortpecktheatre.org/\" rel=\"nofollow\"><strong>Historic Fort Peck Theater</strong></a>  is located in the town of Ft. Peck is a popular historic destination in summer months.  </li>\n<li>The 1.1 million acre  <a href=\"https://www.fws.gov/refuge/charles_m_russell/\" rel=\"nofollow\"><strong>Charles M. Russell National Wildlife Refuge</strong></a>  surrounds Fort Peck Lake and helps preserve the natural habitat for numerous wildlife species.</li>\n</ul>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (406) 526-3224.<h2>Charges &amp; Cancellations</h2>\n<p>Reservation changes and cancellations can be made on Recreation.gov or by calling 1-877-444-6777.  </p>\n\n<p>For more information on rules and policies regarding reservation cancellations and changes, please visit: <a href=\"https://www.recreation.gov/rules-reservation-policies\" rel=\"nofollow\">https://www.recreation.gov/rules-reservation-policies</a>.   </p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233489",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "managing_agency": "US Army Corps of Engineers",
+        "source_ids": [
+          "ridb:233489"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -106.498017,
+          47.99506
+        ]
+      },
+      "properties": {
+        "id": "ridb:10050273",
+        "schema_version": 3,
+        "name": "West End Tent and Trailer Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Camping reservations can be made at Recreation.gov or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "MT",
+        "source": "recreation.gov",
+        "facility_id": "10050273",
+        "description": "<h2>Overview</h2>\n<p><strong>Reservations are only allowed on the day of  arrival. Overnight occupany is required.</strong></p>\n<p><strong>Booking a campsite and not arriving will result in a No-Show per the rules and regulations.</strong></p>\n<p>This location is not staffed by gate attendants.  Check in/out with the camphost or via text.  </p>\n<p>West End Tent and Trailer was historically a first come first serve campground.  We have mirrored this with the ability to claim your campsite with an online reservation.  You can only claim a campsite today for up to 14 nights from today.  No advanced reservations are allowed.   </p>\n<p>West End Tent and Trailer Campground is nestled on a hill on the north shore of Fort Peck Lake.  The campground features 13 campsites with electrical hook-ups as well as an overflow section.   West End Tent and Trailer tends to be quieter than our main campground and is popular with fishermen thanks to its proximity to a few boat ramps.  </p>\n<p>Fort Peck Dam, which impounds Fort Peck Lake is the first dam built in the upper Missouri River Basin. The area surrounding Fort Peck was first charted by Lewis and Clark in 1804, and the pristine natural condition of the river and surrounding area awed the renowned explorers. When President Franklin D. Roosevelt authorized the Fort Peck project in 1933, thousands of people from all over the country migrated to Montana during the midst of the Great Depression in hopes of earning a living. Today, Fort Peck Lake is a sportsman's paradise with excellent fishing, wildlife viewing and other countless outdoor recreation opportunities.   </p>\n<h2>Recreation</h2>\n<p>Fort Peck Lake provides almost 400 square miles of recreation opportunities.   These include boating, fishing, canoeing, kayaking, and swimming.   There are two boat ramps located within two miles of the campground to provide access.  The Beaver Creek Nature Area is five miles away and provide three miles of trails to hike and bike on. </p>\n\n<p>Fishing: Fort Peck Lake enjoys nationwide recognition as a hot spot for walleye fishing. Fort Peck Lake provides excellent boating and fishing opportunities. The lake also offers excellent fishing for sauger, smallmouth bass, lake trout, chinook salmon and northern pike. The introduction of cisco as a forage fish in 1983 proved successful and has increased both the size and number of game fish.</p>\n\n<p>Wildlife Viewing/Hunting: The Fort Peck Lake Area and the Charles M. Russell Wildlife Refuge provide superb hunting of deer, elk, big horn sheep, and prong horn. The Missouri River Breaks are known for producing large elk and other game animals.  </p>\n<h2>Facilities</h2>\n<p>Each of the 13 designated campsites has electrical hookups available as well as a picnic table and fire ring.  Some of the overflow campsites have picnic tables and fire rings.  Shower facilities with flush toilets are found within the campground as well as a vault toilet. There are water spigots available throughout the campground and a dump station is located approximately 5 miles away near the Downstream Campground.   </p>\n<h2>Natural Features</h2>\n<p>The campground is located on a hill overlooking Fort Peck Lake.  Most campsites provide at least a partial view of the lake. It is not uncommon to see deer visit the campground in the evening.  The location provides a great view of thunderstorms as they pass over the lake from the safety of a camper. </p>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (406) 526-3411.\n<h2>Nearby Attractions</h2>\n<ul>\n<li><a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Fort-Peck/\" rel=\"nofollow\"><strong>Fort Peck Lake</strong></a> is a Montana  treasure for its vast size and outdoor recreation opportunities. Six recreation areas within a few miles of the dam provide access for water sports, fishing and hunting. </li>\n<li>The <strong>Fort Peck Interpretive Center and Museum</strong> is located just downstream of Fort Peck Dam. For more information, call 406-526-3411. </li>\n<li>Tours of the <strong>Fort Peck Powerhouse</strong> are regulalry scheduled, call 406-526-3411 for more information. </li>\n<li>The <strong>Leo B. Coleman Wildlife Pasture</strong>, located just outside the Town of Fort Peck and Downstream Campground is home to Fort Peck's Bison herd and provides an excellent wildlife viewing auto route. </li>\n<li>The <a href=\"https://www.fortpecktheatre.org/\" rel=\"nofollow\"><strong>Historic Fort Peck Theater</strong></a>  is located in the town of Ft. Peck is a popular historic destination in summer months.  </li>\n<li>The 1.1 million acre <a href=\"https://www.fws.gov/refuge/charles_m_russell/\" rel=\"nofollow\"><strong>Charles M. Russell National Wildlife Refuge</strong></a>  surrounds Fort Peck Lake and helps preserve the natural habitat for numerous wildlife species.</li>\n</ul>\n<h2>Charges &amp; Cancellations</h2>\n<p>Reservation changes and cancellations can be made on Recreation.gov or by calling 1-877-444-6777.  </p>\n\n<p>For more information on rules and policies regarding reservation cancellations and changes, please visit: <a href=\"https://www.recreation.gov/rules-reservation-policies\" rel=\"nofollow\">https://www.recreation.gov/rules-reservation-policies</a>.   </p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10050273",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "managing_agency": "US Army Corps of Engineers",
+        "source_ids": [
+          "ridb:10050273"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -106.488851,
+          47.997131
+        ]
+      },
+      "properties": {
+        "id": "ridb:10253029",
+        "schema_version": 3,
+        "name": "Perch Point 1 & 2",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "All reservations are through www.recreation.gov",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "MT",
+        "source": "recreation.gov",
+        "facility_id": "10253029",
+        "description": "<h2>Overview</h2>\n<p>Perch Point Recreation area is located west of Fort Peck Dam on the Missouri River in northeastern Montana. Recreation enthusiasts and sportsmen enjoy the beauty of Fort Peck Lake's 1,500 miles of shoreline. A variety of high quality outdoor activities are available, including camping, boating, fishing, hunting, sightseeing and wildlife viewing. </p>\n<p>Fort Peck Dam, which impounds Fort Peck Lake is the first dam built in the upper Missouri River Basin. The area surrounding Fort Peck was first charted by Lewis and Clark in 1804, and the pristine natural condition of the river and surrounding area awed the renowned explorers. When President Franklin D. Roosevelt authorized the Fort Peck project in 1933, thousands of people from all over the country migrated to Montana during the midst of the Great Depression in hopes of earning a living. Today, Fort Peck Lake is a sportsman's paradise with excellent fishing, wildlife viewing and other countless outdoor recreation opportunities.  </p>\n<p>For more information, visit the <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Fort-Peck/\" rel=\"nofollow\">Fort Peck Project Websit</a> e or call 406-526-3411.</p>\n\n<h2>Recreation</h2>\n<p>The vast size of Fort Peck Lake and its remoteness from major population centers provide a variety of high quality outdoor experiences. Popular recreation activities include camping, boating, fishing, hunting, sight-seeing, picnicking, biking, hiking, photography, watching wildlife and just relaxing.  </p>\n<p>Fort Peck Lake: Fifteen hundred miles of pristine shoreline serve as a haven for those wishing to get away from the stresses of modern life. There are 27 recreation areas located around the reservoir, including numerous primitive camping sites. The areas near and around the dam offer paved roads, electricity, showers and playgrounds while facilities around the rest of the lake are more primitive with gravel roads, picnic tables and vault toilets. Access roads to many of the remote areas may be impassable in inclement weather.  </p>\n<h2>Facilities</h2>\n<p>Fishing: Fort Peck Lake enjoys nationwide recognition as a hot spot for walleye fishing. Fort Peck Lake provides excellent boating and fishing opportunities. The lake also offers excellent fishing for sauger, smallmouth bass, lake trout, chinook salmon and northern pike. The introduction of cisco as a forage fish in 1983 proved successful and has increased both the size and number of game fish.   </p>\n<p>Wildlife Viewing/Hunting: The Fort Peck Lake Area and the <a href=\"https://www.fws.gov/refuge/charles-m-russell\" rel=\"nofollow\">Charles M. Russell Wildlife Refuge</a>  provide superb hunting of deer, elk, big horn sheep, and prong horn. The Missouri River Breaks are known for producing large elk and other game animals. Trails: Three miles of paved nature trails wind along the Missouri River and through the surrounding wooded area. This trail area is a popular birding and wildlife viewing area.</p>\n<p>Disc Golf Course: A disc golf course \"The Fortress\" was installed in summer of 2021. Discs are available to check out at the gate house. </p>\n<p>Interpretive Center & Museum: The Fort Peck Dam Interpretive Center and Museum offers displays of wildlife dioramas, aquariums, dinosaur fossils and dam construction history. Open Friday through Monday 9am to 4pm.</p>\n\n\n<h2>Natural Features</h2>\n<p>A panoramic east view of Fort Peck Dam and Lake is a feast to the eyes from Perch Point. Mature cottonwoods dot the landscape providing shade and wildwife habitat. </p>\n\n<h2>Nearby Attractions</h2>\n<p>•\t<a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Fort-Peck/\" rel=\"nofollow\">Fort Peck Lake</a>  is a Montana treasure for its vast size and outdoor recreation opportunities. Six recreation areas within a few miles of the dam provide access for water sports, fishing and hunting.  </p>\n<p>•\tThe Fort Peck Interpretive Center and Museum, is located just downstream of Fort Peck Dam. For more information, call 406-526-3493. </p>\n<p>•\tThe Leo B. Coleman Wildlife Pasture, located just outside the Town of Fort Peck and Downstream Campground is home to Fort Peck's Bison Herd and provides an excellent wildlife viewing auto route. </p>\n<p>•\t The<a href=\"https://www.fortpecktheatre.org/\" rel=\"nofollow\"> Historic Fort Peck Theater</a>  is located in the town of Ft. Peck is a popular historic destination in summer months.  </p>\n<p>•\tThe 1.1 million acre <a href=\"https://www.fws.gov/refuge/charles-m-russell\" rel=\"nofollow\">Charles M. Russell National Wildlife Refuge</a>  surrounds Fort Peck Lake and helps preserve the natural habitat for numerous wildlife species.</p>\n\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (406) 526-3411.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10253029",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "managing_agency": "US Army Corps of Engineers",
+        "source_ids": [
+          "ridb:10253029"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -106.480644,
+          47.999305
+        ]
+      },
+      "properties": {
+        "id": "ridb:10253032",
+        "schema_version": 3,
+        "name": "Boomtown Shelter",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Shelter house is available to rent on www.recreation.gov for $50.00 until a new shelter can be built.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "MT",
+        "source": "recreation.gov",
+        "facility_id": "10253032",
+        "description": "<h2>Overview</h2>\n<p>Boomtown Recreation area is located just to the west of Fort Peck Dam on the Missouri River in northeastern Montana. Recreation enthusiasts and sportsmen enjoy the beauty of Fort Peck Lake's 1,500 miles of shoreline. A variety of high quality outdoor activities are available, including camping, boating, fishing, hunting, sightseeing and wildlife viewing. </p>\n<p>Fort Peck Dam, which impounds Fort Peck Lake is the first dam built in the upper Missouri River Basin. The area surrounding Fort Peck was first charted by Lewis and Clark in 1804, and the pristine natural condition of the river and surrounding area awed the renowned explorers. When President Franklin D. Roosevelt authorized the Fort Peck project in 1933, thousands of people from all over the country migrated to Montana during the midst of the Great Depression in hopes of earning a living. Today, Fort Peck Lake is a sportsman's paradise with excellent fishing, wildlife viewing and other countless outdoor recreation opportunities.  </p>\n<p>For more information, visit the <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Fort-Peck/\" rel=\"nofollow\">Fort Peck Project Website</a>  or call 406-526-3411.</p>\n\n<h2>Recreation</h2>\n<p>The vast size of Fort Peck Lake and its remoteness from major population centers provide a variety of high quality outdoor experiences. Popular recreation activities include camping, boating, fishing, hunting, sight-seeing, picnicking, biking, hiking, photography, watching wildlife and just relaxing.  </p>\n<p>Fort Peck Lake: Fifteen hundred miles of pristine shoreline serve as a haven for those wishing to get away from the stresses of modern life. There are 27 recreation areas located around the reservoir, including several with primitive camping sites on a first come, first serve basis. The areas near and around the dam offer paved roads, electricity, showers and playgrounds while facilities around the rest of the lake are more primitive with gravel roads, picnic tables and vault toilets. Access roads to many of the remote areas may be impassable in inclement weather.  </p>\n\n<h2>Facilities</h2>\n<p>Fishing: Fort Peck Lake enjoys nationwide recognition as a hot spot for walleye fishing. Fort Peck Lake provides excellent boating and fishing opportunities. The lake also offers excellent fishing for sauger, smallmouth bass, lake trout, chinook salmon and northern pike. The introduction of cisco as a forage fish in 1983 proved successful and has increased both the size and number of game fish.   </p>\n<p>Wildlife Viewing/Hunting: The Fort Peck Lake Area and the <a href=\"https://www.fws.gov/refuge/charles-m-russell\" rel=\"nofollow\">Charles M. Russell Wildlife Refuge</a>  provide superb hunting of deer, elk, big horn sheep, and prong horn. The Missouri River Breaks are known for producing large elk and other game animals. Trails: Three miles of paved nature trails wind along the Missouri River and through the surrounding wooded area. This trail area is a popular birding and wildlife viewing area.</p>\n<p>Disc Golf Course: A disc golf course \"The Fortress\" was installed in summer of 2021. Discs are available to check out at the Downstream Campground gate house. </p>\n<p>Interpretive Center & Museum: The Fort Peck Dam Interpretive Center and Museum offers displays of wildlife dioramas, aquariums, dinosaur fossils and dam construction history. Open Friday through Monday 9am to 4pm.</p>\n<h2>Natural Features</h2>\n<p>A panoramic east view of Fort Peck Dam and Lake is a feast to the eyes at Boomtown. Mature cottonwoods dot the landscape providing shade and wildwife habitat. </p>\n\n<h2>Nearby Attractions</h2>\n<p>•\t<a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Fort-Peck/\" rel=\"nofollow\">Fort Peck Lake</a>  is a Montana treasure for its vast size and outdoor recreation opportunities. Six recreation areas within a few miles of the dam provide access for water sports, fishing and hunting.  </p>\n<p>•\tThe Fort Peck Interpretive Center and Museum, is located just downstream of Fort Peck Dam. For more information, call 406-526-3493. </p>\n<p>•\tThe Leo B. Coleman Wildlife Pasture, located just outside the Town of Fort Peck and Downstream Campground is home to Fort Peck's Bison Herd and provides an excellent wildlife viewing auto route. </p>\n<p>•\t The<a href=\"https://www.fortpecktheatre.org/\" rel=\"nofollow\"> Historic Fort Peck Theater</a>  is located in the town of Ft. Peck is a popular historic destination in summer months.  </p>\n<p>•\tThe 1.1 million acre<a href=\"https://www.fws.gov/refuge/charles-m-russell\" rel=\"nofollow\"> Charles M. Russell National Wildlife Refuge </a> surrounds Fort Peck Lake and helps preserve the natural habitat for numerous wildlife species.</p>\n\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10253032",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "managing_agency": "US Army Corps of Engineers",
+        "source_ids": [
+          "ridb:10253032"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -110.071234,
           46.6733374
         ]

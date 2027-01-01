@@ -86,7 +86,7 @@
     return metric?t('{length} m',{length:Number((feet*0.3048).toFixed(3))}):t('{length} ft',{length:window.DataQuality.lengthFeetLabel(feet)});
   }
   window.KampTrailFilters={
-    version:'2.74.3',rigCriteria,rigLengthText,rigFitText,applyMyRig,applyMyRigButton,
+    version:'2.75.0',rigCriteria,rigLengthText,rigFitText,applyMyRig,applyMyRigButton,
     init(map){
       const p=document.createElement('dialog');p.id='kt-filter-panel';p.style.cssText='display:none;position:absolute;left:12px;width:300px;border-radius:10px;box-shadow:0 4px 20px #0003';
       p.setAttribute('aria-label',t("Campsite filters"));
@@ -214,6 +214,6 @@
       p.querySelectorAll('[name="f-hookup"]').forEach(el=>el.onchange=()=>{state.filters.hookups=[...p.querySelectorAll('[name="f-hookup"]:checked')].map(i=>i.value);apply();});
       document.addEventListener('keydown',e=>{if(e.key==='Escape'&&p.open&&(!e.target.closest('dialog[open]')||e.target.closest('dialog[open]')===p)){e.preventDefault();close();}});
       apply();
-    },reset,applyEntry(mode){state.filters=defaults();if(mode==='overnight-parking')state.filters.type='parking';if(mode==='free-camping')state.filters.cost='free';if(mode==='blm')state.filters.catalogueSource='blm';if(['overnight-parking','rest-areas','dump-stations'].includes(mode))state.filters.entryLayer=mode;sync();apply('entry');},applyProfile,setElevationFilters,setForecastFilters,setIncludeUnknownLength(on){state.filters.rigIncludeUnknown=!!on;sync();apply();},getFilters:()=>({...state.filters,amenities:[...state.filters.amenities],hookups:[...state.filters.hookups]})
+    },reset,applyEntry(mode){state.filters=defaults();if(mode==='overnight-parking')state.filters.type='parking';if(mode==='free-camping')state.filters.cost='free';if(mode==='blm')state.filters.catalogueSource='blm';if(mode==='army-corps')state.filters.catalogueSource='corps';if(['overnight-parking','rest-areas','dump-stations'].includes(mode))state.filters.entryLayer=mode;sync();apply('entry');},applyProfile,setElevationFilters,setForecastFilters,setIncludeUnknownLength(on){state.filters.rigIncludeUnknown=!!on;sync();apply();},getFilters:()=>({...state.filters,amenities:[...state.filters.amenities],hookups:[...state.filters.hookups]})
   };
 })();
