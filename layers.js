@@ -87,9 +87,9 @@
       };
       if (style) {
         node.rel = 'stylesheet';
-        node.href = file + '?v=' + encodeURIComponent('2.76.1');
+        node.href = file + '?v=' + encodeURIComponent('2.76.2');
       } else {
-        node.src = file + '?v=' + encodeURIComponent('2.76.1');
+        node.src = file + '?v=' + encodeURIComponent('2.76.2');
       }
       document.head.appendChild(node);
     });
@@ -160,7 +160,9 @@
       const status=document.createElement('p');status.className='kt-services-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');st.serviceStatus=status;
       const retry=document.createElement('button');retry.type='button';retry.textContent=t("Retry service areas");retry.onclick=()=>loadServices(true);
       const attribution=document.createElement('p');attribution.className='kt-fine';attribution.textContent=t("Service locations derived from OpenStreetMap contributors (ODbL).");
-      box.append(fields,actions,restricted,status,attribution,retry);closableLegend(box,'services',t("Service categories"),true);L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);
+      box.append(fields,actions,restricted,status,attribution,retry);
+      window.dispatchEvent(new CustomEvent('kamptrail:dumpcontrol',{detail:box}));
+      closableLegend(box,'services',t("Service categories"),true);L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);
       window.addEventListener('kamptrail:servicescategories',()=>{for(const input of fields.querySelectorAll('input'))input.checked=KampTrailServices.getCategories().includes(input.value);loadServices();});
       return box;
     };return control;
@@ -368,5 +370,5 @@
       st.overnight = null;
     }
   }
-  window.KampTrailLayers = {closableLegend, getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.76.1', init, openSpot, openFacility, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
+  window.KampTrailLayers = {closableLegend, getBase: () => st.base, setBase: name => { const next = st.bases?.[name]; if (!st.map || !next || st.base === name) return st.base === name; for (const layer of Object.values(st.bases)) if (layer !== next && st.map.hasLayer(layer)) st.map.removeLayer(layer); next.addTo(st.map); st.map.fire('baselayerchange', {layer: next, name}); return true; }, pauseOverlays, overnightRestRecords: force => st.overlays['Official rest areas'].loadOvernightRecords(force), version: '2.76.2', init, openSpot, openFacility, loadServices, showRestAreas:()=>{const l=st.overlays['Official rest areas'];if(st.map&&l&&!st.map.hasLayer(l))l.addTo(st.map);}, showServices:()=>{if(st.map&&!st.map.hasLayer(st.services))st.services.addTo(st.map);return loadServices();}, serviceIds:()=>st.services?.getLayers().map(m=>m.ktServiceId)||[], showLand: () => { const l = st.overlays['Public land (BLM, USFS, NPS)']; if (st.map && l && !st.map.hasLayer(l)) l.addTo(st.map); }, isOn: name => !!(st.map && st.overlays[name] && st.map.hasLayer(st.overlays[name])), getBase: () => st.base};
 })();

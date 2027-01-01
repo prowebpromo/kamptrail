@@ -268,3 +268,25 @@ test('a pin the source names only “Water” or “Dump Station” counts as un
   for(const name of ['Spring Lake Campground','River Run RV Park','Porter Sesnon Water Filling Station'])assert.equal(svc.notFillable({name}),false,name);
   assert.match(built.files.get('rv-water-fill/index.html'),/or only a general one such as “Water”/);
 });
+
+test('one pin per exact service identity, distinct pins at the same site keep their own map links',()=>{
+  const items=pins('d',15,8,47,-99);
+  const [x,y,kind,name,meta]=items[0];
+  const repeat=[x,y,kind,name,{o:meta.o,t:meta.t}];
+  const second=[x,y,kind,name,{o:meta.o,t:'way'}];
+  const result=fixtureBuild({items:[...items,repeat,second]});
+  assert.equal(result.rows.find(r=>r.kind==='dump'&&r.code==='ND').count,16);
+  assert.equal((result.files.get('rv-dump-stations/north-dakota.html').match(/\/#spot=/g)||[]).length,16);
+  assert.throws(()=>fixtureBuild({items:[...items,[x,y,kind,name,{...meta,a:'private'}]]}),/Conflicting service records/);
+});
+test('Saranac Lake pins share a row without merging IDs, nearby chains and opposite directions stay separate',()=>{
+  const pins=[[44.3040263,-74.3801464],[44.3040079,-74.3800529],[44.304003,-74.3799201]]
+    .map(([lat,lng],i)=>({id:'osm:node:'+(12095809617+i),lat,lng}));
+  assert.deepEqual(svc.tableRows(pins),[pins]);
+  assert.equal(svc.countPlaces(pins),1);
+  const chain=[0,1,2].map(i=>({id:'test'+i,lat:46+i*0.0007,lng:-100}));
+  assert.equal(svc.countPlaces(chain),2);
+  assert.equal(svc.countPlaces([...chain].reverse()),2);
+  assert.equal(svc.tableRows(chain).length,2);
+  assert.equal(svc.countPlaces([{...chain[0],name:'Eastbound'},{...chain[1],name:'Westbound'}]),2);
+});
