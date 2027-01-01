@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const t = (key, params) => (typeof window !== 'undefined' ? window.KampTrailI18n : globalThis.KampTrailI18n)?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
-  const VERSION = '2.75.0';
+  const VERSION = '2.76.0';
   const categories = Object.freeze({
     dump: {label: t("Dump station"), letter: 'D', color: '#6b3fa0'},
     water: {label: t("Water fill"), letter: 'W', color: '#1f6fb2'},
@@ -92,6 +92,22 @@
     if(data.beside!==undefined){
       check(object(data.beside),'review neighbor');
       for(const [id,b] of Object.entries(data.beside))check(/^osm:(?:node|way|relation):[1-9]\d{0,19}$/.test(id) && !Object.hasOwn(data.records,id) && object(b) && Object.keys(b).sort().join()==='id,meters' && Object.hasOwn(data.records,b.id) && data.records[b.id].status==='closed' && integer(b.meters) && b.meters<=BESIDE_METERS,'review neighbor');
+    }
+    return data;
+  }
+  // Short national lists built with each release: dump stations reported free and RV water fills reported drinkable.
+  const FINDER_LIMIT = 512 * 1024, FINDER_FILE = 'finders.json';
+  const FINDER_KEYS=new Set('kind id coordinates state access basis checked name near beside fee charge hours closed source_url pins'.split(' '));
+  function validateFinders(data) {
+    check(object(data) && data.version===1 && /^[a-f0-9]{24}$/.test(data.snapshot_id) && date(data.reviews_at) && Array.isArray(data.items) && data.items.length<=5000,'finder file');
+    const ids=new Set();
+    for(const r of data.items){
+      check(object(r) && Object.keys(r).every(k=>FINDER_KEYS.has(k)) && ['dump','water'].includes(r.kind) && /^osm:(?:node|way|relation):[1-9]\d{0,19}$/.test(r.id) && !ids.has(r.kind+r.id) && coord(r.coordinates) && STATES.has(r.state),'finder identity');
+      ids.add(r.kind+r.id);
+      check(['public','not_stated'].includes(r.access) && (r.basis==='osm' || r.basis==='review'&&r.kind==='dump') && day(r.checked) && (r.closed===undefined || r.closed==='seasonal') && (r.fee===undefined || ['yes','no'].includes(r.fee)) && (r.pins===undefined || integer(r.pins) && r.pins>1),'finder evidence');
+      check(['name','charge','hours'].every(k=>r[k]===undefined || typeof r[k]==='string' && r[k].length>0 && bytes(r[k])<=480) && (r.source_url===undefined || /^https:\/\/[^\s"'<>]+$/.test(r.source_url)),'finder text');
+      check(r.beside===undefined || object(r.beside) && typeof r.beside.name==='string' && bytes(r.beside.name)<=240 && integer(r.beside.feet),'finder landmark');
+      check(r.near===undefined || object(r.near) && typeof r.near.name==='string' && bytes(r.near.name)<=120 && STATES.has(r.near.state) && integer(r.near.miles),'finder place');
     }
     return data;
   }
@@ -222,6 +238,9 @@
     async function loadReviews(force=false){if(reviews&&!force&&Date.now()-reviews.at<300000)return reviews;if(reviewTask)return reviewTask;const url=new URL(REVIEW_FILE,base).href;
       const task=(async()=>{let result={data:null,at:Date.now()};try{const text=await fetchText(url,REVIEW_LIMIT),data=validateReviews(JSON.parse(text));await save(url,text,await digest(text),false);result.data=data;}catch{try{const saved=await cached(url);if(saved&&bytes(saved.text)<=REVIEW_LIMIT&&hash(saved.hash)&&await digest(saved.text)===saved.hash)result.data=validateReviews(JSON.parse(saved.text));}catch{}}reviews=result.data?result:null;return result;})();
       reviewTask=task;try{return await task;}finally{if(reviewTask===task)reviewTask=null;}}
+    async function loadFinders(){const url=new URL(FINDER_FILE,base).href;
+      try{const text=await fetchText(url,FINDER_LIMIT),data=validateFinders(JSON.parse(text));await save(url,text,await digest(text),false);return {data,offline:false};}
+      catch(error){const saved=await cached(url);if(!saved||bytes(saved.text)>FINDER_LIMIT||!hash(saved.hash)||await digest(saved.text)!==saved.hash)throw error;return {data:validateFinders(JSON.parse(saved.text)),offline:true};}}
     async function shard(s,m,offline,signal){ensure(signal);const url=new URL(s.url,base).href,key=`${m.snapshot_id}:${s.id}:${s.sha256}`;if(memory.has(key)){const v=memory.get(key);check(v.size===s.bytes,'cached shard size');validateShard(v.data,s,m);remember(key,v.data,v.size,v.text);await save(url,v.text,s.sha256,true);return v.data;}
       const read=async text=>{if(bytes(text)!==s.bytes||await digest(text)!==s.sha256)throw new Error('Service shard integrity mismatch');return validateShard(JSON.parse(text),s,m);};
       const saved=await cached(url);if(saved){try{const data=await read(saved.text);ensure(signal);remember(key,data,s.bytes,saved.text);await save(url,saved.text,s.sha256,true);return data;}catch(error){if(error.name==='AbortError')throw error;}}
@@ -234,9 +253,9 @@
     }
     function loadBounds(bounds,options={}){const b=normalizeBounds(bounds);return load(s=>intersects(b,s),p=>inside(p,b),options);}
     function loadRoute(points,miles,options={}){check(Array.isArray(points)&&points.length>0&&points.length<=150000&&points.every(coord)&&Number.isFinite(miles)&&miles>=0&&miles<=100,'route');const index=routeIndex(points,miles);return load(s=>index.select(s),p=>index.accept(p),{maxShards:128,maxBytes:12*1024*1024,...options});}
-    return {version:VERSION,categories,categoryDefinitions:categories,getCategories,setCategories,matches,feature,describe,describeSource,dumpClosed,dumpRank,reviewStatus,reviewElement,distance,distanceToRoute,radiusBounds,loadBounds,loadRoute,retry:()=>{current=null;reviews=null;},getStatus:()=>lastStatus,clearMemory:()=>{memory.clear();memoryBytes=0;current=null;reviews=null;},_cacheSettled:()=>cacheWrites};
+    return {version:VERSION,categories,categoryDefinitions:categories,getCategories,setCategories,matches,feature,describe,describeSource,dumpClosed,dumpRank,reviewStatus,reviewElement,distance,distanceToRoute,radiusBounds,loadBounds,loadRoute,loadFinders,retry:()=>{current=null;reviews=null;},getStatus:()=>lastStatus,clearMemory:()=>{memory.clear();memoryBytes=0;current=null;reviews=null;},_cacheSettled:()=>cacheWrites};
   }
-  const exported={STOCK_TANK,WETLANDS,version:VERSION,categories,createClient,validateManifest,validateItem,validateShard,validateReviews,REVIEW_LIMIT,BESIDE_METERS,attachReview,dumpClosed,dumpRank,besideText,reviewStatus,reviewDetail,reviewElement,matches,feature,describe,describeSource,distance,distanceToRoute,radiusBounds,normalizeBounds,intersects};
+  const exported={STOCK_TANK,WETLANDS,version:VERSION,categories,createClient,validateManifest,validateItem,validateShard,validateReviews,validateFinders,REVIEW_LIMIT,FINDER_LIMIT,BESIDE_METERS,attachReview,dumpClosed,dumpRank,besideText,reviewStatus,reviewDetail,reviewElement,matches,feature,describe,describeSource,distance,distanceToRoute,radiusBounds,normalizeBounds,intersects};
   if(typeof module==='object'&&module.exports)module.exports=exported;
   if(root?.document)root.KampTrailServices=createClient(root);
 })(typeof window==='object'?window:globalThis);

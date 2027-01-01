@@ -31,5 +31,6 @@
   "clearances.js",
   "overnight-guides.js",
   "overnight-parking.js",
+  "finders.js",
   "app.js"
 ]

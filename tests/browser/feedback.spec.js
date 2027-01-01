@@ -8,7 +8,8 @@ for (const viewport of [{width:1440,height:1000},{width:390,height:844}]) {
       await context.route(/^https:\/\//, route => route.abort());
       await page.goto('/tools.html', {waitUntil:'domcontentloaded'});
       await expect(page.getByRole('heading', {name:'Free RV planning tools',exact:true})).toBeVisible();
-      await expect(page.locator('.resource-card')).toHaveCount(10);
+      await expect(page.locator('.resource-card')).toHaveCount(13);
+      for (const href of ['./?mode=free-dump-stations','./?mode=rv-water','https://boondockorbust.com/truck-stop-shower-finder/']) await expect(page.locator('.resource-card a[href="'+href+'"]')).toBeVisible();
       await expect(page.locator('main')).toContainText('Formula and worked examples');
       await expect(page.locator('main')).toContainText('Web app with sign-in');
       const navigation = page.getByRole('navigation', {name:'KampTrail pages'});
