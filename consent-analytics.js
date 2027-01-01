@@ -5,7 +5,7 @@
 })(typeof globalThis==='object'?globalThis:this,function(){
   'use strict';
   const APP='https://kamptrail.com',BOB='https://boondockorbust.com';
-  const MODES=new Set(['map','overnight-parking','rest-areas','dump-stations','free-camping','blm','army-corps']);
+  const MODES=new Set(['map','overnight-parking','rest-areas','dump-stations','free-dump-stations','rv-water','free-camping','blm','army-corps']);
   const KINDS=new Set(['campsite','service_or_rest_area','other_stop']);
   const SOURCES=new Set(['boondockorbust','pwa','other']);
   const APP_EVENTS=new Set(['kt_measurement_started','kt_landing','kt_open_in_kamptrail','kt_search_performed','kt_marker_viewed','kt_booking_open','kt_stop_saved','kt_return_session','kt_install_opened','kt_pwa_installed','kt_tester_opened','kt_feedback_submitted']);
@@ -175,5 +175,5 @@
       gtag('event',event,{...safe,send_to:measurementId});
     };
   }
-  return Object.freeze({version:'2.75.0',createAdapter,createGa4Transport,pageContext,pageViewContext,safeReferrer});
+  return Object.freeze({version:'2.76.0',createAdapter,createGa4Transport,pageContext,pageViewContext,safeReferrer});
 });

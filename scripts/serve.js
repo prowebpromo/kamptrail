@@ -3,6 +3,7 @@ const http=require('node:http'),fs=require('node:fs/promises'),path=require('nod
 const root=path.resolve(process.env.KAMPTRAIL_SERVE_DIR||path.resolve(__dirname,'..'));
 const types={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.geojson':'application/geo+json','.png':'image/png','.svg':'image/svg+xml','.md':'text/plain; charset=utf-8','.txt':'text/plain; charset=utf-8','.xml':'application/xml','.webp':'image/webp','.ico':'image/x-icon'};
 const {createReadStream}=require('node:fs');
+let finderLists;
 const port=Number(process.env.PORT || 8765);
 http.createServer(async(req,res)=>{
   try {
@@ -14,6 +15,11 @@ http.createServer(async(req,res)=>{
     if(pathname==='/vendor/fcc-pmtiles/reader.js' && root===path.resolve(__dirname,'..')){
       res.writeHead(200,{'Content-Type':'application/javascript'});
       return res.end(await require('./build-fcc-reader.js')());
+    }
+    // Built with each release, so a source checkout makes it on request.
+    if(pathname==='/data/services/finders.json' && root===path.resolve(__dirname,'..')){
+      res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-cache'});
+      return res.end(JSON.stringify(finderLists ||= require('./build-finders.js').load()));
     }
     if(path.extname(file)==='.pmtiles'){
       const stat=await fs.stat(file);

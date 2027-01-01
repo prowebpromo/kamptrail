@@ -306,7 +306,8 @@ ${table(kind, told, `${kind.heading} in ${row.name}${bare.length ? ', points wit
   return fixNav(head({title, description, canonical: url, version, jsonld}) + `<p class="resource-eyebrow">KampTrail public beta</p>
 <h1>${esc(kind.heading)}</h1>
 <p class="kt-summary"><strong>KampTrail’s data lists ${fmt(total)} map pins for ${kind.plural}, at about ${fmt(places)} separate places in ${esc(listed)}, from OpenStreetMap, compiled ${esc(dateText)}.</strong> Confirm hours, fees and RV access with the operator.</p>
-${caution(kind)}<p class="kt-asof">Data as of ${esc(dateText)}. Each list is sorted by nearest city of 5,000 or more people.</p>
+${caution(kind)}<p>Filling an RV tank? <a href="/?mode=rv-water">See only the tank-fill points reported as drinkable on the map</a>, in every state. Nobody tested the water.</p>
+<p class="kt-asof">Data as of ${esc(dateText)}. Each list is sorted by nearest city of 5,000 or more people.</p>
 <nav aria-label="On this page" class="resource-jump">${rows.map(r => `<a href="#${r.slug}">${esc(r.name)} (${fmt(r.count)})</a>`).join('')}<a href="#before-you-go">Before you go</a><a href="#method">Method</a></nav>
 ${body}
 ${arizona === null ? '' : `<h2 id="arizona">Why there is no Arizona list</h2>
@@ -340,7 +341,7 @@ function hubPage(kind, other, rows, otherHubExists, dates, version) {
   let html = head({title, description, canonical: url, version, jsonld}) + `<p class="resource-eyebrow">KampTrail public beta</p>
 <h1>${esc(kind.hubName)}</h1>
 <p class="kt-summary"><strong>KampTrail’s data lists ${fmt(total)} map pins for ${kind.plural}, at about ${fmt(places)} separate places across ${rows.length} states, from OpenStreetMap, compiled ${esc(dateText)}.</strong> Confirm hours, fees and RV access with the operator.</p>
-${caution(kind)}<p class="kt-asof">Data as of ${esc(dateText)}.</p>
+${caution(kind)}${kind === KINDS.dump ? '<p>Looking for one that costs nothing? <a href="/?mode=free-dump-stations">See the dump stations reported free on the map</a>. A station with an unknown fee is never shown as free.</p>\n' : ''}<p class="kt-asof">Data as of ${esc(dateText)}.</p>
 <div class="kt-table-wrap"><table class="kt-listings"><caption>${esc(kind.heading)} by state</caption>
 <thead><tr><th scope="col">State</th><th scope="col">Separate places, about</th><th scope="col">Map pins</th></tr></thead>
 <tbody>

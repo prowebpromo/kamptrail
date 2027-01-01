@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.75.0', messages:{
+  global.KampTrailI18nFr = {version:'2.76.0', messages:{
   "Other record saved": "Autre fiche enregistrée",
   "Two records describe this campground. Check the other record for its own fees and reviews.": "Deux fiches décrivent ce camping. Consultez l’autre pour ses tarifs et avis.",
   "This area and the campground share a pin. The pin does not identify a dispersed campsite.": "Ce secteur et le camping partagent un repère. Il ne désigne pas un emplacement de camping dispersé.",
@@ -2770,6 +2770,37 @@
   "Check drive time for 1 campground": "Voir le temps de trajet pour 1 camping",
   "Check drive times for {count} campgrounds": "Voir les temps de trajet pour {count} campings",
   "Calculating car routes…": "Calcul des itinéraires en voiture…",
-  "Drive times for many campgrounds at once are unavailable right now. Check up to five, one at a time.": "Les temps de trajet pour plusieurs campings à la fois sont indisponibles pour le moment. Vérifiez-en jusqu’à cinq, un à la fois."
+  "Drive times for many campgrounds at once are unavailable right now. Check up to five, one at a time.": "Les temps de trajet pour plusieurs campings à la fois sont indisponibles pour le moment. Vérifiez-en jusqu’à cinq, un à la fois.",
+  "Unnamed water fill point": "Point de remplissage d’eau sans nom",
+  "Unnamed dump station": "Station de vidange sans nom",
+  "{kind}, about {feet} ft from {name}": "{kind}, à environ {feet} pi de {name}",
+  "In or next to {city}": "À {city} ou juste à côté",
+  "{miles} mi from {city}": "À {miles} mi de {city}",
+  "Free, per a source read {date}": "Gratuit, selon une source lue le {date}",
+  "Reported free on OpenStreetMap. Not confirmed with the operator": "Signalé gratuit sur OpenStreetMap. Non confirmé auprès de l’exploitant",
+  "Price reported: {0}": "Prix signalé : {0}",
+  "Fee charged, amount not stated": "Payant, montant non indiqué",
+  "Fee not stated": "Tarif non indiqué",
+  "Tagged as drinking water. Not tested": "Indiquée comme eau potable. Non testée",
+  "Open to the public, per the record": "Ouvert au public, selon la fiche",
+  "Public access not stated": "Accès public non indiqué",
+  "{count} map pins here": "{count} repères ici",
+  "Map data read {date}": "Données de la carte lues le {date}",
+  "{total} places on this list nationwide. The {count} closest to your location:": "{total} lieux sur cette liste dans tout le pays. Les {count} plus proches de votre position :",
+  "{total} places on this list nationwide. The {count} closest to the center of the map:": "{total} lieux sur cette liste dans tout le pays. Les {count} plus proches du centre de la carte :",
+  "Showing the copy saved on this device.": "Affichage de la copie enregistrée sur cet appareil.",
+  "{miles} mi away": "À {miles} mi",
+  "Loading the list…": "Chargement de la liste…",
+  "This list could not load. Reconnect and retry.": "Cette liste n’a pas pu être chargée. Reconnectez-vous et réessayez.",
+  "Use my location": "Utiliser ma position",
+  "Only fees confirmed on a published source": "Seulement les tarifs confirmés par une source publiée",
+  "Show more": "Afficher plus",
+  "Distances are straight lines, not drives. RV size limits are not verified. Many places are missing, so an empty area does not mean there is none.": "Les distances sont à vol d’oiseau, pas par la route. Les limites de taille pour VR ne sont pas vérifiées. Beaucoup de lieux manquent : une zone vide ne veut pas dire qu’il n’y en a aucun.",
+  "Use the map center": "Utiliser le centre de la carte",
+  "The list above the map shows the closest places first.": "La liste au-dessus de la carte affiche d’abord les lieux les plus proches.",
+  "Reported free dump stations": "Stations de vidange signalées gratuites",
+  "Only dump stations whose own record says free are shown. A station with an unknown fee is never shown as free. Call ahead. Fees change.": "Seules les stations dont la fiche indique la gratuité sont affichées. Une station au tarif inconnu n’est jamais affichée comme gratuite. Appelez avant. Les tarifs changent.",
+  "RV water fill, reported drinkable": "Eau pour VR, signalée potable",
+  "Only tank-fill points tagged as drinking water are shown. Bottle refills, boat docks and dump-station rinse taps are left out. Nobody tested the water. Ask the operator before you drink it.": "Seuls les points de remplissage de réservoir indiqués comme eau potable sont affichés. Les recharges de bouteilles, les quais et les robinets de rinçage des stations de vidange sont exclus. Personne n’a testé l’eau. Demandez à l’exploitant avant de la boire."
 }};
 })(typeof window !== 'undefined' ? window : globalThis);
