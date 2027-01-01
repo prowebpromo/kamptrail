@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "policy": "BLM facilities whose own page was read by hand and states that fees apply while the BLM feed states none. Such a place is shown as unknown with a conflict flag, never as free. A record can only remove a free label. It cannot add one. Remove a record once the page and the feed agree.",
+  "records": [
+    {
+      "facility_id": "274721",
+      "name": "Yellowbottom Recreation Site",
+      "source_url": "https://www.blm.gov/visit/yellowbottom-recreation-site",
+      "retrieved_at": "2027-01-01",
+      "text": "Standard fees apply and are non-refundable.",
+      "note": "The page's Fees section says \"No Fees\". Its Charges & Cancellations section says standard fees apply, and it shows a photo of a fee station."
+    }
+  ]
+}

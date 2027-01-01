@@ -385,6 +385,95 @@
       "reviewed_fee_scope": "Dedicated campground page applies this statement to the site; no separate contradictory camping price observed. Only ordinary camping considered; ancillary/group conditions retained.",
       "fee_text_sha256": "05bdfd52a48c99bdb63b3518bb657c9bd2c939c3abab25d8763a4ea3fcee8341",
       "review_after": "2027-01-23"
+    },
+    {
+      "recareaid": 76034,
+      "name": "Mosquito Flat Reservoir Campground",
+      "source": "US Forest Service",
+      "source_field": "official_page.Fee Site and Info",
+      "source_url": "https://www.fs.usda.gov/r04/salmon-challis/recreation/mosquito-flat-reservoir-campground",
+      "retrieved_at": "2027-01-01",
+      "source_updated_at": "2026-07-01",
+      "source_updated_at_basis": "Official page footer: Last updated July 1, 2026; this is a webpage update date, not a fee effective date.",
+      "text": "$10 per night"
+    },
+    {
+      "recareaid": 76036,
+      "name": "Morse Creek Campground",
+      "source": "US Forest Service",
+      "source_field": "official_page.Fee Site and Info",
+      "source_url": "https://www.fs.usda.gov/r04/salmon-challis/recreation/morse-creek-campground",
+      "retrieved_at": "2027-01-01",
+      "source_updated_at": "2026-07-01",
+      "source_updated_at_basis": "Official page footer: Last updated July 1, 2026; this is a webpage update date, not a fee effective date.",
+      "text": "12/09/26 fees updated to $5/overnight\n$5 per night"
+    },
+    {
+      "recareaid": 76038,
+      "name": "Big Creek Campground",
+      "source": "US Forest Service",
+      "source_field": "official_page.Fee Site and Info",
+      "source_url": "https://www.fs.usda.gov/r04/salmon-challis/recreation/big-creek-campground",
+      "retrieved_at": "2027-01-01",
+      "source_updated_at": "2026-07-01",
+      "source_updated_at_basis": "Official page footer: Last updated July 1, 2026; this is a webpage update date, not a fee effective date.",
+      "text": "$5 per night"
+    },
+    {
+      "recareaid": 76030,
+      "name": "Big Bayhorse Campground",
+      "source": "US Forest Service",
+      "source_field": "official_page.Fee Site and Info",
+      "source_url": "https://www.fs.usda.gov/r04/salmon-challis/recreation/big-bayhorse-campground",
+      "retrieved_at": "2027-01-01",
+      "source_updated_at": "2026-07-01",
+      "source_updated_at_basis": "Official page footer: Last updated July 1, 2026; this is a webpage update date, not a fee effective date.",
+      "text": "$5 per night",
+      "context": [
+        {
+          "source_field": "official_page.Fee Site and Info",
+          "text": "No fees are required for this site"
+        }
+      ]
+    },
+    {
+      "recareaid": 12306,
+      "name": "Golden Lake Campground",
+      "source": "US Forest Service",
+      "source_field": "official_page.Fee Site and Info",
+      "source_url": "https://www.fs.usda.gov/r09/ottawa/recreation/golden-lake-campground",
+      "retrieved_at": "2027-01-01",
+      "source_updated_at": "2026-05-05",
+      "source_updated_at_basis": "Official page footer: Last updated May 5, 2026; this is a webpage update date, not a fee effective date.",
+      "text": "Overnight Use: Single Site: $16 per night"
+    },
+    {
+      "recareaid": 12320,
+      "name": "Sparrow Rapids Campground",
+      "source": "US Forest Service",
+      "source_field": "official_page.Fee Site and Info",
+      "source_url": "https://www.fs.usda.gov/r09/ottawa/recreation/sparrow-rapids-campground",
+      "retrieved_at": "2027-01-01",
+      "source_updated_at": "2026-05-05",
+      "source_updated_at_basis": "Official page footer: Last updated May 5, 2026; this is a webpage update date, not a fee effective date.",
+      "text": "Overnight Use: Single Site: $16 per night"
+    },
+    {
+      "recareaid": 67171,
+      "name": "Hazlett Hollow Campground",
+      "source": "US Forest Service",
+      "source_field": "official_page.Fee Site and Info",
+      "source_url": "https://www.fs.usda.gov/r03/prescott/recreation/hazlett-hollow-campground",
+      "retrieved_at": "2027-01-01",
+      "source_updated_at": "2025-04-29",
+      "source_updated_at_basis": "Official page footer: Last updated April 29, 2025; this is a webpage update date, not a fee effective date.",
+      "text": "Overnight Use: Single Site: $10 per night",
+      "context": [
+        {
+          "source_field": "official_page.Fee Site and Info",
+          "text": "No fee. Please pack out your garbage. Thank you!\nFree. Please recreate responsibly."
+        }
+      ]
     }
   ]
 }

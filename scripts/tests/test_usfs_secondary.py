@@ -150,6 +150,19 @@ class SecondaryTests(unittest.TestCase):
         self.assertIsNone(statements['feedescription']['source_updated_at'])
         self.assertEqual(self.feature(row(76182, 'Pass Creek Narrows Camping Area'))['properties']['fee_status'], 'free')
 
+    def test_camps_whose_own_page_states_a_price_are_never_free(self):
+        cases = [(76034, 'Mosquito Flat Reservoir Campground', 'no fee at this location'), (76036, 'Morse Creek Campground', 'no fee'),
+                 (76038, 'Big Creek Campground', 'no fee'), (76030, 'Big Bayhorse Campground', 'no fee at this time'),
+                 (12306, 'Golden Lake Campground', 'Free'), (12320, 'Sparrow Rapids Campground', 'No Fee for Camping - Limited Services are Provided'),
+                 (67171, 'Hazlett Hollow Campground', 'No fee. Please pack out your garbage. Thank you!')]
+        for key, name, feed in cases:
+            with self.subTest(name=name):
+                feature = usfs.to_feature(row(key, name, feedescription=feed), '2027-01-02')
+                p = feature['properties']
+                self.assertEqual((p['fee_status'], p['cost'], p['fee_conflict']), ('unknown', None, True))
+                self.assertIn('official_page.Fee Site and Info', {e['source_field'] for e in p['fee_evidence_records']})
+                self.assertEqual(usfs.to_feature(row(key, name, feedescription='$5 per night'), '2026-12-30')['properties']['fee_status'], 'paid')
+
     def test_temporarily_uncollected_fees_are_not_unqualified_free(self):
         p = self.feature(row(82782, 'Jerry Johnson Campground', feedescription='No fee currently charged.', openstatus='closed'))['properties']
         self.assertEqual((p['fee_status'], p['cost'], p['open_status']), ('conditional', None, 'closed'))
