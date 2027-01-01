@@ -23,6 +23,7 @@ jobs:
       contents: read
     outputs:
       artifact_id: ${{ steps.forecast_package.outputs.artifact-id }}
+      due: ${{ steps.need.outputs.due }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -121,3 +122,21 @@ jobs:
           except Exception:
               print('Forecast cache warm-up deferred; publication remains available.')
           PY
+
+  # Runs after a failure too, so one failed publication does not end the chain.
+  # A scheduled slot that found nothing to do must not restart the wait.
+  next:
+    needs: [produce, publish]
+    if: always() && needs.produce.outputs.due != 'false' && github.repository == 'prowebpromo/kamptrail' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start the wait for the next publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A disabled workflow refuses this. That is how the chain is stopped, so it is not a failure.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/start-next-forecast.yml/dispatches" -f ref=main ||
+            echo "::warning::The wait for the next publication did not start. Only the schedule will start the next run."

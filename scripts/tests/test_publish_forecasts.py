@@ -412,6 +412,21 @@ class PublicationTests(unittest.TestCase):
                 self.assertEqual(api.bodies['current-b.json'], self.old[1])
                 self.assertEqual(api.log.count(('UPLOAD', 'current-a.json')), 1)
 
+    def test_rate_limited_upload_is_confirmed_when_its_filename_updates_late(self):
+        original = self.api.asset_bytes
+
+        def asset_bytes(asset, limit, *, draft=False):
+            if asset.get('name') == 'current-a.json' and self.api.bodies[asset['name']] == self.new[1]:
+                raise p.PublishError('rate_limited')
+            return original(asset, limit, draft=draft)
+        self.api.asset_bytes = asset_bytes
+        self.delayed_pointer(count=5)
+        result = self.publish()
+        self.assertEqual((result['status'], result['pointer_url_status']), ('published', 'current'))
+        self.assertEqual(result['pointer_verification'], 'public_filename_and_asset_digest')
+        self.assertEqual(self.api.delays, [2, 4, 8, 30, 60])
+        self.assertEqual(self.api.log.count(('UPLOAD', 'current-a.json')), 1)
+
     def test_final_asset_identity_change_fails_after_public_byte_verification(self):
         original = self.api.assets
         def assets(release_id):
@@ -584,6 +599,43 @@ class PublicationTests(unittest.TestCase):
         self.assertTrue(all(self.api.bodies[name] == self.old[1] for name in p.POINTERS))
         deletions = [item[1] for item in self.api.log if item[0] == 'DELETE']
         self.assertTrue(deletions[-1].endswith('-manifest.json'))
+
+    def test_github_outage_during_cleanup_keeps_the_publication_and_the_next_run_finishes(self):
+        for reason in p.CLEANUP_LATER:
+            with self.subTest(reason=reason):
+                api = FakeGitHub()
+                api.seed(fixture(NOW-21600, 'd' * 24), pointers=())
+                api.seed(fixture(NOW-3600, 'b' * 24))
+                delete, calls = api.delete, []
+
+                def flaky(asset_id):
+                    name = next(name for name, entry in api.entries.items() if entry['id'] == asset_id)
+                    if name in p.POINTERS:
+                        return delete(asset_id)
+                    calls.append(name)
+                    if len(calls) % 4 == 0:
+                        raise p.PublishError(reason)
+                    delete(asset_id)
+                api.delete = flaky
+                m, raw, files = fixture()
+                result = p.publish(api, m, raw, files, NOW, COMMIT)
+                self.assertEqual((result['status'], result['deleted_assets']), ('published', 6))
+                self.assertEqual(api.bodies[result['pointer']], raw)
+                # One failed attempt per sweep, before and after the pointer change.
+                self.assertEqual(len(calls), 8)
+                self.assertIn('forecast-v1-' + 'd' * 24 + '-manifest.json', api.entries)
+                api.delete = delete
+                self.assertEqual(p.publish(api, m, raw, files, NOW, COMMIT)['deleted_assets'], 45)
+                self.assertNotIn('d' * 24, p.generation_groups(api.entries))
+
+    def test_other_cleanup_errors_still_stop_the_run(self):
+        self.api.seed(fixture(NOW-21600, 'd' * 24), pointers=())
+
+        def refuse(asset_id):
+            raise p.PublishError('github_api_failed')
+        self.api.delete = refuse
+        with self.assertRaisesRegex(p.PublishError, 'github_api_failed'):
+            self.publish()
 
     def test_bootstrap_completes_draft_before_publication(self):
         self.api = FakeGitHub()

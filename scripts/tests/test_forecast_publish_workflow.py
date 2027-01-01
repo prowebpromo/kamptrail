@@ -1,6 +1,9 @@
 """Ensure the forecast channel cannot publish untrusted or unvalidated artifacts."""
 from pathlib import Path
+import os
 import re
+import subprocess
+import tempfile
 import unittest
 import yaml
 
@@ -24,7 +27,7 @@ class ForecastWorkflowTests(unittest.TestCase):
 
     def test_write_authority_is_isolated_after_readonly_validation(self):
         jobs = self.workflow['jobs']
-        self.assertEqual(set(jobs), {'produce', 'publish'})
+        self.assertEqual(set(jobs), {'produce', 'publish', 'next'})
         self.assertEqual(jobs['produce']['permissions'], {'contents': 'read'})
         self.assertEqual(jobs['publish']['permissions'], {'contents': 'write'})
         self.assertEqual(jobs['publish']['needs'], 'produce')
@@ -51,6 +54,59 @@ class ForecastWorkflowTests(unittest.TestCase):
         for step in steps[gate + 1:]:
             self.assertEqual(step['if'], "steps.need.outputs.due == 'true'")
         self.assertTrue(jobs['publish']['if'].startswith("needs.produce.outputs.artifact_id != '' && "))
+
+    def run_step(self, step, *, waited=3600, dispatch='exit 0'):
+        # Runs the real step text against a stand-in for the GitHub command line.
+        with tempfile.TemporaryDirectory() as folder:
+            log = Path(folder) / 'log'
+            for name, body in {
+                'gh': f'echo "$*" >> {log}\ncase "$*" in *dispatches*) {dispatch};; *) date -u -d "-{waited} seconds" +%Y-%m-%dT%H:%M:%SZ;; esac',
+                'sleep': f'echo "sleep $*" >> {log}',
+            }.items():
+                (Path(folder) / name).write_text('#!/bin/bash\n' + body + '\n')
+                (Path(folder) / name).chmod(0o755)
+            env = {**os.environ, 'PATH': folder + ':' + os.environ['PATH'], 'GITHUB_REPOSITORY': 'prowebpromo/kamptrail', 'GITHUB_RUN_ID': '7'}
+            result = subprocess.run(['bash', '-e', '-c', step['run']], env=env, capture_output=True, text=True)
+            calls = [line for line in log.read_text().splitlines() if 'dispatches' in line]
+            return result.returncode, result.stdout, calls
+
+    def test_each_publication_starts_one_delayed_successor(self):
+        after = self.workflow['jobs']['next']
+        self.assertEqual(after['needs'], ['produce', 'publish'])
+        self.assertTrue(after['if'].startswith("always() && needs.produce.outputs.due != 'false' && "))
+        self.assertEqual(after['permissions'], {'actions': 'write'})
+        self.assertEqual(self.workflow['jobs']['produce']['outputs']['due'], '${{ steps.need.outputs.due }}')
+        text = (ROOT / '.github/workflows/start-next-forecast.yml').read_text()
+        waiter = yaml.load(text, Loader=yaml.BaseLoader)
+        self.assertEqual(set(waiter['on']), {'workflow_dispatch'})
+        self.assertEqual(waiter['permissions'], {})
+        # A shared group would hold back publications during the wait.
+        self.assertNotEqual(waiter['concurrency']['group'], self.workflow['concurrency']['group'])
+        self.assertEqual(waiter['concurrency']['cancel-in-progress'], 'true')
+        self.assertEqual(set(waiter['jobs']), {'start'})
+        start = waiter['jobs']['start']
+        self.assertEqual(start['environment'], 'forecast-refresh')
+        self.assertEqual(start['permissions'], {'actions': 'write'})
+        self.assertIn("github.ref == 'refs/heads/main'", start['if'])
+        self.assertNotIn('secrets.', text)
+
+        (wait_step,), (start_step,) = after['steps'], start['steps']
+        code, _, calls = self.run_step(wait_step)
+        self.assertEqual((code, len(calls)), (0, 1))
+        self.assertIn('start-next-forecast.yml/dispatches -f ref=main', calls[0])
+        code, out, calls = self.run_step(wait_step, dispatch='exit 1')
+        self.assertEqual((code, len(calls)), (0, 1))
+        self.assertIn('::warning::', out)
+
+        code, _, calls = self.run_step(start_step)
+        self.assertEqual((code, len(calls)), (0, 1))
+        self.assertIn('publish-forecasts.yml/dispatches -f ref=main', calls[0])
+        # A missing wait timer must end the chain, not make it run nonstop.
+        code, out, calls = self.run_step(start_step, waited=20)
+        self.assertEqual((code, calls), (1, []))
+        self.assertIn('60-minute wait timer', out)
+        code, _, calls = self.run_step(start_step, dispatch='exit 1')
+        self.assertEqual((code, len(calls)), (1, 3))
 
     def test_actions_are_pinned_and_artifacts_are_same_run_only(self):
         jobs = self.workflow['jobs']

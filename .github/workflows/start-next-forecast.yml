@@ -1,0 +1,43 @@
+name: Start next forecast
+
+# A forecast lasts two to three hours, and GitHub's schedule often leaves longer gaps.
+# Publish forecast data starts this workflow. It waits about an hour, then starts the next publication.
+# To stop the chain, disable this workflow on the Actions page. The schedule stays on.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+# A newer publication restarts the wait, so there is never more than one chain.
+concurrency:
+  group: kamptrail-next-forecast
+  cancel-in-progress: true
+
+jobs:
+  start:
+    if: github.repository == 'prowebpromo/kamptrail' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # The 60-minute wait timer is set on this environment in the repository settings.
+    environment: forecast-refresh
+    permissions:
+      actions: write
+    steps:
+      - name: Start the next publication after the wait
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Without the timer this chain would run nonstop, so stop it here.
+          started=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .run_started_at)
+          waited=$(( $(date -u +%s) - $(date -u -d "$started" +%s) ))
+          if [ "$waited" -lt 2700 ]; then
+            echo "::error::Waited $waited seconds. Set a 60-minute wait timer on the forecast-refresh environment. The next publication was not started."
+            exit 1
+          fi
+          for delay in 15 45 0; do
+            if gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/publish-forecasts.yml/dispatches" -f ref=main; then exit 0; fi
+            sleep "$delay"
+          done
+          echo "::error::GitHub did not accept the next publication. The schedule can still start one."
+          exit 1
