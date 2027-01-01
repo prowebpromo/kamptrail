@@ -154,7 +154,8 @@ class SecondaryTests(unittest.TestCase):
         cases = [(76034, 'Mosquito Flat Reservoir Campground', 'no fee at this location'), (76036, 'Morse Creek Campground', 'no fee'),
                  (76038, 'Big Creek Campground', 'no fee'), (76030, 'Big Bayhorse Campground', 'no fee at this time'),
                  (12306, 'Golden Lake Campground', 'Free'), (12320, 'Sparrow Rapids Campground', 'No Fee for Camping - Limited Services are Provided'),
-                 (67171, 'Hazlett Hollow Campground', 'No fee. Please pack out your garbage. Thank you!')]
+                 (67171, 'Hazlett Hollow Campground', 'No fee. Please pack out your garbage. Thank you!'),
+                 (64058, 'Mills Canyon Rim Campground', 'No fee')]
         for key, name, feed in cases:
             with self.subTest(name=name):
                 feature = usfs.to_feature(row(key, name, feedescription=feed), '2027-01-02')

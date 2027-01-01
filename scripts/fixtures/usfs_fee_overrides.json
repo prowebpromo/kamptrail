@@ -474,6 +474,17 @@
           "text": "No fee. Please pack out your garbage. Thank you!\nFree. Please recreate responsibly."
         }
       ]
+    },
+    {
+      "recareaid": 64058,
+      "name": "Mills Canyon Rim Campground",
+      "source": "US Forest Service",
+      "source_field": "official_page.Fee Site and Info",
+      "source_url": "https://www.fs.usda.gov/r03/cibola/recreation/mills-canyon-rim-campground",
+      "retrieved_at": "2027-01-01",
+      "source_updated_at": "2026-10-19",
+      "source_updated_at_basis": "Official page footer: Last updated October 19, 2026; this is a webpage update date, not a fee effective date.",
+      "text": "All sites are non-electric sites with a fee of $10 per night."
     }
   ]
 }
