@@ -119,6 +119,7 @@
         "description": "<h2>Overview</h2>\n<p>Hawe Creek Campground is located on J. Strom Thurmond Lake, one mile from the Dorn Sportfishing Facility, one of the largest in the southeast. </p>\n<p>Camping at Hawe Creek is ripe with many different opportunities for relaxation, skill-building, family bonding, and nature appreciation. The 70,000+ acre lake and 1,000+ miles of shoreline are prime for activities that facilitate such opportunities such as boating, water skiing, swimming, fishing, kayaking, hiking, biking, bird watching, and so much more of course! </p>\n<p>Experience the quiet and relaxing outdoors at this quaint 34 site campground nestled in South Carolina.</p>\n<h2>Recreation</h2>\n<p>Thurmond Lake provides some of the best fishing, hunting, and water sports in the southeastern United States. Anglers fish for largemouth bass, bream, crappie, catfish and striped bass. The large lake offers great conditions for exciting activities such as boating, water skiing, jet skiing, canoeing, and swimming.</p>\n<p>When recreating at Thurmond Lake, we hope to give our visitors opportunities to bond, appreciate nature, relieve stress, improve skills, and improve physical fitness.</p>\n<h2>Facilities</h2>\n<p>Hawe Creek campground features a gatehouse with important campground information and two bathhouses with flushing toilets and showers. There is a boat ramp and courtesy dock with a nearby pit toilet. For camper convenience, there is a dump station and dumpsters in the campground.</p>\n<h2>Natural Features</h2>\n<p><strong>Water/ Land:</strong></p>\n<p>Hawe Creek campground is on the shoreline of the J Strom Thurmond lake that is over 70,000 acres, and surrounded with a mix of pine and hardwood trees which offer shade and visual interest. </p>\n<p><strong>Wildlife:</strong></p>\n<p>Wildlife is abundant around the lake. Visitors regularly see southern bald eagles, migratory waterfowl, neo-tropical birds, wild turkeys, and whitetail deer.</p>\n<p><strong>Weather/ Climate:</strong></p>\n<p>Average temperatures during the camping season starts out at 75 degrees Fahrenheit and peaks in July at 91 degrees Fahrenheit. May receives the least amount of rainfall on average, but increased rainfall for June, July, and August.</p>\n\n<h2>Nearby Attractions</h2>\nSavannah Lakes Village is just a few minutes away, with lodging, dining and shopping. Golf enthusiasts will appreciate the nearby courses at Hickory Knob State Park, within five miles of Hawe Creek. <br/>\n<br/>\nNumerous parks and recreation areas lie around Thurmond Lake, providing additional boating, swimming, hunting, and hiking opportunities. Nearby cities house museums, art galleries, zoos, restaurants, and shopping areas. <br/><br/>\nThe Augusta National Golf Club hosts the Masters Golf Tournament annually the first week of April.",
         "source_url": "https://www.recreation.gov/camping/campgrounds/232596",
         "source_retrieved_at": "2026-12-27T11:11:48Z",
+        "managing_agency": "US Army Corps of Engineers",
         "source_ids": [
           "ridb:232596"
         ],
@@ -161,6 +162,7 @@
         "description": "<h2>Overview</h2>\n<p>Modoc Campground is located on J. Strom Thurmond Lake, only five miles away from the Lake Thurmond Visitor Center and Dam. </p>\n<p>Camping at Modoc is ripe with many different opportunities for relaxation, skill-building, family bonding, and nature appreciation. The 70,000+ acre lake and 1,000+ miles of shoreline are prime for activities that facilitate such opportunities such as boating, water skiing, swimming, fishing, kayaking, hiking, biking, bird watching, and so much more of course! </p>\n<h2>Recreation</h2>\n<p>Thurmond Lake provides some of the best fishing, hunting, and water sports in the southeastern United States. Anglers fish for largemouth bass, bream, crappie, catfish and striped bass. The large lake offers great conditions for exciting activities such as boating, water skiing, jet skiing, canoeing and swimming.</p>\n<p>When recreating at Thurmond Lake, we hope to give our visitors opportunities to bond, appreciate nature, relive stress, improve skills, and improve physical fitness. </p>\n<h2>Facilities</h2>\n<p>Modoc Campground has many facilities that every camper can enjoy! The gatehouse has friendly camp hosts and information about the campground and local area. There are four bathhouses spread throughout the campground that have flush toilets and showers. The boat ramp and courtesy dock are conveniently placed with lots of parking. For the young campers, there is a playground on the first loop with a bathhouse conveniently next to it. For campers of all ages, there is a shaded hiking trail that winds through the campground showcasing the beautiful pine and hardwood trees. For camper convenience, there is a dump station and dumpsters located in the campground.</p><h2>Natural Features</h2>\n<p><strong>Water/ Land:</strong></p>\n<p>Modoc Campground is on the shoreline of the J Strom Thurmond Lake that is over 70,000 acres, and surrounded with a mix of pine and hardwood trees which offer shade and visual interest. </p>\n<p><strong>Wildlife:</strong></p>\n<p>Wildlife is abundant around the lake. Visitors regularly see southern bald eagles, migratory waterfowl, neo-tropical birds, wild turkeys, and whitetail deer.</p>\n<p><strong>Weather/ Climate:</strong></p>\n<p>Average temperatures during the camping season starts out at 76 degrees Fahrenheit and peaks in July at 91 degrees Fahrenheit. May receives the least amount of rainfall on average, but increased rainfall for June, July, and August.</p>\n\n<h2>Nearby Attractions</h2>\n<p>Numerous parks and recreation areas lie around Thurmond Lake, providing additional settings for outdoor activities such as, boating, swimming, hunting, and hiking. There are many USACE managed day-use areas within 10 miles where registered campers may enter for free  by displaying their campground hangtag pass. Within five miles, campers may visit the dam, Visitor Center,  and various USACE trails.</p>\n<p>Nearby cities house museums, art galleries, zoos, restaurants, and shopping areas. </p>\n<p>The Augusta National Golf Club hosts the Masters Golf Tournament annually the first week of April.</p>\n\n",
         "source_url": "https://www.recreation.gov/camping/campgrounds/232645",
         "source_retrieved_at": "2026-12-27T11:11:48Z",
+        "managing_agency": "US Army Corps of Engineers",
         "source_ids": [
           "ridb:232645"
         ],
@@ -877,6 +879,221 @@
         "source_retrieved_at": "2026-12-27T11:11:48Z",
         "source_ids": [
           "ridb:248347"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.897222,
+          34.591111
+        ]
+      },
+      "properties": {
+        "id": "ridb:232555",
+        "schema_version": 3,
+        "name": "CONEROSS PARK",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "SC",
+        "source": "recreation.gov",
+        "facility_id": "232555",
+        "description": "<h2>Overview</h2>\n  \nConeross Campground is a moderately sloping, heavily wooded 136 acre site of mixed hardwoods and pines. The site presently offers camping and boat launching facilities to include: 1 gatehouse/entrance, 2 park attendant campsites, 106 public use campsites (94 with full water and electric hookups and 12 primitive sites with impact pad only), 4 comfort stations with showers, 2 dump stations, 1 boat ramp, 1 courtesy dock, 4 playgrounds, 2 designated swim areas/beaches, and associated paved roads and parking areas throughout. <h2>Recreation</h2>\nFishing is one of the most popular activities at the lake. Sought-after species include largemouth bass, bream, crappie, catfish, striped bass and hybrid bass. \n<br/><br/>\nThe lake appeals to boaters of all kinds, whether their specialty is canoeing, sailing or motor boating. Coves and areas of quiet water provide water skiers with excellent surfaces.\n<br/><br/>\nSwimmers will find sand beaches and designated swim areas along the shoreline. <h2>Facilities</h2>\n The site presently offers camping and boat launching facilities to include: 1 gatehouse/entrance, 2 park attendant campsites, 106 public use campsites (94 with full water and electric hookups and 12 primitive sites with impact pad only), 4 comfort stations with showers, 2 dump stations, 1 boat ramp, 1 courtesy dock, 4 playgrounds, 2 designated swim areas/beaches, and associated paved roads and parking areas throughout.  <h2>Natural Features</h2>\n \nHartwell Lake is a man-made lake bordering Georgia and South Carolina on the Savannah, Tugaloo and Seneca Rivers. The dam and lake area boasts 8 campgrounds and 11 day-use facilities that are operated by the US Army Corps of Engineers. \nThe Hartwell Project was originally authorized for hydropower, flood control, and navigation. Later, recreation, water quality, water supply, and fish and wildlife management were added. \nSurrounding vegetation allows for plenty of shade, and the 962 miles of shoreline provide numerous swimming beaches, picnic areas and boat ramps. \n\n<h2>Nearby Attractions</h2>\nThe campground is a short drive away from Clemson, South Carolina and Clemson University, offering additional tourism opportunities, along with grocery stores, gas stations and restaurants.<h2>Charges &amp; Cancellations</h2>\n\n- Once your reservation has been created, there will be a $10.00 fee to cancel and a $10.00 fee to change your site or dates.\n- Cancellations made the day before, or up to the day after your arrival date will also be charged the first night use fee.\n- Reserved campsites will be held until check out time ( 2 p.m.) on the day following your scheduled arrival date.  If you do not arrive at campground by 2 p.m. to fulfill your reservation, your reservation will be cancelled and you will be assessed a $20 service fee and forfeit the first night use fee.  \n- If your reservation is for one night and you have been charged the first nights use fee, there is no $10 service fee.\nRefunds: \n- To insure fairness for all Recreation.gov customers, any reservation with departure dates outside the 6 or 12 month maximum window cannot be changed or cancelled until 18 days after the reservation is made.\n- Refunds must be requested no later than 14 days after scheduled departure date.  Refunds may be requested through NNRS Customer Service at 888-448-1474.  Refunds for bank card payments will be issued as a credit to the original bank card.  Cash and check purchases will be refunded by check and may take up to 8 weekds for approval and processing.  ",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/232555",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "managing_agency": "US Army Corps of Engineers",
+        "source_ids": [
+          "ridb:232555"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.816389,
+          34.381111
+        ]
+      },
+      "properties": {
+        "id": "ridb:232561",
+        "schema_version": 3,
+        "name": "CRESCENT",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "SC",
+        "source": "recreation.gov",
+        "facility_id": "232561",
+        "description": "<h2>Overview</h2>\n<p>MUST BE RESERVED A MINIMUM OF TWO DAYS IN ADVANCE OF ARRIVAL DATE.  Crescent Group Campground  is a 41 acre site located on a narrow peninsula with gentle slopes and a scattered tree cover of pine and mixed hardwoods. The campground is specifically designated for group camping, consisting of two separate reservable loops. The site presently offers 2 park attendant/volunteer host campsites, 10 campsites on Loop A and 22 campsites on Loop B with full water and electric hookups, 2 standard shelters with water and electric service (1 on each loop), 2 comfort stations (1 with showers), 1 dump station, 1 playground, and associated paved and gravel roads and parking areas throughout. No boat ramp or courtesy dock is available at this site.</p>\n<h2>Recreation</h2>\nFishing is one of the most popular activities at the lake. Sought-after species include largemouth bass, bream, crappie, catfish, striped bass and hybrid bass. \n<br/><br/>\nThe lake appeals to boaters of all kinds, whether their specialty is canoeing, sailing or motor boating. Coves and areas of quiet water provide water skiers with excellent surfaces.\n<br/><br/>\nSwimmers will find sand beaches and designated swim areas along the shoreline. <h2>Facilities</h2>\nThe site presently offers 10 campsites on Loop A and 22 campsites on Loop B with full water and electric hookups, 2 standard shelters with water and electric service (1 on each loop), 2 comfort stations (1 with showers), 1 dump station, 1 playground, and associated paved and gravel roads and parking areas throughout. No boat ramp or courtesy dock is available at this site. <h2>Natural Features</h2>\n \nHartwell Lake is a man-made lake bordering Georgia and South Carolina on the Savannah, Tugaloo and Seneca Rivers. The dam and lake area boasts 8 campgrounds and 11 day-use facilities that are operated by the US Army Corps of Engineers. \nThe Hartwell Project was originally authorized for hydro-power, flood control, and navigation. Later, recreation, water quality, water supply and fish and wildlife management were added. \nSurrounding vegetation allows for plenty of shade, and the 962 miles of shoreline provide numerous swimming beaches, picnic areas and boat ramps. \n<h2>Nearby Attractions</h2>\nThe campground is a short drive away from Clemson, South Carolina and Clemson University, offering additional tourism opportunities, along with grocery stores, gas stations and restaurants.<h2>Charges &amp; Cancellations</h2>\n   \n- Once your reservation has been created, there will be a $10.00 fee to cancel and a $10.00 fee to change your site or dates.\n- Cancellations made the day before, or up to the day after your arrival date will also be charged the first night use fee.\n- Reserved campsites will be held until check out time ( 2 p.m.) on the day following your scheduled arrival date. If you do not arrive at campground by 2 p.m. to fulfill your reservation, your reservation will be cancelled and you will be assessed a $20 service fee and forfeit the first night use fee. \n- If your reservation is for one night and you have been charged the first nights use fee, there is no $10 service fee.\nRefunds: \n- To insure fairness for all Recreation.gov customers, any reservation with departure dates outside the 6 or 12 month maximum window cannot be changed or cancelled until 18 days after the reservation is made.\n- Refunds must be requested no later than 14 days after scheduled departure date. Refunds may be requested through NNRS Customer Service at 888-448-1474. Refunds for bank card payments will be issued as a credit to the original bank card. Cash and check purchases will be refunded by check and may take up to 8 weekds for approval and processing. ",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/232561",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "managing_agency": "US Army Corps of Engineers",
+        "source_ids": [
+          "ridb:232561"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.870833,
+          34.601667
+        ]
+      },
+      "properties": {
+        "id": "ridb:232655",
+        "schema_version": 3,
+        "name": "OCONEE POINT",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "SC",
+        "source": "recreation.gov",
+        "facility_id": "232655",
+        "description": "<h2>Overview</h2>\n  \nOconee Point Campground consists of 70 acres of gently sloping area with a relatively dense cover of  pines and mixed hardwoods. . \nThe  site presently offers camping and boat-launching facilities including 1 gatehouse/entrance, 2 park attendant campsites,  70 public use camp sites with full water and electric hookups,  5 comfort stations (3 with showers), 1 dump station, 1 boat ramp, 1 courtesy dock, 2 playgrounds, 1 designated swim area/beach, and associated paved roads and parking areas throughout.<h2>Recreation</h2>\nFishing is one of the most popular activities at the lake. Sought-after species include largemouth bass, bream, crappie, catfish, striped bass and hybrid bass. \n<br/><br/>\nThe lake appeals to boaters of all kinds, whether their specialty is canoeing, sailing or motor boating. Coves and areas of quiet water provide water skiers with excellent surfaces.\n<br/><br/>\nSwimmers will find sand beaches and designated swim areas along the shoreline.<h2>Facilities</h2>\n<p>The  site presently offers camping and boat-launching facilities including 1 gatehouse/entrance, 2 park attendant campsites,  70 public use camp sites with full water and electric hookups (30 and 50 amp),  5 comfort stations (3 with showers), 1 dump station, 1 boat ramp, 1 courtesy dock, 2 playgrounds, 1 designated swim area/beach, and associated paved roads and parking areas throughout.</p>\n<h2>Natural Features</h2>\n \nHartwell Lake is a man-made lake bordering Georgia and South Carolina on the Savannah, Tugaloo and Seneca Rivers. The dam and lake area boasts 8 campgrounds and 11 day-use facilities that are operated by the US Army Corps of Engineers. \nThe Hartwell Project was originally authorized for hydro-power, flood control, and navigation. Later, recreation, water quality, water supply and fish and wildlife management were added. \nSurrounding vegetation allows for plenty of shade, and the 962 miles of shoreline provide numerous swimming beaches, picnic areas and boat ramps. \n<h2>Nearby Attractions</h2>\nOconee Point is a short drive away from Clemson, South Carolina and Clemson University, offering additional tourism opportunities, along with grocery stores, gas stations and restaurants.<h2>Charges &amp; Cancellations</h2>\n  \n- Once your reservation has been created, there will be a $10.00 fee to cancel and a $10.00 fee to change your site or dates.\n- Cancellations made the day before, or up to the day after your arrival date will also be charged the first night use fee.\n- Reserved campsites will be held until check out time ( 2 p.m.) on the day following your scheduled arrival date.  If you do not arrive at campground by 2 p.m. to fulfill your reservation, your reservation will be cancelled and you will be assessed a $20 service fee and forfeit the first night use fee.  \n- If your reservation is for one night and you have been charged the first nights use fee, there is no $10 service fee.\nRefunds: \n- To insure fairness for all Recreation.gov customers, any reservation with departure dates outside the 6 or 12 month maximum window cannot be changed or cancelled until 18 days after the reservation is made.\n- Refunds must be requested no later than 14 days after scheduled departure date.  Refunds may be requested through NNRS Customer Service at 888-448-1474.  Refunds for bank card payments will be issued as a credit to the original bank card.  Cash and check purchases will be refunded by check and may take up to 8 weekds for approval and processing.  ",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/232655",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "managing_agency": "US Army Corps of Engineers",
+        "source_ids": [
+          "ridb:232655"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.821667,
+          34.446389
+        ]
+      },
+      "properties": {
+        "id": "ridb:232711",
+        "schema_version": 3,
+        "name": "SPRINGFIELD",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "SC",
+        "source": "recreation.gov",
+        "facility_id": "232711",
+        "description": "<h2>Overview</h2>\n  \nSpringfield Campground is one of Hartwell’s most popular camping destinations consisting of 60 acres of primarily Virginia pine and some mixed hardwoods. The area presently offers 1 gatehouse/entrance, 2 park attendant campsites, 79 public campsites with full water and electric hookups, 6 comfort stations (4 with showers), 1 dump station, 1 boat ramp, 1 courtesy dock, 3 playgrounds, 1 designated swim area/beach, and associated paved roads and parking areas throughout. <h2>Recreation</h2>\nFishing is one of the most popular activities at the lake. Sought-after species include largemouth bass, bream, crappie, catfish, striped bass and hybrid bass. \n<br/><br/>\nThe lake appeals to boaters of all kinds, whether their specialty is canoeing, sailing or motor boating. Coves and areas of quiet water provide water skiers with excellent surfaces.\n<br/><br/>\nSwimmers will find sand beaches and designated swim areas along the shoreline. <h2>Facilities</h2>\n<p>The area presently offers 1 gatehouse/entrance, 2 park attendant campsites, 79 public campsites with full water and electric hookups, 6 comfort stations (3 with showers), 1 dump station, 1 boat ramp, 1 courtesy dock, 3 playgrounds, 1 designated swim area/beach, and associated paved roads and parking areas throughout.</p>\n<h2>Natural Features</h2>\n \nHartwell Lake is a man-made lake bordering Georgia and South Carolina on the Savannah, Tugaloo and Seneca Rivers. The dam and lake area boasts 8 campgrounds and 11 day-use facilities that are operated by the US Army Corps of Engineers. \nThe Hartwell Project was originally authorized for hydro-power, flood control, and navigation. Later, recreation, water quality, water supply and fish and wildlife management were added. \nSurrounding vegetation allows for plenty of shade, and the 962 miles of shoreline provide numerous swimming beaches, picnic areas and boat ramps. \n<h2>Nearby Attractions</h2>\nThe campground is a short drive away from Clemson, South Carolina and Clemson University, offering additional tourism opportunities, along with grocery stores, gas stations and restaurants.<h2>Charges &amp; Cancellations</h2>\n   \n- Once your reservation has been created, there will be a $10.00 fee to cancel and a $10.00 fee to change your site or dates.\n- Cancellations made the day before, or up to the day after your arrival date will also be charged the first night use fee.\n- Reserved campsites will be held until check out time ( 2 p.m.) on the day following your scheduled arrival date. If you do not arrive at campground by 2 p.m. to fulfill your reservation, your reservation will be cancelled and you will be assessed a $20 service fee and forfeit the first night use fee. \n- If your reservation is for one night and you have been charged the first nights use fee, there is no $10 service fee.\nRefunds: \n- To insure fairness for all Recreation.gov customers, any reservation with departure dates outside the 6 or 12 month maximum window cannot be changed or cancelled until 18 days after the reservation is made.\n- Refunds must be requested no later than 14 days after scheduled departure date. Refunds may be requested through NNRS Customer Service at 888-448-1474. Refunds for bank card payments will be issued as a credit to the original bank card. Cash and check purchases will be refunded by check and may take up to 8 weekds for approval and processing ",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/232711",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "managing_agency": "US Army Corps of Engineers",
+        "source_ids": [
+          "ridb:232711"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.865556,
+          34.628056
+        ]
+      },
+      "properties": {
+        "id": "ridb:232727",
+        "schema_version": 3,
+        "name": "TWIN LAKES (SC)",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "SC",
+        "source": "recreation.gov",
+        "facility_id": "232727",
+        "description": "<h2>Overview</h2>\n  \nTwin Lakes Recreation Area is a 152-acre site consisting  of a dense overstory of pines and mixed hardwoods. The site presently offers  camping and a separate day use and boat launching  area. Day use and camping facilities are separated to prevent user conflicts. The area is moderate to gently sloping with the northernmost campsites being located on the steepest terrain.\nCampgrounds facilities presently include a gatehouse/entrance, 2 Park Attendant campsites, 102 public campsites, 1 picnic shelter, 5 comfort stations with showers, 2 dump stations, 5 playgrounds, 1 designated swim area/beach, and associated paved roads and parking areas throughout. Day Use facilities presently include a new gatehouse/entrance installed in 2017, 1 volunteer host campsite, 27 picnic sites, 2 standard picnic shelters with water and electric service, 1 two lane boat ramp, 1 courtesy dock, 2 comfort stations, 1 playground, 2 designated swim areas/beaches, and associated paved roads and parking areas throughout. The campground experiences very high occupancy rates throughout the year and is Hartwell’s highest producer of camping revenue. <h2>Recreation</h2>\nBoating and water sports top the list of popular activities. A boat ramp is provided for easy lake access.\n  \nWith multiple trails snaking throughout the shoreline area, hiking and biking are also popular pastimes.<h2>Facilities</h2>\n Campgrounds facilities presently include a gatehouse/entrance, 2 Park Attendant campsites, 102 public campsites, 1 picnic shelter, 5 comfort stations with showers, 2 dump stations, 5 playgrounds, 1 designated swim area/beach, and associated paved roads and parking areas throughout. Day Use facilities presently include a new gatehouse/entrance installed in 2017, 1 volunteer host campsite, 27 picnic sites, 2 standard picnic shelters with water and electric service, 1 two lane boat ramp, 1 courtesy dock, 2 comfort stations, 1 playground, 2 designated swim areas/beaches, and associated paved roads and parking areas throughout. The campground experiences very high occupancy rates throughout the year and is Hartwell’s highest producer of camping revenue.  <h2>Natural Features</h2>\n \nHartwell Lake is a man-made lake bordering Georgia and South Carolina on the Savannah, Tugaloo and Seneca Rivers. The dam and lake area boasts 8 campgrounds and 11 day-use facilities that are operated by the US Army Corps of Engineers. \nThe Hartwell Project was originally authorized for hydro-power, flood control, and navigation. Later, recreation, water quality, water supply and fish and wildlife management were added. \nSurrounding vegetation allows for plenty of shade, and the 962 miles of shoreline provide numerous swimming beaches, picnic areas and boat ramps. \n<h2>Nearby Attractions</h2>\nTwin Lakes is located just five miles from Clemson, South Carolina and Clemson University, offering additional tourism opportunities, along with grocery stores, gas stations and restaurants. <h2>Charges &amp; Cancellations</h2>\n   \n- Once your reservation has been created, there will be a $10.00 fee to cancel and a $10.00 fee to change your site or dates.\n- Cancellations made the day before, or up to the day after your arrival date will also be charged the first night use fee.\n- Reserved campsites will be held until check out time ( 2 p.m.) on the day following your scheduled arrival date. If you do not arrive at campground by 2 p.m. to fulfill your reservation, your reservation will be cancelled and you will be assessed a $20 service fee and forfeit the first night use fee. \n- If your reservation is for one night and you have been charged the first nights use fee, there is no $10 service fee.\nRefunds: \n- To insure fairness for all Recreation.gov customers, any reservation with departure dates outside the 6 or 12 month maximum window cannot be changed or cancelled until 18 days after the reservation is made.\n- Refunds must be requested no later than 14 days after scheduled departure date. Refunds may be requested through NNRS Customer Service at 888-448-1474. Refunds for bank card payments will be issued as a credit to the original bank card. Cash and check purchases will be refunded by check and may take up to 8 weekds for approval and processing. ",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/232727",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "managing_agency": "US Army Corps of Engineers",
+        "source_ids": [
+          "ridb:232727"
         ],
         "sources": [
           "recreation.gov"
@@ -8652,132 +8869,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -82.8972222,
-          34.5911111
-        ]
-      },
-      "properties": {
-        "id": "ridb:232555",
-        "schema_version": 3,
-        "name": "CONEROSS PARK",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SC",
-        "source": "recreation.gov",
-        "facility_id": "232555",
-        "description": "<h2>Overview</h2>\n  \nConeross Campground is a moderately sloping, heavily wooded 136 acre site of mixed hardwoods and pines. The site presently offers camping and boat launching facilities to include: 1 gatehouse/entrance, 2 park attendant campsites, 106 public use campsites (94 with full water and electric hookups and 12 primitive sites with impact pad only), 4 comfort stations with showers, 2 dump stations, 1 boat ramp, 1 courtesy dock, 4 playgrounds, 2 designated swim areas/beaches, and associated paved roads and parking areas throughout. <h2>Recreation</h2>\nFishing is one of the most popular activities at the lake. Sought-after species include largemouth bass, bream, crappie, catfish, striped bass and hybrid bass. \n<br/><br/>\nThe lake appeals to boaters of all kinds, whether their specialty is canoeing, sailing or motor boating. Coves and areas of quiet water provide water skiers with excellent surfaces.\n<br/><br/>\nSwimmers will find sand beaches and designated swim areas along the shoreline. <h2>Facilities</h2>\n The site presently offers camping and boat launching facilities to include: 1 gatehouse/entrance, 2 park attendant campsites, 106 public use campsites (94 with full water and electric hookups and 12 primitive sites with impact pad only), 4 comfort stations with showers, 2 dump stations, 1 boat ramp, 1 courtesy dock, 4 playgrounds, 2 designated swim areas/beaches, and associated paved roads and parking areas throughout.  <h2>Natural Features</h2>\n \nHartwell Lake is a man-made lake bordering Georgia and South Carolina on the Savannah, Tugaloo and Seneca Rivers. The dam and lake area boasts 8 campgrounds and 11 day-use facilities that are operated by the US Army Corps of Engineers. \nThe Hartwell Project was originally authorized for hydropower, flood control, and navigation. Later, recreation, water quality, water supply, and fish and wildlife management were added. \nSurrounding vegetation allows for plenty of shade, and the 962 miles of shoreline provide numerous swimming beaches, picnic areas and boat ramps. \n\n<h2>Nearby Attractions</h2>\nThe campground is a short drive away from Clemson, South Carolina and Clemson University, offering additional tourism opportunities, along with grocery stores, gas stations and restaurants.<h2>Charges & Cancellations</h2>\n\n- Once your reservation has been created, there will be a $10.00 fee to cancel and a $10.00 fee to change your site or dates.\n- Cancellations made the day before, or up to the day after your arrival date will also be charged the first night use fee.\n- Reserved campsites will be held until check out time ( 2 p.m.) on the day following your scheduled arrival date.  If you do not arrive at campground by 2 p.m. to fulfill your reservation, your reservation will be cancelled and you will be assessed a $20 service fee and forfeit the first night use fee.  \n- If your reservation is for one night and you have been charged the first nights use fee, there is no $10 service fee.\nRefunds: \n- To insure fairness for all Recreation.gov customers, any reservation with departure dates outside the 6 or 12 month maximum window cannot be changed or cancelled until 18 days after the reservation is made.\n- Refunds must be requested no later than 14 days after scheduled departure date.  Refunds may be requested through NNRS Customer Service at 888-448-1474.  Refunds for bank card payments will be issued as a credit to the original bank card.  Cash and check purchases will be refunded by check and may take up to 8 weekds for approval and processing.  ",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/232555",
-        "source_retrieved_at": "2026-12-27T11:06:20Z",
-        "source_ids": [
-          "ridb:232555"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -82.8163889,
-          34.3811111
-        ]
-      },
-      "properties": {
-        "id": "ridb:232561",
-        "schema_version": 3,
-        "name": "CRESCENT",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SC",
-        "source": "recreation.gov",
-        "facility_id": "232561",
-        "description": "<h2>Overview</h2>\n<p>MUST BE RESERVED A MINIMUM OF TWO DAYS IN ADVANCE OF ARRIVAL DATE.  Crescent Group Campground  is a 41 acre site located on a narrow peninsula with gentle slopes and a scattered tree cover of pine and mixed hardwoods. The campground is specifically designated for group camping, consisting of two separate reservable loops. The site presently offers 2 park attendant/volunteer host campsites, 10 campsites on Loop A and 22 campsites on Loop B with full water and electric hookups, 2 standard shelters with water and electric service (1 on each loop), 2 comfort stations (1 with showers), 1 dump station, 1 playground, and associated paved and gravel roads and parking areas throughout. No boat ramp or courtesy dock is available at this site.</p>\n<h2>Recreation</h2>\nFishing is one of the most popular activities at the lake. Sought-after species include largemouth bass, bream, crappie, catfish, striped bass and hybrid bass. \n<br/><br/>\nThe lake appeals to boaters of all kinds, whether their specialty is canoeing, sailing or motor boating. Coves and areas of quiet water provide water skiers with excellent surfaces.\n<br/><br/>\nSwimmers will find sand beaches and designated swim areas along the shoreline. <h2>Facilities</h2>\nThe site presently offers 10 campsites on Loop A and 22 campsites on Loop B with full water and electric hookups, 2 standard shelters with water and electric service (1 on each loop), 2 comfort stations (1 with showers), 1 dump station, 1 playground, and associated paved and gravel roads and parking areas throughout. No boat ramp or courtesy dock is available at this site. <h2>Natural Features</h2>\n \nHartwell Lake is a man-made lake bordering Georgia and South Carolina on the Savannah, Tugaloo and Seneca Rivers. The dam and lake area boasts 8 campgrounds and 11 day-use facilities that are operated by the US Army Corps of Engineers. \nThe Hartwell Project was originally authorized for hydro-power, flood control, and navigation. Later, recreation, water quality, water supply and fish and wildlife management were added. \nSurrounding vegetation allows for plenty of shade, and the 962 miles of shoreline provide numerous swimming beaches, picnic areas and boat ramps. \n<h2>Nearby Attractions</h2>\nThe campground is a short drive away from Clemson, South Carolina and Clemson University, offering additional tourism opportunities, along with grocery stores, gas stations and restaurants.<h2>Charges & Cancellations</h2>\n   \n- Once your reservation has been created, there will be a $10.00 fee to cancel and a $10.00 fee to change your site or dates.\n- Cancellations made the day before, or up to the day after your arrival date will also be charged the first night use fee.\n- Reserved campsites will be held until check out time ( 2 p.m.) on the day following your scheduled arrival date. If you do not arrive at campground by 2 p.m. to fulfill your reservation, your reservation will be cancelled and you will be assessed a $20 service fee and forfeit the first night use fee. \n- If your reservation is for one night and you have been charged the first nights use fee, there is no $10 service fee.\nRefunds: \n- To insure fairness for all Recreation.gov customers, any reservation with departure dates outside the 6 or 12 month maximum window cannot be changed or cancelled until 18 days after the reservation is made.\n- Refunds must be requested no later than 14 days after scheduled departure date. Refunds may be requested through NNRS Customer Service at 888-448-1474. Refunds for bank card payments will be issued as a credit to the original bank card. Cash and check purchases will be refunded by check and may take up to 8 weekds for approval and processing. ",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/232561",
-        "source_retrieved_at": "2026-12-27T11:06:20Z",
-        "source_ids": [
-          "ridb:232561"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -82.8708333,
-          34.6016667
-        ]
-      },
-      "properties": {
-        "id": "ridb:232655",
-        "schema_version": 3,
-        "name": "OCONEE POINT",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SC",
-        "source": "recreation.gov",
-        "facility_id": "232655",
-        "description": "<h2>Overview</h2>\n  \nOconee Point Campground consists of 70 acres of gently sloping area with a relatively dense cover of  pines and mixed hardwoods. . \nThe  site presently offers camping and boat-launching facilities including 1 gatehouse/entrance, 2 park attendant campsites,  70 public use camp sites with full water and electric hookups,  5 comfort stations (3 with showers), 1 dump station, 1 boat ramp, 1 courtesy dock, 2 playgrounds, 1 designated swim area/beach, and associated paved roads and parking areas throughout.<h2>Recreation</h2>\nFishing is one of the most popular activities at the lake. Sought-after species include largemouth bass, bream, crappie, catfish, striped bass and hybrid bass. \n<br/><br/>\nThe lake appeals to boaters of all kinds, whether their specialty is canoeing, sailing or motor boating. Coves and areas of quiet water provide water skiers with excellent surfaces.\n<br/><br/>\nSwimmers will find sand beaches and designated swim areas along the shoreline.<h2>Facilities</h2>\n<p>The  site presently offers camping and boat-launching facilities including 1 gatehouse/entrance, 2 park attendant campsites,  70 public use camp sites with full water and electric hookups (30 and 50 amp),  5 comfort stations (3 with showers), 1 dump station, 1 boat ramp, 1 courtesy dock, 2 playgrounds, 1 designated swim area/beach, and associated paved roads and parking areas throughout.</p>\n<h2>Natural Features</h2>\n \nHartwell Lake is a man-made lake bordering Georgia and South Carolina on the Savannah, Tugaloo and Seneca Rivers. The dam and lake area boasts 8 campgrounds and 11 day-use facilities that are operated by the US Army Corps of Engineers. \nThe Hartwell Project was originally authorized for hydro-power, flood control, and navigation. Later, recreation, water quality, water supply and fish and wildlife management were added. \nSurrounding vegetation allows for plenty of shade, and the 962 miles of shoreline provide numerous swimming beaches, picnic areas and boat ramps. \n<h2>Nearby Attractions</h2>\nOconee Point is a short drive away from Clemson, South Carolina and Clemson University, offering additional tourism opportunities, along with grocery stores, gas stations and restaurants.<h2>Charges & Cancellations</h2>\n  \n- Once your reservation has been created, there will be a $10.00 fee to cancel and a $10.00 fee to change your site or dates.\n- Cancellations made the day before, or up to the day after your arrival date will also be charged the first night use fee.\n- Reserved campsites will be held until check out time ( 2 p.m.) on the day following your scheduled arrival date.  If you do not arrive at campground by 2 p.m. to fulfill your reservation, your reservation will be cancelled and you will be assessed a $20 service fee and forfeit the first night use fee.  \n- If your reservation is for one night and you have been charged the first nights use fee, there is no $10 service fee.\nRefunds: \n- To insure fairness for all Recreation.gov customers, any reservation with departure dates outside the 6 or 12 month maximum window cannot be changed or cancelled until 18 days after the reservation is made.\n- Refunds must be requested no later than 14 days after scheduled departure date.  Refunds may be requested through NNRS Customer Service at 888-448-1474.  Refunds for bank card payments will be issued as a credit to the original bank card.  Cash and check purchases will be refunded by check and may take up to 8 weekds for approval and processing.  ",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/232655",
-        "source_retrieved_at": "2026-12-27T11:06:20Z",
-        "source_ids": [
-          "ridb:232655"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -82.0877778,
           34.5205556
         ]
@@ -8851,90 +8942,6 @@
         "source_retrieved_at": "2026-12-27T11:06:20Z",
         "source_ids": [
           "ridb:232706"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -82.8216667,
-          34.4463889
-        ]
-      },
-      "properties": {
-        "id": "ridb:232711",
-        "schema_version": 3,
-        "name": "SPRINGFIELD",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SC",
-        "source": "recreation.gov",
-        "facility_id": "232711",
-        "description": "<h2>Overview</h2>\n  \nSpringfield Campground is one of Hartwell’s most popular camping destinations consisting of 60 acres of primarily Virginia pine and some mixed hardwoods. The area presently offers 1 gatehouse/entrance, 2 park attendant campsites, 79 public campsites with full water and electric hookups, 6 comfort stations (4 with showers), 1 dump station, 1 boat ramp, 1 courtesy dock, 3 playgrounds, 1 designated swim area/beach, and associated paved roads and parking areas throughout. <h2>Recreation</h2>\nFishing is one of the most popular activities at the lake. Sought-after species include largemouth bass, bream, crappie, catfish, striped bass and hybrid bass. \n<br/><br/>\nThe lake appeals to boaters of all kinds, whether their specialty is canoeing, sailing or motor boating. Coves and areas of quiet water provide water skiers with excellent surfaces.\n<br/><br/>\nSwimmers will find sand beaches and designated swim areas along the shoreline. <h2>Facilities</h2>\n<p>The area presently offers 1 gatehouse/entrance, 2 park attendant campsites, 79 public campsites with full water and electric hookups, 6 comfort stations (3 with showers), 1 dump station, 1 boat ramp, 1 courtesy dock, 3 playgrounds, 1 designated swim area/beach, and associated paved roads and parking areas throughout.</p>\n<h2>Natural Features</h2>\n \nHartwell Lake is a man-made lake bordering Georgia and South Carolina on the Savannah, Tugaloo and Seneca Rivers. The dam and lake area boasts 8 campgrounds and 11 day-use facilities that are operated by the US Army Corps of Engineers. \nThe Hartwell Project was originally authorized for hydro-power, flood control, and navigation. Later, recreation, water quality, water supply and fish and wildlife management were added. \nSurrounding vegetation allows for plenty of shade, and the 962 miles of shoreline provide numerous swimming beaches, picnic areas and boat ramps. \n<h2>Nearby Attractions</h2>\nThe campground is a short drive away from Clemson, South Carolina and Clemson University, offering additional tourism opportunities, along with grocery stores, gas stations and restaurants.<h2>Charges & Cancellations</h2>\n   \n- Once your reservation has been created, there will be a $10.00 fee to cancel and a $10.00 fee to change your site or dates.\n- Cancellations made the day before, or up to the day after your arrival date will also be charged the first night use fee.\n- Reserved campsites will be held until check out time ( 2 p.m.) on the day following your scheduled arrival date. If you do not arrive at campground by 2 p.m. to fulfill your reservation, your reservation will be cancelled and you will be assessed a $20 service fee and forfeit the first night use fee. \n- If your reservation is for one night and you have been charged the first nights use fee, there is no $10 service fee.\nRefunds: \n- To insure fairness for all Recreation.gov customers, any reservation with departure dates outside the 6 or 12 month maximum window cannot be changed or cancelled until 18 days after the reservation is made.\n- Refunds must be requested no later than 14 days after scheduled departure date. Refunds may be requested through NNRS Customer Service at 888-448-1474. Refunds for bank card payments will be issued as a credit to the original bank card. Cash and check purchases will be refunded by check and may take up to 8 weekds for approval and processing ",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/232711",
-        "source_retrieved_at": "2026-12-27T11:06:20Z",
-        "source_ids": [
-          "ridb:232711"
-        ],
-        "sources": [
-          "recreation.gov"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -82.8655556,
-          34.6280556
-        ]
-      },
-      "properties": {
-        "id": "ridb:232727",
-        "schema_version": 3,
-        "name": "TWIN LAKES (SC)",
-        "type": "established",
-        "cost": null,
-        "fee_status": "unknown",
-        "fee_description": "",
-        "field_provenance": {
-          "cost": "unknown",
-          "amenities": "unknown",
-          "rig_friendly": "unknown",
-          "road_difficulty": "unknown"
-        },
-        "rating": null,
-        "reviews_count": 0,
-        "amenities": [],
-        "rig_friendly": [],
-        "road_difficulty": null,
-        "state": "SC",
-        "source": "recreation.gov",
-        "facility_id": "232727",
-        "description": "<h2>Overview</h2>\n  \nTwin Lakes Recreation Area is a 152-acre site consisting  of a dense overstory of pines and mixed hardwoods. The site presently offers  camping and a separate day use and boat launching  area. Day use and camping facilities are separated to prevent user conflicts. The area is moderate to gently sloping with the northernmost campsites being located on the steepest terrain.\nCampgrounds facilities presently include a gatehouse/entrance, 2 Park Attendant campsites, 102 public campsites, 1 picnic shelter, 5 comfort stations with showers, 2 dump stations, 5 playgrounds, 1 designated swim area/beach, and associated paved roads and parking areas throughout. Day Use facilities presently include a new gatehouse/entrance installed in 2017, 1 volunteer host campsite, 27 picnic sites, 2 standard picnic shelters with water and electric service, 1 two lane boat ramp, 1 courtesy dock, 2 comfort stations, 1 playground, 2 designated swim areas/beaches, and associated paved roads and parking areas throughout. The campground experiences very high occupancy rates throughout the year and is Hartwell’s highest producer of camping revenue. <h2>Recreation</h2>\nBoating and water sports top the list of popular activities. A boat ramp is provided for easy lake access.\n  \nWith multiple trails snaking throughout the shoreline area, hiking and biking are also popular pastimes.<h2>Facilities</h2>\n Campgrounds facilities presently include a gatehouse/entrance, 2 Park Attendant campsites, 102 public campsites, 1 picnic shelter, 5 comfort stations with showers, 2 dump stations, 5 playgrounds, 1 designated swim area/beach, and associated paved roads and parking areas throughout. Day Use facilities presently include a new gatehouse/entrance installed in 2017, 1 volunteer host campsite, 27 picnic sites, 2 standard picnic shelters with water and electric service, 1 two lane boat ramp, 1 courtesy dock, 2 comfort stations, 1 playground, 2 designated swim areas/beaches, and associated paved roads and parking areas throughout. The campground experiences very high occupancy rates throughout the year and is Hartwell’s highest producer of camping revenue.  <h2>Natural Features</h2>\n \nHartwell Lake is a man-made lake bordering Georgia and South Carolina on the Savannah, Tugaloo and Seneca Rivers. The dam and lake area boasts 8 campgrounds and 11 day-use facilities that are operated by the US Army Corps of Engineers. \nThe Hartwell Project was originally authorized for hydro-power, flood control, and navigation. Later, recreation, water quality, water supply and fish and wildlife management were added. \nSurrounding vegetation allows for plenty of shade, and the 962 miles of shoreline provide numerous swimming beaches, picnic areas and boat ramps. \n<h2>Nearby Attractions</h2>\nTwin Lakes is located just five miles from Clemson, South Carolina and Clemson University, offering additional tourism opportunities, along with grocery stores, gas stations and restaurants. <h2>Charges & Cancellations</h2>\n   \n- Once your reservation has been created, there will be a $10.00 fee to cancel and a $10.00 fee to change your site or dates.\n- Cancellations made the day before, or up to the day after your arrival date will also be charged the first night use fee.\n- Reserved campsites will be held until check out time ( 2 p.m.) on the day following your scheduled arrival date. If you do not arrive at campground by 2 p.m. to fulfill your reservation, your reservation will be cancelled and you will be assessed a $20 service fee and forfeit the first night use fee. \n- If your reservation is for one night and you have been charged the first nights use fee, there is no $10 service fee.\nRefunds: \n- To insure fairness for all Recreation.gov customers, any reservation with departure dates outside the 6 or 12 month maximum window cannot be changed or cancelled until 18 days after the reservation is made.\n- Refunds must be requested no later than 14 days after scheduled departure date. Refunds may be requested through NNRS Customer Service at 888-448-1474. Refunds for bank card payments will be issued as a credit to the original bank card. Cash and check purchases will be refunded by check and may take up to 8 weekds for approval and processing. ",
-        "source_url": "https://www.recreation.gov/camping/campgrounds/232727",
-        "source_retrieved_at": "2026-12-27T11:06:20Z",
-        "source_ids": [
-          "ridb:232727"
         ],
         "sources": [
           "recreation.gov"

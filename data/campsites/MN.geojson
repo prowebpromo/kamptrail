@@ -872,7 +872,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233472",
         "source_retrieved_at": "2026-12-27T11:08:28Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-11-10"
+        "LastUpdatedDate": "2026-11-10",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -910,7 +911,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233533",
         "source_retrieved_at": "2026-12-27T11:08:28Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -948,7 +950,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233535",
         "source_retrieved_at": "2026-12-27T11:08:28Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-07-16"
+        "LastUpdatedDate": "2026-07-16",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -986,7 +989,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233588",
         "source_retrieved_at": "2026-12-27T11:08:28Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -1062,7 +1066,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233648",
         "source_retrieved_at": "2026-12-27T11:08:28Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-05-09"
+        "LastUpdatedDate": "2026-05-09",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -1557,6 +1562,45 @@
         "source_retrieved_at": "2026-12-27T11:08:28Z",
         "FacilityTypeDescription": "Facility",
         "LastUpdatedDate": "2026-02-25"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.328333,
+          46.788333
+        ]
+      },
+      "properties": {
+        "id": "ridb:233620",
+        "schema_version": 3,
+        "name": "SANDY LAKE",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "MN",
+        "source": "recreation.gov",
+        "facility_id": "233620",
+        "description": "<h2>Overview</h2>\nThe Sandy Lake Dam and Recreation Area is situated at the outlet of Big Sandy Lake in northern Minnesota, 13 miles north of McGregor, MN. The dam is a part of the Mississippi Headwaters Project, one of the first reservoir systems in the country, and the Sandy Lake Dam structure dates back to 1895. Today the grounds have been developed into a park and campground that is noted for its clean, family-friendly environment and access to fishing and boating on both the lake and nearby Mississippi River. It offers the only public campground and beach on Big Sandy Lake. The area is also a part of the historic canoe route that connected the Mississippi River to Lake Superior and major fur trading companies. Artifacts from the area's long history are kept in a small museum located near the dam.<h2>Recreation</h2>\nSandy Lake offers many recreational opportunities including camping, boating, swimming, picnicking, birding and hiking. Anglers enjoy fishing the lake and river for Northern pike, walleye, small mouth bass, bluegill, crappie and even catfish. Playgrounds are located on both sides of the dam and are located near the beach and visitor museum areas. The old lock house has been converted into a free small museum containing historical artifacts from the area. Educational programs are offered seasonally and are open to the public.<h2>Facilities</h2>\n<p>This recreation area and campground offers a variety of facilities with water access to Big Sandy Lake and the Sandy & Mississippi rivers. The campground features 43 single family sites, five double family sites and two group sites - all with electric hookups. Eight primitive walk-to tent sites (four of which have electrical hookups), a camper cabin with bunk beds and a day-use group picnic shelter are also available. The campground is divided by the Sandy Lake Dam into a north and south side, each with separate vehicle access roads. Only pedestrian traffic is permitted across the dam. Amenities include flush and vault restrooms, showers, drinking water, laundry facilities and a dump station. Day use facilities are intertwined within the campground and contain two lake boat ramps, one river boat ramp, docks, a fishing pier, beach, playgrounds and a short hiking trail.</p>\n<p>NOTE: Campsites 1-21, tent sites 1-4, and the south group campsite are accessed via the \u201cSouth Entrance\u201d. Campsites 22-49, tent sites 5-8, the north group campsite, and the camper cabin can be accessed via the \u201cNorth Entrance\u201d. <strong> </strong></p>\n\n<h2>Natural Features</h2>\n<p>Big Sandy Lake is a reservoir that was created in the late nineteenth century from the waters of a naturally exisiting lake and the Sandy River. A forest of mixed hardwoods and towering red and white pine covers the area. An abundance of wildlife can be found including bald eagles, white-tail deer, black bears, chipmunks, loons, mink, river otters and many others. Wild rice is harvested from the lake seasonally and wild berries are occasionally found.</p>\n\n<h2>Nearby Attractions</h2>\nNearby attractions include golf courses, shopping and dining venues, Savannah Portage State Park, Rice Lake National Wildlife Refuge, and many acres of state and county forest land.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233620",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
       }
     }
   ]

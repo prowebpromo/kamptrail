@@ -112,7 +112,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233697",
         "source_retrieved_at": "2026-12-27T11:13:49Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-04-29"
+        "LastUpdatedDate": "2026-04-29",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -1405,6 +1406,84 @@
         "source_retrieved_at": "2026-12-27T11:13:49Z",
         "FacilityTypeDescription": "Campground",
         "LastUpdatedDate": "2026-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.709722,
+          42.659444
+        ]
+      },
+      "properties": {
+        "id": "ridb:233503",
+        "schema_version": 3,
+        "name": "GRANT RIVER",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WI",
+        "source": "recreation.gov",
+        "facility_id": "233503",
+        "description": "<h2>Overview</h2>\nSpread along the banks of the Upper Mississippi River, the Grant River Campground, located in the \"Catfish Capital of Wisconsin,\" is a modern campground that offers a plethora of outdoor and recreational activities.<h2>Recreation</h2>\n<p>The famous fishing on the Mississippi River draws crowds of anglers each year. The most popular species is the channel catfish, earning the city of Potosi the nickname \"Catfish Capital of Wisconsin.\" Other species include bluegill, walleye, crappie, northern pike and bass. Best to try your luck in the spring before the rice field grows up. <br></p>\n<p>There is boat ramp access within the campground, but can be chalenging for larger vessels as water levels drop and aquatic vegetation grows up.\u00a0\u00a0\u00a0\u00a0</p>\n<h2>Facilities</h2>\nPicnic shelter and a playgrounds create an ideal environment for a small party or family get-together. Both tent and RV sites are available, and amenities like showers, drinking water and flush toilets offer a comfortable camping experience.<h2>Natural Features</h2>\nSurrounding the large campsite is a lush river landscape with towering bluffs and beautiful sunsets, creating a nature experience for visitors without losing the comforts of modern camping.  \n  \n\n<h2>Contact Info</h2>\nFor facility specific information, please call (563) 582-0881.\n<h2>Nearby Attractions</h2>\n<p>Potosi Brewing Company Restauraunt & Museum (Potosi, WI - 2 miles)</p>\n<p>Lock and Dam 11 (Dubuque, IA - 19 miles)</p>\n<p>National Mississippi River Museum & Aquarium (Dubuque, IA - 20 miles)</p>\n<p>Diamond Jo Casino & The Q Casino (Dubuque, IA - 20 miles)</p>\n<p>Historic sites, Antiques, Fine Dining (Galena, IL - 28 miles)</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233503",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.243219,
+          44.872622
+        ]
+      },
+      "properties": {
+        "id": "ridb:233510",
+        "schema_version": 3,
+        "name": "HIGHLAND RIDGE",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "WI",
+        "source": "recreation.gov",
+        "facility_id": "233510",
+        "description": "<h2>Overview</h2>\nHighland Ridge overlooks the sparkling Eau Galle Reservoir located in Spring Valley, in western Wisconsin. The area boasts 648 acres of scenery with numerous opportunities for recreation, including fishing, canoeing and plenty of hiking. Horseback riders enjoy the trails around the lush region. <h2>Recreation</h2>\nHikers can enjoy the 7 miles worth of trails, along with overlook seating areas and a swimming beach. Horseback riders have a variety of trails to choose from.\nFishermen cast their reels year-round. Kayaking, canoeing, and electric-motor boating are common.<h2>Facilities</h2>\n<p>Highland Ridge has fourty-six campsites (thirty-five with electric) including eight walk-in tent sites. Showers, trash/recycle stations, an interpretive building, water fill stations, dump station, and a playground are all available for campers.  During the summer, weekly interpretive programs are presented on Saturday evenings by the Park Rangers.<br> <br>Highland Ridge; Equestrian Loop has ten electric campsites. Manure pits, hitching posts, vault toilets, water fill stations, dump station, and garbage/recycling stations are available for campers.</p>\n<h2>Natural Features</h2>\nThe 35-mile Eau Galle River feeds into 150 acre Eau Galle Lake, which is surrounded by steep hills and bluffs. The campground is opposite the dam on the north side of the small reservoir. The area is set in a heavily wooded area that provides a welcoming habitat for native plants and animals. \n\n<h2>Contact Info</h2>\nThis location has limited staffing. Please call (715) 778-5562 for general information.\n<h2>Nearby Attractions</h2>\n<p>Highland Ridge is minutes from Spring Valley Golf Course, Crystal Cave, Cady Cheese Factory, Red Cedar Bike Trial, Vino in the Valley, Nugget Lake, Wakanda Water Park, Maple Leaf Orchard and Goven's Farm.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233510",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-05-18",
+        "managing_agency": "US Army Corps of Engineers"
       }
     }
   ]

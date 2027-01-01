@@ -342,6 +342,45 @@
         "FacilityTypeDescription": "Campground",
         "LastUpdatedDate": "2026-02-25"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -72.810414,
+          43.162965
+        ]
+      },
+      "properties": {
+        "id": "ridb:233676",
+        "schema_version": 3,
+        "name": "Winhall Brook Camping Area",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Day Use Fees are no longer charged *Free Entry* Firewood for sale at Contact Station.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "VT",
+        "source": "recreation.gov",
+        "facility_id": "233676",
+        "description": "<h2>Overview</h2>\n<p>Winhall Brook Camping Area is nestled in the Green Mountains of Vermont along Winhall Brook and the West River, seven miles north of Ball Mountain Lake. The campground has strong appeal to the outdoorsman at heart, offering hiking, biking and fishing opportunities in a beautiful natural setting.</p><h2>Recreation</h2>\n<p>The Winhall Brook Camping Area rests among the Winhall River, and its confluence with the West River, providing substantial opportunities for fishing and river access. Hiking and biking are popular summer activities during stays within the campground, and the snowy winter months allow opportunities outside the recreation season, including cross-country skiing and snowshoeing. A picnic shelter located on the North Side provides space for larger gatherings during the recreation season.</p><p>The West River Trail stretches 16 miles along sections of the long-since-abandoned West River Railroad, connecting the villages of South Londonderry, Jamaica and Townshend, each with conveniences for those passing through. Hikers going south along the trail from the Winhall Brook Camping Area will pass notable waterfalls, including Angel Falls just north of Ball Mountain Lake, and Hamilton Falls, south of Ball Mountain Dam.</p><p>The West River is the main tributary for Ball Mountain Lake, a flood control reservoir with hiking and scenic overlooks available year-round. Lake access is available at Ball Mountain Lake's car-top boat launch, with the shores providing additional opportunities for fishing and swimming during one's stay. Twice a year, controlled releases from Ball Mountain Dam provide ideal whitewater conditions along the West River, attracting rafting and kayaking enthusiasts from all across New England. Releases are typically scheduled for the first weekend in May and the last weekend in September.</p><h2>Facilities</h2>\n<p>Winhall Brook offers 111 campsites within the North and South camping areas, located on either side of the Winhall River. Available campsites include:</p><ul><li><p>74 standard non-electric sites.</p></li><li><p>14 standard non-electric sites with lean-to shelters.</p></li><li><p>23 standard sites with water and 50-amp electric hookups (Sites S6 - S28).</p></li></ul><p>During their stay, campers can enjoy various day-use opportunities within the park, such as playgrounds, picnic sites, a basketball court, volleyball court, and hiking trails, including several miles of the scenic West River Trail.</p><p></p><p>Three restroom facilities within the campground provide flush toilets, showers, drinking water, and dish washing stations for all campers. Dump stations are available on either side of the campground.</p><h2>Natural Features</h2>\n<p>Winhall Brook consists of broad grassy meadows amidst a beautiful northern hardwood forest, providing outstanding fall colors and wildlife habitat. Visitors may catch glimpses of the region's native fauna, which include moose, white-tailed deer, black bear, bald eagles, owls, osprey, woodpeckers and a wide variety of songbirds.</p>\n<h2>Contact Info</h2>\nFor local information, please call (802) 824-4570 or call (978) 318-8914 for general information.\n<h2>Nearby Attractions</h2>\n<ul><li><p>Angel Falls flows just south of the Winhall Brook Camping Area, accessible via the West River Trail traveling downriver towards Ball Mountain Lake. A custom stone bridge continues the West River Trail across the falls' pool for an up close view during your hike.  </p></li><li><p>The Green Mountain National Forest begins just 12 miles west of the Winhall Brook Camping Area, offering multiple opportunities for hiking, backpacking, biking, and scenic views. Head south on Vermont Route 100 towards Rawsonville, before turning west onto Vermont Route 30 towards Manchester, Vermont.</p></li></ul><h2>Charges &amp; Cancellations</h2>\n<p>Please see Recreation.gov changes and cancellation policy at the link below:</p>\n\n<p><a href=\"https://recreationonestopprod.servicenowservices.com/external?id=kb_category&kb_category=c9b40f22dbe97740bbe83a8c7c9619e2&kb_id=403413cedbf5db009bf57d0e0f961935\" rel=\"nofollow\">Changes and cancellations</a>\u00a0</p>\n\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233676",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-09-19",
+        "managing_agency": "US Army Corps of Engineers"
+      }
     }
   ]
 }

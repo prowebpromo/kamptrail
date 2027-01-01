@@ -35,6 +35,7 @@
         "description": "<h2>Overview</h2>\nHunter Cove Park is located on the eastern end of Harlan County Lake near Republican City, Nebraska. \n<br/><br/>\nThe 13,000-acre Harlan County Lake is the second largest lake in Nebraska. The lake and surrounding land hold great appeal for sportsmen, birders, naturalists or anyone wanting to just get away.<h2>Recreation</h2>\nHarlan County Lake is popular for fishing, hiking, hunting and boating. \n<br/><br/>\nWalleye, wipers, white bass, northern pike and channel catfish are the most sought-after fish species. Game animals include pheasant, quail, prairie chicken, white-tailed and mule deer, turkey, waterfowl, rabbit and squirrel.\n<br/><br/>\nThe lake offers a variety of hiking trails of varying length and style, as well as one equestrian trail a short drive away. An off-road vehicle trail is located in nearby Republican City.<h2>Facilities</h2>\n<p>Hunter Cove Park offers 150 campsites, both with and without electric hookups.<br><br><br><br>The facility provides a playground, a volleyball court and a boat ramp and two full service marinas are located on the east end of the lake.<br><br><br><br>The main road is hard surfaced, while others are gravel. A fish cleaning station with grinder and running water is located near the entrance.</p>\n<h2>Natural Features</h2>\nLocated in south central Nebraska, lands surrounding Harlan County Lake are primarily mixed grass prairie land. The campground is mostly forested, offering ample shade during the warmth of summer. \n<br/><br/>\nThe Republican River Valley was once occupied by one of the greatest concentrations of buffalo on the Great Plains and was a favored hunting ground for the Pawnee, Sioux, Cheyenne, and Arapaho Indian tribes.",
         "source_url": "https://www.recreation.gov/camping/campgrounds/233517",
         "source_retrieved_at": "2026-12-27T11:09:29Z",
+        "managing_agency": "US Army Corps of Engineers",
         "source_ids": [
           "ridb:233517"
         ],
@@ -77,6 +78,7 @@
         "description": "<h2>Overview</h2>\nMethodist Cove Park is located on the west side of Harlan County Lake by Alma, Nebraska. \n<br/><br/>\nThe 13,000-acre Harlan County Lake is the second largest lake in the state. The lake and surrounding land hold great appeal for sportsmen, birders, naturalists or anyone wanting to just get away.<h2>Recreation</h2>\nHarlan County Lake is popular for fishing, hiking, hunting and boating. \n<br/><br/>\nWalleye, wipers, white bass, northern pike and channel catfish are the most sought after fish species. Game animals include pheasant, quail, prairie chicken, white-tailed and mule deer, turkey, waterfowl, rabbit and squirrel.\n<br/><br/>\nThe lake offers a variety of hiking trails of varying length and style, as well as one equestrian trail a short drive away. An off-road vehicle trail is located in nearby Republican City.<h2>Facilities</h2>\nMethodist Cove Park offers 133 campsites, including a variety of individual, group, electric and non-electric sites. There is also one reservable group picnic shelter for day use. \n<br/><br/>\nOne large heated shower house with flush toilets is centrally located within the campground and several vault toilets are located throughout the rest of the park. Other amenities include a dump station, drinking water, playground and boat ramp.\n<br/><br/>\nThe main road is hard surfaced, while others are gravel. A fish cleaning station with grinder and running water is located near the entrance. There two full service marinas on the east end of the lake.<h2>Natural Features</h2>\nLocated in South Central Nebraska, lands surrounding Harlan County Lake are primarily mixed grass prairie land. The campground is mostly forested, offering ample shade during the warmth of summer. \n<br/><br/>\nThe Republican River Valley was once occupied by one of the greatest concentrations of buffalo on the Great Plains and was a favored hunting ground for the Pawnee, Sioux, Cheyenne and Arapaho Indian tribes.",
         "source_url": "https://www.recreation.gov/camping/campgrounds/233551",
         "source_retrieved_at": "2026-12-27T11:09:29Z",
+        "managing_agency": "US Army Corps of Engineers",
         "source_ids": [
           "ridb:233551"
         ],
@@ -667,6 +669,49 @@
         "source_retrieved_at": "2026-12-27T11:09:29Z",
         "source_ids": [
           "ridb:248167"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.470278,
+          42.848889
+        ]
+      },
+      "properties": {
+        "id": "ridb:233561",
+        "schema_version": 3,
+        "name": "NEBRASKA TAILWATERS",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Camping reservations can be made at Recreation.gov or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "NE",
+        "source": "recreation.gov",
+        "facility_id": "233561",
+        "description": "<h2>Overview</h2>\n<p><strong>Nebraska Tailwaters Campground </strong>is nestled along the Nebraska bank of the Missouri River, is a fun-filled camping destination just downstream of Gavins Point Dam and Lewis & Clark Lake. The 31,400-acre Lewis & Clark Lake and Gavins Point Dam are nestled in the golden, chalkstone-lined valley of the Missouri River growing into one of the most popular recreation destinations in the Great Plains. </p>\n<p>For more information, please visit the Gavins Point <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Gavins-Point/\" rel=\"nofollow\">Project Website</a>.</p>\n<h2>Recreation</h2>\n<p>Located just below Gavins Point Dam in the dam \"Tailwaters\" provides exceptional access to the Missouri River. A large 2-lane boat ramp, large parking area is available, along with an accessible fishing pier and many areas for bank fishing. The Lewis and Clark Lake area attracts more than 2 million visitors each year to its shores. Recreation opportunities around the lake include camping, fishing, hunting, hiking, boating, sailing, swimming, bird-watching, and photography.</p>\n\n<p>For the biking and hiking enthusiasts, three trails are available in the area. They include a paved trail that runs from Yankton to the Gavins Point area, a multi-use trail in the Gavins Point area and the Calumet Bluff hiking trail located near the visitor center. Wintertime activities include ice fishing, cross-country skiing, snowmobiling and sledding.</p>\n\n<p>Developed public parks and recreation areas surround the lake above and below Gavins Point Dam. Camping facilities provided by the Corps and the States of South Dakota and Nebraska include boat ramps, picnic areas, campsites with electricity, modern restrooms, playground equipment and trailer dump stations.</p>\n<h2>Facilities</h2>\n<p>Nebraska Tailwaters offers 36 campsites, 34 of these campsites have electric hookups and 2 of the campsites are non-electric and are for tent camping only. Amenities include modern shower facilities with flush toilets, river access with shore fishing, handicap accessible fishing pier, boat ramp, fish cleaning station and RV dump station. There is also a Group Camping Area with electric hookups, picnic shelter, fire pit, grill, and vault toilet. </p><h2>Natural Features</h2>\n<p>The campground sits on the south bank of the Missouri River, along the tailwaters of Gavins Point Dam. Surrounding the area is the golden, chalkstone-lined Missouri River Valley. Nebraska Tailwaters is known for its exceptional Bald Eagle viewing year-round, along with many other birds of prey. </p>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (402) 667-2546.\n<h2>Nearby Attractions</h2>\n<ul><li><p>The <a href=\"https://www.nwo.usace.army.mil/Missions/Dam-and-Lake-Projects/Missouri-River-Dams/Gavins-Point/\" rel=\"nofollow\">Lewis and Clark Visitor Center</a> , exhibits on Missouri River and area history including the Lewis and Clark Expedition with stunning views of Lewis and Clark Lake along with the Missouri River. Please contact the Lewis and Clark Visitor Center at (402) 667-2546 for more information.</p></li><li><p>The <a href=\"https://www.fws.gov/mountain-prairie/fisheries/gavinsPoint.php\" rel=\"nofollow\">Gavins Point National Fish Hatchery and Aquarium</a> </p></li><li><p>Visit nearby <a href=\"https://www.visityanktonsd.com/\" rel=\"nofollow\">Yankton, South Dakota</a> - the historic capitol of the Dakota Territory.</p></li></ul><h2>Charges &amp; Cancellations</h2>\n<p>Reservation changes and cancellations can be made on Recreation.gov or by calling 1-877-444-6777.  </p>\n\n<p>For more information on rules and policies regarding reservation cancellations and changes, please visit: <a href=\"https://www.recreation.gov/rules-reservation-policies\" rel=\"nofollow\">https://www.recreation.gov/rules-reservation-policies</a>.   </p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233561",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "managing_agency": "US Army Corps of Engineers",
+        "source_ids": [
+          "ridb:233561"
         ],
         "sources": [
           "recreation.gov"

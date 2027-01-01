@@ -3570,7 +3570,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233487",
         "source_retrieved_at": "2026-12-27T11:06:46Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-03-11"
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -3608,7 +3609,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233596",
         "source_retrieved_at": "2026-12-27T11:06:46Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-08-20"
+        "LastUpdatedDate": "2026-08-20",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -3646,7 +3648,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233600",
         "source_retrieved_at": "2026-12-27T11:06:46Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -3684,7 +3687,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233637",
         "source_retrieved_at": "2026-12-27T11:06:46Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-08-19"
+        "LastUpdatedDate": "2026-08-19",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -3722,7 +3726,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233791",
         "source_retrieved_at": "2026-12-27T11:06:46Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -12387,6 +12392,45 @@
         "source_retrieved_at": "2026-12-27T11:06:46Z",
         "FacilityTypeDescription": "Campground",
         "LastUpdatedDate": "2026-06-17"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -115.938056,
+          43.610278
+        ]
+      },
+      "properties": {
+        "id": "ridb:233313",
+        "schema_version": 3,
+        "name": "Macks Creek Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Reserve online or by phone at 1-877-444-6777. No transactions are conducted on site.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "ID",
+        "source": "recreation.gov",
+        "facility_id": "233313",
+        "description": "<h2>Overview</h2>\n<p>Macks Creek Campground is a very popular small campground just 25 miles from the Boise area along Arrowrock road off Highway 21 operated and managed by the US Army Corps of Engineers. The campground is reservation only May-September and closed to vehicle traffic the remainder of the year. Visitors make the trip to enjoy quality seasonal recreational activities like boating, swimming, camping, fishing, and hunting. Regular seasonal drawdowns occur each year which impact the recreational activities available at Lucky Peak Lake.\u00a0Verizon LTE is now available at the Camp Host site to make online reservations.</p><h2>Recreation</h2>\n<p>Boating, camping, fishing, swimming, water sports, hiking, biking, picnicking, and much more!</p>\n\n<p>The lake offers family-friendly outdoor recreation opportunities for both travelers and residents of the urban Boise area. Macks Creek Park offers scenic views and convenient access to lake recreation. <br><br>Anglers fish for rainbow trout, Kokanee and smallmouth bass. A boat ramp is located within the campground.</p>\n<h2>Facilities</h2>\n<p>This primitive, small park offers a handful of campsites on the shore of Lucky Peak Lake. Clean vault restrooms, hand-pumped drinking water, and an emergency telephone are provided. Verizon cellular is available at the Host Site.  During the reservation season, a volunteer Camp Host lives on-site and can provide information and assistance to park users. The Park Host does have scheduled days off and may not always be available during your stay. Parking availability is limited. Two businesses within 10 miles offer limited basic food and services.</p><h2>Natural Features</h2>\n<p>Lucky Peak Lake is located in the foothills of southwestern Idaho on the Boise River at an elevation of 3,055 feet. When full, the lake stretches 12 miles up-river, with 45 miles of shoreline and over 3,000 surface acres of water. <br><br>The campground tent sites are situated among shady trees along the lakeshore. The trailer spots are situated on the opposite side of the road from the tent sites with a wide open clear view of the lake and surrounding mountains. The surrounding mountains are consistent with sagebrush steppe, dotted with sagebrush and bitterbrush. <br><br>A variety of wildlife lives around Lucky Peak, including bald and golden eagles, mule deer, antelope, red-tailed hawks, California quail and chukar.</p>\n\n<h2>Nearby Attractions</h2>\n<p>Arrowrock Reservoir, operated by the Bureau of Reclamation, is nearby, as is the beautiful Boise National Forest. These areas provide additional camping, boating, fishing, hiking and sightseeing opportunities. Recreation at Arrowrock Reservoir is managed by the U.S. Forest Service. Check with the Boise National Forest office for rules, regulations, and temporary closures before visiting.</p><p>Cervidae Peak hiking trail.</p>\n<h2>Contact Info</h2>\nThis location has limited staffing. Please call (208) 343-0671 for general information.<h2>Charges &amp; Cancellations</h2>\n<p>The rules listed above for Changes and Cancellations apply to <a href=\"https://Recreation.gov\" rel=\"nofollow\">Recreation.gov</a> If you have a special need for assistance with your change or cancellation, please contact the facility directly. Full refunds for changes and cancellations may be made at the facility's discretion.</p><p><strong>Macks Creek Campground Cancellations & Changes:</strong></p><p><strong>Cancellations</strong>: Call the Lake Office or Camp Host to notify a staff member of any change or cancellation. You may cancel the day of prior to the start of your reservation at 12:00pm and still request a full refund. If you do not call to cancel or change, No Show Fees will apply.</p><p><strong>Changes</strong>: Call the Lake Office or Camp Host to notify a staff member of any change in your reservation. You may change 24 hours ahead of the start of your reservation and still request a refund if a staff member is available to assist you with changes. If you do not call to cancel or change, No Show Fees will apply.</p><p><strong>Lake Office</strong> : 208.343.0671<em> (Mon-Fri 8AM-4PM)</em> <strong>Campground Host</strong>: 208.344.4195<em> (May 15-Sept 15 Only)</em></p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233313",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-09-18",
+        "managing_agency": "US Army Corps of Engineers"
       }
     }
   ]

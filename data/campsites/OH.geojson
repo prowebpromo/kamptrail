@@ -302,7 +302,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233553",
         "source_retrieved_at": "2026-12-27T11:10:50Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-03-11"
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {

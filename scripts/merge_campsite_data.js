@@ -53,7 +53,7 @@ function memberEvidence(primary, secondary) {
 // evidence. A description copied from another record is marked with that record's id.
 function ownClassification(merged, primary, secondary) {
   if (secondary.id === primary.id) return;
-  for(const field of ['tourism','camping_activity']){
+  for(const field of ['tourism','camping_activity','managing_agency']){
     if(Object.hasOwn(primary,field))merged[field]=primary[field];else delete merged[field];
   }
   // A description copied from a different record is that record's wording. It is marked so it never
@@ -186,6 +186,9 @@ class CampsiteMerger {
       const keptOsm = p => osmIdentity(p) && p.facility_id == null && published.has(p.id);
       if ((keptOsm(p1) && p2.facility_id != null) || (keptOsm(p2) && p1.facility_id != null)) return false;
     }
+    // A campground on the Army Corps list has its own overnight campsites. Another facility number with a similar
+    // name is another record (Lofers Bend East and West share a point), often an old entry without campsites.
+    if (p1.facility_id != null && p2.facility_id != null && (p1.managing_agency || p2.managing_agency)) return false;
     const distance = this.calculateDistance(lat1, lon1, lat2, lon2);
     const name1 = p1.name || p1.Name || '';
     const name2 = p2.name || p2.Name || '';

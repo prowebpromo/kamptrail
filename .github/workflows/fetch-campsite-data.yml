@@ -117,6 +117,22 @@ jobs:
           set -euo pipefail
           git rev-parse HEAD > "$RUNNER_TEMP/history-baseline-ref"
           cp data/campsites/search-index.json "$RUNNER_TEMP/previous-search-index.json"
+      - name: Refresh the Army Corps campground list
+        # Public bulk export, no API key. The API's state list leaves out over a third of the Corps campgrounds. A failed download or a
+        # shrunken list keeps the saved list, and the state fetch below reads whichever list is saved.
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -uo pipefail
+          if [[ "$SOURCE_MODE" != osm ]]; then
+            if curl -fsSL --retry 3 --max-time 900 -o "$RUNNER_TEMP/ridb-corps.zip" https://ridb.recreation.gov/downloads/RIDBFullExport_V1_CSV.zip \
+              && python scripts/build_ridb_corps.py "$RUNNER_TEMP/ridb-corps.zip"; then
+              echo 'Army Corps campground list refreshed.' >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo 'Army Corps campground list refresh failed; saved list kept.' >> "$GITHUB_STEP_SUMMARY"
+            fi
+            rm -f "$RUNNER_TEMP/ridb-corps.zip"
+          fi
       - name: Refresh sources and rebuild visible snapshots
         shell: bash
         run: |

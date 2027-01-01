@@ -323,3 +323,23 @@ test('a published OSM alias keeps its own current record alongside the Recreatio
     assert.deepEqual(snapshot.features.map(f => f.properties.id).sort(), [osm.properties.id, ridb.properties.id]);
   }
 });
+
+test('an Army Corps campground keeps its own facility when a similar name is close by', async () => {
+  const agency = 'US Army Corps of Engineers', ridb = (id, name, extra = {}) => point({id:`ridb:${id}`, facility_id:String(id), schema_version:3, source:'recreation.gov', name, type:'established', ...extra});
+  const ids = async features => (await new CampsiteMerger().mergeDatasets([{features}])).features.map(f => f.properties.id).sort();
+  // Two campgrounds that share a point, and an old entry of the same name without campsites.
+  const east = ridb(232628, 'LOFERS BEND EAST', {managing_agency:agency}), west = ridb(233716, 'LOFERS BEND WEST', {managing_agency:agency});
+  const old = ridb(248330, 'Bush Recreation Area', {type:'other'}), bush = ridb(272174, 'BUSH RECREATION AREA', {managing_agency:agency});
+  assert.deepEqual(await ids([west, east]), ['ridb:232628', 'ridb:233716']);
+  for (const order of [[old, bush], [bush, old]]) assert.deepEqual(await ids(order), ['ridb:248330', 'ridb:272174']);
+  // Other agencies' records and the same facility seen twice are grouped as before.
+  assert.equal((await ids([old, ridb(272174, 'BUSH RECREATION AREA')])).length, 1);
+  assert.deepEqual(await ids([bush, structuredClone(bush)]), ['ridb:272174']);
+});
+
+test('the Army Corps mark stays with its own record', () => {
+  const agency = 'US Army Corps of Engineers', merger = new CampsiteMerger();
+  const osm = {id:'osm:node:5', osm_id:5, osm_type:'node', name:'Pine', source:'openstreetmap'}, own = {id:'ridb:42', facility_id:'42', schema_version:3, name:'Pine', source:'recreation.gov', managing_agency:agency};
+  assert.ok(!Object.hasOwn(merger.mergeProperties(osm, own), 'managing_agency'));
+  assert.equal(merger.mergeProperties(own, osm).managing_agency, agency);
+});

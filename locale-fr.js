@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.74.3', messages:{
+  global.KampTrailI18nFr = {version:'2.75.0', messages:{
   "Other record saved": "Autre fiche enregistrée",
   "Two records describe this campground. Check the other record for its own fees and reviews.": "Deux fiches décrivent ce camping. Consultez l’autre pour ses tarifs et avis.",
   "This area and the campground share a pin. The pin does not identify a dispersed campsite.": "Ce secteur et le camping partagent un repère. Il ne désigne pas un emplacement de camping dispersé.",
@@ -369,6 +369,9 @@
   "Rest areas": "Aires de repos",
   "Free camping": "Camping gratuit",
   "BLM land": "Terrains du BLM",
+  "Army Corps": "Corps du génie",
+  "Army Corps campgrounds": "Campings du Corps du génie de l’armée",
+  "Only campgrounds that Recreation.gov lists for the US Army Corps of Engineers are shown. Choose a state, then use Filters for rig length and hookups. The list is incomplete. Confirm dates and fees on Recreation.gov.": "Seuls les campings que Recreation.gov attribue au Corps du génie de l’armée des États-Unis sont affichés. Choisissez un État, puis utilisez les filtres pour la longueur du véhicule et les raccordements. La liste est incomplète. Confirmez les dates et les tarifs sur Recreation.gov.",
   "How it works": "Fonctionnement",
   "Recently viewed": "Consultés récemment",
   "Recently viewed places": "Lieux consultés récemment",

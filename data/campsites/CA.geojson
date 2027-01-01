@@ -10106,7 +10106,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233314",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -10638,7 +10639,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233414",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-03-11"
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -10676,7 +10678,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233431",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-09-24"
+        "LastUpdatedDate": "2026-09-24",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -10714,7 +10717,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233437",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-04-18"
+        "LastUpdatedDate": "2026-04-18",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -10752,7 +10756,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233439",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-10-09"
+        "LastUpdatedDate": "2026-10-09",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -10828,7 +10833,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233521",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -10866,7 +10872,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233537",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -10904,7 +10911,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233568",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-10-09"
+        "LastUpdatedDate": "2026-10-09",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -11018,7 +11026,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233683",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-04-01"
+        "LastUpdatedDate": "2026-04-01",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -11094,7 +11103,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233692",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -11360,7 +11370,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233754",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -11512,7 +11523,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233779",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -22988,7 +23000,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/270421",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-08-25"
+        "LastUpdatedDate": "2026-08-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -24053,6 +24066,399 @@
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
         "LastUpdatedDate": "2026-07-06"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.897222,
+          37.124722
+        ]
+      },
+      "properties": {
+        "id": "ridb:233509",
+        "schema_version": 3,
+        "name": "HIDDEN VIEW",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Reservations must be made prior to occupying any campsite.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "233509",
+        "description": "<h2>Overview</h2>\nHidden View Campground is located at Hensley Lake in the foothills of central California, 50 miles north of Fresno. The lake area offers many recreational opportunities, such as swimming, water skiing, fishing and hiking, and attracts a growing number of visitors per year. It is within a short drive to Yosemite, Kings Canyon and Sequoia National Parks, as well as Sierra National Forest.\n<br/><br/>\nThe 1,500-acre lake was created by the construction of Hidden Dam on the Fresno River. With over 20 miles of shoreline, it is a popular vacation spot for families and those who enjoy water activities. <h2>Recreation</h2>\n<p>The area is packed with opportunities for outdoor fun. Campers enjoy boating, water skiing and fishing on the water. Bank fishermen have easy access to the lake's shoreline. <br><br><br>Lake fishing is particularly good in the coves where largemouth black bass, crappie, bluegill and catfish are found in abundance. Rainbow trout are stocked in the lake each winter.<br><br><br>On the other side of the lake, there is a swim beach, a disc golf course and a hiking, mountain biking and equestrian trail. One hiking trail is located within walking distance of the campground.<br><br><br><br>Educational programs are offered by request. Please call the Park Headquarters at 559-831-7040.\u00a0</p>\n<h2>Facilities</h2>\n<p>Hidden View campground provides 53 campsites, including two group campsites. Some sites have electric hookups, and all campsites are located within walking distance of the lake and boat ramp.</p><p>Campsites are highly variable. Please review site information carefully before making your reservation.</p><h2>Natural Features</h2>\nHidden View is located on the shores of Hensley Lake and is surrounded by the oak woodlands of the Sierra Nevada foothills, offering a mixture of sun and shade. <br/><br/>\nThe area has significant historical value as it was once home to the Miwok and Yokut Native American Tribes.\n<h2>Contact Info</h2>\nFor facility specific information, please call (559) 831-7040.\n<h2>Nearby Attractions</h2>\nYosemite National Park is about one hour north, and Sequoia and Kings Canyon National Parks are about 1.5 hours southeast of the facility.\n<br/><br/>\n<a href=\"http://www.nps.gov/yose/index.htm\" rel=\"nofollow\">Yosemite National Park</a>\n<br/><br/>\n<a href=\"http://www.nps.gov/seki/index.htm\" rel=\"nofollow\">Sequoia and Kings Canyon National Parks</a>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233509",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-21",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.177778,
+          39.236667
+        ]
+      },
+      "properties": {
+        "id": "ridb:233532",
+        "schema_version": 3,
+        "name": "KYEN CAMPGROUND AND OAK GROVE DAY USE AREA",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "233532",
+        "description": "<h2>Overview</h2>\n<p>Kyen Campground and Oak Grove Day-Use Area are conveniently situated on Lake Mendocino, in California's Northern Coast Range where redwood forests meet wine country. The lake is formed by the Coyote Dam on the East Fork of the Russian River and offers a wide variety of recreational opportunities, including boating, swimming, picnicking, fishing, hiking, mountain biking, disc golf, and horseback riding.</p><h2>Recreation</h2>\n<p>The 1,822-acre lake provides abundant boating, swimming and water skiing opportunities. Anglers will find sunfish, smallmouth bass, striped bass, crappie, white and channel catfish, bluegill and perch.<br><br><br>Several miles of trails wind around Lake Mendocino, including the 3-mile Shakota Trail, which begins in the Pomo Recreation Area just west of the campground and offers beautiful views of the lake.</p>\n<h2>Facilities</h2>\n<p>Kyen Campground offers 93 family sites within walking distance of the lake. The Oak Grove Day-Use Area has two group picnic shelters, one of which is reservable. Several family picnic sites with tables and grills are available on a first come, first served basis. Additional group picnic shelters and family sites are available in the nearby Pomo Recreation Area.<br><br>Amenities include flush and vault toilets, showers, drinking water, a dump station and boat ramp.<br></p>\n<h2>Natural Features</h2>\nLake Mendocino lies in the scenic rolling hills of Coyote Valley. Groves of oak mixed with manzanita and pines forest the area, offering limited shade and an excellent bird and wildlife habitat.\n<h2>Nearby Attractions</h2>\nThe charming city of Ukiah, less than 15 minutes away, offers a variety of shopping and dining opportunities, museums and golf courses. The Ukiah Farmer's Market runs Saturday mornings and Tuesday evenings throughout the summer, offering fresh produce, local wines, arts and crafts and live music.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233532",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-04-25",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.902222,
+          36.080278
+        ]
+      },
+      "properties": {
+        "id": "ridb:233655",
+        "schema_version": 3,
+        "name": "TULE",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "233655",
+        "description": "<h2>Overview</h2>\n<p>Tule Campground is located at Success Lake in the Sierra Nevada foothills just 8 miles east of Porterville, California. A variety of outdoor recreational activities abound, including boating, kayaking and fishing. During the summer, join Park Rangers for Campfire Programs, fun activities, and giveaways every Saturday evening at the campground registration building.</p><h2>Recreation</h2>\nThe lake provides great opportunities for boating and swimming. Kayaking the lake's quiet, unpopulated coves is a favorite activity. Anglers fish for bass, crappie, catfish, bluegill and the occasional trout. <h2>Facilities</h2>\nThe campground is open year round and offers 103 sites, several of which have electric hookups. Flush toilets, showers, drinking water and a dump station are provided.   \nPlaygrounds and boat ramps are located on-site. Campfire programs are presented at the amphitheater on Saturdays from Memorial Day weekend to Labor Day weekend.  Campground gates are closed from 10p.m. to 6 a.m.  <h2>Natural Features</h2>\nSuccess Lake, when full, covers 82,500 acre-feet of water with a surface area of 2,450 acres. One acre-foot is equal to 325,872 gallons of water!<br/>\n<br/>\nThe campground sits on the northeastern shore of the lake, in an area dotted with sparse stands of trees. Shade is limited, but  springtime wildflowers bloom on the surrounding foothills, creating a beautiful display of color.\n<h2>Contact Info</h2>\nFor local information, please call (559) 783-9200 or call (559) 784-0215 for general information.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233655",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-06-18",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.122142,
+          39.320476
+        ]
+      },
+      "properties": {
+        "id": "ridb:247867",
+        "schema_version": 3,
+        "name": "Alpine Meadow Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Payment will be made through Recreation.gov",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "247867",
+        "description": "<h2>Overview</h2>\n<p>Located close to Lake Tahoe, Truckee, and Reno, Martis has a beautiful, peaceful campground off the beaten path.  Martis Creek area features hiking, biking, canoeing, kayaking, and catch and release trout fishing.</p>\n<h2>Recreation</h2>\n<p>Fishing, kayaking, canoeing, walking, bicycling, picnicing.  And of course camping.</p>\n<h2>Facilities</h2>\n<p>Vault toilets, potable water available at campground entrance, ampitheater.</p>\n<h2>Natural Features</h2>\n<p>Mountains, alpine valley, pine trees, lake, wild animals.</p>\n\n<h2>Nearby Attractions</h2>\n<p>Lake Tahoe, Truckee, Northstar, Reno, Virginia City</p>\n<h2>Charges &amp; Cancellations</h2>\n<p>As per Recreation.gov policy.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/247867",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.0095,
+          37.750722
+        ]
+      },
+      "properties": {
+        "id": "ridb:10029004",
+        "schema_version": 3,
+        "name": "McHenry Avenue Recreation Area",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Individual Site: $20 Group Site: $60",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown",
+          "position": "One campsite at this campground. Recreation.gov gives no point for the campground itself."
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "10029004",
+        "description": "<h2>Overview</h2>\n<p>McHenry Avenue Campground is part of the park system scattered along the lower Stanislaus River within the foothills of the Sierra Nevada. The environmental campground boasts quiet, peaceful tent sites situated close to the river\u2019s edge. The scenic recreation areas and river access points are popular for activities such as rafting, picnicking, hiking and much more.  Stanislaus River Parks is often referred to as the \u201cstring of pearls\u201d since they serve as charming, quiet oasis running through a number of small towns and cities.</p>\n<h2>Recreation</h2>\n<p>The campground offers an excellent base camp for exciting recreation opportunities.  The park boasts walking and hiking trails, picnic areas and river access points for fishing and boating.\u00a0\u00a0</p>\n<h2>Facilities</h2>\n<p>McHenry Avenue Recreation Area Campground is one of three reservable campgrounds in Stanislaus River Parks\u2019 system. Its amenities include flush toilets and potable water near the campsites. Each campsite contains a picnic table, fire ring, and a lantern holder. Campers must park their vehicles in the campground parking lot. No vehicles are permitted at campsites.</p><h2>Natural Features</h2>\n<p>The campground scenery is a pleasant mix of Fremont cottonwoods, Valley Oaks and the occasional elderberry bush, offering sporadic shade with dispersed rays of sunshine. Nearby, grasses, shrubs and seasonal wildflowers fill the open spaces.</p><p>Wildlife is also plentiful in the park with mule deer, acorn woodpeckers, scrub jays, foxes and squirrels among lots of other fauna.\u00a0</p>\n<h2>Nearby Attractions</h2>\n<p>Within 35 min drive, campers can explore the historic town of Knights Ferry, rich with history of the gold rush era.  Within the historic district, lies Knights Ferry Recreation Area, home to the longest covered bridge west of the Mississippi River and a National Historic Landmark dedicated in 2014.  The park boasts walking and hiking trails, picnic areas and river access points.  Visitors can learn about the area when they visit the Knights Ferry Visitors Center, which contains a small museum highlighting local, natural, and cultural resources.</p>\n<p>Visitors have a unique opportunity to make reservations with local rafting companies to journey down the Stanislaus River.  During the summer months, rafters can enjoy guided and self-guided floats down the lower Stanislaus River.  For thrill seekers, the fall season brings perfect flows for advanced white water in the Goodwin Canyon.\u00a0</p>\n<p>Fall also brings thousands of Chinook salmon returning to the Stanislaus River to spawn, completing and beginning their lifecycles.  Onlookers, can view the spawning salmon from several river access points along the river.</p>\n<h2>Charges &amp; Cancellations</h2>\n<p>Contact Recreation.gov for changes or cancellations.\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10029004",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-21",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.805642,
+          37.785314
+        ]
+      },
+      "properties": {
+        "id": "ridb:10029012",
+        "schema_version": 3,
+        "name": "Valley Oak Recreation Area",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Individual Sites: $20 Group Site: $50",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown",
+          "position": "One campsite at this campground. Recreation.gov gives no point for the campground itself."
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "10029012",
+        "description": "<h2>Overview</h2>\n<p>Valley Oak Campground is part of the park system scattered along the lower Stanislaus River within the foothills of the Sierra Nevada. The environmental campground boasts quiet, peaceful tent sites situated next to the river\u2019s edge. The scenic recreation areas and river access points are popular for activities such as rafting, picnicking, hiking and much more.  Stanislaus River Parks is often referred to as the \u201cstring of pearls\u201d since they serve as charming, quiet oasis running through a number of small towns and cities.\u00a0</p>\n<h2>Recreation</h2>\n<p>The campground offers an excellent base camp for exciting recreation opportunities.  The park boasts walking and hiking trails, picnic areas and river access points for fishing and boating.\u00a0\u00a0</p>\n<h2>Facilities</h2>\n<p>Valley Oak Recreation Area Campground is one of three reservable campgrounds in Stanislaus River Parks\u2019 system. Its primitive amenities include vault toilets and non-potable water near the campsites. Each campsite contains a picnic table, fire ring, and a lantern holder. Campers park their vehicles in the front lot and walk approximately one-quarter (1/4) mile to their campsites.\u00a0</p>\n<h2>Natural Features</h2>\n<p>The campground scenery is a pleasant mix of Fremont cottonwoods, Valley Oak and the occasional elderberry bush, offering excellent shade with dispersed rays of sunshine. Nearby, grasses, shrubs and seasonal wildflowers fill the open spaces.</p>\n<p>Wildlife is also plentiful in the park with mule deer, acorn woodpeckers, scrub jays, foxes and squirrels among lots of other fauna.\u00a0</p>\n\n\n<h2>Nearby Attractions</h2>\n<p>Within a short 15 min drive, campers can explore the historic town of Knights Ferry, rich with history of the gold rush era.  Within the historic district, lies Knights Ferry Recreation Area, home to the longest covered bridge west of the Mississippi River and a National Historic Landmark dedicated in 2014.  The park boasts walking and hiking trails, picnic areas and river access points.  Visitors can learn about the area when they visit the Knights Ferry Visitors Center, which contains a small museum highlighting local, natural, and cultural resources.</p>\n<p>Visitors have a unique opportunity to make reservations with local rafting companies to journey down the Stanislaus River.  During the summer months, rafters can enjoy guided and self-guided floats down the lower Stanislaus River.  For thrill seekers, the fall season brings perfect flows for advanced white water in the Goodwin Canyon.\u00a0</p>\n<p>Fall also brings thousands of Chinook salmon returning to the Stanislaus River to spawn, completing and beginning their lifecycles.  Onlookers, can view the spawning salmon from several river access points along the river.\u00a0</p>\n<h2>Charges &amp; Cancellations</h2>\n<p>Contact Recreation.gov for changes or cancellations.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10029012",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-22",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.713677,
+          37.811893
+        ]
+      },
+      "properties": {
+        "id": "ridb:10048998",
+        "schema_version": 3,
+        "name": "Horseshoe Road Recreation Area",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Individual Sites: $20 Group Site: $50",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown",
+          "position": "One campsite at this campground. Recreation.gov gives no point for the campground itself."
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "10048998",
+        "description": "<h2>Overview</h2>\n<p>Horseshoe Road Campground is part of the park system scattered along the lower Stanislaus River within the foothills of the Sierra Nevada. The environmental campground boasts quiet, peaceful tent sites situated next to the river\u2019s edge. The scenic recreation areas and river access points are popular for activities such as rafting, picnicking, hiking and much more. Stanislaus River Parks is often referred to as the \u201cstring of pearls\u201d since they serve as charming, quiet oasis running through a number of small towns and cities.</p>\n<h2>Recreation</h2>\n<p>The campground offers an excellent base camp for exciting recreation opportunities. The park boasts walking and hiking trails, picnic areas and river access points for fishing and boating.</p>\n<h2>Facilities</h2>\n<p>Horseshoe Road Recreation Area Campground is one of three reservable campgrounds in Stanislaus River Parks\u2019 system. Its primitive amenities include vault toilets. Each campsite contains a picnic table, fire ring, and a lantern holder. Campers park their vehicles in the front lot and walk approximately three quarters (3/4) mile to their campsites.</p><h2>Natural Features</h2>\n<p>The campground scenery is a pleasant mix of Fremont cottonwoods, Valley oaks and the occasional Elderberry bush, offering excellent shade with dispersed rays of sunshine. Nearby, grasses, shrubs and seasonal wildflowers fill the open spaces.</p>\n<p>Wildlife is also plentiful in the park with mule deer, acorn woodpeckers, scrub jays, foxes and squirrels among lots of other fauna.\u00a0</p>\n\n<h2>Nearby Attractions</h2>\n<p>Within a short 10 min drive, campers can explore the historic town of Knights Ferry, rich with history of the gold rush era. Within the historic district, lies Knights Ferry Recreation Area, home to the longest covered bridge west of the Mississippi River and a National Historic Landmark dedicated in 2014. The park boasts walking and hiking trails, picnic areas and river access points. Visitors can learn about the area when they visit the Knights Ferry Visitors Center, which contains a small museum highlighting local, natural, and cultural resources.</p>\n<p>Visitors have a unique opportunity to make reservations with local rafting companies to journey down the Stanislaus River. During the summer months, rafters can enjoy guided and self-guided floats down the lower Stanislaus River. For thrill seekers, the fall season brings perfect flows for advanced white water in the Goodwin Canyon.\u00a0</p>\n<p>Fall also brings thousands of Chinook salmon returning to the Stanislaus River to spawn, completing and beginning their lifecycles. Onlookers, can view the spawning salmon from several river access points along the river.</p>\n<h2>Charges &amp; Cancellations</h2>\n<p>Contact Recreation.gov for changes or cancellations.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10048998",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-04-28",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.262479,
+          39.23938
+        ]
+      },
+      "properties": {
+        "id": "ridb:10294618",
+        "schema_version": 3,
+        "name": "Englebright Lake Boat-In Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Payment will be made through Recreation.gov",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "10294618",
+        "description": "<h2>Overview</h2>\n<p>Englebright Lake is nestled in the steep Yuba River canyon, of the Sierra Nevada foothills. This location offers a unique boat-in camping experience, several species of sport fish, abundant wildlife, and year round water-based recreational activities for enthusiasts and families alike. Located between Grass Valley and Yuba City off State Route 20.</p>\n<h2>Recreation</h2>\n<p>Englebright Lake is a destination fishery, providing anglers with a variety of options including small and large mouth bass, trout and Kokanee salmon. The boat-in campground has 51 sites that include a fire ring, lantern hanger, picnic table and tent pad.\u00a0</p>\n<h2>Facilities</h2>\n<p>Campsites are accessed by boat only. Sites are remote with no hookups. Vault toilets are available within walking distance. Be sure to pack potable water with you before heading to your campsite. Some of the campsites are located in open, grassy areas while others are tucked into wooded areas. A marina convenience store is located on the lake and accessible by land or water.</p>\n<h2>Natural Features</h2>\n<p>Englebright Lake is located in the Sierra Nevada foothills, within a steep canyon with notable waterfalls and abundant wildlife. A mix of agricultural land and thick forest surround the lake and campgrounds.\u00a0</p>\n\n<h2>Nearby Attractions</h2>\n<p>Narrows Day Use Area, Joe Miller Recreation Area, Bridgeport State Park and New Bullards Bar Reservoir are nearby.</p>\n<h2>Charges &amp; Cancellations</h2>\n<p>As per Recreation.gov policy.\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10294618",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.96645,
+          37.207221
+        ]
+      },
+      "properties": {
+        "id": "ridb:10327316",
+        "schema_version": 3,
+        "name": "Wildcat Recreation Area Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "10327316",
+        "description": "<h2>Overview</h2>\n<p>Wildcat Recreation Area Campground on Eastman Lake is a perfect launchpad for activities like canoeing, birding and hiking. Tucked in the Sierra Nevada foothills, the area attracts abundant wildlife like bobcats, golden eagles, mountain lions, hawks and wood ducks. Wildcat Recreation Area Campground includes three equestrian sites with horse corrals.\u00a0</p>\n<h2>Recreation</h2>\n<p>Eastman Lake is the first designated Trophy Bass Fishery, by the California Department of Fish and Wildlife. Both young and old anglers will find fishing on Eastman lake a satisfying challenge. Wildcat Recreation Area Campground at Buchanan Dam, H.V. Eastman Lake is a perfect launchpad for activities like horseback riding, birding and hiking.\u00a0</p><h2>Facilities</h2>\n<p>Wildcat Recreation Area Campground facility offers areas for camping, horse corrals, water, BBQs , fire pits, picnic tables, toilets, and access to showers.</p><h2>Natural Features</h2>\n<p>The rolling hills around Buchanan Dam, H.V. Eastman Lake are surrounded by tall grasses and scattered oak trees, giving way to stunning mountain views.\u00a0\u00a0</p>\n<p>The lake features 1,780 surface acres, fed by the cool waters of the Chowchilla River.</p>\n\n<h2>Nearby Attractions</h2>\n<p>The Sierra National Forest is a short drive to the east of the campground.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10327316",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.962846,
+          37.208191
+        ]
+      },
+      "properties": {
+        "id": "ridb:10327336",
+        "schema_version": 3,
+        "name": "Wildcat Equestrian Area",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "10327336",
+        "description": "<h2>Overview</h2>\n<p>Wildcat Equestrian Area at Buchanan Dam, H.V. Eastman Lake is a perfect launchpad for activities like horseback riding, birding and hiking. Tucked in the Sierra Nevada foothills, the area attracts abundant wildlife like bobcats, bald eagles, golden eagles, and hawks. Wildcat Equestrian Area is a equestrian group area with water, vault toilets, horse corrals and hitching posts.\u00a0</p>\n<h2>Recreation</h2>\n<p>Wildcat Equestrian Area at Buchanan Dam, H.V. Eastman Lake is a perfect launchpad for activities like horseback riding, birding and hiking.\u00a0</p>\n<h2>Facilities</h2>\n<p>Wildcat Equestrian Area facility offeres areas for camping, horse hitching posts and corrals, water, bbq, fire pits, picnic tables, vault toilets, and access to showers.</p>\n<h2>Natural Features</h2>\n<p>The rolling hills around Buchanan Dam, H.V. Eastman Lake are surrounded by tall grasses and scattered oak trees, giving way to stunning mountain views.\u00a0</p>\n\n<p>The lake features 1,780 surface acres, fed by the cool waters of the Chowchilla River.</p>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (559) 689-3255.\n<h2>Nearby Attractions</h2>\n<p>The Sierra National Forest is a short drive to the east of the campground.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10327336",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
       }
     }
   ]

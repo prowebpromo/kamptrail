@@ -228,6 +228,86 @@
         "FacilityTypeDescription": "Facility",
         "LastUpdatedDate": "2026-02-25"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.507817,
+          32.702191
+        ]
+      },
+      "properties": {
+        "id": "ridb:10052157",
+        "schema_version": 3,
+        "name": "South Abutment East",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Non-Electic Sites $12.00 per night. *Displayed rates do not reflect discounts, taxes, or incremental charges.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown",
+          "position": "One campsite at this campground. Recreation.gov gives no point for the campground itself."
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "LA",
+        "source": "recreation.gov",
+        "facility_id": "10052157",
+        "description": "<h2>Overview</h2>\n<p>South Abutment East sits upstream of Bayou Bodcau Dam. The small quiet campground is a Class B campground, and is open year-round to visitors. Bodcau Creek and Reservoir provides fishing and boating opportunities, along with hiking/biking trails and other recreation. Bayou Bodcau is a large wildlife management area, and is very popular during hunting season for deer and other wild game.\u00a0</p>\n\n<p>Downtown Bossier City and Shreveport are only a 30-45 minute drive away, and have many opportunities for other interests such as museums and restaurants. Bodcau is well off the main travel roads, so traffic and other noise issues are of no concern.\u00a0</p>\n\n<p>The campground has no designated fee booth and is by-reservation-only, so all reservations must be made through recreation.gov. Reservations can be made up to 6 months in advance or upon arrival; we recommend reserving prior to entering the campground.</p>\n\n<p>For more information on Bayou Bodcau, please visit the following website. (https://www.mvk.usace.army.mil/Missions/Recreation/Bayou-Bodcau/)</p>\n\n<h2>Recreation</h2>\n<p>South Abutment East offers visitors many recreation opportunities.</p>\n\n<p>Within the immediate recreation area, a boat ramp gives access to Bayou Bodcau Reservoir; a life jacket loaner station is available free of charge. A mountain bike/hiking trail starts just across the street in Tom Merrill Recreation area. The trail system loops back and forth and is approximately 7 miles long. A playground/exercise area is located just outside the campground and within walking distance. Additionally, there is a large picnic shelter which can be rented out for special events.</p>\n\n<p>Water activities, such as boating, kayaking/canoing and fishing are available on both sides of the dam. Gravel boat ramps allow for small boats to put in on either side. The Bayou is home to numerous fish species including Black Bass, Spotted Bass, Crappie, Catfish, Buffalo, Carp, Gar, Bowfin and various species of bream and sunfish.\u00a0</p>\n\n<p>Hunting is available in the wildlife management areas around the project during regular hunting season. Numerous game species can be hunted, including squirrel, rabbits, dove, quail and other species of small game, deer, turkey, and waterfowl.\u00a0</p>\n\n<p>For the non-consumptive users, bird watching is a common recreational activity with the opportunity to observe non-game species such as great blue herons, several species of hawks, and owls. Yellow, black and white, yellow-throated, magnolia, prairie and yellow-rumped warblers are birds regularly seen on the area. Numerous species of reptiles, amphibian and insects can also be studied.</p>\n\n<p>The Louisiana Dept. of Wildlife & Fisheries operates a free rifle range on the area. The range is 200 yards long and has covered rests for shooting. The range can accommodate rifles, handguns, shot guns and archery. It is supervised by an approved Range Officer and is open to the public on regularly scheduled days. Targets, sand bags and ear plugs are provided.</p>\n\n<p>Finally, the John Haygood Nature Trail is located near the Durden House Environmental Education Center and consists of a .75 mile paved trail. The Durden House is a historical site, and Rangers can provide interpretive opportunities with special emphasis on history, cultural resources, natural resources, water safety, and environmental education.</p>\n<h2>Facilities</h2>\n<p>South Abundant East Recreation Area has 12 campsites, all of which are primitive and contain a fire ring, grill, picnic table, lantern pole, and trash can. All campsites are shaded, and feel like they are nestled within the forest. All sites are within walking distance of the water and the life jacket loaner station at the boat ramp. Amenities at this recreation area include flush toilets, disc golf course, bike/hike trail, boat ramp and life jacket loaner station.\u00a0</p>\n\n<p>12 Tent sites with:</p>\n<p>-Firepit and Grill</p>\n<p>-Picnic Table</p>\n<p>-Lantern Hangar</p>\n<p>-Trash can</p>\n\n<p>Facilities available for all campers:</p>\n<p>-Flush toilets</p>\n<p>-Potable water spigot\u00a0</p>\n<h2>Natural Features</h2>\n<p>Bayou Bodcau is 33,500 acres of public land, much of which consists of moss-laden cypress swamps. The area also consists of lowland and upland areas, consisting of mixed deciduous or pine forests. Bayou Bodcau is considered a \"dry reservoir\", and only fills up during periods of high rainfall. The creek can be slow moving and almost stagnant during the dry summer, but a swift and deep torrent during the cooler winter.</p>\n\n<p>The area is home to a diverse group of natural areas, and hosts some rare and endangered species. Alligators, beaver and more can be found amongst the forest and swamps. Cypress Swamps, Bottomland Forests, Morse Clay Calcareous Prairies and more can be found within the project boundaries. The project is also home to some of the largest trees in the state, and such \"Champion Trees\" have been found and recorded at multiple locations throughout the park.\u00a0</p>\n\n<p>Bodcau is also home to 500 acre Ivan Lake, which is a small but well-maintained lake for fishing and boating. The lake is known to be popular with local fisherman, and wildlife such as Bald Eagles can be spotted there.</p>\n\n<h2>Nearby Attractions</h2>\n<p>There are many other nearby attractions including Tom Merrill Recreation Area, the Durden House, the Rifle Range, a Horse Camp and Horse Trails, ATV/UTV Trails, and Ivan Lake. Ivan Lake is a small local lake well known for fishing, boating and birding.</p>\n\n<p>Bossier City and Shreveport are within 30 to 45 minutes drive of the campground. The area consists of many different attractions, including museums, a minor league Hockey team, and Barksdale Air Force Base, which has a small museum attached to it. Bossier City also has a large Convention Center where events are often held.</p>\n\n<p>There's also other natural attractions, including Red River Wildlife Refuge in Bossier City.\u00a0</p>\n<h2>Charges &amp; Cancellations</h2>\n<p>Last minute changes and cancellations may be subject to additional fees.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10052157",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.513761,
+          32.699127
+        ]
+      },
+      "properties": {
+        "id": "ridb:10052170",
+        "schema_version": 3,
+        "name": "Tom Merrill Recreation Area",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Standard Electric Site $15.00 per night. Non-electric Site $12.00 per night. *Displayed rates do not reflect discounts, taxes, or incremental charges.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown",
+          "position": "One campsite at this campground. Recreation.gov gives no point for the campground itself."
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "LA",
+        "source": "recreation.gov",
+        "facility_id": "10052170",
+        "description": "<h2>Overview</h2>\n<p>Tom Merrill Recreation Area sits downstream of Bayou Bodcau Dam, along the Bodcau Creek. The small quiet campground provides all the facilities of a Class A campground, and is open year-round to visitors. Bodcau Creek provides fishing and boating opportunities, along with hiking/biking trails and other recreation. Bayou Bodcau is a large wildlife management area, and is very popular during hunting season for deer and other wild game.\u00a0</p>\n\n<p>Downtown Bossier City and Shreveport are only a 30-45 minute drive away, and have many opportunities for other interests such as museums and restaurants. Bodcau is well off the main travel roads, so traffic and other noise issues are of no concern.\u00a0</p>\n\n<p>The campground has no designated fee booth and is by-reservation-only, so all reservations must be made through recreation.gov. Reservations can be made up to 6 months in advance or upon arrival; we recommend reserving prior to entering the campground.</p>\n\n<p>For more information on Bayou Bodcau, please visit the following website. (https://www.mvk.usace.army.mil/Missions/Recreation/Bayou-Bodcau/)</p>\n\n<h2>Facilities</h2>\n<p>Tom Merrill Recreation Area has 20 campsites, all of which have electric hookups. Some campsites are closer to the forest, while some are more open within the park. All sites are within walking distance of the water. Amenities at this recreation area include flush toilets, showers, playground, outdoor exercise equipment, dump station, a game cleaning station, disc golf course, and bike trail. The outlet channel, where Bodcau Reservoir drains into the Bodcau Creek, is an excellent place for fishing.\u00a0</p>\n\n<p>20 RV/Tent sites (1 Handicap Accessible) with:</p>\n<p>-20/30/50 AMP Hookup</p>\n<p>-Water Hookup</p>\n<p>-Firepit and Grill</p>\n<p>-Picnic Table</p>\n<p>-Lantern Hangar</p>\n<p>-RV Pad\u00a0</p>\n<p>Facilities available for all campers:</p>\n<p>-Picnic Shelter (requires separate reservation)</p>\n<p>-Playground</p>\n<p>-Showerhouse & Bathroom</p>\n<p>-Game Cleaning Station</p>\n<p>-Dump station\u00a0</p>\n\n\n<p>Campground Host available for assistance when stationed on site.</p>\n<h2>Natural Features</h2>\n<p>Bayou Bodcau is 33,500 acres of public land, much of which consists of moss-laden cypress swamps. The area also consists of lowland and upland areas, consisting of mixed deciduous or pine forests. Bayou Bodcau is considered a \"dry reservoir\", and only fills up during periods of high rainfall. The creek can be slow moving and almost stagnant during the dry summer, but a swift and deep torrent during the cooler winter.</p>\n\n<p>The area is home to a diverse group of natural areas, and hosts some rare and endangered species. Alligators, beaver and more can be found amongst the forest and swamps. Cypress Swamps, Bottomland Forests, Morse Clay Calcareous Prairies and more can be found within the project boundaries. The project is also home to some of the largest trees in the state, and such \"Champion Trees\" have been found and recorded at multiple locations throughout the park.\u00a0</p>\n\n<p>Bodcau is also home to 500 acre Ivan Lake, which is a small but well-maintained lake for fishing and boating. The lake is known to be popular with local fisherman, and wildlife such as Bald Eagles can be spotted there.</p>\n\n<h2>Nearby Attractions</h2>\n<p>There are many other nearby attractions including South Abundant East Recreation Area, the Durden House, the Rifle Range, a Horse Camp and Horse Trails, ATV/UTV Trails, and Ivan Lake. Ivan Lake is a small local lake well known for fishing, boating and birding.\u00a0</p>\n<p>Bossier City and Shreveport are within 30 to 45 minutes drive of the campground. The area consists of many different attractions, including museums, a minor league Hockey team, and Barksdale Air Force Base, which has a small museum attached to it. Bossier City also has a large Convention Center where events are often held.\u00a0</p>\n<p>There's also other natural attractions, including Red River Wildlife Refuge in Bossier City.\u00a0</p>\n<h2>Charges &amp; Cancellations</h2>\n<p>Last minute changes and cancellations may be subject to additional fees.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10052170",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-12-01",
+        "managing_agency": "US Army Corps of Engineers"
+      }
     }
   ]
 }

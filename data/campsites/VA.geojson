@@ -644,7 +644,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233442",
         "source_retrieved_at": "2026-12-27T11:13:10Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-03-27"
+        "LastUpdatedDate": "2026-03-27",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -682,7 +683,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233515",
         "source_retrieved_at": "2026-12-27T11:13:10Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -720,7 +722,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233545",
         "source_retrieved_at": "2026-12-27T11:13:10Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-03-27"
+        "LastUpdatedDate": "2026-03-27",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -796,7 +799,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233610",
         "source_retrieved_at": "2026-12-27T11:13:10Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-11-30"
+        "LastUpdatedDate": "2026-11-30",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -834,7 +838,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233616",
         "source_retrieved_at": "2026-12-27T11:13:10Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -872,7 +877,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/233687",
         "source_retrieved_at": "2026-12-27T11:13:10Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
       }
     },
     {
@@ -2393,6 +2399,202 @@
         "source_retrieved_at": "2026-12-27T11:13:10Z",
         "FacilityTypeDescription": "Campground",
         "LastUpdatedDate": "2026-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.325833,
+          36.588333
+        ]
+      },
+      "properties": {
+        "id": "ridb:233563",
+        "schema_version": 3,
+        "name": "NORTH BEND PARK",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "VA",
+        "source": "recreation.gov",
+        "facility_id": "233563",
+        "description": "<h2>Overview</h2>\n<p>North Bend Park is located on John H. Kerr Reservoir, a 50,000-acre lake that extends 39 miles up the wooded, cove-studded shoreline of the Roanoke River in Virginia and North Carolina. North Bend is the largest park on Kerr Lake and is located near Kerr Dam and the Corps Visitor Assistance Center.<br>  <br>Kerr Reservoir, also known as Buggs Island Lake, was created with the construction of the John H. Kerr Dam in 1952. Its 800 miles of wooded shoreline stretch across six counties and two states and offer countless recreation opportunities for visitors.</p>\n<h2>Recreation</h2>\n<p>Public lands around the lake are open to hunting with appropriate state licenses. Game species include whitetail deer, wild turkey, bobwhite quail, mourning dove, gray squirrel, cottontail rabbit, fox and raccoon. Resident waterfowl species include wood duck, black duck, mallard and Canadian geese.<br>  <br>There are 26 Wildlife Management Areas around the lake that provide year-round opportunities for hiking, wildlife viewing, birding and more. Buggs Island, located immediately below the dam, attracts migrating bald eagles in the winter and osprey in the summer, as well as gulls, great blue herons, waterfowl and the occasional river otter. <br>  <br>Several trails are available for hiking and biking. The 1.5-mile Liberty Nature Trail and 5.5-mile Robert Munford Trail both offer hikes within a short drive from the campground.<br>  <br>The lake is widely known for fishing, with large-mouth bass, striped bass, crappie and flathead catfish available. Virginia Department of Wildlife Resources regulate hunting and fishing on the Virginia side of Kerr Lake.</p>\n<h2>Facilities</h2>\n<p>Visitors to North Bend Park will enjoy the lakeside views and wildlife watching. More than 200 sites for tents or RVs, and amenities like hot showers, flush toilets and a dump station provide a comfortable camping experience. Each camping area has its own swim beach. North Bend Park also has a large day use area with picnic shelters and a swim beach, 3 boat launching ramps, an amphitheater, a disc golf course and a paved 1.5 mile bicycle trail.</p>\n<h2>Natural Features</h2>\nNorth Bend Park is forested and offers plenty of shade. Wildlife viewing is popular just below Kerr Dam, where waterfowl and Bald Eagles can be observed year around. This area, called Tailrace Park, has a wheelchair accessible canoe/kayak launch into the river, and is part of the Virginia Blueways Trail.\n<h2>Contact Info</h2>\nBetween 04/01/2024 and 10/31/2024 this location is staffed. Please call (434) 738-0059 to speak with local staff. From 11/01/2024 to 03/31/2025 this location is unstaffed. Please call (434) 738-6143 for general information.\n<h2>Nearby Attractions</h2>\nAbout a half-mile away, at the intersection of Mays Chapel Road and State Route 4, visitors will find the Joseph S.J. Tanner II Environmental Education Center. The center has interpretive programs and exhibits for the public from Memorial Day through Labor Day, on Saturdays and Sundays.\n  \nGas, groceries, firewood and restaurants are located within 2 miles and also within 20 minutes in Boydton and South Hill, Virginia.<h2>Charges &amp; Cancellations</h2>\n<ul>\n<li><strong>Changing Reservations:</strong></li>\n<ul>\n<li>There is no change fee if a visitor extends or shortens a reservation, as long as the change includes dates from the original reservation. Additionally, there is no change fee if the visitor wants to switch sites that are the same price with the same reservation dates in the same facility.</li>\n<li>If a visitor wants to switch dates that are entirely outside of the original reservation dates, there is a <strong>$10 change fee.</strong></li>\n<li>If a reservation is made that includes dates beyond the maximum booking window, that reservation cannot be changed until 18 days have passed from the original booking date.</li>\n<li>Once a reservation date has begun, visitors cannot change a reservation using the online system or through the Call Center. Onsite staff will assist with changes or cancellations.</li>\n</ul>\n<li><strong>Cancellations:</strong></li>\n<ul>\n<li>Visitors may cancel their reservation prior to arrival both on-line and through the call center. A <strong>$10 service fee</strong> will be withheld from any refund for a cancellation.</li>\n<li>A visitor who cancels a reservation the day before or on the day of arrival will pay a <strong>$10.00 service fee AND forfeit the first night's </strong>approved rate including tax and applicable add-on. Cancellations for a one-night reservation will forfeit the entire amount paid and will not be subject to an additional service fee.</li>\n<li>Visitors who cancel a group overnight facility reservation less than 14 days prior to arrival date will pay a <strong>$10 service fee AND forfeit the first night\u2019s</strong> rate.</li>\n</ul>\n<li><strong>No-Shows:</strong></li>\n<ul>\n<li>A no-show visitor is one who does not arrive at a campground and does not cancel the reservation by check-out time on the day after the scheduled arrival date. Staff will hold a campsite until check-out time on the day following the arrival date.</li>\n<li>No-shows are assessed <strong>$20.00 service fee and forfeit the first night's</strong> rate, taxes and applicable add-on for a campsite.</li>\n</ul>\n<li><strong>Early Departures:</strong></li>\n<ul>\n<li>Visitors are requested to notify staff at the facility if they depart early to allow others to use the site.</li>\n<li>If the visitor chooses to depart early, they may forfeit the approved rate and applicable tax and applicable add-on for the day of departure. If a visitor departs prior to the scheduled check-out date, they may be eligible for a partial refund. Visitors may notify the Recreation.gov call center to request a refund of remaining unused nights. If a visitor requests a refund for an early departure after the facility check-out time (3 pm) has passed, the visitor will not be refunded for that night and is eligible for a refund on any additional nights that will not be used.</li>\n</ul>\n<li><strong>Refunds:</strong></li>\n<ul>\n<li>Visitors may submit a refund request through their Recreation.gov profile within 7 days of the end date of their reservation. Visitors may also initiate a refund request through the call center at any time after their reservation has ended.</li>\n<li>Refunds for debit or credit card payments will be issued as a credit to the original bank or credit card used to pay.</li>\n<li>For check or cash purchases, Recreation.gov will mail a Treasury check for refunds of cash, check, or money order payments to the address associated with the reservation. Treasury check refunds may take up to 6-8 weeks to arrive.</li>\n<li>In the event of an emergency closure, the Recreation.gov team or facility manager will refund all fees and will attempt to notify you using the contact information within the Recreation.gov visitor profile.</li>\n</ul>\n</ul>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/233563",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-27",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.410058,
+          37.149722
+        ]
+      },
+      "properties": {
+        "id": "ridb:251947",
+        "schema_version": 3,
+        "name": "CRANESNEST CAMPGROUND (VA)",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "The only payment type accepted on site is major credit and/or debit card. We do not accept cash nor check. On-site reservation subject to ranger availability. For best results, please utilize recreation.gov or call 877-444-6777!",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "VA",
+        "source": "recreation.gov",
+        "facility_id": "251947",
+        "description": "<h2>Overview</h2>\n<p>The John W. Flannagan Dam &amp; Reservoir Area boasts an expansive lake nestled in the rolling green Cumberland Mountains of southwest Virginia, offering visitors an oasis of recreation in the summer months. The nearby dam, built primarily for flood control for the Cranesnest and Pound Rivers, creates a breathtaking lake that is maintained at nearly 1,400 feet above sea level.   This facility is an ideal spot for picnicking, water activities and hiking.</p><h2>Recreation</h2>\n<p>Flannagan's reputation as a fisherman's paradise is well-known. Visitors can enjoy secluded coves of deep, clean water that are well-stocked with bass, walleye and trout. Boating, canoeing, whitewater rafting and biking top the long list of activities available nearby.</p><h2>Facilities</h2>\n<p>The campground offers campsites with electric hookup options, bath houses, playgrounds, launch ramps and picnic shelters with grills and horseshoe pits which provide an ideal location for parties and other get-togethers.</p><h2>Natural Features</h2>\n<p>The John W. Flannagan Dam, completed in 1964, carves out a 1,145-acre lake with nearly 40 miles of beautiful shoreline in the lush Virginia mountains.</p>\n<h2>Nearby Attractions</h2>\n<p>Breaks Interstate Park is nearby, offering lodging, dining, a museum, gift shop, rafting, canoeing, rock climbing and other outdoor activities.</p><h2>Charges &amp; Cancellations</h2>\n<p>Changes and cancellations subject to potential fees and cancellations are not automatically subject to refund.  </p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/251947",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-07-26",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.44171,
+          37.194085
+        ]
+      },
+      "properties": {
+        "id": "ridb:251949",
+        "schema_version": 3,
+        "name": "POUND RIVER CAMPGROUND (VA)",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "VA",
+        "source": "recreation.gov",
+        "facility_id": "251949",
+        "description": "<h2>Overview</h2>\n<p>The John W. Flannagan Dam &amp; Reservoir Area boasts an expansive lake nestled in the rolling green Cumberland Mountains of southwest Virginia, offering visitors an oasis of recreation in the summer months. The nearby dam, built primarily for flood control for the Cranesnest and Pound Rivers, creates a breathtaking lake that is maintained at nearly 1,400 feet above sea level.  This facility is an ideal spot for picnicking, water activities and hiking.</p><h2>Recreation</h2>\n<p>Flannagan's reputation as a fisherman's paradise is well-known. Visitors can enjoy secluded coves of deep, clean water that are well-stocked with bass, walleye and trout. Boating, canoeing, whitewater rafting and biking top the long list of activities available nearby.</p><h2>Facilities</h2>\n<p>Campgrounds with electric hook up options, bath houses, playgrounds, launch ramps and picnic shelters with grills, electrical hookups, a playground, and horseshoe pits provide an ideal location for parties and other get-togethers.</p><h2>Natural Features</h2>\n<p>The John W. Flannagan Dam, completed in 1964, carves out a 1,145-acre lake with nearly 40 miles of beautiful shoreline in the lush Virginia mountains.</p>\n<h2>Nearby Attractions</h2>\n<p>Breaks Interstate Park is nearby, offering lodging, dining, a museum, gift shop, rafting, canoeing, rock climbing and other outdoor activities.</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/251949",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-06-22",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.378767,
+          37.235188
+        ]
+      },
+      "properties": {
+        "id": "ridb:251954",
+        "schema_version": 3,
+        "name": "LOWER TWIN CAMPGROUND (VA)",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "VA",
+        "source": "recreation.gov",
+        "facility_id": "251954",
+        "description": "<h2>Overview</h2>\n<p>The John W. Flannagan Dam & Reservoir Area boasts an expansive lake nestled in the rolling green Cumberland Mountains of southwest Virginia, offering visitors an oasis of recreation in the summer months. The nearby dam, built primarily for flood control for the Cranesnest and Pound Rivers, creates a breathtaking lake that is maintained at nearly 1,400 feet above sea level.  This facility is an ideal spot for picnicking, water activities and hiking.</p><h2>Recreation</h2>\n<p>Flannagan's reputation as a fisherman's paradise is well-known. Visitors can enjoy secluded coves of deep, clean water that are well-stocked with bass, walleye and trout. Boating, canoeing, whitewater rafting, and biking top the long list of activities available nearby.</p><h2>Facilities</h2>\n<p>The campground offers campsites with electric hookup options, bath houses, playgrounds, launch ramps and picnic shelters with grills and horseshoe pits which provide an ideal location for parties and other get-togethers.</p><h2>Natural Features</h2>\n<p>The John W. Flannagan Dam, completed in 1964, carves out a 1,145-acre lake with nearly 40 miles of beautiful shoreline in the lush Virginia mountains.</p>\n<h2>Contact Info</h2>\nFor local information, please call (276) 865-1016 or call (276) 835-9544 for general information.\n<h2>Nearby Attractions</h2>\n<p>Breaks Interstate Park is nearby, offering lodging, dining, a museum, gift shop, rafting, canoeing, rock climbing and other outdoor activities.</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/251954",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.039766,
+          36.806766
+        ]
+      },
+      "properties": {
+        "id": "ridb:10075441",
+        "schema_version": 3,
+        "name": "Deer Island",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown",
+          "position": "One campsite at this campground. Recreation.gov gives no point for the campground itself."
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "VA",
+        "source": "recreation.gov",
+        "facility_id": "10075441",
+        "description": "<h2>Overview</h2>\n<p>Deer Island is a boat-access only campground with 21 primitive sites available by reservation only. The sites are non-site specific. The closest launch ramp for Deer Island, from April 1st through October 31st, is located in the Salthouse Branch campground. During our non-peak season, from November 1st until March 31st, you may launch from Twin Ridge, Goose Point, or Ramp 1. Potable water and pit toilets are located on the island.\u00a0</p>\n\n<p>Philpott Lake Virtual Tour: <a href=\"https://corpslakes.erdc.dren.mil/visitors/virtual/philpott/tour.html\" rel=\"nofollow\">https://corpslakes.erdc.dren.mil/visitors/virtual/philpott/tour.html</a>\u00a0</p>\n<h2>Recreation</h2>\n<p>The lake provides visitors with great boating and swimming opportunities. Anglers enjoy fishing for large and smallmouth bass, walleye, bluegill, crappie and catfish. Many miles of hiking and biking trails surround Philpott Lake, allowing visitors to get out and explore this scenic area.</p>\n<h2>Natural Features</h2>\n<p>Philpott Lake covers 2,900 acres and has 100 miles of shoreline. The lake's steep, rocky banks meet beautiful mixed forests of oak, maple, hickory, pine and cedar. Wildlife is abundant throughout the area: Deer, turkeys, squirrels, raccoons, and a variety of songbirds and waterfowl are commonly viewed.</p>\n\n<h2>Nearby Attractions</h2>\n<p>The lake is adjacent to Fairystone State Park and Fairystone Farms Wildlife Management Area, which includes 5,300 acres of public recreational lands.\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10075441",
+        "source_retrieved_at": "2026-12-31T23:10:57Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "US Army Corps of Engineers"
       }
     }
   ]

@@ -10,7 +10,8 @@ for(const [mode,check]of [
  ['rest-areas',()=>KampTrailLayers.isOn('Official rest areas')&&kamptrailFilters.entryLayer==='rest-areas'],
  ['dump-stations',()=>KampTrailServices.getCategories().join()==='dump'&&kamptrailFilters.entryLayer==='dump-stations'],
  ['free-camping',()=>kamptrailFilters.cost==='free'],
- ['blm',()=>kamptrailFilters.catalogueSource==='blm'&&KampTrailLayers.isOn('Public land (BLM, USFS, NPS)')]
+ ['blm',()=>kamptrailFilters.catalogueSource==='blm'&&KampTrailLayers.isOn('Public land (BLM, USFS, NPS)')],
+ ['army-corps',()=>kamptrailFilters.catalogueSource==='corps']
 ])test(mode+' launch opens its intent directly and replaces stale filters',async({page})=>{
  await page.addInitScript(()=>localStorage.setItem('kt_filters_mvp',JSON.stringify({rigLength:60,cost:'paid',amenities:['shower']})));
  await ready(page,'/?mode='+mode+'&state=UT');await expect(page.locator('body')).toHaveClass(/kt-workspace/);await expect(page.locator('.kt-home-hero')).toBeHidden();expect(await page.evaluate(check)).toBe(true);expect(await page.evaluate(()=>kamptrailFilters.rigLength)).toBe(0);if(mode==='blm'){await expect.poll(()=>page.evaluate(()=>KampTrailData.getVisibleCampsites().length)).toBeGreaterThan(0);expect(await page.evaluate(()=>KampTrailData.getVisibleCampsites().every(s=>s.properties.source==='Bureau of Land Management'))).toBe(true);}if(mode==='free-camping')expect(await page.evaluate(()=>KampTrailData.getVisibleCampsites().every(s=>s.properties.fee_status==='free'))).toBe(true);await expect(page.locator('#kt-entry-state')).toBeVisible();await expect(page.locator('#kt-use-nudge')).toBeHidden();await expect(page.locator('#beta-testing')).toBeHidden();
@@ -86,11 +87,11 @@ test('prepared BoB article CTAs stay usable without scripts and fit narrow and w
 for(const viewport of [{width:1440,height:1000},{width:390,height:844}])test('homepage intent choices reach the existing views without location permission '+viewport.width,async({page})=>{
  await page.setViewportSize(viewport);
  await page.addInitScript(()=>{window.nearRequests=0;Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition(){window.nearRequests++;}}});});
- const modes=[['overnight-parking',()=>kamptrailFilters.type==='parking'],['rest-areas',()=>KampTrailLayers.isOn('Official rest areas')&&kamptrailFilters.entryLayer==='rest-areas'],['dump-stations',()=>KampTrailServices.getCategories().join()==='dump'&&kamptrailFilters.entryLayer==='dump-stations'],['free-camping',()=>kamptrailFilters.cost==='free'],['blm',()=>kamptrailFilters.catalogueSource==='blm'&&KampTrailLayers.isOn('Public land (BLM, USFS, NPS)')]];
+ const modes=[['overnight-parking',()=>kamptrailFilters.type==='parking'],['rest-areas',()=>KampTrailLayers.isOn('Official rest areas')&&kamptrailFilters.entryLayer==='rest-areas'],['dump-stations',()=>KampTrailServices.getCategories().join()==='dump'&&kamptrailFilters.entryLayer==='dump-stations'],['free-camping',()=>kamptrailFilters.cost==='free'],['blm',()=>kamptrailFilters.catalogueSource==='blm'&&KampTrailLayers.isOn('Public land (BLM, USFS, NPS)')],['army-corps',()=>kamptrailFilters.catalogueSource==='corps']];
  for(const [mode,check]of modes){
   await page.goto('/',{waitUntil:'domcontentloaded'});
   const hero=page.locator('.kt-home-hero'),choices=page.locator('.kt-intent-shortcuts');
-  await expect(choices.locator('a')).toHaveCount(5);
+  await expect(choices.locator('a')).toHaveCount(6);
   await expect(hero.locator('[data-install-open]')).toHaveCount(0);
   const last=await choices.locator('a').last().boundingBox();expect(last.y+last.height).toBeLessThanOrEqual(viewport.height);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -100,4 +101,21 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}])test('ho
   await page.waitForFunction(check);await expect(page.locator('body')).toHaveClass(/kt-workspace/);await expect(page.locator('#kt-entry-state')).toBeVisible();
   expect(await page.evaluate(()=>window.nearRequests)).toBe(0);
  }
+});
+test('the Army Corps view works by state, rig length and hookups, and leaves when asked',async({page})=>{
+ await ready(page,'/?mode=army-corps&state=AR');
+ const shown=()=>page.evaluate(()=>KampTrailData.getVisibleCampsites().map(f=>({id:f.properties.id,agency:f.properties.managing_agency})));
+ await expect.poll(async()=>(await shown()).length).toBeGreaterThan(0);
+ expect((await shown()).every(x=>x.id.startsWith('ridb:')&&x.agency==='US Army Corps of Engineers')).toBe(true);
+ await expect(page.locator('#kt-entry-state')).toContainText('Army Corps campgrounds');
+ await page.locator('#filters').click();await page.locator('#f-length').fill('30');await page.locator('#f-length').press('Tab');
+ await page.locator('[name="f-hookup"]').first().check();
+ // The map can still be settling on the state, so the filters are compared on one fixed set of listings.
+ const kept=await page.evaluate(()=>{const sites=KampTrailData.getAllCampsites(),f=window.kamptrailFilters,n=x=>DataQuality.applyFilters(sites,x).length;return {both:n(f),corps:n({catalogueSource:'corps'}),all:sites.length};});
+ expect(kept.both).toBeGreaterThan(0);expect(kept.both).toBeLessThan(kept.corps);expect(kept.corps).toBeLessThan(kept.all);
+ expect((await shown()).every(x=>x.agency==='US Army Corps of Engineers')).toBe(true);
+ expect(await page.evaluate(()=>[KampTrailBeta.entry.mode,kamptrailFilters.catalogueSource,kamptrailFilters.rigLength])).toEqual(['army-corps','corps',30]);
+ await page.locator('#kt-f-close').click();await page.getByRole('button',{name:'Show all campsites',exact:true}).click();
+ await expect(page.locator('#kt-entry-state')).toBeHidden();expect(page.url()).not.toContain('mode=');
+ await expect.poll(async()=>(await shown()).some(x=>!x.agency)).toBe(true);
 });
