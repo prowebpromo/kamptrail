@@ -62,3 +62,19 @@ test('in the saved catalogue, no BLM area the rule leaves out is listed, and any
   for (const id of ['blm-area:10000410', 'blm-area:10003316', 'blm-area:1752', 'blm-area:15155']) assert.ok(history.has(id), id);
   for (const site of live.values()) if (site.m.b) assert.equal(site.m.f, 'unknown', site.id);
 });
+// 2.76.1: the same problem in the Forest Service feed. Reviewed by record id, because "no camping" there is usually about one trail or lot.
+const USFS_DAY_USE = ['usfs:5780', 'usfs:5990', 'usfs:11303', 'usfs:12130', 'usfs:44713', 'usfs:55000', 'usfs:65312', 'usfs:66083', 'usfs:84207'];
+const forest = (id, name, extra = {}) => area(id, name, {source: 'US Forest Service', sources: ['US Forest Service'], camping_activity: 'Campground Camping', type: 'established', ...extra});
+test('the nine reviewed Forest Service day-use sites are not published, and each opens a notice', () => {
+  const live = new Set(JSON.parse(fs.readFileSync('data/campsites/search-index.json', 'utf8')).sites.map(s => s.id));
+  const history = History.historyMap(JSON.parse(fs.readFileSync('data/campsites/withdrawn.json', 'utf8')));
+  for (const id of USFS_DAY_USE) {
+    assert.equal(DQ.normalizeFeature(forest(id, 'Some Campground')), null, id);
+    assert.equal(live.has(id), false, id); assert.ok(history.has(id), id);
+  }
+});
+test('a campground that only mentions day use or a closure stays listed', () => {
+  assert.ok(DQ.normalizeFeature(forest('usfs:1', 'River Campground', {description: 'The picnic area is day use only. No overnight camping at the trailhead.'})));
+  const spruce = JSON.parse(fs.readFileSync('data/campsites/search-index.json', 'utf8')).sites.find(s => s.id === 'usfs:58073');
+  assert.equal(spruce.m.o, 'temporarily closed');
+});

@@ -23,6 +23,7 @@ import fee_text  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://gis.blm.gov/arcgis/rest/services/recreation/BLM_Natl_Recreation_Sites_Facilities/MapServer'
 OUT = ROOT / 'data' / 'sources' / 'blm.json'
+FEE_REVIEWS = Path(__file__).resolve().parent / 'fixtures' / 'blm_fee_overrides.json'
 PAGE_SIZE = 1000
 MAX_ROWS = 30000
 MAX_PAGES = 100
@@ -163,6 +164,24 @@ def quarantined_record(row, spec, layer):
             'reason': reason}
 
 
+def fee_reviews():
+    """Hand-read BLM pages that say a charge applies. Malformed evidence stops the import."""
+    data = json.loads(FEE_REVIEWS.read_text())
+    if data.get('schema_version') != 1 or not isinstance(data.get('records'), list):
+        raise RuntimeError('Invalid BLM maintained fee evidence')
+    reviews = {}
+    for record in data['records']:
+        key = str(record.get('facility_id') or '')
+        parsed = urllib.parse.urlsplit(record.get('source_url', ''))
+        date.fromisoformat(record['retrieved_at'])
+        # This list can only take a free label away.
+        if (not key or key in reviews or not record.get('name') or parsed.scheme != 'https' or parsed.netloc != 'www.blm.gov'
+                or fee_text.classify(record.get('text', ''))[0] != 'paid'):
+            raise RuntimeError('Duplicate or incomplete BLM maintained fee evidence')
+        reviews[key] = record
+    return reviews
+
+
 def to_feature(row, spec, retrieved, layer):
     try:
         lat, lng = float(row[spec['lat']]), float(row[spec['lng']])
@@ -179,6 +198,10 @@ def to_feature(row, spec, retrieved, layer):
     desc_status, desc_cost, conflict = description_fee(row, layer)
     # Conclusive disagreement stays unknown; never silently replace a known fee.
     conflict = conflict or {status, desc_status} == {'free', 'paid'}
+    review = fee_reviews().get(str(key)) if layer == 8 else None
+    if review and (fee_text.clean(review['name']).casefold() != name.casefold() or retrieved < review['retrieved_at']):
+        review = None
+    conflict = conflict or bool(review and status in ('free', 'conditional'))
     if conflict:
         status, cost = 'unknown', None
     elif ((status == 'unknown' and desc_status in ('free', 'conditional'))
@@ -195,6 +218,9 @@ def to_feature(row, spec, retrieved, layer):
         text = fee_text.clean(row.get(field))
         if text and (field == spec['fee'] or desc_status != 'unknown' or conflict):
             evidence.append(evidence_record(text, field, key, url, retrieved, row.get('LastUpdatedDate')))
+    if review:
+        evidence.append({**evidence_record(fee_text.clean(review['text']), 'official_page.Charges & Cancellations', key, review['source_url'], review['retrieved_at'], None),
+                         'evidence_kind': 'maintained_official_page_observation'})
     stay = fee_text.clean(row.get('StayLimit'))
     props = {
         'id': f"{spec['prefix']}:{key}",

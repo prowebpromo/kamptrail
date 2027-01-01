@@ -258,5 +258,21 @@ class BLMCompletenessTests(unittest.TestCase):
             self.assertFalse(output.with_suffix('.json.tmp').exists())
 
 
+class MaintainedPageTest(unittest.TestCase):
+    def feature(self, retrieved='2027-01-02', **extra):
+        value = row('274721', 'Yellowbottom Recreation Site', 44.58891, -122.37336, **{'FacilityUseFeeDescription': 'No Fees', 'FacilityDescription': '', **extra})
+        return blm.to_feature(value, blm.LAYERS[8], retrieved, 8)['properties']
+
+    def test_a_page_that_says_fees_apply_removes_the_free_label(self):
+        p = self.feature()
+        self.assertEqual((p['fee_status'], p['cost'], p['fee_conflict'], p['fee_text']), ('unknown', None, True, 'No Fees'))
+        self.assertEqual(p['fee_evidence_records'][-1]['retrieved_at'], '2027-01-01')
+
+    def test_it_never_changes_a_paid_fee_another_site_or_an_earlier_read(self):
+        self.assertEqual(self.feature(FacilityUseFeeDescription='$12 per night')['fee_status'], 'paid')
+        self.assertEqual(self.feature(FacilityName='Another Site')['fee_status'], 'free')
+        self.assertEqual(self.feature('2026-12-31')['fee_status'], 'free')
+
+
 if __name__ == '__main__':
     unittest.main()

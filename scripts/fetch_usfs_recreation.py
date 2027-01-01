@@ -372,6 +372,17 @@ def standard_nightly_fee(text):
     return all(clause in STANDARD_DISCOUNT_CLAUSES for clause in clauses)
 
 
+NO_CAMPING_NOW = re.compile(r'^\W*day[ -]use only\W+no camping\W+due to\b', re.I)
+
+
+def agency_open_status(row):
+    """A description that opens by barring camping for a stated cause outranks a blank status field."""
+    status = (row.get('openstatus') or '').strip().lower() or None
+    if status in (None, 'none') and NO_CAMPING_NOW.match(fee_text.clean(row.get('recareadescription')) or ''):
+        return 'temporarily closed'
+    return status
+
+
 def to_feature(row, retrieved):
     if secondary_rejection(row):
         return None
@@ -474,7 +485,7 @@ def to_feature(row, retrieved):
         },
         'retrieved_at': retrieved, 'source_updated_at': None,
         'discovery_method': row.get('_discovery', 'primary_markeractivity'),
-        'open_status': (row.get('openstatus') or '').strip().lower() or None,
+        'open_status': agency_open_status(row),
         'season': ' to '.join(v for v in (row.get('open_season_start'), row.get('open_season_end')) if v) or None,
         'restrictions': fee_text.clean(row.get('restrictions')) or None,
         'description': fee_text.clean(row.get('recareadescription')) or None,
