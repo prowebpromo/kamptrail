@@ -19,6 +19,23 @@ test('a reviewed record decides over the map tag',()=>{
   assert.equal(freeDump(tagged,review({})).basis,'osm','a review with no price confirms nothing about the fee');
   assert.ok(freeDump(tagged,review({status:'closed',closure_type:'seasonal'})));
 });
+test('a reviewed free price never stands in for public access',()=>{
+  const reviews=Services.validateReviews(JSON.parse(require('node:fs').readFileSync('data/services/dump-reviews.json','utf8'))).records;
+  // The exact records as read on 2026-12-25: the price is free, and the source does not say a visitor may use the station.
+  const cedar={status:'listed',access:'unknown',price:'Complimentary per Recreation.gov.'},potwisha={status:'listed',access:'unknown',price:'Free per Recreation.gov.'};
+  const listed=new Set(load().items.filter(r=>r.kind==='dump').map(r=>r.id));
+  for(const [id,name,exact] of [['osm:node:12945157901',/^Cedar Pass/,cedar],['osm:node:11777688764',/^Potwisha/,potwisha]]){
+    assert.match(reviews[id].name,name);
+    for(const tags of [{},{fee:'no'},{fee:'no',access:'yes'}]){
+      assert.equal(freeDump(dump(tags),exact),null,id);
+      assert.equal(freeDump(dump(tags),{...exact,access:undefined}),null,id);
+      assert.deepEqual(freeDump(dump(tags),{...exact,access:'public'}),{basis:'review',access:'public'},id+' returns once public access is stated');
+    }
+    if(reviews[id].access!=='public')assert.equal(listed.has(id),false,id);
+  }
+  for(const r of load().items)if(r.kind==='dump'&&reviews[r.id])assert.equal(reviews[r.id].access,'public',r.id);
+  assert.deepEqual(freeDump(dump({fee:'no'})),{basis:'osm',access:'not_stated'},'an unreviewed map label is unchanged');
+});
 test('only public RV tank fills tagged as drinking water qualify',()=>{
   for(const tags of [{drinking_water:undefined},{drinking_water:'no'},{amenity:'drinking_water'},{amenity:undefined,waterway:'water_point'},{access:'private'},{access:'customers'}])assert.equal(drinkableFill(water(tags)),null,JSON.stringify(tags));
   assert.equal(drinkableFill(dump({fee:'no',drinking_water:'yes'})),null,'a dump station rinse tap is not a fill');
