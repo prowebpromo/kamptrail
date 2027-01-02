@@ -1,0 +1,81 @@
+name: Live Chrome acceptance 353
+on:
+  push:
+    branches: [qa/live-353-chrome-b645aa4]
+    paths: ['.github/workflows/accept-353.yml']
+permissions: {}
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: npm install --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+      - run: |
+          node <<'JS'
+          const {chromium}=require('playwright-core'), assert=require('node:assert/strict');
+          const home='https://kamptrail.com/', id='G-VQE0H1DNKL';
+          const wait=ms=>new Promise(r=>setTimeout(r,ms));
+          (async()=>{
+            let live=false;
+            for(let i=0;i<80;i++){
+              const r=await fetch(home+'release.json?qa353='+Date.now());
+              if((await r.text()).includes('b645aa4369b806eafe45dccef36a287c14d04bae')){live=true;break}
+              await wait(5000)
+            }
+            assert(live,'merge missing from release.json');
+            const b=await chromium.launch({channel:'chrome',args:['--incognito']});
+            console.log('QA Chrome',b.version(),'release b645aa4');
+            await Promise.all([false,true].map(async mobile=>{
+              const label=mobile?'phone':'desktop', log=(...v)=>console.log('QA',label,...v);
+              const c=await b.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile});
+              const p=await c.newPage(); p.setDefaultTimeout(12000);
+              let phase='fresh',hits=[],ids=[],bad=[],ok=0;
+              c.on('request',r=>{
+                const u=new URL(r.url());
+                if(!/google-analytics|googletagmanager|doubleclick|analytics.google|\/collect/.test(u.hostname+u.pathname))return;
+                if(phase!=='allow')bad.push(phase);
+                const q=u.searchParams;
+                log(phase,u.hostname,u.pathname,q.get('id'),q.get('tid'));
+                if(q.has('id'))ids.push(q.get('id'));
+                if(u.pathname.includes('collect')){
+                  for(const line of (r.postData()||'').split('\n')){
+                    const a=new URLSearchParams(line),ev=a.get('en')||q.get('en');
+                    ids.push(a.get('tid')||q.get('tid'));hits.push(ev);log('event',ev);
+                  }
+                }
+              });
+              c.on('response',r=>{if(r.url().includes('/g/collect')){log('response',r.status());if(r.ok())ok++}});
+              p.on('pageerror',e=>log('error',e.message.slice(0,120)));
+              const go=async(path='')=>{await p.goto(home+path,{waitUntil:'domcontentloaded'});assert.equal(await p.locator('meta[name=kamptrail-version]').getAttribute('content'),'2.76.2');await wait(2000)};
+              const button=name=>p.getByRole('button',{name,exact:true}).first();
+              const settings=async()=>{if(!await p.locator('#kt-analytics-settings[open]').count())await p.locator('#kt-analytics-settings summary').click()};
+              const check=async()=>{
+                await go('?mode=dump-stations');
+                const btn=p.getByRole('button',{name:'Check highway dumps by date'}).filter({visible:true}).first();
+                if(!await btn.isVisible()&&await p.locator('#results-toggle[aria-expanded=false]').isVisible())await p.locator('#results-toggle').click();
+                await btn.click();
+                const d=p.locator('#dump-route-dialog');
+                assert.match(await d.innerText(),/68 directional listings/);
+                await d.locator('select').first().selectOption('WA');
+                await d.locator('select').nth(1).selectOption('I-90');
+                await d.locator('select').last().selectOption('EB');
+                await d.locator('input').fill('2027-01-15');
+                log(phase,(await d.innerText()).split('Reset').pop().slice(0,190));
+                assert.match(await d.innerText(),/Indian John Hill/);
+                assert(await d.evaluate(x=>x.scrollWidth<=x.clientWidth+1&&x.getBoundingClientRect().right<=innerWidth));
+                if(phase==='allow')await d.getByText('Check agency report',{exact:true}).first().click();
+                await wait(3500);
+              };
+              try{
+                await go();await settings();await button('Decline').click();phase='denied';await check();
+                await go();await settings();phase='allow';await button('Allow optional analytics').click();await wait(3500);await check();
+                await go();await settings();await button('Revoke and clear choice').click();await wait(1500);phase='revoked';await go();
+                log('summary',JSON.stringify({bad,ids,hits,ok}));
+                assert(!bad.length&&ok&&ids.every(x=>x===id));
+                for(const ev of ['page_view','kt_dump_open','kt_dump_filter','kt_dump_source'])assert(hits.includes(ev),ev);
+                log('PASS')
+              }catch(e){log('FAIL',e.message.slice(0,600),(await p.locator('body').innerText()).slice(0,350));process.exitCode=1}
+              finally{await c.close()}
+            }));await b.close()
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
