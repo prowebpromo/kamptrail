@@ -30,7 +30,7 @@ jobs:
               const c=await b.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile});
               const p=await c.newPage(); p.setDefaultTimeout(12000);
               let phase='fresh',hits=[],ids=[],bad=[],ok=0;
-              c.on('request',r=>{
+              p.on('request',r=>{
                 const u=new URL(r.url());
                 if(!/google-analytics|googletagmanager|doubleclick|analytics.google|\/collect/.test(u.hostname+u.pathname))return;
                 if(phase!=='allow')bad.push(phase);
@@ -44,7 +44,7 @@ jobs:
                   }
                 }
               });
-              c.on('response',r=>{if(r.url().includes('/g/collect')){log('response',r.status());if(r.ok())ok++}});
+              p.on('response',r=>{if(r.url().includes('/g/collect')){log('response',r.status());if(r.ok())ok++}});
               p.on('pageerror',e=>log('error',e.message.slice(0,120)));
               const go=async(path='')=>{await p.goto(home+path,{waitUntil:'domcontentloaded'});assert.equal(await p.locator('meta[name=kamptrail-version]').getAttribute('content'),'2.76.2');await wait(2000)};
               const button=name=>p.getByRole('button',{name,exact:true}).first();
@@ -67,14 +67,14 @@ jobs:
                 await wait(3500);
               };
               try{
-                await go();await settings();await button('Decline').click();phase='denied';await check();
+                await check();await go();await settings();await button('Decline').click();phase='denied';await check();
                 await go();await settings();phase='allow';await button('Allow optional analytics').click();await wait(3500);await check();
-                await go();await settings();await button('Revoke and clear choice').click();await wait(1500);phase='revoked';await go();
+                await go();await settings();await button('Revoke and clear choice').click();phase='revoked';await wait(1500);await check();
                 log('summary',JSON.stringify({bad,ids,hits,ok}));
                 assert(!bad.length&&ok&&ids.every(x=>x===id));
                 for(const ev of ['page_view','kt_dump_open','kt_dump_filter','kt_dump_source'])assert(hits.includes(ev),ev);
                 log('PASS')
-              }catch(e){log('FAIL',e.message.slice(0,600),(await p.locator('body').innerText()).slice(0,350));process.exitCode=1}
+              }catch(e){log('FAIL',e.stack.slice(0,850),(await p.locator('body').innerText()).slice(0,350));process.exitCode=1}
               finally{await c.close()}
             }));await b.close()
           })().catch(e=>{console.error(e);process.exit(1)})
