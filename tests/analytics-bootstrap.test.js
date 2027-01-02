@@ -159,3 +159,22 @@ test('revoking after a page view stops the tag and a later grant does not repeat
   f.storage.setItem(consent.STORAGE_KEY,JSON.stringify({version:2,choice:'granted',savedAt:2000000000000,expiresAt:2000000001000}));f.win.emit('storage',{key:consent.STORAGE_KEY,storageArea:f.storage});
   assert.equal(f.api.getStatus().measuring,true);assert.equal(f.win['ga-disable-'+bootstrap.MEASUREMENT_ID],false);assert.equal(events(f).filter(cmd=>cmd[1]==='page_view').length,1);
 });
+
+test('late GA batches are suppressed on withdrawal without blocking map traffic',async()=>{
+  const f=fixture({release:RELEASE}),sent=[];
+  f.win.fetch=async url=>{sent.push(String(url));return new Response('ok');};
+  f.win.navigator={sendBeacon(url){sent.push(url);return true;}};
+  const hit='https://www.google-analytics.com/g/collect?v=2&tid='+bootstrap.MEASUREMENT_ID;
+  const backup=hit.replace('google-analytics.com','google.com');
+  f.click('Allow optional analytics');f.doc.requests[0].onload();
+  const send=f.win.fetch,beacon=f.win.navigator.sendBeacon;
+  await send(hit);assert.equal(beacon(backup),true);
+  f.click('Revoke and clear choice');
+  assert.equal((await send(new Request(hit))).type,'error');
+  assert.equal((await send(backup)).type,'error');
+  assert.equal(beacon(hit),false);
+  await send('/map.json');
+  assert.deepEqual(sent,[hit,backup,'/map.json']);
+  f.click('Allow optional analytics');await send(hit);assert.equal(sent.length,4);
+  f.click('Decline');await send(hit);assert.equal(sent.length,4);
+});
