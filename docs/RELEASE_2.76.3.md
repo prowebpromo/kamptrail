@@ -1,0 +1,7 @@
+# KampTrail 2.76.3 production acceptance
+
+January 1, 2027, 8:19–8:20 PM ET. [PR 355](https://github.com/prowebpromo/kamptrail/pull/355) deployed as 0601731d5b7cbf3f1cd134eb01c5645086ecb9ff. Public release.json confirmed kt-v164, version 2.76.3 and exact SHA. Homepage loaded analytics.bundle.js?v=2.76.3. [Hostinger workflow](https://github.com/prowebpromo/kamptrail/actions/runs/53226395870) passed with 631 browser tests passed and one declared skip.
+
+[Chrome 159 Incognito production check](https://github.com/prowebpromo/kamptrail/actions/runs/53228061583) passed in clean desktop 1440 × 900 and mobile touch emulation 390 × 844 contexts with normal service workers and live endpoints. No tag or collection requests observed before consent, after declining, after rapid revocation including another map visit, or after granting and declining again. Dedicated cookies cleared. Only G-VQE0H1DNKL observed when allowed. Both sessions sent kt_dump_open, kt_dump_filter and kt_dump_source and saw HTTP 204 collection responses. The highway dialog displayed 68 listings and filtered to eastbound Washington I-90 for January 15 with Indian John Hill and no horizontal dialog overflow.
+
+During investigation before the patch, KampTrail Beta Funnel property 562540990 showed all three event names in Realtime. Counts observed across its paginated report were 2 opens, 8 filters and 1 source click. These include QA traffic and do not establish one-to-one ingestion.
