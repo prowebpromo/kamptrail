@@ -35,7 +35,7 @@ jobs:
                 if(!/google-analytics|googletagmanager|doubleclick|analytics.google|\/collect/.test(u.hostname+u.pathname))return;
                 if(phase!=='allow')bad.push(phase);
                 const q=u.searchParams;
-                log(phase,u.hostname,u.pathname,q.get('id'),q.get('tid'));
+                log(phase,r.resourceType(),u.hostname,u.pathname,q.get('id'),q.get('tid'));
                 if(q.has('id'))ids.push(q.get('id'));
                 if(u.pathname.includes('collect')){
                   for(const line of (r.postData()||'').split('\n')){
@@ -69,7 +69,7 @@ jobs:
               try{
                 await check();await go();await settings();await button('Decline').click();phase='denied';await check();
                 await go();await settings();phase='allow';await button('Allow optional analytics').click();await wait(3500);await check();
-                await go();await settings();await wait(10500);log('revoking');await button('Revoke and clear choice').click();phase='revoked';await wait(6500);await check();await wait(4500);
+                await go();await settings();log('revoking');await button('Revoke and clear choice').click();phase='revoked';log('withdrawn');await wait(6500);await check();await wait(4500);
                 log('summary',JSON.stringify({bad,ids,hits,ok}));
                 assert(!bad.length&&ok&&ids.every(x=>x===id));
                 for(const ev of ['page_view','kt_dump_open','kt_dump_filter','kt_dump_source'])assert(hits.includes(ev),ev);
