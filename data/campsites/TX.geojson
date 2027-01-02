@@ -6878,6 +6878,45 @@
         "LastUpdatedDate": "2026-02-25",
         "managing_agency": "US Army Corps of Engineers"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.3138,
+          31.3523
+        ]
+      },
+      "properties": {
+        "id": "ridb:10158892",
+        "schema_version": 3,
+        "name": "Townsend",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "TX",
+        "source": "recreation.gov",
+        "facility_id": "10158892",
+        "description": "<h2>Overview</h2>\n<p><strong>This location is available on a first-come, first-served basis only. Visitors are required to physically arrive at the campground to purchase and claim a site. Once on-site, you may be able to pay for your campsite(s) by scanning a QR code using the Recreation.gov mobile app, and the Scan and Pay feature.</strong></p>\n<p><strong>If this option is available, you will need to first download the free Recreation.gov mobile app https://www.recreation.gov/mobile-app prior to your arrival as some remote areas have limited or no cellular service.</strong></p>\n<h2>Recreation</h2>\n<p>Boat ramp,Tent camping,Picnic tables,Parking</p>\n<h2>Natural Features</h2>\n<p>ocated in the heart of east Texas, the 153,179-acre Angelina National Forest is located in Angelina, Nacogdoches, San Augustine and Jasper counties. The forest lies in the Neches River Basin and on the north and south shores of Sam Rayburn Reservoir, a 114,500-acre lake on the Angelina River formed by the construction of Sam Rayburn Dam in the early 1960's.</p>\n\n<h2>Nearby Attractions</h2>\n<p>Lake Sam Rayburn</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10158892",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "USDA Forest Service"
+      }
     }
   ]
 }

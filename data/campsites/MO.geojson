@@ -3731,6 +3731,45 @@
         "LastUpdatedDate": "2026-03-11",
         "managing_agency": "US Army Corps of Engineers"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -91.126697,
+          37.112896
+        ]
+      },
+      "properties": {
+        "id": "ridb:10344874",
+        "schema_version": 3,
+        "name": "Log Yard Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "Beginning April 15, 2025, backcountry sites will require a fee year-round payable via the Recreation.gov app, Recreation.gov website or by calling 1-877-444-6777.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "MO",
+        "source": "recreation.gov",
+        "facility_id": "10344874",
+        "description": "<h2>Overview</h2>\n<p>Log Yard Campground offers well-maintained campsites in the backcountry of Ozark National Scenic Riverways. On the nearby banks of the Current River, large gravel bars and impressive bluffs await. Also, as one of the darkest areas of the park, this campground makes for fantastic stargazing.</p><p>Log Yard features a year-round boat ramp. Whether it's gigging, trapping, or a simple day on the river, this campground is most popular with boaters.</p><p>Within Ozark National Scenic Riverways, a \"backcountry campground\" refers to campgrounds with some basic amenities, but not as many as developed campgrounds. All backcountry sites have picnic tables, fire rings, lantern posts, and vault toilets.\u00a0</p><p>These campgrounds may have fewer amenities, but they are some of the most beautiful locations in the park. Certain sites are located right on the river's edge, allowing quick water access. Some sites are far away from other campers, giving you a chance to enjoy natural peace and quiet. If you crave a camping experience that is off the beaten path, these are the sites for you!\u00a0</p><p>Keep in mind that these campgrounds are often harder to reach due to their location. Most backcountry sites require driving down gravel roads. Some roads are unsuitable for vehicles with low clearance.\u00a0\u00a0</p><p><strong><em>Horse camping is not allowed within ONSR. \u00a0Trail riders who desire to camp should contact local campgrounds with stables. \u00a0Day trail riders can park horse trailers during daylight hours at Shawnee Staging Area and Broadfoot Staging Area.</em></strong></p><h2>Recreation</h2>\n<p>The river flows past the campground, offering excellent canoeing, tubing, swimming and fishing. Over 130 miles (209 km) of waterways exist within the park. Canoe and kayak rentals and outfitters can be found nearby.</p>\n<p>Several miles of hiking and horseback riding trails crisscross the region, include the Alley Overlook Trail, Chubb Hollow Trail, Ozark Trail, Cave Spring Trail and Big Springs Trail.</p>\n<h2>Facilities</h2>\n<p>This campground has vault toilets available. Picnic tables, fire rings, and lantern posts are provided.</p>\n<h2>Natural Features</h2>\n<p>The Ozark National Scenic Riverways is known for its caves, springs, sinkholes and losing streams, and features over 300 identified caves within its boundaries. The caves range in size from a rock overhang to almost seven miles of identified passages. Eight caves, including an open sinkhole, have been designated as outstanding natural features.</p>\n<p>The Ozark forest is mostly White oak and Shortleaf pine, Missouri's only native pine species. Along the rivers, Sycamore, Cottonwood, River birch and maples are common.</p>\n<p>Redbud and dogwoods are also abundant, putting on a spectacular show during most spring months.</p>\n\n<h2>Nearby Attractions</h2>\n<p>Round Spring Cave is nearby, with ranger-guided tours offered daily during summer months. Historic and picturesque Alley Mill and Alley Spring are also nearby. The mill is open daily in the summer and ranger-guided tours are available upon request.<br></p>\n<p>Scenic Big Spring is the largest freshwater spring in North America and produces an outflow of 280 million gallons a day.</p>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (573) 561-0580.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10344874",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-12-04",
+        "managing_agency": "National Park Service"
+      }
     }
   ]
 }

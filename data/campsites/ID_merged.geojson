@@ -12697,6 +12697,49 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -114.2594,
+          42.2797
+        ]
+      },
+      "properties": {
+        "id": "ridb:10191100",
+        "schema_version": 3,
+        "name": "STEER BASIN CAMPGROUND",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "ID",
+        "source": "recreation.gov",
+        "facility_id": "10191100",
+        "description": "<h2>Overview</h2>\n<p>This location is available on a first-come, first-served basis only. Visitors are required to physically arrive at the campground to purchase and claim a site. Once on-site, you may be able to pay for your campsite(s) by scanning a QR code using the Recreation.gov mobile app, and the Scan and Pay feature.</p>\n<p>If this option is available, you will need to<strong> first download the free Recreation.gov mobile app https://www.recreation.gov/mobile-app prior to your arrival as some remote areas have limited or no cellular service.</strong></p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10191100",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "managing_agency": "USDA Forest Service",
+        "source_ids": [
+          "ridb:10191100"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -114.8634019,
           43.9235382
         ]

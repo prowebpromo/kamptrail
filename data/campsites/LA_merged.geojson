@@ -262,6 +262,92 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -92.446097,
+          31.5079
+        ]
+      },
+      "properties": {
+        "id": "ridb:10158877",
+        "schema_version": 3,
+        "name": "Stuart Lake",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "LA",
+        "source": "recreation.gov",
+        "facility_id": "10158877",
+        "description": "<h2>Overview</h2>\n<p><strong>This location is available on a first-come, first-served basis only. Visitors are required to physically arrive at the campground to purchase and claim a site. Once on-site, you may be able to pay for your campsite(s) by scanning a QR code using the Recreation.gov mobile app, and the Scan and Pay feature.</strong></p>\n<p><strong>If this option is available, you will need to first download the free Recreation.gov mobile app https://www.recreation.gov/mobile-app prior to your arrival as some remote areas have limited or no cellular service.</strong></p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10158877",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "managing_agency": "USDA Forest Service",
+        "source_ids": [
+          "ridb:10158877"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.680225,
+          31.242777
+        ]
+      },
+      "properties": {
+        "id": "ridb:10158897",
+        "schema_version": 3,
+        "name": "Valentine Lake Recreation Area",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "LA",
+        "source": "recreation.gov",
+        "facility_id": "10158897",
+        "description": "<h2>Overview</h2>\n<p><strong>This location is available on a first-come, first-served basis only. Visitors are required to physically arrive at the campground to purchase and claim a site. Once on-site, you may be able to pay for your campsite(s) by scanning a QR code using the Recreation.gov mobile app, and the Scan and Pay feature.</strong></p>\n<p><strong>If this option is available, you will need to first download the free Recreation.gov mobile app https://www.recreation.gov/mobile-app prior to your arrival as some remote areas have limited or no cellular service.</strong></p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10158897",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "managing_agency": "USDA Forest Service",
+        "source_ids": [
+          "ridb:10158897"
+        ],
+        "sources": [
+          "recreation.gov"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -92.5217349,
           32.2581291
         ]

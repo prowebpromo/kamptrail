@@ -1734,6 +1734,123 @@
         "LastUpdatedDate": "2026-02-25",
         "managing_agency": "US Army Corps of Engineers"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.0041,
+          30.9682
+        ]
+      },
+      "properties": {
+        "id": "ridb:10158703",
+        "schema_version": 3,
+        "name": "Cypress Creek Landing",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "MS",
+        "source": "recreation.gov",
+        "facility_id": "10158703",
+        "description": "<h2>Overview</h2>\n<p><strong>This location is available on a first-come, first-served basis only. Visitors are required to physically arrive at the campground to purchase and claim a site. Once on-site, you may be able to pay for your campsite(s) by scanning a QR code using the Recreation.gov mobile app, and the Scan and Pay feature.</strong></p>\n<p><strong>If this option is available, you will need to first download the free Recreation.gov mobile app https://www.recreation.gov/mobile-app prior to your arrival as some remote areas have limited or no cellular service.</strong></p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10158703",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "USDA Forest Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.359167,
+          32.199167
+        ]
+      },
+      "properties": {
+        "id": "ridb:10158783",
+        "schema_version": 3,
+        "name": "Marathon Lake",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "MS",
+        "source": "recreation.gov",
+        "facility_id": "10158783",
+        "description": "<h2>Overview</h2>\n<p><strong>This location is available on a first-come, first-served basis only. Visitors are required to physically arrive at the campground to purchase and claim a site. Once on-site, you may be able to pay for your campsite(s) by scanning a QR code using the Recreation.gov mobile app, and the Scan and Pay feature.</strong></p>\n<p><strong>If this option is available, you will need to first download the free Recreation.gov mobile app https://www.recreation.gov/mobile-app prior to your arrival as some remote areas have limited or no cellular service.</strong></p>\n<h2>Recreation</h2>\n<p>Marathon Lake provides various recreational oppurtunties. This includes activities such as biking, hiking, boating, picnicking, fishing, camping, swimming, wildlife viewing, and volleyball.</p>\n<h2>Facilities</h2>\n<ul>\n<li>34 campsites with water and electricity</li>\n<li>14 picnick tables</li>\n<li>Sand volleyball court (no ball provided)</li>\n<li>BBQ grills</li>\n<li>2 Pavilions (can be reserved for groups, please call local Forest Service Office at 601-469-3811)</li>\n<li>Boat Launch</li>\n<li>Swimming area with sandy beach</li>\n<li>Hiking Trail (1.7 miles in length)</li>\n<li>Water fountains</li>\n<li>Sanitation facilities with showers and flush toilets</li>\n<li>Dump station for trash</li>\n</ul>\n<h2>Natural Features</h2>\n<p>Marathon Lake is a 50-acre lake located in Smith County. It got its' name from Marathon Lumber Company which closed in 1929. You will enjoy the beauty and seclusion of this quiet campground located approximately 15 miles southeast of Forest, MS and 25 miles northeast of Raleigh, MS. Marathon Recreation area is equipped with 34 camping sites (with water and electric hook-ups), boat ramp, swimming area, 2 bath houses (warm showers), picnic shelters, picnic tables and a hiking trail. The lake has been stocked with catfish, bass and crappie and is open to bream fishing. A dump station is available. The area has a volunteer Campground Host on site most of the time.</p>\n\n<h2>Contact Info</h2>\nThis location is staffed. Please call (601) 469-3811 to speak with local staff.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10158783",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "USDA Forest Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.5625,
+          32.367222
+        ]
+      },
+      "properties": {
+        "id": "ridb:10158847",
+        "schema_version": 3,
+        "name": "Shockaloe Trail Bc 1",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "MS",
+        "source": "recreation.gov",
+        "facility_id": "10158847",
+        "description": "<h2>Overview</h2>\n<p><strong>This location is available on a first-come, first-served basis only. Visitors are required to physically arrive at the campground to purchase and claim a site. Once on-site, you may be able to pay for your campsite(s) by scanning a QR code using the Recreation.gov mobile app, and the Scan and Pay feature.</strong></p>\n<p><strong>If this option is available, you will need to first download the free Recreation.gov mobile app https://www.recreation.gov/mobile-app prior to your arrival as some remote areas have limited or no cellular service.</strong></p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10158847",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "USDA Forest Service"
+      }
     }
   ]
 }

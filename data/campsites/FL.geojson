@@ -1029,6 +1029,45 @@
         "FacilityTypeDescription": "Campground",
         "LastUpdatedDate": "2026-02-25"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.0812,
+          25.9708
+        ]
+      },
+      "properties": {
+        "id": "ridb:10214622",
+        "schema_version": 3,
+        "name": "Pink Jeep Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "FL",
+        "source": "recreation.gov",
+        "facility_id": "10214622",
+        "description": "<h2>Overview</h2>\n<p>Pink Jeep Campground is a primitive campground located in the backcountry within the Bear Island Unit of Big Cypress National Preserve. (THIS CAMPGROUND CAN ONLY BE ACCESSED WITH AN ORV PERMIT, FOOT, OR BICYCLE) THE GATE COMBO WILL ONLY BE GIVEN IF YOU HAVE THE PROPER ORV PERMIT AT THE PERMITING OFFICE Ph# 239-631-9988. All ORVs must have a valid <a href=\"https://www.nps.gov/bicy/planyourvisit/orv-use.htm\" rel=\"nofollow\">ORV permit</a>. Campers must also carry a <a href=\"https://www.nps.gov/bicy/planyourvisit/backcountry-permits.htm\" rel=\"nofollow\">Backcountry permit</a> . Cell phone service is limited and it is highly encouraged that reservations be made in advance.\u00a0</p>\n<p>Pink Jeep Campground has 9 campsites. This campground offers pickup camper and tent camping only. No trailers or RV's are allowed in the backcountry. Amenities include vault toilets, picnic tables, and fire rings. Visitors may enjoy nearby activities such as off-road vehicle trails, hiking, biking, fishing, and hunting.</p>\n<h2>Recreation</h2>\n<p>Pink Jeep Campground offers visitors a wonderful opportunity to camp at a designated campground in the Big Cypress backcountry. Visitors can enjoy nearby hiking, hunting, fishing, and off-road vehicle (ORV) trails with a permitted off-road vehicle. For more information on ORV use, please call 239-631-9988 or review this park <a href=\"https://www.nps.gov/bicy/planyourvisit/orv-use.htm\" rel=\"nofollow\">Off Road Vehicle</a>  information. Hunting and fishing regulations can be found at <a href=\"http://myfwc.com\" rel=\"nofollow\">Florida Fish and Wildfire Conservation Commission</a>   .</p>\n<h2>Facilities</h2>\n<p>The Bear Island Unit offers 20 plus miles of backcountry trails. Everglades City is located 30 miles south and provides dining, sight-seeing, and historical sites. Everglades National Park can also be accessed via Everglades City. Nathaniel P. Reed Welcome Center is also located 30 miles to the south.</p>\n<h2>Natural Features</h2>\n<p>The freshwaters of the Big Cypress Swamp, essential to the health of the neighboring Everglades, support the rich marine estuaries along Florida\u2019s southwest coast. Protecting over 720,000 acres of this vast swamp, Big Cypress National Preserve contains a mixture of tropical and temperate plant communities that are home to a diversity of wildlife, including the elusive Florida Panther.</p>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (239) 631-9988.\n<h2>Nearby Attractions</h2>\n<p>The Bear Island Unit offers 20 plus miles of backcountry trails. Everglades City is located 30 miles south and provides dining, sight-seeing, and historical sites. Everglades National Park can also be accessed via Everglades City. Big Cypress Swamp Welcome Center is also located 30 miles to the south.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10214622",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-12-23",
+        "managing_agency": "National Park Service"
+      }
     }
   ]
 }

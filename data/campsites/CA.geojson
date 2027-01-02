@@ -6154,7 +6154,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/232501",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-08-20"
+        "LastUpdatedDate": "2026-08-20",
+        "managing_agency": "National Park Service"
       }
     },
     {
@@ -22088,7 +22089,8 @@
         "source_url": "https://www.recreation.gov/camping/campgrounds/251615",
         "source_retrieved_at": "2026-12-27T11:05:08Z",
         "FacilityTypeDescription": "Campground",
-        "LastUpdatedDate": "2026-02-25"
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "USDA Forest Service"
       }
     },
     {
@@ -24459,6 +24461,320 @@
         "FacilityTypeDescription": "Campground",
         "LastUpdatedDate": "2026-03-11",
         "managing_agency": "US Army Corps of Engineers"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.456926,
+          35.815216
+        ]
+      },
+      "properties": {
+        "id": "ridb:121040",
+        "schema_version": 3,
+        "name": "THUNDERBIRD GROUP CAMPGROUND",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "121040",
+        "description": "<h2>Overview</h2>\nThunderbird Group Campground is situated along the Kern River, 6.5 miles north of the town of Kernville. Hiking, fishing, kayaking and rafting are popular activities.<h2>Recreation</h2>\nHiking, fishing, kayaking and rafting are popular activities in the Upper Kern River area.<a href=\"http://www.fs.fed.us/r5/sequoia/recreation/visitor-guide/upper-kern-river.html\" rel=\"nofollow\">Click here</a> to learn more about the area, including safety and permitting requirements and a listing of local outfitters.<h2>Facilities</h2>\nThe campground offers three group sites. Picnic tables and campfire rings are provided, as are portable toilets.  There is no drinking water available at this facility.<h2>Natural Features</h2>\nThe campground sits within Sequoia National Forest at an elevation of 3,200 feet in an open area with limited shade, overlooking the Kern Wild and Scenic River. Gray pine, scrub oak, grasses and shrubs cling to steep, canyon walls along the river, and cottonwoods and willows dot the riverbanks.<br/><br/>\nSequoia National Forest, located at the southern end of the Sierra Nevada in central California, is named for the giant sequoia, the world's largest tree, which grows in more than 30 groves on the forest's lower slopes. <br/><br/>\nThe forest comprises about 1.1 million acres. Elevations range from about 1,000 to 12,000 feet, creating precipitous canyons and mountain streams with spectacular waterfalls such as Salmon Creek Falls and Grizzly Falls.\n<h2>Contact Info</h2>\nFor facility specific information, please call (760) 376-1269.\n<h2>Nearby Attractions</h2>\nThe Cannell Meadow National Recreation Trail begins just north of Kernville. The trail stretches 11.5 miles as it climbs through mixed pine and fir forest to Cannell Meadow and a historic Forest Service cabin built between 1904 and 1909. Hikers are awarded beautiful views of the Kern River Valley along the trip. ",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/121040",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "USDA Forest Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.017778,
+          34.322778
+        ]
+      },
+      "properties": {
+        "id": "ridb:234554",
+        "schema_version": 3,
+        "name": "COULTER GROUP CAMPGROUND",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "234554",
+        "description": "<h2>Overview</h2>\n<p>Nestled within the San Gabriel Mountains National Monument, Coulter Group Campground offers a secluded forest setting ideal for family reunions, youth groups, scout troops, and other organized gatherings. Located within the Chilao Recreation Area at approximately 5,200 feet in elevation, the campground provides a peaceful mountain retreat with convenient access to hiking, horseback riding, mountain biking, scenic drives, and other recreational opportunities. The campground accommodates groups of up to 50 people and offers a private camping experience while remaining just minutes from the Chilao Visitor Center and Angeles Crest Scenic Byway. A potable water spigot (Woodford hydrant) is available within the campground, providing a convenient source of drinking water throughout the stay.</p><h2>Recreation</h2>\n<p>Coulter Group Campground serves as an excellent base camp for exploring the many recreational opportunities found throughout the Chilao Recreation Area. The nearby Silver Moccasin Trail is open to hiking, horseback riding, and mountain biking and connects with the Pacific Crest National Scenic Trail, offering opportunities for day hikes or extended backcountry adventures. Additional Forest Service roads and trails throughout the area provide opportunities for wildlife viewing, bird watching, photography, trail running, scenic driving, and exploring the diverse landscapes of the San Gabriel Mountains National Monument.</p><h2>Facilities</h2>\n<p>Coulter Group Campground features a single reservable group campsite accommodating up to 50 people. The site includes four group picnic tables, a large group campfire ring with benches, cooking grills, a vault toilet, and parking for passenger vehicles and RVs up to 40 feet in length. A potable water spigot (Woodford hydrant) is available within the campground. While drinking water is provided, larger groups are encouraged to bring additional water containers for convenience.</p><h2>Natural Features</h2>\n<p>Coulter Group Campground is surrounded by a mixed conifer forest of Jeffrey pine, Coulter pine, incense cedar, and native chaparral. Fragrant pines provide some shade during the summer months, while the campground's elevation offers cooler temperatures than the surrounding valleys. The surrounding forest provides habitat for mule deer, gray squirrels, bobcats, coyotes, Steller's jays, acorn woodpeckers, hawks, and many other wildlife species. During spring and early summer, native wildflowers brighten the forest floor, while autumn brings crisp mountain air and seasonal color.</p>\n<h2>Nearby Attractions</h2>\n<p>Nearby attractions include the Pacific Crest National Scenic Trail, the scenic Angeles Crest Highway (State Route 2), and several nearby hiking trails, scenic overlooks, and picnic areas. The Chilao Visitor Center, located approximately 1.5 miles east of the campground, is open on weekends and offers exhibits, maps, visitor information, and interpretive programs by advance request.</p><h2>Charges &amp; Cancellations</h2>\n<p><strong>Booking Window </strong></p>\n<p>For most locations, you can reserve 12 months in advance for group sites. There are some exceptions, so it is best to check with each facility.\u00a0\u00a0</p>\n<p><strong>Change and Cancellation Policies and Fees </strong></p>\n<p>Camping: A $10.00 service fee will apply if you change or cancel your reservation. The $10.00 service fee will be deducted from the refund amount.\u00a0</p>\n<p>You can cancel or change reservations through Recreation.gov or by calling 1-877-444-6777.\u00a0</p>\n<p><strong>Late Cancellations </strong></p>\n<p>Group Facility: If a customer cancels a group overnight facility reservation within 14 days of the scheduled arrival date they will be charged the $10.00 service fee and forfeit the first night's use fee. Cancellations for a single night's use will not be assessed a service fee.\u00a0</p>\n<p><strong>No-Shows </strong></p>\n<p>Camping: A camping no-show customer is one who does not arrive at a campground and does not cancel the reservation by check-out time on the day after the scheduled arrival date. Reserved campsites and group overnight facilities will be held until check-out time on the day following your scheduled arrival.\u00a0\u00a0</p>\n<p>If a customer does not arrive at the campground or group facility by check-out time the day after arrival or does not cancel the reservation by the times listed under \"Late Cancellations\" above, the customer may be assessed a $20.00 service fee and forfeit use fees.\u00a0\u00a0</p>\n<p><strong>Refunds </strong></p>\n<p>Customers must request refunds no later than 14 days after the scheduled departure date. Recreation.gov will not grant refund requests after 14 days of departure.\u00a0\u00a0</p>\n<p>Reservation Fee:  The reservation fee is not refundable if reservation is canceled within 14 days of arrival.\u00a0\u00a0\u00a0</p>\n<p>Refunds for Bankcard Purchases: Refunds for bank card payments will be issued as a credit to the original bank card.\u00a0</p>\n<p>Refunds for Check or Cash Purchases: Refunds for Recreation.gov payments made by check or money order, and cash payments at selected campgrounds will be issued a check refund. A refund will be processed within 30 days of receipt and approval. Please Note: Refund requests made during or after departure can only be processed when approved by the facility management staff based upon local policy.\u00a0</p>\n<p>Refunds for Emergency Closures: In the event of an emergency closure, the Recreation.gov team will attempt to notify users and offer alternate dates (as appropriate). If this is not possible, reservations will be cancelled and all fees paid will be refunded. Reservation fees for free tickets are non-refundable in the event of an emergency closure.\u00a0</p>\n<p><strong>Recreation.gov Billing Information </strong></p>\n<p>Reservation transaction will appear on customer's credit card statements as \"Recreation.gov 877-444-6777.\"\u00a0\u00a0</p>\n<p><strong>Changes to Policies and Procedures </strong></p>\n<p>Recreation.gov reserves the right, when necessary, to modify reservation policies. These policies were last updated July\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/234554",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-10-08",
+        "managing_agency": "USDA Forest Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.749373,
+          36.590397
+        ]
+      },
+      "properties": {
+        "id": "ridb:10124953",
+        "schema_version": 3,
+        "name": "Wolverton Stock Campsites",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "ENTRANCE FEES APPLY: Check Entrance Fees & Passes - Sequoia & Kings Canyon National Parks (U.S. National Park Service) for details. CAMPING FEES: $40 per night. Failure to notify the campground prior to 12:00 pm noon the day following scheduled arrival may result in your reservation being cancelled.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown",
+          "position": "One campsite at this campground. Recreation.gov gives no point for the campground itself."
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "10124953",
+        "description": "<h2>Overview</h2>\n<p>Wolverton Stock campsites are centrally located in Sequoia and Kings Canyon National Parks in central California's rugged Sierra Nevada range.\u00a0<strong>You are required to have stock animals to camp here.\u00a0If you reserve a site and do not have stock your reservation will be cancelled with full cancellation fees.</strong></p>\n<h2>Recreation</h2>\n<p>Forty miles of hiking trails, including the paved Big Trees Trail, invite visitors to immerse themselves in the majesty of the ancient grove. Several additional popular hiking and wilderness trailheads are close by, including the trail to Moro Rock, a granite dome with spectacular views of the Great Western Divide and western half of the park. Tokopah Falls Trail is an easy walk along the Marble Fork of the Kaweah River, leading to an impressive 1200 ft. waterfall. Fly-fishing is also a popular activity on the Marble Fork.  There are also many miles of equestrian trails through the Giant Forest and Lodgepole areas.</p>\n<h2>Facilities</h2>\n<p>Wolverton Stock campground is an <strong>equestrian campground only</strong>.  It contains 2 sites.  Corral, RV parking, and tent site with picnic table and bear food storage box are provided at Wolverton Stock campround.  Restroom is located on farside of trailer parking lot.  Pay shower and market are located nearby at Lodgepole. (showers closed for 2023)</p>\n<h2>Natural Features</h2>\n<p>Lodgepole pine, Red fir, and shrubs forest the campground, while towering groves of giant sequoias and craggy granite peaks dot the landscape. This region is characterized by warm days and cool nights in the summer and deep snow and cold days in the winter</p>\n\n<h2>Nearby Attractions</h2>\n<p>The Giant Forest which contains the majestic sequoia tree, is adjacent to the Wolverton Stock campsites.  The Giant Forest Museum is located nearby.</p>\n<h2>Charges &amp; Cancellations</h2>\n<ul>\n<li>\u00a0\u00a0\u00a0Payment in full will be charged to your credit card upon completion of the reservation. A $10.00 service fee will apply if you change or cancel your reservation. Additional fees will apply for late cancellations</li>\n<li>\u00a0\u00a0\u00a0\u00a0All cancellations made between midnight on the day before arrival and check out time on the day after arrival are considered late cancellations and will incur a $10.00 cancellation fee and will also forfeit the first night\u2019s use fee. Cancellations for a single night\u2019s reservation will forfeit the entire use fee but no cancellation fee will apply.</li>\n</ul>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10124953",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-07-18",
+        "managing_agency": "National Park Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.682114,
+          34.017344
+        ]
+      },
+      "properties": {
+        "id": "ridb:10190967",
+        "schema_version": 3,
+        "name": "Santa Cruz Island Prisoners Harbor",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "10190967",
+        "description": "<h2>Overview</h2>\n<p>The Prisoners Harbor Campground is located near the shoreline, and with a maximum capacity of 24 people, it offers a quieter experience than the larger campground at Scorpion. The campground is a short hike from the pier and is sheltered from harsh ocean winds. As you explore this area, please respect the property boundary and help protect and preserve these delicate resources for future generations.</p><p>Santa Cruz Island, the largest of California\u2019s Channel Islands, is one of the five islands that make up Channel Islands National Park. The island is rich in cultural history, magnificent landscapes, and unique flora and fauna. Native American peoples inhabited the island for over 10,000 years, and Europeans explored and ranched on the island for more than 150 years. More than 600 plant species, 140 land birds, 11 land mammals, and a variety of amphibians and reptiles call the island home. The island fox and island scrub\u2011jay are especially exciting finds, as they are unique to Santa Cruz Island and found nowhere else in the world.</p><h2>Recreation</h2>\n<p>From Prisoners Harbor, the campground is only 0.3 miles from the pier. The road does follow a road which passes through a seasonal creek. While the campground has an accessible site and an accessible toilet, transportation to the campground requires use of a ladder and on an uneven road. This road is still used daily by vehicles, so please use caution while hiking along it. During winter and spring, visitors need to be prepared for a wet creek crossing at Canada del Puerto in Prisoner's Harbor. From Scorpion Anchorage, the campground is approximately 14 miles via the Navy Road. Beach access is at Prisoners Harbor. Recreational activities on Santa Cruz Island include hiking, swimming, snorkeling, diving, kayaking and wildlife/wildflower viewing. There are no services on the island, so all gear has to be brought to the island. For more information about recreational activities in the park, visit https://www.nps.gov/chis/planyourvisit/index.htm .</p><h2>Facilities</h2>\n<p>The Prisoners Harbor Campground has six primitive campsites (four persons per site) and users must camp within these designated sites. Each site is 8 feet by 20 feet; smaller tents are appropriate for this location. A picnic table, food storage, and vault toilet are provided. Visitors are encouraged to pack as light as possible as they will need to carry all of their gear, food and water to the campsite. Water is not available. Access to the island is by Island Packers Cruises or by private boat.</p><h2>Natural Features</h2>\n<p>The Prisoners Harbor Campground is nestled in a shaded oak grove.</p><p>The largest of California's Channel Islands, Santa Cruz Island is one of the five islands that make up the Channel Islands National Park. The island is rich in cultural history, magnificent landscapes, and unique flora and fauna. Native American Indians inhabited the island for over 10,000 years and Europeans explored and ranched on the island for over 150 years.</p><p>Over 600 plant species, 140 land birds, 11 land mammals and a handful of amphibians and reptiles call the island their home. The island fox and island scrub-jay are exciting finds, as they're unique to the island, found nowhere else in the world.</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10190967",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-08-20",
+        "managing_agency": "National Park Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.040814,
+          38.934443
+        ]
+      },
+      "properties": {
+        "id": "ridb:10305353",
+        "schema_version": 3,
+        "name": "Badgers Den at Camp Richardson Resort",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "10305353",
+        "description": "<h2>Overview</h2>\n<p>Badger\u2019s Den Campground provides a Lake Tahoe and Camp Richardson Resort experience unlike any other. Featuring beach access, and all the amenities you can think of within walking distance, guests get to bask in the remarkable beauty of Tahoe without sacrificing the resort experience. The campground has 66 single standard tent sites and 18 standard double tent sites. Each campsite has a bear-proof food locker, picnic table, and fire pit with cooking grate.\u00a0Tent camping only in this campground. No RVs allowed.</p>\n<h2>Recreation</h2>\n<p>Historic Camp Richardson Resort offers everything wonderful about outdoor recreation in Lake Tahoe. Recreational activities include biking, camping, fishing, hiking, sandy beach access, boating, paddling and more!</p>\n<h2>Facilities</h2>\n<p>Badger's Den Campground is nestled in the beautiful pines of the Sierra Nevadas. A short 10 minute walk to Lake Tahoe along a paved bike path.  There is a Bar and Grill, General Store with Deli, Full Service Marina, and Ice Cream Parlor on site.\u00a0\u00a0</p>\n<p>Each site is equipped with a picnic table, campfire ring with grate for cooking, and a bear-proof food storage locker. Tent sites have paved parking pads. Accessible flush toilets and coin operated showers are available.\u00a0\u00a0\u00a0</p>\n<p>Tent camping only in this campground. No RVs allowed.</p>\n<p>Fire wood and camping supplies are available for purchase at the General Store.\u00a0\u00a0\u00a0</p>\n<p>Check in is at the Eagle's Nest Campground Kiosk located across HWY 89.  On-site security, Property is staffed 24 hrs.\u00a0\u00a0\u00a0</p>\n<p>This is not a pet-friendly resort. Only service dogs accepted.\u00a0</p>\n<h2>Natural Features</h2>\n<p>The resort\u2019s unrivaled location on Lake Tahoe\u2019s southern shore offers access to breathtaking natural wonders at an elevation of 6225 feet. Guests are surrounded by the crystal-clear waters of Lake Tahoe, the towering Sierra Nevada mountains, and the lush, fragrant forests of the surrounding area. The resort\u2019s scenic beauty is a constant invitation for outdoor activities, from hiking and biking to water sports.</p>\n\n<h2>Nearby Attractions</h2>\n<p>\u00a0Tallac Historic Site, Emerald Bay, Pope Beach, Baldwin Beach, Fallen Leaf Lake, Mt. Tallac.</p>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (530) 494-2228.",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10305353",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "USDA Forest Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.040814,
+          38.934443
+        ]
+      },
+      "properties": {
+        "id": "ridb:10305438",
+        "schema_version": 3,
+        "name": "Eagles Nest at Camp Richardson Resort",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "10305438",
+        "description": "<h2>Overview</h2>\n<p>Eagles Nest Campground provides a Lake Tahoe and Camp Richardson Resort experience unlike any other. Featuring beach access, and all the amenities you can think of within walking distance, guests get to bask in the remarkable beauty of Tahoe without sacrificing the resort experience. The campground has 25 double standard tent sites and 6 standard triple tent sites. Each campsite has a bear-proof food locker, picnic table, and fire pit with cooking grate.\u00a0Tent camping only in this campground. No RVs allowed.</p>\n<h2>Recreation</h2>\n<p>Historic Camp Richardson Resort offers everything wonderful about outdoor recreation in Lake Tahoe. Recreational activities include biking, camping, fishing, hiking, sandy beach access, boating, paddling and more!\u00a0</p>\n<h2>Facilities</h2>\n<p>Eagles Nest Campground is nestled in the beautiful pines of the Sierra Nevadas. A short 10 minute walk to Lake Tahoe along a paved bike path.  There is a Bar and Grill, General Store with Deli, Full Service Marina, and Ice Cream Parlor on site.\u00a0\u00a0</p>\n<p>Each site is equipped with a picnic table, campfire ring with grate for cooking, and a bear-proof food storage locker. Tent sites have paved parking pads. Accessible flush toilets and coin operated showers are available.\u00a0\u00a0\u00a0</p>\n<p>Tent camping only in this campground. No RVs allowed.</p>\n<p>Fire wood and camping supplies are available for purchase at the General Store.\u00a0\u00a0\u00a0</p>\n<p>Check in is at the Eagles Nest Campground Kiosk located on HWY 89.  On-site security, Property is staffed 24 hrs.\u00a0\u00a0\u00a0</p>\n<p>This is not a pet-friendly resort. Only service dogs accepted.\u00a0</p>\n<h2>Natural Features</h2>\n<p>The resort\u2019s unrivaled location on Lake Tahoe\u2019s southern shore offers access to breathtaking natural wonders at an elevation of 6225 feet. Guests are surrounded by the crystal-clear waters of Lake Tahoe, the towering Sierra Nevada mountains, and the lush, fragrant forests of the surrounding area. The resort\u2019s scenic beauty is a constant invitation for outdoor activities, from hiking and biking to water sports.</p>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (530) 494-2228.\n<h2>Nearby Attractions</h2>\n<p>\u00a0Tallac Historic Site, Emerald Bay, Pope Beach, Baldwin Beach, Fallen Leaf Lake, Mt. Tallac.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10305438",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "USDA Forest Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.040814,
+          38.934443
+        ]
+      },
+      "properties": {
+        "id": "ridb:10305470",
+        "schema_version": 3,
+        "name": "RV Village Campground at Camp Richardson Resort",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "10305470",
+        "description": "<h2>Overview</h2>\n<p>The RV Village provides a Lake Tahoe and Camp Richardson Resort experience unlike any other. Featuring beach access, and all the amenities you can think of within walking distance, guests get to bask in the remarkable beauty of Tahoe without sacrificing the resort experience. The campground has 20 Full Hookup RV sites and 78 Water/Electric RV sites. Each RV site has a picnic table, and fire pit with cooking grate. Some sites have a bear-proof food locker.</p>\n<h2>Recreation</h2>\n<p>Historic Camp Richardson Resort offers everything wonderful about outdoor recreation in Lake Tahoe. Recreational activities include biking, camping, fishing, hiking, sandy beach access, boating, paddling and more!\u00a0</p>\n<h2>Facilities</h2>\n<p>The RV Village is nestled in the beautiful pines of the Sierra Nevadas. A short 10 minute walk to Lake Tahoe along a paved bike path.  There is a Bar and Grill, General Store with Deli, Full Service Marina, and Ice Cream Parlor on site.\u00a0\u00a0</p>\n<p>Each site is equipped with a picnic table and campfire ring with grate for cooking. Some sites have a bear-proof food storage locker.  Flush toilets and showers are available in peak season, restroom facilities and dump station close during winter. \u00a0\u00a0\u00a0</p>\n<p>Fire wood and camping supplies are available for purchase at the General Store.\u00a0\u00a0\u00a0</p>\n<p>Check in is at the Eagles Nest Campground Kiosk located on HWY 89.  On-site security, Property is staffed 24 hrs.\u00a0\u00a0\u00a0</p>\n<p>This is not a pet-friendly resort. Only service dogs accepted.\u00a0</p>\n<h2>Natural Features</h2>\n<p>The resort\u2019s unrivaled location on Lake Tahoe\u2019s southern shore offers access to breathtaking natural wonders at an elevation of 6225 feet. Guests are surrounded by the crystal-clear waters of Lake Tahoe, the towering Sierra Nevada mountains, and the lush, fragrant forests of the surrounding area. The resort\u2019s scenic beauty is a constant invitation for outdoor activities, from hiking and biking to water sports.</p>\n\n<h2>Contact Info</h2>\nFor facility specific information, please call (530) 494-2228.\n<h2>Nearby Attractions</h2>\n<p>\u00a0Tallac Historic Site, Emerald Bay, Pope Beach, Baldwin Beach, Fallen Leaf Lake, Mt. Tallac.</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10305470",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "USDA Forest Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.662635,
+          36.792111
+        ]
+      },
+      "properties": {
+        "id": "ridb:10386715",
+        "schema_version": 3,
+        "name": "Cedar Grove Stock Campsite",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "ENTRANCE FEES APPLY: Check Entrance Fees & Passes - Sequoia & Kings Canyon National Parks (U.S. National Park Service) for details. CAMPING FEES: $40 per night. Failure to notify the campground prior to 12:00 pm noon the day following scheduled arrival may result in your reservation being cancelled.",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown",
+          "position": "One campsite at this campground. Recreation.gov gives no point for the campground itself."
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "CA",
+        "source": "recreation.gov",
+        "facility_id": "10386715",
+        "description": "<h2>Overview</h2>\n<p>Cedar Grove Stock campsite is located deep in the Kings Canyon of Sequoia and Kings Canyon National Parks in central California's rugged Sierra Nevada range.\u00a0<strong>You are required to have stock animals to camp here.\u00a0If you reserve a site and do not have stock your reservation will be cancelled with full cancellation fees.</strong></p><h2>Recreation</h2>\n<p>Cedar Grove trails include Hotel Creek, Don Cecil, Roaring River Falls, Zumwalt Meadow, Kanawyer, and Mist Falls. Roads End offers access to the backcountry of Kings Canyon. Backcountry permits are available for overnight stays. Roadside river access is abundant for barbless fishing. Boyden Cavern (with daily tours) and Grizzly Falls are popular destinations in the nearby USNFS land. Stop by the Cedar Grove Visitor Center or attend an interpretive evening campfire ranger program at the amphitheater for more fun and learning.</p><h2>Facilities</h2>\n<p>Cedar Grove campground is an <strong>equestrian campground only</strong>. One campsite, no trash service. What you pack in you must pack out. No potable water on site. Stream fed horse trough, restroom is a porta potty, RV parking and tent site with picnic table, food storage and bear box are provided at Cedar Grove Stock campground. Pay shower and market available short walk or drive at nearby Cedar Grove Village.</p><h2>Natural Features</h2>\n<p>Oak and Cedar accent the campground which sits in the base of the canyon near the Kings River; the granite walls of the canyon tower above. This region is characterized by hot days and cool nights during summer.</p>\n<h2>Nearby Attractions</h2>\n<p>Mist Falls is a 4-mile hike from Roads End Permit Station. Roads End also offers the Bubbs creek and Kanawyer trails, or you can visit John Muir Rock. Zumwalt Meadow trail connects to Roaring River Falls nearby Knapps Cabin. Don Cecil trail can be taken to lookout peak or Hotel Creek trail can be taken to another lookout. Grizzly Falls is popular and Boyden Cavern offers several daily cave tours. Cedar Grove Campgrounds, Cedar Grove Visitor Center, amphitheater for evening programs, and Cedar Grove Market/Lodge are also nearby.   </p><h2>Charges &amp; Cancellations</h2>\n<ul><li><p>\u00a0\u00a0\u00a0Payment in full will be charged to your credit card upon completion of the reservation. A $10.00 service fee will apply if you change or cancel your reservation. Additional fees will apply for late cancellations</p></li><li><p>\u00a0\u00a0\u00a0\u00a0All cancellations made between midnight on the day before arrival and check out time on the day after arrival are considered late cancellations and will incur a $10.00 cancellation fee and will also forfeit the first night\u2019s use fee. Cancellations for a single night\u2019s reservation will forfeit the entire use fee but no cancellation fee will apply.</p></li></ul>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10386715",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-07-18",
+        "managing_agency": "National Park Service"
       }
     }
   ]

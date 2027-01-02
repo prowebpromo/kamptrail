@@ -8360,6 +8360,84 @@
         "FacilityTypeDescription": "Facility",
         "LastUpdatedDate": "2026-02-25"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -149.042872,
+          60.698803
+        ]
+      },
+      "properties": {
+        "id": "ridb:10300372",
+        "schema_version": 3,
+        "name": "Spencer Glacier Whistle Stop Group Campground",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "AK",
+        "source": "recreation.gov",
+        "facility_id": "10300372",
+        "description": "<h2>Overview</h2>\n<p>The Spencer Glacier Whistle Stop Group Campground is located at the head of the beautiful Placer River Valley at the Spencer Whistlestop. The campsites are nestled among the cottonwood and alder that have grown in after Spencer Glacier\u2019s retreat. This area known for packrafting, wildlife viewing, glacier viewing, and hiking. One can frequently see icebergs floating on Spencer Glacier Lake and might even be able to watch the glacier calving!</p>\n<p>The two group campsites at Spencer Glacier Whistle Stop Group Campground are available for reservations in the summer months while the Glacier Discovery Train is running on the Alaska Railroad. During these months, train transportation is required to reach the Spencer Whistlestop. To book train tickets visit the <a href=\"https://www.alaskarailroad.com/ride-a-train\" rel=\"nofollow\">Alaska Railroad</a>  website.</p>\n<h2>Recreation</h2>\n<p>Spencer Glacier Lake offers amazing opportunities for packrafting, kayaking, or canoeing. All these options allow you to explore the amazing icebergs floating in the lake. It also allows you to get close to Spencer Glacier and amaze at it\u2019s vast size. Please note, glacier calving can cause large, unpredictable waves on the lake, so it is recommended that you stay at least 500 yards away.</p>\n<p>This area also offers other recreational opportunities including easy hiking, rock climbing, and fishing during the summer months.  In the winter this area is popular with backcountry skiers, snowmobilers and ice climbers.</p>\n<h2>Facilities</h2>\n<p>The Spencer Glacier Whistle Stop Group Campground offers two group campsites. Campsite A can accommodate up to 15 guests and Campsite B can accommodate up to 10 guests or both sites can be book together to accommodate parties of up to 25 guests. The two campsites share a common area that has three picnic tables, a bear box, tarp poles, and a campfire ring. There is also a vault toilet located 100 yards from the common area, toilet paper is not supplied.</p>\n<h2>Natural Features</h2>\n<p>The Spencer Glacier Whistle Stop Group Campground is located at the head of Placer River Valley near the Placer River outflow from Spencer Glacier Lake and is surrounded by the beautiful Kenai Mountains. There is a viewing area for Spencer Glacier located \u00bc mile down trail. Black and brown bears, wolves, lynx, wolverine, and moose inhabit the area. Mountain goats, marmots, arctic ground squirrels and spruce grouse may be spotted higher in the mountains around Spencer Glacier Lake.  Crow berries and Salmon Berries are plentiful at higher elevations in the late summer, along with low-bush blueberries.</p>\n\n<h2>Contact Info</h2>\nThis location is unstaffed. To speak with our main office for general information, please call: (907) 783-3242.\n<h2>Nearby Attractions</h2>\n<p>Spencer Glacier Whistle Stop Campground is located off the road system and accessible by train only. To book train tickets visit the <a href=\"https://www.alaskarailroad.com/ride-a-train\" rel=\"nofollow\">Alaska Railroad </a>website.\u00a0\u00a0</p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10300372",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "USDA Forest Service"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -133.321005,
+          56.162489
+        ]
+      },
+      "properties": {
+        "id": "ridb:10328150",
+        "schema_version": 3,
+        "name": "El Capitan Campground",
+        "type": "established",
+        "cost": 15.0,
+        "fee_status": "paid",
+        "fee_description": "$15 per night",
+        "field_provenance": {
+          "cost": "FacilityUseFeeDescription",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "AK",
+        "source": "recreation.gov",
+        "facility_id": "10328150",
+        "description": "<h2>Overview</h2>\n<p>This waterfront campground offers a scenic view of the beautiful El Capitan Passage. This site has access to fishing, hunting, kayaking, hiking, caving and marine dock. It provides a remote, scenic setting for recreation and relaxation on the Tongass National Forest.</p><h2>Recreation</h2>\n<p>The El Capitan Campground is nearby many opportunities Prince of Wales island has to offer. Salmon fishing is popular during the summer months as well as fall deer hunting, beach combing and other marine sports including paddle craft and sea kayaking. The nearby <a href=\"https://www.fs.usda.gov/r10/tongass/recreation/el-cap-cave-interpretive-site\" rel=\"nofollow\">El Capitan Cave</a> offers guided tours during the summer season and is the longest mapped cave in Alaska at over two miles.</p><h2>Facilities</h2>\n<p>There is access to an accessible outhouse as well as a nearby covered picnic pavillion and marine dock.</p><h2>Natural Features</h2>\n<p>The El Capitan Campground is in an area of high geologic interest including the <a href=\"https://www.fs.usda.gov/r10/tongass/recreation/el-cap-cave-interpretive-site\" rel=\"nofollow\">El Cap Cave</a>. The surrounding forest boasts old growth species such as yellow cedar, red cedar, hemlock, and Sitka spruce. There is abundant wildlife viewing for both aquatic and terrestrial species including Sitka black tail deer, black bear, harbor seals, otters and many fish species. Prince of Wales Island has runs of every salmon species except chinook as well as populations of cutthroat trout and Dolly Varden.\u00a0</p>\n<h2>Nearby Attractions</h2>\n<p>Prince of Wales Island Visitor Guide can be found on the Prince of Wales Chamber of Commerce <a href=\"https://www.princeofwalescoc.org/visitors\" rel=\"nofollow\">website</a>.</p>",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10328150",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-03-11",
+        "managing_agency": "USDA Forest Service"
+      }
     }
   ]
 }

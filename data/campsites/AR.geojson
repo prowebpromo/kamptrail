@@ -5875,6 +5875,45 @@
         "LastUpdatedDate": "2026-11-18",
         "managing_agency": "US Army Corps of Engineers"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.47138,
+          35.2603
+        ]
+      },
+      "properties": {
+        "id": "ridb:10158857",
+        "schema_version": 3,
+        "name": "Sorghum Hollow",
+        "type": "established",
+        "cost": null,
+        "fee_status": "unknown",
+        "fee_description": "",
+        "field_provenance": {
+          "cost": "unknown",
+          "amenities": "unknown",
+          "rig_friendly": "unknown",
+          "road_difficulty": "unknown"
+        },
+        "rating": null,
+        "reviews_count": 0,
+        "amenities": [],
+        "rig_friendly": [],
+        "road_difficulty": null,
+        "state": "AR",
+        "source": "recreation.gov",
+        "facility_id": "10158857",
+        "description": "<h2>Overview</h2>\n<p><strong>This location is available on a first-come, first-served basis only. Visitors are required to physically arrive at the campground to purchase and claim a site. Once on-site, you may be able to pay for your campsite(s) by scanning a QR code using the Recreation.gov mobile app, and the Scan and Pay feature.</strong></p>\n<p><strong>If this option is available, you will need to first download the free Recreation.gov mobile app https://www.recreation.gov/mobile-app prior to your arrival as some remote areas have limited or no cellular service.</strong></p>\n",
+        "source_url": "https://www.recreation.gov/camping/campgrounds/10158857",
+        "source_retrieved_at": "2027-01-01T23:50:39Z",
+        "FacilityTypeDescription": "Campground",
+        "LastUpdatedDate": "2026-02-25",
+        "managing_agency": "USDA Forest Service"
+      }
     }
   ]
 }

@@ -186,7 +186,7 @@ class CampsiteMerger {
       const keptOsm = p => osmIdentity(p) && p.facility_id == null && published.has(p.id);
       if ((keptOsm(p1) && p2.facility_id != null) || (keptOsm(p2) && p1.facility_id != null)) return false;
     }
-    // A campground on the Army Corps list has its own overnight campsites. Another facility number with a similar
+    // A campground on a saved list (Army Corps or another agency) has its own overnight campsites. Another facility number with a similar
     // name is another record (Lofers Bend East and West share a point), often an old entry without campsites.
     if (p1.facility_id != null && p2.facility_id != null && (p1.managing_agency || p2.managing_agency)) return false;
     const distance = this.calculateDistance(lat1, lon1, lat2, lon2);
