@@ -1,7 +1,7 @@
 /* French first-party UI catalogue, loaded only when French is selected. Source records and visitor text never pass through it. */
 (function (global) {
   'use strict';
-  global.KampTrailI18nFr = {version:'2.76.2', messages:{
+  global.KampTrailI18nFr = {version:'2.76.3', messages:{
   "Other record saved": "Autre fiche enregistrée",
   "Two records describe this campground. Check the other record for its own fees and reviews.": "Deux fiches décrivent ce camping. Consultez l’autre pour ses tarifs et avis.",
   "This area and the campground share a pin. The pin does not identify a dispersed campsite.": "Ce secteur et le camping partagent un repère. Il ne désigne pas un emplacement de camping dispersé.",

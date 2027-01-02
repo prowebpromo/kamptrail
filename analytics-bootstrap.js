@@ -14,6 +14,37 @@
   const MEASUREMENT_ID='G-VQE0H1DNKL',QUEUE='ktBetaAnalyticsQueue',COOKIE_PREFIX='ktbeta';
   const DEFAULT_RELEASE=Object.freeze({enabled:false,loadGoogleTag:false,automaticCollectionReviewed:false,pageViews:false});
   const DENIED=Object.freeze({analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  // GA can flush a batch several seconds after ga-disable is set. Install
+  // before loading the tag, and check this stream again at dispatch time.
+  const transports=new WeakMap();
+  function guardTransport(win,permitted){
+    if(win.location?.origin!=='https://kamptrail.com')return;
+    const existing=transports.get(win);
+    if(existing){existing.allowed=permitted;return;}
+    const gate={allowed:permitted};
+    function blocked(input){
+      let url;
+      try{url=new URL(input?.url||input,win.location.href);}catch{return false;}
+      return url.pathname==='/g/collect' &&
+        /(^|\.)(google-analytics\.com|analytics\.google\.com|google\.com)$/.test(url.hostname) &&
+        url.searchParams.get('tid')===MEASUREMENT_ID && !gate.allowed();
+    }
+    if(typeof win.fetch==='function'){
+      const original=win.fetch;
+      win.fetch=function(input,...rest){
+        if(blocked(input))return Promise.resolve(Response.error());
+        return original.call(win,input,...rest);
+      };
+    }
+    const nav=win.navigator;
+    if(typeof nav?.sendBeacon==='function'){
+      const beacon=nav.sendBeacon;
+      nav.sendBeacon=function(input,...rest){
+        return blocked(input)?false:beacon.call(nav,input,...rest);
+      };
+    }
+    transports.set(win,gate);
+  }
   const mounts=new WeakMap();
   function mount(options={}){
     const doc=options.document||options.container?.ownerDocument,win=options.window||doc?.defaultView;
@@ -100,6 +131,7 @@
         gtag('set',{...safeFields(),allow_google_signals:false,allow_ad_personalization_signals:false});
         gtag('js',new Date());
       }
+      guardTransport(win,()=>!destroyed&&consent&&win['ga-disable-'+MEASUREMENT_ID]===false&&livePermission());
       loading=true;const attempt=++generation;
       script=doc.createElement('script');script.async=true;script.referrerPolicy='no-referrer';
       script.src='https://www.googletagmanager.com/gtag/js?id='+MEASUREMENT_ID+'&l='+QUEUE;
@@ -143,5 +175,5 @@
     });
     mounts.set(win,api);sync();return api;
   }
-  return Object.freeze({version:'2.76.2',mount,DEFAULT_RELEASE,MEASUREMENT_ID,QUEUE,COOKIE_PREFIX});
+  return Object.freeze({version:'2.76.3',mount,DEFAULT_RELEASE,MEASUREMENT_ID,QUEUE,COOKIE_PREFIX});
 });

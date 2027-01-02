@@ -1,7 +1,7 @@
 /* Free dump stations and drinkable RV water, closest first. Every row states what its own record says and where that came from. */
 (function (root) {
   'use strict';
-  const VERSION = '2.76.2';
+  const VERSION = '2.76.3';
   const t = (key, params) => root.KampTrailI18n?.t(key, params) ?? String(key).replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => Object.hasOwn(params || {}, name) ? String(params[name]) : token);
   const KINDS = {'free-dump-stations': 'dump', 'rv-water': 'water'};
   const PAGE = 10;
