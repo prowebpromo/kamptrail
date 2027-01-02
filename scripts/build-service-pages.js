@@ -63,16 +63,25 @@ function meters(a, b) {
   const h = Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lng - a.lng) * rad / 2) ** 2;
   return 2 * 6371008.8 * Math.asin(Math.sqrt(h));
 }
-// One place key per item. Items share a key when a chain of pins 100 meters apart or less joins them.
+// A chain of nearby points must not group two facilities farther apart than the
+// stated threshold. Different names (including road directions) stay distinct.
+// Sort before clustering so a shuffled feed cannot change the count.
 function placeKeys(items) {
-  const parent = items.map((_, i) => i);
-  const find = i => { while (parent[i] !== i) i = parent[i] = parent[parent[i]]; return i; };
-  for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
-    const a = items[i], b = items[j];
-    if (Math.abs(a.lat - b.lat) > 0.002) continue;
-    if (meters(a, b) <= PLACE_METERS) parent[find(i)] = find(j);
+  const keys = [], groups = [];
+  const sorted = items.map((s, i) => ({s, i, label: s.name || s.review?.name || ''}))
+    .sort((a, b) => a.s.lat - b.s.lat || a.s.lng - b.s.lng || a.label.localeCompare(b.label, 'en'));
+  for (const {s, i, label} of sorted) {
+    let group = groups.find(g => (!g.label || !label || g.label === label) && s.lat - g.first.lat < 0.002 &&
+      g.points.every(p => meters(p, s) <= PLACE_METERS));
+    if (!group) {
+      group = {label, first: s, key: i, points: []};
+      groups.push(group);
+    }
+    if (label) group.label = label;
+    group.points.push(s);
+    keys[i] = group.key;
   }
-  return items.map((_, i) => find(i));
+  return keys;
 }
 const countPlaces = items => new Set(placeKeys(items)).size;
 
@@ -111,7 +120,7 @@ function tableRows(items) {
 }
 function pinNote(kind, n, places, unnamed) {
   const notes = [];
-  if (places < n) notes.push(`These ${fmt(n)} map pins mark about ${fmt(places)} separate places. Pins within 100 meters of each other count as one place here, because OpenStreetMap often has several pins at one campground or plaza. Unnamed pins at one place share a row, and each keeps its own map link.`);
+  if (places < n) notes.push(`These ${fmt(n)} map pins mark about ${fmt(places)} separate places. Pins within 100 meters of each other can count as one place unless their names differ here, because OpenStreetMap often has several pins at one campground or plaza. Unnamed pins with no individual warnings or reviews can share a row, and each keeps its own map link.`);
   if (unnamed) notes.push(`${fmt(unnamed)} of the ${fmt(n)} pins ${unnamed === 1 ? 'has' : 'have'} no name in the source, or only a general one such as “${kind === KINDS.water ? 'Water' : 'Dump Station'}”. Where a campground in KampTrail’s data is within ${fmt(Math.round(LANDMARK_METERS * 3.28084 / 10) * 10)} feet, the row names it as a landmark. That does not mean the campground runs the ${kind.singular} or lets visitors use it.`);
   return notes.length ? `<p>${notes.join(' ')}</p>\n` : '';
 }
@@ -174,7 +183,7 @@ function table(kind, items, caption) {
     const by = label ? null : group.map(landmark).filter(Boolean).sort((a, b) => a.feet - b.feet || a.name.localeCompare(b.name, 'en'))[0];
     const name = (label ? esc(label) : kind.unnamed) + (group.length > 1 ? `, ${fmt(group.length)} pins` : '') + (by ? `<br><small>About ${fmt(by.feet)} ft from ${esc(by.name)}</small>` : '');
     const link = linkOf(kind, s);
-    const more = group.length > 1 ? `<br><small>Same place: ${group.slice(1).map((o, i) => `<a href="${linkOf(kind, o)}">pin ${i + 2}</a>`).join(' · ')}</small>` : '';
+    const more = group.length > 1 ? `<br><small>Nearby pins: ${group.slice(1).map((o, i) => `<a href="${linkOf(kind, o)}">pin ${i + 2}</a>`).join(' · ')}</small>` : '';
     return `<tr><th scope="row">${name}${restrictions(s)}</th><td>${esc(cityText(s.near))}</td><td>${s.lat.toFixed(4)}, ${s.lng.toFixed(4)}</td>${reviewed ? `<td>${esc(reviewText(s.review, s.beside))}</td>` : ''}<td><a href="${link}">Open on map</a>${more}${evidence(s.review)}</td></tr>`;
   }).join('\n');
   return `<div class="kt-table-wrap"><table class="kt-listings"><caption>${esc(caption)}</caption>
@@ -347,7 +356,7 @@ ${caution(kind)}${kind === KINDS.dump ? '<p>Looking for one that costs nothing? 
 <tbody>
 ${body}
 </tbody></table></div>
-<p>Pins within 100 meters of each other count as one place, because OpenStreetMap often has several pins at one campground or plaza. A state list requires at least ${MIN_ITEMS} pins, including ${MIN_NAMED} named in OpenStreetMap. Explore other locations on the <a href="/#explore">map</a>.</p>
+<p>Pins within 100 meters of each other can count as one place unless their names differ, because OpenStreetMap often has several pins at one campground or plaza. A state list requires at least ${MIN_ITEMS} pins, including ${MIN_NAMED} named in OpenStreetMap. Explore other locations on the <a href="/#explore">map</a>.</p>
 ${beforeYouGo(kind)}<h2 id="method">How KampTrail counts ${kind.plural}</h2>
 <p><strong>Method.</strong> KampTrail compiled this list from OpenStreetMap contributors through Geofabrik state extracts retrieved ${esc(dateText)}. KampTrail counted every item the source tags as a ${kind.singular}. Each item was assigned to a state by its coordinates against Census Bureau state boundaries.</p>
 <p><strong>Not verified.</strong> KampTrail has not independently verified ${notVerified(kind)}. Nobody from KampTrail visited the sites.</p>
@@ -356,6 +365,25 @@ ${credits()}
 <p>${otherHubExists ? `<a href="/${other.dir}/">${esc(other.hubName)}</a> · ` : ''}<a href="/free-camping/">Free camping by state</a> · <a href="/#explore">KampTrail map</a></p></section>
 ` + foot;
   return fixNav(html);
+}
+
+// One exact OSM element can provide different services. Only collapse identical
+// repeats of one service, never nearby markers or records with no stable ID.
+function* uniquePins(items) {
+  const seen = new Map();
+  for (const row of items) {
+    const [, , kind, , meta] = row;
+    if ((kind === 'd' || kind === 'w') && meta?.t && meta.o) {
+      const key = kind + ':osm:' + meta.t + ':' + meta.o;
+      const signature = JSON.stringify([...row.slice(0, 4), Object.entries(meta).sort(([a], [b]) => a.localeCompare(b))]);
+      if (seen.has(key)) {
+        if (seen.get(key) !== signature) throw new Error('Conflicting service records: ' + key);
+        continue;
+      }
+      seen.set(key, signature);
+    }
+    yield row;
+  }
 }
 
 let last = null;
@@ -371,7 +399,7 @@ function build(options = {}) {
   const per = {dump: {}, water: {}};
   const dropped = {dump: 0, water: 0};
   let ignored = 0, leftOut = 0;
-  for (const [lng, lat, code, name, extra] of services.items) {
+  for (const [lng, lat, code, name, extra] of uniquePins(services.items)) {
     const key = code === 'd' ? 'dump' : code === 'w' ? 'water' : null;
     if (!key) { ignored++; continue; }
     const st = assignState({lat, lng, states: []}, bounds);
