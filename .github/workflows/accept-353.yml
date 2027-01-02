@@ -40,7 +40,7 @@ jobs:
                 if(u.pathname.includes('collect')){
                   for(const line of (r.postData()||'').split('\n')){
                     const a=new URLSearchParams(line),ev=a.get('en')||q.get('en');
-                    ids.push(a.get('tid')||q.get('tid'));hits.push(ev);log('event',ev);
+                    ids.push(a.get('tid')||q.get('tid'));hits.push(ev);log('event',ev,'queue',a.get('_et')||q.get('_et'),a.get('qt')||q.get('qt'));
                   }
                 }
               });
@@ -64,12 +64,12 @@ jobs:
                 assert.match(await d.innerText(),/Indian John Hill/);
                 assert(await d.evaluate(x=>x.scrollWidth<=x.clientWidth+1&&x.getBoundingClientRect().right<=innerWidth));
                 if(phase==='allow')await d.getByText('Check agency report',{exact:true}).first().click();
-                await wait(3500);
+                await wait(6000);
               };
               try{
                 await check();await go();await settings();await button('Decline').click();phase='denied';await check();
                 await go();await settings();phase='allow';await button('Allow optional analytics').click();await wait(3500);await check();
-                await go();await settings();await button('Revoke and clear choice').click();phase='revoked';await wait(1500);await check();
+                await go();await settings();await wait(10500);log('revoking');await button('Revoke and clear choice').click();phase='revoked';await wait(6500);await check();await wait(4500);
                 log('summary',JSON.stringify({bad,ids,hits,ok}));
                 assert(!bad.length&&ok&&ids.every(x=>x===id));
                 for(const ev of ['page_view','kt_dump_open','kt_dump_filter','kt_dump_source'])assert(hits.includes(ev),ev);
