@@ -1,7 +1,7 @@
 /* BoB entry states and device-local engagement. No analytics network client. */
 (function(root){
   'use strict';
-  const VERSION='2.76.1';
+  const VERSION='2.76.2';
   const MODES=Object.freeze({
     'overnight-parking':{label:'Overnight parking',note:'Inspect a stop’s source and call ahead before you travel.'},
     'rest-areas':{label:'Official rest areas',note:'Official rest-area layer is on. Coverage is incomplete. A location or stay limit does not establish overnight permission.'},
@@ -94,6 +94,6 @@
   root.addEventListener('kamptrail:filterschanged',()=>{if(entryApplied&&!matchesEntry(entry.mode,root.kamptrailFilters))clearEntry();});
   root.addEventListener('appinstalled',()=>{beginActivity();s.installed=true;persist();track('pwa_installed');render();});
   document.getElementById('kt-recent')?.addEventListener('click',recent);
-  root.KampTrailBeta={version:VERSION,modes:MODES,entry,search,viewPlace,bookingOpen(){track("booking_open",{place_kind:"campsite"});},saveStop(site){beginActivity();const kind=savedPlaceKind(site);if(kind==='campsite'){s.savedThisPage=true;use('saves');}else persist();track('stop_saved',{place_kind:kind});},track,render,recent,installAvailable,setReporter(fn){if(typeof fn!=='function')return;reporter=fn;for(const event of events)try{reporter(event);}catch{}},events:()=>events.slice(),status:()=>({...s,...eligible(s)})};
+  root.KampTrailBeta={version:VERSION,dumpAction(action){if(['open','filter','source'].includes(action))track('dump_'+action);},modes:MODES,entry,search,viewPlace,bookingOpen(){track("booking_open",{place_kind:"campsite"});},saveStop(site){beginActivity();const kind=savedPlaceKind(site);if(kind==='campsite'){s.savedThisPage=true;use('saves');}else persist();track('stop_saved',{place_kind:kind});},track,render,recent,installAvailable,setReporter(fn){if(typeof fn!=='function')return;reporter=fn;for(const event of events)try{reporter(event);}catch{}},events:()=>events.slice(),status:()=>({...s,...eligible(s)})};
   track('landing');if(newVisit&&s.visits>1)track('return_session');render();
 })(typeof window==='object'?window:globalThis);
