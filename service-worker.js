@@ -1,7 +1,7 @@
 // Versioned local assets, persistent visited data, and saved USGS Topo tiles chosen by the visitor.
-const VERSION = 'kt-v162';
+const VERSION = 'kt-v163';
 // The release build replaces 'source' with a hash of every shell file (scripts/build-release.js).
-const SHELL_DIGEST = '7a0ff6dbb58d';
+const SHELL_DIGEST = '834a5404b420';
 const TOPO_TILES = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/';
 const PREFIX = `kamptrail:${self.registration.scope}:`;
 const SHELL_CACHE = `${PREFIX}${VERSION}-${SHELL_DIGEST}`;
@@ -17,11 +17,11 @@ const PACKED_CACHE = `${PREFIX}fcc-packed-v1`;
 const COVERAGE_CACHE = `${PREFIX}fcc-tiles-v1`;
 const CLEARANCE_CACHE = `${PREFIX}clearance-v1`;
 const SHELL = [
-  './','index.html','provider-config.json','locale.2667274160.js?v=2.76.1','app.bundle.3b44f5eba7.js?v=2.76.1','analytics.bundle.js','shell.4026570199.js?v=2.76.1','beta.7975b037e7.js?v=2.76.1','map-loader.3e543b33ac.js?v=2.76.1','app.320aca222a.css?v=2.76.1','data/places-us.json','manifest.json','brand-mark.svg','apple-touch-icon.png','favicon-32.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','og.png',
+  './','index.html','provider-config.json','locale.4266f3ea8a.js?v=2.76.2','app.bundle.5a0713abcb.js?v=2.76.2','analytics.bundle.js','shell.6a9105b19c.js?v=2.76.2','beta.80943d8538.js?v=2.76.2','map-loader.225b838498.js?v=2.76.2','app.320aca222a.css?v=2.76.2','data/places-us.json','manifest.json','brand-mark.svg','apple-touch-icon.png','favicon-32.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','og.png',
   'vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css',
   'vendor/leaflet/images/marker-icon.png','vendor/leaflet/images/marker-icon-2x.png','vendor/leaflet/images/marker-shadow.png','vendor/leaflet/images/layers.png','vendor/leaflet/images/layers-2x.png',
   'vendor/markercluster/leaflet.markercluster.js','vendor/markercluster/MarkerCluster.css','vendor/markercluster/MarkerCluster.Default.css',
-  'data/overnight/stops.json','feedback.126634b66c.js?v=2.76.1','install.19568d9bbd.js?v=2.76.1','safety.760d6391d1.js?v=2.76.1','how-to.html','updates.html','tools.html','guides.html','plan.html','about.html','resources.css','terms.html','safety.html','privacy.html','legal.css','excursions.42e7bfe5d2.js?v=2.76.1','zion-access.62e71c9306.js?v=2.76.1','moab-access.10cd1f98a3.js?v=2.76.1','gunnison-access.08191ea382.js?v=2.76.1','plan-stay.98aff8c2d3.js?v=2.76.1'
+  'data/overnight/stops.json','feedback.881fce5c9d.js?v=2.76.2','install.dcc9854a14.js?v=2.76.2','safety.08d5cdf2b1.js?v=2.76.2','how-to.html','updates.html','tools.html','guides.html','plan.html','about.html','resources.css','terms.html','safety.html','privacy.html','legal.css','excursions.c683229e3b.js?v=2.76.2','zion-access.5b69f3d5ff.js?v=2.76.2','moab-access.08962959ff.js?v=2.76.2','gunnison-access.1d1840c44f.js?v=2.76.2','plan-stay.b998780ee5.js?v=2.76.2'
 ];
 // Cold visits also fetch the visible page. Pace all shell requests and pause both
 // workers together if the hosting service asks us to retry later.
