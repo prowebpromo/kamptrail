@@ -356,7 +356,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     st.el.querySelector('#kt-trip-tools').hidden=!st.stops.length;
     const road=currentDrive();
     st.el.querySelector('#kt-trip-route').checked=st.showRoute&&!!road;st.el.querySelector('#kt-trip-route').disabled=!road;
-    st.el.querySelector('#kt-trip-discover').disabled=!road;st.el.querySelector('#kt-trip-terrain').disabled=!road;st.el.querySelector('#kt-trip-clearance').disabled=!road;st.el.querySelector('#kt-trip-view-route').disabled=!road;
+    st.el.querySelector('#kt-trip-discover').disabled=!road;st.el.querySelector('#kt-trip-tanks').disabled=!road;st.el.querySelector('#kt-trip-terrain').disabled=!road;st.el.querySelector('#kt-trip-clearance').disabled=!road;st.el.querySelector('#kt-trip-view-route').disabled=!road;
     st.el.querySelector('#kt-trip-car-notice').hidden=!road;
     st.el.querySelector('#kt-trip-route-status').textContent=road?t("{0} road route from {1}.{2}", {"0":(road.raw.from_cache?t("Saved"):t("Calculated")),"1":(road.raw.calculated_at.slice(0,10)),"2":(road.raw.offline?t(" Offline: conditions may have changed."):road.raw.source_unavailable?t(" Routing service unavailable; showing the saved route."):'')}):notDrivable().length?blockedText(notDrivable()):t("Calculate a road route to draw roads and search along the trip.");
     renderSummary();renderLegs();backupPrompt();
@@ -509,7 +509,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
         <p class="kt-route-credit" id="kt-trip-drive-credit" hidden>Routes and drive times: car routing by <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener noreferrer">OSRM (FOSSGIS)</a>, map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">fix the map</a>. Not checked for RV height, weight, or length.</p>
         <label class="kt-route-toggle"><input type="checkbox" id="kt-trip-route" name="kt-trip-route"> ${t("Show road route on map")}</label>
         <p id="kt-trip-route-status" class="kt-route-credit" role="status"></p>
-        <div class="kt-trip-row"><button type="button" class="btn" id="kt-trip-view-route" disabled>${t("View road route")}</button><button type="button" class="btn" id="kt-trip-discover" disabled>${t("Find campsites along route")}</button><button type="button" class="btn" id="kt-trip-terrain" disabled>${t("Terrain elevation")}</button><button type="button" class="btn" id="kt-trip-clearance" disabled>${t("Clearance candidates along route")}</button></div>
+        <div class="kt-trip-row"><button type="button" class="btn" id="kt-trip-view-route" disabled>${t("View road route")}</button><button type="button" class="btn" id="kt-trip-discover" disabled>${t("Find campsites along route")}</button><button type="button" class="btn" id="kt-trip-tanks" disabled>Tank stops</button><button type="button" class="btn" id="kt-trip-terrain" disabled>${t("Terrain elevation")}</button><button type="button" class="btn" id="kt-trip-clearance" disabled>${t("Clearance candidates along route")}</button></div>
         <p class="kt-route-credit">${t("Calculating sends stop coordinates to FOSSGIS, which records requests in its server logs. Successful routes are saved on this device when browser storage is available.")}</p>
         <div id="kt-trip-legs" hidden></div>
       </div>
@@ -589,7 +589,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
     if(codes.length)Promise.resolve(window.KampTrailData?.loadStates?.(codes)).then(()=>{if(captureMissingSnapshots())save();render();drawRoute();}).catch(()=>{});
   }
   window.KampTrailTrip={
-    version:'2.76.3',
+    version:'2.77.0',
     getRevision(){return syncRevision();},
     init(map) {
       if(st.el)return;
@@ -607,6 +607,7 @@ if(site.properties.type==='service')popup.append(evidence);if(typeof site.proper
       st.el.querySelector('#kt-trip-directions').onclick=showLegs;
       st.el.querySelector('#kt-trip-drive').onclick=fetchDrive;
       st.el.querySelector('#kt-trip-clearance').onclick=()=>{const drive=currentDrive();if(drive?.raw){close();window.KampTrailRouteClearance.open(drive.raw);}};st.el.querySelector('#kt-trip-view-route').onclick=viewRoadRoute;st.el.querySelector('#kt-trip-discover').onclick=discoverRoute;st.el.querySelector('#kt-trip-terrain').onclick=terrainRoute;
+      st.el.querySelector('#kt-trip-tanks').onclick=()=>{const drive=currentDrive();if(!drive?.raw)return;close();window.dispatchEvent(new CustomEvent('kamptrail:tankroute',{detail:drive.raw}));};
       st.el.querySelector('#kt-trip-route').onchange=e=>{st.showRoute=e.target.checked;try{localStorage.setItem('kt_trip_route',st.showRoute?'1':'0');}catch{}drawRoute();};
       st.el.querySelector('#kt-trip-export').onclick=exportGPX;
       const file=st.el.querySelector('#kt-trip-file');
